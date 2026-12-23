@@ -49,7 +49,7 @@ test.afterEach(async () => {
 });
 
 function project(): string {
-  const root = scratchDir("infinitary-e2e-switch-");
+  const root = scratchDir("miko-crew-e2e-switch-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -65,7 +65,7 @@ function project(): string {
 /** One xAI key, and two of its models the quota reading offers. */
 async function launch(): Promise<LaunchedApp> {
   process.env.PI_OFFLINE = "1";
-  const dir = scratchDir("infinitary-e2e-switch-home-");
+  const dir = scratchDir("miko-crew-e2e-switch-home-");
   seedAccountStore(dir, "xai", "acct_crew");
   seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
   seedAccountRegistry(dir, [

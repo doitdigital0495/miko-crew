@@ -82,7 +82,7 @@ function expectSameFolder(copy: string, program: Buffer): void {
 
 describe("cloneOrCopy", () => {
   it("copies a folder whole, links kept as links, sharing the program's blocks on a Mac", () => {
-    const dir = scratchDir("infinitary-clone-");
+    const dir = scratchDir("miko-crew-clone-");
     const program = plantFolder(join(dir, "source"));
 
     cloneOrCopy(join(dir, "source"), join(dir, "copy"));
@@ -92,7 +92,7 @@ describe("cloneOrCopy", () => {
   });
 
   it("lands a plain copy when cloning cannot run", () => {
-    const dir = scratchDir("infinitary-clone-");
+    const dir = scratchDir("miko-crew-clone-");
     const program = plantFolder(join(dir, "source"));
 
     cloneOrCopy(join(dir, "source"), join(dir, "copy"), { cp: "/usr/bin/false" });
@@ -102,7 +102,7 @@ describe("cloneOrCopy", () => {
   });
 
   it("refuses a target that already exists", () => {
-    const dir = scratchDir("infinitary-clone-");
+    const dir = scratchDir("miko-crew-clone-");
     plantFolder(join(dir, "source"));
     mkdirSync(join(dir, "copy"));
 
@@ -115,7 +115,7 @@ describe("cloneOrCopy", () => {
  * prunes (git-lfs, Git Credential Manager) and a link between programs.
  */
 function plantArchive(cacheDir: string, arch: Arch): ManifestEntry & { git: Buffer } {
-  const tree = scratchDir("infinitary-git-archive-");
+  const tree = scratchDir("miko-crew-git-archive-");
   const git = randomBytes(MIB);
   const core = join(tree, "libexec", "git-core");
   mkdirSync(join(tree, "bin"), { recursive: true });
@@ -163,10 +163,10 @@ function expectPlacedGit(vendorDir: string, arch: Arch, entry: ManifestEntry & {
 
 describe("ensure-bundled-git.ts", () => {
   it("unpacks each archive once and clones its pruned tree into every working copy", async () => {
-    const cacheDir = scratchDir("infinitary-git-cache-");
+    const cacheDir = scratchDir("miko-crew-git-cache-");
     const { entryFor } = plantArchives(cacheDir);
-    const first = join(scratchDir("infinitary-copy-a-"), "vendor", "git");
-    const second = join(scratchDir("infinitary-copy-b-"), "vendor", "git");
+    const first = join(scratchDir("miko-crew-copy-a-"), "vendor", "git");
+    const second = join(scratchDir("miko-crew-copy-b-"), "vendor", "git");
 
     await ensureBundledGit({ vendorDir: first, cacheDir, entryFor });
     // The second working copy needs neither the archive nor the network.
@@ -185,9 +185,9 @@ describe("ensure-bundled-git.ts", () => {
   });
 
   it("leaves a placed tree alone and replaces one stamped for another archive", async () => {
-    const cacheDir = scratchDir("infinitary-git-cache-");
+    const cacheDir = scratchDir("miko-crew-git-cache-");
     const { entryFor } = plantArchives(cacheDir);
-    const vendorDir = join(scratchDir("infinitary-copy-"), "vendor", "git");
+    const vendorDir = join(scratchDir("miko-crew-copy-"), "vendor", "git");
     await ensureBundledGit({ vendorDir, cacheDir, entryFor });
     const placed = statSync(join(vendorDir, "darwin-arm64", "bin", "git")).ino;
     writeFileSync(join(vendorDir, "darwin-x64", ".infinitary-source"), "an-older-archive 0\n");
@@ -200,7 +200,7 @@ describe("ensure-bundled-git.ts", () => {
   });
 
   it("keeps the cached tree another install placed first", () => {
-    const cacheDir = scratchDir("infinitary-git-cache-");
+    const cacheDir = scratchDir("miko-crew-git-cache-");
     const { entryFor } = plantArchives(cacheDir);
     const entry = entryFor("arm64");
     const tree = cachedTreeDir(entry, cacheDir);
@@ -224,7 +224,7 @@ describe("copy-ort-assets.mjs", () => {
   it("places the installed runtime files over the last run's, cloned on a Mac", async () => {
     const script = pathToFileURL(join(repoRoot, "scripts", "copy-ort-assets.mjs")).href;
     const { FILES, ortDist, copyOrtAssets } = (await import(script)) as OrtAssets;
-    const outDir = join(scratchDir("infinitary-ort-"), "generated", "ort");
+    const outDir = join(scratchDir("miko-crew-ort-"), "generated", "ort");
 
     copyOrtAssets({ outDir });
     copyOrtAssets({ outDir });

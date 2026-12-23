@@ -45,13 +45,13 @@ export function contractAccess(
 /**
  * What a paired view may still ask of a home while the version rule lets it
  * only read (major 16, once named `messages-while-reading`), each by a shape
- * no major changes: a plain-text message to the first mate, `inf:converse`
+ * no major changes: a plain-text message to the first mate, `miko:converse`
  * with one string, so the captain keeps talking to the first mate across a
  * version split. A message with pictures, files or hints is an object, and
  * stays refused.
  */
 export const READ_ONLY_ASKS: Readonly<Record<string, (args: readonly unknown[]) => boolean>> = {
-  "inf:converse": (args) =>
+  "miko:converse": (args) =>
     args.length === 1 && typeof args[0] === "string" && args[0].trim().length > 0,
   // The home's own update, started and let go from any paired view
   // (`home-update.md`): the one way out of a split from afar.
@@ -200,7 +200,7 @@ export const SIGN_INS_SINCE = "1.62.0";
 
 /**
  * The first contract a computer that runs work signs in where projects live
- * on (`inf:sign-ins:forge`, src/shared/signIns.ts), for its own clones and
+ * on (`miko:sign-ins:forge`, src/shared/signIns.ts), for its own clones and
  * pushes, and signs in to Claude with a code pasted back from its home. One
  * that speaks an older one says no forges with its sign-ins, so the home
  * offers it no such sign-in.
@@ -209,14 +209,14 @@ export const FORGE_SIGN_INS_SINCE = "1.63.0";
 
 /**
  * The first contract a computer that runs work adds a custom API connection
- * on (`inf:sign-ins:custom-*`, src/shared/signIns.ts), and says which models
+ * on (`miko:sign-ins:custom-*`, src/shared/signIns.ts), and says which models
  * its own sign-ins serve. One that speaks an older one has no such chip.
  */
 export const CUSTOM_API_SIGN_INS_SINCE = "2.6.0";
 
 /**
  * The first contract a computer that runs work takes a task with no project
- * (`inf:working-copy:seed`, src/shared/work.ts): the home sends its default
+ * (`miko:working-copy:seed`, src/shared/work.ts): the home sends its default
  * workspace first, and the working copy there starts from it. One that
  * speaks an older one takes such a task only once it is updated.
  */
@@ -233,7 +233,7 @@ export const TASK_BROWSERS_THERE_SINCE = "4.1.0";
 
 /**
  * The first contract a computer that runs work gives its crewmates the
- * home's knowledge on (`inf:work:knowledge`, `inf:work:record-knowledge`,
+ * home's knowledge on (`miko:work:knowledge`, `miko:work:record-knowledge`,
  * src/shared/work.ts; docs/knowledge.md, "Who has it"): the home names the
  * pair among a task's tools and writes its knowledge lines into the brief.
  * One that speaks an older one gives its tasks no knowledge.
@@ -299,14 +299,14 @@ export function readsFetchAppSystem(homeVersion: string): boolean {
 
 /**
  * The first contract whose home answers the native scene's reads,
- * `inf:conversation:state` and `inf:computers:presence`, without naming
+ * `miko:conversation:state` and `miko:computers:presence`, without naming
  * `native-scene-observations`: major 12 folded that name in. A phone asks an
  * older home for them only when its welcome names the change (docs/ios.md).
  */
 export const SCENE_OBSERVATIONS_SINCE = "12.0.0";
 
 /**
- * The first contract whose home answers `inf:cards:seen-update` without
+ * The first contract whose home answers `miko:cards:seen-update` without
  * naming `card-current-update-seen`: major 13 folded that name in. A view
  * reports the exact update it drew to such a home, or to an older home whose
  * changes name it, and the offer sighting to any other.
@@ -315,7 +315,7 @@ export const CARD_SEEN_UPDATE_SINCE = "13.0.0";
 
 /**
  * The first contract whose home takes the phone's usage events,
- * `inf:settings:sharing:phone`, without naming `phone-diagnostics`: major 14
+ * `miko:settings:sharing:phone`, without naming `phone-diagnostics`: major 14
  * folded that name in. A phone hands them to such a home, or to an older home
  * whose welcome names the change (docs/sharing.md).
  */
@@ -382,9 +382,9 @@ export function speaksResources(deviceVersion: string): boolean {
 
 /**
  * The first contract a computer that runs work knows the code names of the
- * Infinitary rename on (step 8 of FI3-1780's plan): a task's starting work
+ * Miko Crew rename on (step 8 of FI3-1780's plan): a task's starting work
  * fetched into `refs/infinitary/sources/`, from a kept ref under
- * `refs/infinitary/kept/` (`inf:working-copy:source-ref`, src/shared/work.ts).
+ * `refs/infinitary/kept/` (`miko:working-copy:source-ref`, src/shared/work.ts).
  * One that speaks an older one knows only Firstmate 3000's names (`refs/fm3000/`),
  * so the home names those to it. The browser command is not
  * swapped: `fm-browser-axi`, Firstmate 3000's command, stays an alias of
@@ -399,14 +399,14 @@ export function speaksRecordRefresh(deviceVersion: string): boolean {
   return speaksSince(deviceVersion, SESSION_RECORD_REFRESH_SINCE);
 }
 
-export function speaksInfinitaryNames(deviceVersion: string): boolean {
+export function speaksMikoCrewNames(deviceVersion: string): boolean {
   return speaksSince(deviceVersion, INFINITARY_NAMES_SINCE);
 }
 
 /**
  * The first contract whose home keeps a preview's project fonts
- * (`inf:work:typeface`, src/shared/work.ts; docs/card-authoring.md "Fonts by
- * reference") and serves them to its views (`inf:cards:typeface`). A computer
+ * (`miko:work:typeface`, src/shared/work.ts; docs/card-authoring.md "Fonts by
+ * reference") and serves them to its views (`miko:cards:typeface`). A computer
  * that runs work sends a card naming one only to a home on this contract or
  * later, and refuses it in words to an older one.
  */
@@ -430,7 +430,7 @@ export function changesStoryAround(homeVersion: string): boolean {
 
 /**
  * The first contract whose home hears a background job's end as `client`
- * (`inf:work:job-exit`, src/shared/work.ts): a Claude client that ended
+ * (`miko:work:job-exit`, src/shared/work.ts): a Claude client that ended
  * while the computer running it ran on took the task with it. A computer
  * says so only to a home it does not know is older, which reads the
  * request strictly; to that one it says the end without why.
@@ -443,7 +443,7 @@ export function hearsClientJobEnds(homeVersion: string): boolean {
 
 /**
  * The first contract whose work computer removes a closed task's temporary
- * folder on `inf:session:clean-temp`. An older computer is not reported as
+ * folder on `miko:session:clean-temp`. An older computer is not reported as
  * cleaned; the home retries after it is updated.
  */
 const TEMP_CLEANUP_SINCE = "7.1.0";

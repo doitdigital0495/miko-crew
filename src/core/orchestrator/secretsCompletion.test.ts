@@ -66,8 +66,8 @@ describe("Secrets request completion", () => {
       });
     draw("allow-once:first");
     const answers = [
-      { name: `inf-secret-allow-${a}`, values: ["allow"], changed: false },
-      { name: `inf-secret-allow-${b}`, values: [], changed: true },
+      { name: `miko-secret-allow-${a}`, values: ["allow"], changed: false },
+      { name: `miko-secret-allow-${b}`, values: [], changed: true },
     ];
     h.supervisor.cardActions.act(cardId, "allow", "chrome", { answers });
     expect(decide).toHaveBeenCalledExactlyOnceWith("allow-once:first", answers);
@@ -79,7 +79,7 @@ describe("Secrets request completion", () => {
     ).toThrow("Tick at least one check");
     expect(() =>
       h.supervisor.cardActions.act(cardId, "allow", "chrome", {
-        answers: [{ name: `inf-secret-allow-${a}`, values: ["always"], changed: true }],
+        answers: [{ name: `miko-secret-allow-${a}`, values: ["always"], changed: true }],
       }),
     ).toThrow("Nothing ran");
     expect(() => h.supervisor.cardActions.act(cardId, "allow-older", "chrome")).toThrow(

@@ -53,11 +53,11 @@ const olderList = z.strictObject({
 function setup(list: unknown, changed: unknown = list) {
   return home({
     dispatch: (async (channel) => {
-      if (channel === "inf:automation:list") return list;
+      if (channel === "miko:automation:list") return list;
       if (
-        channel === "inf:automation:save" ||
-        channel === "inf:automation:state" ||
-        channel === "inf:automation:apply"
+        channel === "miko:automation:save" ||
+        channel === "miko:automation:state" ||
+        channel === "miko:automation:apply"
       )
         return changed;
       throw new Error("Unexpected request");
@@ -69,10 +69,10 @@ it("lists every other rule to a view without the change, and every rule to one w
   const grant = await (await setup({ state: "ready", rules: [morning, intake] })).join();
   const older = await connectClient(grant, { changes: [] });
   const current = await connectClient(grant, { changes: ["automation-several-times"] });
-  const listed = await older.invoke("inf:automation:list", []);
+  const listed = await older.invoke("miko:automation:list", []);
   expect(olderList.safeParse(listed).success).toBe(true);
   expect(listed.rules.map((each) => each.id)).toEqual(["morning"]);
-  expect(automationListSchema.parse(await current.invoke("inf:automation:list", []))).toEqual({
+  expect(automationListSchema.parse(await current.invoke("miko:automation:list", []))).toEqual({
     state: "ready",
     rules: [morning, intake],
   });
@@ -91,11 +91,11 @@ it("leaves labels out of the list for a view without the change, and keeps them 
   const current = await connectClient(grant, {
     changes: ["automation-several-times", "project-file-rules", "automation-labels"],
   });
-  const read = await older.invoke("inf:automation:list", []);
+  const read = await older.invoke("miko:automation:list", []);
   expect(read.rules.map((each) => "labels" in each)).toEqual([false, false]);
   expect(automationListSchema.parse(read).rules[0]).toEqual(morning);
   expect(
-    automationListSchema.parse(await current.invoke("inf:automation:list", [])).rules[0]?.labels,
+    automationListSchema.parse(await current.invoke("miko:automation:list", [])).rules[0]?.labels,
   ).toEqual(["CI", "Miko"]);
   await older.close();
   await current.close();
@@ -109,9 +109,9 @@ it("leaves labels out of the rule a save, a pause or an apply answers to a view 
   const older = await connectClient(grant, { changes: ["automation-several-times"] });
   const current = await connectClient(grant, { changes: ["automation-labels"] });
   for (const channel of [
-    "inf:automation:save",
-    "inf:automation:state",
-    "inf:automation:apply",
+    "miko:automation:save",
+    "miko:automation:state",
+    "miko:automation:apply",
   ] as const) {
     const read = (await older.invoke(channel, [])) as Record<string, unknown>;
     expect("labels" in read).toBe(false);
@@ -133,7 +133,7 @@ it("leaves a rule with several times out of the rules last read, when the list c
   };
   const grant = await (await setup(unavailable)).join();
   const older = await connectClient(grant, { changes: [] });
-  expect(await older.invoke("inf:automation:list", [])).toEqual({
+  expect(await older.invoke("miko:automation:list", [])).toEqual({
     ...unavailable,
     rules: [morning],
   });
@@ -149,10 +149,10 @@ it("asks a home without the preview's rule with the schedule alone, and one with
   const asked = [hourly, { rule: "intake" }];
   const olderRequest = z.tuple([automationSpecSchema]);
   expect(olderRequest.safeParse(asked).success).toBe(false);
-  const toOlder = previewArgsFor("inf:automation:preview", asked, ["automation-several-times"]);
+  const toOlder = previewArgsFor("miko:automation:preview", asked, ["automation-several-times"]);
   expect(toOlder).toEqual([hourly]);
   expect(olderRequest.safeParse(toOlder).success).toBe(true);
-  expect(previewArgsFor("inf:automation:preview", asked, ["automation-preview-rule"])).toEqual(
+  expect(previewArgsFor("miko:automation:preview", asked, ["automation-preview-rule"])).toEqual(
     asked,
   );
 });
@@ -187,11 +187,11 @@ it("leaves file rules and their faults out for a view without project files", as
   ).join();
   const older = await connectClient(grant, { changes: ["automation-several-times"] });
   const current = await connectClient(grant, { changes: both });
-  expect(await older.invoke("inf:automation:list", [])).toEqual({
+  expect(await older.invoke("miko:automation:list", [])).toEqual({
     state: "ready",
     rules: [morning],
   });
-  expect(automationListSchema.parse(await current.invoke("inf:automation:list", []))).toEqual({
+  expect(automationListSchema.parse(await current.invoke("miko:automation:list", []))).toEqual({
     state: "ready",
     rules: [morning, fileRule],
     files: faults,
@@ -210,10 +210,10 @@ it("refuses a view without project files every change to a file rule, and lets i
   };
   const current = { ...older, viewChanges: ["automation-several-times", "project-file-rules"] };
   for (const [channel, args] of [
-    ["inf:automation:save", [{ id: fileRule.id, prompt: "Close every issue." }]],
-    ["inf:automation:state", [fileRule.id, "enable"]],
-    ["inf:automation:notes-save", [fileRule.id, "Ask first."]],
-    ["inf:automation:delete", [fileRule.id]],
+    ["miko:automation:save", [{ id: fileRule.id, prompt: "Close every issue." }]],
+    ["miko:automation:state", [fileRule.id, "enable"]],
+    ["miko:automation:notes-save", [fileRule.id, "Ask first."]],
+    ["miko:automation:delete", [fileRule.id]],
   ] as const) {
     expect(() => keepSeveralTimes(channel, [...args], older, saved), channel).toThrow(
       "This automation comes from a project's files, which this version of the app cannot show. Update the app to change it.",
@@ -221,6 +221,6 @@ it("refuses a view without project files every change to a file rule, and lets i
     expect(() => keepSeveralTimes(channel, [...args], current, saved), channel).not.toThrow();
   }
   expect(() =>
-    keepSeveralTimes("inf:automation:state", [morning.id, "pause"], older, saved),
+    keepSeveralTimes("miko:automation:state", [morning.id, "pause"], older, saved),
   ).not.toThrow();
 });

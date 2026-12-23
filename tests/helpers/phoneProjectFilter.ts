@@ -57,7 +57,7 @@ export async function projectFilterCommand(
       const text = command === "project-filter-sent" ? MESSAGES.focused : MESSAGES.all;
       const sent = () =>
         writes
-          .filter((write) => write.channel === "inf:converse")
+          .filter((write) => write.channel === "miko:converse")
           .map((write) => write.args[0] as { text?: string } | undefined)
           .find((payload) => payload?.text === text);
       await until(() => sent() !== undefined);
@@ -116,7 +116,7 @@ async function seedProjects(core: Core) {
   for (const { name, key, tag, tasks: titles } of PROJECTS) {
     const repoId =
       core.services.repos.list().find((repo) => repo.name === name)?.id ??
-      (await core.dispatch("inf:repos:setup", [{ kind: "init", name, key }])).repo.id;
+      (await core.dispatch("miko:repos:setup", [{ kind: "init", name, key }])).repo.id;
     const ids = titles.map(
       (title, index) =>
         seedTask(tasks, {

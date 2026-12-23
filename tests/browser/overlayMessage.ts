@@ -37,23 +37,23 @@ export async function openOverlay(
   const home = subscribed(await seededHome({ titles }));
   const bridge = fakeBridge(home);
   if (keys)
-    bridge.answer("inf:keyboard:keymap", keymapSnapshot({ saved: keys, unreadable: false }, 1));
+    bridge.answer("miko:keyboard:keymap", keymapSnapshot({ saved: keys, unreadable: false }, 1));
   answerStack(bridge, home);
-  let cards = home["inf:cards:list"] as Card[];
-  bridge.answer("inf:cards:act", (id) => {
+  let cards = home["miko:cards:list"] as Card[];
+  bridge.answer("miko:cards:act", (id) => {
     cards = cards.filter((card) => card.id !== id);
     const held = cards;
-    bridge.answer("inf:cards:list", held);
-    setTimeout(() => bridge.push("inf:cards", held));
+    bridge.answer("miko:cards:list", held);
+    setTimeout(() => bridge.push("miko:cards", held));
     return {};
   });
-  bridge.answer("inf:overlay:start", { cardId: null, lent: lent && { ask: 7, draft: lent } });
-  bridge.answer("inf:overlay:ready", { ok: true });
-  bridge.answer("inf:overlay:pointer", { ok: true });
-  bridge.answer("inf:overlay:wide", { ok: true });
-  bridge.answer("inf:overlay:hide", { ok: true });
-  bridge.answer("inf:overlay:hand-back", { ok: true });
-  bridge.answer("inf:converse", { ok: true });
+  bridge.answer("miko:overlay:start", { cardId: null, lent: lent && { ask: 7, draft: lent } });
+  bridge.answer("miko:overlay:ready", { ok: true });
+  bridge.answer("miko:overlay:pointer", { ok: true });
+  bridge.answer("miko:overlay:wide", { ok: true });
+  bridge.answer("miko:overlay:hide", { ok: true });
+  bridge.answer("miko:overlay:hand-back", { ok: true });
+  bridge.answer("miko:converse", { ok: true });
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL.width, PANEL.height);
   await openWindow(bridge);

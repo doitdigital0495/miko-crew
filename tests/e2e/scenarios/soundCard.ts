@@ -43,7 +43,7 @@ function soundNote(clip: string): ScriptedCall {
     name: "emit_card",
     args: {
       title: SOUND_CARD_TITLE,
-      body: `<p>I made this week's narration with the local voice.</p><figure data-inf-sound="${clip}"><figcaption>${SOUND_CAPTION}</figcaption></figure><figure data-inf-demo="${SOUND_DEMO.path}"><img src="${DEMO_POSTER.path}" alt="${DEMO_POSTER.alt}"><figcaption>The alert sounds as the box slides in.</figcaption></figure>`,
+      body: `<p>I made this week's narration with the local voice.</p><figure data-miko-sound="${clip}"><figcaption>${SOUND_CAPTION}</figcaption></figure><figure data-miko-demo="${SOUND_DEMO.path}"><img src="${DEMO_POSTER.path}" alt="${DEMO_POSTER.alt}"><figcaption>The alert sounds as the box slides in.</figcaption></figure>`,
     },
   };
 }

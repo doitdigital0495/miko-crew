@@ -65,7 +65,7 @@ function panelsSwitch(page: Page) {
 test.describe
   .serial("adding a panel someone else made, by talking (Phase A)", () => {
     test.beforeAll(async () => {
-      source = join(scratchDir("infinitary-e2e-panel-source-"), "token-meter");
+      source = join(scratchDir("miko-crew-e2e-panel-source-"), "token-meter");
       cpSync(join(process.cwd(), "tests", "fixtures", "personal-skills", "token-watch"), source, {
         recursive: true,
       });

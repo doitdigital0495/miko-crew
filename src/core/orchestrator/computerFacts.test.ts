@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { reachedByCaptainKey, runningComputerVersions } from "./computerFacts";
 
 // Intent: INF-7554, piece 1 of the approved plan. The first mate said it could
-// not restart Infinitary on a computer its own computer reached over SSH,
+// not restart Miko Crew on a computer its own computer reached over SSH,
 // because its per-turn facts said nothing of SSH. A computer added by its
 // address now carries that address and this computer's connection to it; one
 // joined by a command carries none, and no address is guessed.
@@ -83,9 +83,9 @@ describe("runningComputerVersions", () => {
   });
 
   // The captain's pick on the review (mark-own-key): where the captain's key
-  // was refused at setup and Infinitary let only its own key in, the fact says
+  // was refused at setup and Miko Crew let only its own key in, the fact says
   // so, since a task's SSH with the captain's key cannot reach it.
-  it("marks a computer only Infinitary's own key reaches", () => {
+  it("marks a computer only Miko Crew's own key reaches", () => {
     const facts = runningComputerVersions({
       home,
       devices: [mini],
@@ -101,7 +101,7 @@ describe("runningComputerVersions", () => {
 
   // The same pick keeps a crewmate from being told its own SSH reaches such a
   // computer: PlacedSessions reads this to set the computers note's flag.
-  it("says the captain's key reaches only a computer added by its address where Infinitary let no key of its own in", () => {
+  it("says the captain's key reaches only a computer added by its address where Miko Crew let no key of its own in", () => {
     const ownKeyAtMini = (address: string) => address === "kun@mini.local";
     expect(reachedByCaptainKey(mini, () => false)).toBe(true);
     expect(reachedByCaptainKey(mini, ownKeyAtMini)).toBe(false);

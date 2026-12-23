@@ -187,8 +187,8 @@ function dialWhy(caught: unknown): HomeDialWhy {
 
 /**
  * A device's side of your devices' check (`home-move-reach-devices`): a
- * computer that runs work answering `inf:home:dial`, or a window answering
- * `inf:devices:reach`, dials every address it was asked at once, pinned to
+ * computer that runs work answering `miko:home:dial`, or a window answering
+ * `miko:devices:reach`, dials every address it was asked at once, pinned to
  * the pin the home sent, and answers each with why where that key did not
  * answer. A Tailscale address is dialed through `throughTailscale` too, the
  * device's own built-in Tailscale while it runs, as it reaches the first mate
@@ -262,14 +262,14 @@ function dialEitherWay(
   });
 }
 
-/** A window's answer to `inf:devices:reach`, asked by the home over `inf:view:ask`. */
+/** A window's answer to `miko:devices:reach`, asked by the home over `miko:view:ask`. */
 export async function answerReachAsk(
   args: readonly unknown[],
   dial: ReachDial = pinnedReach,
   throughTailscale?: ReachDial | null,
   signal?: AbortSignal,
 ): Promise<HomeDialAnswer> {
-  const [ask] = parseInvokeRequest("inf:devices:reach", args);
+  const [ask] = parseInvokeRequest("miko:devices:reach", args);
   return answerDial(ask, dial, REACH_DIAL_MS, throughTailscale, signal);
 }
 
@@ -349,7 +349,7 @@ export class ReachListener {
   constructor(private readonly options: ReachListenerOptions) {}
 
   /**
-   * The addresses a move offers (`inf:home:ready`, `inf:home:arrive`): its
+   * The addresses a move offers (`miko:home:ready`, `miko:home:arrive`): its
    * own, then its built-in Tailscale ones as its status reads them, or, where
    * another process holds its Tailscale device, as its last listen there
    * heard them.

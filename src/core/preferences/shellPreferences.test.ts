@@ -34,7 +34,7 @@ describe("ShellPreferencesService", () => {
     });
     expect(pushes).toEqual([
       {
-        channel: "inf:shell:preferences",
+        channel: "miko:shell:preferences",
         payload: {
           appearance: { theme: "light", size: 100, washStrength: 40, showCrewModelNames: true },
           layout: { collapsedPanels: {}, hiddenPanels: {}, placements: {} },
@@ -43,7 +43,7 @@ describe("ShellPreferencesService", () => {
       },
     ]);
     expect(pushes[0]?.payload).toEqual(service.get());
-    const pushed = pushes[0]?.payload as PushPayload<"inf:shell:preferences">;
+    const pushed = pushes[0]?.payload as PushPayload<"miko:shell:preferences">;
     expect(pushed.appearance.theme).toBe("light");
   });
 
@@ -257,8 +257,8 @@ it("removes an own style and theme from the one list, and the look it played and
   expect(service.setOwnList({ styles: [] })).toEqual({ styles: [], themes: [] });
   expect(settings.getAppearance().ambientStyle).toBe(DEFAULT_AMBIENT_STYLE);
   expect(pushes.map((push) => push.channel)).toEqual([
-    "inf:shell:preferences",
-    "inf:shell:preferences",
+    "miko:shell:preferences",
+    "miko:shell:preferences",
   ]);
   expect(pushes.at(-1)?.payload).toEqual(service.get());
 });

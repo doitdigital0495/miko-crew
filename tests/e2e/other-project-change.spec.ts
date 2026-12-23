@@ -78,7 +78,7 @@ async function cardTask(page: Page, title: string): Promise<string> {
 }
 
 test("a crewmate opens its change in another project the app manages, and the completion card merges it there", async () => {
-  const userDataDir = scratchDir("infinitary-other-project-");
+  const userDataDir = scratchDir("miko-crew-other-project-");
   const own = gitProject(userDataDir, OWN_PROJECT);
   const other = gitProject(userDataDir, OTHER_PROJECT);
   // The crewmate pushed its work to the other project under a branch of its own.

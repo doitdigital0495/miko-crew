@@ -73,7 +73,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
     ) {
       const sshd = await server();
       const them = otherUser();
-      const record = join(scratchDir("infinitary-download-record-"), "started");
+      const record = join(scratchDir("miko-crew-download-record-"), "started");
       const bundle = standInFirstmate(record, THEIR_UID, {
         joined: "at-login",
         updated: "running",
@@ -584,7 +584,7 @@ process.exit(ran.status ?? 1);
     for (const mode of ["download", "send"] as const) {
       for (const when of ["join", "update"] as const) {
         it(`${mode}: lets silent ${when} work finish after the transfer deadline and says it is starting`, async () => {
-          const dir = scratchDir("infinitary-start-gate-");
+          const dir = scratchDir("miko-crew-start-gate-");
           const gate = { when, ready: join(dir, "ready"), resume: join(dir, "resume") };
           const { at, release, address } = await fixture(0, 120_000, {
             gate,
@@ -623,7 +623,7 @@ process.exit(ran.status ?? 1);
     }
 
     it("a lost update outcome after acknowledgement is uncertain, not an invitation to retry", async () => {
-      const dir = scratchDir("infinitary-uncertain-update-");
+      const dir = scratchDir("miko-crew-uncertain-update-");
       const gate = {
         when: "update" as const,
         ready: join(dir, "ready"),

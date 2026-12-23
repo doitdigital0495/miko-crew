@@ -89,9 +89,9 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     const sshd = await startSshServer({ passwords: true, home: them.home });
     servers.push(sshd);
     sshd.knownHosts("unknown");
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const ssh = sshd.ssh({ key: "refused", password: INVENTED, remote: them.env });
-    const root = scratchDir("infinitary-remote-home-");
+    const root = scratchDir("miko-crew-remote-home-");
     const dir = join(root, "Application Support", "devices");
     const at = await home({ ssh, bundle: standInBundle(record), dir });
     const placedKeys = join(them.home, ".ssh", "authorized_keys");
@@ -161,8 +161,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("says a wrong password the Mac's own SSH typed, and that a Mac taking no password does not, with nothing kept", async () => {
     const takes = await startSshServer({ passwords: true });
     servers.push(takes);
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
-    const root = scratchDir("infinitary-remote-home-");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
+    const root = scratchDir("miko-crew-remote-home-");
     const at = await home({
       ssh: takes.ssh({ key: "refused" }),
       bundle: standInBundle(record),
@@ -201,7 +201,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("types a password only to the Mac whose check line it remembers", async () => {
     const sshd = await startSshServer({ passwords: true });
     servers.push(sshd);
-    const folder = join(scratchDir("infinitary-remote-trust-"), "a folder");
+    const folder = join(scratchDir("miko-crew-remote-trust-"), "a folder");
     mkdirSync(folder);
     const known = join(folder, "known_hosts");
     // A key unlike the Mac's own, under the name SSH looks it up by.

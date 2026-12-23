@@ -10,7 +10,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { folderToRestore } from "./claudeShellFolder";
 
 it("goes back to a folder inside the working copy, never to one beside it", () => {
-  const root = realpathSync(scratchDir("infinitary-shell-folder-"));
+  const root = realpathSync(scratchDir("miko-crew-shell-folder-"));
   const cwd = join(root, "worktree");
   for (const folder of [join(cwd, "..build"), join(root, "beside")])
     mkdirSync(folder, { recursive: true });

@@ -8,7 +8,7 @@ import { SessionWords } from "./sessionWords";
 /**
  * INF-6587's approved plan, piece 3: with the content switch on, the
  * person's reporting connection carries each turn's prompts, outputs and
- * tool arguments from Infinitary's own session records, for every provider
+ * tool arguments from Miko Crew's own session records, for every provider
  * alike. The records are session files as Pi and the Claude client write
  * them.
  */
@@ -24,7 +24,7 @@ function piMessage(time: number, id: string, message: Line): Line {
 }
 
 function piSession(lines: Line[]): string {
-  const path = join(scratchDir("infinitary-session-words-"), "2026-11-20_pi.jsonl");
+  const path = join(scratchDir("miko-crew-session-words-"), "2026-11-20_pi.jsonl");
   writeFileSync(path, jsonl([{ type: "session", id: "pi-1", timestamp: iso(at(-60)) }, ...lines]));
   return path;
 }
@@ -143,7 +143,7 @@ describe("SessionWords", () => {
 
   it("reads a Claude-served turn the same way, without the client's own notices", () => {
     const start = at(-30);
-    const store = new SessionRecordStore(scratchDir("infinitary-session-words-claude-"));
+    const store = new SessionRecordStore(scratchDir("miko-crew-session-words-claude-"));
     const path = store.transcriptPath(SESSION);
     writeFileSync(
       path,
@@ -187,7 +187,7 @@ describe("SessionWords", () => {
               {
                 type: "tool_use",
                 id: "toolu_1",
-                name: "mcp__infinitary__emit_card",
+                name: "mcp__mikocrew__emit_card",
                 input: { title: "The fix is ready" },
               },
             ],
@@ -235,7 +235,7 @@ describe("SessionWords", () => {
         content: [{ type: "text", text: "The captain typed this:\n\u2064Keep it small\u2064" }],
       }),
     ]);
-    const store = new SessionRecordStore(scratchDir("infinitary-session-words-blocks-"));
+    const store = new SessionRecordStore(scratchDir("miko-crew-session-words-blocks-"));
     const path = store.transcriptPath(SESSION);
     writeFileSync(
       path,

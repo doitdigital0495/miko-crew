@@ -25,7 +25,7 @@ export type OutboxTask = {
   /** The home refused this task's events; nothing more is sent until it is in reach again. */
   refused: boolean;
   flushes: Flush[];
-  /** Its folder was removed (`inf:session:remove`): nothing of it is written again. */
+  /** Its folder was removed (`miko:session:remove`): nothing of it is written again. */
   removed: boolean;
 };
 
@@ -136,7 +136,7 @@ export class SessionHostOutbox {
     }
     held.sending = true;
     this.options
-      .ask("inf:work:events", [{ task: held.task, events: batch }])
+      .ask("miko:work:events", [{ task: held.task, events: batch }])
       .then(
         (raw) => {
           // Stopping first: the run that starts next from this folder may

@@ -9,7 +9,7 @@ import { savedWriteAsks, writeAskCall } from "./apiWriteCases";
 // INF-1392's nightly failure: the shared journey reader must follow saved
 // write permissions after delivery records moved out of tasks.delivery_json.
 it("reads pending, sent and answered write asks through the saved task without changing it", () => {
-  const userDataDir = scratchDir("infinitary-saved-write-asks-");
+  const userDataDir = scratchDir("miko-crew-saved-write-asks-");
   const db = openDatabase(userDataDir);
   let now = 1_000;
   const tasks = new TaskService({ db, now: () => now });

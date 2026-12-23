@@ -1057,7 +1057,7 @@
     const focused = document.activeElement;
     if (!focused || focused === document.body || !document.hasFocus()) return null;
     const tag = focused.tagName;
-    const key = focused.getAttribute("data-inf-task");
+    const key = focused.getAttribute("data-miko-task");
     const text = focused.textContent;
     const scenario = focused
       .closest("[data-validation-scenario]")
@@ -1075,7 +1075,7 @@
             ? node
                 .closest("[data-record-source-details]")
                 ?.getAttribute("data-record-source-details") === source
-            : node.getAttribute("data-inf-task") === key && node.textContent === text,
+            : node.getAttribute("data-miko-task") === key && node.textContent === text,
       );
     return { controls, turn: controls().indexOf(focused) };
   }
@@ -1186,9 +1186,9 @@
           } else if (proof.media && proof.picture) {
             // The shared bridge opens recordings in the host's viewer, never
             // the opaque frame, where Chromium refuses their served URL.
-            figure.setAttribute("data-inf-demo", proof.media);
+            figure.setAttribute("data-miko-demo", proof.media);
             if (proof.durationMs)
-              figure.setAttribute("data-inf-demo-duration", String(proof.durationMs));
+              figure.setAttribute("data-miko-demo-duration", String(proof.durationMs));
             const image = document.createElement("img");
             image.src = proof.picture;
             image.alt = proof.description;

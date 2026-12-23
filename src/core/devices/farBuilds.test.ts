@@ -6,7 +6,7 @@ import { buildDownloadUrl, buildUpdateTarget } from "../update/updateChannels";
 import { FarBuilds } from "./farBuilds";
 import { PublishedBuilds } from "./publishedBuilds";
 
-// The review of the package install order: a computer that runs Infinitary
+// The review of the package install order: a computer that runs Miko Crew
 // from a system package other than the deb, such as an rpm, is shown the
 // line for its own package, from where this version publishes it.
 const version = "0.6.0";
@@ -26,7 +26,7 @@ function farBuilds() {
   const requests: string[] = [];
   const published = new PublishedBuilds({
     version,
-    dir: join(scratchDir("infinitary-far-package-"), "builds"),
+    dir: join(scratchDir("miko-crew-far-package-"), "builds"),
     buildsUrl: BUILDS_URL,
     fetchImpl: async (input) => {
       const url = String(input);

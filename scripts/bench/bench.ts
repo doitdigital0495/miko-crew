@@ -1,5 +1,5 @@
 /**
- * Infinitary benchmark tooling, step S0: the DeepSWE task pool on Apple
+ * Miko Crew benchmark tooling, step S0: the DeepSWE task pool on Apple
  * container, the verifier runner, the bridge and the mirror script. See
  * scripts/bench/README.md for the interface the driver (S1) consumes.
  *

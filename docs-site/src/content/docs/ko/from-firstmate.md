@@ -11,10 +11,10 @@ source:
   "#turning-the-runbook-off":
     "d002a2c2bec3efe5"
 title: kunchenguid/firstmate에서 옮겨 오기
-description: kunchenguid/firstmate 폴더를 건드리지 않고 프로젝트, 대기 중인 작업, 상시 지침, 비밀 정보 파일을 Infinitary로 옮깁니다.
+description: kunchenguid/firstmate 폴더를 건드리지 않고 프로젝트, 대기 중인 작업, 상시 지침, 비밀 정보 파일을 Miko Crew로 옮깁니다.
 ---
 
-터미널에서 [kunchenguid/firstmate](https://github.com/kunchenguid/firstmate)로 프로젝트를 운영해 왔다면, Infinitary는 두 번의 선택으로 설정을 옮겨 올 수 있어요.
+터미널에서 [kunchenguid/firstmate](https://github.com/kunchenguid/firstmate)로 프로젝트를 운영해 왔다면, Miko Crew는 두 번의 선택으로 설정을 옮겨 올 수 있어요.
 `kunchenguid/firstmate` 폴더는 절대 변경되지 않으므로 옮기는 동안에도, 끝난 뒤에도 그대로 계속 동작해요.
 
 ## 옮기는 과정 {#how-a-move-works}
@@ -22,7 +22,7 @@ description: kunchenguid/firstmate 폴더를 건드리지 않고 프로젝트, �
 1. 첫 실행 시작 문구 아래의 **내 프로젝트 옮겨 오기**를 누르거나, 설정 → **프로젝트**에서 **kunchenguid/firstmate 설정 옮겨 오기**(또는 같은 이름의 명령)를 실행하거나, 일등항해사에게 직접 요청하며 `kunchenguid/firstmate` 폴더 경로를 알려 주세요.
    일등항해사의 컴퓨터에서는 버튼과 명령이 폴더 선택 창을 열고 선택한 폴더 경로가 담긴 요청을 보내지 않고 메시지 상자에 초안으로 넣어요.
 2. 선원이 해당 폴더와 로컬 세컨드메이트 홈을 파일 하나도 바꾸지 않고 읽은 뒤, 찾은 프로젝트를 보고해요.
-3. 일등항해사가 Infinitary의 프로젝트 설정 카드에 그 프로젝트들을 제안해요.
+3. 일등항해사가 Miko Crew의 프로젝트 설정 카드에 그 프로젝트들을 제안해요.
    추가할 프로젝트를 고르고 확인하기 전에 각 프로젝트 설정을 조정할 수 있어요.
 4. 프로젝트가 추가되면 선원이 나머지를 카드 한 장에 모아 보여 줘요. 프로젝트별 대기 작업, 상시 지침으로 다듬은 선호 설정, 경로만 표시한 비밀 정보 파일, 진행 중인 작업이에요.
 5. **Bring these over**를 선택하면 고른 작업이 예정 작업으로 등록되고, 고른 지침이 저장되며, 선택한 파일마다 비밀 정보 옮겨 오기 작업이 시작돼요.
@@ -42,9 +42,9 @@ description: kunchenguid/firstmate 폴더를 건드리지 않고 프로젝트, �
 ## 그대로 남는 것 {#what-stays-behind}
 
 - **진행 중인 작업**: 두 시스템이 같은 브랜치나 풀 리퀘스트를 동시에 다루지 않도록 `kunchenguid/firstmate`에서 실행 중인 작업은 기본적으로 그대로 둬요.
-  브랜치가 빠짐없이 푸시된 상태라면 해당 에이전트를 직접 멈추고 Infinitary가 이어받도록 선택할 수도 있어요.
+  브랜치가 빠짐없이 푸시된 상태라면 해당 에이전트를 직접 멈추고 Miko Crew가 이어받도록 선택할 수도 있어요.
 - **기록과 보고서**: 끝난 작업, 보관함, 지난 보고서는 `kunchenguid/firstmate` 폴더에 그대로 남아요.
-- **대응 항목이 없는 도구**: 감시기, 세션 백엔드, 워크트리 풀, 자리 비움 모드는 Infinitary 자체 감독, 작업 사본, 동반 앱으로 대체돼요.
+- **대응 항목이 없는 도구**: 감시기, 세션 백엔드, 워크트리 풀, 자리 비움 모드는 Miko Crew 자체 감독, 작업 사본, 동반 앱으로 대체돼요.
 - **다른 컴퓨터의 홈**: SSH로만 닿는 원격 세컨드메이트 홈은 읽지 않고 이름만 알려 줘요. 함께 옮기려면 [다른 컴퓨터](/ko/your-other-computers/)에 그 컴퓨터를 추가하세요.
 
 진행 중이던 작업이 마무리된 뒤 `kunchenguid/firstmate`를 종료하거나 폴더를 삭제하는 일은 언제나 직접 진행해요.

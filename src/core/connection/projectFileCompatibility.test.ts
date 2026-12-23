@@ -55,8 +55,8 @@ const olderRepo = z.looseObject({
 function setup() {
   return home({
     dispatch: (async (channel) => {
-      if (channel === "inf:repos:list") return [harbour];
-      if (channel === "inf:repos:configure") return harbour;
+      if (channel === "miko:repos:list") return [harbour];
+      if (channel === "miko:repos:configure") return harbour;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -67,7 +67,7 @@ it("hands a view without the change a repository it reads, and one with it the w
   const older = await connectClient(grant, { changes: [] });
   const current = await connectClient(grant, { changes: ["project-file-working-branch"] });
   expect(olderRepo.safeParse(harbour).success).toBe(false);
-  const [listed] = (await older.invoke("inf:repos:list", [])) as unknown[];
+  const [listed] = (await older.invoke("miko:repos:list", [])) as unknown[];
   expect(olderRepo.safeParse(listed).success).toBe(true);
   // The branch in effect stays, so the older view's own field shows staging.
   expect(listed).toMatchObject({
@@ -76,9 +76,9 @@ it("hands a view without the change a repository it reads, and one with it the w
   });
   // The waiting change moves the branch, which that view could not show before its Apply.
   expect((listed as RepoView).fileSettings?.pending).toBeUndefined();
-  const configured = await older.invoke("inf:repos:configure", ["repo-harbour", {}]);
+  const configured = await older.invoke("miko:repos:configure", ["repo-harbour", {}]);
   expect(olderRepo.safeParse(configured).success).toBe(true);
-  expect(await current.invoke("inf:repos:list", [])).toEqual([harbour]);
+  expect(await current.invoke("miko:repos:list", [])).toEqual([harbour]);
   await older.close();
   await current.close();
 });
@@ -109,7 +109,7 @@ const olderLines = z.looseObject({
 });
 
 it("reads a revision that sets every key, and hands a home without the change the lines it reads", () => {
-  const answer = workOrders["inf:working-copy:revision"].response;
+  const answer = workOrders["miko:working-copy:revision"].response;
   const kept = revisionFor(revision, ["project-file-working-branch"]);
   expect(kept).toEqual(revision);
   expect(answer.safeParse({ ...revision, changedFiles: revision.changedFiles }).success).toBe(true);

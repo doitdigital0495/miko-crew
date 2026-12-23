@@ -253,7 +253,7 @@ export class StandingDirections {
 
   /**
    * One change to a standing direction, the app action catalog's `direction`
-   * line (`inf:knowledge:direction:set`): the captain's window and the first
+   * line (`miko:knowledge:direction:set`): the captain's window and the first
    * mate's app_change ask it alike, through the dispatcher's one path, which
    * checks who may and writes the feed line (INF-638, the captain: "why not
    * just give first mate a tool to freely read and write standing

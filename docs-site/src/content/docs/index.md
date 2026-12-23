@@ -1,9 +1,9 @@
 ---
-title: What Infinitary is
-description: Infinitary is your own AI studio, a desktop app where one first mate and a crew of AI crewmates do the work on your own computer.
+title: What Miko Crew is
+description: Miko Crew is your own AI studio, a desktop app where one first mate and a crew of AI crewmates do the work on your own computer.
 ---
 
-Infinitary is your own AI studio.
+Miko Crew is your own AI studio.
 It is a desktop app for macOS, Linux and Windows.
 You talk to one first mate, and a crew of AI crewmates does the work.
 
@@ -20,20 +20,20 @@ Your crew brings back just what you need to know, so the call is yours.
 
 ## Your own
 
-Infinitary runs on your computer, through the AI subscriptions you already have.
+Miko Crew runs on your computer, through the AI subscriptions you already have.
 
 - **Your computer.**
   The first mate, the crew and your projects live on your computer.
   Work happens in working copies of your own projects.
 - **Your subscriptions.**
-  Infinitary works through the subscriptions you already have.
+  Miko Crew works through the subscriptions you already have.
   No credits and no metering: your provider's bill is your model bill.
 - **Your record.**
   Every task leaves a record: what you asked, what changed, the evidence and what you decided.
 
 ## Next
 
-- [Install Infinitary](/install/)
+- [Install Miko Crew](/install/)
 - [First launch](/first-launch/)
 - [Your first task](/your-first-task/)
 - [What you can ask for](/what-you-can-ask-for/)

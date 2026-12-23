@@ -6,7 +6,7 @@ import { z } from "zod";
 import type { RunStatus } from "./runStatus";
 
 /**
- * When Infinitary started by a command stops under the window opened
+ * When Miko Crew started by a command stops under the window opened
  * beside it (docs/run.md, "When the command stops"; the captain's answer
  * on INF-3660's plan, restart=wait-for-entry: "Wait for the start entry
  * when one is in place, then offer it; offer it at once when none will

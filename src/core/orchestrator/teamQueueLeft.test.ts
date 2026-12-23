@@ -24,7 +24,7 @@ const FILES = [
 
 function home() {
   const db = freshDatabase();
-  const repos = new RepoRegistry(db, join(scratchDir("infinitary-team-queue-left-"), "fleet"));
+  const repos = new RepoRegistry(db, join(scratchDir("miko-crew-team-queue-left-"), "fleet"));
   seedProject(db, {
     id: METER,
     name: "meter",

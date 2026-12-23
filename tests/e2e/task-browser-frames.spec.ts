@@ -61,7 +61,7 @@ test("a crewmate fills a form in a frame from another site, and a passkey reques
 }, info) => {
   void browserName;
   test.setTimeout(120_000);
-  const dir = scratchDir("infinitary-browser-frames-");
+  const dir = scratchDir("miko-crew-browser-frames-");
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };

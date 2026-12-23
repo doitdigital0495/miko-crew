@@ -336,12 +336,12 @@ export async function phoneAppearanceCommand(
   if ("refusal" in checked) throw new Error(checked.refusal);
   // Own themes are the one list the first mate's computer keeps, saved and removed as the first mate and Settings do.
   if (command === "POST own-theme-save")
-    return core.dispatch("inf:settings:own-list:set", [{ themes: [checked.theme] }]);
+    return core.dispatch("miko:settings:own-list:set", [{ themes: [checked.theme] }]);
   if (command === "POST own-theme-remove")
-    return core.dispatch("inf:settings:own-list:remove", [{ kind: "theme", id: checked.theme.id }]);
+    return core.dispatch("miko:settings:own-list:remove", [{ kind: "theme", id: checked.theme.id }]);
   if (command !== "POST panel-music-on") return next.command(command);
-  const look = await core.dispatch("inf:settings:appearance:get", []);
-  return core.dispatch("inf:settings:appearance:set", [{ ...look, ambientMusic: true }]);
+  const look = await core.dispatch("miko:settings:appearance:get", []);
+  return core.dispatch("miko:settings:appearance:set", [{ ...look, ambientMusic: true }]);
 }
 
 /** What is left of the first account's session window once the computer reads its allowance again. */
@@ -353,7 +353,7 @@ export const PHONE_SETTINGS_SESSION_LATER = 41;
  */
 export async function readPhoneAllowanceAgain(core: Core, root: string): Promise<void> {
   seedAllowance(allowanceDir(root), Date.now(), PHONE_SETTINGS_SESSION_LATER);
-  await core.dispatch("inf:quota:refresh", []);
+  await core.dispatch("miko:quota:refresh", []);
 }
 
 /** The prompt of the one automation that has run, with the detail the computer fills in as it runs. */
@@ -370,10 +370,10 @@ export const PHONE_SETTINGS_REMINDER =
 function firstmateTook(core: Core, ruleId: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const stop = core.events.subscribe((channel, payload) => {
-      if (channel !== "inf:event") return;
+      if (channel !== "miko:event") return;
       const event = payload as FmEvent;
       if (event.type !== "firstmate_state" || event.busy) return;
-      core.dispatch("inf:automation:history", [ruleId]).then(([run]) => {
+      core.dispatch("miko:automation:history", [ruleId]).then(([run]) => {
         if (run?.delivery === "waiting") return;
         stop();
         resolve();
@@ -392,7 +392,7 @@ function firstmateTook(core: Core, ruleId: string): Promise<void> {
 export async function seedPhoneAutomations(core: Core): Promise<Record<string, string>> {
   // A rule names its project as the tasks do, by the project's own id.
   const website = repoProjectId(PHONE_SETTINGS_PROJECTS.website);
-  const save = (rule: AutomationSave) => core.dispatch("inf:automation:save", [rule]);
+  const save = (rule: AutomationSave) => core.dispatch("miko:automation:save", [rule]);
   const morning = await save({
     name: "Morning summary",
     spec: { kind: "daily", hour: 8, minute: 0, timeZone: "America/Los_Angeles" },
@@ -407,7 +407,7 @@ export async function seedPhoneAutomations(core: Core): Promise<Record<string, s
     projectId: website,
     enable: true,
   });
-  await core.dispatch("inf:automation:state", [weekly.id, "pause"]);
+  await core.dispatch("miko:automation:state", [weekly.id, "pause"]);
   const draft = await save({
     name: "Friday wrap-up",
     spec: { kind: "weekly", days: [5], hour: 16, minute: 0, timeZone: "America/Los_Angeles" },
@@ -428,9 +428,9 @@ export async function seedPhoneAutomations(core: Core): Promise<Record<string, s
 
 /** What the computer holds now, for a journey to compare with what the phone asked it to change. */
 export async function phoneSettingsState(core: Core, rules: Record<string, string>) {
-  const list = await core.dispatch("inf:automation:list", []);
-  const repos = await core.dispatch("inf:repos:list", []);
-  const books = await core.dispatch("inf:settings:runbooks:get", []);
+  const list = await core.dispatch("miko:automation:list", []);
+  const repos = await core.dispatch("miko:repos:list", []);
+  const books = await core.dispatch("miko:settings:runbooks:get", []);
   return {
     rules: Object.fromEntries(
       Object.entries(rules).map(([name, id]) => [

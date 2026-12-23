@@ -1596,13 +1596,13 @@ describe.skipIf(!chrome)("the audit stream through Google Chrome", () => {
       await until(() => existsSync(file) || undefined);
       const sha256 = createHash("sha256").update("a receipt").digest("hex");
       const read = () =>
-        records(org.arrived).filter((r) => String(r.name).startsWith("infinitary.browser."));
+        records(org.arrived).filter((r) => String(r.name).startsWith("mikocrew.browser."));
       await until(async () => {
         await telemetry.flush();
         return read().some((r) => r["file.hash.sha256"] === sha256) || undefined;
       });
       const pages = read()
-        .filter((r) => r.name === "infinitary.browser.page")
+        .filter((r) => r.name === "mikocrew.browser.page")
         .map((r) => [r["url.full"], r["browser.outcome"]]);
       expect(pages).toEqual([
         [local("/audit"), "opened"],
@@ -1614,7 +1614,7 @@ describe.skipIf(!chrome)("the audit stream through Google Chrome", () => {
       ]);
       expect(
         read()
-          .filter((r) => r.name === "infinitary.browser.download")
+          .filter((r) => r.name === "mikocrew.browser.download")
           .map((r) => [r["download.phase"], r["file.name"], r["file.hash.sha256"]]),
       ).toEqual([
         ["start", "receipt.txt", undefined],

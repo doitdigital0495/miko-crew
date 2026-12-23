@@ -27,7 +27,7 @@ import { mediaResponse, requestedRange } from "./mediaResponse";
  * panel page's Show on a file its server kept, opens one view - a host of its
  * own under the frame scheme, `app-frame://view-<id>/` - and Close forgets it.
  * Every byte comes through the core a piece at a time, as a Save reads it -
- * `inf:cards:file` for a card's file, `inf:plugins:kept-file` for a panel's -
+ * `miko:cards:file` for a card's file, `miko:plugins:kept-file` for a panel's -
  * whether the kept copy is on this computer or another; nothing here reads a
  * path.
  *
@@ -37,14 +37,14 @@ import { mediaResponse, requestedRange } from "./mediaResponse";
  * why, and a panel's file opens nothing: its page's `files.show` answers false.
  */
 
-/** Reads one piece of a card's file, as `inf:cards:file` answers it. */
+/** Reads one piece of a card's file, as `miko:cards:file` answers it. */
 export type ReadCardFilePiece = (
   cardId: string,
   fileId: string,
   offset: number,
 ) => Promise<CardFilePiece>;
 
-/** Reads one piece of a file a panel kept, as `inf:plugins:kept-file` answers it. */
+/** Reads one piece of a file a panel kept, as `miko:plugins:kept-file` answers it. */
 export type ReadKeptFilePiece = (
   panelId: string,
   fileId: string,
@@ -96,7 +96,7 @@ export function buildFileViewerDocument(
     `<meta http-equiv="Content-Security-Policy" content="${csp.replaceAll('"', "&quot;")}">`,
     '<meta charset="utf-8">',
     `<script type="importmap">${importMap}</script>`,
-    `<script type="application/json" id="inf-view-config">${config}</script>`,
+    `<script type="application/json" id="miko-view-config">${config}</script>`,
     `<script type="module" src="${frameLibUrl(FILE_VIEWER_ENTRY)}" integrity="${entry}"></script>`,
     "</head>",
     "<body></body>",
@@ -112,17 +112,17 @@ export function buildFileViewerDocument(
 export function windowFileViews(
   core: {
     dispatch(
-      channel: "inf:cards:file" | "inf:plugins:kept-file",
+      channel: "miko:cards:file" | "miko:plugins:kept-file",
       args: [string, string, number],
     ): Promise<CardFilePiece>;
   },
   pins: FrameLibPins | undefined,
 ): FileViews {
   return new FileViews(
-    (cardId, fileId, offset) => core.dispatch("inf:cards:file", [cardId, fileId, offset]),
+    (cardId, fileId, offset) => core.dispatch("miko:cards:file", [cardId, fileId, offset]),
     () => pins,
     undefined,
-    (panelId, fileId, offset) => core.dispatch("inf:plugins:kept-file", [panelId, fileId, offset]),
+    (panelId, fileId, offset) => core.dispatch("miko:plugins:kept-file", [panelId, fileId, offset]),
   );
 }
 

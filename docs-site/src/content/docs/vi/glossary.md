@@ -139,10 +139,10 @@ source:
   "#working-copy":
     "bea8f1f732cf43c1"
 title: Thuật ngữ
-description: Những từ Infinitary dùng với nghĩa riêng của nó, mỗi từ được giải thích trong một hai câu, kèm liên kết tới trang giải thích đầy đủ.
+description: Những từ Miko Crew dùng với nghĩa riêng của nó, mỗi từ được giải thích trong một hai câu, kèm liên kết tới trang giải thích đầy đủ.
 ---
 
-Đây là những từ Infinitary dùng với nghĩa riêng của nó, theo thứ tự chữ cái của tên tiếng Anh.
+Đây là những từ Miko Crew dùng với nghĩa riêng của nó, theo thứ tự chữ cái của tên tiếng Anh.
 Mỗi từ liên kết tới trang giải thích đầy đủ về nó.
 
 ## A {#a}
@@ -205,7 +205,7 @@ Xem [Tác vụ đầu tiên của bạn](/vi/your-first-task/#5-merge-it).
 
 ### Tìm kiếm lệnh {#command-search}
 
-Một ô tìm kiếm tìm được mọi lệnh trong Infinitary và hiển thị phím tắt của lệnh.
+Một ô tìm kiếm tìm được mọi lệnh trong Miko Crew và hiển thị phím tắt của lệnh.
 Nhấn ⌘K trên Mac, hoặc Ctrl+K trên Linux và Windows.
 Xem [Bàn phím](/vi/keyboard/#command-search).
 
@@ -218,12 +218,12 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/#a-computer-tha
 ### Máy tính nơi thuyền phó hoạt động {#computer-where-your-first-mate-lives}
 
 Máy tính duy nhất giữ thuyền phó của bạn, cùng các tác vụ, thẻ và cuộc trò chuyện của nó.
-Các máy tính khác và điện thoại của bạn liên lạc với thuyền phó ở đó, nên máy này cần luôn thức với Infinitary đang mở.
+Các máy tính khác và điện thoại của bạn liên lạc với thuyền phó ở đó, nên máy này cần luôn thức với Miko Crew đang mở.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/#the-computer-where-your-first-mate-lives).
 
 ### Đang điều khiển {#controlling}
 
-Việc một máy tính khác bạn đã thêm làm khi Infinitary đang mở ở đó: nó hiển thị thuyền phó của bạn từ máy tính nơi thuyền phó hoạt động.
+Việc một máy tính khác bạn đã thêm làm khi Miko Crew đang mở ở đó: nó hiển thị thuyền phó của bạn từ máy tính nơi thuyền phó hoạt động.
 Phía trên cửa sổ của máy đó hiện tên máy tính kia sau một chấm; đặt con trỏ lên chấm, hoặc di chuyển tới nó bằng Tab, để đọc “Đang điều khiển” kèm tên đó.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/#control-your-first-mate-from-another-computer).
 
@@ -262,7 +262,7 @@ Xem [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-compu
 
 ### Thuyền phó {#first-mate}
 
-Người bạn trò chuyện trong Infinitary, được vẽ ở giữa cửa sổ.
+Người bạn trò chuyện trong Miko Crew, được vẽ ở giữa cửa sổ.
 Thuyền phó trả lời bạn, biến công việc thành tác vụ, giao mỗi tác vụ cho một thủy thủ và mang thẻ đến cho bạn, và không bao giờ tự sửa tệp của bạn.
 Xem [Thuyền phó](/vi/the-first-mate/).
 
@@ -326,7 +326,7 @@ Xem [Thẻ và quyết định](/vi/cards-and-decisions/#notes-and-decisions).
 
 ### Ngoài tầm với {#out-of-reach}
 
-Nói về một máy tính hoặc điện thoại mà Infinitary hiện không liên lạc được, chẳng hạn một máy đang ngủ, một máy đã đóng Infinitary, hoặc một máy ở mạng khác.
+Nói về một máy tính hoặc điện thoại mà Miko Crew hiện không liên lạc được, chẳng hạn một máy đang ngủ, một máy đã đóng Miko Crew, hoặc một máy ở mạng khác.
 Công việc cần đến máy đó sẽ chờ cho đến khi máy quay lại.
 Xem [Khắc phục sự cố](/vi/troubleshooting/#another-computer-is-out-of-reach).
 
@@ -410,7 +410,7 @@ Xem [Quy trình](/vi/runbooks/).
 ### Bí mật {#secret}
 
 Một mật khẩu hoặc khóa mà thủy thủ đoàn dùng theo tên của nó, chỉ sau khi bạn cho phép việc dùng đó.
-Infinitary không bao giờ hiển thị lại giá trị, và cả thuyền phó lẫn thủy thủ đoàn đều không nhận được nó.
+Miko Crew không bao giờ hiển thị lại giá trị, và cả thuyền phó lẫn thủy thủ đoàn đều không nhận được nó.
 Xem [Bí mật](/vi/secrets/).
 
 ### Trang đã đăng nhập {#signed-in-sites}

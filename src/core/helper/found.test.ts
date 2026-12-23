@@ -22,7 +22,7 @@ function program(path: string): void {
 
 /** An installed app whose own git is a stand-in: its tree's program and the folder a shell finds it through. */
 function packagedApp(): BundledGitApp {
-  const resourcesDir = scratchDir("infinitary-found-app-");
+  const resourcesDir = scratchDir("miko-crew-found-app-");
   const { dir, shimDir } = bundledGitLocation({ packaged: true, appDir: "", resourcesDir });
   program(join(dir, "bin", "git"));
   program(join(shimDir, "git"));
@@ -39,15 +39,15 @@ describe("git, as a computer that runs work finds it", () => {
   // INF-4650: a Windows PC's task waited on "a required program was missing"
   // with Git for Windows installed, since only a file named git counted.
   it("is git.exe in Git for Windows' cmd folder on a Windows search path", async () => {
-    const system32 = scratchDir("infinitary-found-system32-");
-    const gitCmd = join(scratchDir("infinitary-found-git-for-windows-"), "cmd");
+    const system32 = scratchDir("miko-crew-found-system32-");
+    const gitCmd = join(scratchDir("miko-crew-found-git-for-windows-"), "cmd");
     program(join(gitCmd, "git.exe"));
     const pathext = ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC";
     expect(await gitFound({ PATH: system32, PATHEXT: pathext }, "win32")).toBe(false);
     expect(await gitFound({ PATH: `${system32};${gitCmd}`, PATHEXT: pathext }, "win32")).toBe(true);
   });
   it("is the app's own when its copy carries one, though the search path holds no git", async () => {
-    const noGit = scratchDir("infinitary-found-path-");
+    const noGit = scratchDir("miko-crew-found-path-");
     expect(await gitFound({ PATH: noGit })).toBe(false);
     adoptBundledGit(packagedApp(), {});
     expect(await gitFound({ PATH: noGit })).toBe(true);
@@ -55,12 +55,12 @@ describe("git, as a computer that runs work finds it", () => {
 
   it("is the git on the search path when its copy carries none", async () => {
     adoptBundledGit(
-      { packaged: false, appDir: scratchDir("infinitary-found-checkout-"), resourcesDir: "" },
+      { packaged: false, appDir: scratchDir("miko-crew-found-checkout-"), resourcesDir: "" },
       {},
     );
-    const noGit = scratchDir("infinitary-found-path-");
+    const noGit = scratchDir("miko-crew-found-path-");
     expect(await gitFound({ PATH: noGit })).toBe(false);
-    const withGit = scratchDir("infinitary-found-git-");
+    const withGit = scratchDir("miko-crew-found-git-");
     program(join(withGit, "git"));
     expect(await gitFound({ PATH: [noGit, withGit].join(delimiter) })).toBe(true);
   });

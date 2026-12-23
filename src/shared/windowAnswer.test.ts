@@ -26,18 +26,18 @@ describe("a window's answer to the first mate", () => {
   };
 
   it("answers its own ask with the result, or with why it could not, and leaves another window's alone", async () => {
-    expect(WINDOW_ASK_LIVE).toBe("inf:view:ask");
+    expect(WINDOW_ASK_LIVE).toBe("miko:view:ask");
     expect(
-      await answering(ask("studio", "inf:settings:layout:get"), async () => ({ morePick: null })),
+      await answering(ask("studio", "miko:settings:layout:get"), async () => ({ morePick: null })),
     ).toEqual([["ask-1", { ok: true, result: { morePick: null } }]]);
     expect(
-      await answering(ask("studio", "inf:update:check"), async () => {
+      await answering(ask("studio", "miko:update:check"), async () => {
         throw new Error("Updates are off on this Mac.");
       }),
     ).toEqual([["ask-1", { ok: false, message: "Updates are off on this Mac." }]]);
     let ran = false;
     expect(
-      await answering(ask("laptop", "inf:settings:layout:get"), async () => {
+      await answering(ask("laptop", "miko:settings:layout:get"), async () => {
         ran = true;
       }),
     ).toEqual([]);
@@ -48,7 +48,7 @@ describe("a window's answer to the first mate", () => {
     let own = start;
     const applied: unknown[] = [];
     const answer = async (channel: string, args: readonly unknown[]) => {
-      if (channel === "inf:settings:appearance:get") return own;
+      if (channel === "miko:settings:appearance:get") return own;
       applied.push(args[0]);
       own = args[0] as Record<string, unknown>;
       return own;
@@ -62,7 +62,7 @@ describe("a window's answer to the first mate", () => {
     const { answer, applied } = ownSettings(start);
     const sent = await answering(
       {
-        ...ask("studio", "inf:settings:appearance:set", [{ theme: "dark", usageUnit: "usd" }]),
+        ...ask("studio", "miko:settings:appearance:set", [{ theme: "dark", usageUnit: "usd" }]),
         changes: [{ field: "usageUnit", was: "tokens" }],
       },
       answer,
@@ -78,7 +78,7 @@ describe("a window's answer to the first mate", () => {
     const { answer, applied } = ownSettings({ ambientMusic: false, ambientVolume: 70 });
     const sent = await answering(
       {
-        ...ask("studio", "inf:settings:appearance:set", [
+        ...ask("studio", "miko:settings:appearance:set", [
           { ambientMusic: true, ambientVolume: 40 },
         ]),
         changes: [
@@ -103,14 +103,14 @@ describe("a window's answer to the first mate", () => {
         return { on, pressed: {} };
       },
     };
-    expect(answerKeyReminders(reminders, "inf:keyboard:reminders:set", [false])).toMatchObject({
+    expect(answerKeyReminders(reminders, "miko:keyboard:reminders:set", [false])).toMatchObject({
       on: false,
     });
-    expect(answerKeyReminders(reminders, "inf:keyboard:reminders", [])).toMatchObject({
+    expect(answerKeyReminders(reminders, "miko:keyboard:reminders", [])).toMatchObject({
       on: false,
     });
-    expect(() => answerKeyReminders(null, "inf:keyboard:reminders", [])).toThrow("no key reminder");
-    expect(() => answerKeyReminders(reminders, "inf:keyboard:reminders:set", ["off"])).toThrow(
+    expect(() => answerKeyReminders(null, "miko:keyboard:reminders", [])).toThrow("no key reminder");
+    expect(() => answerKeyReminders(reminders, "miko:keyboard:reminders:set", ["off"])).toThrow(
       "malformed request",
     );
     expect(on).toBe(false);

@@ -140,7 +140,7 @@ function claudeLaunch(
 }
 
 test("a catalog read that never answers holds nothing up: the shipped list serves", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir);
   const listing = join(userDataDir, "claude-listing.json");
   writeClaudeModelListing(listing, CLAUDE_CURRENT);
@@ -174,7 +174,7 @@ test("a Claude account read at runtime: the newest generations, a kept model tha
   // it left in the account's catalog and slots. Each launch keeps the minute
   // it had as a test of its own.
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   const listing = join(userDataDir, "claude-listing.json");
   seedClaudeAccount(userDataDir);
 
@@ -287,7 +287,7 @@ test("a Claude account read at runtime: the newest generations, a kept model tha
 });
 
 test("an older successful catalog cannot remove the runnable Haiku low starter", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir, false);
   const listing = join(userDataDir, "claude-listing.json");
   writeClaudeModelListing(
@@ -319,7 +319,7 @@ test("an older successful catalog cannot remove the runnable Haiku low starter",
 // again once its last read is ten periods old, and no read runs a turn.
 test("opening Settings reads a list again: a model the account gained since shows in Add model", async () => {
   test.setTimeout(2 * 60_000);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir);
   const listing = join(userDataDir, "claude-listing.json");
   const reads = join(userDataDir, "claude-list-reads.log");
@@ -374,7 +374,7 @@ test("opening Settings reads a list again: a model the account gained since show
 // search, and no read runs a turn.
 test("Check for new models reads an account's list now, from its row's menu or command search", async () => {
   test.setTimeout(2 * 60_000);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir);
   const listing = join(userDataDir, "claude-listing.json");
   const reads = join(userDataDir, "claude-list-reads.log");

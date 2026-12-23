@@ -34,7 +34,7 @@ test("the organization's rules keep the crew's built-in browser from blocked pag
 }, info) => {
   void browserName;
   test.setTimeout(120_000);
-  const dir = scratchDir("infinitary-browser-rules-");
+  const dir = scratchDir("miko-crew-browser-rules-");
   const evidence = join(dir, "evidence");
   const policyDir = join(dir, "policy");
   mkdirSync(join(policyDir, "managed-policy.d"), { recursive: true });

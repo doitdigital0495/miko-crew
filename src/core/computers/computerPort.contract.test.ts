@@ -350,8 +350,8 @@ async function remoteWorld(prefix: string) {
     tell: async (channel, args) => {
       if (!inReach || !signIns) throw new DeviceOutOfReachError();
       const [said] = args as [never];
-      if (channel === "inf:work:sign-ins") return signIns.changed(MINI.id, said);
-      if (channel === "inf:work:sign-in") return signIns.step(MINI.id, said);
+      if (channel === "miko:work:sign-ins") return signIns.changed(MINI.id, said);
+      if (channel === "miko:work:sign-in") return signIns.step(MINI.id, said);
       return { ok: true };
     },
     log: () => {},
@@ -373,7 +373,7 @@ async function remoteWorld(prefix: string) {
   });
   const there = signIns;
   // That computer's own policy owner, saying what it reads to the home's
-  // record of it as the helper does over inf:work:policy.
+  // record of it as the helper does over miko:work:policy.
   const policyFolder = scratchDir("infinitary-computer-port-policy-there-");
   const ownPolicy = await createManagedPolicy({ standIns: { policyDir: policyFolder } });
   const policies = new SaidPolicies();

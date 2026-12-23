@@ -71,7 +71,7 @@ async function gapsRecorded() {
   seedProject(h.db, {
     id: "remote",
     name: "remote",
-    path: scratchDir("infinitary-remote-"),
+    path: scratchDir("miko-crew-remote-"),
     origin: "https://github.com/octo/remote.git",
     delivery: "direct-pr",
   });

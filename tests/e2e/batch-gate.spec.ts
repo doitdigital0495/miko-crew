@@ -25,7 +25,7 @@ const BLOCKER = "The map needs a review before publication.";
 const CHECKS = "The pull request checks are still running.";
 
 function fixture(): string {
-  const userDataDir = scratchDir("infinitary-wait-reason-");
+  const userDataDir = scratchDir("miko-crew-wait-reason-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const cards = new CardStore(db);

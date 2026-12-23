@@ -359,7 +359,7 @@ export function planPartsStrip(
     ? // i18n-exempt: element attributes; the words inside come from the catalog
       `${saidMark(said("planPartsCareful"), "span", `id="${CAREFUL_PROMPT_ID}" hidden`)}<div role="group" aria-labelledby="${CAREFUL_PROMPT_ID}">${drawn}</div>`
     : drawn;
-  return `<section class="inf-plan-parts" data-inf-plan-parts>${saidMark(said("planPartsLead"), "div", 'class="inf-plan-parts-k"')}${shown}</section>`;
+  return `<section class="miko-plan-parts" data-miko-plan-parts>${saidMark(said("planPartsLead"), "div", 'class="miko-plan-parts-k"')}${shown}</section>`;
 }
 
 /**
@@ -436,40 +436,40 @@ function chart(unsorted: ChartRow[]): string {
           ? pct(wait.at)
           : `max(calc(${pct(source.start)} + 2px), calc(${pct(wait.at)} + ${px}px))`;
       const v = (end: string) =>
-        `<i class="inf-gantt-v${end}" style="inset-inline-start: ${lane}"></i>`;
-      tracks[from]?.push(v(" inf-gantt-from"));
+        `<i class="miko-gantt-v${end}" style="inset-inline-start: ${lane}"></i>`;
+      tracks[from]?.push(v(" miko-gantt-from"));
       for (let between = from + 1; between < to; between++) tracks[between]?.push(v(""));
-      tracks[to]?.push(v(" inf-gantt-to"));
+      tracks[to]?.push(v(" miko-gantt-to"));
       // The lane is never past the bar it starts, so this runs forward to it.
       if (row.start > wait.at || px < 0)
         tracks[to]?.push(
-          `<i class="inf-gantt-h" style="inset-inline-start: ${lane}; inline-size: calc(${pct(row.start)} - ${lane})"></i>`,
+          `<i class="miko-gantt-h" style="inset-inline-start: ${lane}; inline-size: calc(${pct(row.start)} - ${lane})"></i>`,
         );
     }
   });
   const items = sorted.map((row, at) => {
     const bar =
       row.id === undefined
-        ? `<i class="inf-gantt-mark" style="inset-inline-start: ${pct(row.start)}"></i>`
-        : `<i class="inf-gantt-bar${row.step ? " inf-gantt-step" : ""}${row.onlyIf ? " inf-gantt-if" : ""}" style="inset-inline-start: ${pct(row.start)}; inline-size: calc(${pct(1)} - 3px)"></i>${
+        ? `<i class="miko-gantt-mark" style="inset-inline-start: ${pct(row.start)}"></i>`
+        : `<i class="miko-gantt-bar${row.step ? " miko-gantt-step" : ""}${row.onlyIf ? " miko-gantt-if" : ""}" style="inset-inline-start: ${pct(row.start)}; inline-size: calc(${pct(1)} - 3px)"></i>${
             row.tick
-              ? `<i class="inf-gantt-tick" style="inset-inline-start: ${pct(row.start + APPROVED_AT)}"></i>`
+              ? `<i class="miko-gantt-tick" style="inset-inline-start: ${pct(row.start + APPROVED_AT)}"></i>`
               : ""
           }`;
     const axis =
-      at === 0 ? saidMark(said("planPartsApproveAxis"), "span", 'class="inf-gantt-axis"') : "";
-    const track = `<span class="inf-gantt" aria-hidden="true">${axis}${(tracks[at] ?? []).join("")}${bar}</span>`;
+      at === 0 ? saidMark(said("planPartsApproveAxis"), "span", 'class="miko-gantt-axis"') : "";
+    const track = `<span class="miko-gantt" aria-hidden="true">${axis}${(tracks[at] ?? []).join("")}${bar}</span>`;
     if (row.id === undefined)
-      return `<li data-inf-plan-outside><span class="inf-plan-part-n"></span><div class="inf-plan-part-out">${row.label}</div>${track}</li>`;
+      return `<li data-miko-plan-outside><span class="miko-plan-part-n"></span><div class="miko-plan-part-out">${row.label}</div>${track}</li>`;
     return rowItem(row, track);
   });
   // The key names only the marks this chart draws (INF-7986's plan: the
   // chart's legend words in every language), each beside a small copy of it.
   const key = [
-    [sorted.some((row) => row.waits.length), "inf-gantt-key-wait", "planPartsKeyWait"],
-    [sorted.some((row) => row.tick), "inf-gantt-key-tick", "planPartsKeyTick"],
-    [sorted.some((row) => row.onlyIf), "inf-gantt-key-if", "planPartsKeyIf"],
-    [sorted.some((row) => row.id === undefined), "inf-gantt-key-outside", "planPartsKeyOutside"],
+    [sorted.some((row) => row.waits.length), "miko-gantt-key-wait", "planPartsKeyWait"],
+    [sorted.some((row) => row.tick), "miko-gantt-key-tick", "planPartsKeyTick"],
+    [sorted.some((row) => row.onlyIf), "miko-gantt-key-if", "planPartsKeyIf"],
+    [sorted.some((row) => row.id === undefined), "miko-gantt-key-outside", "planPartsKeyOutside"],
   ] as const;
   const shown = key
     .filter(([drawn]) => drawn)
@@ -478,8 +478,8 @@ function chart(unsorted: ChartRow[]): string {
         `<span><i class="${mark}" aria-hidden="true"></i>${saidMark(said(words))}</span>`,
     )
     .join("");
-  const legend = shown ? `<p class="inf-gantt-key">${shown}</p>` : "";
-  return `<ol class="inf-gantt-rows">${items.join("")}</ol>${legend}${saidMark(said("planPartsBarsNote"), "p", 'class="inf-gantt-note"')}`;
+  const legend = shown ? `<p class="miko-gantt-key">${shown}</p>` : "";
+  return `<ol class="miko-gantt-rows">${items.join("")}</ol>${legend}${saidMark(said("planPartsBarsNote"), "p", 'class="miko-gantt-note"')}`;
 }
 
 /**
@@ -510,13 +510,13 @@ function onlyIf(
         .join(" / "),
     }),
     "p",
-    "data-inf-plan-only-if",
+    "data-miko-plan-only-if",
   );
 }
 
 /** A part's or step's row: its number, its words, and the chart's track beside them when drawn. */
 function rowItem(row: ChartRow, track: string): string {
-  return `<li data-inf-plan-part="${escapeCardText(row.id ?? "")}"${row.step ? " data-inf-plan-step" : ""}><span class="inf-plan-part-n">${row.number}</span><div>${row.label}${row.lines}</div>${track}</li>`;
+  return `<li data-miko-plan-part="${escapeCardText(row.id ?? "")}"${row.step ? " data-miko-plan-step" : ""}><span class="miko-plan-part-n">${row.number}</span><div>${row.label}${row.lines}</div>${track}</li>`;
 }
 
 /**
@@ -574,7 +574,7 @@ export function placePlanStrips(body: string, strips: string): string {
  * each part starts rather than at the top of the body (INF-7986's plan, the
  * captain's pick "Move it down beside the list, after your questions"): the
  * lead and lines the Mac's and the phone's after-merge strip draw, which skip
- * their own lead for a body holding this one (`data-inf-plan-steps`). A
+ * their own lead for a body holding this one (`data-miko-plan-steps`). A
  * step's `when` reads in the words of the body's options it names. With
  * `events`, on a card with no parts and so no chart, a step's outside event
  * (`waits_for`) and tag wait read here as its chart row would read them.
@@ -592,7 +592,7 @@ export function planStepsPanel(
         `<li><span>${escapeCardText(`${step.title} · ${step.target}`)}</span><p>${escapeCardText(step.consequence)}</p>${step.whyOnlyYou ? saidMark(said("cardWhyOnlyYou", { reason: step.whyOnlyYou }), "p") : ""}${events ? stepWaitsLine(step) : ""}${onlyIf(step.when, labels)}</li>`,
     )
     .join("");
-  return `<section class="inf-plan-steps" data-inf-plan-steps>${saidMark(said("cardCaptainStepsLead"), "p", 'class="inf-plan-steps-k"')}<ul>${items}</ul></section>`;
+  return `<section class="miko-plan-steps" data-miko-plan-steps>${saidMark(said("cardCaptainStepsLead"), "p", 'class="miko-plan-steps-k"')}<ul>${items}</ul></section>`;
 }
 
 /** A part's or step's tag wait in the words its row names it, or undefined when it waits for none. */
@@ -617,14 +617,14 @@ function stepWaitsLine(step: RequiredAction): string {
 }
 
 /** The hidden words the ticks' group is labelled by: the question's prompt. */
-const CAREFUL_PROMPT_ID = "inf-plan-careful-prompt";
+const CAREFUL_PROMPT_ID = "miko-plan-careful-prompt";
 
 function carefulTick(part: PlanPart, number: string): string {
-  const recommended = part.review ? " checked data-inf-recommended" : "";
+  const recommended = part.review ? " checked data-miko-recommended" : "";
   const why = part.review
-    ? `<p class="inf-plan-careful-why">${escapeCardText(part.review)}</p>`
+    ? `<p class="miko-plan-careful-why">${escapeCardText(part.review)}</p>`
     : "";
-  return `<label class="inf-plan-careful"><input type="checkbox" name="${CAREFUL_TICKS_NAME}" value="${escapeCardText(part.id)}"${recommended}> ${saidMark(said("planPartCareful", { part: number }))}</label>${why}`;
+  return `<label class="miko-plan-careful"><input type="checkbox" name="${CAREFUL_TICKS_NAME}" value="${escapeCardText(part.id)}"${recommended}> ${saidMark(said("planPartCareful", { part: number }))}</label>${why}`;
 }
 
 /**
@@ -665,7 +665,7 @@ export function carefulAskRefusal(
       if (["input", "select", "textarea"].includes(tag) && attrs.name === CAREFUL_TICKS_NAME)
         boxes.set(CAREFUL_TICKS_NAME, [""]);
       if (tag === "input" && attrs.type?.toLowerCase() === "checkbox" && attrs.name)
-        if (!("data-inf-write-in" in attrs))
+        if (!("data-miko-write-in" in attrs))
           boxes.set(attrs.name, [...(boxes.get(attrs.name) ?? []), attrs.value ?? "on"]);
       walk(node.children ?? []);
     }

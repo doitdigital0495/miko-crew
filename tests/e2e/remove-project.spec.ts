@@ -37,7 +37,7 @@ test("removes a project from its page after one question, leaves its folder, and
   const launched = await launchApp({ withMockProvider: true });
   try {
     const { page } = launched;
-    const folder = scratchDir("infinitary-remove-project-");
+    const folder = scratchDir("miko-crew-remove-project-");
     writeFileSync(join(folder, "keep.txt"), "mine\n");
     const repo = await addFolder(page, folder);
     await openProjects(page);
@@ -89,7 +89,7 @@ test("removes a project from its page after one question, leaves its folder, and
 
 test("names the tasks still on a project up front and writes nothing", async () => {
   const first = await launchApp({ withMockProvider: true });
-  const folder = scratchDir("infinitary-remove-busy-");
+  const folder = scratchDir("miko-crew-remove-busy-");
   const repo = await addFolder(first.page, folder);
   await first.close();
   const db = openDatabase(first.userDataDir);
@@ -130,9 +130,9 @@ test("names the tasks still on a project up front and writes nothing", async () 
 });
 
 test("adds a removed project back from its address by linking the folder it left, files and all", async () => {
-  const home = scratchDir("infinitary-add-back-home-");
-  const userDataDir = scratchDir("infinitary-add-back-data-");
-  const source = realpathSync(scratchDir("infinitary-add-back-source-"));
+  const home = scratchDir("miko-crew-add-back-home-");
+  const userDataDir = scratchDir("miko-crew-add-back-data-");
+  const source = realpathSync(scratchDir("miko-crew-add-back-source-"));
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", source, ...args], { encoding: "utf8" });
   git("init", "-q", "-b", "main");

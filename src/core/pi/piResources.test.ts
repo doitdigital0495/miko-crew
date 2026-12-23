@@ -176,14 +176,14 @@ describe("the tradeoff chart's rules reach every card author (INF-6293)", () => 
   // for plan, decision and review cards alike, the first mate's included.
   it("serves the one text to the first mate and every crewmate runtime", () => {
     const facts = [
-      "A question whose options differ under two or more whole-product qualities carries a <table data-inf-tradeoff> inside its <fieldset>, after its options",
+      "A question whose options differ under two or more whole-product qualities carries a <table data-miko-tradeoff> inside its <fieldset>, after its options",
       "Headings are qualities wanted more of, named positively so high is better (save cost, never cost",
       "in one or two words that fit any change",
       // The captain: headings are open, "the agent should have the freedom to
       // choose what to use", so the list is examples, never a closed set.
       "choose whichever the choice turns on, such as",
       "Its options' labels are a dozen words at most",
-      "An option for what the project does now marks its input data-inf-current, tagged As built, and has its row.",
+      "An option for what the project does now marks its input data-miko-current, tagged As built, and has its row.",
       "No table for a look, wording or layout, one quality, a yes or no, a consent",
     ];
     for (const [name, served] of [
@@ -813,16 +813,16 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // A prompt-budget trim says that rule, the reply field, pictures, a preview's look and the project's language in fewer words.
   // A prompt-budget trim after INF-4425 says the skip rule, the draft button, the fact strip, runbook precedence, and time and language in fewer words.
   // The prompt-budget trim keeps these rules while shortening their wording and examples.
-  // INF-5446 (the captain chose to apply synced settings through the preview's own controls) adds inf.stage's apply and the card's unsent draft.
+  // INF-5446 (the captain chose to apply synced settings through the preview's own controls) adds miko.stage's apply and the card's unsent draft.
   // A prompt-budget trim says the draft button, the browser, files and risk words, the strip and the closing reply lines in fewer words.
   // INF-6293's approved plan adds the one tradeoff chart text every author reads; the token list, the write-in row and time and language say the same in fewer words.
   // The fact strip's wording calls the task's setting its rigor level.
   // INF-6614's approved plan names tradeoff headings positively so high is better (save cost), the suggestions examples only.
   // INF-6639 (the captain's yes) moves a preview's rules to an answer's brief and restores its app's-look sentence.
   // INF-7783's approved plan drops the say-instead and coined-term rules, keeping file or start and keys in mono.
-  // INF-9058's approved plan writes a tradeoff row as <tr data-inf-option="value">, naming its own input's value.
+  // INF-9058's approved plan writes a tradeoff row as <tr data-miko-option="value">, naming its own input's value.
   // INF-8777's approved plan makes a named control a question on every card: no preview exemption from the Something else row,
-  // and a preview's own settings stay unnamed, in a hidden field or inf.stage.
+  // and a preview's own settings stay unnamed, in a hidden field or miko.stage.
   // INF-9666's answer puts a tradeoff table inside its question's fieldset, after its options.
   // INF-9858 (the captain's yes) opens a card finishing or resuming an ask on a later turn with that ask and when they made it.
   // INF-11387's approved plan (part any-card-wording) shows reworded guidance in the old and new wording figure the app marks.

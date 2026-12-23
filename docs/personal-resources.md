@@ -16,7 +16,7 @@ An absent, unreadable, non-file or oversized candidate falls through to the next
 The maximum is 128 KiB per instruction file or SKILL.md.
 The reader lists at most 256 skills directly beneath `~/.agents/skills`, then `~/.claude/skills`; the first folder holding a name wins.
 Project skill names take precedence over personal names, including in the personal workspace; under an administrator's `disableRepositorySkills` no project skill is listed, so none takes a name.
-The `infinitary-axi` skill, which `infinitary-axi setup` writes for the person's own agents, is never listed: that command reads Infinitary as the person, never as the crew (`docs/axi-commands.md`).
+The `infinitary-axi` skill, which `infinitary-axi setup` writes for the person's own agents, is never listed: that command reads Miko Crew as the person, never as the crew (`docs/axi-commands.md`).
 Links are supported, so a user's files managed elsewhere remain usable.
 The reader never writes to the home files or reads settings, MCP configuration, hooks, other agent folders or automatic notes, except which Claude Code plugins are on (below).
 The placed open order carries only the optional `personalResources` boolean; the files themselves travel once per version, never with a task (below).
@@ -52,7 +52,7 @@ The budget is counted from each file's size as it is listed, so a skill too larg
 `HomePersonalSet` lists the set again whenever it is asked and keeps the newest version, with since when the home has had it, in SettingsStore under `personal-version`.
 It reads a file again only when its listing changed (its size, times, mode or inode), keeping each file's hash otherwise, and reads the whole set only when it sends one.
 
-`PersonalSync` (`src/core/placed/personalSync.ts`) keeps each computer that runs work on the home's version, while the switch or Hooks is on, through the `inf:session:personal` order.
+`PersonalSync` (`src/core/placed/personalSync.ts`) keeps each computer that runs work on the home's version, while the switch or Hooks is on, through the `miko:session:personal` order.
 Each computer's roster says which version it keeps; the home sends its set only when that is not the version it has now, one send at a time per computer.
 It sends at each contact, before a placed open that reads personal resources, when the switch turns on, and when a read of the set finds a new version.
 Both sides speak the `personal-sync` contract change (`src/shared/contract-changes/personal-sync.md`): a home sends only to a computer that lists it, and a computer reads the kept set only for a home that lists it, reading its own home folder for an older home as before.

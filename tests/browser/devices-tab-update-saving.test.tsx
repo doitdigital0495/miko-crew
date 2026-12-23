@@ -31,16 +31,16 @@ test("a computer's row says its crew's work is being saved, offers Update later 
     ...MINI,
     updateWork: { state: "saving", tasks: ["Fix the footer", "Add the pricing page"] },
   };
-  bridge.answer("inf:devices:list", () => [AIR, saving, STUDIO]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", (watching) => ({
+  bridge.answer("miko:devices:list", () => [AIR, saving, STUDIO]);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", (watching) => ({
     state: watching ? "looking" : "off",
     user: null,
     macs: [],
   }));
   const later: string[] = [];
-  bridge.answer("inf:devices:update-later", (deviceId) => {
+  bridge.answer("miko:devices:update-later", (deviceId) => {
     later.push(deviceId);
     return true;
   });
@@ -69,7 +69,7 @@ test("a computer's row says its crew's work is being saved, offers Update later 
   await expect.poll(() => later).toEqual(["mini"]);
 
   // The update went on and is over: the row says it is resuming until each stopped turn started again.
-  bridge.push("inf:devices", [
+  bridge.push("miko:devices", [
     AIR,
     {
       ...MINI,
@@ -85,7 +85,7 @@ test("a computer's row says its crew's work is being saved, offers Update later 
     m.devicesUpdateResuming({ device: mini }),
   );
 
-  bridge.push("inf:devices", [AIR, { ...MINI, otherVersion: undefined }, STUDIO]);
+  bridge.push("miko:devices", [AIR, { ...MINI, otherVersion: undefined }, STUDIO]);
   await gone(resuming);
   expect(unansweredOf(bridge)).toEqual([]);
 });

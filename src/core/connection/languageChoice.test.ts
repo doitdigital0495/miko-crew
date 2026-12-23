@@ -22,8 +22,8 @@ it("leaves the language choice out of the look an older view is pushed or answer
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:shell:preferences") return look;
-      if (channel === "inf:settings:appearance:get") return look.appearance;
+      if (channel === "miko:shell:preferences") return look;
+      if (channel === "miko:settings:appearance:get") return look.appearance;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -37,19 +37,19 @@ it("leaves the language choice out of the look an older view is pushed or answer
     appearance: appearanceSchema.omit({ language: true }),
   });
   const olderAppearance = appearanceSchema.omit({ language: true });
-  expect(olderLook.parse(await old.invoke("inf:shell:preferences", []))).toEqual({
+  expect(olderLook.parse(await old.invoke("miko:shell:preferences", []))).toEqual({
     ...look,
     appearance: DEFAULT_SHELL_PREFERENCES.appearance,
   });
-  expect(olderAppearance.parse(await old.invoke("inf:settings:appearance:get", []))).toEqual(
+  expect(olderAppearance.parse(await old.invoke("miko:settings:appearance:get", []))).toEqual(
     DEFAULT_SHELL_PREFERENCES.appearance,
   );
-  expect(await current.invoke("inf:shell:preferences", [])).toEqual(look);
-  expect(await current.invoke("inf:settings:appearance:get", [])).toEqual(look.appearance);
-  at.events.emit("inf:shell:preferences", look);
-  const pushed = await old.push((push) => push.channel === "inf:shell:preferences");
+  expect(await current.invoke("miko:shell:preferences", [])).toEqual(look);
+  expect(await current.invoke("miko:settings:appearance:get", [])).toEqual(look.appearance);
+  at.events.emit("miko:shell:preferences", look);
+  const pushed = await old.push((push) => push.channel === "miko:shell:preferences");
   expect(olderLook.parse(pushed.payload).appearance).not.toHaveProperty("language");
-  expect((await current.push((push) => push.channel === "inf:shell:preferences")).payload).toEqual(
+  expect((await current.push((push) => push.channel === "miko:shell:preferences")).payload).toEqual(
     look,
   );
   await old.close();
@@ -71,8 +71,8 @@ it("leaves the font choice out of the look a view without font-choice is pushed 
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:shell:preferences") return look;
-      if (channel === "inf:settings:appearance:get") return look.appearance;
+      if (channel === "miko:shell:preferences") return look;
+      if (channel === "miko:settings:appearance:get") return look.appearance;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -88,16 +88,16 @@ it("leaves the font choice out of the look a view without font-choice is pushed 
   const current = await connectClient(grant, { changes: [] });
   const olderAppearance = appearanceSchema.omit({ fonts: true });
   const { fonts: _chosen, ...withoutFonts } = look.appearance;
-  expect(olderAppearance.parse(await older.invoke("inf:settings:appearance:get", []))).toEqual(
+  expect(olderAppearance.parse(await older.invoke("miko:settings:appearance:get", []))).toEqual(
     withoutFonts,
   );
-  expect(await named.invoke("inf:settings:appearance:get", [])).toEqual(look.appearance);
-  expect(await current.invoke("inf:settings:appearance:get", [])).toEqual(look.appearance);
-  at.events.emit("inf:shell:preferences", look);
-  const pushed = await older.push((push) => push.channel === "inf:shell:preferences");
+  expect(await named.invoke("miko:settings:appearance:get", [])).toEqual(look.appearance);
+  expect(await current.invoke("miko:settings:appearance:get", [])).toEqual(look.appearance);
+  at.events.emit("miko:shell:preferences", look);
+  const pushed = await older.push((push) => push.channel === "miko:shell:preferences");
   expect(olderAppearance.parse((pushed.payload as typeof look).appearance)).toEqual(withoutFonts);
   for (const view of [named, current])
-    expect((await view.push((push) => push.channel === "inf:shell:preferences")).payload).toEqual(
+    expect((await view.push((push) => push.channel === "miko:shell:preferences")).payload).toEqual(
       look,
     );
   await older.close();
@@ -121,8 +121,8 @@ it("leaves the ambient music out of the look a view without ambient-music is pus
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:shell:preferences") return look;
-      if (channel === "inf:settings:appearance:get") return look.appearance;
+      if (channel === "miko:shell:preferences") return look;
+      if (channel === "miko:settings:appearance:get") return look.appearance;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -137,15 +137,15 @@ it("leaves the ambient music out of the look a view without ambient-music is pus
   });
   const { ambientPaused: _pause, ...withoutPause } = look.appearance;
   const { ambientMusic: _on, ambientVolume: _volume, ...withoutMusic } = withoutPause;
-  expect(olderAppearance.parse(await older.invoke("inf:settings:appearance:get", []))).toEqual(
+  expect(olderAppearance.parse(await older.invoke("miko:settings:appearance:get", []))).toEqual(
     withoutMusic,
   );
-  expect(await named.invoke("inf:settings:appearance:get", [])).toEqual(withoutPause);
-  expect(await current.invoke("inf:settings:appearance:get", [])).toEqual(look.appearance);
-  at.events.emit("inf:shell:preferences", look);
-  const pushed = await older.push((push) => push.channel === "inf:shell:preferences");
+  expect(await named.invoke("miko:settings:appearance:get", [])).toEqual(withoutPause);
+  expect(await current.invoke("miko:settings:appearance:get", [])).toEqual(look.appearance);
+  at.events.emit("miko:shell:preferences", look);
+  const pushed = await older.push((push) => push.channel === "miko:shell:preferences");
   expect(olderAppearance.parse((pushed.payload as typeof look).appearance)).toEqual(withoutMusic);
-  expect((await named.push((push) => push.channel === "inf:shell:preferences")).payload).toEqual({
+  expect((await named.push((push) => push.channel === "miko:shell:preferences")).payload).toEqual({
     ...look,
     appearance: withoutPause,
   });
@@ -170,8 +170,8 @@ it("leaves the ambient style out of the look a view without ambient-style is pus
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:shell:preferences") return look;
-      if (channel === "inf:settings:appearance:get") return look.appearance;
+      if (channel === "miko:shell:preferences") return look;
+      if (channel === "miko:settings:appearance:get") return look.appearance;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -181,14 +181,14 @@ it("leaves the ambient style out of the look a view without ambient-style is pus
     changes: ["ambient-music", "ambient-pause", "ambient-style"],
   });
   const { ambientStyle: _style, ...withoutStyle } = look.appearance;
-  expect(await older.invoke("inf:settings:appearance:get", [])).toEqual(withoutStyle);
-  expect(await current.invoke("inf:settings:appearance:get", [])).toEqual(look.appearance);
-  at.events.emit("inf:shell:preferences", look);
-  expect((await older.push((push) => push.channel === "inf:shell:preferences")).payload).toEqual({
+  expect(await older.invoke("miko:settings:appearance:get", [])).toEqual(withoutStyle);
+  expect(await current.invoke("miko:settings:appearance:get", [])).toEqual(look.appearance);
+  at.events.emit("miko:shell:preferences", look);
+  expect((await older.push((push) => push.channel === "miko:shell:preferences")).payload).toEqual({
     ...look,
     appearance: withoutStyle,
   });
-  expect((await current.push((push) => push.channel === "inf:shell:preferences")).payload).toEqual(
+  expect((await current.push((push) => push.channel === "miko:shell:preferences")).payload).toEqual(
     look,
   );
   await older.close();
@@ -210,8 +210,8 @@ it("leaves keep playing while away out of the look a view without ambient-away i
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:shell:preferences") return look;
-      if (channel === "inf:settings:appearance:get") return look.appearance;
+      if (channel === "miko:shell:preferences") return look;
+      if (channel === "miko:settings:appearance:get") return look.appearance;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -223,14 +223,14 @@ it("leaves keep playing while away out of the look a view without ambient-away i
     changes: ["ambient-music", "ambient-pause", "ambient-style", "ambient-away"],
   });
   const { ambientPlaysWhenAway: _plays, ...withoutAway } = look.appearance;
-  expect(await older.invoke("inf:settings:appearance:get", [])).toEqual(withoutAway);
-  expect(await current.invoke("inf:settings:appearance:get", [])).toEqual(look.appearance);
-  at.events.emit("inf:shell:preferences", look);
-  expect((await older.push((push) => push.channel === "inf:shell:preferences")).payload).toEqual({
+  expect(await older.invoke("miko:settings:appearance:get", [])).toEqual(withoutAway);
+  expect(await current.invoke("miko:settings:appearance:get", [])).toEqual(look.appearance);
+  at.events.emit("miko:shell:preferences", look);
+  expect((await older.push((push) => push.channel === "miko:shell:preferences")).payload).toEqual({
     ...look,
     appearance: withoutAway,
   });
-  expect((await current.push((push) => push.channel === "inf:shell:preferences")).payload).toEqual(
+  expect((await current.push((push) => push.channel === "miko:shell:preferences")).payload).toEqual(
     look,
   );
   await older.close();
@@ -262,8 +262,8 @@ it("leaves own ambient styles out of the look a view without ambient-own-styles-
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:shell:preferences") return look;
-      if (channel === "inf:settings:appearance:get") return look.appearance;
+      if (channel === "miko:shell:preferences") return look;
+      if (channel === "miko:settings:appearance:get") return look.appearance;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -274,14 +274,14 @@ it("leaves own ambient styles out of the look a view without ambient-own-styles-
     changes: [...ambient, "ambient-own-styles-uncapped"],
   });
   const { ambientOwnStyles: _own, ...withoutOwn } = look.appearance;
-  expect(await older.invoke("inf:settings:appearance:get", [])).toEqual(withoutOwn);
-  expect(await current.invoke("inf:settings:appearance:get", [])).toEqual(look.appearance);
-  at.events.emit("inf:shell:preferences", look);
-  expect((await older.push((push) => push.channel === "inf:shell:preferences")).payload).toEqual({
+  expect(await older.invoke("miko:settings:appearance:get", [])).toEqual(withoutOwn);
+  expect(await current.invoke("miko:settings:appearance:get", [])).toEqual(look.appearance);
+  at.events.emit("miko:shell:preferences", look);
+  expect((await older.push((push) => push.channel === "miko:shell:preferences")).payload).toEqual({
     ...look,
     appearance: withoutOwn,
   });
-  expect((await current.push((push) => push.channel === "inf:shell:preferences")).payload).toEqual(
+  expect((await current.push((push) => push.channel === "miko:shell:preferences")).payload).toEqual(
     look,
   );
   await older.close();
@@ -329,7 +329,7 @@ it("leaves the panels that read settings out of the panel list a view without se
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:plugins:personal:list") return panels;
+      if (channel === "miko:plugins:personal:list") return panels;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -337,13 +337,13 @@ it("leaves the panels that read settings out of the panel list a view without se
   const older = await connectClient(grant, { changes: ["ambient-music", "ambient-pause"] });
   const current = await connectClient(grant, { changes: ["settings-current"] });
   const withoutSettings = { extensions: [notes], drafts: [] };
-  expect(await older.invoke("inf:plugins:personal:list", [])).toEqual(withoutSettings);
-  expect(await current.invoke("inf:plugins:personal:list", [])).toEqual(panels);
-  at.events.emit("inf:plugins:personal", panels);
-  expect((await older.push((push) => push.channel === "inf:plugins:personal")).payload).toEqual(
+  expect(await older.invoke("miko:plugins:personal:list", [])).toEqual(withoutSettings);
+  expect(await current.invoke("miko:plugins:personal:list", [])).toEqual(panels);
+  at.events.emit("miko:plugins:personal", panels);
+  expect((await older.push((push) => push.channel === "miko:plugins:personal")).payload).toEqual(
     withoutSettings,
   );
-  expect((await current.push((push) => push.channel === "inf:plugins:personal")).payload).toEqual(
+  expect((await current.push((push) => push.channel === "miko:plugins:personal")).payload).toEqual(
     panels,
   );
   await older.close();
@@ -364,8 +364,8 @@ it("leaves the color theme out of the look a view without color-theme is pushed 
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:shell:preferences") return look;
-      if (channel === "inf:settings:appearance:get") return look.appearance;
+      if (channel === "miko:shell:preferences") return look;
+      if (channel === "miko:settings:appearance:get") return look.appearance;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -373,17 +373,17 @@ it("leaves the color theme out of the look a view without color-theme is pushed 
   const older = await connectClient(grant, { changes: ["ambient-music"] });
   const current = await connectClient(grant, { changes: ["ambient-music", "color-theme"] });
   const { colorTheme: _theme, ...withoutTheme } = look.appearance;
-  expect(await older.invoke("inf:settings:appearance:get", [])).toEqual(withoutTheme);
+  expect(await older.invoke("miko:settings:appearance:get", [])).toEqual(withoutTheme);
   expect(appearanceSchema.omit({ colorTheme: true }).strict().safeParse(withoutTheme).success).toBe(
     true,
   );
-  expect(await current.invoke("inf:settings:appearance:get", [])).toEqual(look.appearance);
-  at.events.emit("inf:shell:preferences", look);
-  expect((await older.push((push) => push.channel === "inf:shell:preferences")).payload).toEqual({
+  expect(await current.invoke("miko:settings:appearance:get", [])).toEqual(look.appearance);
+  at.events.emit("miko:shell:preferences", look);
+  expect((await older.push((push) => push.channel === "miko:shell:preferences")).payload).toEqual({
     ...look,
     appearance: withoutTheme,
   });
-  expect((await current.push((push) => push.channel === "inf:shell:preferences")).payload).toEqual(
+  expect((await current.push((push) => push.channel === "miko:shell:preferences")).payload).toEqual(
     look,
   );
   await older.close();
@@ -415,7 +415,7 @@ it("leaves own color themes out of the look a view without own-color-themes is a
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:settings:appearance:get") return appearance;
+      if (channel === "miko:settings:appearance:get") return appearance;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -425,8 +425,8 @@ it("leaves own color themes out of the look a view without own-color-themes is a
     changes: ["ambient-music", "color-theme", "own-color-themes"],
   });
   const { ownColorThemes: _own, ...withoutOwn } = appearance;
-  expect(await older.invoke("inf:settings:appearance:get", [])).toEqual(withoutOwn);
-  expect(await current.invoke("inf:settings:appearance:get", [])).toEqual(appearance);
+  expect(await older.invoke("miko:settings:appearance:get", [])).toEqual(withoutOwn);
+  expect(await current.invoke("miko:settings:appearance:get", [])).toEqual(appearance);
   await older.close();
   await current.close();
 });

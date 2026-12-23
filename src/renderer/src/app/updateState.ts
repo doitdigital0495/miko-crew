@@ -191,7 +191,7 @@ export async function updateLater(): Promise<void> {
 let following: ReturnType<typeof setInterval> | null = null;
 
 /**
- * A paired phone or Mac started this computer's update (`inf:update:asked`,
+ * A paired phone or Mac started this computer's update (`miko:update:asked`,
  * docs/view.md, "Updating the first mate's computer"): the notice opens and
  * follows it, saying who asked, so someone here can still choose Update
  * later. It reads until the update under way no longer names that view.

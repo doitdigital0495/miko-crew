@@ -11,9 +11,9 @@ import { raiseTaskFiles } from "./phoneTaskFiles";
 
 /** Puts every card away, so a part's own card is the only one the phone shows. */
 export async function clearPhoneCards(core: Core): Promise<void> {
-  for (const card of await core.dispatch("inf:cards:list", []))
+  for (const card of await core.dispatch("miko:cards:list", []))
     await core.dispatch(
-      card.noteDone && !card.noteDone.closesTask ? "inf:cards:note-done" : "inf:cards:close",
+      card.noteDone && !card.noteDone.closesTask ? "miko:cards:note-done" : "miko:cards:close",
       [card.id],
     );
 }
@@ -111,10 +111,10 @@ export async function raiseDefaultCard(
     id: preview ? "phone-preview-default-card" : "phone-default-card",
     title,
     body: `${preview ? '<figure aria-label="Harbour chart"><canvas width="240" height="40"></canvas></figure>' : ""}<p>The harbour report is ready once these two calls are made.</p>
-              <fieldset data-inf-options-only><legend>Who reads the report?</legend>
-              <label><input type="radio" name="audience" required value="crew" data-inf-recommended> The crew</label>
+              <fieldset data-miko-options-only><legend>Who reads the report?</legend>
+              <label><input type="radio" name="audience" required value="crew" data-miko-recommended> The crew</label>
               <label><input type="radio" name="audience" required value="harbour"> The harbour office</label></fieldset>
-              <label for="send">When should it go out?</label><select id="send" name="send" data-inf-options-only><option value="">Choose</option><option value="friday" data-inf-recommended>Friday</option><option value="monday">Monday</option></select>`,
+              <label for="send">When should it go out?</label><select id="send" name="send" data-miko-options-only><option value="">Choose</option><option value="friday" data-miko-recommended>Friday</option><option value="monday">Monday</option></select>`,
     actions: [
       { id: "send", label: "Send the report", default: true },
       { id: "wait", label: "Not now" },
@@ -158,10 +158,10 @@ export async function raisePlanCarefulCard(core: Core): Promise<{
     "A task that fills the disk stops every other task. I plan a disk watch and one action at the floor.";
   const planner = `<p>${opening}</p>
     <fieldset><legend>At the floor, what should the app do?</legend>
-    ${option("pause", approaches[0] ?? "", " data-inf-recommended")}
+    ${option("pause", approaches[0] ?? "", " data-miko-recommended")}
     ${option("tell", approaches[1] ?? "")}
     ${option("cap", approaches[2] ?? "")}
-    ${option("other", "Something else", " data-inf-write-in")}</fieldset>`;
+    ${option("other", "Something else", " data-miko-write-in")}</fieldset>`;
   const fold = "How the watch reads disk use";
   const requiredActions: RequiredAction[] = [
     {
@@ -234,15 +234,15 @@ async function raiseSurveyQuestions(core: Core, preview: boolean) {
     title,
     body: `${preview ? '<figure aria-label="Harbour chart"><canvas width="240" height="40"></canvas></figure>' : ""}<p>The harbour survey needs three answers before the crew books the boat.</p>
       ${reading("Tuesday has the calmest forecast. Thursday has the lowest tide, which shows more of the north wall.")}
-      <fieldset data-inf-options-only><legend>${questions[0]}</legend>
-      <label><input type="radio" name="day" required value="tuesday" data-inf-recommended> Tuesday</label>
+      <fieldset data-miko-options-only><legend>${questions[0]}</legend>
+      <label><input type="radio" name="day" required value="tuesday" data-miko-recommended> Tuesday</label>
       <label><input type="radio" name="day" required value="thursday"> Thursday</label></fieldset>
       ${reading("The pilot boat is faster. The survey launch carries the depth sounder without moving it between boats.")}
-      <fieldset data-inf-options-only><legend>${questions[1]}</legend>
+      <fieldset data-miko-options-only><legend>${questions[1]}</legend>
       <label><input type="radio" name="boat" required value="pilot"> The pilot boat</label>
-      <label><input type="radio" name="boat" required value="launch" data-inf-recommended> The survey launch</label></fieldset>
+      <label><input type="radio" name="boat" required value="launch" data-miko-recommended> The survey launch</label></fieldset>
       ${reading("Depth is the reading the chart needs. Silt and the wall's condition can wait for the spring survey.")}
-      <fieldset data-inf-options-only><legend>${questions[2]}</legend>
+      <fieldset data-miko-options-only><legend>${questions[2]}</legend>
       <label><input type="radio" name="measure" required value="depth"> Depth</label>
       <label><input type="radio" name="measure" required value="silt"> Silt</label>
       <label><input type="radio" name="measure" required value="wall"> The north wall</label></fieldset>`,
@@ -262,7 +262,7 @@ async function raiseSurveyPreviewSettings(core: Core) {
   core.services.supervisor.addFirstmateCard({
     id: "phone-preview-settings-card",
     title,
-    body: '<label>Chart scale <input type="range" min="1" max="3" value="2"></label><input type="hidden" name="scale" value="2"><script>inf.stage("chart", { scale: 2 });</script>',
+    body: '<label>Chart scale <input type="range" min="1" max="3" value="2"></label><input type="hidden" name="scale" value="2"><script>miko.stage("chart", { scale: 2 });</script>',
     actions: [
       { id: "keep", label: "Keep this scale", default: true },
       { id: "wait", label: "Not now" },

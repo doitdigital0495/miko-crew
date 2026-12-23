@@ -39,7 +39,7 @@ let launched: LaunchedApp;
 let github: GitHubStub;
 
 test.beforeAll(async () => {
-  const userDataDir = scratchDir("infinitary-validation-planned-gap-");
+  const userDataDir = scratchDir("miko-crew-validation-planned-gap-");
   const repo = seedRepo(userDataDir);
   github = await startGitHubStub();
   seedGitHubSignIn(userDataDir);

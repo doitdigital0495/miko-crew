@@ -64,7 +64,7 @@ test("a 2,000-line Crewmate tab opens at its newest line, draws a screenful, fin
   const bridge = fakeBridge(subscribed(await seededHome()));
   const lines = longSession();
   expect(lines).toHaveLength(LINES);
-  bridge.answer("inf:tasks:crewmate", () => ({
+  bridge.answer("miko:tasks:crewmate", () => ({
     taskId: TASK_ID,
     earlier: 0,
     revision: "1",

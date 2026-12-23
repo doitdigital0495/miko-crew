@@ -19,9 +19,9 @@ import { updateHere } from "./update";
 it.each(["application", "source", "package"] as const)(
   "closes an active %s fetch without committing partial bytes when the managed switch turns on",
   async (kind) => {
-    const folder = scratchDir("infinitary-managed-update-");
+    const folder = scratchDir("miko-crew-managed-update-");
     const dataDir = join(folder, "work");
-    const current = join(folder, "Infinitary.AppImage");
+    const current = join(folder, "Miko Crew.AppImage");
     writeFileSync(current, "the installed version\n");
     const service = { label: "com.getinfinitary.work.dev", file: join(folder, "work.plist") };
     writeInstalled(dataDir, { app: current, service });

@@ -14,7 +14,7 @@ it("leaves the line by hand out of an update's address question for a view witho
   const question = { asks: "package-address" as const, line, lineUbuntu: true as const };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:update") return question;
+      if (channel === "miko:devices:update") return question;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -23,10 +23,10 @@ it("leaves the line by hand out of an update's address question for a view witho
   const current = await connectClient(grant, { changes: ["package-install-order"] });
   const olderQuestion = packageUpdateAddressQuestionSchema.omit({ line: true, lineUbuntu: true });
   const asked = ["device-1", { packageFallback: true }];
-  expect(olderQuestion.parse(await older.invoke("inf:devices:update", asked))).toEqual({
+  expect(olderQuestion.parse(await older.invoke("miko:devices:update", asked))).toEqual({
     asks: "package-address",
   });
-  expect(await current.invoke("inf:devices:update", asked)).toEqual(question);
+  expect(await current.invoke("miko:devices:update", asked)).toEqual(question);
   await older.close();
   await current.close();
 });

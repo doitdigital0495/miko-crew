@@ -10,7 +10,7 @@ vi.mock("electron", () => ({ Menu: {}, dialog: {} }));
 
 /**
  * The app menu (docs/keyboard.md, "The app menu"), built from a stand-in
- * for Electron's own: the Help menu's What's New in Infinitary
+ * for Electron's own: the Help menu's What's New in Miko Crew
  * (docs/release-notes.md "Reading a note again").
  */
 
@@ -26,7 +26,7 @@ const ELECTRON_MENU = {
   items: [
     item({
       role: "appMenu",
-      label: "Infinitary",
+      label: "Miko Crew",
       submenu: {
         items: [item({ role: "about", label: "About" }), item({ role: "quit", label: "Quit" })],
       },
@@ -62,7 +62,7 @@ describe("the Help menu", () => {
     expect(submenu(help)).toEqual([
       expect.objectContaining({
         id: "whats-new",
-        label: "What’s New in Infinitary",
+        label: "What’s New in Miko Crew",
         enabled: false,
         accelerator: undefined,
       }),
@@ -193,7 +193,7 @@ it.each([false, true])("View menu release=%s removes only developer roles", (rel
 });
 
 // A Mac's app menu read "About infinitary", "Hide infinitary" and "Quit
-// infinitary" while the Dock and the menu bar said Infinitary: Electron words
+// infinitary" while the Dock and the menu bar said Miko Crew: Electron words
 // those items with `app.name`, which is the package's name.
 describe("Electron's own menu, named as macOS names the app", () => {
   const packageName: string = JSON.parse(

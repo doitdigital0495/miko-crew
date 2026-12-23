@@ -53,7 +53,7 @@ const programMark = () => document.querySelector<HTMLButtonElement>("button[data
 async function openGalaxy() {
   await commands.emulateReducedMotion("reduce");
   const bridge = fakeBridge(subscribed(await seededHome({ crew: CREW })));
-  bridge.answer("inf:devices:list", () => [PEER]);
+  bridge.answer("miko:devices:list", () => [PEER]);
   await openSize();
   await openWindow(bridge);
   await expect

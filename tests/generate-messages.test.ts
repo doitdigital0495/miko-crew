@@ -207,12 +207,12 @@ describe("the phone's own messages", () => {
     const catalogs = readCatalogs();
     const { phone, problems } = compileCatalogs(catalogs, infoPlist);
     expect(problems).toEqual([]);
-    expect(phone["ios/Infinitary/InfinitaryApp/en.lproj/InfoPlist.strings"]).toContain(
+    expect(phone["ios/MikoCrew/MikoCrewApp/en.lproj/InfoPlist.strings"]).toContain(
       `"NSCameraUsageDescription" = ${JSON.stringify(catalog.phonePromptCamera)};`,
     );
     const drifted = infoPlist.replace(
       String(catalog.phonePromptFaceId),
-      "Infinitary uses Face ID.",
+      "Miko Crew uses Face ID.",
     );
     expect(compileCatalogs(catalogs, drifted).problems).toEqual([
       expect.stringContaining("NSFaceIDUsageDescription must read as"),
@@ -225,7 +225,7 @@ describe("the phone's own messages", () => {
     const catalogs = readCatalogs();
     const { phone } = compileCatalogs(catalogs, infoPlist);
     for (const tag of Object.keys(catalogs)) {
-      expect(phone[`ios/Infinitary/InfinitaryApp/${tag}.lproj/InfoPlist.strings`]).toBeDefined();
+      expect(phone[`ios/MikoCrew/MikoCrewApp/${tag}.lproj/InfoPlist.strings`]).toBeDefined();
     }
     const missing = infoPlist.replace("<string>ja</string>", "");
     expect(compileCatalogs(catalogs, missing).problems).toEqual([

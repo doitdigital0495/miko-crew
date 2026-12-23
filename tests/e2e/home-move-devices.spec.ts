@@ -55,12 +55,12 @@ function appVersion(): string {
  */
 test("your devices check the computer the first mate moves to: the Ready list names who reached it, warns of one that could not, and Move now still goes", async () => {
   test.setTimeout(300_000);
-  const proDir = scratchDir("infinitary-home-move-devices-pro-");
+  const proDir = scratchDir("miko-crew-home-move-devices-pro-");
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
   apps.push(pro);
 
   const workComputer = async (name: string) => {
-    const root = scratchDir("infinitary-home-move-devices-work-");
+    const root = scratchDir("miko-crew-home-move-devices-work-");
     const dataDir = join(root, "work");
     const invite = await pro.page.evaluate(() =>
       window.infinitary.devices.invite({ kind: "work" }),
@@ -127,7 +127,7 @@ test("your devices check the computer the first mate moves to: the Ready list na
     window.infinitary.devices.invite({ kind: "mac" }),
   );
   const air = await launchApp({
-    userDataDir: scratchDir("infinitary-home-move-devices-air-"),
+    userDataDir: scratchDir("miko-crew-home-move-devices-air-"),
     env: { INFINITARY_DEVICE_NAME: "MacBook Air" },
   });
   apps.push(air);

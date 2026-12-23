@@ -38,7 +38,7 @@ export type ViewShell = {
 };
 
 export function viewShell(
-  joinedDir = join(scratchDir("infinitary-shell-"), "joined"),
+  joinedDir = join(scratchDir("miko-crew-shell-"), "joined"),
   work?: ShellOptions["work"],
   /** The rest of the shell's options, such as a run's `headless`. */
   more: Partial<ShellOptions> = {},

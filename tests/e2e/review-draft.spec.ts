@@ -98,7 +98,7 @@ async function taskOf(page: Page, title: string) {
 }
 
 test("github: the crew's draft goes for review on the click, a named reviewer is asked only on the captain's reply, and the approved version merges once (INF-8759)", async () => {
-  const userDataDir = scratchDir("infinitary-review-draft-github-");
+  const userDataDir = scratchDir("miko-crew-review-draft-github-");
   const project = seedPushedProject(
     userDataDir,
     "meterlab",
@@ -220,7 +220,7 @@ test("github: the crew's draft goes for review on the click, a named reviewer is
 // merge card at green itself: it sends the draft for review once, with no
 // click, and merges only after the approval.
 test("github, autonomy on: the app sends the crew's draft for review once with no click, and merges only once approved (INF-8759)", async () => {
-  const userDataDir = scratchDir("infinitary-review-draft-autonomy-");
+  const userDataDir = scratchDir("miko-crew-review-draft-autonomy-");
   const project = seedPushedProject(
     userDataDir,
     "meterlab",
@@ -290,7 +290,7 @@ test("github, autonomy on: the app sends the crew's draft for review once with n
 });
 
 test("gitlab: the crew's draft goes for review on the click, names who may approve, and the approved version merges once (INF-8759)", async () => {
-  const userDataDir = scratchDir("infinitary-review-draft-gitlab-");
+  const userDataDir = scratchDir("miko-crew-review-draft-gitlab-");
   const host = "gitlab.com";
   const project = seedPushedProject(
     userDataDir,

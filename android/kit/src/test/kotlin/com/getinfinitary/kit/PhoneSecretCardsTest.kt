@@ -11,7 +11,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * Infinitary's own ask to keep a secret and its bring card, answered on the phone (docs/secrets.md, "Asking to keep a
+ * Miko Crew's own ask to keep a secret and its bring card, answered on the phone (docs/secrets.md, "Asking to keep a
  * secret" and "Bringing secrets from another tool"), as the iPhone's `PhoneSecretAskTests` and `PhoneSecretBringTests`
  * hold them: the phone reads the fields or rows the button's host effect names, and a press sends the values or ticks
  * with the button's pass in its own request, never as a card answer. The cards are as `secretKeepFields` and

@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "subscriptions",
       "title": "Cancel a browser sign-in you started by mistake",
-      "body": "While a sign-in waits for you to finish in your browser or enter a code, such as Grok's, a Cancel button now sits beside Open the sign-in page, in Settings and on the first screen. Cancel stops the sign-in and brings the provider buttons back, so you can choose API key instead without quitting Infinitary.",
+      "body": "While a sign-in waits for you to finish in your browser or enter a code, such as Grok's, a Cancel button now sits beside Open the sign-in page, in Settings and on the first screen. Cancel stops the sign-in and brings the provider buttons back, so you can choose API key instead without quitting Miko Crew.",
       "picture": {
         "dark": "grok-sign-in-cancel-dark.webp",
         "light": "grok-sign-in-cancel-light.webp",

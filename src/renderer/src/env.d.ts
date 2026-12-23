@@ -3,7 +3,7 @@ import type { FirstmateApi } from "@shared/windowApi";
 declare global {
   interface Window {
     infinitary: FirstmateApi;
-    /** The same API under its name before the Infinitary rename. */
+    /** The same API under its name before the Miko Crew rename. */
     firstmate: FirstmateApi;
   }
 }

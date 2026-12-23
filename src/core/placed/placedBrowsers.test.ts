@@ -74,14 +74,14 @@ describe("signed-in sites a computer that runs work keeps", () => {
     expect(asked).toEqual([
       [
         "work-computer",
-        "inf:task-browser:return",
+        "miko:task-browser:return",
         [{ task: "task", handle, rule: { site, automatic: true } }],
       ],
     ]);
     const older = setup(async () => ({ ok: true }), { keeps: false });
     await older.browsers.returnControl("task", handle, { site, automatic: true });
     expect(older.asked).toEqual([
-      ["work-computer", "inf:task-browser:return", [{ task: "task", handle }]],
+      ["work-computer", "miko:task-browser:return", [{ task: "task", handle }]],
     ]);
   });
 
@@ -89,12 +89,12 @@ describe("signed-in sites a computer that runs work keeps", () => {
     const { browsers, asked } = setup(async () => ({ ok: true }));
     expect(await browsers.grantSavedSignIn("task", handle)).toEqual({ ok: true });
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:use-sign-in", [{ task: "task", handle }]],
+      ["work-computer", "miko:task-browser:use-sign-in", [{ task: "task", handle }]],
     ]);
     const older = setup(async () => ({ ok: true }), { keeps: false });
     expect(await older.browsers.grantSavedSignIn("task", handle)).toEqual({
       ok: false,
-      text: "Work computer keeps no sign-ins until Infinitary there is updated.",
+      text: "Work computer keeps no sign-ins until Miko Crew there is updated.",
     });
     expect(older.asked).toEqual([]);
   });
@@ -116,10 +116,10 @@ describe("signed-in sites a computer that runs work keeps", () => {
     expect(browsers.markSavedSignInFailed("task", "login.example")).toBe(true);
     await new Promise((settle) => setImmediate(settle));
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:sign-in-failed", [{ task: "task", site }]],
+      ["work-computer", "miko:task-browser:sign-in-failed", [{ task: "task", site }]],
       [
         "work-computer",
-        "inf:task-browser:sign-in-failed",
+        "miko:task-browser:sign-in-failed",
         [{ task: "task", site: "login.example" }],
       ],
     ]);
@@ -135,7 +135,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
   it("lists each computer's sites for Settings, says which could not be asked, and leaves out one not yet updated", async () => {
     const { browsers } = setup(
       async (channel) => {
-        expect(channel).toBe("inf:task-browser:sign-ins");
+        expect(channel).toBe("miko:task-browser:sign-ins");
         return { signIns: [{ site, savedAt: 1_000, id: "entry", automatic: true }] };
       },
       { computers: ["work-computer"] },
@@ -163,9 +163,9 @@ describe("signed-in sites a computer that runs work keeps", () => {
     expect(await browsers.removeThere("work-computer", site)).toEqual({ ok: true });
     expect(await browsers.removeAllThere("work-computer")).toEqual({ ok: true });
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:sign-in-rule", [{ site, id: "entry", automatic: true }]],
-      ["work-computer", "inf:task-browser:sign-in-remove", [{ site }]],
-      ["work-computer", "inf:task-browser:sign-in-remove-all", []],
+      ["work-computer", "miko:task-browser:sign-in-rule", [{ site, id: "entry", automatic: true }]],
+      ["work-computer", "miko:task-browser:sign-in-remove", [{ site }]],
+      ["work-computer", "miko:task-browser:sign-in-remove-all", []],
     ]);
     const away = setup(async () => {
       throw new DeviceOutOfReachError();
@@ -185,7 +185,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
     });
     browsers.privateSitesChanged([".corp.example"]);
     await new Promise((settle) => setImmediate(settle));
-    expect(asked).toEqual([["inf:task-browser:private-sites", [{ sites: [".corp.example"] }]]]);
+    expect(asked).toEqual([["miko:task-browser:private-sites", [{ sites: [".corp.example"] }]]]);
     expect(logs).toEqual([
       "could not give work-computer's browsers the private sites list: No such order",
     ]);
@@ -203,7 +203,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
       devices: {
         ask: async (_device, channel, args) => {
           asked.push([channel, args]);
-          return channel === "inf:task-browser:facts"
+          return channel === "miko:task-browser:facts"
             ? {
                 facts: [
                   {
@@ -237,7 +237,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
     reach?.({ deviceId: "work-computer", contact: "in-reach" });
     await vi.waitFor(() =>
       expect(asked).toContainEqual([
-        "inf:task-browser:private-sites",
+        "miko:task-browser:private-sites",
         [{ sites: [".corp.example"] }],
       ]),
     );
@@ -260,16 +260,16 @@ describe("a page's asks on that computer (docs/task-browser.md, \"A site's asks\
       view: "work-computer",
     });
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:take", [{ task: "task", handle, here: false }]],
-      ["work-computer", "inf:task-browser:take", [{ task: "task", handle, here: true }]],
+      ["work-computer", "miko:task-browser:take", [{ task: "task", handle, here: false }]],
+      ["work-computer", "miko:task-browser:take", [{ task: "task", handle, here: true }]],
       [
         "work-computer",
-        "inf:task-browser:input",
+        "miko:task-browser:input",
         [{ task: "task", input: { kind: "go", go: "reload" }, here: false }],
       ],
       [
         "work-computer",
-        "inf:task-browser:ask",
+        "miko:task-browser:ask",
         [{ task: "task", handle, id: 3, answer: "show", here: true }],
       ],
     ]);
@@ -318,7 +318,7 @@ describe('an address typed for a page that computer runs (docs/task-browser.md, 
     });
     expect(await browsers.captainInput("task", open)).toEqual({ ok: true });
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:input", [{ task: "task", input: open, here: false }]],
+      ["work-computer", "miko:task-browser:input", [{ task: "task", input: open, here: false }]],
     ]);
   });
 
@@ -326,7 +326,7 @@ describe('an address typed for a page that computer runs (docs/task-browser.md, 
     const { browsers, asked } = setup(async () => ({ ok: true }));
     expect(await browsers.captainInput("task", open)).toEqual({
       ok: false,
-      text: "Infinitary on the computer this browser runs on needs an update before you can type an address here.",
+      text: "Miko Crew on the computer this browser runs on needs an update before you can type an address here.",
     });
     expect(asked).toEqual([]);
   });
@@ -342,7 +342,7 @@ describe('Open over http for a page that computer runs (docs/task-browser.md, "O
     });
     expect(await browsers.captainInput("task", overHttp)).toEqual({ ok: true });
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:input", [{ task: "task", input: overHttp, here: false }]],
+      ["work-computer", "miko:task-browser:input", [{ task: "task", input: overHttp, here: false }]],
     ]);
   });
 
@@ -352,7 +352,7 @@ describe('Open over http for a page that computer runs (docs/task-browser.md, "O
     });
     expect(await browsers.captainInput("task", overHttp)).toEqual({
       ok: false,
-      text: "Infinitary on the computer this browser runs on needs an update before it can open a site over http.",
+      text: "Miko Crew on the computer this browser runs on needs an update before it can open a site over http.",
     });
     expect(asked).toEqual([]);
   });
@@ -374,7 +374,7 @@ describe('Point at on a page that computer runs (docs/task-browser.md, "Pointing
       changes: ["kept-sign-ins", "card-note-places"],
     });
     expect(await browsers.places("task")).toEqual(read);
-    expect(asked).toEqual([["work-computer", "inf:task-browser:places", [{ task: "task" }]]]);
+    expect(asked).toEqual([["work-computer", "miko:task-browser:places", [{ task: "task" }]]]);
   });
 
   it("asks nothing of a computer not yet updated, and says the page could not be read", async () => {

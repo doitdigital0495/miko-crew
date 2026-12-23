@@ -62,7 +62,7 @@ import { buildDiagnosticBody, type DiagnosticsConfig, type TelemetryClient } fro
  *   choice, so once the policy lets go it is followed again, under a new
  *   install ID.
  *
- * Every write pushes the whole view as `inf:sharing`, the same way the
+ * Every write pushes the whole view as `miko:sharing`, the same way the
  * captain's preferences travel.
  */
 
@@ -377,7 +377,7 @@ export class SharingService {
    */
   policyChanged(): void {
     this.followPolicy();
-    this.emit("inf:sharing", this.get());
+    this.emit("miko:sharing", this.get());
     this.flushDiagnostics();
   }
 
@@ -515,7 +515,7 @@ export class SharingService {
 
   private write(next: Sharing): void {
     this.settings.setSharing(next);
-    this.emit("inf:sharing", this.get());
+    this.emit("miko:sharing", this.get());
   }
 }
 

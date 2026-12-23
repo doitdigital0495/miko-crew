@@ -132,7 +132,7 @@ export type FrameMountSpec = {
   onLiveChange?: () => void;
   onLink?: (href: string) => void;
   /**
-   * A press on a `data-inf-draft` control in the frame's current document:
+   * A press on a `data-miko-draft` control in the frame's current document:
    * the words to start the message box with. Whether the press was the
    * captain's own is the caller's call, as a link's is.
    */
@@ -142,7 +142,7 @@ export type FrameMountSpec = {
    * pictures of its group as the frame saw them, and which one. The
    * envelope is checked here; which sources may be shown is the caller's
    * call (`viewablePictures`). `asked` says the body's own script asked
-   * for the drawing (`inf.picture`) rather than a press landing on it.
+   * for the drawing (`miko.picture`) rather than a press landing on it.
    */
   onImage?: (
     index: number,
@@ -218,8 +218,8 @@ export type FrameMountSpec = {
    */
   onQuestioned?: (where: FrameQuestioned) => void;
   /**
-   * A part of the body asked to open full screen (`inf.expand`), or, in the
-   * full-screen copy, said where it stands: which `[data-inf-expand]` part,
+   * A part of the body asked to open full screen (`miko.expand`), or, in the
+   * full-screen copy, said where it stands: which `[data-miko-expand]` part,
    * and its state as JSON. Only a mount that offers it tells the frame so.
    */
   onExpand?: (index: number, state: string) => void;
@@ -242,7 +242,7 @@ export type FrameMountSpec = {
   onAsking?: (asking: boolean | undefined) => void;
   /**
    * View state pushed down to the frame, re-pushed on every document birth
-   * (`inf.state` / `inf.onState`). Host-owned and not app data: the now
+   * (`miko.state` / `miko.onState`). Host-owned and not app data: the now
    * panel's selected row is the shell's, because the shell owns the pane
    * docked beside it.
    */
@@ -255,15 +255,15 @@ export type FrameMountSpec = {
   width?: CardWidth;
   /**
    * The card is maximized, its body read as prose or as a preview: pushed
-   * with the width as the document's `data-inf-maximized`.
+   * with the width as the document's `data-miko-maximized`.
    */
   maximized?: Maximized;
   /**
    * The box the card's chrome holds over the top right of the document, in
    * CSS pixels from its top and right edges (a merge card's risk chart,
    * docs/card-authoring.md "The risk chart"): the bridge sets it as
-   * `--inf-inset-width` and `--inf-inset-height`, which the frame stylesheet's
-   * `[data-inf-inset]` spacer keeps clear. Pushed after every `ready` and on
+   * `--miko-inset-width` and `--miko-inset-height`, which the frame stylesheet's
+   * `[data-miko-inset]` spacer keeps clear. Pushed after every `ready` and on
    * every change, the way the width is.
    */
   inset?: FrameInset;
@@ -353,7 +353,7 @@ const browserTimers: WatchdogTimers = {
   clearInterval: (handle) => globalThis.clearInterval(handle as ReturnType<typeof setInterval>),
 };
 
-/** The extension store's two ends, as the app's IPC serves them (`inf:plugins:db`). */
+/** The extension store's two ends, as the app's IPC serves them (`miko:plugins:db`). */
 export type FrameStoreDeps = {
   request: (request: PersonalStoreRequest) => Promise<PersonalStoreResponse>;
   onChange: (listener: (change: PersonalStoreChange) => void) => () => void;
@@ -570,7 +570,7 @@ export class FrameController {
     };
   }
 
-  /** Hands a part back its state from the full-screen copy (`inf-expanded`). */
+  /** Hands a part back its state from the full-screen copy (`miko-expanded`). */
   expanded(index: number, state: string): void {
     if (this.ready) this.port.post({ fm: V, type: "expanded", index, state });
   }

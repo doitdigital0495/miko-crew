@@ -28,7 +28,7 @@ const UPDATE: LocalYesOrder = {
 function computer(options: { required?: boolean; folder?: string } = {}) {
   let now = Date.UTC(2026, 11, 10, 9);
   let required = options.required ?? true;
-  const folder = options.folder ?? scratchDir("infinitary-local-yes-");
+  const folder = options.folder ?? scratchDir("miko-crew-local-yes-");
   const yes = createLocalYes({
     folder,
     required: () => required,
@@ -89,7 +89,7 @@ describe("the yes at a computer", () => {
   it("ends a yes on its own at 8 hours, telling its listeners and its file", () => {
     vi.useFakeTimers({ now: Date.UTC(2026, 11, 10, 9) });
     try {
-      const folder = scratchDir("infinitary-local-yes-");
+      const folder = scratchDir("miko-crew-local-yes-");
       const yes = createLocalYes({ folder, required: () => true, computer: () => "Build Mac" });
       yes.gate(LAPTOP);
       yes.answer({ device: "Work laptop" }, "allow");
@@ -202,7 +202,7 @@ describe("the yes at a computer", () => {
       },
       {
         title: "Work laptop asks to use this computer",
-        body: "Update Infinitary here from 0.8.18 to 0.8.19",
+        body: "Update Miko Crew here from 0.8.18 to 0.8.19",
         actions: ["Allow", "Not now"],
       },
     ]);

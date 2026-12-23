@@ -179,7 +179,7 @@ describe("never lose a draft", () => {
   it("puts back a turn the link refused as too long for one frame, saying why", async () => {
     const send = vi.fn(async () =>
       Promise.reject(
-        new Error(`Error invoking remote method 'inf:converse': Error: ${FRAME_REFUSAL}`),
+        new Error(`Error invoking remote method 'miko:converse': Error: ${FRAME_REFUSAL}`),
       ),
     );
     vi.stubGlobal("window", { infinitary: { conversation: { send } } });

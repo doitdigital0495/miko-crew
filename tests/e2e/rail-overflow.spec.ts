@@ -30,7 +30,7 @@ const cities = [
  * Shared resources: none beyond the default serial desktop lane.
  */
 test("crowded rails fold, own expand pins, and a More pick survives relaunch on either rail", async () => {
-  const userDataDir = scratchDir("infinitary-rail-room-");
+  const userDataDir = scratchDir("miko-crew-rail-room-");
   seedClockPanels(userDataDir, cities);
   let launched: LaunchedApp = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -145,7 +145,7 @@ test("crowded rails fold, own expand pins, and a More pick survives relaunch on 
  * none beyond the default serial desktop lane.
  */
 test("the first mate hears which panels a short rail folded for room and which it gathered into More", async () => {
-  const userDataDir = scratchDir("infinitary-rail-room-said-");
+  const userDataDir = scratchDir("miko-crew-rail-room-said-");
   seedClockPanels(userDataDir, cities);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {

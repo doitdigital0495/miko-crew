@@ -60,12 +60,12 @@ function bundleAt(dir: string, says: string): string {
  * welcome said, running its work from a kept copy in the background.
  */
 async function joined() {
-  const dataDir = scratchDir("infinitary-from-home-");
+  const dataDir = scratchDir("miko-crew-from-home-");
   const asked: string[][] = [];
   const background: BackgroundContext = {
     flavor: "dev",
     dataDir,
-    homeDir: scratchDir("infinitary-from-home-user-"),
+    homeDir: scratchDir("miko-crew-from-home-user-"),
     uid: 502,
     launchctl: async (args) => {
       asked.push([...args]);
@@ -110,7 +110,7 @@ afterEach(() => {
 describe("the work mode started by its home over Remote Login", () => {
   it("updates to the copy the home sent: stops the run, keeps the copy, starts it again", async () => {
     const at = await joined();
-    const sent = bundleAt(scratchDir("infinitary-from-home-sent-"), "the home's version");
+    const sent = bundleAt(scratchDir("miko-crew-from-home-sent-"), "the home's version");
     const outcome = await updateFromHome(
       { dataDir: at.dataDir, background: at.background, backgroundEnv: {}, expected: EXPECTED },
       sent,
@@ -138,7 +138,7 @@ describe("the work mode started by its home over Remote Login", () => {
   // an alpha and says why; a policy it cannot read keeps it on Stable too.
   it("refuses an alpha copy under a Stable lock, or an unreadable policy, before touching anything", async () => {
     const at = await joined();
-    const sent = bundleAt(scratchDir("infinitary-from-home-sent-"), "the home's version");
+    const sent = bundleAt(scratchDir("miko-crew-from-home-sent-"), "the home's version");
     for (const keepsStable of [
       async () => true,
       async (): Promise<boolean> => {
@@ -172,8 +172,8 @@ describe("the work mode started by its home over Remote Login", () => {
   // it was until they allow that one update.
   it("waits for the person here to allow an update over Remote Login, naming both versions", async () => {
     const at = await joined();
-    const sent = bundleAt(scratchDir("infinitary-from-home-sent-"), "the home's version");
-    const policy = scratchDir("infinitary-from-home-policy-");
+    const sent = bundleAt(scratchDir("miko-crew-from-home-sent-"), "the home's version");
+    const policy = scratchDir("miko-crew-from-home-policy-");
     writeFileSync(join(policy, "managed-policy.json"), '{"requireLocalApproval":true}');
     const stdout = new PassThrough();
     let output = "";
@@ -335,7 +335,7 @@ describe("the work mode started by its home over Remote Login", () => {
 
   it("updates over Remote Login once the person here allows that one update", async () => {
     const at = await joined();
-    const sent = bundleAt(scratchDir("infinitary-from-home-sent-"), "the home's version");
+    const sent = bundleAt(scratchDir("miko-crew-from-home-sent-"), "the home's version");
     const yes = createLocalYes({
       folder: at.dataDir,
       required: () => true,
@@ -389,7 +389,7 @@ describe("the work mode started by its home over Remote Login", () => {
       ["0.9.1-alpha.3", false],
     ] as const) {
       const at = await joined();
-      const sent = bundleAt(scratchDir("infinitary-from-home-sent-"), "the home's version");
+      const sent = bundleAt(scratchDir("miko-crew-from-home-sent-"), "the home's version");
       expect(
         await updateFromHome(
           {
@@ -435,7 +435,7 @@ describe("the work mode started by its home over Remote Login", () => {
     "finishes an admitted local %s when managed access turns off during the agent stop",
     async (command) => {
       const at = await joined();
-      const dir = scratchDir("infinitary-from-home-policy-");
+      const dir = scratchDir("miko-crew-from-home-policy-");
       const off = join(dir, "managed-policy.json");
       const create = policyRuntime.createManagedPolicy;
       let owner: policyRuntime.ManagedPolicyOwner | undefined;
@@ -566,7 +566,7 @@ describe("the work mode started by its home over Remote Login", () => {
     const agents = join(at.background.homeDir, "Library", "LaunchAgents");
     rmSync(agents, { recursive: true, force: true });
     writeFileSync(agents, "not a folder");
-    const sent = bundleAt(scratchDir("infinitary-from-home-sent-"), "the home's version");
+    const sent = bundleAt(scratchDir("miko-crew-from-home-sent-"), "the home's version");
     expect(
       await updateFromHome(
         { dataDir: at.dataDir, background: at.background, backgroundEnv: {}, expected: EXPECTED },
@@ -696,7 +696,7 @@ describe("the work mode started by its home over Remote Login", () => {
 
   it("refuses a folder that runs work for another home or as another computer, and touches nothing there", async () => {
     const at = await joined();
-    const sent = bundleAt(scratchDir("infinitary-from-home-sent-"), "the home's version");
+    const sent = bundleAt(scratchDir("miko-crew-from-home-sent-"), "the home's version");
     for (const expected of [
       { ...EXPECTED, homeKey: "L".repeat(43) },
       { ...EXPECTED, deviceId: "another" },
@@ -725,7 +725,7 @@ describe("the work mode started by its home over Remote Login", () => {
   });
 
   it("refuses a folder that joined nothing, and one someone runs work from by hand, starting its run again", async () => {
-    const empty = scratchDir("infinitary-from-home-");
+    const empty = scratchDir("miko-crew-from-home-");
     const context = { dataDir: empty, background: null, backgroundEnv: {}, expected: EXPECTED };
     expect(await removeFromHome(context)).toEqual({ firstmate: "refused", reason: "not-joined" });
     expect(await updateFromHome(context, bundleAt(empty, "sent"))).toEqual({
@@ -736,7 +736,7 @@ describe("the work mode started by its home over Remote Login", () => {
     const at = await joined();
     // The process that started this one works from the folder by hand.
     writeFileSync(join(at.dataDir, "running.lock"), `${process.ppid}\n`);
-    const sent = bundleAt(scratchDir("infinitary-from-home-sent-"), "the home's version");
+    const sent = bundleAt(scratchDir("miko-crew-from-home-sent-"), "the home's version");
     expect(
       await updateFromHome(
         {
@@ -765,7 +765,7 @@ describe("the work mode started by its home over Remote Login", () => {
   it("goes back to the copy it replaced when the one the home sent never reaches the home", async () => {
     const at = await joined();
     // A launchctl of the test's own, so the watcher the update leaves can ask it too.
-    const dir = scratchDir("infinitary-from-home-launchctl-");
+    const dir = scratchDir("miko-crew-from-home-launchctl-");
     const log = join(dir, "asked.log");
     const program = join(dir, "launchctl");
     writeFileSync(program, `#!/bin/sh\necho "$*" >> "${log}"\n`, { mode: 0o755 });
@@ -774,7 +774,7 @@ describe("the work mode started by its home over Remote Login", () => {
     const file = join(at.background.homeDir, "Library", "LaunchAgents", `${label}.plist`);
     const agent = readFileSync(file, "utf8");
     const record = readFileSync(join(at.dataDir, "installed.json"), "utf8");
-    const sent = bundleAt(scratchDir("infinitary-from-home-sent-"), "the home's version");
+    const sent = bundleAt(scratchDir("miko-crew-from-home-sent-"), "the home's version");
 
     const outcome = await updateFromHome(
       { dataDir: at.dataDir, background, backgroundEnv: {}, expected: EXPECTED, trialSeconds: 1 },
@@ -807,7 +807,7 @@ describe("the work mode started by its home over Remote Login", () => {
     const at = await joined();
     // A launchctl of the test's own for a Mac nobody is logged in to: the
     // agent's domain is unknown, so the agent starts at the next login.
-    const dir = scratchDir("infinitary-from-home-launchctl-");
+    const dir = scratchDir("miko-crew-from-home-launchctl-");
     const program = join(dir, "launchctl");
     writeFileSync(
       program,
@@ -815,7 +815,7 @@ describe("the work mode started by its home over Remote Login", () => {
       { mode: 0o755 },
     );
     const background: BackgroundContext = { ...at.background, launchctl: launchctlAt(program) };
-    const sent = bundleAt(scratchDir("infinitary-from-home-sent-"), "the home's version");
+    const sent = bundleAt(scratchDir("miko-crew-from-home-sent-"), "the home's version");
 
     const outcome = await updateFromHome(
       { dataDir: at.dataDir, background, backgroundEnv: {}, expected: EXPECTED, trialSeconds: 1 },

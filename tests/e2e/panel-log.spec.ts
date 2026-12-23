@@ -31,7 +31,7 @@ function chattyLines(path: string): string[] {
 const holding = (lines: string[], words: string) => lines.some((line) => line.includes(words));
 
 test("a panel's own lines, what its process prints and the host's line about it reach the panel log", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-panel-log-");
+  const userDataDir = scratchDir("miko-crew-e2e-panel-log-");
   const paths = appPathsFor(userDataDir);
   mkdirSync(paths.personalWorkspaceDir, { recursive: true });
   seedChattyPanel(paths.personalWorkspaceDir);

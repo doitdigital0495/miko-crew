@@ -67,7 +67,7 @@ it.each([1_000_000, 200_000])(
       modelsPath,
       catalogBaseUrl: api.url,
     });
-    const root = scratchDir("infinitary-pi-seat-compaction-");
+    const root = scratchDir("miko-crew-pi-seat-compaction-");
     const cwd = join(root, "home");
     mkdirSync(cwd);
     session = await createPiSessionFactory({ agentDir: join(root, "pi") }).open(
@@ -134,7 +134,7 @@ it("a first mate's real Pi seat summarizes below its model's 272,000-token price
     modelsPath,
     catalogBaseUrl: api.url,
   });
-  const root = scratchDir("infinitary-pi-seat-price-step-");
+  const root = scratchDir("miko-crew-pi-seat-price-step-");
   const cwd = join(root, "home");
   mkdirSync(cwd);
   session = await createPiSessionFactory({ agentDir: join(root, "pi") }).open(
@@ -200,7 +200,7 @@ async function solSeat(point: () => SummaryPoint) {
     modelsPath,
     catalogBaseUrl: api.url,
   });
-  const root = scratchDir("infinitary-pi-seat-summary-point-");
+  const root = scratchDir("miko-crew-pi-seat-summary-point-");
   const cwd = join(root, "home");
   mkdirSync(cwd);
   session = await createPiSessionFactory({ agentDir: join(root, "pi") }).open(
@@ -319,7 +319,7 @@ async function foldSeat(
     modelsPath,
     catalogBaseUrl: api.url,
   });
-  const root = scratchDir("infinitary-pi-seat-fold-recovery-");
+  const root = scratchDir("miko-crew-pi-seat-fold-recovery-");
   const cwd = join(root, "home");
   mkdirSync(cwd);
   const note = boundTool({

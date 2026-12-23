@@ -18,13 +18,13 @@ import { openSize, openWindow } from "./window";
 
 test("a first launch with something set up promises no switch", async () => {
   const home = freshHome();
-  const { untouched: _untouched, ...used } = home["inf:app:first-run"] as FirstRunView;
+  const { untouched: _untouched, ...used } = home["miko:app:first-run"] as FirstRunView;
   expect(used.gateOpen).toBe(true);
   // The shell answers as it does for a used profile: it would not follow along, though both other ways join.
   const bridge = fakeBridge({
     ...home,
-    "inf:app:first-run": used,
-    "inf:devices:follow-added": {
+    "miko:app:first-run": used,
+    "miko:devices:follow-added": {
       followed: false,
       follows: false,
       joins: true,
@@ -43,6 +43,6 @@ test("a first launch with something set up promises no switch", async () => {
   // The address to type there is still shown, with Copy.
   expect(aside.querySelectorAll("[data-join-set-up-address]").length).toBeGreaterThan(0);
   // The shell is asked, so it notes this window keeps its own first mate when a grant comes.
-  expect(bridge.requests("inf:devices:follow-added").length).toBeGreaterThan(0);
+  expect(bridge.requests("miko:devices:follow-added").length).toBeGreaterThan(0);
   expect(unansweredOf(bridge)).toEqual([]);
 });

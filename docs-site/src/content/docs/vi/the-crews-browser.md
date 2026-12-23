@@ -46,11 +46,11 @@ Nếu máy tính làm việc mất kết nối khi máy tính chính tắt trìn
 
 Trình duyệt chạy trên máy tính nơi tác vụ chạy, và thuộc về riêng tác vụ đó.
 Nó bắt đầu trống và chưa đăng nhập vào đâu cả, tách biệt với trình duyệt của bạn, nên không bao giờ dùng các đăng nhập, lịch sử hay mật khẩu đã lưu của trình duyệt của bạn.
-Khi Google Chrome hoặc Microsoft Edge được cài trên máy tính đó, trình duyệt của tác vụ chạy trong đó, cũng tách biệt như vậy; nếu không, nó dùng trình duyệt riêng của Infinitary.
+Khi Google Chrome hoặc Microsoft Edge được cài trên máy tính đó, trình duyệt của tác vụ chạy trong đó, cũng tách biệt như vậy; nếu không, nó dùng trình duyệt riêng của Miko Crew.
 Trên máy tính do tổ chức của bạn quản lý, quản trị viên có thể yêu cầu dùng Chrome hoặc Edge: khi đó mỗi trình duyệt khởi động với một hồ sơ mới theo chính sách trình duyệt của tổ chức, và nếu không dùng được cái nào, trình duyệt không mở, đồng thời thủy thủ và thẻ Trình duyệt cho biết lý do.
 Cửa sổ của nó luôn được thu nhỏ, và việc thủy thủ chụp ảnh trang không bao giờ đưa nó lên màn hình của bạn.
 Nó có thể hiện ra trong chốc lát khi một trang web mở trang thứ hai, và trên Linux cũng vậy khi trình duyệt mở ra.
-Trên Linux, một lần nhấp vào trang cũng có thể đưa nó lên trước và cho nó nhận bàn phím, và khi đó Infinitary yêu cầu Chrome thu nhỏ nó lại.
+Trên Linux, một lần nhấp vào trang cũng có thể đưa nó lên trước và cho nó nhận bàn phím, và khi đó Miko Crew yêu cầu Chrome thu nhỏ nó lại.
 Không có gì mà một trang yêu cầu được mở trong trình duyệt của bạn hay trong ứng dụng khác.
 Một lần đăng nhập cố mở ứng dụng trên máy tính của bạn, chẳng hạn ứng dụng xác thực, cũng bị từ chối.
 Khi bạn đang điều khiển, dòng dưới thanh địa chỉ sẽ cho biết: hãy đăng nhập theo cách khác, chẳng hạn bằng mã.
@@ -65,7 +65,7 @@ Khi thủy thủ đang điều khiển, trình duyệt từ chối trang nào y�
 Một trang yêu cầu passkey sẽ được báo là không có, nên trang đó đưa ra cách khác, chẳng hạn mật khẩu hoặc mã.
 Khi một trang cần đăng nhập, mã hoặc thanh toán, thủy thủ sẽ hỏi bạn ([bên dưới](#when-a-page-needs-you)).
 
-Trình duyệt dừng khi thủy thủ đóng nó, khi bạn nhấn **Dừng trình duyệt**, khi tác vụ của nó đóng, sau 30 phút không dùng trong lúc không ai theo dõi, hoặc khi Infinitary thoát.
+Trình duyệt dừng khi thủy thủ đóng nó, khi bạn nhấn **Dừng trình duyệt**, khi tác vụ của nó đóng, sau 30 phút không dùng trong lúc không ai theo dõi, hoặc khi Miko Crew thoát.
 Mỗi máy tính chạy cùng lúc số trình duyệt tác vụ mà bộ nhớ của nó cho phép: một cho mỗi 4 GB, tối đa một cho mỗi bộ xử lý, và không bao giờ quá 16.
 Máy tính 16 GB chạy bốn, máy 8 GB chạy hai.
 
@@ -116,7 +116,7 @@ Khi bạn đang điều khiển:
 - bạn có thể gõ hoặc dán một địa chỉ web vào ô địa chỉ, nơi bạn vào được bằng một cú nhấp hoặc ⌥⌘L (Ctrl+Alt+L trên Linux và Windows), và nhấn Enter để mở; không có gì ghi lại những gì bạn gõ ở đó, nên một liên kết đăng nhập từ email của bạn không bao giờ cần đi qua một thẻ;
 - một trang web không trả lời qua https, hoặc một liên kết dẫn tới http thường, sẽ đưa ra **Mở qua http** ở dòng dưới ô địa chỉ; cú nhấp của bạn mở trang đó qua http cho đến khi bạn trả lại quyền điều khiển, ô địa chỉ ghi **Không bảo mật** trong lúc bạn ở đó, và thủy thủ vẫn chỉ mở trang web qua https;
 - một trang yêu cầu camera, micrô, bộ nhớ tạm hoặc thông báo của bạn sẽ hỏi bạn ở một dòng phía trên trang, với **Cho phép một lần** và **Để sau**, và Trả lại quyền điều khiển sẽ thu hồi những gì bạn đã cho phép;
-- một trang yêu cầu một tệp sẽ mở trình chọn tệp riêng của Infinitary cho bạn.
+- một trang yêu cầu một tệp sẽ mở trình chọn tệp riêng của Miko Crew cho bạn.
 
 Sau khi bạn trao lại, thủy thủ nhìn lại trang từ đầu.
 Thủy thủ không đọc những gì bạn đã gõ vào các ô của trang: chúng hiển thị là đã điền, với nội dung được ẩn.
@@ -187,12 +187,12 @@ Nếu một đăng nhập đã giữ không đăng nhập được trang, thẻ 
 
 Một số trang cần một đăng nhập mà thủy thủ đoàn tự dùng được, chẳng hạn một tài khoản riêng bạn lập cho trang kế toán.
 Trong Cài đặt → **Bí mật**, ở mục **Trang đã đăng nhập**, bấm **Thêm thông tin đăng nhập**, nhập trang, tên người dùng và mật khẩu, rồi chọn quy tắc, **Dùng mà không cần hỏi** hoặc **Hỏi tôi mỗi lần**.
-Infinitary giữ cả hai giá trị trong Bí mật, nơi chỉ bạn thấy chúng tồn tại.
+Miko Crew giữ cả hai giá trị trong Bí mật, nơi chỉ bạn thấy chúng tồn tại.
 Trên máy điều khiển thuyền phó của bạn từ nơi khác, biểu mẫu này nằm ở Cài đặt → **Chung**, mục **Đăng nhập trang web**.
 
-Khi trình duyệt của một tác vụ ở trang của trang web đó, thành viên yêu cầu Infinitary đăng nhập, và Infinitary gõ tên người dùng cùng mật khẩu vào chính biểu mẫu đăng nhập của trang, kể cả khi biểu mẫu nằm trong một khung của cùng trang web.
+Khi trình duyệt của một tác vụ ở trang của trang web đó, thành viên yêu cầu Miko Crew đăng nhập, và Miko Crew gõ tên người dùng cùng mật khẩu vào chính biểu mẫu đăng nhập của trang, kể cả khi biểu mẫu nằm trong một khung của cùng trang web.
 Thành viên không bao giờ đọc giá trị nào: các trường hiện "(value hidden)", không chụp ảnh khi một trường đang chứa giá trị, và Hoạt động của tác vụ ghi mỗi lần đăng nhập của bạn được dùng, không kèm giá trị.
-Infinitary không bao giờ bấm nút của biểu mẫu; thành viên hoặc bạn làm việc đó.
+Miko Crew không bao giờ bấm nút của biểu mẫu; thành viên hoặc bạn làm việc đó.
 Mật khẩu chỉ được gõ vào trường mật khẩu, chỉ trên trang của trang web bạn đã lưu, và không bao giờ qua http thường.
 Mã gửi về điện thoại không được hỗ trợ: hãy tự đăng nhập.
 Với **Hỏi tôi mỗi lần**, tác vụ hỏi trước trên thẻ của nó, và **Dùng đăng nhập example.com của tôi** cho phép nó gõ.
@@ -243,5 +243,5 @@ Một tệp thủy thủ không có là việc bạn đưa: thủy thủ hỏi b
 Một tác vụ chạy trên máy tính khác của bạn có trình duyệt ở đó.
 Bạn theo dõi và tiếp quản nó từ bất kỳ cửa sổ nào, như với một trình duyệt trên máy tính này.
 Máy tính đó giữ các trang đã đăng nhập riêng, và danh sách [trang riêng tư](#private-sites) cũng áp dụng ở đó.
-Một trang ở đó yêu cầu một tệp khi bạn đang điều khiển sẽ chờ thủy thủ, vì trình chọn tệp của Infinitary không đến được máy tính đó.
+Một trang ở đó yêu cầu một tệp khi bạn đang điều khiển sẽ chờ thủy thủ, vì trình chọn tệp của Miko Crew không đến được máy tính đó.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).

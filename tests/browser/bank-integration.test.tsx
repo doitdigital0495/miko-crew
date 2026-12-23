@@ -95,19 +95,19 @@ test("Settings -> Integrations links a read-only bank through setup, picker, and
     ],
   };
 
-  bridge.answer("inf:integrations:list", () => currentView);
-  bridge.answer("inf:retention:scope", {
+  bridge.answer("miko:integrations:list", () => currentView);
+  bridge.answer("miko:retention:scope", {
     knowledge: false,
     kept: [
       { label: "google-data", days: 30, what: "Google content" },
       { label: "bank-data", days: 30, what: "bank data" },
     ],
   });
-  bridge.answer("inf:integrations:bank:prepare", {
+  bridge.answer("miko:integrations:bank:prepare", {
     certificate: "-----BEGIN CERTIFICATE-----\nTESTCERT\n-----END CERTIFICATE-----\n",
     redirectUrl: "https://enablebanking-callback.invalid/callback",
   });
-  bridge.answer("inf:integrations:bank:app", () => {
+  bridge.answer("miko:integrations:bank:app", () => {
     currentView = {
       ...currentView,
       addable: currentView.addable.map((a) =>
@@ -116,7 +116,7 @@ test("Settings -> Integrations links a read-only bank through setup, picker, and
     };
     return currentView;
   });
-  bridge.answer("inf:integrations:bank:aspsps", {
+  bridge.answer("miko:integrations:bank:aspsps", {
     banks: [
       {
         name: "Knab",
@@ -135,13 +135,13 @@ test("Settings -> Integrations links a read-only bank through setup, picker, and
     ],
   });
   const openedUrls: string[] = [];
-  bridge.answer("inf:app:open-external", (url) => {
+  bridge.answer("miko:app:open-external", (url) => {
     openedUrls.push(url);
     return { ok: true };
   });
   let linkCount = 0;
   const linkStarts: Array<{ bank: string; country: string; psuType: string }> = [];
-  bridge.answer("inf:integrations:bank:link-start", (input) => {
+  bridge.answer("miko:integrations:bank:link-start", (input) => {
     linkCount += 1;
     const req = input as { bank: string; country: string; psuType: string };
     linkStarts.push(req);
@@ -151,7 +151,7 @@ test("Settings -> Integrations links a read-only bank through setup, picker, and
       redirectUrl: "https://enablebanking-callback.invalid/callback",
     };
   });
-  bridge.answer("inf:integrations:bank:link-finish", (input) => {
+  bridge.answer("miko:integrations:bank:link-finish", (input) => {
     const linkId = (input as { linkId: string }).linkId;
     if (linkId === "link-1") {
       currentView = {

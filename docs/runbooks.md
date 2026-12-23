@@ -66,7 +66,7 @@ Removal does not turn the replaced built-in back on or remove a separately insta
 An organization may limit where runbooks are added from with the `allowedInstallSources` policy key (`docs/managed-policy.md`, "Install sources").
 An add from a place no entry allows is refused before anything is fetched, and again at the Add it click.
 An added runbook whose saved source the policy no longer allows serves nowhere, and a built-in it replaced serves in its place.
-Its row in Settings > Runbooks reads Blocked by your organization, with Remove in place of its switch; Remove asks once in the row and removes it as the first mate's remove does (`inf:settings:runbooks:remove`), turning on the built-in it replaced only while that built-in serves in its place (the runbook's own switch on, the built-in neither locked nor replaced by a locked runbook), so removing it changes nothing the crew is served.
+Its row in Settings > Runbooks reads Blocked by your organization, with Remove in place of its switch; Remove asks once in the row and removes it as the first mate's remove does (`miko:settings:runbooks:remove`), turning on the built-in it replaced only while that built-in serves in its place (the runbook's own switch on, the built-in neither locked nor replaced by a locked runbook), so removing it changes nothing the crew is served.
 Built-in runbooks and the person's own runbooks are never blocked by this key.
 
 An installed manifest uses the bundle's schema and additionally names `author` and `version`.

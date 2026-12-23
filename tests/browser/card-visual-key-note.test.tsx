@@ -16,10 +16,10 @@ const TITLE = "Status: the conversation view";
 test("Enter opens the note popover on a selected task key the body links", async () => {
   const { bridge, frame, home } = await vimWindow(TITLE, { title: TITLE });
   const { useShellStore } = await import("../../src/renderer/src/app/store");
-  const key = (home["inf:tasks:board"] as TaskBoard).tasks[0]?.key;
+  const key = (home["miko:tasks:board"] as TaskBoard).tasks[0]?.key;
   if (!key) throw new Error("The seeded home's board lists no task");
   await expect
-    .poll(() => inCardBody(TITLE, () => document.querySelector("[data-inf-key]")?.textContent))
+    .poll(() => inCardBody(TITLE, () => document.querySelector("[data-miko-key]")?.textContent))
     .toBe(key);
 
   await findWords(key);

@@ -30,7 +30,7 @@ function contactWith(
     ask: async (_deviceId, channel, args) => {
       const task = (args as [{ task?: string }?])[0]?.task;
       asked.push(task ? `${channel} ${task}` : channel);
-      if (channel !== "inf:session:roster") return new Promise(() => {});
+      if (channel !== "miko:session:roster") return new Promise(() => {});
       return {
         tasksDir: join(paths.userData, "there", "tasks"),
         worktreesDir: join(paths.userData, "there", "worktrees"),
@@ -113,9 +113,9 @@ describe("a work computer's contact", () => {
     ]);
     await roster.reach();
     expect(roster.asked.toSorted()).toEqual([
-      "inf:session:close t-closing",
-      "inf:session:close t-elsewhere",
-      "inf:session:roster",
+      "miko:session:close t-closing",
+      "miko:session:close t-elsewhere",
+      "miko:session:roster",
     ]);
   });
 

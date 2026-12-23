@@ -183,7 +183,7 @@ async function captainMoves(page: Page, id: string): Promise<string[]> {
 
 test("the task board moves tasks by drag and by menu, asking on the tile and writing only what was confirmed", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-task-board-moves-");
+  const userDataDir = scratchDir("miko-crew-task-board-moves-");
   seedMoves(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   const { app, page } = launched;

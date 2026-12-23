@@ -23,16 +23,16 @@ source:
   "#later-launches":
     "929dc9f5544022f1"
 title: Lần mở đầu tiên
-description: Những gì Infinitary hiển thị lần đầu bạn mở ứng dụng, cách chọn nơi thuyền phó của bạn hoạt động, cách kết nối gói đăng ký và cách thêm dự án đầu tiên.
+description: Những gì Miko Crew hiển thị lần đầu bạn mở ứng dụng, cách chọn nơi thuyền phó của bạn hoạt động, cách kết nối gói đăng ký và cách thêm dự án đầu tiên.
 ---
 
 Trước khi bắt đầu, hãy xem [những gì bạn cần](/vi/install/).
-Trang này hướng dẫn lần đầu tiên bạn mở Infinitary và những gì thay đổi sau đó.
+Trang này hướng dẫn lần đầu tiên bạn mở Miko Crew và những gì thay đổi sau đó.
 
 ## Cửa sổ hiển thị gì {#what-the-window-shows}
 
-Lần đầu bạn mở Infinitary, thuyền phó của bạn chào bạn ở giữa cửa sổ.
-Bên dưới là dòng **Chào mừng đến với Infinitary, thuyền trưởng**, kèm một lời từ thuyền phó:
+Lần đầu bạn mở Miko Crew, thuyền phó của bạn chào bạn ở giữa cửa sổ.
+Bên dưới là dòng **Chào mừng đến với Miko Crew, thuyền trưởng**, kèm một lời từ thuyền phó:
 
 > Tôi là thuyền phó của bạn.
 > Tôi sẽ giúp bạn điều phối thủy thủ đoàn.
@@ -75,7 +75,7 @@ Một nút xuất hiện cho mỗi nhà cung cấp mà thuyền phó có thể d
 3. Chờ trong khi cửa sổ cho biết đang kết nối.
    Khi gói đăng ký có thể trả lời, màn hình chào mừng mờ dần và ô tin nhắn mở ra.
 
-Nếu bạn dùng Claude, Infinitary dùng Claude Code bạn đã cài trên máy tính này.
+Nếu bạn dùng Claude, Miko Crew dùng Claude Code bạn đã cài trên máy tính này.
 Nếu chưa có, nút Claude sẽ nhắc bạn cài Claude Code trước.
 
 Nếu gói đăng ký đã được kết nối nhưng vẫn không thể trả lời, cửa sổ ghi **Thiết lập thuyền phó của bạn trên máy tính này**, mở ở lựa chọn Máy tính này và cho biết còn thiếu gì.
@@ -90,21 +90,21 @@ Cửa sổ hiển thị **Thiết lập tôi trên một máy tính khác**.
    Các máy tính trong cùng mạng được liệt kê dưới **Trên mạng này**, để bạn có thể chọn một máy.
 2. Nhấn **Tiếp tục**.
 
-Sau đó Infinitary thiết lập thuyền phó của bạn ở đó, từng bước một, dưới dòng “Đang thiết lập thuyền phó của bạn trên” kèm tên máy tính đó:
+Sau đó Miko Crew thiết lập thuyền phó của bạn ở đó, từng bước một, dưới dòng “Đang thiết lập thuyền phó của bạn trên” kèm tên máy tính đó:
 
 1. **Đọc khóa SSH của máy**: hiển thị dòng khóa của máy tính và yêu cầu bạn xác nhận trước khi đăng nhập.
-2. **Đăng nhập bằng khóa SSH của bạn**: nếu máy tính không nhận khóa của bạn, Infinitary sẽ hỏi mật khẩu của tài khoản đó một lần.
+2. **Đăng nhập bằng khóa SSH của bạn**: nếu máy tính không nhận khóa của bạn, Miko Crew sẽ hỏi mật khẩu của tài khoản đó một lần.
 3. **Kiểm tra hệ thống của máy**.
-4. **Gửi Infinitary**.
+4. **Gửi Miko Crew**.
 5. **Khởi chạy thuyền phó của bạn ở đó**, để nó khởi chạy lại sau mỗi lần khởi động lại máy.
 6. **Kết nối từ đây**.
 7. **Kết nối gói đăng ký cho máy đó**.
 
 Mỗi bước đã xong cho biết nó tìm thấy gì.
 Nếu một bước dừng lại, nó cho biết điều gì đã làm nó dừng và nên thử gì, kèm **Hỏi lại**, **Thiết lập bằng câu lệnh** và **Quay lại**.
-Nếu Infinitary đã chạy sẵn ở đó, nó đề nghị **Kết nối tới máy đó**.
-Một máy tính Linux đăng nhập cho bạn bằng root sẽ được đề nghị một tài khoản thường tên là `infinitary` cho thuyền phó của bạn, vì Infinitary không chạy dưới quyền root.
-**Hủy** dừng ở bước tiếp theo; nếu thuyền phó của bạn chưa khởi chạy ở đó, bản Infinitary đã gửi sang sẽ bị xóa.
+Nếu Miko Crew đã chạy sẵn ở đó, nó đề nghị **Kết nối tới máy đó**.
+Một máy tính Linux đăng nhập cho bạn bằng root sẽ được đề nghị một tài khoản thường tên là `infinitary` cho thuyền phó của bạn, vì Miko Crew không chạy dưới quyền root.
+**Hủy** dừng ở bước tiếp theo; nếu thuyền phó của bạn chưa khởi chạy ở đó, bản Miko Crew đã gửi sang sẽ bị xóa.
 
 Khi đã kết nối, cửa sổ này hiển thị thuyền phó trên máy tính đó.
 Cửa sổ ghi **Kết nối gói đăng ký để bắt đầu**: chọn một nhà cung cấp và đăng nhập từ đây, như trong [Kết nối gói đăng ký](#connect-a-subscription).
@@ -113,7 +113,7 @@ Cửa sổ ghi **Kết nối gói đăng ký để bắt đầu**: chọn một 
 
 **Thiết lập bằng câu lệnh** hiển thị cùng quá trình thiết lập dưới dạng các lệnh để chạy trên máy tính kia:
 
-1. Cài Infinitary ở đó.
+1. Cài Miko Crew ở đó.
 2. Khởi chạy thuyền phó của bạn ở đó:
 
    ```sh
@@ -142,13 +142,13 @@ Một nhóm ghi “Thuyền phó của bạn đang ở trên máy tính khác”
   Khi máy tính đó thêm máy này, cửa sổ này tự mở thuyền phó của bạn, miễn là chưa có gì được thiết lập trong cửa sổ, chẳng hạn một lần đăng nhập hay một dự án.
 - **Dán liên kết**: dán một liên kết được tạo trên máy tính nơi thuyền phó của bạn hoạt động, trong Cài đặt → Thiết bị hoặc bằng cách hỏi thuyền phó, rồi nhấn **Tiếp tục**.
 - **Tham gia bằng địa chỉ**: nhập địa chỉ bạn dùng để đăng nhập vào máy tính đó qua SSH.
-  Nếu Infinitary chưa mở ở đó, **Thiết lập từ đây** sẽ thiết lập thuyền phó của bạn trên máy đó, như trong [Thiết lập trên máy tính khác](#set-it-up-on-another-computer).
+  Nếu Miko Crew chưa mở ở đó, **Thiết lập từ đây** sẽ thiết lập thuyền phó của bạn trên máy đó, như trong [Thiết lập trên máy tính khác](#set-it-up-on-another-computer).
 
-Infinitary hỏi một lần có điều khiển thuyền phó của bạn từ đó hay không; nhấn **Điều khiển từ đây**.
+Miko Crew hỏi một lần có điều khiển thuyền phó của bạn từ đó hay không; nhấn **Điều khiển từ đây**.
 
 Một cửa sổ mà bạn đã thiết lập gì đó sẽ giữ thuyền phó riêng của nó: dùng **Dán liên kết** hoặc **Tham gia bằng địa chỉ** để điều khiển thuyền phó kia từ đây.
-Nếu Infinitary đang đóng khi máy tính đó thêm máy này, ứng dụng sẽ mở thuyền phó của bạn ở lần khởi chạy tiếp theo, bất kể đã thiết lập gì trong đó.
-Một cửa sổ bên cạnh một Infinitary bạn tự khởi chạy từ Terminal sẽ giữ thuyền phó của Infinitary đó và không đưa ra cách nào trong hai cách trên; hãy dừng Infinitary đó trước để dùng chúng.
+Nếu Miko Crew đang đóng khi máy tính đó thêm máy này, ứng dụng sẽ mở thuyền phó của bạn ở lần khởi chạy tiếp theo, bất kể đã thiết lập gì trong đó.
+Một cửa sổ bên cạnh một Miko Crew bạn tự khởi chạy từ Terminal sẽ giữ thuyền phó của Miko Crew đó và không đưa ra cách nào trong hai cách trên; hãy dừng Miko Crew đó trước để dùng chúng.
 Một máy tính Windows chỉ hiển thị **Dán liên kết** và **Tham gia bằng địa chỉ**.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
@@ -212,15 +212,15 @@ Xem [Dự án](/vi/projects/) để biết các lựa chọn ở đó.
 
 ## Những lần mở sau {#later-launches}
 
-Khi một gói đăng ký có thể trả lời, Infinitary mở thẳng tới ô tin nhắn.
+Khi một gói đăng ký có thể trả lời, Miko Crew mở thẳng tới ô tin nhắn.
 Thẻ, tác vụ và thủy thủ đoàn của bạn vẫn ở nguyên chỗ bạn để lại.
 
-Sau khi Infinitary cập nhật, một thẻ ghi phiên bản mới và những gì đã thay đổi.
+Sau khi Miko Crew cập nhật, một thẻ ghi phiên bản mới và những gì đã thay đổi.
 Bạn có thể đọc lại sau trong [Cài đặt → Chung](/vi/settings/#general), dưới mục Phiên bản.
-Trên Mac, mục **Có gì mới trong Infinitary** trong menu Trợ giúp cũng mở thẻ đó.
+Trên Mac, mục **Có gì mới trong Miko Crew** trong menu Trợ giúp cũng mở thẻ đó.
 
 Nếu gói đăng ký cuối cùng của bạn ngừng hoạt động, chẳng hạn vì bạn đã đăng xuất, màn hình chào mừng sẽ quay lại cho đến khi một gói có thể trả lời trở lại.
 Nếu hạn mức gói của bạn đã hết, thuyền phó sẽ hiển thị một thẻ cho biết điều đó, và giữ lại tin nhắn của bạn cho đến khi có thể trả lời.
 Xem [Gói đăng ký và hạn mức](/vi/subscriptions-and-quota/).
 
-Để mở Infinitary khi bạn đăng nhập vào máy tính, hãy bật **Khởi chạy khi đăng nhập** trong Cài đặt → Chung.
+Để mở Miko Crew khi bạn đăng nhập vào máy tính, hãy bật **Khởi chạy khi đăng nhập** trong Cài đặt → Chung.

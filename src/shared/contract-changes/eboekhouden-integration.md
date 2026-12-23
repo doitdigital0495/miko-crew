@@ -1,2 +1,2 @@
-Adds the `eboekhouden` Integrations kind: rows of that kind in `inf:integrations:list` and `inf:integrations`, an addable entry for it, and the `inf:integrations:eboekhouden:connect` request that keeps an API token as a hidden Secrets entry.
+Adds the `eboekhouden` Integrations kind: rows of that kind in `miko:integrations:list` and `miko:integrations`, an addable entry for it, and the `miko:integrations:eboekhouden:connect` request that keeps an API token as a hidden Secrets entry.
 Older desktop views that do not list `eboekhouden-integration` are sent neither `eboekhouden` rows nor an addable entry; phones read a kind as an open string and render its rows as they do Bank rows.

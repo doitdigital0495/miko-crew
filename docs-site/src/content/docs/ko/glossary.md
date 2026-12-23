@@ -139,10 +139,10 @@ source:
   "#working-copy":
     "bea8f1f732cf43c1"
 title: 용어집
-description: Infinitary가 고유한 뜻으로 쓰는 말을 한두 문장으로 풀고, 자세히 설명하는 페이지로 연결해요.
+description: Miko Crew가 고유한 뜻으로 쓰는 말을 한두 문장으로 풀고, 자세히 설명하는 페이지로 연결해요.
 ---
 
-Infinitary가 고유한 뜻으로 쓰는 말이에요. 영어 이름의 알파벳 순서로 나열했어요.
+Miko Crew가 고유한 뜻으로 쓰는 말이에요. 영어 이름의 알파벳 순서로 나열했어요.
 각 말은 자세히 설명하는 페이지로 연결돼요.
 
 ## A {#a}
@@ -205,7 +205,7 @@ git으로 관리하는 프로젝트에서 따로 이어지는 변경의 흐름�
 
 ### 명령 검색 {#command-search}
 
-Infinitary의 모든 명령을 찾고 그 키를 보여 주는 검색 상자예요.
+Miko Crew의 모든 명령을 찾고 그 키를 보여 주는 검색 상자예요.
 Mac에서는 ⌘K, Linux와 Windows에서는 Ctrl+K를 누르세요.
 [키보드](/ko/keyboard/#command-search)를 보세요.
 
@@ -218,12 +218,12 @@ Mac에서는 ⌘K, Linux와 Windows에서는 Ctrl+K를 누르세요.
 ### 일등항해사가 있는 컴퓨터 {#computer-where-your-first-mate-lives}
 
 일등항해사와 그 작업, 카드, 대화를 보관하는 컴퓨터 한 대예요.
-다른 컴퓨터와 휴대폰은 그곳에서 일등항해사에게 닿으므로, 그 컴퓨터는 Infinitary가 열린 채로 깨어 있어야 해요.
+다른 컴퓨터와 휴대폰은 그곳에서 일등항해사에게 닿으므로, 그 컴퓨터는 Miko Crew가 열린 채로 깨어 있어야 해요.
 [다른 컴퓨터](/ko/your-other-computers/#the-computer-where-your-first-mate-lives)를 보세요.
 
 ### 제어 중 {#controlling}
 
-추가한 다른 컴퓨터에서 Infinitary가 열려 있는 동안 하는 일로, 일등항해사가 있는 컴퓨터의 일등항해사를 보여 줘요.
+추가한 다른 컴퓨터에서 Miko Crew가 열려 있는 동안 하는 일로, 일등항해사가 있는 컴퓨터의 일등항해사를 보여 줘요.
 그 창 맨 위에 점 뒤로 그 컴퓨터의 이름이 보여요. 점 위에 포인터를 올려 두거나 Tab으로 점에 가면 그 이름과 "제어 중"이 보여요.
 [다른 컴퓨터](/ko/your-other-computers/#control-your-first-mate-from-another-computer)를 보세요.
 
@@ -262,7 +262,7 @@ Mac에서는 ⌘K, Linux와 Windows에서는 Ctrl+K를 누르세요.
 
 ### 일등항해사 {#first-mate}
 
-Infinitary에서 선장님이 이야기하는 상대로, 창 가운데에 그려져요.
+Miko Crew에서 선장님이 이야기하는 상대로, 창 가운데에 그려져요.
 선장님께 답하고, 일을 작업으로 바꾸고, 작업마다 선원을 시작하고, 카드를 가져오며, 선장님의 파일을 직접 고치지는 않아요.
 [일등항해사](/ko/the-first-mate/)를 보세요.
 
@@ -326,7 +326,7 @@ GitHub, Gmail, MCP 서버처럼 프로젝트 밖에 있는 것과의 연결로, 
 
 ### 연락 닿지 않음 {#out-of-reach}
 
-잠자고 있거나, Infinitary가 닫혀 있거나, 다른 네트워크에 있어서 Infinitary가 지금 닿을 수 없는 컴퓨터나 휴대폰을 가리켜요.
+잠자고 있거나, Miko Crew가 닫혀 있거나, 다른 네트워크에 있어서 Miko Crew가 지금 닿을 수 없는 컴퓨터나 휴대폰을 가리켜요.
 그것이 필요한 일은 돌아올 때까지 기다려요.
 [문제 해결](/ko/troubleshooting/#another-computer-is-out-of-reach)을 보세요.
 
@@ -410,7 +410,7 @@ GitHub나 GitLab처럼 프로젝트가 있는 곳에서 병합을 위해 제안�
 ### 비밀 정보 {#secret}
 
 선원들이 이름으로 쓰는 암호나 키로, 선장님이 그 사용을 허용한 뒤에만 써요.
-Infinitary는 그 값을 다시 보여 주지 않고, 일등항해사도 선원들도 받지 않아요.
+Miko Crew는 그 값을 다시 보여 주지 않고, 일등항해사도 선원들도 받지 않아요.
 [비밀 정보](/ko/secrets/)를 보세요.
 
 ### 로그인한 사이트 {#signed-in-sites}

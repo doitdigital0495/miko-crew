@@ -166,7 +166,7 @@ export type OpenThere = {
 /**
  * A session's own provider search as a computer that runs work takes it: a
  * gate the home holds becomes "ask", so that computer asks the home before
- * each search (`inf:work:web-search-choice`).
+ * each search (`miko:work:web-search-choice`).
  */
 export function placedProviderSearch(
   providerSearch: NonNullable<SessionSpec["providerSearch"]>,
@@ -183,7 +183,7 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
   const { deviceId, resume, speed: supportsSpeed, roster, takes, project, taskKey } = there;
   const compaction = compactionNow(spec.compaction);
   // An older computer opens with no approval and is refused every message
-  // until it may run one (`placedOpens`' order for inf:session:prompt): a
+  // until it may run one (`placedOpens`' order for miko:session:prompt): a
   // refusal here would fail the task's start, which waits only for a turn.
   const approval = takes.listsChange(deviceId, CREW_APPROVAL) ? approvalNow(spec) : undefined;
   // Sent without its fence, a reader would get the whole coding set there.
@@ -374,7 +374,7 @@ export async function openWithBrowserPolicy(
     const token = browser?.revocationToken?.(device, task);
     let result: OpenOutcome<PlacedState>;
     try {
-      result = openOutcome(workOrders["inf:session:open"].response.parse(await dispatch()), spec);
+      result = openOutcome(workOrders["miko:session:open"].response.parse(await dispatch()), spec);
     } catch (error) {
       await browser?.afterOpen?.(device, task);
       throw error;

@@ -45,8 +45,8 @@ describe("each computer's installed source", () => {
         );
       }
     }
-    const moved = join(dir, "linux/opt/Infinitary/resources");
-    mkdirSync(join(dir, "linux/opt/Infinitary"), { recursive: true });
+    const moved = join(dir, "linux/opt/MikoCrew/resources");
+    mkdirSync(join(dir, "linux/opt/MikoCrew"), { recursive: true });
     renameSync(work.location.resourcesPath, moved);
     const relocated = readSelfSource({ ...work.location, resourcesPath: moved });
     expect(relocated.availability).toBe("available");
@@ -180,7 +180,7 @@ describe("each computer's installed source", () => {
         ask: async () => ({}),
       });
       try {
-        await host.answer("inf:session:open", [
+        await host.answer("miko:session:open", [
           {
             orderId: "old-home",
             task: "source-task",
@@ -225,7 +225,7 @@ describe("each computer's installed source", () => {
         return pendingSource;
       },
     });
-    const opening = host.answer("inf:session:open", [
+    const opening = host.answer("miko:session:open", [
       {
         orderId: "open",
         task: "source-task",
@@ -272,11 +272,11 @@ describe("each computer's installed source", () => {
         binding: { backend },
         thinking: { level: "off" },
         tools: [],
-        instructions: "Investigate Infinitary's source.",
+        instructions: "Investigate Miko Crew's source.",
         homeSource: sourceIdentity(readSelfSource(home.location)),
       });
       const open = () =>
-        host.answer("inf:session:open", [{ orderId: "source-open", task: "source-task", spec }]);
+        host.answer("miko:session:open", [{ orderId: "source-open", task: "source-task", spec }]);
       try {
         await open();
         const first = rolling(factory.specs[0]);

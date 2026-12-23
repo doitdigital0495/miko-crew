@@ -153,7 +153,7 @@ describe("the task graph (task-system P2)", () => {
             host: "github.com",
             owner: "example",
             name: "nimbus-api",
-            branch: "inf/first-part-a1b2",
+            branch: "miko/first-part-a1b2",
             delivery: "direct-pr",
             method: "squash",
           },
@@ -197,7 +197,7 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.approvedBase(tasks.get("later")!)).toMatchObject({
         task: { id: "first" },
         head: APPROVED,
-        branch: "inf/first-part-a1b2",
+        branch: "miko/first-part-a1b2",
       });
       expect(tasks.graph.waitingOn("later")).toEqual([]);
       expect(tasks.graph.waitingOn("plain").map((r) => r.id)).toEqual(["first"]);
@@ -234,7 +234,7 @@ describe("the task graph (task-system P2)", () => {
 
       tasks.placement.setBuiltOn(later.id, {
         task: first.key,
-        branch: "inf/first-part-a1b2",
+        branch: "miko/first-part-a1b2",
         head: APPROVED,
       });
       expect(tasks.graph.blockersHoldingClose("later")).toEqual([]);
@@ -746,7 +746,7 @@ describe("the task graph (task-system P2)", () => {
       expect(work("next").key).toBe("SCR-3");
     });
 
-    // INF-8: INF-3 moved from firstmate-3000's project into Infinitary's
+    // INF-8: INF-3 moved from firstmate-3000's project into Miko Crew's
     // kept firstmate-3000, so its pull request would have opened there. A
     // part bound to a repository of its own keeps it (the captain's answer
     // to INF-61's F1).

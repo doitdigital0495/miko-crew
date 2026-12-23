@@ -147,7 +147,7 @@ Une réponse sous une carte affichée pendant que votre second est arrêté atte
 - Tapez-y et appuyez sur un choix pour envoyer vos mots avec ce choix.
 
 Une réponse va à celui qui a écrit la carte.
-Sur une carte qu’Infinitary affiche lui-même, une réponse va à l’équipier qui l’a demandée, sinon à votre second.
+Sur une carte que Miko Crew affiche lui-même, une réponse va à l’équipier qui l’a demandée, sinon à votre second.
 La première réponse ouvre un fil à côté de la carte, et l’auteur y répond.
 Le champ et les boutons de la carte passent au pied du fil, avec **Discuter** toujours en dernier, après le choix principal.
 Quand l’auteur modifie la carte en réponse, la carte est révisée sur place, et le fil le signale.
@@ -170,7 +170,7 @@ Pour dire de quelle partie d’une carte parlent vos mots, désignez-la.
 
 Vous pouvez aussi sélectionner des mots dans la carte et appuyer sur **Annoter**, juste en dessous.
 Juste à côté, **Copier** copie les mots sélectionnés en entier, comme ⌘C (Ctrl+C sous Linux et Windows).
-Un clic droit sur des mots sélectionnés dans la fenêtre principale d’Infinitary ouvre un menu avec **Copier** ; dans un champ de texte, il propose aussi **Couper**, **Coller** et **Tout sélectionner**.
+Un clic droit sur des mots sélectionnés dans la fenêtre principale de Miko Crew ouvre un menu avec **Copier** ; dans un champ de texte, il propose aussi **Couper**, **Coller** et **Tout sélectionner**.
 Une page web dans l’onglet Navigateur d’une tâche, une image ouverte et le graphe des connaissances gardent leur propre clic droit.
 
 Vous pouvez aussi déplacer un curseur dans les mots d’une carte et sélectionner ou répondre au clavier, comme dans les modes normal et visuel de Vim.
@@ -322,7 +322,7 @@ Une étape sur un site web peut aussi proposer **Le faire dans le navigateur de 
 **Refuser** indique que vous ne le ferez pas : la carte se ferme, l’étape est abandonnée, et votre second reçoit votre refus avec ce que vous avez écrit.
 
 Une étape qui demande des droits d’administrateur, comme reconstruire le système d’un Mac, affiche sa commande exacte en entier, avec **Copier**.
-Dans la fenêtre d’Infinitary sur un ordinateur que l’étape nomme, **Exécuter dans Terminal** ouvre la commande dans votre propre terminal sur place.
+Dans la fenêtre de Miko Crew sur un ordinateur que l’étape nomme, **Exécuter dans Terminal** ouvre la commande dans votre propre terminal sur place.
 Votre terminal affiche à nouveau la commande et ne l’exécute que lorsque vous appuyez sur Retour ; fermer la fenêtre n’exécute rien.
 Son issue revient dans le fil de la carte avec la fin de sa sortie, et une étape terminée par la réussite de sa commande se termine d’elle-même.
 Dans une fenêtre sur un autre ordinateur, ou sur votre téléphone, la carte indique où appuyer sur **Exécuter dans Terminal**.

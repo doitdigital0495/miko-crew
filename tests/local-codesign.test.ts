@@ -52,7 +52,7 @@ function runNode(script: string, args: string[] = []) {
 
 const temporaryDirs: string[] = [];
 function temporaryDir() {
-  const dir = mkdtempSync(join(tmpdir(), "infinitary-local-codesign-"));
+  const dir = mkdtempSync(join(tmpdir(), "miko-crew-local-codesign-"));
   temporaryDirs.push(dir);
   return dir;
 }
@@ -877,11 +877,11 @@ describe.skipIf(!onMacOS)("signing borrows the search list and always hands it b
 });
 
 /**
- * The signer before the Infinitary rename lived in ~/.firstmate-3000/local-codesign.
+ * The signer before the Miko Crew rename lived in ~/.firstmate-3000/local-codesign.
  * It stays as it was, for a rollback: the signer reads, moves and deletes
  * nothing there, and makes its own material in ~/.infinitary/local-codesign.
  */
-describe("the signer from before the Infinitary rename", () => {
+describe("the signer from before the Miko Crew rename", () => {
   function snapshot(dir: string) {
     return Object.fromEntries(
       readdirSync(dir, { recursive: true, encoding: "utf8" })
@@ -917,7 +917,7 @@ describe("the signer from before the Infinitary rename", () => {
     return { home, oldDir, newDir: join(home, ".infinitary", "local-codesign") };
   }
 
-  it("names its folder, keychain and certificate after Infinitary", () => {
+  it("names its folder, keychain and certificate after Miko Crew", () => {
     const { home, newDir } = scratchHome();
     const source = `
       import { LOCAL_IDENTITY_NAME, localCodesignPaths } from ${JSON.stringify(libPath)};

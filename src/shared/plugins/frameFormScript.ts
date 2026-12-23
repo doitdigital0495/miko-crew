@@ -21,13 +21,13 @@
  * to every new document of the card, which the bridge reapplies by name
  * where the captain changed a pick, so a pick survives a revision that
  * keeps its question and a renamed question starts fresh. A question's
- * Something else row (`data-inf-write-in`, FI3-1002) is never an option
+ * Something else row (`data-miko-write-in`, FI3-1002) is never an option
  * value: while it is picked the bridge shows a text field of its own under
  * it and reads the words as the answer's `written`. A question marked
- * `data-inf-options-only` has no row; the mark is for the card lint, and the
+ * `data-miko-options-only` has no row; the mark is for the card lint, and the
  * bridge draws nothing for it.
  *
- * A `data-inf-check-all` checkbox is the bridge's too: it ticks or clears
+ * A `data-miko-check-all` checkbox is the bridge's too: it ticks or clears
  * every named checkbox in its own fieldset, and shows ticked once all of
  * them are. It carries no name, so it is no question. The bridge, not a
  * body script, runs it, so the host's gap checklist (docs/delivery-rigor.md)
@@ -83,16 +83,16 @@ export const FRAME_FORM_SCRIPT = `  function kindOf(control) {
   function recommended(control, fallback) {
     var owner = control.tagName === "OPTION" ? control.closest("select") : control;
     var marked = owner.tagName === "SELECT"
-      ? owner.querySelector("option[data-inf-recommended]")
-      : document.querySelector('input[name="' + CSS.escape(control.name) + '"][data-inf-recommended]');
-    return marked ? control.hasAttribute("data-inf-recommended") : fallback;
+      ? owner.querySelector("option[data-miko-recommended]")
+      : document.querySelector('input[name="' + CSS.escape(control.name) + '"][data-miko-recommended]');
+    return marked ? control.hasAttribute("data-miko-recommended") : fallback;
   }
   // A question's Something else row (FI3-1002): the author writes it as one
   // more radio or checkbox of the question, or an <option> of its select,
-  // marked data-inf-write-in. It is never an option value: once picked the
+  // marked data-miko-write-in. It is never an option value: once picked the
   // app opens a text field under it, and the words in it are the answer.
   function isWriteIn(control) {
-    return control.hasAttribute("data-inf-write-in");
+    return control.hasAttribute("data-miko-write-in");
   }
   function rowPicked(row) {
     return row.tagName === "OPTION" ? row.selected : row.checked;
@@ -131,7 +131,7 @@ ${FRAME_QUESTION_SCRIPT}
   // A question that recommends rather than pre-picks: nothing is chosen
   // until the captain chooses, so any answer it has is the captain's pick.
   function tagged(group) {
-    return group.controls.some(function (control) { return control.hasAttribute("data-inf-recommended") || (kindOf(control) === "select" && control.querySelector("option[data-inf-recommended]")); });
+    return group.controls.some(function (control) { return control.hasAttribute("data-miko-recommended") || (kindOf(control) === "select" && control.querySelector("option[data-miko-recommended]")); });
   }
   function answerOf(group) {
     if (group.staged) return { name: group.name, values: [form.staged[group.name]], changed: true, json: true };
@@ -518,7 +518,7 @@ ${FRAME_TAG_SCRIPT}
     var owner = row.tagName === "OPTION" ? row.closest("select") : row;
     if (!owner || !owner.name) return null;
     field = document.createElement("textarea");
-    field.setAttribute("data-inf-write-in-field", owner === row ? "row" : "select");
+    field.setAttribute("data-miko-write-in-field", owner === row ? "row" : "select");
     field.rows = 1;
     field.maxLength = WRITTEN_MAX;
     field.placeholder = "Say what you want instead";
@@ -543,7 +543,7 @@ ${FRAME_TAG_SCRIPT}
   // Each Something else row's field shows only while the row is picked, and
   // keeps its words while it hides: they are sent only with the row.
   function offerWriteIns() {
-    document.querySelectorAll('input[data-inf-write-in]:is([type="radio"], [type="checkbox"]), select option[data-inf-write-in]').forEach(function (row) {
+    document.querySelectorAll('input[data-miko-write-in]:is([type="radio"], [type="checkbox"]), select option[data-miko-write-in]').forEach(function (row) {
       var field = writeInField(row);
       if (!field) return;
       var shown = rowPicked(row);
@@ -565,20 +565,20 @@ ${FRAME_TAG_SCRIPT}
   // starters still start the captain's message: a Play button is a viewer
   // and a starter sends nothing, so neither is an answer.
   function lockForm() {
-    document.querySelectorAll("input, select, textarea, button:not([data-inf-demo-play]):not([data-inf-draft]), fieldset").forEach(function (control) {
+    document.querySelectorAll("input, select, textarea, button:not([data-miko-demo-play]):not([data-miko-draft]), fieldset").forEach(function (control) {
       if (!control.disabled) control.disabled = true;
     });
   }
   function checkAllRows(all) {
     var scope = all.closest("fieldset") || document;
     return Array.prototype.filter.call(
-      scope.querySelectorAll('input[type="checkbox"][name]:not([data-inf-check-all]):not([data-inf-write-in])'),
+      scope.querySelectorAll('input[type="checkbox"][name]:not([data-miko-check-all]):not([data-miko-write-in])'),
       function (row) { return !row.disabled; }
     );
   }
   // Rows change one by one, by a pick or a draft's fill, so the box follows them.
   function showCheckAll() {
-    document.querySelectorAll("input[data-inf-check-all]").forEach(function (all) {
+    document.querySelectorAll("input[data-miko-check-all]").forEach(function (all) {
       var rows = checkAllRows(all);
       var on = rows.length > 0 && rows.every(function (row) { return row.checked; });
       if (all.checked !== on) all.checked = on;
@@ -588,7 +588,7 @@ ${FRAME_TAG_SCRIPT}
   // it shows the box from its rows: the rows follow the box first.
   function checkAll(event) {
     var all = event.target;
-    if (form.filling || form.locked || !all || !all.matches || !all.matches("input[data-inf-check-all]")) return;
+    if (form.filling || form.locked || !all || !all.matches || !all.matches("input[data-miko-check-all]")) return;
     var on = all.checked;
     checkAllRows(all).forEach(function (row) {
       if (row.checked === on) return;
@@ -651,7 +651,7 @@ ${FRAME_TAG_SCRIPT}
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: visibility.concat(["name", "value", "disabled", "required", "checked", "selected", "data-inf-recommended", "data-inf-current", "data-inf-write-in"])
+        attributeFilter: visibility.concat(["name", "value", "disabled", "required", "checked", "selected", "data-miko-recommended", "data-miko-current", "data-miko-write-in"])
       });
     }
     readForm();

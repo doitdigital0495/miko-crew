@@ -48,7 +48,7 @@ function loginPage(options: { frame?: string; passwordField?: boolean } = {}): B
 function setup(options: { automatic?: boolean; page?: BrowserNode[] } = {}) {
   const secrets = integrationKeys();
   const clock = { at: 1_000 };
-  const signIns = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => clock.at);
+  const signIns = new WebSignIns(scratchDir("miko-crew-web-sign-ins-"), () => clock.at);
   const logins = new WebLogins(secrets.keys, signIns);
   const h = harness({ signIns, logins, now: () => 1_000 });
   const keep = () =>
@@ -315,7 +315,7 @@ describe("a page that echoes a kept login", () => {
 
 describe("the sweep that forgets what no saved site names", () => {
   it("names the kept entries while every saved file reads, and names nothing when one does not", async () => {
-    const dir = scratchDir("infinitary-web-sign-ins-");
+    const dir = scratchDir("miko-crew-web-sign-ins-");
     const secrets = integrationKeys();
     const signIns = new WebSignIns(dir, () => 1_000);
     const logins = new WebLogins(secrets.keys, signIns);
@@ -335,7 +335,7 @@ describe("adding a login when Secrets refuses the second value", () => {
   it("forgets the first value and lists no site", async () => {
     const secrets = integrationKeys();
     const clock = { at: 1_000 };
-    const signIns = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => clock.at);
+    const signIns = new WebSignIns(scratchDir("miko-crew-web-sign-ins-"), () => clock.at);
     let kept = 0;
     const keys = Object.create(secrets.keys) as typeof secrets.keys;
     keys.keepHidden = async (input) => {

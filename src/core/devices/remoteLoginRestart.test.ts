@@ -16,7 +16,7 @@ import { SSH_SERVER_AVAILABLE } from "../../../tests/helpers/sshServer";
 import { STAND_IN_APP, standInFirstmate } from "../../../tests/helpers/standInFirstmate";
 
 /**
- * Restarting Infinitary on a computer added by its address, over a real SSH
+ * Restarting Miko Crew on a computer added by its address, over a real SSH
  * server (docs/devices.md, "Restarting"; the captain's ask on INF-7554): the
  * copy kept there is asked to restart its run, checked to be this home's
  * computer, and what it answers is read back as the restart's outcome.
@@ -31,7 +31,7 @@ afterEach(closeEach);
 async function added(restarted: WorkOutcome | "usage" | undefined, keepCopy = true) {
   const sshd = await server();
   const them = otherUser();
-  const record = join(scratchDir("infinitary-remote-record-"), "started");
+  const record = join(scratchDir("miko-crew-remote-record-"), "started");
   const bundle = standInFirstmate(record, THEIR_UID, {
     joined: "at-login",
     updated: "running",
@@ -45,7 +45,7 @@ async function added(restarted: WorkOutcome | "usage" | undefined, keepCopy = tr
 }
 
 describe.runIf(SSH_SERVER_AVAILABLE)(
-  "restarting Infinitary on a computer added by its address",
+  "restarting Miko Crew on a computer added by its address",
   () => {
     it("asks the copy kept there to restart as this home's computer, and reads restarted", async () => {
       const { at, device, started } = await added({ firstmate: "restarted" });

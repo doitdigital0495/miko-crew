@@ -25,7 +25,7 @@ import { APPLE_PAYLOAD_LIMIT, PhonePushes } from "./phonePush";
 
 const FIXTURES = join(
   __dirname,
-  "../../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures",
+  "../../ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures",
 );
 
 type Focus = {

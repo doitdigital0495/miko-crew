@@ -65,7 +65,7 @@ function approval(): MergeAuthorization {
       host: "github.com",
       owner: "acme",
       name: "meter",
-      branch: "inf/parser",
+      branch: "miko/parser",
       delivery: "direct-pr",
       method: "squash",
     },

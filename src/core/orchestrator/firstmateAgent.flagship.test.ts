@@ -851,7 +851,7 @@ describe("the seat seam: the factory comes from the binding (W1 S4)", () => {
   });
 
   it("resumes a Pi binding from the Pi file, leaving the Claude session alone", async () => {
-    const file = join(scratchDir("infinitary-seat-resume-"), "rolling.jsonl");
+    const file = join(scratchDir("miko-crew-seat-resume-"), "rolling.jsonl");
     writeFileSync(file, "");
     const { agent, specs, settings } = setup();
     settings.setFirstmateSessionFile(file);
@@ -1211,7 +1211,7 @@ describe("a first mate saved on Antigravity", () => {
     expect(moved).toHaveLength(1);
     expect(moved[0]?.title).toBe("Your first mate moved to gpt-5.5");
     expect(moved[0]?.body).toBe(
-      "<p>Antigravity now runs only your crew, so Infinitary moved your first mate to gpt-5.5, on another of your subscriptions. It carries on from your recent conversation.</p>" +
+      "<p>Antigravity now runs only your crew, so Miko Crew moved your first mate to gpt-5.5, on another of your subscriptions. It carries on from your recent conversation.</p>" +
         "<p>To choose another model for your first mate, open Settings → Intelligence.</p>",
     );
     expect(t.db.prepare("SELECT COUNT(*) AS n FROM inbox WHERE ref = 'seat-moved'").get()).toEqual({

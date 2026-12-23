@@ -63,7 +63,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     it(`keeps an address-added computer whose automatic startup is ${startup}, including after update`, async () => {
       const sshd = await server();
       const them = otherUser();
-      const record = join(scratchDir("infinitary-remote-startup-"), "started");
+      const record = join(scratchDir("miko-crew-remote-startup-"), "started");
       const at = await home({
         ssh: sshd.ssh({ remote: them.env }),
         bundle: standInFirstmate(record, THEIR_UID, { joined: startup, updated: startup }),
@@ -89,7 +89,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     async (code) => {
       const sshd = await server();
       const them = otherUser();
-      const record = join(scratchDir("infinitary-unclaimed-add-"), "started");
+      const record = join(scratchDir("miko-crew-unclaimed-add-"), "started");
       const bundle = standInFirstmate(record, THEIR_UID, {
         joined: "at-login",
         updated: "running",
@@ -97,7 +97,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       });
       const at = await home({ ssh: sshd.ssh({ remote: them.env }), bundle });
       const refused = await addChecked(at.remote, sshd.address).catch((error: unknown) => error);
-      // SSH's own failure there is the connection lost while it sent and started Infinitary.
+      // SSH's own failure there is the connection lost while it sent and started Miko Crew.
       const lines = remoteLoginWords.refused(code === 255 ? "unreachable" : "failed", {
         address: sshd.address,
         name: "Mac mini",
@@ -132,7 +132,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("an Add whose AppImage could not mount there names FUSE's limit on mounts", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-mount-limit-add-"), "started");
+    const record = join(scratchDir("miko-crew-mount-limit-add-"), "started");
     const bundle = standInFirstmate(record, THEIR_UID, {
       joined: "at-login",
       updated: "running",
@@ -151,7 +151,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("reaches it with the captain's own SSH, sends this Mac's Firstmate, and that copy joins with the link from its input", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const left: string[] = [];
     const at = await home({
       ssh: sshd.ssh({ remote: them.env }),
@@ -214,7 +214,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("says how far the copy has gone: the bytes sent so far as they move, then starting it there, never a share of a total", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const bundle = standInBundle(record);
     // Bytes that do not compress, so the copy is about as big as they are.
     const payload = 4_000_000;
@@ -265,7 +265,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
 
   it("says why when SSH cannot reach or sign in to it, and starts nothing there", async () => {
     const sshd = await server();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const bundle = standInBundle(record);
     const closed = await claimedPort();
     const cases = [
@@ -313,9 +313,9 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("asks for the check line before sending anything, remembers the yes only in its own list, and refuses a changed key", async () => {
     const sshd = await server();
     sshd.knownHosts("unknown");
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const bundle = standInBundle(record);
-    const dir = join(scratchDir("infinitary-remote-home-"), "devices");
+    const dir = join(scratchDir("miko-crew-remote-home-"), "devices");
     const at = await home({ ssh: sshd.ssh(), bundle, dir });
     const asked = await at.remote.addOrAsk(sshd.address);
     expect(asked).toMatchObject({ asks: "confirm", address: sshd.address });
@@ -351,11 +351,11 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     const later = await at.remote.addOrAsk(sshd.address).catch((error: unknown) => error);
     expect(later).not.toMatchObject({ asks: "confirm" });
 
-    const changedRecord = join(scratchDir("infinitary-remote-record-"), "started");
+    const changedRecord = join(scratchDir("miko-crew-remote-record-"), "started");
     const changed = await home({
       ssh: sshd.ssh(),
       bundle: standInBundle(changedRecord),
-      dir: join(scratchDir("infinitary-remote-home-"), "devices"),
+      dir: join(scratchDir("miko-crew-remote-home-"), "devices"),
     });
     changed.pairing.rememberHost(sshd.address, {
       type: "ssh-ed25519",
@@ -401,7 +401,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     );
     const user = sshd.address.split("@")[0];
     for (const alias of ["build-box", `${user}@build-box`, "build-hop"]) {
-      const record = join(scratchDir("infinitary-remote-record-"), "started");
+      const record = join(scratchDir("miko-crew-remote-record-"), "started");
       const at = await home({ ssh: target, bundle: standInBundle(record) });
       const asked = await at.remote.addOrAsk(alias);
       expect(asked, alias).toEqual({
@@ -419,10 +419,10 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
 
   it("refuses a computer of a system Firstmate does not run on, or whose user already runs work, before sending anything", async () => {
     const sshd = await server();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const bundle = standInBundle(record);
 
-    const bin = scratchDir("infinitary-remote-other-");
+    const bin = scratchDir("miko-crew-remote-other-");
     writeFileSync(join(bin, "uname"), "#!/bin/sh\necho FreeBSD\n");
     chmodSync(join(bin, "uname"), 0o755);
     const other = otherUser({ PATH: `${bin}:/usr/bin:/bin:/usr/sbin:/sbin` });
@@ -453,7 +453,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   ])("adds it with only the switch the add form left on (%o)", async (abilities) => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-abilities-"), "started");
+    const record = join(scratchDir("miko-crew-remote-abilities-"), "started");
     // Another computer, which cannot read this one's locality challenge.
     const at = await home({
       ssh: sshd.ssh({ remote: them.env, elsewhere: true }),
@@ -495,7 +495,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
 
 // INF-320: a refused input must not leave tar blocked on its full output pipe.
 it("stops and reaps packing when the receiving input fails early", async () => {
-  const record = join(scratchDir("infinitary-pack-stop-"), "started");
+  const record = join(scratchDir("miko-crew-pack-stop-"), "started");
   const bundle = standInBundle(record);
   addStandInPayload(bundle, randomBytes(8_000_000));
   const packed = vi.spyOn(appArchive, "packApp");
@@ -507,7 +507,7 @@ it("stops and reaps packing when the receiving input fails early", async () => {
   sink.on("error", () => {});
   try {
     await expect(sendCopy({ form: "bundle", path: bundle }, sink)).rejects.toThrow(
-      "Packing Infinitary stopped",
+      "Packing Miko Crew stopped",
     );
     expect(packed).toHaveBeenCalledOnce();
     const tar = packed.mock.results[0]?.value;
@@ -521,7 +521,7 @@ it("stops and reaps packing when the receiving input fails early", async () => {
 // INF-325 and INF-322: an inactivity stop outranks SSH's exit 255, and
 // actual movement, not a heartbeat, renews the two-minute deadline.
 it("measures inactivity since real movement and preserves the stop reason despite SSH exit 255", async () => {
-  const program = join(scratchDir("infinitary-idle-ssh-"), "ssh");
+  const program = join(scratchDir("miko-crew-idle-ssh-"), "ssh");
   writeFileSync(
     program,
     `#!${process.execPath}

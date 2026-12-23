@@ -28,7 +28,7 @@ it("leaves a connection's commit identity out of the sign-ins for a view without
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:forges:list" || channel === "inf:forges:sign-out") return view;
+      if (channel === "miko:forges:list" || channel === "miko:forges:sign-out") return view;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -45,15 +45,15 @@ it("leaves a connection's commit identity out of the sign-ins for a view without
   } = view.signIns[0] as ForgesView["signIns"][number];
   const stripped = { ...view, signIns: [withoutIdentity] };
 
-  expect(olderView.parse(await older.invoke("inf:forges:list", []))).toEqual(stripped);
-  expect(olderView.parse(await older.invoke("inf:forges:sign-out", ["gitlab.com"]))).toEqual(
+  expect(olderView.parse(await older.invoke("miko:forges:list", []))).toEqual(stripped);
+  expect(olderView.parse(await older.invoke("miko:forges:sign-out", ["gitlab.com"]))).toEqual(
     stripped,
   );
-  expect(await current.invoke("inf:forges:list", [])).toEqual(view);
-  at.events.emit("inf:forges", view);
-  const pushed = await older.push((push) => push.channel === "inf:forges");
+  expect(await current.invoke("miko:forges:list", [])).toEqual(view);
+  at.events.emit("miko:forges", view);
+  const pushed = await older.push((push) => push.channel === "miko:forges");
   expect(olderView.parse(pushed.payload)).toEqual(stripped);
-  expect((await current.push((push) => push.channel === "inf:forges")).payload).toEqual(view);
+  expect((await current.push((push) => push.channel === "miko:forges")).payload).toEqual(view);
   await older.close();
   await current.close();
 });

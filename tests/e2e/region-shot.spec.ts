@@ -82,7 +82,7 @@ test("a whole-region picture waits for reveal and keeps every capture edge", asy
 // and the region was scrolled into view on a box the reveal still moved.
 test("a region inside a section just opened waits for its reveal", async () => {
   // The Daily values section shows once the ledger holds usage.
-  const userDataDir = scratchDir("infinitary-region-reveal-");
+  const userDataDir = scratchDir("miko-crew-region-reveal-");
   seedUsageLedger(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {

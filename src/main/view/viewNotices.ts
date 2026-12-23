@@ -29,7 +29,7 @@ export class ViewNotices {
     });
   }
 
-  /** One `inf:cards` push. */
+  /** One `miko:cards` push. */
   observe(payload: unknown): void {
     const cards = readKeepingUnknown(cardsSnapshotSchema, payload);
     if (cards.success) this.notifier.observe(cards.data);
@@ -38,7 +38,7 @@ export class ViewNotices {
   /** What the first mate shows now, so the next card it gains is news here. */
   async seed(): Promise<void> {
     try {
-      const cards = readKeepingUnknown(cardsSnapshotSchema, await this.ask("inf:cards:list", []));
+      const cards = readKeepingUnknown(cardsSnapshotSchema, await this.ask("miko:cards:list", []));
       if (cards.success) this.notifier.seed(cards.data);
     } catch {
       // The next push seeds it instead.
@@ -58,7 +58,7 @@ export class ViewNotices {
   private async post(notification: { title: string; body: string; cardId: string }): Promise<void> {
     let on: unknown = false;
     try {
-      on = await this.ask("inf:settings:notifications:get", []);
+      on = await this.ask("miko:settings:notifications:get", []);
     } catch {
       return;
     }

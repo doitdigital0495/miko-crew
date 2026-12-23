@@ -21,7 +21,7 @@ import type { CardService } from "./cardService";
  */
 
 const QUESTION =
-  '<fieldset data-inf-options-only><legend>Which format?</legend><label><input type="radio" name="format" value="csv"> CSV</label><label><input type="radio" name="format" value="json"> JSON</label></fieldset>';
+  '<fieldset data-miko-options-only><legend>Which format?</legend><label><input type="radio" name="format" value="csv"> CSV</label><label><input type="radio" name="format" value="json"> JSON</label></fieldset>';
 const CAPTAIN_LINE = "go with JSON, and include the timestamps";
 const ANSWER = "JSON with timestamps it is.";
 const REASON = "the report exports JSON with timestamps";

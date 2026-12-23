@@ -93,7 +93,7 @@ describe("CrewSupervisor direction context", () => {
       });
       const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "firstmate-3000" });
       for (const [id, scope, text] of [
-        ["secrets-storage", "everywhere", "Keep new secrets in Infinitary's Secrets."],
+        ["secrets-storage", "everywhere", "Keep new secrets in Miko Crew's Secrets."],
         ["smoke-check", repo.id, "Check package smoke before publishing."],
         ["plain-words", "captain", "Write every card in plain words."],
       ] as const)
@@ -106,7 +106,7 @@ describe("CrewSupervisor direction context", () => {
       const minted = crewmate.promptCalls[0] ?? "";
       expect(minted).toContain("Compare two laptops for the captain.");
       expect(minted.split("Standing directions.")).toHaveLength(2);
-      expect(minted).toContain("Keep new secrets in Infinitary's Secrets.");
+      expect(minted).toContain("Keep new secrets in Miko Crew's Secrets.");
       expect(minted).toContain('"project":"Everywhere"');
       expect(minted).not.toContain("Check package smoke before publishing.");
       expect(minted).not.toContain("Write every card in plain words.");
@@ -411,7 +411,7 @@ describe("finding context is not starting code (INF-1964)", () => {
       const origin = seedTask(tasks, {
         id: "1189fbc8",
         title: "Continue: switch the image and push the iOS 27.0 pin",
-        repoId: inf.id,
+        repoId: miko.id,
         prompt: "p",
         status: "completed",
         ...(live
@@ -540,7 +540,7 @@ describe("finding context is not starting code (INF-1964)", () => {
           expect(prepare).toHaveBeenCalledWith(
             machine,
             filing.id,
-            moved ? pool.id : inf.id,
+            moved ? pool.id : miko.id,
             undefined,
             // The task's branch name, which this test does not judge.
             expect.any(String),
@@ -574,7 +574,7 @@ describe("finding context is not starting code (INF-1964)", () => {
           expect(brief).not.toContain("Recover its saved work yourself");
           expect(brief).toContain(
             codeElsewhereLine({
-              repository: inf.name,
+              repository: miko.name,
               // A closed origin closed on its merge; a live or dropped one has not merged.
               ...(live || dropped ? {} : { merged: true }),
               ...(pulled ? { change: { kind: "pull request", label: "#57", url: pullUrl } } : {}),

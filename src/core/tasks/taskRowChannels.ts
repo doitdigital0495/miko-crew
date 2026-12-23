@@ -10,7 +10,7 @@ import { TaskTagRefusal } from "./taskTags";
  */
 export function taskRowChannels(hostOps: () => HostOps, tasks: TaskService) {
   return {
-    "inf:task:run": (
+    "miko:task:run": (
       taskId: string,
       op: TaskLifecycleOp,
       review?: DropTaskReview | null,
@@ -19,10 +19,10 @@ export function taskRowChannels(hostOps: () => HostOps, tasks: TaskService) {
       const refusal = hostOps().runTaskOp(taskId, op, review ?? undefined, from);
       return refusal ? { ok: false as const, text: refusal } : { ok: true as const };
     },
-    "inf:task:pin": (taskId: string, pinned: boolean, from?: TaskMoveFrom) =>
+    "miko:task:pin": (taskId: string, pinned: boolean, from?: TaskMoveFrom) =>
       tasks.setPinned(taskId, pinned, { actor: "captain", panel: from?.panel }),
     // Edit tags on the record (docs/task-tags.md): the captain's own tags.
-    "inf:task:tags": (taskId: string, tagIds: string[]) => {
+    "miko:task:tags": (taskId: string, tagIds: string[]) => {
       try {
         tasks.replaceTags(taskId, { ids: tagIds }, "captain");
         return { ok: true as const };

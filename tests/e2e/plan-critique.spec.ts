@@ -41,7 +41,7 @@ const SHOTS = process.env.SHOT_DIR;
 const PRESS_WORDS = "Look hard at the docs part";
 
 test("Critique on a ready plan card starts a critique, closes nothing, and the planner revises the same card", async () => {
-  const userDataDir = scratchDir("infinitary-plan-critique-");
+  const userDataDir = scratchDir("miko-crew-plan-critique-");
   const repo = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, {
@@ -97,7 +97,7 @@ test("Critique on a ready plan card starts a critique, closes nothing, and the p
     await expect(
       cardBody(page, PLAN_CRITIQUE_CARD_TITLE).getByText(PLAN_CRITIQUE_FOLD),
     ).toBeVisible({ timeout: 60_000 });
-    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]");
+    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-miko-plan-critique]");
     await expect(line).toContainText(
       (m.cardPlanCritiqueEarlier({ model: "" }).split(",")[1] ?? "").trim(),
     );

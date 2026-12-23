@@ -363,7 +363,7 @@ jobs:
           pnpm exec electron-builder --linux --x64 --config electron-builder.linux.yml --publish never \
             -c.extraMetadata.version="$VERSION" "${brand_args[@]}" \
             -c.electronDownload.cache="$electron_config_cache" -c.electronDownload.isVerifyChecksum=false
-          # A shown "Infinitary" left in the packed app fails the build.
+          # A shown "Miko Crew" left in the packed app fails the build.
           if [[ "$BRAND" == "true" ]]; then node scripts/brand.ts check --app dist/linux-unpacked/resources; fi
       # Whatever the build did, so a build that failed partway keeps the tools it fetched.
       - name: Keep electron-builder's tools
@@ -641,7 +641,7 @@ jobs:
             -c.toolsets.appimage=1.0.3 \
             -c.extraMetadata.version="$VERSION" "${brand_args[@]}" \
             -c.electronDownload.cache="$electron_config_cache" -c.electronDownload.isVerifyChecksum=false
-          # A shown "Infinitary" left in the packed app fails the build.
+          # A shown "Miko Crew" left in the packed app fails the build.
           if [[ "$BRAND" == "true" ]]; then node scripts/brand.ts check --app dist/linux-arm64-unpacked/resources; fi
       - name: Keep electron-builder's tools
         if: ${{ !cancelled() }}

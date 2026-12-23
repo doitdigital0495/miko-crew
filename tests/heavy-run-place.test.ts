@@ -122,12 +122,12 @@ it.each([
  */
 function journeyRun(shellEnv: NodeJS.ProcessEnv, args: string[] = []) {
   const fixtures = join(__dirname, "fixtures", "run-evidence");
-  const log = join(scratchDir("infinitary-heavy-journey-"), "started.log");
+  const log = join(scratchDir("miko-crew-heavy-journey-"), "started.log");
   writeFileSync(log, "");
-  const release = join(scratchDir("infinitary-heavy-release-"), "go");
+  const release = join(scratchDir("miko-crew-heavy-release-"), "go");
   const env: NodeJS.ProcessEnv = {
     ...shellEnv,
-    TMPDIR: scratchDir("infinitary-heavy-tmp-"),
+    TMPDIR: scratchDir("miko-crew-heavy-tmp-"),
     INFINITARY_FIXTURE_LOG: log,
     INFINITARY_FIXTURE_RELEASE: release,
     // Its specs open no microphone (tests/run-evidence-playwright.test.ts).
@@ -371,7 +371,7 @@ describe("a local heavy run whose shell has no load line", () => {
 
 /** Scratch git repository shaped for `scripts/check-changed.ts` scope tests (none, typecheck, full). */
 function checkChangedRepo() {
-  const dir = scratchDir("infinitary-heavy-check-changed-");
+  const dir = scratchDir("miko-crew-heavy-check-changed-");
   const git = (...args: string[]) =>
     execFileSync("git", args, {
       cwd: dir,
@@ -569,7 +569,7 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     const needs = vitestRunNeeds(1).needs;
     const env: NodeJS.ProcessEnv = {
       ...shell("vitest-one"),
-      TMPDIR: scratchDir("infinitary-heavy-vitest-tmp-"),
+      TMPDIR: scratchDir("miko-crew-heavy-vitest-tmp-"),
     };
     delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
     const run = start(
@@ -639,7 +639,7 @@ process.stdin.resume();
     const needs = vitestRunNeeds(1).needs;
     const env: NodeJS.ProcessEnv = {
       ...shell("pnpm-test"),
-      TMPDIR: scratchDir("infinitary-heavy-vitest-tmp-"),
+      TMPDIR: scratchDir("miko-crew-heavy-vitest-tmp-"),
     };
     delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
     const vitestIn = (group: number) =>
@@ -857,7 +857,7 @@ it.each([
 ])("a stop while $file is being made leaves no file", async ({ nth }) => {
   const { line, shell, runs } = await computerLine();
   line.observe(reading, null);
-  const dir = scratchDir("infinitary-heavy-mktemp-");
+  const dir = scratchDir("miko-crew-heavy-mktemp-");
   const count = join(dir, "count");
   const made = join(dir, "made");
   const release = join(dir, "release");

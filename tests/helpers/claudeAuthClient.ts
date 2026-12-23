@@ -120,7 +120,7 @@ export function bridge(): AuthInteractionBridge & {
 export function accountDir(name: string): string {
   // Nested, so an account's own folder, which goes beside the terminal
   // folder, lands inside this scratch directory and is removed with it.
-  const dir = join(scratchDir(`infinitary-claude-${name}-`), "claude");
+  const dir = join(scratchDir(`miko-crew-claude-${name}-`), "claude");
   mkdirSync(dir, { mode: 0o700 });
   return dir;
 }

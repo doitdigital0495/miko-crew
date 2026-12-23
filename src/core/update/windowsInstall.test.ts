@@ -56,7 +56,7 @@ function installer(
     openedOn?: string;
   } = {},
 ) {
-  const dataRoot = join(scratchDir("inf-windows-install-"), "data");
+  const dataRoot = join(scratchDir("miko-windows-install-"), "data");
   mkdirSync(dataRoot, { recursive: true });
   const order: string[] = [];
   const spawnImpl = vi.fn((..._args: unknown[]) => {
@@ -134,7 +134,7 @@ describe("the in-app Windows update", () => {
   });
 
   it("hands over the data folder the copy was opened on, to open it again there", async () => {
-    const openedOn = join(scratchDir("inf-windows-profile-"), "a person's other folder");
+    const openedOn = join(scratchDir("miko-windows-profile-"), "a person's other folder");
     const f = installer({ openedOn });
     await f.install(f.plan, f.saved);
     const [, , spawned] = f.spawnImpl.mock.calls[0] as [
@@ -202,7 +202,7 @@ describe("the in-app Windows update", () => {
     // A folder where the marker goes: the marker can be neither read nor written.
     mkdirSync(join(f.dataRoot, UPDATE_CHANNEL_MARKER, "held"), { recursive: true });
     await expect(f.install(f.plan, f.saved)).rejects.toThrow(
-      "Infinitary could not record the update's channel, so nothing was installed.",
+      "Miko Crew could not record the update's channel, so nothing was installed.",
     );
     expect(f.spawnImpl).not.toHaveBeenCalled();
     expect(f.end).not.toHaveBeenCalled();
@@ -279,7 +279,7 @@ describe("what the hand-over said of an update it did not finish", () => {
     writeFileSync(join(dataRoot, WINDOWS_HAND_OVER_RESULT), `\uFEFF${JSON.stringify(result)}`);
 
   it("is read once, by the copy it kept", () => {
-    const dataRoot = scratchDir("inf-windows-hand-over-");
+    const dataRoot = scratchDir("miko-windows-hand-over-");
     said(dataRoot, { outcome: "install-failed", from: RUNNING, to: VERSION });
     expect(takeWindowsHandOverResult(dataRoot, RUNNING)).toEqual({
       outcome: "install-failed",
@@ -291,7 +291,7 @@ describe("what the hand-over said of an update it did not finish", () => {
   });
 
   it("says when the channel this copy followed could not be put back", () => {
-    const dataRoot = scratchDir("inf-windows-hand-over-");
+    const dataRoot = scratchDir("miko-windows-hand-over-");
     said(dataRoot, { outcome: "shutdown-timeout", from: RUNNING, to: VERSION, channelKept: false });
     const result = takeWindowsHandOverResult(dataRoot, RUNNING);
     expect(result && windowsHandOverProblem(result)).toBe(
@@ -300,7 +300,7 @@ describe("what the hand-over said of an update it did not finish", () => {
   });
 
   it("says nothing to a copy installed since", () => {
-    const dataRoot = scratchDir("inf-windows-hand-over-");
+    const dataRoot = scratchDir("miko-windows-hand-over-");
     said(dataRoot, { outcome: "shutdown-timeout", from: RUNNING, to: VERSION });
     expect(takeWindowsHandOverResult(dataRoot, VERSION)).toBeNull();
     expect(existsSync(join(dataRoot, WINDOWS_HAND_OVER_RESULT))).toBe(false);

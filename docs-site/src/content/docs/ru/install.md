@@ -15,17 +15,17 @@ source:
   "#your-first-launch":
     "fb31037e15ecc404"
 title: Установка
-description: Скачайте стабильную версию Infinitary для Mac, Linux или Windows или установите её на iPhone и iPad из App Store.
+description: Скачайте стабильную версию Miko Crew для Mac, Linux или Windows или установите её на iPhone и iPad из App Store.
 ---
 
-Скачайте стабильную версию Infinitary для [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) или [Windows](https://getinfinitary.com/downloads/#windows).
+Скачайте стабильную версию Miko Crew для [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) или [Windows](https://getinfinitary.com/downloads/#windows).
 Если хотите проверить загруженный файл, сравните его контрольную сумму SHA-256 с той, что указана рядом с этим файлом на странице загрузок.
 
 ## На Mac {#on-a-mac}
 
 Скачайте **образ диска (.dmg)** для Mac с чипом Apple или с процессором Intel.
-Откройте его и перетащите Infinitary в папку **Программы**.
-Если вместо этого вы выберете **ZIP**, откройте его и переместите распакованное приложение Infinitary в папку **Программы**.
+Откройте его и перетащите Miko Crew в папку **Программы**.
+Если вместо этого вы выберете **ZIP**, откройте его и переместите распакованное приложение Miko Crew в папку **Программы**.
 
 ## В Linux {#on-linux}
 
@@ -37,7 +37,7 @@ AppImage не позволяет компьютеру убедиться, что
 
 ## В Windows {#on-windows}
 
-Infinitary для Windows — экспериментальная версия.
+Miko Crew для Windows — экспериментальная версия.
 Скачайте **установщик (.exe)** для компьютера с Windows 11 и 64-разрядным процессором Intel или AMD.
 Установщик пока не подписан сертификатом, который проверяет Microsoft, поэтому Windows не знает его издателя и дважды предупреждает перед установкой:
 
@@ -48,13 +48,13 @@ Infinitary для Windows — экспериментальная версия.
 Если включено интеллектуальное управление приложениями, Windows блокирует эту сборку и не даёт её запустить.
 Пожалуйста, не выключайте интеллектуальное управление приложениями и дождитесь подписанной сборки.
 
-Установщик устанавливает Infinitary только для вас, добавляет его в меню «Пуск» и открывает.
-Если на компьютере нет Git for Windows, Infinitary предложит установить его при первом запуске, потому что он нужен вашему экипажу.
+Установщик устанавливает Miko Crew только для вас, добавляет его в меню «Пуск» и открывает.
+Если на компьютере нет Git for Windows, Miko Crew предложит установить его при первом запуске, потому что он нужен вашему экипажу.
 
 ## На iPhone и iPad {#on-iphone-and-ipad}
 
-Установите Infinitary для iPhone и iPad из [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Чтобы пробовать новые версии раньше других, [напишите на help@getinfinitary.com и присоединитесь к TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
+Установите Miko Crew для iPhone и iPad из [App Store](https://apps.apple.com/app/infinitary/id6838484382).
+Чтобы пробовать новые версии раньше других, [напишите на help@getinfinitary.com и присоединитесь к TestFlight](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request).
 Как подключиться к своему компьютеру, читайте на странице [iPhone и iPad](/ru/iphone-and-ipad/).
 
 ## Что понадобится {#what-you-need}
@@ -65,11 +65,11 @@ Infinitary для Windows — экспериментальная версия.
   Старпому нужна хотя бы одна подписка, которая может отвечать: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter с ключом API или Amazon Bedrock с вашим входом в AWS.
 - **Claude Code для Claude.**
   Если вы пользуетесь подпиской Claude, сначала установите Claude Code на этот компьютер.
-  Infinitary использует установленный вами Claude Code.
+  Miko Crew использует установленный вами Claude Code.
 
 ## Первый запуск {#your-first-launch}
 
-1. Откройте Infinitary.
+1. Откройте Miko Crew.
    Окно поприветствует вас и покажет кнопку для каждого провайдера.
 2. Выберите своего провайдера и войдите так, как он просит: в браузере, с помощью кода или вставив ключ.
 3. Когда подписка сможет отвечать, откроется поле сообщения, и ваш старпом будет готов.
@@ -77,5 +77,5 @@ Infinitary для Windows — экспериментальная версия.
 Настройте старпома на компьютере, который как можно дольше остаётся включённым.
 Вашим другим устройствам нужно, чтобы старпом не спал.
 
-Как позже обновить или удалить Infinitary, читайте на странице [Обновление и удаление Infinitary](/ru/update-and-remove/).
+Как позже обновить или удалить Miko Crew, читайте на странице [Обновление и удаление Miko Crew](/ru/update-and-remove/).
 Если что-то не работает, загляните на страницу [Помощь](/ru/get-help/).

@@ -123,13 +123,13 @@ describe("a task that runs on a computer that runs work", () => {
       });
       await telemetry?.flush();
       await until(
-        () => records(org.arrived).some((r) => r.name === "infinitary.browser.page"),
+        () => records(org.arrived).some((r) => r.name === "mikocrew.browser.page"),
         "the page record",
       );
-      expect(records(org.arrived).find((r) => r.name === "infinitary.browser.page")).toMatchObject({
-        "infinitary.task.id": "t-audited",
-        "infinitary.task.key": home.tasks.get("t-audited")?.key,
-        "infinitary.computer": "work",
+      expect(records(org.arrived).find((r) => r.name === "mikocrew.browser.page")).toMatchObject({
+        "mikocrew.task.id": "t-audited",
+        "mikocrew.task.key": home.tasks.get("t-audited")?.key,
+        "mikocrew.computer": "work",
       });
     } finally {
       vi.unstubAllEnvs();
@@ -339,7 +339,7 @@ describe("a task that runs on a computer that runs work", () => {
         ],
       },
     };
-    await at.home().placed.answer(at.deviceId, "inf:work:report", submitted);
+    await at.home().placed.answer(at.deviceId, "miko:work:report", submitted);
     const saved = at.home().inbox.savedResponse("remote-path-answer")!;
     expect(saved.text).toBe(text);
     expect(at.home().inbox.get(saved.wakeId)?.facts).toMatchObject({
@@ -347,7 +347,7 @@ describe("a task that runs on a computer that runs work", () => {
       contributorTask: taskId,
       excerpt: text,
     });
-    await at.home().placed.answer(at.deviceId, "inf:work:report", {
+    await at.home().placed.answer(at.deviceId, "miko:work:report", {
       task: taskId,
       callId: "later-progress",
       text: "The checks are still running.",
@@ -355,7 +355,7 @@ describe("a task that runs on a computer that runs work", () => {
     await at.restartHome();
     await at.inReach(taskId);
     expect(at.home().inbox.savedResponse("remote-path-answer")).toEqual(saved);
-    await at.home().placed.answer(at.deviceId, "inf:work:report", submitted);
+    await at.home().placed.answer(at.deviceId, "miko:work:report", submitted);
     expect(
       at
         .home()
@@ -434,7 +434,7 @@ describe("a task that runs on a computer that runs work", () => {
     await at.restartHome(undefined, (home) => {
       const ask = home.devices.ask.bind(home.devices);
       home.devices.ask = (deviceId, channel, args, options) =>
-        channel === "inf:session:roster"
+        channel === "miko:session:roster"
           ? roster.held.then(() => ask(deviceId, channel, args, options))
           : ask(deviceId, channel, args, options);
     });
@@ -487,13 +487,13 @@ describe("a task that runs on a computer that runs work", () => {
       const sent = vi
         .spyOn(home.devices, "ask")
         .mockImplementation(async (device, channel, args) => {
-          if (channel === "inf:session:copy") copying += 1;
+          if (channel === "miko:session:copy") copying += 1;
           try {
             const answer = await ask(device, channel, args);
-            if (channel === "inf:session:copy") copies += 1;
+            if (channel === "miko:session:copy") copies += 1;
             return answer;
           } finally {
-            if (channel === "inf:session:copy") copying -= 1;
+            if (channel === "miko:session:copy") copying -= 1;
           }
         });
       const fireNext = () => {
@@ -592,7 +592,7 @@ describe("a task that runs on a computer that runs work", () => {
           waiting = vi
             .spyOn(away.placed, "answer")
             .mockImplementation(((device, channel, request) =>
-              channel === "inf:work:report"
+              channel === "miko:work:report"
                 ? new Promise(() => {})
                 : answer(device, channel, request)) as typeof away.placed.answer);
         };
@@ -610,7 +610,7 @@ describe("a task that runs on a computer that runs work", () => {
         }
         await expect.poll(() => told("tool_start", "report")).toBe(true);
         await expect
-          .poll(() => waiting?.mock.calls.some(([, channel]) => channel === "inf:work:report"))
+          .poll(() => waiting?.mock.calls.some(([, channel]) => channel === "miko:work:report"))
           .toBe(true);
         const earlier = at.home().tasks.get(taskId)?.sessionFile ?? "";
         expect(earlier).not.toBe("");
@@ -623,7 +623,7 @@ describe("a task that runs on a computer that runs work", () => {
             // The home comes back updated: the instructions it opens with changed.
             const ask = home.devices.ask.bind(home.devices);
             vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
-              if (channel !== "inf:session:open") return ask(device, channel, args);
+              if (channel !== "miko:session:open") return ask(device, channel, args);
               const [open] = args as [{ spec: PlacedSpec }];
               const updated = open.spec.instructions.endsWith(" Updated.")
                 ? open.spec.instructions
@@ -700,7 +700,7 @@ describe("a task that runs on a computer that runs work", () => {
         channel,
         request,
       ) => {
-        if (channel !== "inf:work:events") return answer(device, channel, request);
+        if (channel !== "miko:work:events") return answer(device, channel, request);
         const { events, ...rest } = request as { task: string; events: PlacedEventRecord[] };
         const losing = events.some(({ event }) => event.type === "continuation_ended");
         const taken = answer(device, channel, {
@@ -800,14 +800,14 @@ describe("a task that runs on a computer that runs work", () => {
         const asked = vi
           .spyOn(home.devices, "ask")
           .mockImplementation(async (device, channel, args) => {
-            if (channel !== "inf:session:roster") return ask(device, channel, args);
+            if (channel !== "miko:session:roster") return ask(device, channel, args);
             await roster.held;
             if (answer === "no answer") throw new Error("The computer did not answer.");
             return ask(device, channel, args);
           });
         home.supervisor.watch.checkQuietTasks(now() + QUIET_CARD_MS);
         await expect
-          .poll(() => asked.mock.calls.some(([, channel]) => channel === "inf:session:roster"))
+          .poll(() => asked.mock.calls.some(([, channel]) => channel === "miko:session:roster"))
           .toBe(true);
         expect(alerted()).toBe(false);
         roster.open();
@@ -897,7 +897,7 @@ describe("a task that runs on a computer that runs work", () => {
         channel,
         request,
       ) => {
-        if (channel !== "inf:work:events") return answer(device, channel, request);
+        if (channel !== "miko:work:events") return answer(device, channel, request);
         const { events, ...rest } = request as { task: string; events: PlacedEventRecord[] };
         if (consecutive) {
           const finishing = finishingJoined;
@@ -933,8 +933,8 @@ describe("a task that runs on a computer that runs work", () => {
           channel,
           args,
         ) => {
-          if (channel === "inf:session:prompt") {
-            const [{ orderId, text }] = workOrders["inf:session:prompt"].request.parse(args);
+          if (channel === "miko:session:prompt") {
+            const [{ orderId, text }] = workOrders["miko:session:prompt"].request.parse(args);
             promptIds.push(orderId);
             if (!raced) {
               raced = true;
@@ -951,7 +951,7 @@ describe("a task that runs on a computer that runs work", () => {
             }
           }
           const reply = await ask(device, channel, args);
-          if (channel === "inf:session:abort") abortAnswered = true;
+          if (channel === "miko:session:abort") abortAnswered = true;
           return reply;
         }) as typeof home.devices.ask);
       };
@@ -1166,7 +1166,7 @@ describe("a task that runs on a computer that runs work", () => {
     const answer = home.placed.answer.bind(home.placed);
     let readAsked = false;
     const lost = vi.spyOn(home.placed, "answer").mockImplementation(((device, channel, request) => {
-      if (channel !== "inf:work:tasks") return answer(device, channel, request);
+      if (channel !== "miko:work:tasks") return answer(device, channel, request);
       readAsked = true;
       return new Promise(() => {});
     }) as typeof home.placed.answer);
@@ -1227,8 +1227,8 @@ describe("a task that runs on a computer that runs work", () => {
       channel,
       request,
     ) => {
-      if (channel === "inf:work:progress") holding = true;
-      else if (holding && channel === "inf:work:events") await events.held;
+      if (channel === "miko:work:progress") holding = true;
+      else if (holding && channel === "miko:work:events") await events.held;
       return answer(device, channel, request);
     }) as typeof home.placed.answer);
     try {
@@ -1256,7 +1256,7 @@ describe("a task that runs on a computer that runs work", () => {
       const asked = vi.spyOn(home.devices, "ask");
       home.supervisor.watch.checkQuietTasks(now() + QUIET_CARD_MS);
       await expect
-        .poll(() => asked.mock.calls.some(([, channel]) => channel === "inf:session:roster"))
+        .poll(() => asked.mock.calls.some(([, channel]) => channel === "miko:session:roster"))
         .toBe(true);
       asked.mockRestore();
       await expect
@@ -1445,7 +1445,7 @@ describe("a task that runs on a computer that runs work", () => {
     await expect
       .poll(() => feed(home))
       .toContain(
-        "website waits for Infinitary on Mac mini to be updated. It carries on once Mac mini is.",
+        "website waits for Miko Crew on Mac mini to be updated. It carries on once Mac mini is.",
       );
     expect(home.tasks.get("t-behind")).toMatchObject({ status: "active", activity: "idle" });
     expect(api.requests.length).toBe(requests);
@@ -1492,7 +1492,7 @@ describe("a task that runs on a computer that runs work", () => {
     await at.inReach("t-underway");
     const wakes = home.wakes.length;
     const waits =
-      "website waits for Infinitary on Mac mini to be updated. It carries on once Mac mini is.";
+      "website waits for Miko Crew on Mac mini to be updated. It carries on once Mac mini is.";
     await home.supervisor.steer.steerCrewmate("t-underway", "Make it blue.");
     await expect.poll(() => feed(home).filter((line) => line === waits)).toHaveLength(1);
     expect(home.tasks.get("t-underway")).toMatchObject({ status: "active", activity: "idle" });

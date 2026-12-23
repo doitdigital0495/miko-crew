@@ -99,10 +99,10 @@ async function homeSaysWhoAsked(home: LaunchedApp, shot: string): Promise<void> 
 test("a Mac reading only starts the first mate's computer's own update, puts it off while work runs there, and that computer says who asked", async () => {
   test.setTimeout(240_000);
   const opened: LaunchedApp[] = [];
-  const pipe = heldCallPipe(scratchDir("infinitary-home-update-held-"));
+  const pipe = heldCallPipe(scratchDir("miko-crew-home-update-held-"));
   try {
     const home = await launchApp({
-      userDataDir: scratchDir("infinitary-home-update-"),
+      userDataDir: scratchDir("miko-crew-home-update-"),
       withMockProvider: true,
       scenarios: [heldCall(pipe)],
       env: {
@@ -169,7 +169,7 @@ test("a first mate a command started installs a view's update through the window
   test.setTimeout(180_000);
   const opened: LaunchedApp[] = [];
   try {
-    const userDataDir = scratchDir("infinitary-home-update-command-");
+    const userDataDir = scratchDir("miko-crew-home-update-command-");
     const standIn = { INFINITARY_DEVICE_NAME: HOME, INFINITARY_MAC_UPDATE_STAND_IN: OFFERED };
     const ran = run(await runEnv(userDataDir, standIn));
     await ran.started();
@@ -195,8 +195,8 @@ test("a first mate a command started opens its closed window to install a view's
   test.setTimeout(240_000);
   const opened: LaunchedApp[] = [];
   try {
-    const userDataDir = scratchDir("infinitary-home-update-closed-");
-    const asks = join(scratchDir("infinitary-home-update-opens-"), "opened");
+    const userDataDir = scratchDir("miko-crew-home-update-closed-");
+    const asks = join(scratchDir("miko-crew-home-update-opens-"), "opened");
     const standIn = { INFINITARY_DEVICE_NAME: HOME, INFINITARY_MAC_UPDATE_STAND_IN: OFFERED };
     // Where a Mac's run asks macOS to open the app, the stand-in notes the ask (openWindowStandIn.ts).
     const ran = run(

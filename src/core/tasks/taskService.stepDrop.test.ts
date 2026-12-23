@@ -21,7 +21,7 @@ function installStep(tasks: TaskService) {
           target: "the Mac mini",
           title: "Install the new version on the Mac mini",
           consequence: "The Mac mini keeps the old device link until the update.",
-          instructions: ["Open Infinitary on the Mac mini.", "Choose Update now."],
+          instructions: ["Open Miko Crew on the Mac mini.", "Choose Update now."],
           criterion: "The Mac mini reports the new version.",
           prerequisites: [],
           completion: { kind: "manual", label: "I installed it" },

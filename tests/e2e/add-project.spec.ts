@@ -39,7 +39,7 @@ async function backToList(page: Page): Promise<void> {
 }
 
 test("adds folders and new projects in Settings without waking Firstmate, opens duplicates and reports refusals", async () => {
-  const home = scratchDir("infinitary-add-local-home-");
+  const home = scratchDir("miko-crew-add-local-home-");
   const missing = join(home, "missing-private-project");
   redirectGitClone(home, "https://github.com/octo/private-notes.git", missing);
   const launched = await launchApp({
@@ -50,7 +50,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
   try {
     const { app, page } = launched;
     const requestsBefore = launched.mockProvider?.requests();
-    const folder = realpathSync(scratchDir("infinitary-settings-adopt-"));
+    const folder = realpathSync(scratchDir("miko-crew-settings-adopt-"));
     writeFileSync(join(folder, "notes.txt"), "keep this untracked\n");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "Projects", exact: true }).click();
@@ -79,7 +79,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
       ),
     ).toHaveLength(1);
     await backToList(page);
-    const chosen = realpathSync(scratchDir("infinitary-add-chosen-folder-"));
+    const chosen = realpathSync(scratchDir("miko-crew-add-chosen-folder-"));
     await app.evaluate(({ dialog }, path) => {
       dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] });
     }, chosen);
@@ -166,9 +166,9 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
 });
 
 test("lists and adds GitHub repos using the app sign-in, filters and marks added repos", async () => {
-  const home = scratchDir("infinitary-add-github-home-");
-  const userDataDir = scratchDir("infinitary-add-github-data-");
-  const source = realpathSync(scratchDir("infinitary-add-github-source-"));
+  const home = scratchDir("miko-crew-add-github-home-");
+  const userDataDir = scratchDir("miko-crew-add-github-data-");
+  const source = realpathSync(scratchDir("miko-crew-add-github-source-"));
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", source, ...args], { encoding: "utf8" });
   git("init", "-q", "-b", "main");
@@ -236,9 +236,9 @@ test("lists and adds GitHub repos using the app sign-in, filters and marks added
 
 test("clones a project from a GitHub Enterprise host the app is signed in to, as a GitHub project there", async () => {
   const enterprise = "github.example.com";
-  const home = scratchDir("infinitary-add-enterprise-home-");
-  const userDataDir = scratchDir("infinitary-add-enterprise-data-");
-  const source = join(scratchDir("infinitary-add-enterprise-source-"), "field-notes");
+  const home = scratchDir("miko-crew-add-enterprise-home-");
+  const userDataDir = scratchDir("miko-crew-add-enterprise-data-");
+  const source = join(scratchDir("miko-crew-add-enterprise-source-"), "field-notes");
   execFileSync("git", ["init", "-q", "-b", "main", source]);
   execFileSync(
     "git",
@@ -319,7 +319,7 @@ async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]):
  * task key, not one of its own.
  */
 test("adds a second repository to a project by keys, and a task filed in it takes the project's key", async () => {
-  const home = scratchDir("infinitary-add-repository-home-");
+  const home = scratchDir("miko-crew-add-repository-home-");
   const launched = await launchApp({
     withMockProvider: true,
     homeDir: home,
@@ -418,7 +418,7 @@ test("runs Migrate a kunchenguid/firstmate setup from command search and drafts 
   try {
     const { app, page } = launched;
     const requestsBefore = launched.mockProvider?.requests() ?? 0;
-    const folder = realpathSync(scratchDir("infinitary-firstmate-migrate-"));
+    const folder = realpathSync(scratchDir("miko-crew-firstmate-migrate-"));
     await app.evaluate(({ dialog }, path) => {
       dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] });
     }, folder);

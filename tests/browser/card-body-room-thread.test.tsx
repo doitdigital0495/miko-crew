@@ -25,7 +25,7 @@ test("under an open thread's field the count and Decline stay with the choices, 
   );
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:cards:saved-files", { files: [], batch: null });
+  bridge.answer("miko:cards:saved-files", { files: [], batch: null });
   await page.viewport(1280, 800);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();

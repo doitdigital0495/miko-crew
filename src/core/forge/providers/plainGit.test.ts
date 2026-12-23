@@ -24,7 +24,7 @@ const run = (cwd: string, ...args: string[]) =>
     .trim();
 
 function plainHost() {
-  const root = scratchDir("infinitary-plain-host-");
+  const root = scratchDir("miko-crew-plain-host-");
   const bare = join(root, "host.git");
   const repo = join(root, "repo");
   execFileSync("git", ["init", "--bare", "--initial-branch=main", bare], { stdio: "pipe" });

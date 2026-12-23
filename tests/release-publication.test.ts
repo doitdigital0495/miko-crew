@@ -62,7 +62,7 @@ const RELEASES = "https://github.com/infinitary-labs/homebrew-tap/releases/downl
 
 /** A stand-in public tap: a bare repository, seeded the way the tap stands today. */
 function standInTap() {
-  const dir = scratchDir("infinitary-tap-publication-");
+  const dir = scratchDir("miko-crew-tap-publication-");
   mkdirSync(join(dir, "home"));
   const env = baseEnv(dir);
   const bare = join(dir, "tap.git");
@@ -137,7 +137,7 @@ function standInTap() {
         ...env,
         PATH: `${bin}:${process.env.PATH}`,
         TAP_URL: `file://${bare}`,
-        WORK: scratchDir("infinitary-tap-work-"),
+        WORK: scratchDir("miko-crew-tap-work-"),
         // No record of past releases unless a test gives one: the stand-in
         // tap's own state alone decides whether the alpha channel is activated.
         RELEASE_ARCHIVE: join(dir, "no-archive.json"),
@@ -207,9 +207,9 @@ function publication(
 describe("the tap step of a release", () => {
   // The old-cask switch (FI3-1780 step 10, FI3-1729): on Firstmate 3000's
   // tap, one commit moves its casks and its frozen-schema update file to
-  // Infinitary's download, published there under the tag an installed
+  // Miko Crew's download, published there under the tag an installed
   // Firstmate 3000 accepts.
-  it("switches Firstmate 3000's casks and update file to Infinitary in one commit", () => {
+  it("switches Firstmate 3000's casks and update file to Miko Crew in one commit", () => {
     const tap = standInTap();
     const version = "0.4.2";
     const zip = `Infinitary-${version}-universal.zip`;
@@ -241,10 +241,10 @@ describe("the tap step of a release", () => {
     expect(old?.targets.alpha?.downloadUrl).toBe(fields.DOWNLOAD_URL);
   });
 
-  // Infinitary's own tap starts empty after Firstmate 3000's stables (FI3-1780
+  // Miko Crew's own tap starts empty after Firstmate 3000's stables (FI3-1780
   // steps 7 and 12): the record of past releases names the protected stable
   // every stable the tap will carry numbers above, so its first alpha publishes.
-  it("publishes Infinitary's first alpha onto an empty tap when the archived stable is protected", () => {
+  it("publishes Miko Crew's first alpha onto an empty tap when the archived stable is protected", () => {
     const tap = standInTap();
     const archive = join(tap.dir, "archive.json");
     writeFileSync(archive, JSON.stringify({ schema: 1, stable: "0.4.1", alpha: "0.4.1-alpha.78" }));
@@ -385,7 +385,7 @@ describe("the tap step of a release", () => {
   it("rehearses the tap commit into a scratch folder and never writes the tap", () => {
     const tap = standInTap();
     const head = tap.head();
-    const out = join(scratchDir("infinitary-tap-rehearsal-"), "out");
+    const out = join(scratchDir("miko-crew-tap-rehearsal-"), "out");
     const alpha = tap.run("rehearsal", publication("alpha", "0.1.25-alpha.40"), { OUT: out });
     expect(alpha.status, alpha.stderr).toBe(0);
     expect(alpha.stdout).toContain(
@@ -400,7 +400,7 @@ describe("the tap step of a release", () => {
     );
 
     // A stable rehearsal writes both casks, from the old stable cask's floor.
-    const stableOut = join(scratchDir("infinitary-tap-rehearsal-"), "out");
+    const stableOut = join(scratchDir("miko-crew-tap-rehearsal-"), "out");
     expect(tap.run("rehearsal", publication("stable", "0.1.24"), { OUT: stableOut }).status).toBe(
       0,
     );
@@ -409,7 +409,7 @@ describe("the tap step of a release", () => {
       "infinitary@alpha.rb",
     ]);
     const older = tap.run("rehearsal", publication("stable", "0.1.23"), {
-      OUT: join(scratchDir("infinitary-tap-rehearsal-"), "out"),
+      OUT: join(scratchDir("miko-crew-tap-rehearsal-"), "out"),
     });
     expect(older.status).toBe(1);
     expect(older.stderr).toMatch(/newer than 0\.1\.23/);
@@ -557,7 +557,7 @@ describe("republishing the casks on the tap", () => {
   it("rehearses the republished casks into a scratch folder and never writes the tap", () => {
     const { tap, targets } = olderTap();
     const head = tap.head();
-    const out = join(scratchDir("infinitary-tap-rehearsal-"), "out");
+    const out = join(scratchDir("miko-crew-tap-rehearsal-"), "out");
     const result = tap.run("republish-rehearsal", {}, { OUT: out });
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain("nothing committed or pushed");
@@ -572,7 +572,7 @@ describe("republishing the casks on the tap", () => {
       "republish-rehearsal",
       {},
       {
-        OUT: join(scratchDir("infinitary-tap-rehearsal-"), "out"),
+        OUT: join(scratchDir("miko-crew-tap-rehearsal-"), "out"),
       },
     );
     expect(refused.status).toBe(1);
@@ -873,7 +873,7 @@ function cloudflareUpload(): string {
 // INF-640: replacement feeds publish without Homebrew; exact artifacts precede one atomic commit.
 describe("the Homebrew-free feed publication", () => {
   function fixture(downloadBase?: string) {
-    const dir = scratchDir("infinitary-feed-publication-");
+    const dir = scratchDir("miko-crew-feed-publication-");
     mkdirSync(join(dir, "home"));
     const bare = join(dir, "downloads.git");
     const bin = join(dir, "bin");

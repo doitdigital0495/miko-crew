@@ -13,7 +13,7 @@ import {
  * card" still finds the card while its Merge is held.
  */
 export const HELD_LINE = new RegExp(
-  `<p class="inf-panel" ${MERGE_HELD_MARK}="([^"]*)">[\\s\\S]*?</p>`,
+  `<p class="miko-panel" ${MERGE_HELD_MARK}="([^"]*)">[\\s\\S]*?</p>`,
 );
 
 const unescaped = (text: string): string =>
@@ -63,5 +63,5 @@ export function withoutHeldMark(body: string): string {
   if (!body.includes(MERGE_HELD_MARK)) return body;
   return body
     .replace(new RegExp(HELD_LINE.source, "g"), "")
-    .replaceAll(MERGE_HELD_MARK, "data-inf-quoted");
+    .replaceAll(MERGE_HELD_MARK, "data-miko-quoted");
 }

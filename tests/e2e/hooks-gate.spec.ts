@@ -62,7 +62,7 @@ async function verdicts(page: Page, taskId: string): Promise<GateRecord[]> {
 
 test("a Pi crewmate is stopped by a hook the person turned on, and reads an after-call hook's words", async () => {
   test.setTimeout(180_000);
-  const proof = join(scratchDir("infinitary-hooks-gate-"), "ran.txt");
+  const proof = join(scratchDir("miko-crew-hooks-gate-"), "ran.txt");
   writeFileSync(proof, "");
   launched = await launchApp({
     withMockProvider: true,

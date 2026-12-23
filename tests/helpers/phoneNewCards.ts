@@ -9,7 +9,7 @@ async function putUp(
 ): Promise<void> {
   for (const card of core.services.supervisor.cards.snapshot())
     await core.dispatch(
-      card.noteDone && !card.noteDone.closesTask ? "inf:cards:note-done" : "inf:cards:close",
+      card.noteDone && !card.noteDone.closesTask ? "miko:cards:note-done" : "miko:cards:close",
       [card.id],
     );
   titles.forEach((title, index) => {
@@ -34,7 +34,7 @@ export function phoneNewCards(core: Core) {
   const sighted = new Set<string>();
   return {
     refuse(channel: string, args: unknown): void {
-      if (channel !== "inf:cards:seen-update") return;
+      if (channel !== "miko:cards:seen-update") return;
       if (Array.isArray(args) && typeof args[0] === "string") sighted.add(args[0]);
       if (refusesSeen) throw new Error("This test home does not take the sighting");
     },

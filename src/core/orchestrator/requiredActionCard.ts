@@ -221,10 +221,10 @@ function terminalBlock(
   const e = escapeCardText;
   const computers = terminal.on.map(name).join(", ");
   return (
-    `<figure data-inf-terminal-command aria-label="${e(terminal.command.split("\n")[0] ?? "")}">` +
-    `<pre class="inf-mono">${e(terminal.command)}</pre>` +
+    `<figure data-miko-terminal-command aria-label="${e(terminal.command.split("\n")[0] ?? "")}">` +
+    `<pre class="miko-mono">${e(terminal.command)}</pre>` +
     // i18n-exempt: HTML attributes, not words
-    saidMark(said("cardNoteCopy"), "button", 'type="button" data-inf-copy') +
+    saidMark(said("cardNoteCopy"), "button", 'type="button" data-miko-copy') +
     "</figure>" +
     saidMark(said("cardRequiredActionTerminalWhere", { computers }), "p") +
     (terminal.folder
@@ -234,7 +234,7 @@ function terminalBlock(
       ? saidMark(
           said("cardRequiredActionTerminalVersion", { version: terminal.version }),
           "p",
-          'class="inf-mono"',
+          'class="miko-mono"',
         )
       : "")
   );
@@ -245,7 +245,7 @@ function terminalBlock(
  * frame has no clipboard permission of its own, and a selection copy needs none.
  */
 const COPY_SCRIPT =
-  "<script>document.querySelectorAll('[data-inf-terminal-command]').forEach(function(f){var b=f.querySelector('[data-inf-copy]'),p=f.querySelector('pre');if(!b||!p)return;b.addEventListener('click',function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');});});</script>";
+  "<script>document.querySelectorAll('[data-miko-terminal-command]').forEach(function(f){var b=f.querySelector('[data-miko-copy]'),p=f.querySelector('pre');if(!b||!p)return;b.addEventListener('click',function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');});});</script>";
 
 /**
  * The website a step the captain confirms is done on, with the label of its
@@ -272,5 +272,5 @@ function provenanceLines(
       (correction) => `Corrected by ${e(correction.label)}: ${e(correction.reason)}`,
     ),
   ];
-  return `<p class="inf-muted" data-inf-provenance>${lines.join("<br>")}</p>`;
+  return `<p class="miko-muted" data-miko-provenance>${lines.join("<br>")}</p>`;
 }

@@ -42,7 +42,7 @@ describe("what a Linux unit does once its run has ended", () => {
       keepAlive: { afterFailure: {} },
       env: {},
     });
-    const dir = scratchDir("infinitary-left-mounts-");
+    const dir = scratchDir("miko-crew-left-mounts-");
     const bin = join(dir, "bin");
     const record = join(dir, "record");
     mkdirSync(bin);

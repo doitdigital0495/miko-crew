@@ -64,10 +64,10 @@ async function joinedPackage(
   vi.spyOn(platform, "hostPlatform").mockReturnValue("linux");
   vi.spyOn(platform, "thisDeviceSystem").mockReturnValue({ system: "linux", chip: "x64" });
   const eligibility = vi.spyOn(packageCopy, "canKeepPackageCopy").mockResolvedValue(eligible);
-  const linuxAppImage = join(scratchDir("infinitary-image-source-"), "infinitary.AppImage");
+  const linuxAppImage = join(scratchDir("miko-crew-image-source-"), "infinitary.AppImage");
   writeFileSync(linuxAppImage, build, { mode: 0o700 });
   const at = await world({ linuxAppImage, nudge, fromAnotherMac: true, ...workSave });
-  const sys = scratchDir("infinitary-systemd-");
+  const sys = scratchDir("miko-crew-systemd-");
   const request = join(sys, "systemd-request");
   const commands = join(sys, "systemctl-log");
   const systemctl = join(sys, "systemctl");
@@ -238,7 +238,7 @@ it("cannot let a first-copy watcher claim a later trial, and removes an outstand
 
 it("restores a saved unit without renaming it across mounts", () => {
   const work = scratchDir("infinitary-work-mount-");
-  const config = scratchDir("infinitary-config-mount-");
+  const config = scratchDir("miko-crew-config-mount-");
   const unit = join(config, "infinitary-work.service");
   writeFileSync(unit, "[Service]\nExecStart=/opt/infinitary/infinitary work run\n");
   const previous = setAsidePath(work);
@@ -284,7 +284,7 @@ it("keeps the expired watcher from restoring while the installer is reloading th
   const update = at.computers.update(at.deviceId);
   void update.catch(() => {});
   await reloading.promise;
-  const observed = join(scratchDir("infinitary-watcher-wait-"), "waiting");
+  const observed = join(scratchDir("miko-crew-watcher-wait-"), "waiting");
   const env = hostEnv();
   const watcher = new Promise<void>((resolve, reject) => {
     execFile(
@@ -368,7 +368,7 @@ it.each(["before", "after"] as const)(
  * Ubuntu's restriction does once it is on again.
  */
 function launch(unitFile: string, sandbox: boolean) {
-  const bin = scratchDir("infinitary-unshare-");
+  const bin = scratchDir("miko-crew-unshare-");
   writeFileSync(join(bin, "unshare"), `#!/bin/sh\nexit ${sandbox ? 0 : 1}\n`, { mode: 0o700 });
   const env = hostEnv();
   const [program, ...args] = execStart(readFileSync(unitFile, "utf8"));
@@ -484,7 +484,7 @@ it("gives a copy an earlier version kept the way back to its package once it rea
     });
     rmSync(packageRoutePath(at.dataDir), { recursive: true, force: true });
   };
-  const program = join(scratchDir("infinitary-package-program-"), "infinitary");
+  const program = join(scratchDir("miko-crew-package-program-"), "infinitary");
   writeFileSync(program, "#!/bin/sh\nprintf 'package\\n'\n", { mode: 0o700 });
   let before = "";
   const { at, kept, copy, service, record } = await keptAndReached(program, (world) => {

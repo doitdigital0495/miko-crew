@@ -51,7 +51,7 @@ test("a click inside the preview rounds the declared action back, and resolving 
     // click - a fresh srcdoc commit can otherwise swallow the first event.
     await expect
       .poll(() =>
-        frame.locator("body").evaluate(() => typeof (window as { infAction?: unknown }).infAction),
+        frame.locator("body").evaluate(() => typeof (window as { mikoAction?: unknown }).mikoAction),
       )
       .toBe("function");
     // The e2e window stays hidden (captain directive), and Chromium drops

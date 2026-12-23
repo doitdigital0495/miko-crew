@@ -24,7 +24,7 @@ export function defaultUserDataDir(): string {
         ? (process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"))
         : (process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"));
   // The installed app's folder under its newest name that is there: Firstmate
-  // 3000's until the one-time move brings it to Infinitary's.
+  // 3000's until the one-time move brings it to Miko Crew's.
   const folders = userDataFoldersNewestFirst("release").map((folder) => join(appData, folder));
   return folders.find((folder) => existsSync(folder)) ?? join(appData, RELEASE_USER_DATA_FOLDER);
 }

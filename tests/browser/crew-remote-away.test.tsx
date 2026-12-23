@@ -41,7 +41,7 @@ function warnColor(): string {
 test("the stage names a computer being updated, or connecting, by the word every other surface uses, without the warning color", async () => {
   const bridge = fakeBridge(subscribed(await seededHome({ deviceId: "mini" })));
   let listed: DeviceView[] = [{ ...MINI_BASE, updating: true }];
-  bridge.answer("inf:devices:list", () => listed);
+  bridge.answer("miko:devices:list", () => listed);
   await openSize();
   await openWindow(bridge);
   await expect
@@ -59,21 +59,21 @@ test("the stage names a computer being updated, or connecting, by the word every
 
   // Back in reach between cases, so each push is seen to reach the stage.
   listed = [{ ...MINI_BASE, inReach: true }];
-  bridge.push("inf:devices", listed);
+  bridge.push("miko:devices", listed);
   await expect.poll(reachable).toBe("true");
 
   listed = [{ ...MINI_BASE, ssh: { state: "connecting" } }];
-  bridge.push("inf:devices", listed);
+  bridge.push("miko:devices", listed);
   await expect.poll(reachable).toBe("false");
   await expect.poll(said, { message: "connecting" }).toBe(awayWord(true));
   expect(color(away()), "connecting is quiet").toBe(name());
 
   listed = [{ ...MINI_BASE, inReach: true }];
-  bridge.push("inf:devices", listed);
+  bridge.push("miko:devices", listed);
   await expect.poll(reachable).toBe("true");
 
   listed = [{ ...MINI_BASE }];
-  bridge.push("inf:devices", listed);
+  bridge.push("miko:devices", listed);
   await expect.poll(reachable).toBe("false");
   await expect.poll(said, { message: "out of reach" }).toBe(awayWord(false));
   expect(color(away()), "out of reach warns").toBe(warn);

@@ -21,7 +21,7 @@ import { folderLinkType } from "../platform";
 import { PERSONAL_INSTRUCTION_FILES } from "../session/personalResources";
 import { type PersonalVersion, personalFingerprintOf } from "../session/personalSet";
 
-/** What `inf:session:personal` carries: the home's set, whole. */
+/** What `miko:session:personal` carries: the home's set, whole. */
 export type PersonalKeep = {
   version: string;
   since: number;
@@ -215,8 +215,8 @@ export class PersonalCopy {
 
 export function keepOrdered(
   copy: PersonalCopy | undefined,
-  request: WorkOrderRequest<"inf:session:personal">,
-): WorkOrderResponse<"inf:session:personal"> {
+  request: WorkOrderRequest<"miko:session:personal">,
+): WorkOrderResponse<"miko:session:personal"> {
   if (!copy) throw new Error("This computer keeps no personal instructions.");
   const [set] = request;
   return { personal: copy.keep(set) };

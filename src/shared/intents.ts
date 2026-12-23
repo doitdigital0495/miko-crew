@@ -6,10 +6,10 @@ import { type Card, onStage } from "./cards";
  * home's last snapshot, which is never edited, and kept until the home's own
  * evidence settles it, so taking a prediction back is dropping its intent.
  * The phone's session is the first view built on it
- * (`ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneIntents.swift`);
+ * (`ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneIntents.swift`);
  * every other view takes the same table (docs/ios.md, "Changes show at the
  * tap"). Both replay one fixture,
- * `ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneIntents.json`.
+ * `ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneIntents.json`.
  *
  * How an intent settles, whatever its kind: a snapshot that holds the change
  * retires it with nothing moving; a refusing result takes it back with the

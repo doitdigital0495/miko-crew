@@ -19,7 +19,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-/** What the computer says of its connections (`inf:integrations:list`), as far as Google's row reads it. */
+/** What the computer says of its connections (`miko:integrations:list`), as far as Google's row reads it. */
 data class PhoneIntegrations(val integrations: List<Row>, val addable: List<Addable>) {
     /**
      * What the computer says of the person's own client for a row whose sign-in runs as it (`IntegrationClientView`).
@@ -366,7 +366,7 @@ class PhoneGoogle(private val session: PhoneSession, private val scope: Coroutin
     }
 
     /**
-     * Back from Google Cloud: the computer asks Google again (`inf:integrations:check`), and keeps asking for a few
+     * Back from Google Cloud: the computer asks Google again (`miko:integrations:check`), and keeps asking for a few
      * minutes after (docs/integrations.md, "Google").
      */
     suspend fun returned(now: Long = wall()) {

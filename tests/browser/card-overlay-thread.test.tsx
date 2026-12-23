@@ -36,13 +36,13 @@ test("a reply in the overlay shows in the card's thread, and so does its answer"
   // The core keeps the captain's words on the card's thread and answers the thread as it stands.
   const captain: CardMessage = { id: 1, cardId: CARD_ID, who: "captain", text: REPLY, at: 1 };
   const answer: CardMessage = { id: 2, cardId: CARD_ID, who: "firstmate", text: ANSWER, at: 2 };
-  bridge.answer("inf:cards:reply", () => ({ cardId: CARD_ID, messages: [captain] }));
-  bridge.answer("inf:cards:draft", draftStandIn([]).change);
-  bridge.answer("inf:overlay:start", { cardId: null });
-  bridge.answer("inf:overlay:ready", { ok: true });
-  bridge.answer("inf:overlay:pointer", { ok: true });
-  bridge.answer("inf:overlay:wide", { ok: true });
-  bridge.answer("inf:overlay:hide", { ok: true });
+  bridge.answer("miko:cards:reply", () => ({ cardId: CARD_ID, messages: [captain] }));
+  bridge.answer("miko:cards:draft", draftStandIn([]).change);
+  bridge.answer("miko:overlay:start", { cardId: null });
+  bridge.answer("miko:overlay:ready", { ok: true });
+  bridge.answer("miko:overlay:pointer", { ok: true });
+  bridge.answer("miko:overlay:wide", { ok: true });
+  bridge.answer("miko:overlay:hide", { ok: true });
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL.width, PANEL.height);
   await openWindow(bridge);
@@ -54,7 +54,7 @@ test("a reply in the overlay shows in the card's thread, and so does its answer"
   await userEvent.click(field);
   await userEvent.keyboard(REPLY);
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("inf:cards:reply").length).toBe(1);
+  await expect.poll(() => bridge.requests("miko:cards:reply").length).toBe(1);
   await expect.poll(shownMessages).toEqual([expect.stringContaining(REPLY)]);
   await expect.element(page.getByRole("button", { name: "thread · 1", exact: true })).toBeVisible();
 
@@ -73,17 +73,17 @@ test("a reply in the overlay shows in the card's thread, and so does its answer"
   // Section: back on the card, the author's answer brings the thread into view again.
   await userEvent.click(page.getByRole("button", { name: "card", exact: true }));
   await expect.poll(shownMessages).toEqual([]);
-  bridge.push("inf:cards:thread", { cardId: CARD_ID, messages: [captain, answer] });
+  bridge.push("miko:cards:thread", { cardId: CARD_ID, messages: [captain, answer] });
   await expect
     .poll(shownMessages)
     .toEqual([expect.stringContaining(REPLY), expect.stringContaining(ANSWER)]);
 
   // Section: Escape, once out of the field, sends the overlay away with the card still waiting.
   await stageAtRest();
-  expect(bridge.requests("inf:overlay:hide")).toEqual([]);
+  expect(bridge.requests("miko:overlay:hide")).toEqual([]);
   await userEvent.keyboard("{Escape}");
   await userEvent.keyboard("{Escape}");
-  await expect.poll(() => bridge.requests("inf:overlay:hide").length).toBe(1);
-  expect(bridge.requests("inf:cards:act")).toEqual([]);
+  await expect.poll(() => bridge.requests("miko:overlay:hide").length).toBe(1);
+  expect(bridge.requests("miko:cards:act")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

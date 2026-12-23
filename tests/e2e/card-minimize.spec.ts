@@ -40,7 +40,7 @@ const evidence = process.env.MINIMIZE_EVIDENCE;
 /** INF-476: minimizing preserves the open decision and its drafts; its task row brings it back. */
 test("minimize preserves the decision and restores it from its own task row", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-minimize-");
+  const userDataDir = scratchDir("miko-crew-minimize-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -58,7 +58,7 @@ test("minimize preserves the decision and restores it from its own task row", as
       priority: 20,
       status: "ready",
       createdAt: Date.now(),
-      body: '<p>Keep the launch and its review together.</p><fieldset><legend>When should we launch?</legend><label><input type="radio" name="launch" value="tuesday"> Tuesday</label><label><input type="radio" name="launch" value="friday"> Friday</label><label><input type="radio" name="launch" value="other" data-inf-write-in> Something else</label></fieldset>',
+      body: '<p>Keep the launch and its review together.</p><fieldset><legend>When should we launch?</legend><label><input type="radio" name="launch" value="tuesday"> Tuesday</label><label><input type="radio" name="launch" value="friday"> Friday</label><label><input type="radio" name="launch" value="other" data-miko-write-in> Something else</label></fieldset>',
       actions: [{ id: "go", label: "Use this window", default: true }],
     });
   } finally {
@@ -147,7 +147,7 @@ test("minimize preserves the decision and restores it from its own task row", as
 
 /** INF-476: notes on finished tasks and taskless cards have a way back; first mate restores only when asked. */
 test("legacy note-minimize requests keep the task or title row and retain visibility after restart", async () => {
-  const userDataDir = scratchDir("infinitary-minimized-notes-");
+  const userDataDir = scratchDir("miko-crew-minimized-notes-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -245,7 +245,7 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
 
 /** INF-476 answer where=A: minimizing in a viewing Mac is shared, and restoring at home updates that view. */
 test("legacy minimized-note visibility is shared by Macs that show the same first mate", async () => {
-  const userDataDir = scratchDir("infinitary-minimize-home-");
+  const userDataDir = scratchDir("miko-crew-minimize-home-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "shared-note",
@@ -307,7 +307,7 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
 
 /** INF-476 assumption 5: the reading place survives a minimized card's in-session remount. */
 test("a legacy minimized-note request retains the review's reading place", async () => {
-  const userDataDir = scratchDir("infinitary-minimize-reading-");
+  const userDataDir = scratchDir("miko-crew-minimize-reading-");
   const db = openDatabase(userDataDir);
   const checks = [
     "Read the release notes against the changes people will see.",
@@ -359,7 +359,7 @@ test("a legacy minimized-note request retains the review's reading place", async
 });
 
 test("INF-1879: one minus keeps an unanswered reply open without a warning", async () => {
-  const userDataDir = scratchDir("infinitary-card-exits-");
+  const userDataDir = scratchDir("miko-crew-card-exits-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -423,22 +423,22 @@ const PLAN = "Plan: split the large files";
 /** A plan card shaped like the one INF-2710 was found on: required questions, each with a recommendation and a Something else row. */
 const PLAN_BODY = `<p>Thirty files are over 2,000 lines. I would split each one along the jobs it already does.</p>
 <fieldset><legend>Which direction?</legend>
-<label><input type="radio" name="direction" value="owners" required data-inf-recommended> Split along owners and delete as it goes</label>
+<label><input type="radio" name="direction" value="owners" required data-miko-recommended> Split along owners and delete as it goes</label>
 <label><input type="radio" name="direction" value="mechanical" required> Split mechanically by size</label>
-<label><input type="radio" name="direction" value="other" required data-inf-write-in> Something else</label></fieldset>
+<label><input type="radio" name="direction" value="other" required data-miko-write-in> Something else</label></fieldset>
 <fieldset><legend>Do the tests split too?</legend>
-<label><input type="radio" name="scope" value="all" required data-inf-recommended> Yes: tests, journeys and stand-ins split too</label>
+<label><input type="radio" name="scope" value="all" required data-miko-recommended> Yes: tests, journeys and stand-ins split too</label>
 <label><input type="radio" name="scope" value="source" required> Only the product code</label>
-<label><input type="radio" name="scope" value="other" required data-inf-write-in> Something else</label></fieldset>
+<label><input type="radio" name="scope" value="other" required data-miko-write-in> Something else</label></fieldset>
 <fieldset><legend>Should a size check hold the line?</legend>
-<label><input type="radio" name="size_check" value="yes" required data-inf-recommended> Yes: it refuses a file over 2,000 lines</label>
+<label><input type="radio" name="size_check" value="yes" required data-miko-recommended> Yes: it refuses a file over 2,000 lines</label>
 <label><input type="radio" name="size_check" value="no" required> No check</label>
-<label><input type="radio" name="size_check" value="other" required data-inf-write-in> Something else</label></fieldset>`;
+<label><input type="radio" name="size_check" value="other" required data-miko-write-in> Something else</label></fieldset>`;
 
 /** INF-2710 (the captain: "Keep picks across restarts"): a card put aside keeps its picks when the app starts again. */
 test("INF-2710: a put-aside decision keeps its picks across a restart", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-minimize-restart-");
+  const userDataDir = scratchDir("miko-crew-minimize-restart-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {

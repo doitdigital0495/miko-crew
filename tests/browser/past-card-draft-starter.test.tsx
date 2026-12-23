@@ -19,8 +19,8 @@ const ID = "past-draft-starter";
 const TITLE = "Answered card with a feedback starter";
 const WORDS = "Feedback on this plan:";
 const BODY = `<p>Which plan should the crew build?</p>
-<p><button type="button" data-inf-action="approve">Approve and build</button></p>
-<p><button type="button" data-inf-draft="${WORDS}">Write feedback</button></p>`;
+<p><button type="button" data-miko-action="approve">Approve and build</button></p>
+<p><button type="button" data-miko-draft="${WORDS}">Write feedback</button></p>`;
 
 test("a past card's draft starter fills the message box and its disabled buttons look disabled", async () => {
   const home = subscribed(await seededHome({ id: ID, title: TITLE, body: BODY }));
@@ -38,7 +38,7 @@ test("a past card's draft starter fills the message box and its disabled buttons
   await expect
     .poll(() =>
       inCardBody(TITLE, () => {
-        const button = document.querySelector<HTMLButtonElement>("button[data-inf-action]");
+        const button = document.querySelector<HTMLButtonElement>("button[data-miko-action]");
         if (!button) throw new Error("The body drew no action button");
         const style = getComputedStyle(button);
         return {
@@ -58,6 +58,6 @@ test("a past card's draft starter fills the message box and its disabled buttons
 
   // The captain's own click on the starter puts its words in the message box.
   expect(messageBox()?.value).toBe("");
-  await commands.clickWordsInFrame(`${TITLE} body`, "button[data-inf-draft]", "Write feedback");
+  await commands.clickWordsInFrame(`${TITLE} body`, "button[data-miko-draft]", "Write feedback");
   await expect.poll(() => messageBox()?.value).toBe(WORDS);
 });

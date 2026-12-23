@@ -65,7 +65,7 @@ describe("resolveLocalOrchestrator", () => {
     ).toBe("sk-dev");
   });
 
-  it("reads the settings under Firstmate 3000's older names too; Infinitary's win", () => {
+  it("reads the settings under Firstmate 3000's older names too; Miko Crew's win", () => {
     const older = {
       FM3000_LOCAL_ORCHESTRATOR_URL: ENV.INFINITARY_LOCAL_ORCHESTRATOR_URL,
       FM3000_LOCAL_ORCHESTRATOR_MODEL: "qwen3:8b",
@@ -151,7 +151,7 @@ describe("the Settings row beside the environment", () => {
 describe("LocalOrchestratorService", () => {
   function service(isPackaged: boolean, env: Record<string, string | undefined>) {
     vi.stubEnv("PI_OFFLINE", "1");
-    const userData = scratchDir("infinitary-local-service-");
+    const userData = scratchDir("miko-crew-local-service-");
     dirs.push(userData);
     let row = { enabled: false, baseUrl: "", model: "" };
     const lines: string[] = [];
@@ -246,7 +246,7 @@ describe("LocalOrchestratorService", () => {
 describe("createLocalOrchestratorSeat", () => {
   it("is a runtime of its own that Pi serves the named model from", async () => {
     vi.stubEnv("PI_OFFLINE", "1");
-    const userData = scratchDir("infinitary-local-seat-");
+    const userData = scratchDir("miko-crew-local-seat-");
     dirs.push(userData);
     const spec = resolveLocalOrchestrator({ isPackaged: false, env: ENV });
     if (!spec) throw new Error("unreachable");

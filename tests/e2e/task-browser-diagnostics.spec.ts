@@ -15,7 +15,7 @@ const SITE = `<!doctype html><title>Diagnostics fixture</title><h1>Diagnostics f
 test("crewmates read guarded console and network lists", async ({ browserName }, info) => {
   void browserName;
   test.setTimeout(120_000);
-  const dir = scratchDir("infinitary-browser-diagnostics-");
+  const dir = scratchDir("miko-crew-browser-diagnostics-");
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };

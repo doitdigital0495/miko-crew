@@ -12,7 +12,7 @@ it("keeps the tunnel for every other destination, home key and home number", () 
   for (const sameHome of [true, false]) {
     for (const to of ["mini", "studio"]) {
       for (const number of [1, 2, 3, 4]) {
-        const home = scratchDir("inf-move-route-");
+        const home = scratchDir("miko-move-route-");
         const devices = join(home, "devices");
         const pin = loadOrCreateHomeIdentity(devices).pin;
         writeHomeNumber(devices, 3);

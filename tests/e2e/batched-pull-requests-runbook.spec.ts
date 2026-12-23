@@ -36,7 +36,7 @@ const PROJECT = "meterlab";
 
 test("batched pull requests appear in a project's settings only once their runbook is turned on by keys", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-batches-runbook-");
+  const userDataDir = scratchDir("miko-crew-batches-runbook-");
   const { repoDir } = seedRepo(userDataDir);
   const github = await startGitHubStub();
   seedGitHubSignIn(userDataDir);

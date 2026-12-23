@@ -93,7 +93,7 @@ export type SidePanelBinding<T> = {
    * The captain may remove this panel - one built in their workspace, or
    * one added from elsewhere, never the app's own or a runbook's - from its
    * Settings → Panels row, the main window's remove zone or ⌫ on its
-   * chevron (`inf:plugins:remove`). `maker` names who made an added panel.
+   * chevron (`miko:plugins:remove`). `maker` names who made an added panel.
    */
   removal?: { maker: string | null; sharedData?: true };
   /** It came with a runbook, which takes it away when turned off. */

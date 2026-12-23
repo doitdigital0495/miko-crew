@@ -319,7 +319,7 @@ jobs:
         working-directory: android
         env:
           VERSION_CODE: ${{ steps.code.outputs.version_code }}
-        run: ./gradlew --stacktrace :app:assembleRelease "-Pinfinitary.versionCode=$VERSION_CODE" "-Pinfinitary.versionName=$VERSION" -Pinfinitary.signWith=debug
+        run: ./gradlew --stacktrace :app:assembleRelease "-Pmikocrew.versionCode=$VERSION_CODE" "-Pmikocrew.versionName=$VERSION" -Pmikocrew.signWith=debug
 
       - name: Check the built file
         run: |

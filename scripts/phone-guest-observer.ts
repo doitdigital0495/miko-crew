@@ -248,7 +248,7 @@ async function observeGuest(configuration: Configuration) {
       record("sampler-ready", { role, pid: command.child.pid, target: target.pid });
     }));
     log = await observePhoneLog({ device: owner.simulator, env, evidence, children,
-      predicate: `((process == "Infinitary" OR process == "runningboardd") AND (eventMessage CONTAINS "WebKit" OR eventMessage CONTAINS "launch request")) OR (process == "launchd_sim" AND processIdentifier == ${owner.launcher.pid})`,
+      predicate: `((process == "MikoCrew" OR process == "runningboardd") AND (eventMessage CONTAINS "WebKit" OR eventMessage CONTAINS "launch request")) OR (process == "launchd_sim" AND processIdentifier == ${owner.launcher.pid})`,
       onLine: (line) => {
         if (stopping) return;
         const reading = launches.receive(line);

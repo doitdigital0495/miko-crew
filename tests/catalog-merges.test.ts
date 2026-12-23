@@ -104,13 +104,13 @@ const PHONE_CARD_FILES = [
   "scripts/generate-phone-cards.ts",
   "tsconfig*.json",
   "src",
-  "ios/Infinitary/CardRuntime",
-  "ios/Infinitary/InfinitaryApp/CardAssets",
+  "ios/MikoCrew/CardRuntime",
+  "ios/MikoCrew/MikoCrewApp/CardAssets",
   "android/app/src/main/assets/cards",
 ];
 /** The hosts the card generator writes for each phone, which bundle the whole compiled catalog. */
 const PHONE_HOSTS = [
-  "ios/Infinitary/InfinitaryApp/CardAssets",
+  "ios/MikoCrew/MikoCrewApp/CardAssets",
   "android/app/src/main/assets/cards",
 ].flatMap((folder) =>
   ["CardHost.generated.js", "PanelHost.generated.js"].map((name) => `${folder}/${name}`),
@@ -397,7 +397,7 @@ describe("a change built before the Android message generator", () => {
 });
 
 const STRINGS =
-  "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings";
+  "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/en.lproj/Localizable.strings";
 
 /**
  * Lays the project out as it stood before the move, one file per language
@@ -548,7 +548,7 @@ describe("a change written before the move", () => {
     timeout: BUDGET_MS,
   }, () => {
     const root = project();
-    const view = "ios/Infinitary/InfinitaryApp/CardLogView.swift";
+    const view = "ios/MikoCrew/MikoCrewApp/CardLogView.swift";
     const comment = "/// INF-3887: the phone's log reader, the twin of the desktop's.";
     write(root, view, read(REPO, view));
     expect(read(root, view)).toContain(comment);

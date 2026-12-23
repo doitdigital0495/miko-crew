@@ -18,7 +18,7 @@ export const UBUNTU_PACKAGE_RELEASES = ["24.04", "26.04"] as const;
 export const UBUNTU_PACKAGE_BIN = "/opt/infinitary/infinitary";
 
 /**
- * Where Firstmate 3000's Ubuntu package put its program. Infinitary's
+ * Where Firstmate 3000's Ubuntu package put its program. Miko Crew's
  * package replaces that package and leaves this path as a link to its own
  * program (docs/linux-packages.md, "The old program path").
  */
@@ -115,7 +115,7 @@ export const UBUNTU_PROBE_LINES: readonly string[] = [
  * Finds the copy the work runs from. On Ubuntu 24.04 and 26.04 the package's
  * own program wins, so removing the computer does not need an AppImage kept
  * there; a computer still on Firstmate 3000's package runs from its program
- * until it takes Infinitary's. Anywhere else, the AppImage kept in the work
+ * until it takes Miko Crew's. Anywhere else, the AppImage kept in the work
  * folder, as before.
  */
 export const UBUNTU_KEPT_LINES: readonly string[] = [

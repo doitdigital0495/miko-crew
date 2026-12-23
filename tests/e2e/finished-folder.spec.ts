@@ -26,7 +26,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
  * task list and git readings are real. No accounts or shared data are used.
  */
 test("verified folder work finishes through its owner and preserves the project", async () => {
-  const userDataDir = scratchDir("infinitary-finished-folder-");
+  const userDataDir = scratchDir("miko-crew-finished-folder-");
   const repoDir = join(userDataDir, "project");
   const origin = join(userDataDir, "origin.git");
   const git = (...args: string[]) =>

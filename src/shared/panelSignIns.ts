@@ -14,8 +14,8 @@ export const panelSignInNameSchema = z.object({
 export type PanelSignInName = z.infer<typeof panelSignInNameSchema>;
 
 /**
- * The last argument of a read a panel or a card makes (`inf:feed:recent`,
- * `inf:tasks:detail`): the home answers it with each Claude sign-in email
+ * The last argument of a read a panel or a card makes (`miko:feed:recent`,
+ * `miko:tasks:detail`): the home answers it with each Claude sign-in email
  * written as its account's name (`panelNamed`), as the published views do.
  * The app's own Activity and task record read without it, and keep the email.
  */

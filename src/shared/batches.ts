@@ -885,7 +885,7 @@ export const BATCH_CHECK = "infinitary/queue";
 
 /**
  * Whether a check carries the batch check's name: the app's own one, or one
- * with a bracketed suffix that the team queue an earlier Infinitary shipped
+ * with a bracketed suffix that the team queue an earlier Miko Crew shipped
  * left on the host. Neither is one of the change's own checks.
  */
 export function isBatchCheckName(name: string): boolean {

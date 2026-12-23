@@ -51,7 +51,7 @@ export const ORDINARY_NOTE_READ_GUIDANCE = ordinaryNoteReadGuidance("tools");
  * recent card carrying the same one figure. Never reintroduce a recipe list.
  * The accent budget is scoped PER FIGURE (v2.6, the captain's call reversing
  * v2.5's whole-card reading). At v2.7 the settle facts the host appends are
- * the fact strip (`.inf-facts`, `SettleFacts.strip`), a status line since
+ * the fact strip (`.miko-facts`, `SettleFacts.strip`), a status line since
  * INF-3709's plan, so no prompt asks an agent to type out a fact the host
  * holds.
  */
@@ -104,12 +104,12 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // before such a card (INF-10098); a written-in answer reaches every turn.
   readBy(
     ["crewmate", "questions"],
-    "Give each question a short, stable control name and option values; put its words in the options' <fieldset><legend> or a <label> bound to a lone field, bind a <label> to each option, and mark required questions. Radio, checkbox and select answers arrive unpicked: check and select nothing. Open selects on <option value=\"\">Choose</option>; mark recommended inputs or options data-inf-recommended, tagging them without picking them. An optional question may be skipped, sending its data-inf-recommended option, tagged Default: leave it optional only when you would act on that option unasked, and mark one. End each radio group, select and group of two or more checkboxes with a Something else row marked data-inf-write-in, which opens a text field when picked: an input with the question's name or the select's last <option>. If options are the only possible answers, mark the <fieldset> or <select> data-inf-options-only instead.",
+    "Give each question a short, stable control name and option values; put its words in the options' <fieldset><legend> or a <label> bound to a lone field, bind a <label> to each option, and mark required questions. Radio, checkbox and select answers arrive unpicked: check and select nothing. Open selects on <option value=\"\">Choose</option>; mark recommended inputs or options data-miko-recommended, tagging them without picking them. An optional question may be skipped, sending its data-miko-recommended option, tagged Default: leave it optional only when you would act on that option unasked, and mark one. End each radio group, select and group of two or more checkboxes with a Something else row marked data-miko-write-in, which opens a text field when picked: an input with the question's name or the select's last <option>. If options are the only possible answers, mark the <fieldset> or <select> data-miko-options-only instead.",
   ),
   "A written-in answer is the captain's words: follow it like a reply; ask only if it cannot be followed.",
   readBy(
     ["crewmate", "questions"],
-    "Text fields keep prefilled text. A pick sends nothing: the clicked footer button carries every named field, the default after required answers, others whatever is picked. Never call inf.action from a control.",
+    "Text fields keep prefilled text. A pick sends nothing: the clicked footer button carries every named field, the default after required answers, others whatever is picked. Never call miko.action from a control.",
   ),
   // The Firstmate's fixed context has no room for it (tests/firstmate-fixed-context.test.ts):
   // it reads the field's answer by the written-in rule above, and the lint names the reserved name.
@@ -120,7 +120,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // its rules reach a crewmate in the answer-shape section, not every prompt.
   readBy(
     ["answer"],
-    "A playable preview is a decision body drawing the thing being chosen with its own controls. Its named controls are questions like any decision's, so its own controls stay unnamed and carry their settings in a hidden field or inf.stage(name, value, apply), as a JSON snapshot with stable names and units, at most 4,096 UTF-8 bytes; apply(value) sets the preview's own controls to a snapshot, so another window's or a restored setting shows as if picked. Controls update only the preview and the card's unsent draft, never an author turn; footer choices and author-directed replies submit current settings. A preview ships nothing: scratch stays private in the working copy, and revise the same card as feedback arrives.",
+    "A playable preview is a decision body drawing the thing being chosen with its own controls. Its named controls are questions like any decision's, so its own controls stay unnamed and carry their settings in a hidden field or miko.stage(name, value, apply), as a JSON snapshot with stable names and units, at most 4,096 UTF-8 bytes; apply(value) sets the preview's own controls to a snapshot, so another window's or a restored setting shows as if picked. Controls update only the preview and the card's unsent draft, never an author turn; footer choices and author-directed replies submit current settings. A preview ships nothing: scratch stays private in the working copy, and revise the same card as feedback arrives.",
   ),
   "A card leads with its answer: one sentence in the open.",
   // INF-9858: a submission resumed the next afternoon read as another version.
@@ -134,9 +134,9 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // The Firstmate's own cards are static (its prompt's opening), and its fixed
   // context has no room for scripts it does not write (INF-2715).
   crewOnly(
-    "An inline <script> (no src) may add behavior, including inf.action(id, value) for a declared action, and loads nothing.",
+    "An inline <script> (no src) may add behavior, including miko.action(id, value) for a declared action, and loads nothing.",
   ),
-  'A <button data-inf-draft="words"> starts the captain\'s message with its words on their press.',
+  'A <button data-miko-draft="words"> starts the captain\'s message with its words on their press.',
   crewOnly(
     "A figure plays only when a press shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control that redraws it. Every other figure stays still, a timeline, a chart, numbered steps and a flow among them; a cursor or highlight sweeping a drawing that already shows every state adds nothing. Previews are exempt: they draw something that does not exist yet. Motion runs on the captain's press or drag, one pass, never on arrival and never in a loop; a moving figure's script sits inside its <figure>; the resting markup is the whole explanation without the script, its labels in the markup where the size check reads them, and when the duration tokens (--dur-med, --dur-slow) read zero every move is a cut.",
   ),
@@ -158,23 +158,23 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
     "A full-width drawing is 750 units wide, one per pixel. Use app label sizes: unsized for 12.5px, 14px for the important one, 11px mono for micro labels; never exceed body text except for a display number. SVG type, including foreignObject, scales below 11px in narrow cards; text elements do not wrap, so shorten labels or use foreignObject for flowing text.",
   ),
   crewOnly(
-    'A working-copy picture is an <img> whose src is its working-copy-relative path - a PNG, JPEG or WebP - and whose alt says what it proves, beside the sentence it illustrates; the host shows it fitted and whole. Pictures in one <figure class="inf-pictures"> are a group: the first large, the rest thumbnails, a <figcaption> as caption. A card holds up to 64 MB of pictures; never encode one into the body or name one by URL.',
+    'A working-copy picture is an <img> whose src is its working-copy-relative path - a PNG, JPEG or WebP - and whose alt says what it proves, beside the sentence it illustrates; the host shows it fitted and whole. Pictures in one <figure class="miko-pictures"> are a group: the first large, the rest thumbnails, a <figcaption> as caption. A card holds up to 64 MB of pictures; never encode one into the body or name one by URL.',
   ),
-  "Prose uses theme tokens, --font-mono and inf-mono, inf-muted, inf-row, inf-grid and inf-panel classes; <details> takes a <summary>, <mark> holds the one thing to notice, <kbd> a key.",
+  "Prose uses theme tokens, --font-mono and miko-mono, miko-muted, miko-row, miko-grid and miko-panel classes; <details> takes a <summary>, <mark> holds the one thing to notice, <kbd> a key.",
   // INF-6293: the tradeoff chart is one shared block, said here once for
   // every author and card; a review or pull request comment card adds only
   // that its table is required with the as-built row. The first mate reads
   // it in its tradeoffs guide, before such a question (INF-10098).
   readBy(
     ["crewmate", "tradeoffs"],
-    "A question whose options differ under two or more whole-product qualities carries a <table data-inf-tradeoff> inside its <fieldset>, after its options, which the app draws as a chart: a first row of an empty cell and a cell per heading, then a <tr data-inf-option=\"value\"> per option naming its own input's value, the option in a few words, and in each heading's cell data-inf-level high, medium or low (high is always better) with a few words. Headings are qualities wanted more of, named positively so high is better (save cost, never cost; easy to undo, never hard to undo), in one or two words that fit any change, the fewest that show the difference; choose whichever the choice turns on, such as user experience, security, privacy, reliability, control, save cost, maintainability or ship fast. Its options' labels are a dozen words at most; one line names headings where options are level, one the pick and what it gives up. An option for what the project does now marks its input data-inf-current, tagged As built, and has its row. No table for a look, wording or layout, one quality, a yes or no, a consent or the careful-review list.",
+    "A question whose options differ under two or more whole-product qualities carries a <table data-miko-tradeoff> inside its <fieldset>, after its options, which the app draws as a chart: a first row of an empty cell and a cell per heading, then a <tr data-miko-option=\"value\"> per option naming its own input's value, the option in a few words, and in each heading's cell data-miko-level high, medium or low (high is always better) with a few words. Headings are qualities wanted more of, named positively so high is better (save cost, never cost; easy to undo, never hard to undo), in one or two words that fit any change, the fewest that show the difference; choose whichever the choice turns on, such as user experience, security, privacy, reliability, control, save cost, maintainability or ship fast. Its options' labels are a dozen words at most; one line names headings where options are level, one the pick and what it gives up. An option for what the project does now marks its input data-miko-current, tagged As built, and has its row. No table for a look, wording or layout, one quality, a yes or no, a consent or the careful-review list.",
   ),
   // INF-11387's plan, part any-card-wording (outside request #406): every author,
   // the first mate included, confirms reworded guidance in one element the app marks.
-  "A card that asks to confirm a change to wording already in force - a standing direction, an automation rule's prompt, a runbook, a project's instructions file - shows it in <figure data-inf-wording>, the wording in force in <blockquote data-inf-before> and the proposed wording in <blockquote data-inf-after>, plain text, whole when short and otherwise one figure per changed paragraph; the app marks what changed.",
+  "A card that asks to confirm a change to wording already in force - a standing direction, an automation rule's prompt, a runbook, a project's instructions file - shows it in <figure data-miko-wording>, the wording in force in <blockquote data-miko-before> and the proposed wording in <blockquote data-miko-after>, plain text, whole when short and otherwise one figure per changed paragraph; the app marks what changed.",
   readBy(
     ["answer"],
-    "A preview or drawing of a project's screens takes that project's own look from its source (colors, type, spacing, controls; for Infinitary, the design system above). It may bring its own <style>, classes, CSS lengths and colors, and data-* hooks for its script, and restyles every element it draws. The card's own answer, explanation and questions keep the app's look. A preview loads a font file only by path: an @font-face src url() naming a WOFF2, WOFF, TTF or OTF file by its working-copy path or absolute evidence-folder path, which the host checks, keeps and serves like a picture; nothing else loads.",
+    "A preview or drawing of a project's screens takes that project's own look from its source (colors, type, spacing, controls; for Miko Crew, the design system above). It may bring its own <style>, classes, CSS lengths and colors, and data-* hooks for its script, and restyles every element it draws. The card's own answer, explanation and questions keep the app's look. A preview loads a font file only by path: an @font-face src url() naming a WOFF2, WOFF, TTF or OTF file by its working-copy path or absolute evidence-folder path, which the host checks, keeps and serves like a picture; nothing else loads.",
   ),
   "Card copy is sentence case, factual and free of exclamation points and emoji; title and body each stand alone and name the work plainly, not only a PR number or SHA.",
   "A card sentence holds one fact in at most 25 words. One thing keeps one name, and takes its full name wherever two things share a number: stable 1.4 and alpha 1.4-alpha.2, never 1.4 for both. A sentence names who or what did the work: I updated three tests, never three tests were updated. Speak literally, without figures of speech. Number three or more actions in a row.",
@@ -182,7 +182,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // INF-2326 piece 2 and INF-13270's stakes rule: measured by the replay gate's
   // change_effect_share and change_stakes_share (docs/replay-harness.md).
   "A card about a change says near its start whether people will notice it, naming any loss beside any gain, or that it changes only how the project is built, checked or documented. A card recommending for or against a change says in the open, in one or two sentences beside its recommendation, how serious the problem is and which quality it touches, such as privacy, reliability or speed, as far as its evidence shows, and what people would notice, lose or risk if the recommendation is followed, or that nothing changes for them; one recommending against a change also says what the change would put at risk. Another choice it offers gets a sentence only for a cost beyond leaving things as they are.",
-  'A pull request a body names by its number is a link to its page: <a class="inf-mono" href="its page">PR #N</a>. A task\'s pull request page is the change on its tasks row; a number whose page no tool answer gave you stays plain mono.',
+  'A pull request a body names by its number is a link to its page: <a class="miko-mono" href="its page">PR #N</a>. A task\'s pull request page is the change on its tasks row; a number whose page no tool answer gave you stays plain mono.',
   "A runbook's card voice, length, layout, opening and button names override core author guidance; fixed card shape, consent and host effects always hold.",
   // INF-3674, the captain's answer: "Your language for anything written to
   // you; the project's own language for commits and pull requests".
@@ -307,7 +307,7 @@ const HANDOFF_PARTS: readonly InstructionPart[] = [
   ),
   readBy(
     ["answer"],
-    "Careful review is never an option of another question. On a plan card that declares parts, one included, the app draws a careful review tick on each change part's row, never an answer part's, beside the answer a part's when names, and the body asks no careful question: give each part you recommend a careful review of its reason in review, which ticks it and marks it recommended. A plan card that builds work without declaring parts asks one optional checkbox question listing each piece for careful review, a lone piece too, its fieldset data-inf-options-only: none ticked means none; write each piece you recommend, with a reason, checked and marked data-inf-recommended: the one exception to choices arriving unpicked.",
+    "Careful review is never an option of another question. On a plan card that declares parts, one included, the app draws a careful review tick on each change part's row, never an answer part's, beside the answer a part's when names, and the body asks no careful question: give each part you recommend a careful review of its reason in review, which ticks it and marks it recommended. A plan card that builds work without declaring parts asks one optional checkbox question listing each piece for careful review, a lone piece too, its fieldset data-miko-options-only: none ticked means none; write each piece you recommend, with a reason, checked and marked data-miko-recommended: the one exception to choices arriving unpicked.",
   ),
   readBy(
     ["answer"],
@@ -411,7 +411,7 @@ export function cardMechanics(mode?: AppToolWordsMode): string {
     "Show the user a card: with actions it is a decision, without them a note.",
     "A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button. A note is one fact the user needs surfaced, never an unasked FYI.",
     "An action's effect is what the host does on the click; with no effect the click returns to you as a message. merge merges a PR or local-only branch, and its after closes or continues the task; settle discard drops the worktree unmerged; confirm true only when the body already says there are unmerged commits or uncommitted edits; open settings/subscriptions navigates; danger true renders a destructive choice.",
-    "body is a raw HTML fragment: send tags, never entity-escaped markup. A footer button is the one send and carries every named field in the body; a body button may name a declared action with data-inf-action.",
+    "body is a raw HTML fragment: send tags, never entity-escaped markup. A footer button is the one send and carries every named field in the body; a body button may name a declared action with data-miko-action.",
     `Optional id: namespaced kebab-case. Reuse an open card's id to revise it in place when new information augments or overlaps it; a distinct finding is a new card, and an obsolete one closes with ${appTool("close_card", mode)}.`,
   ].join(" ");
 }
@@ -513,7 +513,7 @@ function actionsEffects(mode?: AppToolWordsMode): string {
 }
 const ACTIONS_EFFECTS = actionsEffects("tools");
 const ACTIONS_OPEN_TARGETS =
-  " or kind open with target settings|subscriptions|projects and sign_in naming the host whose sign-in the projects section starts, exactly as a not-signed-in refusal's way names it; section and item with target settings open one Settings row with its control ringed, such as integrations and inbox for the Infinitary command switch";
+  " or kind open with target settings|subscriptions|projects and sign_in naming the host whose sign-in the projects section starts, exactly as a not-signed-in refusal's way names it; section and item with target settings open one Settings row with its control ringed, such as integrations and inbox for the Miko Crew command switch";
 /** A crewmate's reader for an account's allowance reader sheet (docs/quota.md, "Offering a reader"). */
 const ACTIONS_OPEN_READER = `${ACTIONS_OPEN_TARGETS}; reader_account (an account id) and reader_command with target subscriptions open that account's allowance reader sheet filled in, which only the captain's Save sets.`;
 /**
@@ -573,8 +573,8 @@ export const CARD_PARAMS = {
    * same reads a custom panel's manifest names, through the same bridge.
    * Top-level parameters, so a Claude crewmate reads them whole.
    */
-  reads: `Optional: live app data this card's own script may read while the card is open, as a custom panel's manifest names it. inf.subscribe(read, args, onValue, onError?) answers only a read listed here, one of ${PANEL_READ_NAMES.join(", ")}. Write each value the script fills as static markup too, so a view that mounts the card without reads still shows it. Name only what the body draws. A revision passes the list again; a closed card keeps what it last drew.`,
-  sql: `Optional: views of the app's record this card's script may query, from ${SQL_VIEWS.join(", ")}, through inf.subscribe("sql", { sql, params }, onValue). Passed again on each revision, as reads.`,
+  reads: `Optional: live app data this card's own script may read while the card is open, as a custom panel's manifest names it. miko.subscribe(read, args, onValue, onError?) answers only a read listed here, one of ${PANEL_READ_NAMES.join(", ")}. Write each value the script fills as static markup too, so a view that mounts the card without reads still shows it. Name only what the body draws. A revision passes the list again; a closed card keeps what it last drew.`,
+  sql: `Optional: views of the app's record this card's script may query, from ${SQL_VIEWS.join(", ")}, through miko.subscribe("sql", { sql, params }, onValue). Passed again on each revision, as reads.`,
 } as const;
 
 function pinnableSentences(text: string): string[] {

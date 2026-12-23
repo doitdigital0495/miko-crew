@@ -71,7 +71,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("updates Firstmate on a Mac added by its address, and removes what it set up there", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const bundle = standInBundle(record);
     const at = await home({ ssh: sshd.ssh({ remote: them.env }), bundle });
     const device = await addChecked(at.remote, sshd.address);
@@ -126,7 +126,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     async () => {
       const sshd = await server();
       const them = otherUser();
-      const record = join(scratchDir("infinitary-remote-record-"), "started");
+      const record = join(scratchDir("miko-crew-remote-record-"), "started");
       const bundle = standInBundle(record);
       addStandInPayload(bundle, randomBytes(4_000_000));
       const kept = 'F="$T/.firstmate.tgz"';
@@ -154,7 +154,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("refuses the update as out of reach when its crew's work could not be saved, and starts nothing there", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const at = await home({ ssh: sshd.ssh({ remote: them.env }), bundle: standInBundle(record) });
     const device = await addChecked(at.remote, sshd.address);
     at.said.splice(0);
@@ -177,8 +177,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("says the time limit stopped an update before it started there, never that it could not reach that computer", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
-    const held = scratchDir("infinitary-held-check-");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
+    const held = scratchDir("miko-crew-held-check-");
     const ready = join(held, "ready");
     const resume = join(held, "resume");
     // That computer checks and unpacks the copy it got for longer than the limit.
@@ -220,8 +220,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("says the time limit stopped setting it up, never that it could not reach that computer", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
-    const held = scratchDir("infinitary-held-join-");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
+    const held = scratchDir("miko-crew-held-join-");
     const gate = {
       when: "join" as const,
       ready: join(held, "ready"),
@@ -255,7 +255,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("says when it could not remove all it set up there, and that the computer tries again at its next login", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const stuck = join(them.work, "worktrees", "t-clean");
     const bundle = standInFirstmate(record, THEIR_UID, {
       joined: "at-login",
@@ -285,7 +285,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("says the organization keeps that computer on stable releases when it refuses an alpha", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const bundle = standInFirstmate(record, THEIR_UID, {
       joined: "at-login",
       updated: "running",
@@ -320,7 +320,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     async (reason, state) => {
       const sshd = await server();
       const them = otherUser();
-      const record = join(scratchDir("infinitary-remote-record-"), "started");
+      const record = join(scratchDir("miko-crew-remote-record-"), "started");
       const bundle = standInFirstmate(record, THEIR_UID, {
         joined: "at-login",
         updated: "running",
@@ -338,7 +338,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         {
           waiting: `Waiting for a yes on ${deviceLabel(device)}.`,
           refused: `Not now, said the person at ${deviceLabel(device)}.`,
-          "no-run": `Infinitary is not running on ${deviceLabel(device)}, so nothing there can ask its person for a yes. Start Infinitary there, then update again.`,
+          "no-run": `Miko Crew is not running on ${deviceLabel(device)}, so nothing there can ask its person for a yes. Start Miko Crew there, then update again.`,
         }[state],
       );
       expect(refused).toBeInstanceOf(RemoteLoginRefusedError);
@@ -350,7 +350,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("says nothing of this Firstmate's was there to remove when that Mac runs work for another Firstmate now", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     // The work mode there refuses another home's folder, and touches nothing.
     const bundle = standInFirstmate(record, THEIR_UID, {
       joined: "at-login",
@@ -374,7 +374,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("says when the session there refused to run it in the background, after adding and after updating", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const bundle = standInFirstmate(record, THEIR_UID, { joined: "failed", updated: "failed" });
     const at = await home({ ssh: sshd.ssh({ remote: them.env }), bundle });
 
@@ -442,7 +442,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
       async (pace) => {
         const sshd = await server();
         const them = otherUser();
-        const record = join(scratchDir("infinitary-remote-record-"), "started");
+        const record = join(scratchDir("miko-crew-remote-record-"), "started");
         const bundle = standInBundle(record);
         // Bytes that do not compress, so each piece is a real share of the copy.
         addStandInPayload(bundle, randomBytes(200_000));

@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "firstmate",
       "title": "A fresh install greets you on the empty stage instead of opening a walkthrough card",
-      "body": "After you connect a subscription on a new install, Infinitary greets you directly above the message box with four ways to start: Build something new, Work in a folder on my computer, Clone a project, and Find something out. Pressing one fills the start of a message without sending it, and sending your first message clears the greeting right away so your first answer appears on its own with nothing in front of it. The greeting matches on iPhone and iPad, and existing profiles that already have the welcome card keep it.",
+      "body": "After you connect a subscription on a new install, Miko Crew greets you directly above the message box with four ways to start: Build something new, Work in a folder on my computer, Clone a project, and Find something out. Pressing one fills the start of a message without sending it, and sending your first message clears the greeting right away so your first answer appears on its own with nothing in front of it. The greeting matches on iPhone and iPad, and existing profiles that already have the welcome card keep it.",
       "picture": {
         "dark": "stage-greeting-dark.webp",
         "light": "stage-greeting-light.webp",

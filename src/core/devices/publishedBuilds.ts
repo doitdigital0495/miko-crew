@@ -29,7 +29,7 @@ import { LINUX_APP_FILE } from "./farSystems";
 
 /**
  * The Firstmate published for another system, at this computer's own
- * version (docs/devices.md, "Infinitary for another system"): a Mac's
+ * version (docs/devices.md, "Miko Crew for another system"): a Mac's
  * universal zip, a Windows x64 app zip, or Linux's AppImage or Ubuntu
  * package on x64 or arm64, from this version's release on the public tap.
  * Its SHA-256 is the one the tap's builds file names for this
@@ -121,7 +121,7 @@ export function publishedAssetName(version: string, want: PublishedWant): string
 function keptName(want: PublishedWant): string {
   if (want.kind === "appimage") return LINUX_APP_FILE;
   if (want.kind === "deb") return "infinitary.deb";
-  return "Infinitary.zip";
+  return "Miko Crew.zip";
 }
 
 export class PublishedBuilds {
@@ -155,7 +155,7 @@ export class PublishedBuilds {
     if (!asset || !publicTagFor(version))
       throw new PublishedBuildError(
         "none",
-        `No Infinitary ${version} is published for that system.`,
+        `No Miko Crew ${version} is published for that system.`,
       );
     const folder = join(this.options.dir, version, `${want.system}-${want.chip}`);
     const path = join(folder, keptName(want));
@@ -172,7 +172,7 @@ export class PublishedBuilds {
     if (!published)
       throw new PublishedBuildError(
         "none",
-        `No Infinitary ${version} is published for that system.`,
+        `No Miko Crew ${version} is published for that system.`,
       );
     if (readRecorded(recorded) === published.sha256 && (await sha256Of(path)) === published.sha256)
       return { path, sha256: published.sha256 };
@@ -356,7 +356,7 @@ const RELEASES_PREFIX = `https://github.com/${TAP_REPO}/releases/download/`;
 
 /**
  * A development run's stand-in for the public tap (docs/devices.md,
- * "Infinitary for another system"): the builds file and each release's files
+ * "Miko Crew for another system"): the builds file and each release's files
  * read from `dir`, laid out as its builds file (`infinitary-builds.json`) and
  * `<tag>/<file>`, so a test exercises every check with no network. A packaged
  * app never reads one.

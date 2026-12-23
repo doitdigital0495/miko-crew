@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * How the captain's words or choice reached the app when not from the
- * window (docs/axi-commands.md, "Infinitary from your terminal"): `command`
+ * window (docs/axi-commands.md, "Miko Crew from your terminal"): `command`
  * is the captain's own command, `infinitary-axi`, run by the captain, a
  * script or an agent of theirs, with the window's authority. Absent is the
  * window, or a record saved before the mark.

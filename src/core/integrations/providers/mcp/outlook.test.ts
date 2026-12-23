@@ -83,7 +83,7 @@ describe("Outlook shared configuration and strict schemas", () => {
     expect(isValidOutlookClientId("not-a-guid")).toBe(false);
 
     const workRuns = outlookRunsFor({ mailboxType: "work", tenantId: WORK_TENANT });
-    expect(workRuns).toBe(`infinitary-outlook-mcp --tenant ${WORK_TENANT}`);
+    expect(workRuns).toBe(`miko-crew-outlook-mcp --tenant ${WORK_TENANT}`);
     expect(parseOutlookRuns(workRuns)).toEqual({
       mailboxType: "work",
       tenantId: WORK_TENANT,
@@ -91,16 +91,16 @@ describe("Outlook shared configuration and strict schemas", () => {
     });
 
     const personalRuns = outlookRunsFor({ mailboxType: "personal" });
-    expect(personalRuns).toBe("infinitary-outlook-mcp --personal");
+    expect(personalRuns).toBe("miko-crew-outlook-mcp --personal");
     expect(parseOutlookRuns(personalRuns)).toEqual({
       mailboxType: "personal",
       tenantId: "consumers",
       ...NO_AREAS,
     });
 
-    expect(parseOutlookRuns("infinitary-outlook-mcp --tenant common")).toBeUndefined();
+    expect(parseOutlookRuns("miko-crew-outlook-mcp --tenant common")).toBeUndefined();
     expect(
-      parseOutlookRuns(`infinitary-outlook-mcp --tenant ${WORK_TENANT} --extra`),
+      parseOutlookRuns(`miko-crew-outlook-mcp --tenant ${WORK_TENANT} --extra`),
     ).toBeUndefined();
   });
 

@@ -28,7 +28,7 @@ const COPIES = 60;
 
 it("counts parsed transcript copies within 5% of the heap they hold", async () => {
   const root = resolve(__dirname, "../../..");
-  const dir = scratchDir("infinitary-held-bytes-");
+  const dir = scratchDir("miko-crew-held-bytes-");
   const records = join(dir, "sessions");
   mkdirSync(records);
   const transcript = SESSIONS.map((session) =>

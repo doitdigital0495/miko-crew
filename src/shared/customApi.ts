@@ -23,7 +23,7 @@ export function customNetworkLabel(network: CustomNetworkMode, who: string = HER
 }
 /**
  * One DNS answer for an address's name, and the kind of network it points to:
- * `reserved` is a range Infinitary never sends to without an exception.
+ * `reserved` is a range Miko Crew never sends to without an exception.
  */
 export const customApiAnswerSchema = z.object({
   address: z.string().max(64),

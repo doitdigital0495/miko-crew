@@ -11,8 +11,8 @@ import { projectEntries } from "./projectGroups";
  * row for each repository; the phone groups the same way, and a task's
  * record names the project with the repository beside it only in a project
  * of several. This file owns those readings.
- * Fixture: the repository and project shapes a home sends (`inf:repos:list`,
- * `inf:projects:list`), parsed by their published schemas, for a person
+ * Fixture: the repository and project shapes a home sends (`miko:repos:list`,
+ * `miko:projects:list`), parsed by their published schemas, for a person
  * whose wallet app and its service share one project, beside a project of
  * one and the personal workspace.
  */

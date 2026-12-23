@@ -29,7 +29,7 @@ import { APPROVAL_CARD_META, inputLines, moreWaitingFold } from "./integrationAp
  * whose action names it.
  */
 export function offeredAsks(body: string): string[] | undefined {
-  const keys = [...body.matchAll(/data-inf-(?:ask|build)-row="([^"]*)"/g)].map((match) =>
+  const keys = [...body.matchAll(/data-miko-(?:ask|build)-row="([^"]*)"/g)].map((match) =>
     (match[1] ?? "")
       .replace(/&quot;/g, '"')
       .replace(/&gt;/g, ">")
@@ -90,18 +90,18 @@ export function readerApprovalCard(
   const builds = listed.filter((ask): ask is BuildRowAsk => ask.kind === "build");
   const rows = writes.map((ask, index) =>
     [
-      `<li class="inf-ask" data-inf-ask-row="${text(askKey(ask))}">`,
-      '<div class="inf-ask-head">',
-      `<span class="inf-ask-n">${index + 1}</span>`,
+      `<li class="miko-ask" data-miko-ask-row="${text(askKey(ask))}">`,
+      '<div class="miko-ask-head">',
+      `<span class="miko-ask-n">${index + 1}</span>`,
       ask.kind !== "integration"
-        ? `<span class="inf-ask-name inf-ask-call inf-mono">${text(readerAskCall(ask))}</span>`
-        : `<span class="inf-ask-name">${text(`${ask.place}: ${ask.label ?? ask.action}`)}</span>`,
+        ? `<span class="miko-ask-name miko-ask-call miko-mono">${text(readerAskCall(ask))}</span>`
+        : `<span class="miko-ask-name">${text(`${ask.place}: ${ask.label ?? ask.action}`)}</span>`,
       options.joined?.has(ask.id)
-        ? `<span class="inf-ask-joined">${ASK_ROW_WORDS.joined}</span>`
+        ? `<span class="miko-ask-joined">${ASK_ROW_WORDS.joined}</span>`
         : "",
-      `<label class="inf-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${ASK_ROW_WORDS.allow}</label>`,
+      `<label class="miko-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${ASK_ROW_WORDS.allow}</label>`,
       "</div>",
-      ask.kind === "integration" ? `<p class="inf-ask-why">${text(callEffect(ask))}</p>` : "",
+      ask.kind === "integration" ? `<p class="miko-ask-why">${text(callEffect(ask))}</p>` : "",
       ask.kind === "integration"
         ? inputLines(ask.input)
         : ask.kind !== "web" && ask.body !== undefined
@@ -109,7 +109,7 @@ export function readerApprovalCard(
           : "",
       // The reason comes from a model reading strangers' words, so it is named as the crewmate's.
       ask.kind === "integration" && ask.reason
-        ? `<p class="inf-ask-why">${m.cardReaderCallWhy()} ${text(ask.reason)}</p>`
+        ? `<p class="miko-ask-why">${m.cardReaderCallWhy()} ${text(ask.reason)}</p>`
         : "",
       "</li>",
     ].join(""),
@@ -175,17 +175,17 @@ export function readerApprovalCard(
         : []),
       ...(writes.length > 0
         ? [
-            `<ol class="inf-asks">${rows.join("")}<li class="inf-asks-tally" data-of="${ASK_ROW_WORDS.of}" data-ticked="${ASK_ROW_WORDS.ticked}"></li></ol>`,
+            `<ol class="miko-asks">${rows.join("")}<li class="miko-asks-tally" data-of="${ASK_ROW_WORDS.of}" data-ticked="${ASK_ROW_WORDS.ticked}"></li></ol>`,
           ]
         : []),
       ...(builds.length > 0
         ? [
             `<p>${text(m.cardReaderOffersLead({ task: task.title }))}</p>`,
-            `<ol class="inf-asks inf-builds" start="${writes.length + 1}">${buildRows.join("")}</ol>`,
+            `<ol class="miko-asks miko-builds" start="${writes.length + 1}">${buildRows.join("")}</ol>`,
           ]
         : []),
       moreWaitingFold(options.more),
-      '<dl class="inf-asks-buttons">',
+      '<dl class="miko-asks-buttons">',
       // The choices' help shares the buttons' list, so both read in one column.
       builds.length > 0 ? choiceHelp(offers, language) : "",
       ...legend.map(
@@ -243,7 +243,7 @@ function choiceHelp(offers: readonly (ReaderOfferRow | undefined)[], language: s
       lines.set(line, line);
     }
   }
-  return lines.size ? `<div data-inf-offer-help>${[...lines.values()].join("")}</div>` : "";
+  return lines.size ? `<div data-miko-offer-help>${[...lines.values()].join("")}</div>` : "";
 }
 
 /**
@@ -265,23 +265,23 @@ function buildRowLines(
   const words = offer && offerWords(offer, language);
   const picked = offer && pickedChoice(offer);
   return [
-    `<li class="inf-build" data-inf-build-row="${text(ask.id)}">`,
-    '<div class="inf-ask-head">',
-    `<span class="inf-ask-n">${n}</span>`,
-    `<span class="inf-ask-name inf-ask-call">${text(ask.title)}</span>`,
-    joined ? `<span class="inf-ask-joined">${ASK_ROW_WORDS.joined}</span>` : "",
+    `<li class="miko-build" data-miko-build-row="${text(ask.id)}">`,
+    '<div class="miko-ask-head">',
+    `<span class="miko-ask-n">${n}</span>`,
+    `<span class="miko-ask-name miko-ask-call">${text(ask.title)}</span>`,
+    joined ? `<span class="miko-ask-joined">${ASK_ROW_WORDS.joined}</span>` : "",
     "</div>",
-    '<p class="inf-build-facts">',
-    `<a class="inf-mono" href="${text(ask.issueUrl)}">${text(m.cardReaderOfferIssue({ number: String(ask.issue) }))}</a>`,
+    '<p class="miko-build-facts">',
+    `<a class="miko-mono" href="${text(ask.issueUrl)}">${text(m.cardReaderOfferIssue({ number: String(ask.issue) }))}</a>`,
     words ? ` · ${text(words.label)}` : "",
     "</p>",
-    '<dl class="inf-ask-input">',
+    '<dl class="miko-ask-input">',
     `<dt>${text(m.cardReaderOfferGoal())}</dt><dd>${text(ask.goal)}</dd>`,
     `<dt>${text(m.cardReaderOfferWhy())}</dt><dd>${text(ask.why)}</dd>`,
     "</dl>",
     offer && words
       ? [
-          `<fieldset class="inf-build-choice" data-inf-options-only><legend>${text(words.legend)}</legend>`,
+          `<fieldset class="miko-build-choice" data-miko-options-only><legend>${text(words.legend)}</legend>`,
           ...offer.choices.map(
             (choice) =>
               `<label><input type="radio" name="${field}" value="${text(choice.id)}"${choice.id === picked?.id ? " checked" : ""}> ${text(words.choices[choice.id]?.label ?? choice.id)}</label>`,
@@ -291,7 +291,7 @@ function buildRowLines(
       : "",
     rule === undefined || !words?.always || !offer?.choices.some((choice) => choice.stands)
       ? ""
-      : `<label class="inf-build-always"><input type="checkbox" name="${text(buildRowAlwaysFieldOf(ask.id))}" value="${BUILD_ROW_ALWAYS_VALUE}"> ${text(
+      : `<label class="miko-build-always"><input type="checkbox" name="${text(buildRowAlwaysFieldOf(ask.id))}" value="${BUILD_ROW_ALWAYS_VALUE}"> ${text(
           words.always.replaceAll("{rule}", rule),
         )}</label>`,
     "</li>",

@@ -29,7 +29,7 @@ import { runFromSearch } from "./windowKeys";
  */
 
 function initGitRepo(): string {
-  const dir = scratchDir("infinitary-repo-");
+  const dir = scratchDir("miko-crew-repo-");
   const git = (...args: string[]) => execFileSync("git", ["-C", dir, ...args]);
   git("init", "--initial-branch=main");
   git("config", "user.name", "Test");

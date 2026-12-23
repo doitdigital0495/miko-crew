@@ -57,9 +57,9 @@ A row holds its card's files, a merge card's from its saved story; its pictures 
 The count on the tab is that list's length, and a task whose cards held none of them draws no Files tab.
 
 Items sit in one group per card, newest first, under a link with the card's title that opens it as a Cards row does: an open card comes up, a past card opens as a past card.
-A group shows its files as the card's own rows, with View for a file the viewer shows, Save and then Open, read from and saved into that card's own saved-files record as on the card (`CardFileStrip`, `useCardFileSaves`, `inf:cards:saved-files`; `docs/card-authoring.md`, "Files for the captain").
-Two files or more across the task add the card's counting row at the top with Save all, which saves every file into one Downloads folder named for the task and then offers Open folder (`inf:cards:save-task-files`, `inf:cards:open-task-folder`).
-Only that folder is kept under the task in the saved-files record (`inf:cards:saved-task-files`); each file it saved is also recorded on its own card, so the file's row reads Open there and here.
+A group shows its files as the card's own rows, with View for a file the viewer shows, Save and then Open, read from and saved into that card's own saved-files record as on the card (`CardFileStrip`, `useCardFileSaves`, `miko:cards:saved-files`; `docs/card-authoring.md`, "Files for the captain").
+Two files or more across the task add the card's counting row at the top with Save all, which saves every file into one Downloads folder named for the task and then offers Open folder (`miko:cards:save-task-files`, `miko:cards:open-task-folder`).
+Only that folder is kept under the task in the saved-files record (`miko:cards:saved-task-files`); each file it saved is also recorded on its own card, so the file's row reads Open there and here.
 Pictures and recordings are thumbnails; one opens the picture viewer, whose arrows step through every picture in the list, and a recording opens playing.
 A sound clip is a row with its caption and length and a Listen button that plays it in a strip under the row; leaving the tab, or the record leaving the front, stops it, as a card's clip stops.
 The record's sandboxed body stays mounted but drawn at no height while Files shows, so returning to Info, Cards or Activity does not reload it.
@@ -86,7 +86,7 @@ The prompt grows to six lines or to the room the card has left (`useFootRoom`), 
 
 It reads three things and stores nothing:
 
-- `tasks.crewmate` (`inf:tasks:crewmate`) is the transcript: `CrewTranscripts` (`src/core/tasks/crewTranscript.ts`) reads every session in `crewmates/<task>/sessions/` through the one session reader, following each as it grows (`SessionFollower`, `src/core/storage/sessionReader.ts`), with the Claude client's own file standing in for the app's copy while it holds a turn's tail, as Activity does (`docs/task-record.md`, "A crewmate's actions").
+- `tasks.crewmate` (`miko:tasks:crewmate`) is the transcript: `CrewTranscripts` (`src/core/tasks/crewTranscript.ts`) reads every session in `crewmates/<task>/sessions/` through the one session reader, following each as it grows (`SessionFollower`, `src/core/storage/sessionReader.ts`), with the Claude client's own file standing in for the app's copy while it holds a turn's tail, as Activity does (`docs/task-record.md`, "A crewmate's actions").
   A followed session holds each tool result as what its line shows, its line count, first line and pictures' places, and not its output, which is most of a long session (INA-484); opening a result or a picture reads that one entry back from the file (`sessionEntryAt`).
   A transcript whose sessions and record did not move is the same one, and the read is not delivered again (`revision`); it re-reads on the task's events, on each call's start and end and at each turn's end, and each second while it shows, since a call's result lands in the session after the call's own event.
   Each re-read names the revision it holds, and the core answers a transcript that did not move with `{ taskId, revision, unchanged: true }` and no lines, so a long tab carries its lines across only when they changed (`crewmate-transcript-held.md`); a view on a computer whose welcome does not list that change reads without the revision and drops the whole answer as the same one.
@@ -94,7 +94,7 @@ It reads three things and stores nothing:
   A working crewmate's new line then costs a view about its own bytes; the window on the home takes these answers, a paired view or phone only when its hello lists that change, and any other reader, or one naming an older revision, gets the whole transcript.
   A reader whose tail does not fit what it holds reads the whole transcript again.
   The revision names each session by its file's name and its follower's generation, which no other follower shares, because the client's own file and the app's copy share a name: when one stands in for the other, the transcript moves too, and never keeps lines from before the swap.
-- `tasks.crewmate.live` (`inf:tasks:crewmate:live`) is what the crewmate is writing now that its session does not hold yet, and when its running turn began: `CrewLiveText`, fed at the `broadcastEvent` seam and cleared at each call and each turn's end, and the supervisor's own turn clock.
+- `tasks.crewmate.live` (`miko:tasks:crewmate:live`) is what the crewmate is writing now that its session does not hold yet, and when its running turn began: `CrewLiveText`, fed at the `broadcastEvent` seam and cleared at each call and each turn's end, and the supervisor's own turn clock.
   It is the product's own buffer, in every build: Observe's stays behind Observe's own gate (`docs/dev-observe.md`).
 - `tasks.detail`, for the chrome, the status line, the cards a card block names and the pull request a change block names.
 
@@ -111,13 +111,13 @@ The transcript's lines (`CrewLine`, `src/shared/crewTranscript.ts`):
 - The crewmate's own words, in the app's face.
 - Every call to a tool, in two lines: the tool's name, its target - a path in the working copy relative to it, a command, a page - and the line the crewmate wrote with the call, then what it answered, folded to its first line and a count a press opens.
   A task command such as `infinitary-browser-axi` names only what it was asked to do (`infinitary-browser-axi fill`, `taskCommandShown`), never its other words, which may hold what a crewmate typed into a page (`docs/axi-commands.md`).
-  The whole text is read on its own when the fold opens (`inf:tasks:crewmate:result`), so a long session's transcript stays small.
+  The whole text is read on its own when the fold opens (`miko:tasks:crewmate:result`), so a long session's transcript stays small.
   A call with no answer reads `running…` in the running turn, else `no result`.
 - The app's own tools as blocks: a progress note's plan, a report with its headline that opens to its whole text, a card it put up with Show the card once the stage can show it or once it closed, and the pull request it opened, with its label and page from the record and its checks while the work is live.
   Show the card follows the shared `onStage` rule: a new card awaiting close-out has no button, while a replied-under card stays reachable; a minimized or collapsed card can still be brought back.
   Every other call to the app's own tools reads as a call.
 - What an edit or a write changed, drawn from the call's own arguments (`diffOf`): each replacement as the lines it took out and put in, with up to two lines it kept on either side, and a new file as its lines, bounded at 80 lines and the rest counted.
-- A picture a call's result holds - the browser's photograph of a page, a picture the crewmate read - shown small under the call, larger on a press; the transcript names it by ref and its bytes are read only when it shows (`inf:tasks:crewmate:picture`).
+- A picture a call's result holds - the browser's photograph of a page, a picture the crewmate read - shown small under the call, larger on a press; the transcript names it by ref and its bytes are read only when it shows (`miko:tasks:crewmate:picture`).
 - Each line it was sent, by who sent it, told apart by the record's own `steered` events, whose text is the steer's whole text: the captain's own words alone (`SteerEventData.words`), the first mate's line, or one line from the app for a wake no steer names.
   A line the captain sent that the crewmate's session does not hold yet reads `queued` at the end, until a prompt carrying it reaches the crewmate; a closed task's never does, except one kept for a later turn that no prompt carried before the close, which reads never delivered (`undelivered`).
 - Where a turn was stopped and who stopped it, from the record's `interrupted` events, a compacted conversation, and a turn the model could not finish.
@@ -135,14 +135,14 @@ With no card docked in the Browser tab, its folded Crewmate line opens this same
 
 ## Typing
 
-The boxed prompt is the captain's direct door to the crewmate: Enter sends the line as the captain's steer on the crewmate's own lane (`window.infinitary.task.steer`, `inf:task:steer`), the path a reply under its card takes (`docs/card-threads.md`), never a first mate turn.
+The boxed prompt is the captain's direct door to the crewmate: Enter sends the line as the captain's steer on the crewmate's own lane (`window.infinitary.task.steer`, `miko:task:steer`), the path a reply under its card takes (`docs/card-threads.md`), never a first mate turn.
 `CrewSteer.steerFromCrewmateTab` refuses in words, writing nothing, when no crewmate can be told anything: an empty line with no notes, pictures or files, a task not started, a closed one.
 Otherwise the steer is a typed wake (`crewmate-tab-line`, `CREWMATE_TAB_STEER_LEAD` then the captain's words verbatim), recorded as a `steered` event with `via: "crewmate-tab"` (`CREWMATE_TAB_VIA`, `src/shared/provenance.ts`) and the span of the captain's words, which Activity reads as `You told the crewmate: ...`, and one task-less feed line (`toldInCrewmateTabLine`).
 Notes the captain made with Point at on the task's running page wait above the box and leave with its next line, or alone, with one marked picture per held picture (`docs/task-browser.md`, "Pointing at a page"): the wake words them as Pointed at lines after the captain's words, the span covers both, and the transcript's line shows both.
 While notes wait, the box's caption reads Send 1 note or Send N notes, and Enter sends them even with nothing typed.
 The box takes pasted, dropped and chosen pictures and files as a card's reply does (`docs/composer.md`, "Files"): the whole box is the drop target, **Add files** sits beside the field, pictures, text files and other attached files up to 25 MB wait side by side in one row of chips above the field, and a file that does not fit has its path typed on the first mate's computer or is refused with `files-budget` on a view whose home lists `message-any-files` (an older home keeps `file-other-mac`).
 They wait under the page's own queue, beside its notes, so the box's pictures and the pictures its notes mark share one message's pictures, as many as the home takes (`takesPictureSets`, `pictures-budget` or `pictures-max`), and Enter sends pictures or files with nothing typed.
-They ride `inf:task:steer`'s third value (`images`, `files`), and each file reaches the crewmate as it does under a card: its name, its start and where its whole text is kept.
+They ride `miko:task:steer`'s third value (`images`, `files`), and each file reaches the crewmate as it does under a card: its name, its start and where its whole text is kept.
 The files sit in the wake's own `files` fact, after the captain's words and outside their span, so nothing cites a file's text as words the captain typed; a reply under a card keeps its files the same way.
 The timeline's steered event keeps each file by name and size (`files`) with the captain's words apart (`typed`), so the transcript draws a row for each (`docs/composer.md`, "Files you sent"); it leaves the files block out of its text and names where it stood (`filesAt`), each side written alone, so the transcript still matches the line in the crewmate's prompt, read as the record writes it (outside words noted, then redacted), each place in a prompt once, so two lines of files alone are two lines.
 A captain's message the transcript matches to no steer shows only the app's lead before their words, never their words or files.
@@ -172,7 +172,7 @@ When the line passes one of the app's holds or tells the crewmate to go on witho
 A Pi or Claude crewmate takes it at its next step inside the running turn; an idle one takes it as a new turn.
 A refused line keeps its draft, chips and notes and says why under the prompt, in the words the core or the view gave; a draft also survives the card hiding and showing again, in memory only.
 
-⌃C with the prompt focused, or Stop in the status line, is the captain's interrupt of the running turn (`inf:task:interrupt`, `CrewSteer.interruptFromCrewmateTab`), on the path the first mate's `interrupt_crewmate` takes: the task stays active and steerable, the interrupt is an `interrupted` event with `via: "crewmate-tab"`, and the turn's end writes the feed line every interrupt does.
+⌃C with the prompt focused, or Stop in the status line, is the captain's interrupt of the running turn (`miko:task:interrupt`, `CrewSteer.interruptFromCrewmateTab`), on the path the first mate's `interrupt_crewmate` takes: the task stays active and steerable, the interrupt is an `interrupted` event with `via: "crewmate-tab"`, and the turn's end writes the feed line every interrupt does.
 With no turn running it refuses.
 Esc still hides the card; every other key in the prompt but the dictation key is the prompt's own.
 The dictation key records into the prompt while it has focus, at its caret, with the mark row and microphone lines under it, and Esc while it records abandons the recording before it hides anything (`docs/composer.md`, "Where the words go").

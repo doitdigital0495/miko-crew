@@ -36,7 +36,7 @@ function packageFile(at: string): string {
     join(control, "control"),
     "Package: infinitary-test\nVersion: 1.0\nArchitecture: all\nMaintainer: Test <test@example.invalid>\nDescription: Installer boundary fixture\n",
   );
-  writeFileSync(join(data, "payload"), "Infinitary installer boundary fixture\n");
+  writeFileSync(join(data, "payload"), "Miko Crew installer boundary fixture\n");
   writeFileSync(join(at, "debian-binary"), "2.0\n");
   const options = { cwd: at, env: hostEnv() };
   execFileSync("tar", ["-czf", "control.tar.gz", "-C", control, "."], options);
@@ -476,7 +476,7 @@ describe("root's step that receives the package", () => {
 describe("the look's reading of sudo", () => {
   /** The look's sudo line where `sudo -n true` says `said` and fails. */
   function lookWhereSudoSays(said: string): string | undefined {
-    const bin = scratchDir("infinitary-look-sudo-");
+    const bin = scratchDir("miko-crew-look-sudo-");
     writeFileSync(join(bin, "sudo"), `#!/bin/sh\necho ${shellWord(said)} >&2\nexit 1\n`, {
       mode: 0o755,
     });

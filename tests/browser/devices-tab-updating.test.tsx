@@ -18,10 +18,10 @@ test("the map reads a computer being updated as updating, and one out of reach a
     { ...STUDIO, ...away, remoteLogin: undefined },
   ];
   const bridge = fakeBridge(await freshHome());
-  bridge.answer("inf:devices:list", () => peers);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", () => ({ state: "off", user: null, macs: [] }));
+  bridge.answer("miko:devices:list", () => peers);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", () => ({ state: "off", user: null, macs: [] }));
   await page.viewport(1330, 940);
   await openWindow(bridge);
   await openDevices();

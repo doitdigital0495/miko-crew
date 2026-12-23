@@ -51,7 +51,7 @@ function scripted(options: {
 }
 
 function harness(provider: ForgeSignInProvider, now: () => number = () => 1_000) {
-  const root = join(scratchDir("infinitary-forges-"), "forges");
+  const root = join(scratchDir("miko-crew-forges-"), "forges");
   const store = new ForgeSignInStore(root);
   const pushed: ForgesView[] = [];
   const changes: ForgeHealthChange[] = [];
@@ -598,7 +598,7 @@ describe("a short-lived sign-in renews itself (the owner's sign-in, dead eight h
   function setup() {
     let clock = at("2026-09-24T19:16:00.000Z");
     const github = shortLivedGitHub(() => clock);
-    const root = join(scratchDir("infinitary-forges-"), "forges");
+    const root = join(scratchDir("miko-crew-forges-"), "forges");
     const store = new ForgeSignInStore(root);
     const changes: ForgeHealthChange[] = [];
     const renewed: string[] = [];
@@ -867,7 +867,7 @@ describe("a key sign-in to a host on the person's own server", () => {
         },
       }),
     };
-    const root = join(scratchDir("infinitary-forges-"), "forges");
+    const root = join(scratchDir("miko-crew-forges-"), "forges");
     const store = new ForgeSignInStore(root);
     const pushed: ForgesView[] = [];
     const changes: ForgeHealthChange[] = [];
@@ -1098,7 +1098,7 @@ describe("a sign-in through GitHub CLI", () => {
         );
       },
     });
-    const root = join(scratchDir("infinitary-forges-"), "forges");
+    const root = join(scratchDir("miko-crew-forges-"), "forges");
     const store = new ForgeSignInStore(root);
     const pushed: ForgesView[] = [];
     const changes: ForgeHealthChange[] = [];
@@ -1321,7 +1321,7 @@ describe("a sign-in through GitHub CLI", () => {
   describe("over a real program", () => {
     /** A stand-in GitHub CLI: answers `auth token --hostname github.com`, and nothing else. */
     function program(): string {
-      const dir = scratchDir("infinitary-gh-");
+      const dir = scratchDir("miko-crew-gh-");
       const path = join(dir, "gh");
       writeFileSync(
         path,

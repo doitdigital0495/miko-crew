@@ -21,7 +21,7 @@ type Config = {
 };
 
 const config = JSON.parse(
-  document.getElementById("inf-view-config")?.textContent ?? "null",
+  document.getElementById("miko-view-config")?.textContent ?? "null",
 ) as Config;
 
 function tell(message: FileViewFromFrame): void {

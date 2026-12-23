@@ -213,7 +213,7 @@ describe("the Antigravity crewmate evaluation", { timeout: 15_000 }, () => {
             content: [
               {
                 type: "text",
-                text: `tool "mcp_infinitary_${largest}" is not enabled for server "infinitary"`,
+                text: `tool "mcp_mikocrew_${largest}" is not enabled for server "infinitary"`,
               },
             ],
           },
@@ -245,7 +245,7 @@ describe("the Antigravity crewmate evaluation", { timeout: 15_000 }, () => {
         params: {
           update: {
             sessionUpdate: "tool_call",
-            title: "mcp_infinitary_report",
+            title: "mcp_mikocrew_report",
             kind: "other",
             rawInput: { text: "done" },
           },
@@ -284,7 +284,7 @@ describe("the Antigravity crewmate evaluation", { timeout: 15_000 }, () => {
         .map((line) => JSON.parse(line)),
     ).toEqual([
       { title: "call_mcp_tool", kind: "other", name: "emit_card" },
-      { title: "mcp_infinitary_report", kind: "other" },
+      { title: "mcp_mikocrew_report", kind: "other" },
     ]);
   });
 });

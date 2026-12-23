@@ -555,7 +555,7 @@ select.fm-runs-on {
 }
 
 /* A scanner needs a quiet white margin in either theme. The code is never cached. */
-.inf-phone-code {
+.miko-phone-code {
   display: block;
   width: calc(var(--space-8) * 4);
   max-width: 100%;
@@ -580,7 +580,7 @@ select.fm-runs-on {
   margin-block-end: var(--space-3);
 }
 
-.fm-devices-store .inf-phone-code {
+.fm-devices-store .miko-phone-code {
   margin-block-end: var(--space-2);
 }
 
@@ -696,7 +696,7 @@ select.fm-runs-on {
   margin-top: 2px;
 }
 
-/* Restart Infinitary sits under the facts, before the strips, left in the row. */
+/* Restart Miko Crew sits under the facts, before the strips, left in the row. */
 .fm-devices-row-acts {
   display: flex;
   margin-top: var(--space-3);

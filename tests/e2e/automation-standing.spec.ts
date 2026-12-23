@@ -70,7 +70,7 @@ const INTAKE = "Outside intake";
 const PLAN_WORDS = builtinOffer("plan").words.en as ReaderOfferWords;
 
 test("the first mate sets a rule's standing answers to offers to start work, and a Settings save of the rule keeps them", async () => {
-  const userDataDir = scratchDir("infinitary-automation-standing-");
+  const userDataDir = scratchDir("miko-crew-automation-standing-");
   const db = openDatabase(userDataDir);
   const scheduler = new Scheduler({
     store: new ScheduleStore(db),
@@ -248,10 +248,10 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     const runTitle = (await cards()).find((one) => one.id === `card-run-${rule.id}`)?.title ?? "";
     await showCard(page, runTitle);
     const readerRow = cardBody(page, runTitle)
-      .locator("[data-inf-run-row]")
+      .locator("[data-miko-run-row]")
       .filter({ hasText: title });
     await expect(readerRow).toHaveCount(1, { timeout: 45_000 });
-    const rows = readerRow.locator("[data-inf-build-row]");
+    const rows = readerRow.locator("[data-miko-build-row]");
     await expect(rows).toHaveCount(1, { timeout: 45_000 });
     await expect(rows).toContainText(STANDING_PLAN.title);
     await expect(rows).not.toContainText(STANDING_REPRODUCE.title);
@@ -360,7 +360,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     ).length;
     expect(pendingRows).toBe(0);
     const shownRows = (await cards()).filter((one) =>
-      one.body.includes("data-inf-build-row"),
+      one.body.includes("data-miko-build-row"),
     ).length;
     expect(shownRows).toBe(0);
     if (evidence) {
@@ -441,9 +441,9 @@ test("a round's two readers file a card's worth of plans on the rule's standing 
     const runTitle = (await runCard())?.title ?? "";
     await showCard(page, runTitle);
     const asking = cardBody(page, runTitle)
-      .locator("[data-inf-run-row]")
+      .locator("[data-miko-run-row]")
       .filter({ hasText: title })
-      .locator("[data-inf-build-row]");
+      .locator("[data-miko-build-row]");
     await expect(asking).toHaveCount(left.length, { timeout: 45_000 });
     for (const ask of left) await expect(asking.filter({ hasText: ask.title })).toHaveCount(1);
     // The first mate hears each filing from the host, kept for later.

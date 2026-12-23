@@ -36,7 +36,7 @@ test("Always allowed on a linked credential covers one project's working copy, k
     vaults: [
       {
         id: "vault-staging",
-        name: "Infinitary Staging",
+        name: "Miko Crew Staging",
         items: [
           {
             id: "item-grafana",
@@ -50,7 +50,7 @@ test("Always allowed on a linked credential covers one project's working copy, k
   };
   writeFileSync(fixturePath, JSON.stringify(opData));
 
-  const userDataDir = scratchDir("infinitary-secret-always-");
+  const userDataDir = scratchDir("miko-crew-secret-always-");
   const worktrees = join(userDataDir, "worktrees");
   const db = openDatabase(userDataDir);
   const now = Date.now();

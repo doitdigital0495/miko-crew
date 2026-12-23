@@ -57,7 +57,7 @@ const skill = (text: string): PersonalFile[] => [
 
 describe("the personal set a computer keeps", () => {
   it("keeps the home's files under its current folder, executable where the home's were", () => {
-    const dir = scratchDir("infinitary-personal-copy-");
+    const dir = scratchDir("miko-crew-personal-copy-");
     const copy = new PersonalCopy(dir);
     expect(copy.held()).toBeUndefined();
     const sent = set(skill("Rule one.\n"), 42);
@@ -69,7 +69,7 @@ describe("the personal set a computer keeps", () => {
   });
 
   it("replaces the version before it whole and keeps nothing else", () => {
-    const dir = scratchDir("infinitary-personal-copy-");
+    const dir = scratchDir("miko-crew-personal-copy-");
     const copy = new PersonalCopy(dir);
     const first = set(skill("Rule one.\n"));
     copy.keep(first);
@@ -84,7 +84,7 @@ describe("the personal set a computer keeps", () => {
   });
 
   it("refuses a set whose files do not have the fingerprint the home named, and keeps the one before", () => {
-    const dir = scratchDir("infinitary-personal-copy-");
+    const dir = scratchDir("miko-crew-personal-copy-");
     const copy = new PersonalCopy(dir);
     const first = set(skill("Rule one.\n"));
     copy.keep(first);
@@ -112,7 +112,7 @@ describe("the personal set a computer keeps", () => {
       ".claude/plugins/.hidden/SKILL.md",
       ".claude/plugin/tools@market/SKILL.md",
     ]) {
-      const dir = scratchDir("infinitary-personal-copy-");
+      const dir = scratchDir("miko-crew-personal-copy-");
       const files = [{ path, data: Buffer.from("x"), exec: false }];
       expect(() => new PersonalCopy(dir).keep(set(files)), path).toThrow(/outside its folders/);
       expect(new PersonalCopy(dir).held(), path).toBeUndefined();
@@ -124,7 +124,7 @@ describe("the personal set a computer keeps", () => {
   it("keeps a hook's approved copy under its fingerprint, executable, and refuses any other hook path", () => {
     const data = Buffer.from("#!/bin/sh\nexit 0\n");
     const sha = "a".repeat(64);
-    const dir = scratchDir("infinitary-personal-copy-");
+    const dir = scratchDir("miko-crew-personal-copy-");
     const copy = new PersonalCopy(dir);
     copy.keep(set([{ path: `.infinitary-hooks/${sha}/guard.sh`, data, exec: true }]));
     const kept = join(copy.root(), ".infinitary-hooks", sha, "guard.sh");
@@ -136,7 +136,7 @@ describe("the personal set a computer keeps", () => {
       `.infinitary-hooks/${sha}/nested/guard.sh`,
       `.infinitary-hooks/${sha}/..`,
     ]) {
-      const refused = scratchDir("infinitary-personal-copy-");
+      const refused = scratchDir("miko-crew-personal-copy-");
       const files = [{ path, data, exec: false }];
       expect(() => new PersonalCopy(refused).keep(set(files)), path).toThrow(/outside its folders/);
     }
@@ -145,7 +145,7 @@ describe("the personal set a computer keeps", () => {
   // The captain's feature request: plugin skills reach every computer without
   // manual links, and follow plugin updates.
   it("keeps a turned-on plugin's skills and own files under its id, never its other parts", async () => {
-    const home = scratchDir("infinitary-personal-plugin-home-");
+    const home = scratchDir("miko-crew-personal-plugin-home-");
     const plugin = installClaudePlugin(home, { name: "claude-security", version: "0.12.0" });
     const setting = await readEnabledClaudePlugins(pluginSettings({ [plugin.id]: true }));
     const sent = personalSetFiles(home, setting);
@@ -161,7 +161,7 @@ describe("the personal set a computer keeps", () => {
     );
     // A computer without the plugins change is sent the set without them.
     expect(personalSetFiles(home, undefined).files).toEqual([]);
-    const copy = new PersonalCopy(scratchDir("infinitary-personal-copy-"));
+    const copy = new PersonalCopy(scratchDir("miko-crew-personal-copy-"));
     copy.keep(set(sent.files));
     expect(personalFingerprintOf(copy.root())).toBe(personalFingerprint(sent.files));
     expect(statSync(join(copy.root(), inside, "scripts/render_report.py")).mode & 0o111).not.toBe(
@@ -189,7 +189,7 @@ describe("the personal set a computer keeps", () => {
 
   // A plugin's links reach only its own files: nothing outside it reaches another computer.
   it("leaves out a plugin's links that lead outside it, and keeps both paths to its own folder", async () => {
-    const home = scratchDir("infinitary-personal-plugin-links-");
+    const home = scratchDir("miko-crew-personal-plugin-links-");
     const plugin = installClaudePlugin(home, { name: "claude-security" });
     linkOutsidePlugin(home, plugin.root);
     const setting = await readEnabledClaudePlugins(pluginSettings({ [plugin.id]: true }));

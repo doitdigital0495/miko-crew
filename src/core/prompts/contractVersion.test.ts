@@ -6,7 +6,7 @@ import { FIRSTMATE_CONTRACT_VERSION } from "../pi/piResources";
 import { contractRevisionFiles, contractRevisionsDir, contractVersionOf } from "./contractVersion";
 
 function branchOfRevisions(...added: string[]): string {
-  const dir = scratchDir("infinitary-contract-revisions-");
+  const dir = scratchDir("miko-crew-contract-revisions-");
   cpSync(contractRevisionsDir(), dir, { recursive: true });
   for (const name of added) writeFileSync(join(dir, name), `# ${name}\n`);
   return dir;

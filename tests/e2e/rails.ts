@@ -456,7 +456,7 @@ export function keySummary(page: Page): Locator {
  * the whole key, holding its two links (`framedKeyPart`).
  */
 export function linkedTaskKeys(scope: FrameLocator | Locator): Locator {
-  return scope.locator("[data-inf-key]");
+  return scope.locator("[data-miko-key]");
 }
 
 /**
@@ -465,7 +465,7 @@ export function linkedTaskKeys(scope: FrameLocator | Locator): Locator {
  * task's. Each is a Tab stop of its own.
  */
 export function framedKeyPart(key: Locator, part: "project" | "number"): Locator {
-  return key.locator(`a[data-inf-task][data-inf-key-part="${part}"]`);
+  return key.locator(`a[data-miko-task][data-miko-key-part="${part}"]`);
 }
 
 /**

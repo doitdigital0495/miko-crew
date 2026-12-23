@@ -29,7 +29,7 @@ const CHOICES = "[data-gate-choices]";
 
 test("the welcome asks where the first mate lives, and each choice opens its own way in", async () => {
   // Another computer's address form looks for computers nearby, and hears none.
-  const bridge = fakeBridge({ ...freshHome(), "inf:devices:nearby": NEARBY_OFF });
+  const bridge = fakeBridge({ ...freshHome(), "miko:devices:nearby": NEARBY_OFF });
   const copied = clipboard();
   await openSize();
   await openWindow(bridge);

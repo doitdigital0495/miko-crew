@@ -10,7 +10,7 @@ import { recordedPressureLeftovers, resolveClearedLeftovers } from "./pressureLe
 // INF-3497 finding 5: pressure lines read the predecessor's saved close
 // outcomes by task and computer, not all closed tasks or guessed process use.
 it("reads only unresolved close outcomes on their recorded computer after reopening", () => {
-  const dir = scratchDir("infinitary-pressure-leftovers-");
+  const dir = scratchDir("miko-crew-pressure-leftovers-");
   const db = openDatabase(dir);
   const tasks = new TaskService({ db });
   const record = seedTask(tasks, {
@@ -93,7 +93,7 @@ it("reads only unresolved close outcomes on their recorded computer after reopen
 // nothing there, its close report stops being named; a report from a close
 // that kept no file is left as it was.
 it("marks a close report resolved once the computer's list shows its task keeps nothing", () => {
-  const dir = scratchDir("infinitary-pressure-leftovers-");
+  const dir = scratchDir("miko-crew-pressure-leftovers-");
   const db = openDatabase(dir);
   try {
     const tasks = new TaskService({ db });

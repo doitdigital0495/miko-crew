@@ -43,7 +43,7 @@ import type { OutsideDue, PlacedOutsideVisit } from "./savedOutsideData";
 const CALL_REASON = "Find the invoice the captain asked about.";
 
 /**
- * INF-952: "A person can delete the Gmail and Calendar content Infinitary
+ * INF-952: "A person can delete the Gmail and Calendar content Miko Crew
  * saved without purging every task ... and Google-derived content is not
  * kept indefinitely." The captain's answers: a due passage is replaced
  * with a note and the conversation stays ("Yes, replace the passage and

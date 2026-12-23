@@ -131,7 +131,7 @@ function readingOf(card: Card | undefined, chosen: Record<string, string[]> = {}
     if (!name || /\sdisabled\b/.test(tag)) continue;
     const values = chosen[name];
     if (values) read.set(name, { name, values, changed: true });
-    else if (/data-inf-recommended/.test(tag))
+    else if (/data-miko-recommended/.test(tag))
       read.set(name, {
         name,
         values: [/\svalue="([^"]*)"/.exec(tag)?.[1] ?? ""],
@@ -170,7 +170,7 @@ describe("a run's card", () => {
     expect(card?.author).toBe("host");
     expect(card?.actions.map((action) => action.label)).toEqual(["Send my picks", "Not now"]);
     // One row per question, oldest first, each naming the task that asks.
-    const rows = [...(card?.body ?? "").matchAll(/data-inf-run-row="([^"]+)"/g)].map((m) => m[1]);
+    const rows = [...(card?.body ?? "").matchAll(/data-miko-run-row="([^"]+)"/g)].map((m) => m[1]);
     expect(rows).toEqual([one.cardId, two.cardId]);
     for (const { taskId } of [one, two])
       expect(card?.body).toContain(h.tasks.get(taskId)?.key as string);
@@ -216,8 +216,8 @@ describe("a run's card", () => {
     expect(after?.id).toBe(before?.id);
     expect(after?.lifecycleId).toBe(before?.lifecycleId);
     expect(after?.offerId).not.toBe(before?.offerId);
-    expect(after?.body).toContain(`data-inf-run-row="${one.cardId}"`);
-    expect(after?.body).toContain(`data-inf-run-row="${next.cardId}"`);
+    expect(after?.body).toContain(`data-miko-run-row="${one.cardId}"`);
+    expect(after?.body).toContain(`data-miko-run-row="${next.cardId}"`);
   });
 
   it(`takes answers for its first ${RUN_CARD_ROWS} rows and folds the rest, dropping none`, async () => {
@@ -240,7 +240,7 @@ describe("a run's card", () => {
     const left = runCardOf(h.cards());
     expect(left?.lifecycleId).not.toBe(card?.lifecycleId);
     for (const { cardId } of asked.slice(RUN_CARD_ROWS))
-      expect(left?.body).toContain(`data-inf-run-row="${cardId}"`);
+      expect(left?.body).toContain(`data-miko-run-row="${cardId}"`);
     expect(left?.body).toContain(`${RUN_CARD_ROWS} finished`);
   });
 
@@ -330,7 +330,7 @@ describe("a run's card answering the rows it drew", () => {
     h.supervisor.cards.put(
       {
         ...own,
-        body: `<p data-inf-run-row="${waiting.cardId}" data-inf-run-offer="${offer}">Issue #130.</p>`,
+        body: `<p data-miko-run-row="${waiting.cardId}" data-miko-run-offer="${offer}">Issue #130.</p>`,
       },
       { revise: true },
     );
@@ -401,11 +401,11 @@ describe("a run's card answering the rows it drew", () => {
     const long = "l".repeat(CARD_ANSWER_NAME_MAX);
     const one = await h.ask(0, RUN, {
       ...question(0),
-      body: `<fieldset data-inf-options-only><legend>Which label goes on issue #130?</legend><label><input type="radio" name='a&amp;b' value="bug" data-inf-recommended> Bug</label><label><input type="radio" name='a&amp;b' value="idea"> Idea</label></fieldset>`,
+      body: `<fieldset data-miko-options-only><legend>Which label goes on issue #130?</legend><label><input type="radio" name='a&amp;b' value="bug" data-miko-recommended> Bug</label><label><input type="radio" name='a&amp;b' value="idea"> Idea</label></fieldset>`,
     });
     const two = await h.ask(1, RUN, {
       ...question(1),
-      body: `<fieldset data-inf-options-only><legend>Which label goes on issue #131?</legend><label><input type="radio" name="${long}" value="bug" data-inf-recommended> Bug</label><label><input type="radio" name="${long}" value="idea"> Idea</label></fieldset>`,
+      body: `<fieldset data-miko-options-only><legend>Which label goes on issue #131?</legend><label><input type="radio" name="${long}" value="bug" data-miko-recommended> Bug</label><label><input type="radio" name="${long}" value="idea"> Idea</label></fieldset>`,
     });
     expect(h.cards().map((entry) => entry.id)).not.toContain(one.cardId);
     expect(h.cards().map((entry) => entry.id)).not.toContain(two.cardId);
@@ -431,7 +431,7 @@ describe("a run's card answering the rows it drew", () => {
     const draft = { [drawnOf(h, one.cardId).field]: ["long"] };
     h.supervisor.cardActions.act(one.cardId, "short", "chrome");
     await reportTurn(one.crewmate, one.taskId, "");
-    expect(runCardOf(h.cards())?.body).not.toContain(`data-inf-run-row="${one.cardId}"`);
+    expect(runCardOf(h.cards())?.body).not.toContain(`data-miko-run-row="${one.cardId}"`);
     press(h, "send", draft);
     expect(h.supervisor.cards.resolutionOf(two.cardId)?.action).toBe("short");
   });
@@ -471,7 +471,7 @@ describe("a run's card answering the rows it drew", () => {
     const h = await crew(1);
     const one = await h.ask(0, RUN, {
       ...question(0),
-      body: "<fieldset data-inf-options-only><legend>Which label goes on issue #130?</legend><label><input type=radio name=label value=bug data-inf-recommended> Bug</label><label><input type=radio name=label value=idea> Idea</label><label><input type=radio name=retired value=old disabled> Retired</label></fieldset>",
+      body: "<fieldset data-miko-options-only><legend>Which label goes on issue #130?</legend><label><input type=radio name=label value=bug data-miko-recommended> Bug</label><label><input type=radio name=label value=idea> Idea</label><label><input type=radio name=retired value=old disabled> Retired</label></fieldset>",
     });
     const row = drawnOf(h, one.cardId);
     expect(row.fields.map((field) => row.aliases.get(field.alias))).toEqual(["label"]);
@@ -486,7 +486,7 @@ describe("a run's card answering the rows it drew", () => {
     const h = await crew(1);
     const one = await h.ask(0, RUN, {
       ...question(0),
-      body: '<fieldset disabled><legend>Which label goes on issue #130?</legend><label><input type="radio" name="label" value="bug" data-inf-recommended> Bug</label><label><input type="radio" name="label" value="idea"> Idea</label></fieldset><label>Priority <select name="priority" data-inf-options-only><option value="low" disabled selected>Low</option><option value="high">High</option></select></label><template><label>A note <input type="text" name="draft"></label></template>',
+      body: '<fieldset disabled><legend>Which label goes on issue #130?</legend><label><input type="radio" name="label" value="bug" data-miko-recommended> Bug</label><label><input type="radio" name="label" value="idea"> Idea</label></fieldset><label>Priority <select name="priority" data-miko-options-only><option value="low" disabled selected>Low</option><option value="high">High</option></select></label><template><label>A note <input type="text" name="draft"></label></template>',
     });
     const row = drawnOf(h, one.cardId);
     expect(row.fields.map((field) => row.aliases.get(field.alias))).toEqual(["label", "priority"]);
@@ -515,7 +515,7 @@ describe("a run's card answering the rows it drew", () => {
     const h = await crew(1);
     const one = await h.ask(0, RUN, {
       ...question(0),
-      body: '<fieldset data-inf-options-only><legend>Which replies go out?</legend><label><input type="checkbox" name="send"> The short reply</label><label><input type="checkbox" name="send"> The long reply</label></fieldset>',
+      body: '<fieldset data-miko-options-only><legend>Which replies go out?</legend><label><input type="checkbox" name="send"> The short reply</label><label><input type="checkbox" name="send"> The long reply</label></fieldset>',
     });
     const row = drawnOf(h, one.cardId);
     press(h, "send", { [aliasOf(row, "send")]: ["on", "on"] });
@@ -528,7 +528,7 @@ describe("a run's card answering the rows it drew", () => {
     const h = await crew(1);
     const one = await h.ask(0, RUN, {
       ...question(0),
-      body: '<label>Reply <select name="reply" data-inf-options-only><option value="short">Short</option><option value="long">Long</option></select></label><label>Follow-up <select name="reply" data-inf-options-only><option value="thanks">Thanks</option><option value="ask">Ask for logs</option></select></label><fieldset data-inf-options-only><legend>Label</legend><label><input type="radio" name="reply" value="bug"> Bug</label><label><input type="radio" name="reply" value="idea"> Idea</label></fieldset>',
+      body: '<label>Reply <select name="reply" data-miko-options-only><option value="short">Short</option><option value="long">Long</option></select></label><label>Follow-up <select name="reply" data-miko-options-only><option value="thanks">Thanks</option><option value="ask">Ask for logs</option></select></label><fieldset data-miko-options-only><legend>Label</legend><label><input type="radio" name="reply" value="bug"> Bug</label><label><input type="radio" name="reply" value="idea"> Idea</label></fieldset>',
     });
     const row = drawnOf(h, one.cardId);
     const card = runCardOf(h.cards());
@@ -555,7 +555,7 @@ describe("a run's card answering the rows it drew", () => {
     const h = await crew(1);
     const one = await h.ask(0, RUN, {
       ...question(0),
-      body: '<fieldset data-inf-options-only><legend>Which reply goes out?</legend><label><input type="checkbox" name="reply" value="short"> The short reply</label><label>Or write one <input type="text" name="reply"></label></fieldset>',
+      body: '<fieldset data-miko-options-only><legend>Which reply goes out?</legend><label><input type="checkbox" name="reply" value="short"> The short reply</label><label>Or write one <input type="text" name="reply"></label></fieldset>',
     });
     expect(runCardOf(h.cards())).toBeUndefined();
     expect(h.cards().map((card) => card.id)).toContain(one.cardId);
@@ -616,7 +616,7 @@ describe("a run's card's title and folds", () => {
     for (let n = 0; n < RUN_CARD_ROWS; n++)
       await h.ask(n, RUN, {
         ...question(n),
-        body: `<fieldset data-inf-options-only><legend>Which issues get the reply?</legend>${ticks}</fieldset>`,
+        body: `<fieldset data-miko-options-only><legend>Which issues get the reply?</legend>${ticks}</fieldset>`,
       });
     const card = runCardOf(h.cards());
     const radios = new Set(
@@ -642,8 +642,8 @@ describe("a run's card past what one card holds or sends", () => {
     const card = runCardOf(h.cards());
     const [first, ...rest] = asked;
     if (!first) throw new Error("three asks");
-    expect(card?.body).toContain(`data-inf-run-row="${first.cardId}"`);
-    for (const { cardId } of rest) expect(card?.body).not.toContain(`data-inf-run-row="${cardId}"`);
+    expect(card?.body).toContain(`data-miko-run-row="${first.cardId}"`);
+    for (const { cardId } of rest) expect(card?.body).not.toContain(`data-miko-run-row="${cardId}"`);
     expect(card?.body).toContain("2 more wait for the next round");
     const words = "é".repeat(CARD_ANSWER_TEXT_MAX);
     const reading = readingOf(card, { [aliasOf(drawnOf(h, first.cardId), "note")]: [words] });
@@ -656,7 +656,7 @@ describe("a run's card past what one card holds or sends", () => {
     // The rows that waited take answers on the next card.
     const next = runCardOf(h.cards());
     const [second] = rest;
-    expect(next?.body).toContain(`data-inf-run-row="${second?.cardId}"`);
+    expect(next?.body).toContain(`data-miko-run-row="${second?.cardId}"`);
     expect(next?.body).toContain('type="text"');
   });
 
@@ -671,7 +671,7 @@ describe("a run's card past what one card holds or sends", () => {
     const asked = [];
     for (let n = 0; n < 3; n++) asked.push(await h.ask(n, RUN, noted(n)));
     const card = runCardOf(h.cards());
-    const open = asked.filter(({ cardId }) => card?.body.includes(`data-inf-run-row="${cardId}"`));
+    const open = asked.filter(({ cardId }) => card?.body.includes(`data-miko-run-row="${cardId}"`));
     expect(open.length).toBe(1);
     const [first] = asked;
     if (!first) throw new Error("three asks");
@@ -695,7 +695,7 @@ describe("a run's card past what one card holds or sends", () => {
     for (let n = 0; n < 3; n++) asked.push(await h.ask(n, RUN, long(n)));
     const card = runCardOf(h.cards());
     expect(cardWindowLength(card?.body ?? "")).toBeLessThanOrEqual(FRAME_TEMPLATE_MAX_BYTES);
-    const drawn = asked.filter(({ cardId }) => card?.body.includes(`data-inf-run-row="${cardId}"`));
+    const drawn = asked.filter(({ cardId }) => card?.body.includes(`data-miko-run-row="${cardId}"`));
     expect(drawn.length).toBe(2);
     expect(card?.body).toContain("1 more waits for the next round");
   });
@@ -713,7 +713,7 @@ describe("a run's card past what one card holds or sends", () => {
       );
     const card = runCardOf(h.cards());
     expect(cardWindowLength(card?.body ?? "")).toBeLessThanOrEqual(FRAME_TEMPLATE_MAX_BYTES);
-    const open = asked.filter(({ cardId }) => card?.body.includes(`data-inf-run-row="${cardId}"`));
+    const open = asked.filter(({ cardId }) => card?.body.includes(`data-miko-run-row="${cardId}"`));
     expect(open.length).toBe(RUN_CARD_ROWS);
     expect(card?.body).toContain(`${total - RUN_CARD_ROWS} more wait for the next round`);
     press(h, "send");
@@ -721,7 +721,7 @@ describe("a run's card past what one card holds or sends", () => {
     if (first) await reportTurn(first.crewmate, first.taskId, "");
     // The rows that waited come up with their choices on the next card.
     const next = runCardOf(h.cards());
-    expect(next?.body).toContain(`data-inf-run-row="${asked[RUN_CARD_ROWS]?.cardId}"`);
+    expect(next?.body).toContain(`data-miko-run-row="${asked[RUN_CARD_ROWS]?.cardId}"`);
   });
 });
 
@@ -737,7 +737,7 @@ describe("a run's card it cannot compose within its limits", () => {
     ).join("");
     const one = await h.ask(0, RUN, {
       ...question(0),
-      body: `<fieldset data-inf-options-only><legend>Which replies?</legend>${ticks}</fieldset>`,
+      body: `<fieldset data-miko-options-only><legend>Which replies?</legend>${ticks}</fieldset>`,
     });
     const label = words.slice(0, 500);
     const all = [
@@ -789,8 +789,8 @@ describe("a run's card it cannot compose within its limits", () => {
     };
     expect(runCard("r-intake", [bigAlone], [])).toBeDefined();
     const card = runCardOf(h.cards());
-    expect(card?.body).toContain(`data-inf-run-row="${small.cardId}"`);
-    expect(card?.body).not.toContain(`data-inf-run-row="${big.cardId}"`);
+    expect(card?.body).toContain(`data-miko-run-row="${small.cardId}"`);
+    expect(card?.body).not.toContain(`data-miko-run-row="${big.cardId}"`);
     expect(cardWindowLength(card?.body ?? "")).toBeLessThanOrEqual(FRAME_TEMPLATE_MAX_BYTES);
     expect(h.cards().map((entry) => entry.id)).toContain(big.cardId);
   });
@@ -910,7 +910,7 @@ describe("a run's card listing an unsafe data reader's approval card", () => {
     const card = runCardOf(h.cards());
     const drawn = drawnOf(h, "write-ask-comment");
     const own = (name: string) => aliasOf(drawn, name);
-    expect(card?.body).toContain('data-inf-run-row="write-ask-comment"');
+    expect(card?.body).toContain('data-miko-run-row="write-ask-comment"');
     expect(card?.body).toContain(`name="${own(buildRowFieldOf("row"))}"`);
     expect(card?.body).toContain("POST /repos/octo/meter/issues/12/comments");
     expect(h.cards().map((entry) => entry.id)).not.toContain("write-ask-comment");

@@ -158,7 +158,7 @@ const lane = (page: Page, name: string) => timeline(page).locator(`[data-time-la
  * walk; a Show Timeline command reaches it.
  */
 test("a task's Timeline tab, next to Info, draws where its time went in every lane, from the keyboard", async () => {
-  const userDataDir = scratchDir("infinitary-task-timeline-");
+  const userDataDir = scratchDir("miko-crew-task-timeline-");
   const task = seedHarbour(userDataDir);
   const launched = await launchApp({ userDataDir });
   try {
@@ -276,7 +276,7 @@ function seedSoundings(userDataDir: string): { id: string; key: string } {
  * record covers runs to the clock's end and no further.
  */
 test("an open task's Timeline runs to now and says it is still open", async () => {
-  const userDataDir = scratchDir("infinitary-task-timeline-open-");
+  const userDataDir = scratchDir("miko-crew-task-timeline-open-");
   const task = seedSoundings(userDataDir);
   const launched = await launchApp({ userDataDir });
   try {

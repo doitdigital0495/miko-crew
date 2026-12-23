@@ -182,7 +182,7 @@ describe("plan parts that answer", () => {
     };
     await expect(
       h.planCard({
-        body: `<p>The plan.</p><fieldset data-inf-options-only><legend>Careful review</legend><label><input type="checkbox" name="review" value="check"> ${check.title}</label></fieldset>`,
+        body: `<p>The plan.</p><fieldset data-miko-options-only><legend>Careful review</legend><label><input type="checkbox" name="review" value="check"> ${check.title}</label></fieldset>`,
         parts: [check],
         required_actions: [],
       }),
@@ -274,7 +274,7 @@ describe("plan parts that answer", () => {
     };
     const h = await plannerWithPlanCard({ parts: [GUARD, check], required_actions: [] });
     const rows = new Map(
-      [...shownBody(h).matchAll(/<li data-inf-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)].map(
+      [...shownBody(h).matchAll(/<li data-miko-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)].map(
         (row) => [row[1], row[2] ?? ""],
       ),
     );
@@ -286,6 +286,6 @@ describe("plan parts that answer", () => {
     expect(rows.get("guard")).toContain('<input type="checkbox" name="careful" value="guard">');
     const answersOnly = await plannerWithPlanCard({ parts: [check], required_actions: [] });
     expect(shownBody(answersOnly)).not.toContain('name="careful"');
-    expect(shownBody(answersOnly)).not.toContain("inf-plan-careful-prompt");
+    expect(shownBody(answersOnly)).not.toContain("miko-plan-careful-prompt");
   });
 });

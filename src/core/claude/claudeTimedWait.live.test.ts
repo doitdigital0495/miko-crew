@@ -162,7 +162,7 @@ describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () 
     const clientClock = new Ticker();
     // The client keeps its own scratch, which it never removes, in
     // /tmp/claude-<uid> unless CLAUDE_CODE_TMPDIR names a folder.
-    const clientTmp = scratchDir("infinitary-claude-timed-wait-live-tmp-");
+    const clientTmp = scratchDir("miko-crew-claude-timed-wait-live-tmp-");
     const factory = createClaudeSessionFactory({
       configDir,
       clock: clientClock,
@@ -426,7 +426,7 @@ function quietLookHarness(options: {
 }) {
   const configDir = defaultClaudeConfigDir();
   const clientClock = new Ticker();
-  const clientTmp = scratchDir("infinitary-claude-quiet-look-live-tmp-");
+  const clientTmp = scratchDir("miko-crew-claude-quiet-look-live-tmp-");
   const factory = createClaudeSessionFactory({
     configDir,
     clock: clientClock,
@@ -542,7 +542,7 @@ describe.runIf(QUIET_LOOK_LIVE)("the quiet look on a real Claude crewmate, on th
           id: runId,
           name: "Checks",
           headSha: head,
-          branch: "inf/release-change",
+          branch: "miko/release-change",
           attempt: 1,
           status: done ? "completed" : "in_progress",
           conclusion: done ? "success" : null,

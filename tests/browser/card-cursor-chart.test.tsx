@@ -24,7 +24,7 @@ const TITLE = "What the release note covers";
 /** The chart option the cursor's character sits in, and whether its box draws. */
 const underCursor = () =>
   inCardBody(TITLE, () => {
-    const el = document.querySelector<HTMLElement>("[data-inf-cursor]");
+    const el = document.querySelector<HTMLElement>("[data-miko-cursor]");
     if (!el) return null;
     const x = Number.parseFloat(el.style.left) + 2 - window.scrollX;
     const y = Number.parseFloat(el.style.top) + 2 - window.scrollY;
@@ -33,7 +33,7 @@ const underCursor = () =>
     el.style.visibility = "";
     return {
       mark:
-        under?.closest("[data-inf-tradeoff-pick]")?.getAttribute("data-inf-tradeoff-pick") ?? null,
+        under?.closest("[data-miko-tradeoff-pick]")?.getAttribute("data-miko-tradeoff-pick") ?? null,
       height: Number.parseFloat(el.style.height),
     };
   });
@@ -48,8 +48,8 @@ const checked = (name: string) =>
 test("on a tradeoff chart under Vim keys, }, Space, a digit and Enter pick the option under the cursor", async () => {
   const bridge = fakeBridge(await seededHome());
   const vim = { saved: presetKeymap("vim"), unreadable: false };
-  bridge.answer("inf:keyboard:keymap", keymapSnapshot(vim, 1));
-  bridge.answer("inf:keyboard:panels", (panels) =>
+  bridge.answer("miko:keyboard:keymap", keymapSnapshot(vim, 1));
+  bridge.answer("miko:keyboard:panels", (panels) =>
     keymapSnapshot(vim, 1, panels as PanelCommand[]),
   );
   await openSize();

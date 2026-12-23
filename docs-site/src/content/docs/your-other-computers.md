@@ -15,13 +15,13 @@ Open Settings with ⌘, (Ctrl+, on Linux and Windows).
 ## The computer where your first mate lives
 
 Pick a computer that stays on as much as possible.
-Your other computers and your phone need it awake, with Infinitary open.
+Your other computers and your phone need it awake, with Miko Crew open.
 
 While it sleeps or is out of reach:
 
 - Another computer shows the last it saw, and says "Changes are off".
   A message you type there is not sent, and your words stay in the message box until that computer is back.
-- Automation runs only while Infinitary is open there and the computer is awake.
+- Automation runs only while Miko Crew is open there and the computer is awake.
   A run missed meanwhile happens once when it returns.
 
 ## Add a computer
@@ -36,24 +36,24 @@ Remote Login must be on there; on Linux, its SSH server.
 Computers on the same network are listed under **On this network**, so you can pick one.
 You can also ask your first mate to add a computer, and it recommends the address.
 
-On a new Mac or x64 or ARM64 Linux computer, Infinitary's first launch shows the address to type: choose **Set up from your first mate's computer**.
+On a new Mac or x64 or ARM64 Linux computer, Miko Crew's first launch shows the address to type: choose **Set up from your first mate's computer**.
 It shows this computer's private network address first, such as Tailscale's, then its address on the local network, each with **Copy**.
 Once the computer where your first mate lives adds it, that window opens your first mate by itself, as long as nothing was set up in it yet.
-A window where you already signed in, added a project or talked to its first mate keeps its own first mate, and so does a window beside an Infinitary you started yourself from Terminal.
-If Infinitary was closed on that computer when it was added, it opens your first mate the next time it starts, whatever was set up in it.
+A window where you already signed in, added a project or talked to its first mate keeps its own first mate, and so does a window beside a Miko Crew you started yourself from Terminal.
+If Miko Crew was closed on that computer when it was added, it opens your first mate the next time it starts, whatever was set up in it.
 A Windows PC joins with **Paste its link** instead.
 
 Under the address, **Can't turn on Remote Login there?** offers two other ways.
 Each adds a computer that can do what the switches above them say (see [Add a computer that only takes work](#add-a-computer-that-only-takes-work)).
 
-**Paste a link into Infinitary there**, when you are at that computer, or it is a Windows PC.
-Copy the link, then open Infinitary on the other computer for the first time.
+**Paste a link into Miko Crew there**, when you are at that computer, or it is a Windows PC.
+Copy the link, then open Miko Crew on the other computer for the first time.
 Under **Your first mate is on another computer**, choose **Paste its link**, paste it and press **Continue**.
-Infinitary asks once whether to control your first mate from there; press **Control it from here**.
+Miko Crew asks once whether to control your first mate from there; press **Control it from here**.
 
 **Run a command there**, when you can type in Terminal there but Remote Login is off.
 Copy the command and run it once in Terminal on the other computer, as the user who should run its work.
-It gets Infinitary from this computer, so both need the same network.
+It gets Miko Crew from this computer, so both need the same network.
 
 When your first mate lives on a Windows PC, **+ A computer** offers only the link and the command.
 
@@ -62,7 +62,7 @@ You can also join from the other computer: on its first launch, choose **Join by
 
 ## Control your first mate from another computer
 
-Once a computer has joined, opening Infinitary there shows your first mate.
+Once a computer has joined, opening Miko Crew there shows your first mate.
 The top of the window shows that computer's name after a dot; rest on the dot, or reach it with Tab, to read "Controlling" and that name.
 Your cards, tasks and conversation stay on the computer where your first mate lives.
 
@@ -96,14 +96,14 @@ Leaving the one shown shows the one you showed before it.
 
 Every computer you add, your phone and the computer where your first mate lives can go by a name you choose.
 Open the menu on its row, the three dots, and choose **Rename**, or ask your first mate to rename it.
-Type the name and press Enter: every place in Infinitary then shows it, and its own name still selects it when you ask for it.
+Type the name and press Enter: every place in Miko Crew then shows it, and its own name still selects it when you ask for it.
 Leave the name empty to go back to its own name.
 A name another of your devices already shows is refused.
 
 ## Choose what a computer can do
 
 Each computer on your list has switches under **What it can do** on its row in Settings → Devices.
-**Can control your first mate**: Infinitary open there shows your first mate and its cards.
+**Can control your first mate**: Miko Crew open there shows your first mate and its cards.
 Turn it off, and that computer's windows are cut at once; it stays on your list and keeps running work.
 **Can take work**: new tasks can start there.
 Turn it off, and the tasks already there finish there, no new task starts there, and its projects run on the computer where your first mate lives.
@@ -148,18 +148,18 @@ Press **+ Running as another user** to make its command.
 
 Removing a computer that runs work brings its unmerged work back first.
 
-A joined Linux computer that runs Infinitary from a package can update by itself if it can run a copy without turning off the sandbox.
-Devices then says it runs a copy of Infinitary of its own.
+A joined Linux computer that runs Miko Crew from a package can update by itself if it can run a copy without turning off the sandbox.
+Devices then says it runs a copy of Miko Crew of its own.
 The package and the `infinitary` command stay at their installed version; removing the computer deletes the copy and leaves the package.
 A computer that cannot keep its own copy still needs a click and the account password to update the Ubuntu package.
 
-**Restart Infinitary** on a computer's row starts Infinitary there again, as quitting and opening it would, with nothing changed there.
+**Restart Miko Crew** on a computer's row starts Miko Crew there again, as quitting and opening it would, with nothing changed there.
 Its crew's work is saved first, for at most a minute, and **Restart later** lets the restart go while it saves.
-A computer you added by its address restarts over your SSH, which works even when Infinitary there is stuck.
+A computer you added by its address restarts over your SSH, which works even when Miko Crew there is stuck.
 Your first mate can restart one too when you ask.
 
 Your first mate knows which of your computers it reaches with your SSH key: those you added by their address.
-A computer where Infinitary had to let its own key in with a password is not among them.
+A computer where Miko Crew had to let its own key in with a password is not among them.
 On one of them, it uses Settings actions such as updating or restarting first.
 For a step no action covers, such as reading a log there, it starts a task on the computer where it lives, which does that one step over your SSH and leaves everything else there alone.
 
@@ -168,9 +168,9 @@ For a step no action covers, such as reading a log there, it starts a task on th
 Activity warns once when a disk is filling fast enough to run out within two hours or has less than 20 GiB free, even while the crew is idle.
 Your first mate contacts the crewmate whose task is writing the file, or asks you when the crew cannot handle it.
 A warning does not prevent new tasks from starting.
-If free space drops below 10 GiB on a Mac, Infinitary can pause one task program whose file keeps growing and would fill the disk within 30 minutes.
+If free space drops below 10 GiB on a Mac, Miko Crew can pause one task program whose file keeps growing and would fill the disk within 30 minutes.
 Activity and the task record tell you which program paused. Other tasks keep running, and a disk that is low but steady does not pause anything.
-The crewmate can end or continue the paused program. Infinitary never resumes it automatically.
+The crewmate can end or continue the paused program. Miko Crew never resumes it automatically.
 
 ## Move a task to another computer
 
@@ -194,7 +194,7 @@ With built-in Tailscale on there, it listens on Tailscale too, and this computer
 When none answers, the list names each address and why, and **Move now** stays off; if that computer's firewall may keep your devices out, the list shows the command that lets them in.
 If you know another address for that computer, such as a forwarded port, choose **Give another address**, enter it, and select **Check**.
 If the new computer answers there, your devices try that address first after the move.
-On a Mac where macOS has not let Infinitary use your local network, the list says so and names where to allow it: System Settings › Privacy & Security › Local Network.
+On a Mac where macOS has not let Miko Crew use your local network, the list says so and names where to allow it: System Settings › Privacy & Security › Local Network.
 Your other computers, windows and phones that are connected dial there too, each through its own built-in Tailscale when it is on, and the list names those that reached it; one that could not is named with each address it tried, as a warning, and **Move now** still goes, since you may reach your first mate another way after the move.
 Once it runs there, that computer can control and run your first mate.
 The computer it left keeps taking work, and keeps **Can control your first mate** and **Can run your first mate** on, unless you turned one of them off to start the move.
@@ -237,10 +237,10 @@ A computer that takes over then knows what was already done, and does not do it 
 While the computer that runs your first mate is out of reach, a computer that can run your first mate can take over: your first mate starts there from its copy.
 Nothing takes over by itself, and no timer decides: only your click does.
 
-Open Infinitary on a computer that can run your first mate, and open Settings → **Devices**.
+Open Miko Crew on a computer that can run your first mate, and open Settings → **Devices**.
 If that computer cannot control your first mate, **Take over** shows in the middle of its window instead.
 If its window shows another first mate instead, **Take over** shows on the row of the first mate it cannot control, in the menu at the top of the window and in Settings → **Devices**.
-Under **Controlling**, **Take over** says when this copy is from, and whether your first mate's computer said it was going to sleep or that Infinitary quit there.
+Under **Controlling**, **Take over** says when this copy is from, and whether your first mate's computer said it was going to sleep or that Miko Crew quit there.
 It lists each other copy too, marked **may be newer** when it may hold more changes.
 If a newer copy is in reach, this computer brings it in first.
 
@@ -268,7 +268,7 @@ Merges, pushes and uses of a secret wait until you choose, and the one you do no
 ## How computers find each other
 
 Settings → **Devices** shows **How other devices find this computer**: **On this network** and **On your private network**.
-**Over the internet** reads "Never. Infinitary does not open this computer to the internet."
+**Over the internet** reads "Never. Miko Crew does not open this computer to the internet."
 To control your first mate from somewhere else, put both computers on the same private network.
 
 ### Reach your first mate at another address
@@ -277,17 +277,17 @@ A computer can pass one of its ports on to another, as a Windows PC can for a Li
 Your first mate then answers at an address its own computer does not know.
 On a computer that controls it, while it is out of reach, open Settings → **Devices** and press **Reach … at another address** under its row.
 Type the address, or the address and port, and press **Try it**.
-Infinitary keeps the address only if your first mate answers there with its own key, and then connects there.
+Miko Crew keeps the address only if your first mate answers there with its own key, and then connects there.
 Your first mate then offers that address to your other devices after its own, under **Addresses your devices gave**, where **Remove** takes it off.
 
 ## Built-in Tailscale
 
-You can also join a computer running Infinitary directly to your Tailscale network without installing the separate Tailscale app on it. Open **Settings → Devices** and turn on **Tailscale**, then sign in on Tailscale’s page. From the computer where your first mate lives or any controlling computer, you can also turn built-in Tailscale on, sign it in, and sign it out on each connected computer’s own row in **Settings → Devices**.
+You can also join a computer running Miko Crew directly to your Tailscale network without installing the separate Tailscale app on it. Open **Settings → Devices** and turn on **Tailscale**, then sign in on Tailscale’s page. From the computer where your first mate lives or any controlling computer, you can also turn built-in Tailscale on, sign it in, and sign it out on each connected computer’s own row in **Settings → Devices**.
 On a computer that controls your first mate, this computer's own switch is on its own row in **Your devices**, titled **Tailscale on this computer**. It stays there while your first mate's computer is out of reach, on this computer's row alone.
 
-**Your devices** shows which of your devices are on Tailscale. Each line between two devices reads **No Tailscale** in orange when either end is off Tailscale, and the bar counts how many of your devices are on it. A computer that is off says on its row that, from another network, it cannot reach the computer where your first mate lives. A computer on the separate Tailscale app counts as on. An iPhone or iPad says whether it is on Tailscale, in Infinitary or through the Tailscale app, and one that is off says on its row to turn it on in Infinitary there, under **Settings → Devices**. A phone on an older Infinitary never warns of its own.
+**Your devices** shows which of your devices are on Tailscale. Each line between two devices reads **No Tailscale** in orange when either end is off Tailscale, and the bar counts how many of your devices are on it. A computer that is off says on its row that, from another network, it cannot reach the computer where your first mate lives. A computer on the separate Tailscale app counts as on. An iPhone or iPad says whether it is on Tailscale, in Miko Crew or through the Tailscale app, and one that is off says on its row to turn it on in Miko Crew there, under **Settings → Devices**. A phone on an older Miko Crew never warns of its own.
 
-While built-in Tailscale is on, this computer appears in your tailnet as `infinitary-<computer>`, new pairing links include its Tailscale address, and a controlling or work computer with built-in Tailscale turned on dials it directly through its own device when local addresses do not answer. Admission still requires Infinitary’s own pairing and pinned device keys; the Tailscale caller name is shown only for context.
+While built-in Tailscale is on, this computer appears in your tailnet as `infinitary-<computer>`, new pairing links include its Tailscale address, and a controlling or work computer with built-in Tailscale turned on dials it directly through its own device when local addresses do not answer. Admission still requires Miko Crew’s own pairing and pinned device keys; the Tailscale caller name is shown only for context.
 
 Tailscale sees only that this computer is online on your tailnet and relays encrypted WireGuard packets when direct peer-to-peer cannot connect; it never sees your tasks, messages, files, or keys, and Tailscale log upload is compiled out.
 

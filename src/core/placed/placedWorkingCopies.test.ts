@@ -88,7 +88,7 @@ placedWorldHooks({
 });
 
 /**
- * The home's one-time move into Infinitary's folder (docs/saved-data-compatibility.md,
+ * The home's one-time move into Miko Crew's folder (docs/saved-data-compatibility.md,
  * "The one-time move"), for a project's folder: with the home stopped, the
  * folder is copied to a new one, the older one staying as it was, and the
  * move's own rewrite re-points the home's records, including a task held on
@@ -98,7 +98,7 @@ async function moveProjectFolder(
   at: Awaited<ReturnType<typeof world>>,
   from: string,
 ): Promise<string> {
-  const to = join(scratchDir("infinitary-placed-moved-"), "home");
+  const to = join(scratchDir("miko-crew-placed-moved-"), "home");
   const { userData } = at.home().paths;
   await at.restartHome(() => {
     cpSync(from, to, { recursive: true, verbatimSymlinks: true });
@@ -382,7 +382,7 @@ describe("a task that runs on a computer that runs work", () => {
     await expect.poll(() => home.tasks.get("t-copy")?.activity).toBe("idle");
     expect(await git(work, ["rev-parse", "HEAD"])).toBe(project.main);
     // On the branch the home named from the task's title and code.
-    const branch = "inf/website-t-co";
+    const branch = "miko/website-t-co";
     expect(await git(work, ["symbolic-ref", "--short", "HEAD"])).toBe(branch);
     expect(home.tasks.get("t-copy")).toMatchObject({
       branch,
@@ -466,7 +466,7 @@ describe("a task that runs on a computer that runs work", () => {
   it("sends a replacement's starting work there as only the commits its working copy lacks, fetching main here first", async () => {
     const project = await gitProject();
     // A closed task's own work, kept here on a branch of its own.
-    await git(project.home, ["checkout", "--quiet", "-b", "inf/old-footer"]);
+    await git(project.home, ["checkout", "--quiet", "-b", "miko/old-footer"]);
     writeFileSync(join(project.home, "footer.html"), "<footer>blue</footer>\n");
     const tip = await commit(project.home, "feat: a blue footer");
     await git(project.home, ["checkout", "--quiet", "main"]);
@@ -506,7 +506,7 @@ describe("a task that runs on a computer that runs work", () => {
     const ask = home.devices.ask.bind(home.devices);
     const pieces: string[] = [];
     vi.spyOn(home.devices, "ask").mockImplementation(((deviceId, channel, args, options) => {
-      if (channel === "inf:session:source-file") pieces.push((args as [{ data: string }])[0].data);
+      if (channel === "miko:session:source-file") pieces.push((args as [{ data: string }])[0].data);
       return ask(deviceId, channel, args, options);
     }) as typeof home.devices.ask);
     const to = await home.placed.sourceRef(
@@ -514,7 +514,7 @@ describe("a task that runs on a computer that runs work", () => {
       "t-next",
       repo.id,
       "t-old",
-      "inf/old-footer",
+      "miko/old-footer",
     );
 
     expect(await git(work, ["rev-parse", to])).toBe(tip);
@@ -656,9 +656,9 @@ describe("a task that runs on a computer that runs work", () => {
     const branch = home.tasks.get("t-renamed")?.branch;
     writeFileSync(join(work, "units.ts"), "export const unit = 'mWh';\n");
     const head = await commit(work, "fix: keep the units");
-    await git(work, ["branch", "-m", "inf/keep-units"]);
+    await git(work, ["branch", "-m", "miko/keep-units"]);
     expect(await home.placed.checkedOut("t-renamed")).toEqual({
-      branch: "inf/keep-units",
+      branch: "miko/keep-units",
       head,
       dirty: false,
       renamedFrom: [branch],
@@ -885,7 +885,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(at.holds().workingCopies).not.toContain("t-move");
     // The conversation it left there is closed: what it asks after is not this Mac's to answer.
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:report", {
+      home.placed.answer(at.deviceId, "miko:work:report", {
         task: "t-move",
         callId: "call-stale",
         text: "Done there.",
@@ -1022,7 +1022,7 @@ describe("a task that runs on a computer that runs work", () => {
     );
     // The conversation it left there is closed: what it asks after is not this Mac's to answer.
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:report", {
+      home.placed.answer(at.deviceId, "miko:work:report", {
         task: "t-gone",
         callId: "call-stale",
         text: "Done there.",
@@ -1335,7 +1335,7 @@ describe("a task that runs on a computer that runs work", () => {
   });
 
   // INF-97: INF-40 started on the Mac mini before its home moved Firstmate
-  // 3000's folder into Infinitary's. A reviewed open_change read the branch
+  // 3000's folder into Miko Crew's. A reviewed open_change read the branch
   // in the older folder's copy of the project, which never received it:
   // "git -C .../firstmate-3000/fleet/infinitary rev-parse fm/task-68b12f57
   // ... unknown revision". The move now rewrites the task's record of this
@@ -1479,10 +1479,10 @@ describe("a task that runs on a computer that runs work", () => {
 
   // INF-45: read_workflow's description promises a short read and a run
   // watch for runId alone, and the release crewmate on the Mac mini was
-  // refused it ("Rejected inf:work:read-workflow: malformed request").
+  // refused it ("Rejected miko:work:read-workflow: malformed request").
   it("reads a run there by its number alone, watches it here, and wakes the crewmate there when it ends (INF-45)", async () => {
     const project = await gitProject();
-    // Infinitary's first alpha release run and two of its jobs, as GitHub
+    // Miko Crew's first alpha release run and two of its jobs, as GitHub
     // listed them while its checks still ran and once it passed.
     const runId = 38849548350;
     let finished = false;

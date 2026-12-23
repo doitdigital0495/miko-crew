@@ -32,12 +32,12 @@
 #              commit and the writer's summary go to OUT. Never commits or
 #              pushes.
 #
-# A rehearsal against a tap that does not exist yet - Infinitary's own,
+# A rehearsal against a tap that does not exist yet - Miko Crew's own,
 # before its first release - starts from an empty tap and says so.
 #
 # Environment: TAP_URL; WORK, a scratch directory; NAMES, whose tap it is:
 # infinitary (the default) or firstmate, for the old-cask switch, which
-# publishes Infinitary under Firstmate 3000's casks, tags and update files
+# publishes Miko Crew under Firstmate 3000's casks, tags and update files
 # (docs/alpha.md "The old-cask switch"). live and rehearsal:
 # CHANNEL, VERSION, ZIP_NAME, SHA256, SOURCE_COMMIT; DOWNLOAD_URL, the public
 # download that was fetched back and verified - the channel's target must

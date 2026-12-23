@@ -66,7 +66,7 @@ test.afterEach(async () => {
 });
 
 function githubProject(): string {
-  const root = scratchDir("infinitary-e2e-device-setup-");
+  const root = scratchDir("miko-crew-e2e-device-setup-");
   const website = join(root, "website");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--initial-branch=main", website]);
@@ -86,7 +86,7 @@ async function homeAndComputer() {
   apps.push(app);
   const { page } = app;
   const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-computer-");
+  const dataDir = scratchDir("miko-crew-e2e-computer-");
   const joined = await joinHome({
     text: invite.link,
     dataDir,

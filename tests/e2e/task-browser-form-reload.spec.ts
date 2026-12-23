@@ -52,7 +52,7 @@ test("POST popups refuse reload for both drivers while GET documents still reloa
   browserName,
 }, info) => {
   void browserName;
-  const dir = scratchDir("infinitary-form-reload-");
+  const dir = scratchDir("miko-crew-form-reload-");
   const require = createRequire(import.meta.url);
   const { build } = createRequire(require.resolve("vite"))("esbuild") as {
     build: (options: unknown) => Promise<unknown>;

@@ -473,7 +473,7 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
 
   async function arrange() {
     const { github, forge } = await forgeOver({ [STORY_BRANCH]: HEAD });
-    const root = scratchDir("infinitary-github-story-title-");
+    const root = scratchDir("miko-crew-github-story-title-");
     const media = join(root, "cards");
     const worktree = join(root, "work");
     mkdirSync(media);

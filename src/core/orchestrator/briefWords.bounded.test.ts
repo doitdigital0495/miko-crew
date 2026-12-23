@@ -62,7 +62,7 @@ async function readerBrief(kind: Kind, filer: AppToolWordsMode, on: boolean): Pr
   seedProject(h.db, {
     id: "meterlab",
     name: "Meterlab",
-    path: scratchDir("inf-brief-words-"),
+    path: scratchDir("miko-brief-words-"),
     origin: "https://github.com/octo/meterlab.git",
     delivery: "queue-pr",
   });

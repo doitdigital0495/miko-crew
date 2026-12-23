@@ -29,8 +29,8 @@ const OPEN = "beef0002";
 const MACHINE = {
   id: "s1",
   label: "scratch macOS machine",
-  command: "tart stop inf-scratch && tart delete inf-scratch",
-  cwd: "/tmp/inf-scratch",
+  command: "tart stop miko-scratch && tart delete miko-scratch",
+  cwd: "/tmp/miko-scratch",
   at: 1_793_750_000_000,
 };
 const SIMULATOR = {
@@ -68,7 +68,7 @@ function closeOf(tasksDir: string): void {
 
 describe("what a close keeps", () => {
   it("keeps each unfinished stop's command and each survivor's start time, readable only by the user", () => {
-    const tasksDir = scratchDir("infinitary-left-");
+    const tasksDir = scratchDir("miko-crew-left-");
     closeOf(tasksDir);
     const file = join(tasksDir, FINISHED, KEPT_LEFTOVERS_FILE);
     expect(statSync(file).mode & 0o777).toBe(0o600);
@@ -82,7 +82,7 @@ describe("what a close keeps", () => {
   });
 
   it("writes nothing when every stop ran and every program ended", () => {
-    const folder = join(scratchDir("infinitary-left-"), FINISHED);
+    const folder = join(scratchDir("miko-crew-left-"), FINISHED);
     keepLeftovers(
       folder,
       [{ stop: DISK, outcome: { label: DISK.label, outcome: "ran" } }],
@@ -125,7 +125,7 @@ describe("what a computer lists", () => {
     });
 
   it("names finished tasks' kept stops without commands, live survivors and runs in the line", async () => {
-    const tasksDir = scratchDir("infinitary-left-");
+    const tasksDir = scratchDir("miko-crew-left-");
     closeOf(tasksDir);
     // An open task's kept file is its own crewmate's business.
     keepLeftovers(
@@ -150,7 +150,7 @@ describe("what a computer lists", () => {
     // INF-3592's review, the captain's choice "A plain line saying the step
     // deletes something, and what, without showing the command": the look
     // reads the command to say so.
-    const tasksDir = scratchDir("infinitary-left-");
+    const tasksDir = scratchDir("miko-crew-left-");
     closeOf(tasksDir);
     const computer = here(tasksDir, []);
     expect((await computer.list({ commands: true })).stops).toEqual([
@@ -163,7 +163,7 @@ describe("what a computer lists", () => {
   it("leaves out a task while its close still cleans up, and acts on nothing of it", async () => {
     // INF-3592's review, the captain's choice "Only after its close has
     // finished its own cleanup".
-    const tasksDir = scratchDir("infinitary-left-");
+    const tasksDir = scratchDir("miko-crew-left-");
     closeOf(tasksDir);
     const ran: string[] = [];
     const computer = here(tasksDir, [row(4242, STARTED)], ran);
@@ -182,7 +182,7 @@ describe("what a computer lists", () => {
   it("drops a kept stop whose target is gone without running it", async () => {
     // INF-3592's review, the captain's choice "Add a drop command, and drop a
     // step on its own once its target is gone".
-    const tasksDir = scratchDir("infinitary-left-");
+    const tasksDir = scratchDir("miko-crew-left-");
     closeOf(tasksDir);
     const ran: string[] = [];
     const computer = here(tasksDir, [], ran);
@@ -193,7 +193,7 @@ describe("what a computer lists", () => {
   });
 
   it("leaves out a survivor whose number now belongs to another program, or that ended", async () => {
-    const tasksDir = scratchDir("infinitary-left-");
+    const tasksDir = scratchDir("miko-crew-left-");
     closeOf(tasksDir);
     expect((await here(tasksDir, [row(4242, "Wed Nov  4 08:00:00 2026")]).list()).programs).toEqual(
       [],
@@ -204,7 +204,7 @@ describe("what a computer lists", () => {
   });
 
   it("runs a kept stop again: one that runs leaves the record, one that fails keeps its new outcome", async () => {
-    const tasksDir = scratchDir("infinitary-left-");
+    const tasksDir = scratchDir("miko-crew-left-");
     closeOf(tasksDir);
     const ran: string[] = [];
     const computer = here(tasksDir, [], ran);
@@ -227,7 +227,7 @@ describe("what a computer lists", () => {
   it("reads only the tasks that kept something, and forgets one whose folder retention removed", async () => {
     // The independent review found the list walked every task folder the
     // computer ever held; it reads the index of tasks that kept something.
-    const tasksDir = scratchDir("infinitary-left-");
+    const tasksDir = scratchDir("miko-crew-left-");
     closeOf(tasksDir);
     expect(readdirSync(join(tasksDir, KEPT_INDEX_DIR))).toEqual([FINISHED]);
     rmSync(join(tasksDir, FINISHED), { recursive: true });
@@ -239,7 +239,7 @@ describe("what a computer lists", () => {
   });
 
   it("refuses to act for a task that is not finished here", async () => {
-    const tasksDir = scratchDir("infinitary-left-");
+    const tasksDir = scratchDir("miko-crew-left-");
     keepLeftovers(
       join(tasksDir, OPEN),
       [{ stop: DISK, outcome: { label: DISK.label, outcome: "failed" } }],

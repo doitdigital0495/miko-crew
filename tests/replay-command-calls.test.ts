@@ -69,7 +69,7 @@ function shellQuote(arg: string): string {
 }
 
 function buildRecording(mode: "tools" | "commands"): string {
-  const root = scratchDir(`infinitary-replay-${mode}-`);
+  const root = scratchDir(`miko-crew-replay-${mode}-`);
   const taskId = "cmd12345";
   const draftCardId = `card-${taskId}-draft-check`;
   const mainCardId = `card-${taskId}-choose-mode`;

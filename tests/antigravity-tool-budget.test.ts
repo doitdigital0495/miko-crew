@@ -138,7 +138,7 @@ describe("Antigravity's tool budget", () => {
     ).toBe("emit_card");
     expect(
       agyNotEnabled(
-        "tool mcp_infinitary_emit_card is not enabled for server infinitary",
+        "tool mcp_mikocrew_emit_card is not enabled for server infinitary",
         own,
         "infinitary",
       ),

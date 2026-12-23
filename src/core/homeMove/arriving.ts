@@ -151,7 +151,7 @@ export type IncomingHomeMoveOptions = {
   reach: { answer: (signal?: AbortSignal) => Promise<HomeReachAnswer>; close: () => void };
   /**
    * This computer's side of your devices' check of another computer a first
-   * mate moves to (`inf:home:dial`, `answerDial`); absent where it cannot dial.
+   * mate moves to (`miko:home:dial`, `answerDial`); absent where it cannot dial.
    */
   dial?: (ask: HomeDialAsk, signal?: AbortSignal) => Promise<HomeDialAnswer>;
   /** Reads a disk's free space; `statfsFree` unless a test stands in a disk of known room. */
@@ -204,7 +204,7 @@ function keepsSecrets(homeData: string): boolean {
   }
 }
 
-/** As `inf:home:arrive` answers: an arrival is only kept once its first mate started. */
+/** As `miko:home:arrive` answers: an arrival is only kept once its first mate started. */
 type Arrived = { addresses: string[]; started: true };
 
 /**
@@ -219,7 +219,7 @@ type Arrived = { addresses: string[]; started: true };
 export class IncomingHomeMove {
   /** Each arrive running now, by move: asked again, it answers the same one. */
   private readonly arriving = new Map<string, Promise<Arrived>>();
-  /** Where each running arrive stands, by move, as `inf:home:arrive-steps` answers it. */
+  /** Where each running arrive stands, by move, as `miko:home:arrive-steps` answers it. */
   private readonly steps = new Map<string, HomeArriveStep>();
   /** Each move's abandon while it runs, so a re-ask or an arrive never settles it twice. */
   private readonly abandoning = new Map<string, Promise<{ dropped: boolean }>>();
@@ -287,7 +287,7 @@ export class IncomingHomeMove {
   }
 
   /**
-   * Which local servers' programs are not here (`inf:home:programs`), each
+   * Which local servers' programs are not here (`miko:home:programs`), each
    * found as the first mate here would start it: from the home folder, on
    * the search path its command sets or this computer's own.
    */
@@ -722,7 +722,7 @@ export class IncomingHomeMove {
   }
 
   /**
-   * Which of these files this move lacks (`inf:home:holds`): one it kept
+   * Which of these files this move lacks (`miko:home:holds`): one it kept
    * whole already is not lacking, nor one an earlier unfinished move left
    * with the same path, size and SHA-256, which is renamed into this move's
    * files. Any other copy an earlier move left of that path is removed, so
@@ -872,7 +872,7 @@ export class IncomingHomeMove {
   }
 
   /**
-   * Bytes of the record crossing (`inf:home:pack`): whole small files, each
+   * Bytes of the record crossing (`miko:home:pack`): whole small files, each
    * checked against its size and SHA-256 before any of them is written, or
    * one piece of a larger file, checked whole once its last piece is in.
    * Each file kept whole is noted with the hash it was checked against.

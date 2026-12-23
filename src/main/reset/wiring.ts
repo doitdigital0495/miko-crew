@@ -14,8 +14,8 @@ import { clearStartAttempts } from "./startAttempts";
 import { resetWithoutFirstMate } from "./withoutFirstMate";
 
 /**
- * Every place a window start reaches Reset Infinitary (docs/reset.md, "Where
- * a reset can start"), sharing one folder and one restart: Infinitary could
+ * Every place a window start reaches Reset Miko Crew (docs/reset.md, "Where
+ * a reset can start"), sharing one folder and one restart: Miko Crew could
  * not start, the screens shown when the folder cannot open, the window's own
  * row, and a computer that controls this one. A run with no window resets
  * as a window does, then ends for good instead of starting again
@@ -28,7 +28,7 @@ export function resetsFor(input: {
   work: WorkContext;
   /** A run on a test's or another chosen isolated folder. */
   isolated: boolean;
-  /** A window start on this app's own folder, which counts toward Infinitary could not start. */
+  /** A window start on this app's own folder, which counts toward Miko Crew could not start. */
   countsStarts: boolean;
   /** Starts the app again with these arguments once it quits. */
   relaunch: (args: string[]) => void;
@@ -55,7 +55,7 @@ export function resetsFor(input: {
   let here: ((ask?: ResetAsk) => Promise<ResetAnswer>) | undefined;
   const watch = resetWatch(input.dataDir);
   return {
-    /** Shows Infinitary could not start instead of this start, answering true (./couldNotStart.ts). */
+    /** Shows Miko Crew could not start instead of this start, answering true (./couldNotStart.ts). */
     couldNotStart: (hidden: boolean, window: () => Buffer | undefined): boolean =>
       input.countsStarts &&
       couldNotStartYet({
@@ -97,7 +97,7 @@ export function resetsFor(input: {
      */
     forController: async (): Promise<void> => {
       const reset = here;
-      if (!reset) throw new Error("Infinitary is still starting.");
+      if (!reset) throw new Error("Miko Crew is still starting.");
       setImmediate(() => {
         reset({ kind: "for-controller" }).catch((error: unknown) =>
           console.warn(`[reset] the reset another computer asked failed: ${String(error)}`),

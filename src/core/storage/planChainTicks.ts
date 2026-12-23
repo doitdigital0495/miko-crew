@@ -202,7 +202,7 @@ function carefulList(body: string, ids: Set<string>, gating: Set<string>): strin
   for (const [tag] of body.matchAll(INPUT)) {
     const name = attribute(tag, "name");
     if (attribute(tag, "type")?.toLowerCase() !== "checkbox" || !name) continue;
-    if (/\sdata-inf-write-in\b/i.test(tag)) continue;
+    if (/\sdata-miko-write-in\b/i.test(tag)) continue;
     groups.set(name, [...(groups.get(name) ?? []), attribute(tag, "value") ?? "on"]);
   }
   return [...groups].find(

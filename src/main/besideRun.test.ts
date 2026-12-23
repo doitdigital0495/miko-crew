@@ -140,7 +140,7 @@ describe("what a window says once its command stops", () => {
 
   // Start it here answers one end: no later launch waits under the notice for it again.
   it("remembers the end a person answered with Start it here, and waits for the next one", () => {
-    const dataDir = scratchDir("infinitary-started-here-");
+    const dataDir = scratchDir("miko-crew-started-here-");
     const killed: Records = {
       running: false,
       lastStop: { ...JOINED, stoppedAt: null, reason: "unrecorded", exitCode: null, lines: [] },

@@ -1,7 +1,7 @@
 import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fetch";
 
 /**
- * The mediated fetch seam (D6): the core answer to a frame's `inf.fetch`.
+ * The mediated fetch seam (D6): the core answer to a frame's `miko.fetch`.
  * It refuses every call and sends nothing. Per-plugin hosts and keys are
  * retired (the captain's principle, 2026-11-02, "Integrations reach every
  * surface the same way"): a panel reaches a service outside the captain's

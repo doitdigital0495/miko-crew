@@ -36,7 +36,7 @@ export type Loopback = {
 
 /** The browser's page after the sign-in; its words name the place, which may hold markup, so they are escaped. */
 function page(words: string): string {
-  return `<!doctype html><meta charset="utf-8"><title>Infinitary</title><body style="font:15px system-ui;margin:3em">${escapeHtml(words)}</body>`;
+  return `<!doctype html><meta charset="utf-8"><title>Miko Crew</title><body style="font:15px system-ui;margin:3em">${escapeHtml(words)}</body>`;
 }
 
 /**
@@ -61,7 +61,7 @@ export async function listenOnLoopback(options: {
    * `127.0.0.1`, for providers whose registered redirect URI is `http://localhost`.
    */
   localhost?: boolean;
-  /** Show a neutral return-to-Infinitary page when post-callback checks can still refuse the sign-in. */
+  /** Show a neutral return-to-Miko Crew page when post-callback checks can still refuse the sign-in. */
   neutralReturn?: boolean;
 }): Promise<Loopback> {
   const servers = [createServer()];

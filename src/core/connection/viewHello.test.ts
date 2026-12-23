@@ -39,17 +39,17 @@ describe("a device list sent to a view that may not know android", () => {
   it("says ios for an android phone to a view that does not list android-system", () => {
     const unread = unreadLook(older);
     expect(unread).toContain("androidSystem");
-    expect(lookFor("inf:devices", [pixel, mac], unread)).toEqual([
+    expect(lookFor("miko:devices", [pixel, mac], unread)).toEqual([
       { ...pixel, system: "ios" },
       mac,
     ]);
-    expect(lookFor("inf:devices:push", pixel, unread)).toEqual({ ...pixel, system: "ios" });
+    expect(lookFor("miko:devices:push", pixel, unread)).toEqual({ ...pixel, system: "ios" });
   });
 
   it("leaves android as it is for a view that lists android-system", () => {
     const unread = unreadLook(newer);
     expect(unread).not.toContain("androidSystem");
-    expect(lookFor("inf:devices", [pixel, mac], unread)).toEqual([pixel, mac]);
+    expect(lookFor("miko:devices", [pixel, mac], unread)).toEqual([pixel, mac]);
   });
 });
 
@@ -65,15 +65,15 @@ describe("a look sent to a view that may not know sizes below 100", () => {
   it("sends an older view 100 for a size below 100, and a newer view the size", () => {
     for (const [size, heard] of Object.entries(HEARD_BY_OLDER).map(([a, b]) => [Number(a), b])) {
       const look = { theme: "dark", size, sideBySideViews: false };
-      expect(lookFor("inf:settings:appearance:get", look, unreadLook(older)), `${size}`).toEqual({
+      expect(lookFor("miko:settings:appearance:get", look, unreadLook(older)), `${size}`).toEqual({
         ...look,
         size: heard,
       });
       expect(
-        lookFor("inf:shell:preferences", { appearance: look, layout: {} }, unreadLook(older)),
+        lookFor("miko:shell:preferences", { appearance: look, layout: {} }, unreadLook(older)),
         `${size} pushed`,
       ).toEqual({ appearance: { ...look, size: heard }, layout: {} });
-      expect(lookFor("inf:settings:appearance:get", look, unreadLook(newer)), `${size}`).toEqual(
+      expect(lookFor("miko:settings:appearance:get", look, unreadLook(newer)), `${size}`).toEqual(
         look,
       );
     }
@@ -91,7 +91,7 @@ it("answers and pushes an android phone as ios to a connected view that does not
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:list") return [pixel];
+      if (channel === "miko:devices:list") return [pixel];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -101,14 +101,14 @@ it("answers and pushes an android phone as ios to a connected view that does not
   const olderList = z.array(
     deviceViewSchema.extend({ system: z.enum(["macos", "linux", "windows", "ios"]).optional() }),
   );
-  expect(olderList.parse(await older.invoke("inf:devices:list", []))).toEqual([
+  expect(olderList.parse(await older.invoke("miko:devices:list", []))).toEqual([
     { ...pixel, system: "ios" },
   ]);
-  expect(await current.invoke("inf:devices:list", [])).toEqual([pixel]);
-  at.events.emit("inf:devices", [pixel]);
-  const pushed = await older.push((push) => push.channel === "inf:devices");
+  expect(await current.invoke("miko:devices:list", [])).toEqual([pixel]);
+  at.events.emit("miko:devices", [pixel]);
+  const pushed = await older.push((push) => push.channel === "miko:devices");
   expect(olderList.parse(pushed.payload)).toEqual([{ ...pixel, system: "ios" }]);
-  expect((await current.push((push) => push.channel === "inf:devices")).payload).toEqual([pixel]);
+  expect((await current.push((push) => push.channel === "miko:devices")).payload).toEqual([pixel]);
   await older.close();
   await current.close();
 });
@@ -129,8 +129,8 @@ describe("a device list sent to a view that may not know a work service's join",
 
   it("leaves joinFailed out for a view that does not list work-joins-home, and keeps it for one that does", () => {
     const { joinFailed: _, ...without } = service;
-    expect(lookFor("inf:devices", [service], unreadLook(older))).toEqual([without]);
-    expect(lookFor("inf:devices:push", service, unreadLook(older))).toEqual(without);
-    expect(lookFor("inf:devices", [service], unreadLook(newer))).toEqual([service]);
+    expect(lookFor("miko:devices", [service], unreadLook(older))).toEqual([without]);
+    expect(lookFor("miko:devices:push", service, unreadLook(older))).toEqual(without);
+    expect(lookFor("miko:devices", [service], unreadLook(newer))).toEqual([service]);
   });
 });

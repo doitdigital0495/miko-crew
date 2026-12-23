@@ -53,14 +53,14 @@ async function runRelease(failure = "", overrides: Partial<Record<string, string
     JSON.stringify({ ...releaseSource, repository }),
   );
   copyFileSync("ios/ExportOptions.plist", join(root, "ios/ExportOptions.plist"));
-  copyFileSync("ios/Infinitary/Info.plist", join(root, "ios/Info.plist"));
+  copyFileSync("ios/MikoCrew/Info.plist", join(root, "ios/Info.plist"));
   // The app's own build settings, which Xcode reads where the release command passes none.
   copyFileSync(
-    "ios/Infinitary/Infinitary.xcodeproj/project.pbxproj",
+    "ios/MikoCrew/MikoCrew.xcodeproj/project.pbxproj",
     join(root, "ios/project.pbxproj"),
   );
-  copyFileSync("ios/Infinitary/NotificationsInfo.plist", join(root, "ios/NotificationsInfo.plist"));
-  copyFileSync("ios/Infinitary/WidgetInfo.plist", join(root, "ios/WidgetInfo.plist"));
+  copyFileSync("ios/MikoCrew/NotificationsInfo.plist", join(root, "ios/NotificationsInfo.plist"));
+  copyFileSync("ios/MikoCrew/WidgetInfo.plist", join(root, "ios/WidgetInfo.plist"));
   // INF-227 F4: these scratch files model the uploader's earlier search locations.
   const staleKey = "A stale key fixture that this release must neither use nor remove";
   const otherKeyFiles = [
@@ -83,7 +83,7 @@ const setting = name => args.find(arg => arg.startsWith(name + '='))?.slice(name
   fs.readFileSync('ios/project.pbxproj', 'utf8').match(new RegExp(name + ' = ([^;]+);'))?.[1];
 // Outside issue #1308: the archive's load commands are the Release iPhone build's own, read with otool -l.
 if (tool === 'otool') {
-  const part = {Infinitary: 'app', InfinitaryWidget: 'widget', InfinitaryNotifications: 'notifications'}[path.basename(args.at(-1))];
+  const part = {Miko Crew: 'app', MikoCrewWidget: 'widget', MikoCrewNotifications: 'notifications'}[path.basename(args.at(-1))];
   process.stdout.write(fs.readFileSync(path.join(${JSON.stringify(resolve("tests/fixtures/phone-bundle-loads"))}, 'fixed-' + part + '.txt'), 'utf8'));
   process.exit(0);
 }
@@ -105,15 +105,15 @@ if (tool === 'security' || tool === 'codesign') process.exit(97);
 if (tool === 'xcodebuild' && args[0] === '-version') { console.log('Xcode 26.4'); process.exit(0); }
 if (args[0] === 'archive') {
   if (fail === 'archive') process.exit(7);
-  if (process.env.PHONE_TEST_SIGNER) console.log('/usr/bin/codesign --force --sign ' + process.env.PHONE_TEST_SIGNER + ' /archive/Infinitary.app');
+  if (process.env.PHONE_TEST_SIGNER) console.log('/usr/bin/codesign --force --sign ' + process.env.PHONE_TEST_SIGNER + ' /archive/MikoCrew.app');
   // The project's actual metadata is the fixture. Only compiler-added fields
   // and supplied build settings are filled in, so an omitted iPad key fails too.
   let info = fs.readFileSync('ios/Info.plist', 'utf8');
   for (const name of ['PRODUCT_BUNDLE_IDENTIFIER', 'MARKETING_VERSION', 'CURRENT_PROJECT_VERSION']) {
     info = info.replaceAll('$(' + name + ')', setting(name));
   }
-  info = info.replaceAll('$(PRODUCT_NAME)', 'Infinitary').replaceAll('$(EXECUTABLE_NAME)', 'Infinitary');
-  if (fail === 'identity') info = info.replace('<key>CFBundleDisplayName</key><string>Infinitary</string>', '<key>CFBundleDisplayName</key><string>Wrong name</string>');
+  info = info.replaceAll('$(PRODUCT_NAME)', 'Miko Crew').replaceAll('$(EXECUTABLE_NAME)', 'Miko Crew');
+  if (fail === 'identity') info = info.replace('<key>CFBundleDisplayName</key><string>Miko Crew</string>', '<key>CFBundleDisplayName</key><string>Wrong name</string>');
   if (fail === 'ipad-missing') {
     const start = info.indexOf('<key>UISupportedInterfaceOrientations~ipad</key>');
     if (start >= 0) info = info.slice(0, start) + info.slice(info.indexOf('</array>', start) + '</array>'.length);
@@ -124,12 +124,12 @@ if (args[0] === 'archive') {
   const folder = path.join(get('-archivePath'), 'Products/Applications/Infinitary.app');
   fs.mkdirSync(path.join(folder, 'Frameworks'), {recursive: true});
   fs.writeFileSync(path.join(folder, 'Info.plist'), info);
-  fs.writeFileSync(path.join(folder, 'Infinitary'), 'stand-in executable');
+  fs.writeFileSync(path.join(folder, 'Miko Crew'), 'stand-in executable');
   // The Swift library copy Xcode puts in the bundle, which the app and its widget require through their runpaths.
   if (fail !== 'unbundled-library') fs.writeFileSync(path.join(folder, 'Frameworks/libswiftCompatibilitySpan.dylib'), 'stand-in library');
   // Each embedded part, from its own metadata and its target's own identifier in the project.
   const project = fs.readFileSync('ios/project.pbxproj', 'utf8');
-  for (const [plist, appex, failure] of [['NotificationsInfo.plist', 'InfinitaryNotifications', 'part-version'], ['WidgetInfo.plist', 'InfinitaryWidget', 'widget-version']]) {
+  for (const [plist, appex, failure] of [['NotificationsInfo.plist', 'MikoCrewNotifications', 'part-version'], ['WidgetInfo.plist', 'MikoCrewWidget', 'widget-version']]) {
     const partSettings = project.split('\\n').find(line => line.includes('INFOPLIST_FILE = ' + plist + ';'));
     let part = fs.readFileSync('ios/' + plist, 'utf8')
       .replaceAll('$(PRODUCT_BUNDLE_IDENTIFIER)', partSettings.match(/PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/)[1]);
@@ -142,7 +142,7 @@ if (args[0] === 'archive') {
 } else if (args[0] === '-exportArchive') {
   if (fail === 'export') process.exit(8);
   const target = get('-exportPath'); fs.mkdirSync(target);
-  if (fail !== 'no-ipa') fs.writeFileSync(path.join(target, 'Infinitary.ipa'), 'stand-in exported archive');
+  if (fail !== 'no-ipa') fs.writeFileSync(path.join(target, 'MikoCrew.ipa'), 'stand-in exported archive');
   if (fail === 'two-ipas') fs.writeFileSync(path.join(target, 'Other.ipa'), 'another archive');
 } else if (tool === 'xcrun' && args[0] === 'altool') {
   if (!entry.usesPreparedKey || !fs.existsSync(get('--file'))) process.exit(91);
@@ -299,7 +299,7 @@ describe("the TestFlight release command", () => {
       version: "0.1.0",
       build_number: "42.1",
       upload: "accepted",
-      app: "Infinitary",
+      app: "Miko Crew",
     });
     const archiveCall = result.trace.find(
       (entry) => entry.tool === "xcodebuild" && entry.args[0] === "archive",
@@ -398,7 +398,7 @@ describe("the TestFlight release command", () => {
     ]);
     expect(result.receipt).toBeUndefined();
     expect(result.output).toContain(
-      "PlugIns/InfinitaryWidget.appex/InfinitaryWidget requires @rpath/libswiftCompatibilitySpan.dylib, but its runpaths " +
+      "PlugIns/MikoCrewWidget.appex/MikoCrewWidget requires @rpath/libswiftCompatibilitySpan.dylib, but its runpaths " +
         "(/usr/lib/swift, @executable_path/Frameworks, @executable_path/../../Frameworks) reach no file in the bundle",
     );
   });

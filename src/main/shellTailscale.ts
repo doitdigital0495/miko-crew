@@ -72,12 +72,12 @@ export class ShellTailscale {
   }
 
   startView(
-    broadcast: (channel: "inf:devices:local-tailscale", payload: TailscaleStatus) => void,
+    broadcast: (channel: "miko:devices:local-tailscale", payload: TailscaleStatus) => void,
   ): void {
     const dialer = this.source.dialTailscale;
     if (!dialer) return;
     this.unsub?.();
-    this.unsub = dialer.subscribe((status) => broadcast("inf:devices:local-tailscale", status));
+    this.unsub = dialer.subscribe((status) => broadcast("miko:devices:local-tailscale", status));
     void dialer.startIfEnabled().catch(() => {});
   }
 

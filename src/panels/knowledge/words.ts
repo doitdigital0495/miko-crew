@@ -6,7 +6,7 @@ import type {
   PanelKnowledgeOrigin,
   PanelKnowledgeSource,
   PanelKnowledgeStanding,
-} from "@infinitary/contracts";
+} from "@mikocrew/contracts";
 import * as m from "./messages.generated";
 
 /**

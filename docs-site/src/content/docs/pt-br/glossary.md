@@ -139,10 +139,10 @@ source:
   "#working-copy":
     "bea8f1f732cf43c1"
 title: Glossário
-description: As palavras que o Infinitary usa com um sentido próprio, cada uma em uma ou duas frases, com um link para a página que a explica.
+description: As palavras que o Miko Crew usa com um sentido próprio, cada uma em uma ou duas frases, com um link para a página que a explica.
 ---
 
-Estas são as palavras que o Infinitary usa com um sentido próprio, na ordem alfabética dos nomes em inglês.
+Estas são as palavras que o Miko Crew usa com um sentido próprio, na ordem alfabética dos nomes em inglês.
 Cada uma tem um link para a página que a explica por completo.
 
 ## A {#a}
@@ -205,7 +205,7 @@ Veja [Sua primeira tarefa](/pt-br/your-first-task/#5-merge-it).
 
 ### Busca de comandos {#command-search}
 
-Uma caixa de busca que encontra qualquer comando no Infinitary e mostra as teclas dele.
+Uma caixa de busca que encontra qualquer comando no Miko Crew e mostra as teclas dele.
 Pressione ⌘K no Mac, ou Ctrl+K no Linux e no Windows.
 Veja [Teclado](/pt-br/keyboard/#command-search).
 
@@ -218,12 +218,12 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/#a-computer-that-run
 ### Computador onde o seu imediato vive {#computer-where-your-first-mate-lives}
 
 O único computador que guarda o seu imediato, com as tarefas, os cartões e a conversa dele.
-Seus outros computadores e seu celular alcançam o seu imediato ali, então esse computador precisa ficar acordado com o Infinitary aberto.
+Seus outros computadores e seu celular alcançam o seu imediato ali, então esse computador precisa ficar acordado com o Miko Crew aberto.
 Veja [Seus outros computadores](/pt-br/your-other-computers/#the-computer-where-your-first-mate-lives).
 
 ### Controlando {#controlling}
 
-O que outro computador que você adicionou faz enquanto o Infinitary está aberto nele: mostra o seu imediato a partir do computador onde ele vive.
+O que outro computador que você adicionou faz enquanto o Miko Crew está aberto nele: mostra o seu imediato a partir do computador onde ele vive.
 O topo da janela dele mostra o nome desse computador depois de um ponto; deixe o ponteiro sobre o ponto, ou chegue até ele com Tab, para ler “Controlando” e esse nome.
 Veja [Seus outros computadores](/pt-br/your-other-computers/#control-your-first-mate-from-another-computer).
 
@@ -262,7 +262,7 @@ Veja [O que sai do seu computador](/pt-br/what-leaves-your-computer/#diagnostics
 
 ### Imediato {#first-mate}
 
-Com quem você fala no Infinitary, desenhado no meio da janela.
+Com quem você fala no Miko Crew, desenhado no meio da janela.
 Ele responde a você, transforma o trabalho em tarefas, põe um tripulante em cada uma e traz cartões para você, e nunca edita seus arquivos ele mesmo.
 Veja [O imediato](/pt-br/the-first-mate/).
 
@@ -326,7 +326,7 @@ Veja [Cartões e decisões](/pt-br/cards-and-decisions/#notes-and-decisions).
 
 ### Fora de alcance {#out-of-reach}
 
-Diz-se de um computador ou celular que o Infinitary não consegue alcançar agora, como um em repouso, um com o Infinitary fechado ou um em outra rede.
+Diz-se de um computador ou celular que o Miko Crew não consegue alcançar agora, como um em repouso, um com o Miko Crew fechado ou um em outra rede.
 O trabalho que precisa dele espera até ele voltar.
 Veja [Solução de problemas](/pt-br/troubleshooting/#another-computer-is-out-of-reach).
 
@@ -410,7 +410,7 @@ Veja [Manuais](/pt-br/runbooks/).
 ### Segredo {#secret}
 
 Uma senha ou chave que a sua tripulação usa pelo nome, só depois que você permite esse uso.
-O Infinitary nunca mais mostra o valor, e nem o seu imediato nem a sua tripulação o recebem.
+O Miko Crew nunca mais mostra o valor, e nem o seu imediato nem a sua tripulação o recebem.
 Veja [Segredos](/pt-br/secrets/).
 
 ### Sites com login {#signed-in-sites}

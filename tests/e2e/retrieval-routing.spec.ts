@@ -34,7 +34,7 @@ import { runFromSearch } from "./windowKeys";
 test("a bounded explanation requests low, reads its source and stays an answer after restart", async () => {
   // The isolated account's real catalog entry is explicitly assigned low for this journey.
   const lookupModel = starterFor("xai", "medium");
-  const userDataDir = scratchDir("infinitary-retrieval-");
+  const userDataDir = scratchDir("miko-crew-retrieval-");
   const { repoDir } = seedRepo(userDataDir);
   writeFileSync(join(repoDir, "release-info.json"), `${RETRIEVAL_SOURCE}\n`);
   const git = (...args: string[]) =>

@@ -30,7 +30,7 @@ const credentialJson = (accessToken: string, expiresAt?: number) =>
   JSON.stringify({ claudeAiOauth: { accessToken, ...(expiresAt ? { expiresAt } : {}) } });
 
 function storeDir(): string {
-  const dir = scratchDir("infinitary-lease-");
+  const dir = scratchDir("miko-crew-lease-");
   writeFileSync(join(dir, ".credentials.json"), credentialJson("stale", 1000));
   return dir;
 }

@@ -99,7 +99,7 @@ export function workContext(isolatedUserData?: string): WorkContext {
   const flavor = ownRunFlavor(isolatedUserData);
   const platform = hostPlatform();
   // Whose folders it reads: this build's own, or a development run's
-  // stand-in for Infinitary's, which rehearses the one-time move of its work
+  // stand-in for Miko Crew's, which rehearses the one-time move of its work
   // (docs/helper.md, "Under the other name"), as the window's does.
   const place = helperPlace({
     packaged: app.isPackaged,

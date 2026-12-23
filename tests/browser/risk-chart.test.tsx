@@ -64,7 +64,7 @@ test("a merge card's risk chart sits at its top right, and each dot opens its ow
     await seededHome({ title: TITLE, risk: RISK, before: BEFORE, after: AFTER }),
   );
   // The window marks a card seen once it shows; the core accepts it.
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await page.viewport(1280, 900);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();

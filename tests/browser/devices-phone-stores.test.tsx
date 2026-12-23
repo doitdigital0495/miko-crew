@@ -19,7 +19,7 @@ import "../../src/renderer/src/settings/devices.css";
  * I have the app.
  */
 
-const HAVE_APP = "If Infinitary is already on your phone, press I have the app.";
+const HAVE_APP = "If Miko Crew is already on your phone, press I have the app.";
 
 function sayLines(mount: HTMLElement) {
   return [...mount.querySelectorAll(".fm-devices-panel-say")].map((say) => say.textContent);
@@ -46,7 +46,7 @@ test("with a Google Play listing, Get the app shows both stores' codes side by s
   const { mount, close } = draw(phoneAppStores(PLAY));
   try {
     expect(sayLines(mount)).toEqual([
-      "Scan a code with your phone’s camera to get Infinitary: the App Store for an iPhone or iPad, Google Play for an Android phone.",
+      "Scan a code with your phone’s camera to get Miko Crew: the App Store for an iPhone or iPad, Google Play for an Android phone.",
       HAVE_APP,
     ]);
     const stores = [...mount.querySelectorAll<HTMLElement>("[data-phone-store]")];
@@ -79,7 +79,7 @@ test("with no Google Play listing, Get the app shows the App Store's code alone,
   const { mount, close } = draw(phoneAppStores(null));
   try {
     expect(sayLines(mount)).toEqual([
-      "Scan this code with an iPhone’s or iPad’s camera to get Infinitary from the App Store.",
+      "Scan this code with an iPhone’s or iPad’s camera to get Miko Crew from the App Store.",
       HAVE_APP,
     ]);
     expect(mount.querySelector("[data-phone-store]")).toBeNull();

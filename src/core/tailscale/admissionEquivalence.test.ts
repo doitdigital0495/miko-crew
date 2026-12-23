@@ -116,7 +116,7 @@ describe("built-in Tailscale admission equivalence (bounded check)", () => {
   });
 
   it("matches direct admission across all 216 state/cert/path/origin/caller combinations", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-equiv-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-ts-equiv-"));
     dirs.push(dir);
 
     const pairedKey = createKeyIdentity("paired-device");
@@ -279,7 +279,7 @@ describe("built-in Tailscale admission equivalence (bounded check)", () => {
   });
 
   it("treats forwarded Tailscale sockets as non-loopback for /pair, reachedAt, and ResetFarewells", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-equiv-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-ts-equiv-"));
     dirs.push(dir);
     const ownUid = 501;
     const pairing = new DevicePairing({

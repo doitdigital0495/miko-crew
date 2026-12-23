@@ -121,7 +121,7 @@ describe("the core, driven with no Electron in the process", () => {
     });
     expect(core.services.settings.getFirstmateAccount()).toBe(account.id);
     expect(
-      (await core.dispatch("inf:accounts:list", [])).find((entry) => entry.id === account.id)
+      (await core.dispatch("miko:accounts:list", [])).find((entry) => entry.id === account.id)
         ?.pinned,
     ).toBe(false);
     const seatLines = core.services.tasks
@@ -129,16 +129,16 @@ describe("the core, driven with no Electron in the process", () => {
       .filter((t) => t.kind === "operation" && t.title.startsWith("First mate account"));
     expect(seatLines.map((t) => t.title)).toEqual(["First mate account Work"]);
     core.services.settings.setFirstmateBinding(modelBefore, seatBefore);
-    const routing = await core.dispatch("inf:settings:routing:get", []);
+    const routing = await core.dispatch("miko:settings:routing:get", []);
     await run("model-pins", { pins: [{ provider: "xai", id: "grok-4" }] });
-    await core.dispatch("inf:settings:routing:set", [{ ...routing, dynamicRouting: false }]);
-    expect(await core.dispatch("inf:settings:routing:get", [])).toEqual({
+    await core.dispatch("miko:settings:routing:set", [{ ...routing, dynamicRouting: false }]);
+    expect(await core.dispatch("miko:settings:routing:get", [])).toEqual({
       dynamicRouting: true,
       pins: [{ provider: "xai", id: "grok-4" }],
     });
     await expect(
       core.dispatch(
-        "inf:settings:routing:set",
+        "miko:settings:routing:set",
         [{ dynamicRouting: routing.dynamicRouting, pins: [] }],
         { kind: "firstmate", wake: "captain", action: "routing" as never, evidence: "asked" },
       ),
@@ -146,15 +146,15 @@ describe("the core, driven with no Electron in the process", () => {
     await run("crew-slots", { key: "xai/grok-4", slot: "high", on: true });
     await run("crew-slots", { key: "xai/grok-4", slot: "high", on: false });
     await run("crew-slots-reset", { provider: "xai" });
-    const decisions = await core.dispatch("inf:settings:decisions", []);
+    const decisions = await core.dispatch("miko:settings:decisions", []);
     const answerer = { kind: "adapted", offering: "xai/grok-4" };
     expect(await run("decision-model", { answerer })).toEqual({ answerer });
-    expect((await core.dispatch("inf:settings:decisions", [])).settings.egress).toEqual(
+    expect((await core.dispatch("miko:settings:decisions", [])).settings.egress).toEqual(
       decisions.settings.egress,
     );
     await expect(
       core.dispatch(
-        "inf:settings:decisions:set",
+        "miko:settings:decisions:set",
         [{ ...decisions.settings, egress: { jev: { enabled: true } } }],
         { kind: "firstmate", wake: "captain", action: "decision-model", evidence: "asked" },
       ),
@@ -217,7 +217,7 @@ describe("the core, driven with no Electron in the process", () => {
         ).text,
       ).action,
     ).toBe("account-disconnect");
-    expect(await core.dispatch("inf:accounts:list", [])).not.toContainEqual(
+    expect(await core.dispatch("miko:accounts:list", [])).not.toContainEqual(
       expect.objectContaining({ id: account.id }),
     );
     const lines = JSON.parse((await state.run({ area: "intelligence" })).text);
@@ -236,14 +236,14 @@ describe("the core, driven with no Electron in the process", () => {
     expect(core.services.tasks.list().filter((t) => t.kind === "operation").length).toBeGreaterThan(
       before,
     );
-    await core.dispatch("inf:settings:routing:set", [routing]);
-    await core.dispatch("inf:settings:decisions:set", [decisions.settings]);
+    await core.dispatch("miko:settings:routing:set", [routing]);
+    await core.dispatch("miko:settings:decisions:set", [decisions.settings]);
   });
 
   it("adds projects through one catalog path with one actor trail and no duplicate or refused entries", async () => {
     const events: FmEvent[] = [];
     const off = core.events.subscribe((channel, event) => {
-      if (channel === "inf:event") events.push(event as FmEvent);
+      if (channel === "miko:event") events.push(event as FmEvent);
     });
     const folder = scratchDir("catalog-adopt-");
     const setups = () =>
@@ -259,7 +259,7 @@ describe("the core, driven with no Electron in the process", () => {
     }).find((t) => t.name === "app_change");
     if (!change) throw new Error("Missing app_change");
     try {
-      const added = await core.dispatch("inf:repos:setup", [{ kind: "adopt", path: folder }]);
+      const added = await core.dispatch("miko:repos:setup", [{ kind: "adopt", path: folder }]);
       expect(added).toMatchObject({
         created: true,
         initializedGit: true,
@@ -301,7 +301,7 @@ describe("the core, driven with no Electron in the process", () => {
       expect(proposed.text).toContain(card?.id);
       expect(core.services.repos.list().some((r) => r.name === "catalog-setup")).toBe(false);
       expect(setups()).toBe(before + 1);
-      await core.dispatch("inf:cards:act", [card?.id ?? "", "add", "chrome"]);
+      await core.dispatch("miko:cards:act", [card?.id ?? "", "add", "chrome"]);
       await waitFor(() => told.mock.calls.length > 0, 10_000);
       expect(core.services.repos.list()).toContainEqual(
         expect.objectContaining({ name: "catalog-setup", delivery: "local-only", rigor: "quick" }),
@@ -317,13 +317,13 @@ describe("the core, driven with no Electron in the process", () => {
         name: "catalog-setup",
       });
       await expect(
-        core.dispatch("inf:repos:setup", [{ kind: "init", name: "../outside" }]),
+        core.dispatch("miko:repos:setup", [{ kind: "init", name: "../outside" }]),
       ).rejects.toThrow();
       const refused = vi
         .spyOn(core.services.repos, "setup")
         .mockRejectedValueOnce(new Error("host refused clone"));
       await expect(
-        core.dispatch("inf:repos:setup", [
+        core.dispatch("miko:repos:setup", [
           { kind: "clone", origin: "https://github.com/octo/private.git" },
         ]),
       ).rejects.toThrow(
@@ -347,7 +347,7 @@ describe("the core, driven with no Electron in the process", () => {
         )?.text,
       ).toContain("setup card");
       await expect(
-        core.dispatch("inf:repos:setup", [{ kind: "init", name: "not-requested" }], {
+        core.dispatch("miko:repos:setup", [{ kind: "init", name: "not-requested" }], {
           kind: "firstmate",
           wake: "captain",
           action: "project-setup",
@@ -383,7 +383,7 @@ describe("the core, driven with no Electron in the process", () => {
       .filter((t) => t.kind === "operation" && t.title.startsWith("Set up project ")).length;
     const events: FmEvent[] = [];
     const off = core.events.subscribe((channel, event) => {
-      if (channel === "inf:event") events.push(event as FmEvent);
+      if (channel === "miko:event") events.push(event as FmEvent);
     });
     const setup = vi
       .spyOn(core.services.repos, "setup")
@@ -395,7 +395,7 @@ describe("the core, driven with no Electron in the process", () => {
       const card = core.services.supervisor.cards
         .snapshot()
         .find((c) => c.title === SETUP_CARD_WORDS.title("private"));
-      await core.dispatch("inf:cards:act", [card?.id ?? "", "add", "chrome"]);
+      await core.dispatch("miko:cards:act", [card?.id ?? "", "add", "chrome"]);
       await waitFor(() => told.mock.calls.length > calls, 10_000);
       const wake = told.mock.calls.at(-1)?.[0];
       if (!wake) throw new Error("Firstmate was not told");
@@ -403,7 +403,7 @@ describe("the core, driven with no Electron in the process", () => {
     };
     try {
       const value = { kind: "clone" as const, origin: "https://github.com/octo/private.git" };
-      await expect(core.dispatch("inf:repos:setup", [value])).rejects.toThrow(
+      await expect(core.dispatch("miko:repos:setup", [value])).rejects.toThrow(
         "GitHub did not let this app add private. Sign in to GitHub at the top of this tab, then try again.",
       );
       const text = await addFromCard(value);
@@ -452,7 +452,7 @@ describe("the core, driven with no Electron in the process", () => {
     }).find((t) => t.name === "app_change");
     if (!change) throw new Error("Missing app_change");
     const keyOf = async (name: string) =>
-      (await core.dispatch("inf:projects:list", [])).find((project) => project.name === name)?.key;
+      (await core.dispatch("miko:projects:list", [])).find((project) => project.name === name)?.key;
     try {
       await change.run({
         action: "project-setup",
@@ -464,7 +464,7 @@ describe("the core, driven with no Electron in the process", () => {
         .find((c) => c.title === SETUP_CARD_WORDS.title("keyed-setup"));
       expect(card?.body).toContain(`>${SETUP_CARD_WORDS.key}</span>`);
       expect(card?.body).toContain(">KYS</span>");
-      await core.dispatch("inf:cards:act", [card?.id ?? "", "add", "chrome"]);
+      await core.dispatch("miko:cards:act", [card?.id ?? "", "add", "chrome"]);
       await waitFor(() => told.mock.calls.length > 0, 10_000);
       expect(told.mock.calls[0]?.[0].facts).toMatchObject({
         outcome: "added",
@@ -486,7 +486,7 @@ describe("the core, driven with no Electron in the process", () => {
       expect(core.services.supervisor.cards.snapshot()).toHaveLength(cards);
       // Settings' clone hears the same refusal, never a sign-in it does not need.
       await expect(
-        core.dispatch("inf:repos:setup", [
+        core.dispatch("miko:repos:setup", [
           { kind: "clone", origin: "https://github.com/octo/keyed-other.git", key: "kys" },
         ]),
       ).rejects.toThrow(inUse);
@@ -514,10 +514,10 @@ describe("the core, driven with no Electron in the process", () => {
     if (!change) throw new Error("Missing app_change");
     const events: { type: string; project?: string; text?: string }[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event") events.push(payload as (typeof events)[number]);
+      if (channel === "miko:event") events.push(payload as (typeof events)[number]);
     });
     try {
-      const wallet = await core.dispatch("inf:repos:setup", [
+      const wallet = await core.dispatch("miko:repos:setup", [
         { kind: "init", name: "wallet-app", key: "WAL" },
       ]);
       await change.run({
@@ -531,7 +531,7 @@ describe("the core, driven with no Electron in the process", () => {
       expect(card?.body).toContain(`>${SETUP_CARD_WORDS.project}</span>`);
       expect(card?.body).not.toContain(`>${SETUP_CARD_WORDS.key}</span>`);
       expect(card?.actions?.[0]?.label).toBe(SETUP_CARD_WORDS.addInto);
-      await core.dispatch("inf:cards:act", [card?.id ?? "", "add", "chrome"]);
+      await core.dispatch("miko:cards:act", [card?.id ?? "", "add", "chrome"]);
       await waitFor(() => told.mock.calls.length > 0, 10_000);
       expect(told.mock.calls[0]?.[0].facts).toMatchObject({
         outcome: "added",
@@ -539,7 +539,7 @@ describe("the core, driven with no Electron in the process", () => {
       });
 
       const service = core.services.repos.list().find((repo) => repo.name === "wallet-service");
-      const project = (await core.dispatch("inf:projects:list", [])).find(
+      const project = (await core.dispatch("miko:projects:list", [])).find(
         (one) => one.key === "WAL",
       );
       expect(project?.repos?.map((repo) => repo.name)).toEqual(["wallet-app", "wallet-service"]);
@@ -558,8 +558,8 @@ describe("the core, driven with no Electron in the process", () => {
       });
       expect(task.key).toMatch(/^WAL-\d+$/);
 
-      await core.dispatch("inf:projects:rename", [project?.id ?? "", "Wallet"]);
-      const renamed = (await core.dispatch("inf:projects:list", [])).find(
+      await core.dispatch("miko:projects:rename", [project?.id ?? "", "Wallet"]);
+      const renamed = (await core.dispatch("miko:projects:list", [])).find(
         (one) => one.key === "WAL",
       );
       expect(renamed?.name).toBe("Wallet");
@@ -570,7 +570,7 @@ describe("the core, driven with no Electron in the process", () => {
         evidence: "call the wallet project Harbor Ledger",
       });
       expect(
-        (await core.dispatch("inf:projects:list", [])).find((one) => one.key === "WAL")?.name,
+        (await core.dispatch("miko:projects:list", [])).find((one) => one.key === "WAL")?.name,
       ).toBe("Harbor Ledger");
       expect(events).toContainEqual(
         expect.objectContaining({
@@ -609,19 +609,19 @@ describe("the core, driven with no Electron in the process", () => {
       return found;
     };
     const click = (id: string, label: string) =>
-      core.dispatch("inf:cards:act", [
+      core.dispatch("miko:cards:act", [
         id,
         card(id).actions?.find((action) => action.label === label)?.id ?? "",
         "chrome",
       ]);
-    const projects = () => core.dispatch("inf:projects:list", []);
+    const projects = () => core.dispatch("miko:projects:list", []);
     const projectId = async (key: string) => {
       const found = (await projects()).find((project) => project.key === key);
       if (!found) throw new Error(`No project ${key}`);
       return found.id;
     };
     const setup = async (name: string, place: { key: string } | { project: string }) =>
-      (await core.dispatch("inf:repos:setup", [{ kind: "init", name, ...place }])).repo;
+      (await core.dispatch("miko:repos:setup", [{ kind: "init", name, ...place }])).repo;
     const made: string[] = [];
     try {
       const target = await setup("ledger-app", { key: "LED" });
@@ -657,7 +657,7 @@ describe("the core, driven with no Electron in the process", () => {
       );
       const direction = core.services.knowledge
         ? (
-            await core.dispatch("inf:knowledge:direction:set", [
+            await core.dispatch("miko:knowledge:direction:set", [
               { op: "add", text: "Keep invoices in euros.", scope: business.id, reason: "test" },
             ])
           ).direction.id
@@ -684,8 +684,8 @@ describe("the core, driven with no Electron in the process", () => {
         running.key,
         "finished tasks follow, keys kept",
         "1 automation",
-        `ledger-business (<span class="inf-mono">LEB</span>)`,
-        `ledger-infra (<span class="inf-mono">LEI</span>)`,
+        `ledger-business (<span class="miko-mono">LEB</span>)`,
+        `ledger-infra (<span class="miko-mono">LEI</span>)`,
       ])
         expect(offered.body).toContain(words);
       expect(offered.body).not.toContain(finished.key);
@@ -775,7 +775,7 @@ describe("the core, driven with no Electron in the process", () => {
         [[infra.id], personalKey, "is the personal workspace and takes no repository."],
         [[personal.id], "LED", "The personal workspace keeps a project of its own."],
       ] as const)
-        await expect(core.dispatch("inf:repos:move", [[...repoIds], project])).rejects.toThrow(
+        await expect(core.dispatch("miko:repos:move", [[...repoIds], project])).rejects.toThrow(
           refusal,
         );
       expect(core.services.repos.projectOf(infra.id)?.key).toBe("LEI");
@@ -801,7 +801,7 @@ describe("the core, driven with no Electron in the process", () => {
       expect(await outcome(4)).toMatchObject({ outcome: "failed", reason: STALE_MOVE_CARD });
       expect(core.services.repos.projectOf(business.id)?.key).toBe("LED");
       await askOwn();
-      await core.dispatch("inf:repos:move", [[business.id], "LEI"]);
+      await core.dispatch("miko:repos:move", [[business.id], "LEI"]);
       await click(own, "Apply move");
       expect(await outcome(5)).toMatchObject({ outcome: "failed", reason: STALE_MOVE_CARD });
       expect(core.services.repos.projectOf(business.id)?.key).toBe("LEI");
@@ -834,10 +834,10 @@ describe("the core, driven with no Electron in the process", () => {
     };
     const events: FmEvent[] = [];
     const off = core.events.subscribe((channel, event) => {
-      if (channel === "inf:event") events.push(event as FmEvent);
+      if (channel === "miko:event") events.push(event as FmEvent);
     });
     const setup = async (name: string, place: { key: string } | { project: string }) =>
-      (await core.dispatch("inf:repos:setup", [{ kind: "init", name, ...place }])).repo;
+      (await core.dispatch("miko:repos:setup", [{ kind: "init", name, ...place }])).repo;
     const made: string[] = [];
     try {
       const web = await setup("shop-web", { key: "SHW" });
@@ -867,8 +867,8 @@ describe("the core, driven with no Electron in the process", () => {
       expect(three.title).toBe("Move shop-api and 2 more into shop-docs?");
       const leaves = three.body?.split("These 2 projects leave the project list")[1] ?? "";
       for (const words of [
-        'shop-kit (<span class="inf-mono">SHK</span>)',
-        'shop-pay (<span class="inf-mono">SHP</span>)',
+        'shop-kit (<span class="miko-mono">SHK</span>)',
+        'shop-pay (<span class="miko-mono">SHP</span>)',
       ])
         expect(leaves).toContain(words);
       expect(leaves).not.toContain("SHW");
@@ -956,7 +956,7 @@ describe("the core, driven with no Electron in the process", () => {
       );
       expect(core.services.repos.projectOf(api.id)?.key).toBe("SHW");
       expect(core.services.tasks.get(part.id)?.projectId).toBe(parent.projectId);
-      expect((await core.dispatch("inf:projects:list", [])).some((p) => p.key === "SHA")).toBe(
+      expect((await core.dispatch("miko:projects:list", [])).some((p) => p.key === "SHA")).toBe(
         false,
       );
       expect(
@@ -1042,7 +1042,7 @@ describe("the core, driven with no Electron in the process", () => {
   // Regression: the normal Settings and removal callers release the app's fork push address before changing metadata.
   it("cleans a contribution push address through Settings and project removal", async () => {
     const folder = scratchDir("contribution-cleanup-");
-    const { repo } = await core.dispatch("inf:repos:setup", [{ kind: "adopt", path: folder }]);
+    const { repo } = await core.dispatch("miko:repos:setup", [{ kind: "adopt", path: folder }]);
     const upstream = {
       id: 1296269,
       fullName: "octocat/Hello-World",
@@ -1064,7 +1064,7 @@ describe("the core, driven with no Electron in the process", () => {
         "origin",
         "https://github.com/octocat/Spoon-Knife.git",
       ]);
-      const changed = await core.dispatch("inf:repos:configure", [
+      const changed = await core.dispatch("miko:repos:configure", [
         repo.id,
         { origin: "https://github.com/octocat/Spoon-Knife.git" },
       ]);
@@ -1076,25 +1076,25 @@ describe("the core, driven with no Electron in the process", () => {
       core.services.repos.configure(repo.id, { origin: upstream.origin });
       core.services.repos.setContribution(repo.id, { upstream, fork, destination: "upstream" });
       await setManagedOriginPush(folder, fork.origin);
-      await core.dispatch("inf:repos:remove", [repo.id]);
+      await core.dispatch("miko:repos:remove", [repo.id]);
       expect(core.services.repos.get(repo.id)).toBeUndefined();
       expect(existsSync(folder)).toBe(true);
       expect(await git(folder, ["config", "--get", "remote.origin.pushurl"]).catch(() => "")).toBe(
         "",
       );
     } finally {
-      if (core.services.repos.get(repo.id)) await core.dispatch("inf:repos:remove", [repo.id]);
+      if (core.services.repos.get(repo.id)) await core.dispatch("miko:repos:remove", [repo.id]);
     }
   });
 
   it("removes a project through one catalog path: names busy tasks, leaves the folder, on the captain's own words wherever they reach the first mate", async () => {
     const events: FmEvent[] = [];
     const off = core.events.subscribe((channel, event) => {
-      if (channel === "inf:event") events.push(event as FmEvent);
+      if (channel === "miko:event") events.push(event as FmEvent);
     });
     const folder = scratchDir("catalog-remove-");
     writeFileSync(join(folder, "keep.txt"), "mine\n");
-    const { repo } = await core.dispatch("inf:repos:setup", [{ kind: "adopt", path: folder }]);
+    const { repo } = await core.dispatch("miko:repos:setup", [{ kind: "adopt", path: folder }]);
     try {
       const own = createAppTools({
         dispatch: core.dispatch,
@@ -1112,11 +1112,11 @@ describe("the core, driven with no Electron in the process", () => {
         repoId: repo.id,
         status: "running",
       });
-      expect(await core.dispatch("inf:repos:removal", [repo.id])).toEqual({
+      expect(await core.dispatch("miko:repos:removal", [repo.id])).toEqual({
         tasks: [{ key: busy.key, title: "Fix the sign-up form", status: "working" }],
       });
       const refusal = `${repo.name} still has 1 task: ${busy.key} "Fix the sign-up form" (working). Finish or drop it, then remove it.`;
-      await expect(core.dispatch("inf:repos:remove", [repo.id])).rejects.toThrow(refusal);
+      await expect(core.dispatch("miko:repos:remove", [repo.id])).rejects.toThrow(refusal);
       // His typed words in his own turn, and the same words a crewmate relays
       // in its report (INF-751), meet the same check.
       for (const [tool, evidence] of [
@@ -1134,17 +1134,17 @@ describe("the core, driven with no Electron in the process", () => {
         reason: "cancelled",
         actor: "captain",
       });
-      expect(await core.dispatch("inf:repos:removal", [repo.id])).toEqual({ tasks: [] });
+      expect(await core.dispatch("miko:repos:removal", [repo.id])).toEqual({ tasks: [] });
       const operations = () =>
         core.services.tasks.list().filter((t) => t.kind === "operation" && t.repoId === repo.id);
-      await core.dispatch("inf:repos:remove", [repo.id]);
+      await core.dispatch("miko:repos:remove", [repo.id]);
       expect(core.services.repos.get(repo.id)).toBeUndefined();
       expect(existsSync(join(folder, "keep.txt"))).toBe(true);
       expect(events.filter((e) => e.type === "repo_unregistered")).toMatchObject([
         { actor: "captain", repoId: repo.id, name: repo.name },
       ]);
       expect(operations().map((t) => t.title)).toContain(`Removed project ${repo.name}`);
-      await expect(core.dispatch("inf:repos:remove", [repo.id])).rejects.toThrow("not here");
+      await expect(core.dispatch("miko:repos:remove", [repo.id])).rejects.toThrow("not here");
     } finally {
       off();
       if (core.services.repos.get(repo.id)) core.services.repos.unregister(repo.id);
@@ -1162,9 +1162,9 @@ describe("the core, driven with no Electron in the process", () => {
       await held;
       return original(spec);
     });
-    const pending = core.dispatch("inf:repos:setup", [{ kind: "init", name: "catalog-queue" }]);
+    const pending = core.dispatch("miko:repos:setup", [{ kind: "init", name: "catalog-queue" }]);
     try {
-      await core.dispatch("inf:settings:appearance:set", [
+      await core.dispatch("miko:settings:appearance:set", [
         { theme: "dark", size: 100, washStrength: 0, showCrewModelNames: true },
       ]);
       expect(setup).toHaveBeenCalledTimes(1);
@@ -1180,7 +1180,7 @@ describe("the core, driven with no Electron in the process", () => {
     const created = await core.services.repos.setup({ kind: "init", name: "catalog-policy" });
     const events: FmEvent[] = [];
     const detach = core.events.subscribe((channel, event) => {
-      if (channel === "inf:event") events.push(event as FmEvent);
+      if (channel === "miko:event") events.push(event as FmEvent);
     });
     let wake: "captain" | "scheduled" | "other" = "captain";
     const tools = createAppTools({
@@ -1228,9 +1228,9 @@ describe("the core, driven with no Electron in the process", () => {
       wake = "other";
       const beforeRelayed = count();
       await apply("theme", { theme: "light" });
-      expect((await core.dispatch("inf:settings:appearance:get", [])).theme).toBe("light");
+      expect((await core.dispatch("miko:settings:appearance:get", [])).theme).toBe("light");
       await apply("panel", { surface: "now", visible: false });
-      expect((await core.dispatch("inf:settings:layout:get", [])).hiddenPanels.now).toBe(true);
+      expect((await core.dispatch("miko:settings:layout:get", [])).hiddenPanels.now).toBe(true);
       await apply("project-settings", { repoId: created.repo.id, changes: { autonomy: false } });
       expect(core.services.repos.get(created.repo.id)?.autonomy).toBe(false);
       expect(count()).toBe(beforeRelayed + 3);
@@ -1241,9 +1241,9 @@ describe("the core, driven with no Electron in the process", () => {
         washStrength: 37,
         showCrewModelNames: false,
       };
-      await core.dispatch("inf:settings:appearance:set", [appearance]);
+      await core.dispatch("miko:settings:appearance:set", [appearance]);
       await apply("theme", { theme: "light" });
-      expect(await core.dispatch("inf:settings:appearance:get", [])).toEqual({
+      expect(await core.dispatch("miko:settings:appearance:get", [])).toEqual({
         ...appearance,
         theme: "light",
       });
@@ -1251,20 +1251,20 @@ describe("the core, driven with no Electron in the process", () => {
       await apply("theme", { theme: "light" });
       expect(count()).toBe(afterTheme);
       const layout = { collapsedPanels: { activity: true }, hiddenPanels: {}, placements: {} };
-      await core.dispatch("inf:settings:layout:set", [layout]);
+      await core.dispatch("miko:settings:layout:set", [layout]);
       // INF-2344: a move is written in the one saved arrangement, never in
       // the placements an older build read.
       const where = (saved: Layout) =>
         saved.arrangement ? panelSlot(saved.arrangement, "now")?.slot : undefined;
       await apply("panel", { surface: "now", rail: "left", position: "top", visible: false });
-      const moved = await core.dispatch("inf:settings:layout:get", []);
+      const moved = await core.dispatch("miko:settings:layout:get", []);
       expect(moved).toMatchObject({ ...layout, hiddenPanels: { now: true } });
       expect(where(moved)).toEqual({ x: "left", y: "top" });
       const arranged = count();
       await apply("panel", { surface: "Tasks", rail: "left", position: "top", visible: false });
       expect(count()).toBe(arranged);
       await apply("panel", { surface: "now", rail: "right", position: "bottom", visible: true });
-      const back = await core.dispatch("inf:settings:layout:get", []);
+      const back = await core.dispatch("miko:settings:layout:get", []);
       expect(back).toMatchObject(layout);
       expect(back.hiddenPanels).toEqual({});
       expect(where(back)).toEqual({ x: "right", y: "bottom" });
@@ -1273,7 +1273,7 @@ describe("the core, driven with no Electron in the process", () => {
       );
       expect((await apply("panel", { surface: "now" })).text).toContain("panel needs");
       await expect(
-        core.dispatch("inf:settings:appearance:set", [{ ...appearance, theme: "dark" }], {
+        core.dispatch("miko:settings:appearance:set", [{ ...appearance, theme: "dark" }], {
           kind: "firstmate",
           wake: "captain",
           action: "window-wash",
@@ -1281,7 +1281,7 @@ describe("the core, driven with no Electron in the process", () => {
         }),
       ).rejects.toThrow("named appearance");
       await expect(
-        core.dispatch("inf:settings:layout:set", [{ ...layout, hiddenPanels: { now: true } }], {
+        core.dispatch("miko:settings:layout:set", [{ ...layout, hiddenPanels: { now: true } }], {
           kind: "firstmate",
           wake: "captain",
           action: "panel-collapse",
@@ -1290,13 +1290,13 @@ describe("the core, driven with no Electron in the process", () => {
       ).rejects.toThrow("named panel");
       await expect(
         core.dispatch(
-          "inf:settings:layout:set",
+          "miko:settings:layout:set",
           [{ ...layout, collapsedPanels: {}, hiddenPanels: { now: true } }],
           { kind: "firstmate", wake: "captain", action: "panel", evidence: "asked" },
         ),
       ).rejects.toThrow("named panel");
       const beforeCaptain = count();
-      await core.dispatch("inf:repos:configure", [created.repo.id, { autonomy: true }]);
+      await core.dispatch("miko:repos:configure", [created.repo.id, { autonomy: true }]);
       expect(count()).toBe(beforeCaptain + 1);
       expect(events.filter((e) => e.type === "repo_configured")).toMatchObject([
         { actor: "firstmate" },
@@ -1316,9 +1316,9 @@ describe("the core, driven with no Electron in the process", () => {
     await git(created.repo.path, ["remote", "add", "origin", origin]);
     const events: string[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event") events.push((payload as { type: string }).type);
+      if (channel === "miko:event") events.push((payload as { type: string }).type);
     });
-    const updated = await core.dispatch("inf:repos:configure", [
+    const updated = await core.dispatch("miko:repos:configure", [
       created.repo.id,
       { delivery: "direct-pr", autonomy: true, rigor: "standard", origin },
     ]);
@@ -1345,13 +1345,13 @@ describe("the core, driven with no Electron in the process", () => {
     expect(status?.text).toBe("settled by app_change");
     const notes: string[] = [];
     const watchNotes = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event" && (payload as { type: string }).type === "firstmate_note") {
+      if (channel === "miko:event" && (payload as { type: string }).type === "firstmate_note") {
         notes.push((payload as { text: string }).text);
       }
     });
     try {
       await expect(
-        core.dispatch("inf:repos:configure", ["no-such-repo", { autonomy: true }]),
+        core.dispatch("miko:repos:configure", ["no-such-repo", { autonomy: true }]),
       ).rejects.toThrow(/Unknown repo_id/);
       expect(notes.some((text) => text.startsWith("Could not change the project's settings"))).toBe(
         true,
@@ -1376,10 +1376,10 @@ describe("the core, driven with no Electron in the process", () => {
     const configured: Extract<FmEvent, { type: "repo_configured" }>[] = [];
     const detach = core.events.subscribe((channel, payload) => {
       const event = payload as FmEvent;
-      if (channel === "inf:event" && event.type === "repo_configured") configured.push(event);
+      if (channel === "miko:event" && event.type === "repo_configured") configured.push(event);
     });
     try {
-      const off = await core.dispatch("inf:repos:configure", [
+      const off = await core.dispatch("miko:repos:configure", [
         created.repo.id,
         { requireChecks: false },
       ]);
@@ -1387,7 +1387,7 @@ describe("the core, driven with no Electron in the process", () => {
       expect(configured.at(-1)?.description).toBe(
         "Changed no-checks: runs no pull request checks.",
       );
-      const on = await core.dispatch("inf:repos:configure", [
+      const on = await core.dispatch("miko:repos:configure", [
         created.repo.id,
         { requireChecks: true },
       ]);
@@ -1430,7 +1430,7 @@ describe("the core, driven with no Electron in the process", () => {
       feed: true,
       data: { news: true, feedLine: true },
     });
-    const feed = await core.dispatch("inf:feed:recent", []);
+    const feed = await core.dispatch("miko:feed:recent", []);
     expect(feed).toContainEqual(
       expect.objectContaining({
         taskKey: key,
@@ -1450,8 +1450,8 @@ describe("the core, driven with no Electron in the process", () => {
       const events: FmEvent[] = [];
       const cardPushes: Card[][] = [];
       const detach = core.events.subscribe((channel, payload) => {
-        if (channel === "inf:event") events.push(payload as FmEvent);
-        if (channel === "inf:cards") cardPushes.push(payload as Card[]);
+        if (channel === "miko:event") events.push(payload as FmEvent);
+        if (channel === "miko:cards") cardPushes.push(payload as Card[]);
       });
       return { events, cardPushes, detach };
     };
@@ -1481,7 +1481,7 @@ describe("the core, driven with no Electron in the process", () => {
       expect(staying.events).toContain(afterDetach);
       expect(leaving.cardPushes).toHaveLength(beforeCards);
       expect(leaving.events).toHaveLength(beforeEvents);
-      expect((await core.dispatch("inf:cards:list", [])).some((card) => card.id === cardId)).toBe(
+      expect((await core.dispatch("miko:cards:list", [])).some((card) => card.id === cardId)).toBe(
         false,
       );
     } finally {
@@ -1491,8 +1491,8 @@ describe("the core, driven with no Electron in the process", () => {
   });
 
   it("reads the quota snapshot the sensor produced without any provider HTTP", async () => {
-    const snapshot = (await core.dispatch("inf:quota:refresh", [])) as QuotaSnapshotView | null;
+    const snapshot = (await core.dispatch("miko:quota:refresh", [])) as QuotaSnapshotView | null;
     expect(snapshot?.providers[0]?.provider).toBe("codex");
-    expect(await core.dispatch("inf:quota:snapshot", [])).not.toBeNull();
+    expect(await core.dispatch("miko:quota:snapshot", [])).not.toBeNull();
   });
 });

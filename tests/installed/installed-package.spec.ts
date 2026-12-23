@@ -30,7 +30,7 @@ test.afterAll(async () => {
 });
 
 function project(): string {
-  const dir = scratchDir("infinitary-installed-repo-");
+  const dir = scratchDir("miko-crew-installed-repo-");
   const git = (...args: string[]) => execFileSync("git", ["-C", dir, ...args]);
   git("init", "--initial-branch=main");
   git("config", "user.name", "Test");

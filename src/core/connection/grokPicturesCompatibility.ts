@@ -9,8 +9,8 @@ import { contractChange, listsChange } from "./contractChanges";
 export const GROK_PICTURES = contractChange("grok-pictures");
 
 const IMAGE_GENERATION_VIEWS = new Set([
-  "inf:settings:image-generation:get",
-  "inf:settings:image-generation:set",
+  "miko:settings:image-generation:get",
+  "miko:settings:image-generation:set",
 ]);
 
 /** An answer as a view without the change reads it: the Image generation list without its Grok row. */

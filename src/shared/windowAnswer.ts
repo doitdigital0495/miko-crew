@@ -22,7 +22,7 @@ export function answerKeyReminders(
   args: readonly unknown[],
 ): KeyReminders {
   if (!reminders) throw new Error("This window keeps no key reminder yet. Ask again in a moment.");
-  if (channel === "inf:keyboard:reminders:set")
+  if (channel === "miko:keyboard:reminders:set")
     return reminders.change(parseInvokeRequest(channel, args)[0]);
   return reminders.current();
 }
@@ -36,9 +36,9 @@ export type WindowLocalTailscale = {
 
 export function isLocalTailscaleWindowChannel(channel: WindowChannel): boolean {
   return (
-    channel === "inf:devices:local-tailscale:get" ||
-    channel === "inf:devices:local-tailscale:set" ||
-    channel === "inf:devices:local-tailscale:logout"
+    channel === "miko:devices:local-tailscale:get" ||
+    channel === "miko:devices:local-tailscale:set" ||
+    channel === "miko:devices:local-tailscale:logout"
   );
 }
 
@@ -50,11 +50,11 @@ export async function answerLocalTailscale(
 ): Promise<TailscaleStatus> {
   if (!tailscale)
     throw new Error("Built-in Tailscale is not available on this computer right now.");
-  if (channel === "inf:devices:local-tailscale:set") {
+  if (channel === "miko:devices:local-tailscale:set") {
     const [{ enabled }] = parseInvokeRequest(channel, args);
     return tailscale.setEnabled(enabled);
   }
-  if (channel === "inf:devices:local-tailscale:logout") return tailscale.logout();
+  if (channel === "miko:devices:local-tailscale:logout") return tailscale.logout();
   return tailscale.status();
 }
 
@@ -75,7 +75,7 @@ function sameJson(a: unknown, b: unknown): boolean {
 }
 
 /**
- * One ask the first mate sent this window (`inf:view:ask`, docs/view.md,
+ * One ask the first mate sent this window (`miko:view:ask`, docs/view.md,
  * "What the first mate asks of a window"): an ask for another window is not
  * this one's; this window answers its own request as its own Settings would,
  * and says what it answered, or why it could not.

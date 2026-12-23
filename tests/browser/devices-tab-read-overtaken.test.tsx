@@ -16,14 +16,14 @@ import { openSize, openWindow } from "./window";
 test("the device list read a push overtook keeps the pushed list", async () => {
   const bridge = fakeBridge(freshHome());
   const reads: ReturnType<typeof held<DeviceView[]>>[] = [];
-  bridge.answer("inf:devices:list", () => {
+  bridge.answer("miko:devices:list", () => {
     const read = held<DeviceView[]>();
     reads.push(read);
     return read.promise;
   });
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
   await openSize();
   await openWindow(bridge);
   await openDevices();
@@ -31,7 +31,7 @@ test("the device list read a push overtook keeps the pushed list", async () => {
 
   // The Mac mini was added while the list read was out: the push says so first.
   const before = reads.length;
-  bridge.push("inf:devices", [AIR, MINI]);
+  bridge.push("miko:devices", [AIR, MINI]);
   await shown('[data-device-select="mini"]');
   // Only the reads sent before the push answer older; a read sent after it reads it.
   for (const read of reads.slice(0, before)) read.resolve([AIR]);

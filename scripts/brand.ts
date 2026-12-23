@@ -4,7 +4,7 @@
  *
  *   node scripts/brand.ts pack [--root <folder>]           swaps the shown word in the text a bundle never holds
  *   node scripts/brand.ts builder-args win|linux           the electron-builder options that name the packages
- *   node scripts/brand.ts check --app <resources folder>   exits 1 naming each shown "Infinitary" left in a packed app
+ *   node scripts/brand.ts check --app <resources folder>   exits 1 naming each shown "Miko Crew" left in a packed app
  *   node scripts/brand.ts check --text <file>...           the same for loose text files
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -70,7 +70,7 @@ export function pack(root: string, name: string, repository: string): string[] {
   for (const { path, shell } of packTargets(root)) {
     const text = readFileSync(path, "utf8");
     const swapped = path.endsWith("AndroidManifest.xml")
-      ? text.replace(/android:label="Infinitary"/, `android:label="${name}"`)
+      ? text.replace(/android:label="Miko Crew"/, `android:label="${name}"`)
       : swapLines(path.endsWith("alpha-notice.txt") ? ownNotice(text, repository) : text, name, shell);
     if (swapped !== text) {
       writeFileSync(path, swapped);
@@ -111,7 +111,7 @@ export function unescapeText(text: string): string {
   );
 }
 
-/** Each shown "Infinitary" left in a packed app's resources folder. */
+/** Each shown "Miko Crew" left in a packed app's resources folder. */
 export function checkPackedApp(resources: string): { file: string; context: string }[] {
   const found: { file: string; context: string }[] = [];
   const archive = join(resources, "app.asar");
@@ -197,11 +197,11 @@ function main() {
     if (found.length > 0) {
       for (const hit of found.slice(0, 40)) console.error(`${hit.file}: ...${hit.context}...`);
       console.error(
-        `::error title=A shown "Infinitary" is left in the packed app::${found.length} places still show the old name; ${name} is the fork's name (docs/fork-brand.md).`,
+        `::error title=A shown "Miko Crew" is left in the packed app::${found.length} places still show the old name; ${name} is the fork's name (docs/fork-brand.md).`,
       );
       process.exit(1);
     }
-    console.log("No shown Infinitary is left in the packed app.");
+    console.log("No shown Miko Crew is left in the packed app.");
     return;
   }
   throw new Error(`Unknown command "${command ?? ""}". Expected pack, builder-args or check.`);

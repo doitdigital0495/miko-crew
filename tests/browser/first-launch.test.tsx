@@ -43,7 +43,7 @@ async function atRest(element: Element): Promise<void> {
 test("a gate that reopens over a conversation keeps its words and chips clear of the last turn", async () => {
   const home = await seededHome({ ask: ASK, reply: REPLY });
   // The home's own reading: nothing in it can answer the first mate.
-  const reopened = home["inf:app:first-run"];
+  const reopened = home["miko:app:first-run"];
   if (!reopened || typeof reopened === "function") throw new Error("The home answers no first run");
   expect(reopened.gateOpen).toBe(true);
   // The same home while a model could still answer: the conversation, with no gate.
@@ -63,8 +63,8 @@ test("a gate that reopens over a conversation keeps its words and chips clear of
 
   // Section: the last account is removed. The core reads the gate open again
   // and tells the window the models changed, and the window reads it.
-  bridge.answer("inf:app:first-run", reopened);
-  bridge.push("inf:models:changed", { ok: true });
+  bridge.answer("miko:app:first-run", reopened);
+  bridge.push("miko:models:changed", { ok: true });
   await expect.poll(() => document.querySelector(OPEN_GATE)).not.toBeNull();
   const gate = document.querySelector<HTMLElement>(OPEN_GATE) as HTMLElement;
   await expect.element(gate).toBeVisible();

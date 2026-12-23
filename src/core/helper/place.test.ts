@@ -44,17 +44,17 @@ describe("where the app keeps its data when it runs work", () => {
 });
 
 /**
- * Across the Infinitary rename (docs/helper.md, "Under the other name"):
- * Infinitary's work is read where it is now, in Firstmate 3000's folder until
+ * Across the Miko Crew rename (docs/helper.md, "Under the other name"):
+ * Miko Crew's work is read where it is now, in Firstmate 3000's folder until
  * the one-time move brings that folder over, and a folder that moved is never
  * opened again.
  */
-describe("where the work is across the Infinitary rename", () => {
+describe("where the work is across the Miko Crew rename", () => {
   const OLDER = "firstmate-3000";
   const OWN = "infinitary";
 
   function appData(): string {
-    return scratchDir("infinitary-place-");
+    return scratchDir("miko-crew-place-");
   }
 
   function joined(dataDir: string): void {
@@ -117,7 +117,7 @@ describe("where the work is across the Infinitary rename", () => {
     expect(infinitary(at)).toMatchObject({ dataDir: join(at, OWN, "work"), move: null });
   });
 
-  it("reads the older folder's work, never moving it, when the person kept Infinitary's own", () => {
+  it("reads the older folder's work, never moving it, when the person kept Miko Crew's own", () => {
     const at = appData();
     joined(join(at, OLDER, "work"));
     mkdirSync(join(at, OWN), { recursive: true });

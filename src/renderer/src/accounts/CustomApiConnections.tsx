@@ -126,7 +126,7 @@ export function CustomConnection({
   onEdit?: () => void;
   onSaved?: () => void;
   onSetEnabled: (enabled: boolean) => void;
-  /** Why Pause is off while that computer's Infinitary cannot take it yet. */
+  /** Why Pause is off while that computer's Miko Crew cannot take it yet. */
   pauseOff?: string;
   /** Its Use on as that computer said it, and how to change it (docs/subscriptions-tab.md, "Use on"). */
   useOn?: { current: readonly string[] | undefined; offer: UseOnOffer };

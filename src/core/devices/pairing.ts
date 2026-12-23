@@ -180,7 +180,7 @@ export class DevicePairing implements PairedDevices {
   /** The yeses on a check line, by the address the captain typed. */
   private readonly updatePeers = new Map<string, string>();
   private readonly packageUpdates: PairingPackageUpdate;
-  /** The captain's yes for each address's host key, and Infinitary's own SSH key. */
+  /** The captain's yes for each address's host key, and Miko Crew's own SSH key. */
   private readonly hostTrust: PairingHostTrust;
   /** Where each device last reached this Mac. */
   private reachedAt = new Map<string, string>();
@@ -859,7 +859,7 @@ export class DevicePairing implements PairedDevices {
     return this.viewOf(entry);
   }
 
-  // How Infinitary's own SSH checks and signs in (`PairingHostTrust`, `./pairingHostTrust.ts`).
+  // How Miko Crew's own SSH checks and signs in (`PairingHostTrust`, `./pairingHostTrust.ts`).
 
   rememberedHost(address: string): HostKey | null {
     return this.hostTrust.rememberedHost(address);
@@ -1088,7 +1088,7 @@ export class DevicePairing implements PairedDevices {
 
   /**
    * Whether a command may get Firstmate with this code (docs/devices.md,
-   * "Getting Infinitary from this Mac"): null for an open link made for a
+   * "Getting Miko Crew from this Mac"): null for an open link made for a
    * computer that runs work, else why not. It only reads the link: the
    * code is spent by `/pair` alone. With no code, a computer that runs work
    * already on the list gets it to update itself (docs/devices.md,
@@ -1243,7 +1243,7 @@ export class DevicePairing implements PairedDevices {
   }
 
   /**
-   * Turns one switch of a device (`inf:devices:set-ability`). The sibling
+   * Turns one switch of a device (`miko:devices:set-ability`). The sibling
    * file is written before the list, and either order cut short reads the
    * narrower of the two (`PairingAbilities.restore`). Listeners hear it
    * before this returns, so the connection has cut a window that may no

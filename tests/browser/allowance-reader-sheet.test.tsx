@@ -63,17 +63,17 @@ const sheet = () => document.querySelector<HTMLElement>(`[data-reader-sheet="${A
 test("a Claude Code access row's allowance reader is checked and saved from the keyboard, only on Run it and save", async () => {
   let saved: string | undefined;
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:accounts:list", () => [
+  bridge.answer("miko:accounts:list", () => [
     { ...ACCESS, ...(saved ? { allowanceReader: saved } : {}) },
   ]);
-  bridge.answer("inf:quota:snapshot", NOT_MEASURED);
-  bridge.answer("inf:quota:opened", null);
-  bridge.answer("inf:app:open-external", { ok: true });
-  bridge.answer("inf:accounts:allowance-reader-check", {
+  bridge.answer("miko:quota:snapshot", NOT_MEASURED);
+  bridge.answer("miko:quota:opened", null);
+  bridge.answer("miko:app:open-external", { ok: true });
+  bridge.answer("miko:accounts:allowance-reader-check", {
     ok: true,
     windows: [{ id: "seven_day", label: "weekly", percentRemaining: 62 }],
   });
-  bridge.answer("inf:accounts:allowance-reader", (_accountId, command) => {
+  bridge.answer("miko:accounts:allowance-reader", (_accountId, command) => {
     saved = command ?? undefined;
     return { ok: true };
   });
@@ -91,7 +91,7 @@ test("a Claude Code access row's allowance reader is checked and saved from the 
 
   // Section: command search finds the sheet by a word a person would type,
   // and opens it with focus on the command.
-  bridge.push("inf:keyboard:command", { command: "commands.search" });
+  bridge.push("miko:keyboard:command", { command: "commands.search" });
   await userEvent.keyboard("hub");
   const entry = () => document.querySelector<HTMLElement>('[data-command="allowance.reader"]');
   await expect.poll(entry).not.toBeNull();
@@ -111,8 +111,8 @@ test("a Claude Code access row's allowance reader is checked and saved from the 
   await expect
     .poll(() => sheet()?.querySelector("[data-reader-check]")?.textContent)
     .toBe(m.settingsReaderWindow({ label: "weekly", percent: "62" }));
-  expect(bridge.requests("inf:accounts:allowance-reader-check")).toEqual([[COMMAND]]);
-  expect(bridge.requests("inf:accounts:allowance-reader")).toEqual([]);
+  expect(bridge.requests("miko:accounts:allowance-reader-check")).toEqual([[COMMAND]]);
+  expect(bridge.requests("miko:accounts:allowance-reader")).toEqual([]);
 
   // Section: Save shows the whole command first; Back leaves it unsaved.
   await userEvent.keyboard("{Tab}");
@@ -122,12 +122,12 @@ test("a Claude Code access row's allowance reader is checked and saved from the 
     .poll(() => sheet()?.querySelector("[data-reader-approve]")?.textContent)
     .toBe(COMMAND);
   expect(focused()).toBe("approve");
-  expect(bridge.requests("inf:accounts:allowance-reader")).toEqual([]);
+  expect(bridge.requests("miko:accounts:allowance-reader")).toEqual([]);
 
   // Section: Run it and save is the press that sets it; the row then carries the Reader tag.
   await userEvent.keyboard("{Enter}");
   await expect.poll(sheet).toBeNull();
-  expect(bridge.requests("inf:accounts:allowance-reader")).toEqual([[ACCESS.id, COMMAND]]);
+  expect(bridge.requests("miko:accounts:allowance-reader")).toEqual([[ACCESS.id, COMMAND]]);
   await expect
     .poll(
       () =>
@@ -161,10 +161,10 @@ test("a Claude Code access row's allowance reader is checked and saved from the 
   expect(document.activeElement?.textContent).toBe(m.settingsReaderFormat());
   await userEvent.keyboard("{Enter}");
   await expect
-    .poll(() => bridge.requests("inf:app:open-external"))
+    .poll(() => bridge.requests("miko:app:open-external"))
     .toEqual([[`${BRAND_REPOSITORY_PAGE}/blob/main/docs/quota.md#an-allowance-reader`]]);
   await userEvent.keyboard("{Escape}");
   await expect.poll(sheet).toBeNull();
-  expect(bridge.requests("inf:accounts:allowance-reader")).toHaveLength(1);
+  expect(bridge.requests("miko:accounts:allowance-reader")).toHaveLength(1);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

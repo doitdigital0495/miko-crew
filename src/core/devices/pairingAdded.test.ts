@@ -33,7 +33,7 @@ function manualClock() {
 }
 
 function pairingAt(
-  dir = join(scratchDir("infinitary-pairing-added-"), "devices"),
+  dir = join(scratchDir("miko-crew-pairing-added-"), "devices"),
   clock = manualClock(),
   options: Partial<DevicePairingOptions> = {},
 ) {

@@ -13,6 +13,6 @@ export function crewTranscriptArgsFor(
   rawArgs: unknown[],
   homeChanges: readonly string[] | null,
 ): unknown[] {
-  if (channel !== "inf:tasks:crewmate" || rawArgs.length < 2) return rawArgs;
+  if (channel !== "miko:tasks:crewmate" || rawArgs.length < 2) return rawArgs;
   return listsChange(homeChanges, CREWMATE_TRANSCRIPT_HELD) ? rawArgs : rawArgs.slice(0, 1);
 }

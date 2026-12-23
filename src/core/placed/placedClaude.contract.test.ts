@@ -336,13 +336,13 @@ it.each([
   const copiedAt: number[] = [];
   let copying = 0;
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-    if (channel === "inf:session:copy") copying += 1;
+    if (channel === "miko:session:copy") copying += 1;
     try {
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:copy") copiedAt.push(now);
+      if (channel === "miko:session:copy") copiedAt.push(now);
       return answer;
     } finally {
-      if (channel === "inf:session:copy") copying -= 1;
+      if (channel === "miko:session:copy") copying -= 1;
     }
   });
   const session = await world.factory.open({
@@ -546,13 +546,13 @@ it("keeps copying after a placed Claude call ends until its late result reaches 
   const copiedAt: number[] = [];
   let copying = 0;
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-    if (channel === "inf:session:copy") copying += 1;
+    if (channel === "miko:session:copy") copying += 1;
     try {
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:copy") copiedAt.push(now);
+      if (channel === "miko:session:copy") copiedAt.push(now);
       return answer;
     } finally {
-      if (channel === "inf:session:copy") copying -= 1;
+      if (channel === "miko:session:copy") copying -= 1;
     }
   });
   const session = await world.factory.open({
@@ -683,8 +683,8 @@ it("reads a placed Claude record's own files once per check however many calls i
   const { tasks, paths, devices } = world.placement;
   // The working copy's own skills, which the session stages beside its record there.
   cpSync(
-    join(process.cwd(), ".claude", "skills", "infinitary-design"),
-    join(world.homeDir, ".claude", "skills", "infinitary-design"),
+    join(process.cwd(), ".claude", "skills", "miko-crew-design"),
+    join(world.homeDir, ".claude", "skills", "miko-crew-design"),
     { recursive: true },
   );
   const recordDir = crewmateSessionsDir(paths, CREWMATE_TASK);
@@ -699,16 +699,16 @@ it("reads a placed Claude record's own files once per check however many calls i
   let copying = 0;
   let copies = 0;
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-    if (channel === "inf:session:copy") copying += 1;
+    if (channel === "miko:session:copy") copying += 1;
     try {
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:copy") {
+      if (channel === "miko:session:copy") {
         copies += 1;
         sinceAnswer = { listings: 0, stagedReads: 0 };
       }
       return answer;
     } finally {
-      if (channel === "inf:session:copy") copying -= 1;
+      if (channel === "miko:session:copy") copying -= 1;
     }
   });
   const session = await world.factory.open({
@@ -757,7 +757,7 @@ it("reads a placed Claude record's own files once per check however many calls i
     await expect.poll(() => scheduled.size).toBe(1);
     await copyAndCheck();
     expect(readdirSync(stagedDir, { recursive: true, encoding: "utf8" })).toContainEqual(
-      expect.stringMatching(/infinitary-design\/SKILL\.md$/),
+      expect.stringMatching(/miko-crew-design\/SKILL\.md$/),
     );
     expect(events).not.toContain("turn_end");
     // Nothing more happens there, so this copy's check is all the next one reads.
@@ -809,8 +809,8 @@ async function homeReadsOverOneStep(calls: number) {
   const { tasks, paths, devices } = world.placement;
   // The working copy's own skills, which the session stages beside its record there.
   cpSync(
-    join(process.cwd(), ".claude", "skills", "infinitary-design"),
-    join(world.homeDir, ".claude", "skills", "infinitary-design"),
+    join(process.cwd(), ".claude", "skills", "miko-crew-design"),
+    join(world.homeDir, ".claude", "skills", "miko-crew-design"),
     { recursive: true },
   );
   const recordDir = crewmateSessionsDir(paths, CREWMATE_TASK);
@@ -838,17 +838,17 @@ async function homeReadsOverOneStep(calls: number) {
   let copying = 0;
   let copies = 0;
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-    if (channel === "inf:session:copy") copying += 1;
+    if (channel === "miko:session:copy") copying += 1;
     try {
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:copy") {
+      if (channel === "miko:session:copy") {
         copies += 1;
-        for (const file of (answer as WorkOrderResponse<"inf:session:copy">).files)
+        for (const file of (answer as WorkOrderResponse<"miko:session:copy">).files)
           if (reads) bytesCopied += Buffer.byteLength(file.data, "base64");
       }
       return answer;
     } finally {
-      if (channel === "inf:session:copy") copying -= 1;
+      if (channel === "miko:session:copy") copying -= 1;
     }
   });
   const session = await world.factory.open({
@@ -903,7 +903,7 @@ async function homeReadsOverOneStep(calls: number) {
     await copyAndCheck();
     expect(
       readdirSync(join(recordDir, "staged"), { recursive: true, encoding: "utf8" }),
-    ).toContainEqual(expect.stringMatching(/infinitary-design\/SKILL\.md$/));
+    ).toContainEqual(expect.stringMatching(/miko-crew-design\/SKILL\.md$/));
     // One more step, read from its first event to the check after its copy.
     reads = {};
     waiting.shift()?.();
@@ -996,8 +996,8 @@ it("keeps a placed record's copy home up to date however many files the home's c
   const { tasks, paths, devices } = world.placement;
   // The working copy's own skills, which each session stages beside its record there.
   cpSync(
-    join(process.cwd(), ".claude", "skills", "infinitary-design"),
-    join(world.homeDir, ".claude", "skills", "infinitary-design"),
+    join(process.cwd(), ".claude", "skills", "miko-crew-design"),
+    join(world.homeDir, ".claude", "skills", "miko-crew-design"),
     { recursive: true },
   );
   const recordDir = crewmateSessionsDir(paths, CREWMATE_TASK);
@@ -1007,7 +1007,7 @@ it("keeps a placed record's copy home up to date however many files the home's c
   let copying = 0;
   const copies: ("answered" | "refused")[] = [];
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-    if (channel !== "inf:session:copy") return ask(device, channel, args);
+    if (channel !== "miko:session:copy") return ask(device, channel, args);
     copying += 1;
     try {
       const answer = await ask(device, channel, args);
@@ -1120,8 +1120,8 @@ it.skipIf(process.getuid?.() === 0)(
     const { tasks, paths, devices } = world.placement;
     // The working copy's own skills, which the session stages beside its record there.
     cpSync(
-      join(process.cwd(), ".claude", "skills", "infinitary-design"),
-      join(world.homeDir, ".claude", "skills", "infinitary-design"),
+      join(process.cwd(), ".claude", "skills", "miko-crew-design"),
+      join(world.homeDir, ".claude", "skills", "miko-crew-design"),
       { recursive: true },
     );
     const theirs = placedTaskFolders(join(world.computerDir, "tasks"), CREWMATE_TASK).sessions;
@@ -1129,7 +1129,7 @@ it.skipIf(process.getuid?.() === 0)(
     let copying = 0;
     const copies: ("answered" | "refused")[] = [];
     const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-      if (channel !== "inf:session:copy") return ask(device, channel, args);
+      if (channel !== "miko:session:copy") return ask(device, channel, args);
       copying += 1;
       try {
         const answer = await ask(device, channel, args);
@@ -1272,13 +1272,13 @@ it.each([
     let copies = 0;
     let copying = 0;
     const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-      if (channel === "inf:session:copy") copying += 1;
+      if (channel === "miko:session:copy") copying += 1;
       try {
         const answer = await ask(device, channel, args);
-        if (channel === "inf:session:copy") copies += 1;
+        if (channel === "miko:session:copy") copies += 1;
         return answer;
       } finally {
-        if (channel === "inf:session:copy") copying -= 1;
+        if (channel === "miko:session:copy") copying -= 1;
       }
     });
     const session = await world.factory.open({
@@ -1364,10 +1364,10 @@ it.each([
     );
     try {
       await session.prompt("Read the footer.");
-      const requests = sent.mock.calls.filter((call) => call[1] === "inf:session:copy");
+      const requests = sent.mock.calls.filter((call) => call[1] === "miko:session:copy");
       expect(requests.length).toBeGreaterThan(0);
       for (const call of requests) {
-        const [request] = workOrders["inf:session:copy"].request.parse(call[2]);
+        const [request] = workOrders["miko:session:copy"].request.parse(call[2]);
         if (refresh) expect(request.refresh).toBe(true);
         else expect(request).not.toHaveProperty("refresh");
       }

@@ -15,11 +15,11 @@ on:
     branches: [main]
     paths:
       - "docs-site/**"
-      - ".claude/skills/infinitary-design/tokens/colors.css"
-      - ".claude/skills/infinitary-design/tokens/fonts.css"
-      - ".claude/skills/infinitary-design/tokens/typography.css"
-      - ".claude/skills/infinitary-design/assets/fonts/**"
-      - ".claude/skills/infinitary-design/assets/app-icon.svg"
+      - ".claude/skills/miko-crew-design/tokens/colors.css"
+      - ".claude/skills/miko-crew-design/tokens/fonts.css"
+      - ".claude/skills/miko-crew-design/tokens/typography.css"
+      - ".claude/skills/miko-crew-design/assets/fonts/**"
+      - ".claude/skills/miko-crew-design/assets/app-icon.svg"
       - ".github/workflows/docs-site-publish.yml"
       - "scripts/docs-site-whats-new.ts"
       - "src/shared/i18n/languages.ts"
@@ -156,11 +156,11 @@ jobs:
           # The push trigger's paths, which the workflow test holds equal.
           SITE_PATHS: >-
             docs-site/**
-            .claude/skills/infinitary-design/tokens/colors.css
-            .claude/skills/infinitary-design/tokens/fonts.css
-            .claude/skills/infinitary-design/tokens/typography.css
-            .claude/skills/infinitary-design/assets/fonts/**
-            .claude/skills/infinitary-design/assets/app-icon.svg
+            .claude/skills/miko-crew-design/tokens/colors.css
+            .claude/skills/miko-crew-design/tokens/fonts.css
+            .claude/skills/miko-crew-design/tokens/typography.css
+            .claude/skills/miko-crew-design/assets/fonts/**
+            .claude/skills/miko-crew-design/assets/app-icon.svg
             .github/workflows/docs-site-publish.yml
             scripts/docs-site-whats-new.ts
             src/shared/i18n/languages.ts

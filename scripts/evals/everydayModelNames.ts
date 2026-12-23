@@ -110,7 +110,7 @@ async function serveNames(
         routingRung: () => slots.routable(available()).rung,
       },
       appReads: async (channel) => {
-        if (channel !== "inf:models:slots")
+        if (channel !== "miko:models:slots")
           throw new Error("Only the model list is connected in this evaluation");
         return slots.view();
       },

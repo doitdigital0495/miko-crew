@@ -30,7 +30,7 @@ function callWords(name: string): string {
     case "WebSearch":
       return m.settingsHooksCallsWeb();
     default:
-      return name.startsWith("mcp__infinitary__") ? m.settingsHooksCallsApp() : name;
+      return name.startsWith("mcp__mikocrew__") ? m.settingsHooksCallsApp() : name;
   }
 }
 

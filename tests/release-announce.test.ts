@@ -252,7 +252,7 @@ describe("the X draft", () => {
     );
     expect(draft).toEqual({
       text: [
-        "Infinitary 0.8.8: 41 changes since 0.8.7.",
+        "Miko Crew 0.8.8: 41 changes since 0.8.7.",
         titles.map((title) => `– ${title}`).join("\n"),
         "https://docs.getinfinitary.com/whats-new/0-8-8/",
       ].join("\n\n"),

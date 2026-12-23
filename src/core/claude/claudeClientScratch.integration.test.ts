@@ -32,7 +32,7 @@ afterAll(async () => {
 
 describe("a boxed Claude client's own scratch", () => {
   it("lands in the box's temporary folder, not the shared /tmp/claude-<uid>", async () => {
-    const home = scratchDir("infinitary-claude-scratch-");
+    const home = scratchDir("miko-crew-claude-scratch-");
     const cwd = join(home, "repo");
     mkdirSync(cwd);
     const client = resolveClaudeExecutable();

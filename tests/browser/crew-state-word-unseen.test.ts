@@ -46,14 +46,14 @@ function pageHidden(hidden: boolean): void {
 test("the state words' clock stops while the crew cannot be seen, and a word is taught only while someone is present", async () => {
   const crew = await openCrewWindow();
   const { bridge } = crew;
-  const firstRun = freshHome()["inf:app:first-run"];
+  const firstRun = freshHome()["miko:app:first-run"];
   if (!firstRun || typeof firstRun === "function")
     throw new Error("A fresh home answers its first run");
   expect(firstRun, "a fresh profile has no word taught").toMatchObject({
     workingWordAt: null,
     idleWordAt: null,
   });
-  bridge.answer("inf:app:first-run:crew-word", (taught) => ({
+  bridge.answer("miko:app:first-run:crew-word", (taught) => ({
     ...firstRun,
     gateOpen: false,
     [taught === "working" ? "workingWordAt" : "idleWordAt"]: Date.now(),
@@ -68,16 +68,16 @@ test("the state words' clock stops while the crew cannot be seen, and a word is 
 
   // Section: nobody present. The showing is cut, the clock stops, and
   // nothing is taught however long the word would have stood.
-  bridge.push("inf:window:presence", { away: true, watched: true });
+  bridge.push("miko:window:presence", { away: true, watched: true });
   await expect.poll(wordOn, { message: "the word fades while nobody is present" }).toBe(false);
   expect(await readsOverASecond(), "reads while nobody is present").toBe(0);
   await new Promise((resolve) => setTimeout(resolve, CREW_STATE_WORD.shownMs));
-  expect(bridge.requests("inf:app:first-run:crew-word"), "taught while nobody is present").toEqual(
+  expect(bridge.requests("miko:app:first-run:crew-word"), "taught while nobody is present").toEqual(
     [],
   );
 
   // Section: someone back, then the page hidden: the clock stops again.
-  bridge.push("inf:window:presence", { away: false, watched: true });
+  bridge.push("miko:window:presence", { away: false, watched: true });
   await expect.poll(wordOn, { timeout: 10_000, message: "the word shows again" }).toBe(true);
   pageHidden(true);
   await expect.poll(wordOn, { message: "the word fades while the page is hidden" }).toBe(false);
@@ -86,7 +86,7 @@ test("the state words' clock stops while the crew cannot be seen, and a word is 
 
   // Section: shown in full with someone present, the word is taught once.
   await expect
-    .poll(() => bridge.requests("inf:app:first-run:crew-word").length, {
+    .poll(() => bridge.requests("miko:app:first-run:crew-word").length, {
       timeout: CREW_STATE_WORD.holdMs + CREW_STATE_WORD.shownMs + 5_000,
       message: "a word shown in full is taught",
     })

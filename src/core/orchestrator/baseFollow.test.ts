@@ -49,21 +49,21 @@ function commit(repo: string, file: string, text: string, subject: string): stri
  * `newer` at `replayed`.
  */
 function chain() {
-  const repo = scratchDir("infinitary-base-follow-");
+  const repo = scratchDir("miko-crew-base-follow-");
   run(repo, "init", "--initial-branch=main");
   run(repo, "config", "user.name", "Ada Crew");
   run(repo, "config", "user.email", "ada@example.com");
   commit(repo, "readme.md", "meter\n", "chore: start the meter");
-  run(repo, "checkout", "-b", "inf/csv-export");
+  run(repo, "checkout", "-b", "miko/csv-export");
   const first = commit(repo, "export.ts", "export const csv = 1;\n", "feat: add the CSV export");
-  run(repo, "checkout", "-b", "inf/export-panel");
+  run(repo, "checkout", "-b", "miko/export-panel");
   const second = commit(repo, "panel.ts", "export const panel = 1;\n", "feat: show the export");
   run(repo, "checkout", "main");
   commit(repo, "license.md", "MIT\n", "docs: add the license");
-  run(repo, "checkout", "inf/csv-export");
+  run(repo, "checkout", "miko/csv-export");
   run(repo, "rebase", "main");
   const newer = run(repo, "rev-parse", "HEAD");
-  run(repo, "checkout", "-b", "replayed", "inf/export-panel");
+  run(repo, "checkout", "-b", "replayed", "miko/export-panel");
   run(repo, "rebase", "--onto", newer, first);
   const replayed = run(repo, "rev-parse", "HEAD");
   return { repo, first, second, newer, replayed };
@@ -85,7 +85,7 @@ function setup(facts: ReturnType<typeof chain>) {
     repoId: "r1",
     shape: {
       kind: "implement",
-      built_on: { task: base.key, branch: "inf/csv-export", head: facts.first },
+      built_on: { task: base.key, branch: "miko/csv-export", head: facts.first },
     },
   });
   // The captain's kept approval of the first part covers its repair onto the newer default branch.
@@ -102,7 +102,7 @@ function setup(facts: ReturnType<typeof chain>) {
         host: "github.com",
         owner: "example",
         name: "meter",
-        branch: "inf/csv-export",
+        branch: "miko/csv-export",
         delivery: "direct-pr",
         method: "squash",
       },
@@ -158,7 +158,7 @@ describe("following the part under it", () => {
     expect(await followBase(tasks, later.id, rebuilt)).toBe(LEFT_OUT_WORDS.behindBase(facts.newer));
     const member = {
       taskId: "base",
-      branch: "inf/csv-export",
+      branch: "miko/csv-export",
       head: facts.newer,
       title: "feat: add the CSV export",
       body: "",
@@ -191,7 +191,7 @@ describe("following the part under it", () => {
     expect(await followBase(tasks, later.id, facts.replayed)).toBeUndefined();
     expect(tasks.get(later.id)?.shape?.built_on).toEqual({
       task: tasks.get("base")?.key,
-      branch: "inf/csv-export",
+      branch: "miko/csv-export",
       head: facts.newer,
     });
   });

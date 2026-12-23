@@ -203,7 +203,7 @@ const isGate = (step: Step) => step.name === BOTH;
 
 describe("the native gate on an affected request", () => {
   it.each([
-    "ios/Infinitary/InfinitaryApp/PhoneModel.swift",
+    "ios/MikoCrew/MikoCrewApp/PhoneModel.swift",
     "scripts/generate-phone-contract.ts",
     "scripts/generate-phone-cards.ts",
     "scripts/phone-contract-shapes.ts",
@@ -1019,7 +1019,7 @@ describe("a failing phone check", () => {
       "iphone/talk/72-xcrun.log",
       "ipad/talk-tasks-round-2/9-xcodebuild.log",
       "iphone/talk-tasks-round-3/9-xcodebuild.log",
-      "ipad/rest/phone.xcresult/Staging/1_Test/Diagnostics/InfinitaryUITests-71653F01-C0E0-418C-AAA9-959D2FAC473C-Configuration-Test Scheme Action-Iteration-1/scheduling.log",
+      "ipad/rest/phone.xcresult/Staging/1_Test/Diagnostics/MikoCrewUITests-71653F01-C0E0-418C-AAA9-959D2FAC473C-Configuration-Test Scheme Action-Iteration-1/scheduling.log",
     ];
     const files = [
       ...commandLogs,
@@ -1301,7 +1301,7 @@ describe("a phone request's last pass", () => {
 
   it("looks for the last pass on a branch, never on main, before the chooser reads it", () => {
     const branch = {
-      github: { event_name: "workflow_dispatch", ref: "refs/heads/inf/a-change" },
+      github: { event_name: "workflow_dispatch", ref: "refs/heads/miko/a-change" },
       inputs: { affected: true, evidence_run: "" },
     };
     expect(holds(condition(find), branch)).toBe(true);

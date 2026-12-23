@@ -319,7 +319,7 @@ export function buildFrameDocument(parts: FrameDocumentParts): string {
   const theme = escapeAttribute(parts.theme);
   return [
     "<!doctype html>",
-    `<html ${languageAttributes(parts.language)} data-theme="${theme}"${parts.held ? " data-inf-held" : ""}>`,
+    `<html ${languageAttributes(parts.language)} data-theme="${theme}"${parts.held ? " data-miko-held" : ""}>`,
     "<head>",
     `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(parts.csp)}">`,
     '<meta charset="utf-8">',
@@ -336,9 +336,9 @@ export function buildFrameDocument(parts: FrameDocumentParts): string {
 }
 
 /** The id of the element a panel document's runtime renders into. */
-export const PANEL_ROOT_ID = "inf-panel-root";
+export const PANEL_ROOT_ID = "miko-panel-root";
 /** The id of the JSON block a panel document carries its runtime's config in. */
-export const PANEL_CONFIG_ID = "inf-panel-config";
+export const PANEL_CONFIG_ID = "miko-panel-config";
 
 /** What the runtime reads out of a panel document: the config plus its panel module's URL. */
 export type PanelDocumentConfig = PanelFrameConfig & { module: string };

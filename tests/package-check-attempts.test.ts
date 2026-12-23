@@ -14,7 +14,7 @@ const names = Object.keys(outcomes) as (keyof typeof outcomes)[];
 it.for(names.flatMap((first) => names.map((second) => [first, second] as const)))(
   "bounds the package command when its first outcome is %s and the next would be %s",
   ([first, second]) => {
-    const marker = join(scratchDir("inf-package-attempt-"), "first-attempt");
+    const marker = join(scratchDir("miko-package-attempt-"), "first-attempt");
     const result = spawnSync(
       "bash",
       [
@@ -55,7 +55,7 @@ it.for(names.flatMap((first) => names.map((second) => [first, second] as const))
 // seconds later met the same mirror. A zypper retry reads openSUSE's files from
 // the host that serves them itself.
 it("retries a failed zypper call from the host that serves openSUSE's files itself", () => {
-  const root = scratchDir("inf-package-attempt-zypper-");
+  const root = scratchDir("miko-package-attempt-zypper-");
   const bin = join(root, "bin");
   const repos = join(root, "etc", "zypp", "repos.d");
   const service = join(root, "usr", "share", "zypp", "local", "service", "openSUSE", "repo");
@@ -150,7 +150,7 @@ it("retries a failed zypper call from the host that serves openSUSE's files itse
 // once, since the limit's SIGTERM ends pacman with its database lock still
 // taken. A pacman retry after the limit takes the lock the ended attempt left.
 it("retries a pacman call the limit ended past the database lock it left", () => {
-  const root = scratchDir("inf-package-attempt-pacman-");
+  const root = scratchDir("miko-package-attempt-pacman-");
   const bin = join(root, "bin");
   const lock = join(root, "var", "lib", "pacman", "db.lck");
   const readings = join(root, "readings");
@@ -242,7 +242,7 @@ it("retries a pacman call the limit ended from the fastest listed mirror", async
     const forwarder = await serve((response) =>
       response.writeHead(302, { location: `${slow}/aarch64/extra/extra.db` }).end(),
     );
-    const root = scratchDir("inf-package-attempt-mirror-");
+    const root = scratchDir("miko-package-attempt-mirror-");
     const bin = join(root, "bin");
     const readings = join(root, "readings");
     mkdirSync(bin);

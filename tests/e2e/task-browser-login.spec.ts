@@ -49,7 +49,7 @@ test("a crewmate types a kept login into a frame's form without ever reading it"
 }, info) => {
   void browserName;
   test.setTimeout(120_000);
-  const dir = scratchDir("infinitary-browser-login-");
+  const dir = scratchDir("miko-crew-browser-login-");
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };

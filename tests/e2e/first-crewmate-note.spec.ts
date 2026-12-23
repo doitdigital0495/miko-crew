@@ -92,7 +92,7 @@ const launch = (profile?: { userDataDir: string; homeDir: string }) =>
     modelsJson: (port) => mockProviderOverrideModelsJson(port, KEY_PROVIDER),
     scenarios: [firstCrewmateCard],
     ...(profile ?? { prepareHome: gitIdentityHome("New Person", "new-person@localhost") }),
-    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")) },
+    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")) },
   });
 
 test("a new person's first crewmate shows its note once, in place of the welcome", async () => {
@@ -146,10 +146,10 @@ test("a new person's first crewmate shows its note once, in place of the welcome
       // The send-off stage draws the first mate between a crew layer behind
       // it and one in front, the crewmate on one of them at a time, and the
       // Now panel's crewmate is live in place of its still.
-      await expect(body.locator('[data-inf-stage="sendoff"] canvas')).toHaveCount(3);
-      await expectLiveStage(body.locator('[data-inf-stage="sendoff"]'), 2);
-      await expectLiveStage(body.locator('[data-inf-stage="crewmate"]'), 1);
-      await expect(body.locator("[data-inf-stage-still]")).toBeHidden();
+      await expect(body.locator('[data-miko-stage="sendoff"] canvas')).toHaveCount(3);
+      await expectLiveStage(body.locator('[data-miko-stage="sendoff"]'), 2);
+      await expectLiveStage(body.locator('[data-miko-stage="crewmate"]'), 1);
+      await expect(body.locator("[data-miko-stage-still]")).toBeHidden();
       await stageAtRest(page);
       await windowShot(page, picture("1-note"));
     });
@@ -206,7 +206,7 @@ test("a new person's first crewmate shows its note once, in place of the welcome
 // confirming a saved How we work card still shows and steps aside for the first crewmate's note.
 test("an existing profile keeps its saved How we work card until the first crewmate's note takes its place", async () => {
   test.setTimeout(2 * 60_000);
-  const userDataDir = scratchDir("infinitary-saved-welcome-");
+  const userDataDir = scratchDir("miko-crew-saved-welcome-");
   const savedAt = Date.now() - 60_000;
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
@@ -236,7 +236,7 @@ test("an existing profile keeps its saved How we work card until the first crewm
     withMockProvider: true,
     scenarios: [firstCrewmateCard],
     prepareHome: gitIdentityHome("Old Profile", "old-profile@localhost"),
-    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")) },
+    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")) },
   });
   try {
     const { page, mockProvider } = launched;

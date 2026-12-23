@@ -73,7 +73,7 @@ const CARDS = [
 ];
 
 async function launchWithCards(keys: PresetId, cards: readonly (typeof CARDS)[number][] = CARDS) {
-  const userDataDir = scratchDir("infinitary-focus-landing-");
+  const userDataDir = scratchDir("miko-crew-focus-landing-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   for (const [index, card] of cards.entries()) {

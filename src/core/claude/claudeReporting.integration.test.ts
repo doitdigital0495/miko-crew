@@ -68,7 +68,7 @@ vi.setConfig({ testTimeout: 30_000 });
 
 /**
  * A company's Claude Code reporting setup in the person's own settings file
- * reaches the company's collector through Infinitary, never from Claude's
+ * reaches the company's collector through Miko Crew, never from Claude's
  * client directly: the collector gets the client's own batches unchanged,
  * as a terminal session's client would have sent them.
  *
@@ -291,7 +291,7 @@ async function turnWithSettings(
   env: Record<string, string>,
   options: { helper?: boolean; managed?: boolean } = {},
 ) {
-  const home = scratchDir("infinitary-claude-reporting-home-");
+  const home = scratchDir("miko-crew-claude-reporting-home-");
   const configDir = join(home, ".claude");
   mkdirSync(configDir, { recursive: true });
   writeFileSync(
@@ -341,7 +341,7 @@ async function turnWithSettings(
     },
   });
   const spec = crewmateSessionSpec(
-    appPathsFor(scratchDir("infinitary-claude-reporting-app-")),
+    appPathsFor(scratchDir("miko-crew-claude-reporting-app-")),
     {
       ...crewmateToolDelegate(),
       machineId: LOCAL_MACHINE_ID,
@@ -394,7 +394,7 @@ function requestIds(logs: unknown): string[] {
 }
 
 describe("a company's Claude Code setup in the person's settings file", () => {
-  it("receives Claude's own logs and metrics through Infinitary over OTLP/HTTP JSON, while each call is still priced live", async () => {
+  it("receives Claude's own logs and metrics through Miko Crew over OTLP/HTTP JSON, while each call is still priced live", async () => {
     const collector = await httpCollector();
     const from = api.requests.length;
     const { notes, priced, fromClient } = await turnWithSettings(
@@ -442,7 +442,7 @@ describe("a company's Claude Code setup in the person's settings file", () => {
     for (const request of [...logs, ...metrics]) {
       expect(
         request.headers["user-agent"],
-        "Infinitary sent it, not Claude's OpenTelemetry exporter",
+        "Miko Crew sent it, not Claude's OpenTelemetry exporter",
       ).not.toMatch(/OTel|OpenTelemetry/i);
       expect(request.headers.authorization).toBe(`Bearer ${COMPANY_TOKEN}`);
       expect(request.headers["x-helper-token"]).toBe(HELPER_TOKEN);
@@ -506,7 +506,7 @@ describe("a company's Claude Code setup in the person's settings file", () => {
   ] as const)(
     "reaches a collector on the company's own certificate authority that takes only its client certificates, over %s",
     async (_name, protocol, start, logsPath) => {
-      const tls = collectorTlsFixture(scratchDir("infinitary-collector-tls-"));
+      const tls = collectorTlsFixture(scratchDir("miko-crew-collector-tls-"));
       const collector = await start(tls, true);
       const { priced } = await turnWithSettings({
         ...setup(protocol, collector.url),
@@ -532,7 +532,7 @@ describe("a company's Claude Code setup in the person's settings file", () => {
     },
   );
 
-  it("gets nothing from Infinitary where an administrator's managed setup reports for Claude's client", async () => {
+  it("gets nothing from Miko Crew where an administrator's managed setup reports for Claude's client", async () => {
     const collector = await httpCollector();
     await turnWithSettings(setup("http/json", collector.url), { managed: true });
     expect(collector.received).toEqual([]);
@@ -556,7 +556,7 @@ describe("a secure collector without the setup's certificate authority", () => {
   }
 
   it("is reached when the computer's own trusted list holds the company's authority", async () => {
-    const tls = collectorTlsFixture(scratchDir("infinitary-collector-tls-"));
+    const tls = collectorTlsFixture(scratchDir("miko-crew-collector-tls-"));
     const collector = await httpCollector(tls);
     useSystemRootsForTests(() => [tls.ca]);
     expect((await forwardTo(collector.url, {}).send()).status).toBe(200);
@@ -564,7 +564,7 @@ describe("a secure collector without the setup's certificate authority", () => {
   });
 
   it("is named in Usage as not connecting securely once that has gone on for a minute", async () => {
-    const tls = collectorTlsFixture(scratchDir("infinitary-collector-tls-"));
+    const tls = collectorTlsFixture(scratchDir("miko-crew-collector-tls-"));
     const collector = await httpCollector(tls);
     useSystemRootsForTests(() => []);
     const clock = { at: 1_000_000 };
@@ -580,7 +580,7 @@ describe("a secure collector without the setup's certificate authority", () => {
   });
 
   it("is named the same way when it takes only client certificates and the setup has none", async () => {
-    const tls = collectorTlsFixture(scratchDir("infinitary-collector-tls-"));
+    const tls = collectorTlsFixture(scratchDir("miko-crew-collector-tls-"));
     const collector = await httpCollector(tls, true);
     const clock = { at: 1_000_000 };
     const { company, send } = forwardTo(

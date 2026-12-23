@@ -102,7 +102,7 @@ async function crewmateOn(
 }
 
 function projectWithPage(): string {
-  const folder = scratchDir("infinitary-page-project-");
+  const folder = scratchDir("miko-crew-page-project-");
   mkdirSync(join(folder, "game"));
   writeFileSync(join(folder, "game", "index.html"), "<!doctype html><title>Game</title>");
   return folder;
@@ -393,7 +393,7 @@ describe("a crewmate's write on a card", () => {
     expect(h.supervisor.cards.cardRead(theirs)).toEqual(before);
   });
 
-  it("refuses a write on another writer's card from a computer on an older Infinitary, writing nothing", async () => {
+  it("refuses a write on another writer's card from a computer on an older Miko Crew, writing nothing", async () => {
     const machines = {
       computers: () => ["mini"],
       ready: () => true,
@@ -418,7 +418,7 @@ describe("a crewmate's write on a card", () => {
     await expect(
       h.emitCard.run({ id: theirs, title: "Which level", body: "<p>The sea.</p>", actions: [] }),
     ).rejects.toThrow(
-      `Card refused: card ${theirs} is not this task's, and Mac mini runs an older Infinitary that cannot write on someone else's card. Nothing was written; reply on it or report the gap to the first mate.`,
+      `Card refused: card ${theirs} is not this task's, and Mac mini runs an older Miko Crew that cannot write on someone else's card. Nothing was written; reply on it or report the gap to the first mate.`,
     );
     expect(h.supervisor.cards.cardRead(theirs)).toEqual(before);
   });
@@ -675,7 +675,7 @@ async function reviewedWithProof() {
   mkdirSync(cards, { recursive: true });
 
   // The builder's selected proof, kept the way its report tool keeps a run's.
-  const evidenceDir = scratchDir("infinitary-proof-evidence-");
+  const evidenceDir = scratchDir("miko-crew-proof-evidence-");
   writeFileSync(join(evidenceDir, "popover.png"), poster);
   const run = await keepValidationEvidence(
     {
@@ -706,7 +706,7 @@ async function reviewedWithProof() {
         },
       ],
     },
-    { taskId: h.taskId, worktree: scratchDir("infinitary-proof-work-"), dir: cards, evidenceDir },
+    { taskId: h.taskId, worktree: scratchDir("miko-crew-proof-work-"), dir: cards, evidenceDir },
   );
   if (run.kind !== "run") throw new Error("Expected a kept run");
   let proof = recordValidation(
@@ -876,7 +876,7 @@ describe("a refused saved-story merge card", () => {
         return {
           title: "The story is ready",
           body: completionBody(
-            `<figure data-inf-demo="app-frame://media/${recordingId()}.mp4"><img src="app-frame://images/${pictureId()}.png" alt="The box at its starting place"></figure>`,
+            `<figure data-miko-demo="app-frame://media/${recordingId()}.mp4"><img src="app-frame://images/${pictureId()}.png" alt="The box at its starting place"></figure>`,
           ),
           pictures: [
             {
@@ -1072,7 +1072,7 @@ describe('a crewmate\'s standing yes beside a kept write (docs/forge.md, "A yes 
     seedProject(h.db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-meter-"),
+      path: scratchDir("miko-crew-meter-"),
       origin: "https://github.com/meter-co/meter.git",
       delivery: "direct-pr",
     });

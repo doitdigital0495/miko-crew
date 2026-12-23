@@ -36,7 +36,7 @@ Its shape says where the task stands, and its color backs that up.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **Backlog**: it waits for you to press **Start**.
   A task a crewmate filed while working on another task says, when you rest on it or on its board tile, whether your first mate has looked at it yet, and once it has, why it waits for you.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **Queued**: it starts by itself when it can.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Starting**: Infinitary is getting its crewmate ready.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Starting**: Miko Crew is getting its crewmate ready.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **Working**: a crewmate is working on it now.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **Working, on background work**: something its crewmate started, such as a long build or test run, is still running.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **Working, waiting for checks**: its crewmate waits for the checks on its change to finish.
@@ -255,9 +255,9 @@ It waits on every task that does the work, including parts added later.
 - It starts only once each of those tasks has merged its change, or finished with nothing to merge.
 - If one of them is dropped, the step does nothing and your first mate tells you.
 - If you asked for the step once the work is in a release, it waits until one of your project's tags holds the work; see [Automation](/automation/#when-it-runs).
-  Infinitary reads your project's tags itself every 5 minutes, so the step starts soon after a tag holds the work; a project that never tags its releases has nothing for it to wait on.
+  Miko Crew reads your project's tags itself every 5 minutes, so the step starts soon after a tag holds the work; a project that never tags its releases has nothing for it to wait on.
 
-Infinitary adds no closing words to a merged change, so an issue closes through that step's own task.
+Miko Crew adds no closing words to a merged change, so an issue closes through that step's own task.
 
 ## Closing a task
 

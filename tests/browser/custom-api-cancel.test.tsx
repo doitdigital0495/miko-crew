@@ -32,22 +32,22 @@ const DRAFT: CustomApiView = { ...SAVED, accountId: undefined, draftId: "draft-l
 test("Cancel while Save reaches the server saves nothing, and lets the draft that answers later go (INF-3307 audit)", async () => {
   let reached!: (result: CustomApiConnectResult) => void;
   const bridge = fakeBridge({
-    "inf:accounts:custom:profiles": [],
-    "inf:accounts:custom:address": {
+    "miko:accounts:custom:profiles": [],
+    "miko:accounts:custom:address": {
       destination: "https://llm.lab.example/v1",
       network: "private",
     },
     // The server's answer is on its way while the person presses Cancel.
-    "inf:accounts:custom:connect": () =>
+    "miko:accounts:custom:connect": () =>
       new Promise<CustomApiConnectResult>((resolve) => {
         reached = resolve;
       }),
-    "inf:accounts:custom:check": () => ({
+    "miko:accounts:custom:check": () => ({
       ...DRAFT,
       models: DRAFT.models.map((model) => ({ ...model, checked: true, state: "checked" })),
     }),
-    "inf:accounts:custom:save": () => SAVED,
-    "inf:accounts:custom:cancel": { ok: true },
+    "miko:accounts:custom:save": () => SAVED,
+    "miko:accounts:custom:cancel": { ok: true },
   });
   Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
@@ -58,7 +58,7 @@ test("Cancel while Save reaches the server saves nothing, and lets the draft tha
   try {
     await shown(".fm-custom-body");
     await userEvent.click(button(mount, "Save"));
-    await expect.poll(() => bridge.requests("inf:accounts:custom:connect").length).toBe(1);
+    await expect.poll(() => bridge.requests("miko:accounts:custom:connect").length).toBe(1);
 
     await userEvent.click(button(mount, "Cancel"));
     expect(mount.querySelector(".fm-custom-body")).toBeNull();
@@ -67,13 +67,13 @@ test("Cancel while Save reaches the server saves nothing, and lets the draft tha
     await expect
       .poll(
         () =>
-          bridge.requests("inf:accounts:custom:cancel").length +
-          bridge.requests("inf:accounts:custom:save").length,
+          bridge.requests("miko:accounts:custom:cancel").length +
+          bridge.requests("miko:accounts:custom:save").length,
       )
       .toBeGreaterThan(0);
-    expect(bridge.requests("inf:accounts:custom:save")).toEqual([]);
-    expect(bridge.requests("inf:accounts:custom:cancel")).toEqual([[DRAFT.draftId]]);
-    expect(bridge.requests("inf:accounts:custom:check")).toEqual([]);
+    expect(bridge.requests("miko:accounts:custom:save")).toEqual([]);
+    expect(bridge.requests("miko:accounts:custom:cancel")).toEqual([[DRAFT.draftId]]);
+    expect(bridge.requests("miko:accounts:custom:check")).toEqual([]);
   } finally {
     root.unmount();
     mount.remove();

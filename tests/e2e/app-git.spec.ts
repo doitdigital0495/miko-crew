@@ -43,7 +43,7 @@ test.beforeAll(async () => {
   vendoredVersion = execFileSync(join(vendored, "bin", "git"), ["--version"], {
     encoding: "utf8",
   }).trim();
-  const userDataDir = scratchDir("infinitary-app-git-");
+  const userDataDir = scratchDir("miko-crew-app-git-");
   const project = join(userDataDir, "ledger");
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" });
   git("init", "--initial-branch=main", project);
@@ -61,7 +61,7 @@ test.beforeAll(async () => {
   });
   db.close();
   // The person's shell adds nothing either: its path is the launch's own.
-  const { shell } = writeLoginShellStub(scratchDir("infinitary-login-shell-"), {});
+  const { shell } = writeLoginShellStub(scratchDir("miko-crew-login-shell-"), {});
   launched = await launchApp({
     scenarios: [gitStatus],
     withMockProvider: true,

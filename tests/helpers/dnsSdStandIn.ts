@@ -19,7 +19,7 @@ export function standInDnsSd(
   macs: readonly { name: string; at: string }[],
   options: { denied?: boolean } = {},
 ): string {
-  const path = join(scratchDir("infinitary-dns-sd-"), "dns-sd");
+  const path = join(scratchDir("miko-crew-dns-sd-"), "dns-sd");
   const announced = options.denied
     ? [`12:00:00.000  Error code ${POLICY_DENIED}`]
     : macs.map(
@@ -68,7 +68,7 @@ export function standInDnsSd(
 }
 
 /**
- * A stand-in for dns-sd that hears homes announcing Infinitary
+ * A stand-in for dns-sd that hears homes announcing Miko Crew
  * (`_infinitary._tcp`, docs/devices.md, "Finding the home again"), so a test
  * moves a home's address without this Mac's own network: `-B` for that
  * service lists the names `announce` last wrote, read again on every run,
@@ -80,7 +80,7 @@ export function standInHomeAnnouncements(): {
   program: string;
   announce: (homes: readonly { name: string; at: string }[]) => void;
 } {
-  const dir = scratchDir("infinitary-dns-sd-homes-");
+  const dir = scratchDir("miko-crew-dns-sd-homes-");
   const path = join(dir, "dns-sd");
   const names = join(dir, "names");
   writeFileSync(names, "");

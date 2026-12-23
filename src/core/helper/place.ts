@@ -18,7 +18,7 @@ import { isProfileRetired } from "../storage/retiredProfile";
  * folder of the macOS user it runs as. Nothing else in that folder is opened:
  * not the record, not the single-instance lock, not a sign-in.
  *
- * Across the Infinitary rename the work may still be in an older spelling's
+ * Across the Miko Crew rename the work may still be in an older spelling's
  * folder, until the one-time move brings that folder into this app's own
  * (docs/helper.md, "Under the other name"): the work is read where it is now.
  */

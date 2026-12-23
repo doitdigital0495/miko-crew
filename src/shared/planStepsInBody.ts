@@ -5,5 +5,5 @@
  * no longer asks for them.
  */
 export function withoutPlanStepsPanel(body: string): string {
-  return body.replace(/<section class="inf-plan-steps" data-inf-plan-steps>.*?<\/section>/gs, "");
+  return body.replace(/<section class="miko-plan-steps" data-miko-plan-steps>.*?<\/section>/gs, "");
 }

@@ -11,7 +11,7 @@ source:
   "#report-a-security-issue":
     "6adb789ec362dad8"
 title: Obtener ayuda
-description: Dónde hacer una pregunta sobre Infinitary, informar de un problema o informar de un problema de seguridad.
+description: Dónde hacer una pregunta sobre Miko Crew, informar de un problema o informar de un problema de seguridad.
 ---
 
 ## Hacer una pregunta o informar de un problema {#ask-a-question-or-report-a-problem}
@@ -24,17 +24,17 @@ Una imagen de la ventana ayuda.
 
 ## Enviar comentarios desde la app {#send-feedback-from-the-app}
 
-Puedes contarle al creador de Infinitary un problema o una idea sin salir de la app.
+Puedes contarle al creador de Miko Crew un problema o una idea sin salir de la app.
 
 1. Escribe `/feedback` y unas palabras en cualquier cuadro de mensaje, y envíalo.
    **Enviar comentarios…** en el menú Ayuda y **Enviar comentarios** en la búsqueda de comandos también lo empiezan.
-2. Un tripulante redacta una incidencia para el proyecto público de Infinitary en GitHub y te trae una tarjeta.
+2. Un tripulante redacta una incidencia para el proyecto público de Miko Crew en GitHub y te trae una tarjeta.
    La tarjeta muestra la incidencia exacta.
 3. Léela y luego presiona **Enviar comentarios**.
 
 Tu clic publica la incidencia una sola vez, públicamente, con tu propia cuenta de GitHub.
 Nada se publica antes de ese clic.
-Si Infinitary no tiene un inicio de sesión de GitHub, la tarjeta te da un enlace en su lugar.
+Si Miko Crew no tiene un inicio de sesión de GitHub, la tarjeta te da un enlace en su lugar.
 Abre el formulario de incidencias de GitHub con el informe ya escrito, para que lo publiques ahí.
 
 El informe deja fuera tus nombres, tus carpetas, tus proyectos y tus inicios de sesión.

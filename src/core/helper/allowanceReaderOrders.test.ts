@@ -48,7 +48,7 @@ async function world() {
     tell: async (channel, args) => {
       if (!signIns) throw new DeviceOutOfReachError();
       const [said] = args as [never];
-      return channel === "inf:work:sign-ins" ? signIns.changed(MINI.id, said) : { ok: true };
+      return channel === "miko:work:sign-ins" ? signIns.changed(MINI.id, said) : { ok: true };
     },
     log: () => {},
     homeChanges: () => CONTRACT_CHANGES.names,

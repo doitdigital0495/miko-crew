@@ -635,7 +635,7 @@ describe("One owner for integration names (INF-946)", () => {
 // INF-950's approved model: the service owns the rule, not the action's effect.
 describe("per-action approval (INF-950)", () => {
   function fixture() {
-    const dir = scratchDir("infinitary-action-approvals-");
+    const dir = scratchDir("miko-crew-action-approvals-");
     const store = new IntegrationSettingsStore(dir);
     const notes = ["Call the dentist to move Thursday's cleaning"];
     const actions = [
@@ -840,7 +840,7 @@ describe("per-action approval (INF-950)", () => {
     expect(seen).toEqual(["allow", "never", "ask"]);
   });
 
-  // The captain's answer on INF-9048's review: "Keep Allow once when Infinitary did not ask
+  // The captain's answer on INF-9048's review: "Keep Allow once when Miko Crew did not ask
   // about that send". The place's question says whether the app's own card came before it.
   it("marks a place's question about a call that ran with no card of the app's own, and no other", async () => {
     const f = fixture();
@@ -1050,7 +1050,7 @@ describe("per-action approval (INF-950)", () => {
 // finding 3's run, which wrote into one throwaway repository.
 describe("Allow for the rest of this task (INF-2993)", () => {
   function fixture() {
-    const dir = scratchDir("infinitary-task-allow-");
+    const dir = scratchDir("miko-crew-task-allow-");
     const store = new IntegrationSettingsStore(dir);
     const signIns = new Map([["github.com", { state: "ok" as const, login: "octo" }]]);
     const writes: { by: string; method: string; path: string }[] = [];
@@ -1443,7 +1443,7 @@ describe("a panel is one more caller (INF-2334 piece 1)", () => {
   // what its manifest names, its asks raise the same approval card, one per
   // action at a time, and Always allow lets its later calls run.
   function fixture() {
-    const dir = scratchDir("infinitary-panel-caller-");
+    const dir = scratchDir("miko-crew-panel-caller-");
     const store = new IntegrationSettingsStore(dir);
     const notes = ["Call the dentist to move Thursday's cleaning"];
     const actions: IntegrationActionSpec[] = [

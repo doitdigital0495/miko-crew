@@ -37,11 +37,11 @@ export const FRAME_TAG_SCRIPT = `  // A question the captain may skip (INF-4425)
     var first = !group.controls.some(function (control) { return control !== target && kindOf(control) === "checkbox" && control.checked; });
     if (!first) return;
     group.controls.forEach(function (control) {
-      if (kindOf(control) === "checkbox" && control.hasAttribute("data-inf-recommended")) control.checked = true;
+      if (kindOf(control) === "checkbox" && control.hasAttribute("data-miko-recommended")) control.checked = true;
     });
   }
   // The app's own lines under a select, As built first, then Recommended.
-  var SELECT_TAGS = ["data-inf-as-built", "data-inf-recommendation"];
+  var SELECT_TAGS = ["data-miko-as-built", "data-miko-recommendation"];
   function isSelectTag(element) {
     return element && SELECT_TAGS.some(function (attribute) { return element.hasAttribute(attribute); });
   }
@@ -62,7 +62,7 @@ export const FRAME_TAG_SCRIPT = `  // A question the captain may skip (INF-4425)
     var text = options.length ? word + ": " + options.map(words).join(", ") : "";
     if (tag.textContent !== text) tag.textContent = text;
   }
-  // Recommended is the author's pick; As built (data-inf-current) is what the
+  // Recommended is the author's pick; As built (data-miko-current) is what the
   // code does now. Both only tag: neither picks an option nor joins the
   // answer. On a question the captain may skip, the author's pick is its
   // Default (INF-4425): what a skip sends, drawn as a hollow ring while the
@@ -92,22 +92,22 @@ export const FRAME_TAG_SCRIPT = `  // A question the captain may skip (INF-4425)
       if (busy === null) control.removeAttribute("aria-busy");
       else control.setAttribute("aria-busy", busy);
     }
-    document.querySelectorAll("input[data-inf-current]:is([type=radio], [type=checkbox])").forEach(function (control) {
-      label(control, "data-inf-current-label", true);
+    document.querySelectorAll("input[data-miko-current]:is([type=radio], [type=checkbox])").forEach(function (control) {
+      label(control, "data-miko-current-label", true);
     });
     document.querySelectorAll("input:is([type=radio], [type=checkbox])").forEach(function (control) {
-      var marked = control.hasAttribute("data-inf-recommended");
+      var marked = control.hasAttribute("data-miko-recommended");
       var group = groups[control.name];
       var asDefault = marked && Boolean(group) && skippable(group);
-      label(control, "data-inf-recommended-label", marked && !asDefault);
-      label(control, "data-inf-default-label", asDefault);
+      label(control, "data-miko-recommended-label", marked && !asDefault);
+      label(control, "data-miko-default-label", asDefault);
       var ring = asDefault && !form.locked && untouched(group);
-      if (ring !== control.hasAttribute("data-inf-default-ring")) control.toggleAttribute("data-inf-default-ring", ring);
+      if (ring !== control.hasAttribute("data-miko-default-ring")) control.toggleAttribute("data-miko-default-ring", ring);
     });
     document.querySelectorAll("select").forEach(function (select) {
       var group = groups[select.name];
-      tagSelect(select, "data-inf-current", "data-inf-as-built", ${JSON.stringify(AS_BUILT_WORDS)});
-      tagSelect(select, "data-inf-recommended", "data-inf-recommendation", group && skippable(group) ? ${JSON.stringify(DEFAULT_WORDS)} : "Recommended");
+      tagSelect(select, "data-miko-current", "data-miko-as-built", ${JSON.stringify(AS_BUILT_WORDS)});
+      tagSelect(select, "data-miko-recommended", "data-miko-recommendation", group && skippable(group) ? ${JSON.stringify(DEFAULT_WORDS)} : "Recommended");
     });
     tagTradeoffs();
   }
@@ -117,27 +117,27 @@ export const FRAME_TAG_SCRIPT = `  // A question the captain may skip (INF-4425)
   // option's own is. The marks come drawn from the markup; only these two
   // states are the script's.
   function tradeoffChoice(mark) {
-    var value = mark.getAttribute("data-inf-tradeoff-pick");
+    var value = mark.getAttribute("data-miko-tradeoff-pick");
     var scope = mark.closest("fieldset") || document;
     return Array.from(scope.querySelectorAll("input:is([type=radio], [type=checkbox])")).find(function (control) {
       return control.value === value;
     }) || null;
   }
   function tagTradeoffs() {
-    document.querySelectorAll("[data-inf-tradeoff-pick]").forEach(function (mark) {
+    document.querySelectorAll("[data-miko-tradeoff-pick]").forEach(function (mark) {
       var control = tradeoffChoice(mark);
       var picked = Boolean(control && control.checked);
-      if (picked !== mark.hasAttribute("data-inf-tradeoff-picked")) mark.toggleAttribute("data-inf-tradeoff-picked", picked);
-      var asDefault = Boolean(control && Array.from(control.labels || []).some(function (owner) { return owner.hasAttribute("data-inf-default-label"); }));
-      if (asDefault !== mark.hasAttribute("data-inf-tradeoff-default")) mark.toggleAttribute("data-inf-tradeoff-default", asDefault);
+      if (picked !== mark.hasAttribute("data-miko-tradeoff-picked")) mark.toggleAttribute("data-miko-tradeoff-picked", picked);
+      var asDefault = Boolean(control && Array.from(control.labels || []).some(function (owner) { return owner.hasAttribute("data-miko-default-label"); }));
+      if (asDefault !== mark.hasAttribute("data-miko-tradeoff-default")) mark.toggleAttribute("data-miko-tradeoff-default", asDefault);
       var focused = Boolean(control && control === document.activeElement && control.matches(":focus-visible"));
-      if (focused !== mark.hasAttribute("data-inf-tradeoff-focused")) mark.toggleAttribute("data-inf-tradeoff-focused", focused);
+      if (focused !== mark.hasAttribute("data-miko-tradeoff-focused")) mark.toggleAttribute("data-miko-tradeoff-focused", focused);
     });
   }
   // A press on an option's mark picks the option, as a press on its row
   // would; the option's own control stays the keyboard's way to it.
   function pickTradeoff(event) {
-    var mark = event.target && event.target.closest ? event.target.closest("[data-inf-tradeoff-pick]") : null;
+    var mark = event.target && event.target.closest ? event.target.closest("[data-miko-tradeoff-pick]") : null;
     if (!mark || form.locked) return;
     var control = tradeoffChoice(mark);
     if (!control || control.disabled) return;

@@ -6,7 +6,7 @@ import type { TaskView } from "./tasks";
  * The now panel's one rule (task-system design section 10, P4): which
  * board rows the panel shows and under which group. The Tasks panel, an
  * ordinary panel folder (src/panels/now/), reads it from the panel library
- * (`@infinitary/ui`), as its board's lanes do and as any panel that draws
+ * (`@mikocrew/ui`), as its board's lanes do and as any panel that draws
  * tasks may; the record card's meta line names a row's state in the same
  * words.
  *

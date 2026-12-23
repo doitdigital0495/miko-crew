@@ -29,17 +29,17 @@ test("a first mate card keeps its top and height as working shows and hides", as
   const messages: CardMessage[] = [];
   const say = (cardId: string, who: CardMessage["who"], text: string) =>
     messages.push({ id: messages.length + 1, cardId, who, text, at: Date.now() });
-  bridge.answer("inf:cards:reply", (cardId, reply) => {
+  bridge.answer("miko:cards:reply", (cardId, reply) => {
     const text = typeof reply === "string" ? reply : (reply.text ?? "");
     say(cardId, "captain", text);
     void (async () => {
       await later();
       say(cardId, "firstmate", ANSWER);
-      bridge.push("inf:cards:thread", { cardId, messages: [...messages] } satisfies CardThread);
+      bridge.push("miko:cards:thread", { cardId, messages: [...messages] } satisfies CardThread);
     })();
     return { cardId, messages: [...messages] } satisfies CardThread;
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await page.viewport(1280, 800);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -64,11 +64,11 @@ test("a first mate card keeps its top and height as working shows and hides", as
   const working = () => list().querySelector("[data-thread-working]");
   const readings: { at: string; box: Box }[] = [];
   for (const turn of [1, 2]) {
-    bridge.push("inf:event", { type: "firstmate_state", busy: true });
+    bridge.push("miko:event", { type: "firstmate_state", busy: true });
     await expect.poll(working).not.toBeNull();
     await stageAtRest();
     readings.push({ at: `working ${turn}`, box: box() });
-    bridge.push("inf:event", { type: "firstmate_state", busy: false });
+    bridge.push("miko:event", { type: "firstmate_state", busy: false });
     await expect.poll(working).toBeNull();
     await stageAtRest();
     readings.push({ at: `idle ${turn}`, box: box() });

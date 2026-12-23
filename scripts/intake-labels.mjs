@@ -21,7 +21,7 @@ export const PR_WELCOME = "pr-welcome";
 /** The commit statuses main's branch rule requires of an outside pull request. */
 export const REQUIRED = Object.freeze([
   "Contributor License Agreement",
-  "PR raised with Infinitary's Careful review",
+  "PR raised with Miko Crew's Careful review",
 ]);
 
 /**

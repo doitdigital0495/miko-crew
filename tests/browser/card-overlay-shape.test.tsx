@@ -36,11 +36,11 @@ test("on Windows the overlay tells the boxes it draws, which hold the card and i
   const home = await seededHome({ titles: TITLES });
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:overlay:start", { cardId: null });
-  bridge.answer("inf:overlay:ready", { ok: true });
-  bridge.answer("inf:overlay:shape", { ok: true });
-  bridge.answer("inf:overlay:wide", { ok: true });
-  bridge.answer("inf:overlay:hide", { ok: true });
+  bridge.answer("miko:overlay:start", { cardId: null });
+  bridge.answer("miko:overlay:ready", { ok: true });
+  bridge.answer("miko:overlay:shape", { ok: true });
+  bridge.answer("miko:overlay:wide", { ok: true });
+  bridge.answer("miko:overlay:hide", { ok: true });
   document.documentElement.setAttribute(PLATFORM_ATTRIBUTE, "win32");
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL.width, PANEL.height);
@@ -48,7 +48,7 @@ test("on Windows the overlay tells the boxes it draws, which hold the card and i
   await expect.element(page.getByRole("region", { name: TITLES[0], exact: true })).toBeVisible();
   await stageAtRest();
 
-  const latest = () => bridge.requests("inf:overlay:shape").at(-1)?.[0] ?? [];
+  const latest = () => bridge.requests("miko:overlay:shape").at(-1)?.[0] ?? [];
   const card = shownEntry()?.getBoundingClientRect();
   if (!card) throw new Error("The overlay shows no card");
   const x = (card.left + card.right) / 2;
@@ -72,6 +72,6 @@ test("on Windows the overlay tells the boxes it draws, which hold the card and i
   for (const [where, px, py] of clear) expect(inside(boxes, px, py), where).toBe(false);
   // Windows has no pointer forwarding here: the page never tells where the pointer is.
   window.dispatchEvent(new MouseEvent("mousemove", { clientX: x, clientY: card.top + 10 }));
-  expect(bridge.requests("inf:overlay:pointer")).toEqual([]);
+  expect(bridge.requests("miko:overlay:pointer")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

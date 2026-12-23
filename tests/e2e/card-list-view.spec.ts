@@ -74,7 +74,7 @@ function seed(userDataDir: string, items: readonly SeedRow[] = seeds): void {
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature.
 test("the card list opens a card, goes back, and returns once the card is handled", async ({}) => {
-  const userDataDir = scratchDir("infinitary-card-list-");
+  const userDataDir = scratchDir("miko-crew-card-list-");
   seed(userDataDir);
   const first = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -189,7 +189,7 @@ test("the card list opens a card, goes back, and returns once the card is handle
 // which Playwright's Electron launcher otherwise turns off.
 // biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature.
 test("a row that shifts under the stationary pointer shows its hover buttons immediately", async ({}) => {
-  const userDataDir = scratchDir("infinitary-card-list-hover-");
+  const userDataDir = scratchDir("miko-crew-card-list-hover-");
   const hoverSeeds = [seeds[0], seeds[4], seeds[1], seeds[2], seeds[3]] as const;
   seed(userDataDir, hoverSeeds);
   const launched = await launchApp({
@@ -249,7 +249,7 @@ test("a row that shifts under the stationary pointer shows its hover buttons imm
 // the pager counts cards only, and Esc returns the way you came.
 // biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature.
 test("the view commands walk list, stack and conversation, and Esc returns the way you came", async ({}) => {
-  const userDataDir = scratchDir("infinitary-center-views-");
+  const userDataDir = scratchDir("miko-crew-center-views-");
   seed(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -352,7 +352,7 @@ test("the view commands walk list, stack and conversation, and Esc returns the w
 
 test("the Mac’s default view shortcuts reach all three views", { tag: MAC_ONLY_TAG }, async () => {
   test.skip(process.platform !== "darwin", "Ctrl+Alt+Arrow belongs to the desktop on Ctrl systems");
-  const userDataDir = scratchDir("infinitary-center-view-shortcuts-");
+  const userDataDir = scratchDir("miko-crew-center-view-shortcuts-");
   seed(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {

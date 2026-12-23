@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "subscriptions",
       "title": "Connect Amazon Bedrock for Claude models",
-      "body": "Connect Amazon Bedrock with an AWS profile or a Bedrock API key and choose an AWS region. Infinitary shows which Claude models you can use and this month’s estimated spend.",
+      "body": "Connect Amazon Bedrock with an AWS profile or a Bedrock API key and choose an AWS region. Miko Crew shows which Claude models you can use and this month’s estimated spend.",
       "picture": {
         "dark": "amazon-bedrock-dark.webp",
         "light": "amazon-bedrock-light.webp",

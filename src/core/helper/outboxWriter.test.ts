@@ -51,7 +51,7 @@ function countingFs(failNextWrite = { armed: false }) {
 
 describe("the outbox's writer", () => {
   it("writes a burst asked of one task during its sync in one sync, in order", () => {
-    const dir = scratchDir("infinitary-outbox-burst-");
+    const dir = scratchDir("miko-crew-outbox-burst-");
     const file = join(dir, "outbox.jsonl");
     const { io, counts } = countingFs();
     const news: OutboxNews[] = [];
@@ -69,7 +69,7 @@ describe("the outbox's writer", () => {
   });
 
   it("takes back a write that failed and writes it once when tried again", () => {
-    const dir = scratchDir("infinitary-outbox-failed-");
+    const dir = scratchDir("miko-crew-outbox-failed-");
     const file = join(dir, "outbox.jsonl");
     const fail = { armed: false };
     const { io } = countingFs(fail);
@@ -99,7 +99,7 @@ describe("the outbox's writer", () => {
   });
 
   it("trims to the home's kept number and keeps the newest line unless told to let all go", () => {
-    const dir = scratchDir("infinitary-outbox-trim-");
+    const dir = scratchDir("miko-crew-outbox-trim-");
     const file = join(dir, "outbox.jsonl");
     const core = outboxWriterCore(fs, () => {});
     core.receive({ kind: "append", id: 1, file, lines: line(1) + line(2) + line(3), through: 3 });
@@ -115,7 +115,7 @@ describe("the outbox's writer", () => {
   });
 
   it("saves the task's state after the events asked before it", () => {
-    const dir = scratchDir("infinitary-outbox-state-");
+    const dir = scratchDir("miko-crew-outbox-state-");
     const file = join(dir, "outbox.jsonl");
     const to = join(dir, "state.json");
     const order: string[] = [];
@@ -140,7 +140,7 @@ describe("the outbox's writer", () => {
   });
 
   it("writes on a thread of its own and leaves every event asked on disk at its close", async () => {
-    const dir = scratchDir("infinitary-outbox-thread-");
+    const dir = scratchDir("miko-crew-outbox-thread-");
     const file = join(dir, "outbox.jsonl");
     const synced: number[] = [];
     const writer = new OutboxWriter({
@@ -164,7 +164,7 @@ describe("the outbox's writer", () => {
   });
 
   it("asks a new writer for every order not done when its thread stops on its own", async () => {
-    const dir = scratchDir("infinitary-outbox-lost-");
+    const dir = scratchDir("miko-crew-outbox-lost-");
     const file = join(dir, "outbox.jsonl");
     const failures: string[] = [];
     let starts = 0;
@@ -194,7 +194,7 @@ describe("the outbox's writer", () => {
   // Intent: #740 review: a removal or an order's answer that waits for the
   // outbox never waits on a full disk, nor on events asked after it.
   it("ends a wait at a failed write or at the orders asked before it, and forgets a removed task's writes", async () => {
-    const dir = scratchDir("infinitary-outbox-wait-");
+    const dir = scratchDir("miko-crew-outbox-wait-");
     const file = join(dir, "outbox.jsonl");
     const fail = { armed: true };
     const stepped = steppedOutbox(countingFs(fail).io);

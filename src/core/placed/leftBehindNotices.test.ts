@@ -189,7 +189,7 @@ describe("a computer's list as the home reads it", () => {
       programs: [],
       runs: [{ ...LIST.runs[0], key: "INF-2413" }],
     });
-    expect(asked).toEqual(["inf:computer:left-behind"]);
+    expect(asked).toEqual(["miko:computer:left-behind"]);
     // Every task still keeping something there, finished or not, so the home
     // marks the others' close reports resolved.
     expect(resolved).toEqual([["mini", [FINISHED, OPEN]]]);

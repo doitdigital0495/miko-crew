@@ -69,7 +69,7 @@ test.describe("the personal extension host (Step 2)", () => {
   }
 
   test.beforeAll(async () => {
-    const userDataDir = scratchDir("infinitary-e2e-personal-");
+    const userDataDir = scratchDir("miko-crew-e2e-personal-");
     workspace = join(userDataDir, "fleet", "personal");
     mkdirSync(workspace, { recursive: true });
     cpSync(join(process.cwd(), "tests", "fixtures", "personal"), workspace, { recursive: true });

@@ -235,7 +235,7 @@ test("a computer that cannot confirm the person turns off the crew's part of Sec
       await app.evaluate(async () =>
         (
           await (globalThis as SecretsJourneyGlobal).secretsJourney.core.dispatch(
-            "inf:cards:list",
+            "miko:cards:list",
             [],
           )
         ).map((card) => card.title),

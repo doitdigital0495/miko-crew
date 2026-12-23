@@ -71,7 +71,7 @@ export async function addChecked(
 export const standInBundle = (record: string, uid = THEIR_UID) => standInFirstmate(record, uid);
 
 export function otherUser(extra: Record<string, string> = {}) {
-  const home = scratchDir("infinitary-remote-user-");
+  const home = scratchDir("miko-crew-remote-user-");
   const work = join(home, "work");
   return {
     home,
@@ -113,7 +113,7 @@ export async function home(options: {
   const pairing = new DevicePairing({
     // Where the app keeps it has a space in it, as Application Support does.
     dir:
-      options.dir ?? join(scratchDir("infinitary-remote-home-"), "Application Support", "devices"),
+      options.dir ?? join(scratchDir("miko-crew-remote-home-"), "Application Support", "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     port,

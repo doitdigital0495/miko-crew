@@ -53,7 +53,7 @@ describe('a site\'s copy button (docs/task-browser.md, "Copy")', () => {
 
   it("may write on the page a sign-in he took control for opens in the kept profile", async () => {
     const h = harness({
-      signIns: new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000),
+      signIns: new WebSignIns(scratchDir("miko-crew-web-sign-ins-"), () => 1_000),
       now: () => 1_000,
     });
     await h.browsers.forTask("t1").navigate({ url: URL });

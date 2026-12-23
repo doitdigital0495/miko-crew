@@ -9,7 +9,7 @@ import { contractChange, listsChange } from "./contractChanges";
  */
 export const WEB_SEARCH_SERVICES = contractChange("web-search-services");
 
-const WEB_SEARCH_VIEWS = new Set(["inf:settings:web-search:get", "inf:settings:web-search:set"]);
+const WEB_SEARCH_VIEWS = new Set(["miko:settings:web-search:get", "miko:settings:web-search:set"]);
 
 /**
  * An answer as a view without the change reads it: the Web search list

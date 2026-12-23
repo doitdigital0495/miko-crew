@@ -151,7 +151,7 @@ pnpm codesign:verify                  # report identity + designated requirement
 rm -rf ~/.infinitary/local-codesign   # full reset (costs one fresh grant)
 ```
 
-## After the Infinitary rename
+## After the Miko Crew rename
 
 The certificate is "Infinitary Local Dev", in `~/.infinitary/local-codesign`, and the signing identifier is `com.getinfinitary.infinitary.dev`.
 The captain runs `pnpm codesign:local` once before the captain's next `pnpm dev`, which makes Infinitary Local Dev in `~/.infinitary/local-codesign` and signs the dev Electron with it.

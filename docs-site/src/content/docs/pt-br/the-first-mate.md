@@ -26,7 +26,7 @@ title: O imediato
 description: Quem é o seu imediato, o que ele faz e o que não faz, como falar com ele e como escolher o modelo com que ele responde.
 ---
 
-Seu imediato é com quem você fala no Infinitary.
+Seu imediato é com quem você fala no Miko Crew.
 Ele aparece no meio da janela e comanda a sua tripulação.
 
 ## O que o seu imediato faz {#what-your-first-mate-does}
@@ -90,7 +90,7 @@ Pressione ou segure a tecla de ditado para falar.
 A dica na caixa de mensagem diz qual é: “digite, ou pressione/segure o ⌥ direito para falar”.
 No Linux e no Windows, a tecla é o Ctrl direito.
 O que você diz vira texto no seu próprio computador, e você pode editá-lo antes de enviar.
-Você pode falar o quanto precisar: a cada dois minutos, mais ou menos, as palavras até ali entram na mensagem enquanto o Infinitary continua ouvindo. Depois de 20 minutos ele para de ouvir, mantém cada palavra e avisa abaixo da caixa de mensagem; o toque que você quis dar para parar não começa nada novo.
+Você pode falar o quanto precisar: a cada dois minutos, mais ou menos, as palavras até ali entram na mensagem enquanto o Miko Crew continua ouvindo. Depois de 20 minutos ele para de ouvir, mantém cada palavra e avisa abaixo da caixa de mensagem; o toque que você quis dar para parar não começa nada novo.
 Para trocar a tecla ou desativar o ditado, use **Ditado** em [Ajustes → Geral](/pt-br/settings/#general).
 
 ### Responder em um cartão {#answer-it-on-a-card}
@@ -126,7 +126,7 @@ Abrir e ler a conversa não diz nada ao seu imediato.
 
 Seu imediato responde por meio de uma das suas assinaturas.
 Para escolher o modelo, abra Ajustes → Inteligência e use **Modelo do imediato**.
-**Automático (pelas assinaturas)** deixa o Infinitary escolher entre o que as suas assinaturas oferecem.
+**Automático (pelas assinaturas)** deixa o Miko Crew escolher entre o que as suas assinaturas oferecem.
 Uma mudança vale a partir da próxima vez que o seu imediato estiver ocioso.
 
 Se você tem duas contas no mesmo provedor, a linha mostra **Modelo e conta do imediato**, e você também pode escolher a conta.
@@ -142,7 +142,7 @@ Seu imediato vive em um computador.
 Seu celular e seus outros computadores o alcançam ali.
 Configure-o em um computador que fique ligado o máximo possível.
 
-Quando esse computador está em repouso ou o Infinitary está fechado nele, seu imediato não consegue responder.
-Para abrir o Infinitary quando você faz login, ative **Abrir ao fazer login** em Ajustes → Geral.
+Quando esse computador está em repouso ou o Miko Crew está fechado nele, seu imediato não consegue responder.
+Para abrir o Miko Crew quando você faz login, ative **Abrir ao fazer login** em Ajustes → Geral.
 
 Para alcançar seu imediato de outro lugar, veja [Seus outros computadores](/pt-br/your-other-computers/) e [iPhone e iPad](/pt-br/iphone-and-ipad/).

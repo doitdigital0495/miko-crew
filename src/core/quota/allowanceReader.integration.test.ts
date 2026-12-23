@@ -86,7 +86,7 @@ describe("the allowance reader's runner", () => {
       plan: "Team hub",
       windows: [
         { id: "seven_day", label: "weekly", percentRemaining: 62, resetsAtMs: resetsAt },
-        // Any other id bounds the whole account under Infinitary's own id.
+        // Any other id bounds the whole account under Miko Crew's own id.
         { id: "reader_1", label: "team pool", percentRemaining: 15 },
       ],
     });

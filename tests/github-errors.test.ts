@@ -69,13 +69,13 @@ describe("a check's refusal as GitHub reads it", () => {
     const printed: string[] = [];
     vi.spyOn(console, "error").mockImplementation((line: string) => printed.push(line));
     const error = staleGeneratedFile(
-      "ios/Infinitary/InfinitaryApp/PhoneTheme.generated.swift",
+      "ios/MikoCrew/MikoCrewApp/PhoneTheme.generated.swift",
       "node scripts/generate-phone-theme.ts",
       ACTIONS,
     );
     expect(error).toBeInstanceOf(Error);
     expect(printed).toEqual([
-      "::error file=ios/Infinitary/InfinitaryApp/PhoneTheme.generated.swift,title=Generated file out of step::ios/Infinitary/InfinitaryApp/PhoneTheme.generated.swift: out of step with its generator; run node scripts/generate-phone-theme.ts and commit the result",
+      "::error file=ios/MikoCrew/MikoCrewApp/PhoneTheme.generated.swift,title=Generated file out of step::ios/MikoCrew/MikoCrewApp/PhoneTheme.generated.swift: out of step with its generator; run node scripts/generate-phone-theme.ts and commit the result",
     ]);
   });
 });

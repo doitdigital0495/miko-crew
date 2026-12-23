@@ -24,7 +24,7 @@ afterEach(async () => {
 const released = (older?: Parameters<typeof googleWorld>[3]) =>
   googleWorld(cleanup, undefined, false, older, undefined, false);
 
-/** A sign-in an earlier version made with no client recorded: with Infinitary's own, or a development run's. */
+/** A sign-in an earlier version made with no client recorded: with Miko Crew's own, or a development run's. */
 const signedInEarlier: Parameters<typeof googleWorld>[3] = async (dir, google, keys) => {
   const { refresh } = google.grantEarlier([...GOOGLE_SCOPES]);
   const key = await keys.keys.keepHidden({
@@ -189,8 +189,8 @@ describe("setting up the person's own Google client", () => {
     });
   });
 
-  it("reads a sign-in made with Infinitary's retired client as needing a sign-in, and never sends it to Google", async () => {
-    // INF-6344: Infinitary's own client is gone, so nothing can renew such a sign-in.
+  it("reads a sign-in made with Miko Crew's retired client as needing a sign-in, and never sends it to Google", async () => {
+    // INF-6344: Miko Crew's own client is gone, so nothing can renew such a sign-in.
     const { google, clock, integrations } = await released(signedInEarlier);
     allowIntegrationReads(integrations);
     expect(integrations.view().integrations[0]?.health).toBe("needs_reauth");

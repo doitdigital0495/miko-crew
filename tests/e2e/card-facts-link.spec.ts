@@ -59,7 +59,7 @@ function mergeCard(): Card {
 }
 
 test("a press on the fact strip's pull request link opens it though the strip refreshes under it", async () => {
-  const userDataDir = scratchDir("infinitary-card-facts-link-");
+  const userDataDir = scratchDir("miko-crew-card-facts-link-");
   // Checks that ran for 14 minutes, read 93 s ago (INF-587).
   const delivery = {
     mode: "direct-pr" as const,

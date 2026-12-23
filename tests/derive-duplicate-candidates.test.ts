@@ -126,7 +126,7 @@ describe("reading a real database", () => {
   let dbPath: string;
 
   beforeEach(() => {
-    dir = scratchDir("infinitary-dupes-");
+    dir = scratchDir("miko-crew-dupes-");
     dbPath = join(dir, "firstmate.db");
     const db = openDatabase(dir);
     const cards = new CardStore(db);

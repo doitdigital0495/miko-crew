@@ -346,8 +346,8 @@ async function runTurn(id: number | string, sessionId: string, steps: AgyStep[])
       const toolCall = {
         sessionUpdate: "tool_call",
         toolCallId,
-        name: `mcp_infinitary_${step.tool.name}`,
-        title: `Run mcp_infinitary_${step.tool.name}`,
+        name: `mcp_mikocrew_${step.tool.name}`,
+        title: `Run mcp_mikocrew_${step.tool.name}`,
         kind: "other",
         status: "pending",
         rawInput: step.tool.args,

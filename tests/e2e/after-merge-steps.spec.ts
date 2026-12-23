@@ -88,7 +88,7 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
   const steps = variant === "steps" || variant === "waits";
   test(`a merge card ${VARIANTS[variant].name}`, async () => {
     test.setTimeout(3 * 60_000);
-    const userDataDir = scratchDir("infinitary-after-merge-");
+    const userDataDir = scratchDir("miko-crew-after-merge-");
     const dir = join(userDataDir, "meterlab");
     git("init", "--initial-branch=main", dir);
     git("-C", dir, "config", "user.name", "Test");

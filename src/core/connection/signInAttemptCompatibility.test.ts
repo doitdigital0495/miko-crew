@@ -21,7 +21,7 @@ it("leaves a waiting sign-in's attempt out for a view without the change", async
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:integrations:list") return waiting;
+      if (channel === "miko:integrations:list") return waiting;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -35,12 +35,12 @@ it("leaves a waiting sign-in's attempt out for a view without the change", async
   });
   const { attempt: _attempt, ...namedOnly } = waiting.signingIn ?? { name: "", page: "" };
   const asOlder = { ...waiting, signingIn: namedOnly };
-  expect(olderView.parse(await older.invoke("inf:integrations:list", []))).toEqual(asOlder);
-  expect(await current.invoke("inf:integrations:list", [])).toEqual(waiting);
-  at.events.emit("inf:integrations", waiting);
-  const pushed = await older.push((push) => push.channel === "inf:integrations");
+  expect(olderView.parse(await older.invoke("miko:integrations:list", []))).toEqual(asOlder);
+  expect(await current.invoke("miko:integrations:list", [])).toEqual(waiting);
+  at.events.emit("miko:integrations", waiting);
+  const pushed = await older.push((push) => push.channel === "miko:integrations");
   expect(olderView.parse(pushed.payload)).toEqual(asOlder);
-  expect((await current.push((push) => push.channel === "inf:integrations")).payload).toEqual(
+  expect((await current.push((push) => push.channel === "miko:integrations")).payload).toEqual(
     waiting,
   );
   await older.close();

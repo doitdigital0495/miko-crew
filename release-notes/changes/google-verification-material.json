@@ -4,7 +4,7 @@
       "id": "google-private-alpha",
       "kind": "feature",
       "title": "Connect Google for private testing",
-      "body": "Google is now available in Settings → Integrations for Gmail and Calendar. Mail and calendar changes ask for your approval. Google still warns that Infinitary is unverified, and some accounts cannot connect.",
+      "body": "Google is now available in Settings → Integrations for Gmail and Calendar. Mail and calendar changes ask for your approval. Google still warns that Miko Crew is unverified, and some accounts cannot connect.",
       "area": "settings",
       "picture": {
         "dark": "google-private-alpha-dark.webp",

@@ -6,7 +6,7 @@ import { git } from "./git";
 
 /**
  * The warm worktree pool (scout fm3000-warm-worktree-pool-s1, captain's
- * board answer 2026-09-23: "Hybrid - Infinitary code, treehouse design"). A
+ * board answer 2026-09-23: "Hybrid - Miko Crew code, treehouse design"). A
  * closed task's working copy is not deleted: once its work is saved (the
  * kept ref, #270), it is reset clean - every tracked change and every
  * untracked or ignored file gone except `node_modules` - and parked here,

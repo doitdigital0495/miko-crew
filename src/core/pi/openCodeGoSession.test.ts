@@ -43,7 +43,7 @@ it("sends the question session's ID as x-opencode-session, with the account's ow
   });
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 
-  const dir = scratchDir("infinitary-opencode-go-session-");
+  const dir = scratchDir("miko-crew-opencode-go-session-");
   mkdirSync(dir, { recursive: true });
   const authPath = join(dir, "auth.json");
   writeFileSync(

@@ -154,18 +154,18 @@ export function startCardOverlay(options: CardOverlayWindowOptions): CardOverlay
     // there the panel takes clicks only inside the boxes the page draws (`shape`).
     if (windows) win.setShape(overlayShape([], 1, win.getBounds()));
     else win.setIgnoreMouseEvents(true, { forward: true });
-    // A press on the card can make Infinitary the active app although the panel is nonactivating
+    // A press on the card can make Miko Crew the active app although the panel is nonactivating
     // (seen on macOS 26), and the game then has no keys once the panel goes.
     let pressed = false;
     win.webContents.on("before-mouse-event", (_event, mouse) => {
       if (mouse.type === "mouseDown") pressed = true;
     });
-    // The app in front at the press, the game: hiding Infinitary instead would activate whichever
+    // The app in front at the press, the game: hiding Miko Crew instead would activate whichever
     // app the system orders next, which after a Command-Tab is not the game.
     let behind: ReturnType<typeof frontApp> = Promise.resolve(null);
     // On Windows the window in front at the press, which the panel always takes the front from.
     let behindWindow: FrontWindow | null = null;
-    // A panel that lost the keys first went because the person moved to another app, Infinitary's
+    // A panel that lost the keys first went because the person moved to another app, Miko Crew's
     // own window included, which keeps them. Each way out passes here once while the panel shows.
     const handBack = () => {
       if (win.isVisible() && win.isFocused()) {
@@ -206,7 +206,7 @@ export function startCardOverlay(options: CardOverlayWindowOptions): CardOverlay
       },
       askToLeave: () => {
         if (!win.isDestroyed() && !win.webContents.isDestroyed())
-          win.webContents.send("inf:overlay:leave", {});
+          win.webContents.send("miko:overlay:leave", {});
       },
     };
     shown = { win, panel, workArea: display.workArea };
@@ -279,14 +279,14 @@ export function startCardOverlay(options: CardOverlayWindowOptions): CardOverlay
       return win ? win.webContents : null;
     },
     ask: (contents, ask) => {
-      if (!contents.isDestroyed()) contents.send("inf:composer:lend-ask", { ask });
+      if (!contents.isDestroyed()) contents.send("miko:composer:lend-ask", { ask });
     },
     handBack: (contents, lent) => {
-      if (!contents.isDestroyed()) contents.send("inf:composer:hand-back", lent);
+      if (!contents.isDestroyed()) contents.send("miko:composer:hand-back", lent);
     },
     kept: () => {
       for (const win of openMainWindows())
-        if (!win.webContents.isDestroyed()) win.webContents.send("inf:composer:kept", {});
+        if (!win.webContents.isDestroyed()) win.webContents.send("miko:composer:kept", {});
     },
     later: (run, ms) => setTimeout(run, ms),
     cancel: (handle) => clearTimeout(handle as ReturnType<typeof setTimeout>),

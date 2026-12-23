@@ -84,7 +84,7 @@ const TASKS_SIDE_EFFECT = contractChange("tasks-side-effect");
 const GITHUB_WRITE_REPLACES = contractChange("github-write-replaces");
 const PLACED_REPLACES_REFUSAL =
   // i18n-exempt: served to the crewmate as a tool answer
-  "Refused: the home app is too old to reword a waiting write, so nothing was kept or sent. Update Infinitary on the home computer, or leave the write as it is.";
+  "Refused: the home app is too old to reword a waiting write, so nothing was kept or sent. Update Miko Crew on the home computer, or leave the write as it is.";
 
 /** A read that keeps only some fields of its answer (`github-read-fields.md`). */
 const GITHUB_READ_FIELDS = contractChange("github-read-fields");
@@ -134,10 +134,10 @@ function olderHomeStoryRefusal(
     return `Refused: ${HOME.the} must be updated before it can keep the story’s squash message. Nothing was sent.`;
   if (story?.sections?.length && !listsChange(homeChanges, STORY_SECTIONS))
     // i18n-exempt: served to the crewmate as a tool answer
-    return `Refused: ${HOME.the} runs an older Infinitary whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the first mate.`;
+    return `Refused: ${HOME.the} runs an older Miko Crew whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the first mate.`;
   if (!story?.files?.length || listsChange(homeChanges, MERGE_CARD_FILES)) return undefined;
   // i18n-exempt: served to the crewmate as a tool answer
-  return `Refused: ${HOME.the} runs an older Infinitary whose merge card cannot carry files. Nothing was sent; prepare the story without files, or report the gap to the first mate.`;
+  return `Refused: ${HOME.the} runs an older Miko Crew whose merge card cannot carry files. Nothing was sent; prepare the story without files, or report the gap to the first mate.`;
 }
 
 /**
@@ -191,7 +191,7 @@ export function toolCallbacks(
     ...forwarded,
     onCard: (card, toolSignal) =>
       asks.withDeadline(
-        "inf:work:card",
+        "miko:work:card",
         async (signal) => {
           // A card whose preview names a project font of this task's own goes
           // only to a home that keeps one: an older home is told nothing, not
@@ -205,7 +205,7 @@ export function toolCallbacks(
           const home = options.homeVersion?.() ?? null;
           if (typefaces.length > 0 && home !== null && !keepsCardTypefaces(home)) {
             throw new Error(
-              `Card font refused: ${HOME.the} runs an older Infinitary that cannot show a project's fonts; draw the preview in the app's own typefaces until it is updated.`,
+              `Card font refused: ${HOME.the} runs an older Miko Crew that cannot show a project's fonts; draw the preview in the app's own typefaces until it is updated.`,
             );
           }
           // A card with a sound clip of this task's own goes only to a home that
@@ -218,7 +218,7 @@ export function toolCallbacks(
             !listsChange(options.homeChanges?.() ?? null, contractChange("card-sound-clips"))
           ) {
             throw new Error(
-              `Card sound refused: ${HOME.the} runs an older Infinitary that cannot play a card's sound clips; say it in words until it is updated.`,
+              `Card sound refused: ${HOME.the} runs an older Miko Crew that cannot play a card's sound clips; say it in words until it is updated.`,
             );
           }
           if (
@@ -226,7 +226,7 @@ export function toolCallbacks(
             !listsChange(options.homeChanges?.() ?? null, PLAN_PARTS_UNCAPPED)
           ) {
             throw new Error(
-              `Card refused: ${HOME.the} runs an older Infinitary that files at most ${OLDER_HOME_PLAN_PARTS_MAX} parts of one plan, and this card declares ${card.planParts?.length}. Declare at most ${OLDER_HOME_PLAN_PARTS_MAX} parts here and the rest on a later plan card, or wait until it is updated.`,
+              `Card refused: ${HOME.the} runs an older Miko Crew that files at most ${OLDER_HOME_PLAN_PARTS_MAX} parts of one plan, and this card declares ${card.planParts?.length}. Declare at most ${OLDER_HOME_PLAN_PARTS_MAX} parts here and the rest on a later plan card, or wait until it is updated.`,
             );
           }
           const newKind = card.planParts?.find(
@@ -234,7 +234,7 @@ export function toolCallbacks(
           );
           if (newKind && !listsChange(options.homeChanges?.() ?? null, PLAN_PART_ANSWER_KINDS)) {
             throw new Error(
-              `Card refused: ${HOME.the} runs an older Infinitary whose plan parts take only the kinds implement and plan, and part ${newKind.id} is ${newKind.kind}. Give implement for a part that ships a change and plan for one that finds something out, or wait until it is updated.`,
+              `Card refused: ${HOME.the} runs an older Miko Crew whose plan parts take only the kinds implement and plan, and part ${newKind.id} is ${newKind.kind}. Give implement for a part that ships a change and plan for one that finds something out, or wait until it is updated.`,
             );
           }
           await sendCardSounds(media, card.body, signal);
@@ -248,7 +248,7 @@ export function toolCallbacks(
           // Each project font its preview names, before the card too.
           for (const typeface of typefaces) {
             await asks.call(
-              "inf:work:typeface",
+              "miko:work:typeface",
               {
                 callId: randomUUID(),
                 id: typeface.id,
@@ -260,7 +260,7 @@ export function toolCallbacks(
           }
           const answer = placedCardAnswerSchema.parse(
             await asks.call(
-              "inf:work:card",
+              "miko:work:card",
               {
                 callId: randomUUID(),
                 card: card.files
@@ -283,7 +283,7 @@ export function toolCallbacks(
     onCardRefused: (refusal) => {
       // A refusal record is not the card's request, so the card's cancellation does not reach it.
       void asks
-        .call("inf:work:card-refused", { callId: randomUUID(), refusal })
+        .call("miko:work:card-refused", { callId: randomUUID(), refusal })
         .catch((error: unknown) =>
           asks.log(`a refused card was not recorded: ${messageOf(error)}`),
         );
@@ -293,7 +293,7 @@ export function toolCallbacks(
       if (input.tag !== undefined && !listsChange(options.homeChanges?.() ?? null, TASKS_TAG))
         // i18n-exempt: served to the crewmate as a tool error
         throw new Error(
-          `${HOME.the} runs an older Infinitary that cannot filter first_tag by tag.`,
+          `${HOME.the} runs an older Miko Crew that cannot filter first_tag by tag.`,
         );
       // An older home drops the side_effect filter and would list every task.
       if (
@@ -302,7 +302,7 @@ export function toolCallbacks(
       )
         // i18n-exempt: served to the crewmate as a tool error
         throw new Error(
-          `${HOME.the} runs an older Infinitary that cannot list tasks by side_effect.`,
+          `${HOME.the} runs an older Miko Crew that cannot list tasks by side_effect.`,
         );
       return (
         forwarded.onQueryTasks?.(input, signal) ??
@@ -320,9 +320,9 @@ export function toolCallbacks(
       )
         return Promise.resolve(
           // i18n-exempt: served to the crewmate as a tool answer
-          `Refused: ${HOME.the} runs an older Infinitary that does not take this follow-up's issue or offer. Nothing was filed.`,
+          `Refused: ${HOME.the} runs an older Miko Crew that does not take this follow-up's issue or offer. Nothing was filed.`,
         );
-      return words("inf:work:followup", [input], signal);
+      return words("miko:work:followup", [input], signal);
     },
     onReport: (report, summary, declared, toolSignal) =>
       // An older home drops the waits and would take the report with none
@@ -330,16 +330,16 @@ export function toolCallbacks(
       declared?.waitsOn?.length && !listsChange(options.homeChanges?.() ?? null, REPORT_WAITS_ON)
         ? Promise.resolve(
             // i18n-exempt: served to the crewmate as a tool answer
-            `Refused: ${HOME.the} runs an older Infinitary that cannot keep a ${appTool("report")}'s waits_on. Nothing was reported; ${appTool("report")} again without waits_on and name the tasks in your text.`,
+            `Refused: ${HOME.the} runs an older Miko Crew that cannot keep a ${appTool("report")}'s waits_on. Nothing was reported; ${appTool("report")} again without waits_on and name the tasks in your text.`,
           )
         : // An older home drops the stop and would send the change on to review.
           declared?.stop && !listsChange(options.homeChanges?.() ?? null, CREW_STOP)
           ? Promise.resolve(
               // i18n-exempt: served to the crewmate as a tool answer
-              `Refused: ${HOME.the} runs an older Infinitary that cannot keep a ${appTool("report")}'s stop. Nothing was reported; ${appTool("report")} again without stop, with needs_firstmate naming what says to pause, and end your turn.`,
+              `Refused: ${HOME.the} runs an older Miko Crew that cannot keep a ${appTool("report")}'s stop. Nothing was reported; ${appTool("report")} again without stop, with needs_firstmate naming what says to pause, and end your turn.`,
             )
           : asks.withDeadline(
-              "inf:work:report",
+              "miko:work:report",
               async (signal) => {
                 if (declared?.validation?.kind === "run") {
                   verifyKeptValidationEvidenceSync(
@@ -358,7 +358,7 @@ export function toolCallbacks(
                       const data = readFileSync(join(folders.cards, file));
                       for (let offset = 0; offset < data.length; offset += CARD_MEDIA_PIECE_BYTES) {
                         await asks.call(
-                          "inf:work:media",
+                          "miko:work:media",
                           {
                             callId: randomUUID(),
                             id: file.slice(0, dot),
@@ -389,7 +389,7 @@ export function toolCallbacks(
                         const read = readSync(fd, piece, 0, piece.length, offset);
                         if (!read) throw new Error("A handed file changed before it was sent.");
                         await asks.call(
-                          "inf:work:handover-file",
+                          "miko:work:handover-file",
                           {
                             callId: randomUUID(),
                             file: handed.file,
@@ -407,7 +407,7 @@ export function toolCallbacks(
                     }
                   }
                 }
-                return String(await send("inf:work:report", [report, summary, declared], signal));
+                return String(await send("miko:work:report", [report, summary, declared], signal));
               },
               toolSignal,
             ),
@@ -419,9 +419,9 @@ export function toolCallbacks(
       )
         return Promise.resolve(
           // i18n-exempt: served to the crewmate as a tool answer
-          `Refused: ${HOME.the} runs an older Infinitary that would send the whole answer, not only fields. Nothing was read.`,
+          `Refused: ${HOME.the} runs an older Miko Crew that would send the whole answer, not only fields. Nothing was read.`,
         );
-      return words("inf:work:github-read", [input], signal);
+      return words("miko:work:github-read", [input], signal);
     },
     onGithubWrite: (input, signal) => {
       if (input.file !== undefined) return Promise.resolve(PLACED_RELEASE_FILE_REFUSAL);
@@ -430,7 +430,7 @@ export function toolCallbacks(
         !listsChange(options.homeChanges?.() ?? null, GITHUB_WRITE_REPLACES)
       )
         return Promise.resolve(PLACED_REPLACES_REFUSAL);
-      return words("inf:work:github-write", [input], signal);
+      return words("miko:work:github-write", [input], signal);
     },
     // The home opens, checks and merges with its own sign-in, once it has
     // brought the branch home; an artifact is written here before it answers.
@@ -442,10 +442,10 @@ export function toolCallbacks(
         ? { ...drafted, files: filesForHome(drafted.files, homeChanges) }
         : drafted;
       return asks.withDeadline(
-        "inf:work:prepare-change",
+        "miko:work:prepare-change",
         (signal) =>
           carryStory(media, story, signal, async () =>
-            String(await send("inf:work:prepare-change", [story], signal)),
+            String(await send("miko:work:prepare-change", [story], signal)),
           ),
         toolSignal,
       );
@@ -463,10 +463,10 @@ export function toolCallbacks(
           }
         : asked;
       return asks.withDeadline(
-        "inf:work:show-merge-card",
+        "miko:work:show-merge-card",
         (signal) =>
           carryStory(media, input.story, signal, async () =>
-            String(await send("inf:work:show-merge-card", [input], signal)),
+            String(await send("miko:work:show-merge-card", [input], signal)),
           ),
         toolSignal,
       );
@@ -482,16 +482,16 @@ export function toolCallbacks(
         return `Refused: ${HOME.the} must be updated before it can reconcile the squash message. Nothing was sent.`;
       if (input.around && home !== null && !changesStoryAround(home))
         throw new Error(
-          `around refused: ${HOME.the} runs an older Infinitary that cannot change the words around a story; nothing was sent. Report it until ${HOME.the} is updated.`,
+          `around refused: ${HOME.the} runs an older Miko Crew that cannot change the words around a story; nothing was sent. Report it until ${HOME.the} is updated.`,
         );
-      return words("inf:work:open-change", [input], signal);
+      return words("miko:work:open-change", [input], signal);
     },
     onCheckChange: (input, signal) => {
       const repair = input?.conflictRepair;
       const wire = repair
         ? { ...input, conflictRepair: { ...repair, impact: wireRepairImpact(repair.impact) } }
         : input;
-      return words("inf:work:check-change", [wire ?? {}], signal);
+      return words("miko:work:check-change", [wire ?? {}], signal);
     },
   };
 }
@@ -503,7 +503,7 @@ export function toolCallbacks(
  */
 export function filesCommand(asks: TaskAsks): TaskFiles {
   const ask = (
-    channel: "inf:work:files" | "inf:work:copy-file",
+    channel: "miko:work:files" | "miko:work:copy-file",
     input: object,
     signal?: AbortSignal,
   ): Promise<unknown> =>
@@ -513,8 +513,8 @@ export function filesCommand(asks: TaskAsks): TaskFiles {
       signal,
     );
   return filesAskedOfHome({
-    read: (input, signal) => ask("inf:work:files", input, signal),
-    copy: (target, signal) => ask("inf:work:copy-file", { target }, signal),
+    read: (input, signal) => ask("miko:work:files", input, signal),
+    copy: (target, signal) => ask("miko:work:copy-file", { target }, signal),
   });
 }
 
@@ -546,8 +546,8 @@ export function secretsCommand(asks: TaskAsks): SecretsCatalog {
   return {
     list: async () =>
       placedSecretsSchema.parse(
-        await asks.withDeadline("inf:work:secrets", (deadline) =>
-          asks.call("inf:work:secrets", { callId: randomUUID(), input: {} }, deadline),
+        await asks.withDeadline("miko:work:secrets", (deadline) =>
+          asks.call("miko:work:secrets", { callId: randomUUID(), input: {} }, deadline),
         ),
       ).secrets,
   };

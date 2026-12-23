@@ -177,11 +177,11 @@ const unescapeHtml = (text: string) =>
   );
 
 /** The attribute that carries a fact on a run of the app's own words in a card's body. */
-export const SAID_MARK = "data-inf-said";
+export const SAID_MARK = "data-miko-said";
 
 /**
  * A run of the app's own words in a card's body: one element whose only
- * content is the fact's English, with the fact on its `data-inf-said`
+ * content is the fact's English, with the fact on its `data-miko-said`
  * attribute, so whoever draws the card words it in its own language
  * (`wordSaidMarks`) and a reader that does not shows the English.
  */
@@ -255,7 +255,7 @@ export function wordSaidBody(saved: string): { body: string; at: (offset: number
 }
 
 /** The attribute on a card body's one empty element that carries the facts its title and buttons were saved from. */
-export const CARD_WORDS_MARK = "data-inf-card-words";
+export const CARD_WORDS_MARK = "data-miko-card-words";
 
 /**
  * The facts a card's title and button labels were saved from, each beside

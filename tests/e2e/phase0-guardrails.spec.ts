@@ -53,7 +53,7 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
   const { page } = launched;
   const probe = await page.evaluate(() => {
     const win = window as unknown as Record<string, unknown>;
-    // The bridge under Infinitary's name, and under Firstmate 3000's beside
+    // The bridge under Miko Crew's name, and under Firstmate 3000's beside
     // it: the same keys, and neither can be swapped out.
     let reassigned = false;
     for (const name of ["infinitary", "firstmate"]) {

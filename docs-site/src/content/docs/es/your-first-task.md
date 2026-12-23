@@ -85,9 +85,9 @@ Lee la tarjeta y luego elige:
 - **Descartar** abandona el trabajo.
 
 Si las comprobaciones todavía están en curso, el botón dice **Fusionar cuando se superen las comprobaciones**.
-Haz clic en él, e Infinitary fusiona en cuanto se superen.
+Haz clic en él, e Miko Crew fusiona en cuanto se superen.
 Si las comprobaciones fallaron, el botón dice **Fusionar tras corregir los errores**.
-Haz clic en él, e Infinitary fusiona cuando los errores estén corregidos y se superen las comprobaciones.
+Haz clic en él, e Miko Crew fusiona cuando los errores estén corregidos y se superen las comprobaciones.
 
 Para pedir un cambio en su lugar, escribe en el campo de la tarjeta, que dice «¿algo que agregar?», y presiona **Conversar**.
 El tripulante responde en un hilo junto a la tarjeta, y actualiza la tarjeta cuando ha terminado.

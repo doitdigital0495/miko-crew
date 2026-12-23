@@ -250,8 +250,8 @@
       "aria-label",
       `${stack.map(nameOf).join(" › ")}${cmp >= 0 ? `, with ${CMP[cmp].label}` : ""}: ${liveEl.textContent}`,
     );
-    // the card's bridge (window.inf) copies the drawing at once; a page with none opens nothing
-    window.inf?.picture?.(svg);
+    // the card's bridge (window.miko) copies the drawing at once; a page with none opens nothing
+    window.miko?.picture?.(svg);
     svg.setAttribute("viewBox", was[0]);
     svg.setAttribute("aria-label", was[1]);
   }
@@ -261,7 +261,7 @@
     if (full) return;
     // focus comes back to Full screen when the full-screen map closes
     if (!touch) fsBtn.focus({ preventScroll: true });
-    if (!window.inf?.expand?.(root, stateNow())) still();
+    if (!window.miko?.expand?.(root, stateNow())) still();
   }
   svg.addEventListener("keydown", (ev) => {
     const k = ev.key;
@@ -449,7 +449,7 @@
     }
   }
   // the full-screen map closed: this one goes where it was left
-  root.addEventListener("inf-expanded", (ev) => goToState(ev.detail));
+  root.addEventListener("miko-expanded", (ev) => goToState(ev.detail));
   if (full) {
     goToState(opened);
     const keys = () =>

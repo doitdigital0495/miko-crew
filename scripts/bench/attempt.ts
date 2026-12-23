@@ -1,6 +1,6 @@
 /**
  * One headless attempt of the task-success benchmark (plan S1): boot the
- * whole Infinitary core in this process against a state directory of its own,
+ * whole Miko Crew core in this process against a state directory of its own,
  * hand it one task the way the captain would, answer its decision cards
  * the way a scripted captain would, and turn what the crewmate left in its
  * working copy into a scored row with every usage and routing record.
@@ -8,8 +8,8 @@
  * Nothing here is product code and the core never learns it is being
  * driven: every lever is a primitive the app already has - `startCore`,
  * the repository row `configure_repo` and Settings write (delivery and
- * rigor), the persisted model pin `route()` reads first, `inf:converse`,
- * `inf:cards:act`, the task record's working copy and its kept ref, and the
+ * rigor), the persisted model pin `route()` reads first, `miko:converse`,
+ * `miko:cards:act`, the task record's working copy and its kept ref, and the
  * published `v_usage_v1` / `v_routing_v1` / `v_tasks_v1` views.
  *
  * Loaded through the Vite module runner (`scripts/moduleRunner.ts`) by
@@ -67,7 +67,7 @@ export type AttemptOptions = {
   quietMs?: number;
   /** Decisions the scripted captain answers before the attempt ends as over-asking. */
   maxDecisions?: number;
-  /** The Infinitary commit the row names. */
+  /** The Miko Crew commit the row names. */
   infinitaryCommit?: string;
   /**
    * How crewmates reach the app's tools (docs/account-evaluation.md, "Tools or commands"): as
@@ -152,7 +152,7 @@ export type AttemptRow = {
   /** The rigor the host stamped on the graded work (the served rigor level). */
   rigor_served: string | null;
   provider_kind: "mock" | "live";
-  infinitary_commit: string | null;
+  mikocrew_commit: string | null;
   started_at: string;
   ended_at: string;
   wall_clock_ms: number;
@@ -275,7 +275,7 @@ export function workTree(
       return null;
     }
   };
-  // Infinitary's kept ref, or Firstmate 3000's from before the rename.
+  // Miko Crew's kept ref, or Firstmate 3000's from before the rename.
   const kept =
     resolveRef(`refs/infinitary/kept/${task.id}`) ?? resolveRef(`refs/fm3000/kept/${task.id}`);
   if (kept) return { tree: kept, source: "kept-ref" };
@@ -500,16 +500,16 @@ export async function runAttempt(options: AttemptOptions): Promise<AttemptRow> {
     // The repository, registered the way setup_repo does it, then given its
     // posture through the same row configure_repo and Settings write.
     const setup = await core.services.repos.setup({ kind: "adopt", path: repoDir });
-    await core.dispatch("inf:repos:configure", [
+    await core.dispatch("miko:repos:configure", [
       setup.repo.id,
       { delivery: options.mirror ? "direct-pr" : "local-only", rigor },
     ]);
     // Auto clears the pin; a pinned attempt writes the one pin route() reads first.
-    await core.dispatch("inf:settings:routing:set", [
+    await core.dispatch("miko:settings:routing:set", [
       { dynamicRouting: true, pins: options.pin ? [options.pin] : [] },
     ]);
 
-    await core.dispatch("inf:converse", [options.instruction]);
+    await core.dispatch("miko:converse", [options.instruction]);
     log("ask sent");
 
     const answered = new Set<string>();
@@ -536,7 +536,7 @@ export async function runAttempt(options: AttemptOptions): Promise<AttemptRow> {
           answered.add(`${card.id}:${card.createdAt}`);
           decisions.push({ card: card.title, action: move.label });
           log(`captain: "${card.title}" -> ${move.label}`);
-          await core.dispatch("inf:cards:act", [card.id, move.actionId, "chrome"]);
+          await core.dispatch("miko:cards:act", [card.id, move.actionId, "chrome"]);
           quietSince = null;
         }
       }
@@ -645,7 +645,7 @@ export async function runAttempt(options: AttemptOptions): Promise<AttemptRow> {
     rigor_asked: rigor,
     rigor_served: gradedTask?.rigor ?? null,
     provider_kind: options.provider.kind,
-    infinitary_commit: options.infinitaryCommit ?? null,
+    mikocrew_commit: options.infinitaryCommit ?? null,
     started_at: new Date(startedAt).toISOString(),
     ended_at: new Date(endedAt).toISOString(),
     wall_clock_ms: endedAt - startedAt,

@@ -16,7 +16,7 @@ import { renderAppIcns } from "./render-app-icns.mjs";
 import { renderAppLinuxIcons } from "./render-app-linux-icons.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const svgPath = join(root, ".claude", "skills", "infinitary-design", "assets", "app-icon.svg");
+const svgPath = join(root, ".claude", "skills", "miko-crew-design", "assets", "app-icon.svg");
 const outPath = join(root, "packaging", "build", "icon.png");
 
 app.whenReady().then(async () => {

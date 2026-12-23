@@ -25,7 +25,7 @@ const execute = promisify(execFile);
 // Exercise the archive installer with the distribution's directory layout and
 // a version-reporting executable stand-in; the live proof uses the real archive.
 it("publishes only a verified Node installation in the runner tool-cache layout", async () => {
-  const root = scratchDir("infinitary-node-cache-");
+  const root = scratchDir("miko-crew-node-cache-");
   const version = "24.14.1";
   const name = `node-v${version}-darwin-arm64`;
   const distribution = join(root, name);
@@ -122,7 +122,7 @@ echo "$PWD $* $(cat package.json)" >> "$TART_STAND_IN/installs"
 `;
 
 function fixture(recording = false, placement: "absent" | "borrow" | "ci" = "absent") {
-  const root = scratchDir("infinitary-virtual-phone-");
+  const root = scratchDir("miko-crew-virtual-phone-");
   const state = join(root, "tart");
   const bin = join(state, "vms", IMAGE, "home", "node", "bin");
   mkdirSync(bin, { recursive: true });
@@ -249,7 +249,7 @@ describe.skipIf(process.platform === "win32")("local virtual Mac borrowing", () 
           expect(f.calls()).toContain(`set ${name} --cpu 4 --memory 16384`);
           const borrows = f.read("borrows").trim().split("\n");
           expect(borrows).toHaveLength(2);
-          expect(borrows[0]).toContain("--label Infinitary phone check --minutes 25 -- /bin/bash");
+          expect(borrows[0]).toContain("--label Miko Crew phone check --minutes 25 -- /bin/bash");
           expect(borrows[1]).toBe("released");
         } else expect(existsSync(join(f.state, "borrows"))).toBe(false);
       } finally {
@@ -411,7 +411,7 @@ describe.skipIf(process.platform === "win32")("the phone check in a virtual Mac"
 // The plist keys and launchctl line follow U12's real guest readings.
 describe.skipIf(process.platform === "win32")("the image's guest services", () => {
   it("configures both services and refuses missing, unsaved or unloaded Interactive settings", async () => {
-    const root = scratchDir("infinitary-guest-services-");
+    const root = scratchDir("miko-crew-guest-services-");
     const bin = join(root, "bin");
     mkdirSync(bin);
     const labels = ["org.cirruslabs.tart-guest-daemon", "org.cirruslabs.tart-guest-agent"];
@@ -498,7 +498,7 @@ else: sys.exit(64)
   });
 
   it.each([0, 7])("only publishes after a clean VM process exit (exit %i)", async (exit) => {
-    const root = scratchDir("infinitary-guest-shutdown-");
+    const root = scratchDir("miko-crew-guest-shutdown-");
     const tart = join(root, "tart");
     await execute("mkfifo", [join(root, "booted"), join(root, "shutdown")], { env: hostEnv() });
     writeFileSync(
@@ -559,7 +559,7 @@ touch "$SHUTDOWN_STATE/published"
 // follow simctl's real readings from the build Mac and the Xcode 26.4 guest.
 describe.skipIf(process.platform === "win32")("the shared image's pinned iOS runtime", () => {
   function runtimeFixture() {
-    const root = scratchDir("infinitary-image-runtime-");
+    const root = scratchDir("miko-crew-image-runtime-");
     const bin = join(root, "bin");
     mkdirSync(bin);
     const disk = join(root, "Apple runtime.dmg");

@@ -19,7 +19,7 @@ import type { OutlookChildToParent, OutlookParentToChild } from "./outlookProtoc
  */
 
 const PROTOCOL_VERSION = "2025-03-26";
-const SERVER_INFO = { name: "infinitary-outlook-mcp", version: "1.0.0" };
+const SERVER_INFO = { name: "miko-crew-outlook-mcp", version: "1.0.0" };
 
 type JsonRpcId = string | number;
 type JsonRpcRequest = {

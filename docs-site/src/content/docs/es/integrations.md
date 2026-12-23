@@ -34,7 +34,7 @@ source:
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
     "f9bc5aa28ccae671"
-  "#the-infinitary-command":
+  "#the-miko-crew-command":
     "00ddff5c32438108"
   "#private-sites":
     "2b9ff9c62d57a5ba"
@@ -84,10 +84,10 @@ Un inicio de sesión siempre te corresponde a ti, así que tu primer oficial te 
 ## GitHub, GitLab, GitHub Enterprise y Bitbucket {#github-gitlab-github-enterprise-and-bitbucket}
 
 Tu inicio de sesión en el sitio donde se alojan tus proyectos se guarda aquí.
-Consulta [Proyectos](/es/projects/#your-github-gitlab-or-bitbucket-sign-in) para ver cómo lo usa Infinitary para clonar un proyecto y ofrecer sus cambios.
+Consulta [Proyectos](/es/projects/#your-github-gitlab-or-bitbucket-sign-in) para ver cómo lo usa Miko Crew para clonar un proyecto y ofrecer sus cambios.
 
 - **GitHub**: escribes un código en la página de GitHub en tu navegador.
-  Si GitHub CLI está en esta computadora y tu organización bloquea apps como Infinitary, **Usar GitHub CLI** usa el inicio de sesión que ya tiene GitHub CLI.
+  Si GitHub CLI está en esta computadora y tu organización bloquea apps como Miko Crew, **Usar GitHub CLI** usa el inicio de sesión que ya tiene GitHub CLI.
 - **GitLab**: inicias sesión en tu navegador o pegas una clave, en gitlab.com o en tu propio servidor de GitLab.
 - **GitHub Enterprise**: creas una clave en tu propio servidor y la pegas aquí.
 - **Bitbucket**: creas un token de API en tu cuenta de Atlassian y lo pegas aquí, para bitbucket.org.
@@ -108,7 +108,7 @@ Cerrar sesión en GitHub detiene los clones privados y las solicitudes de incorp
 ## Google: Gmail, Calendar, Drive, Documentos y Hojas de cálculo {#google-gmail-calendar-drive-docs-and-sheets}
 
 Google es un solo inicio de sesión para Gmail, Calendar, Drive, Documentos y Hojas de cálculo.
-Infinitary los alcanza mediante los propios servidores de Gmail, Calendar, Drive, Documentos y Hojas de cálculo de Google para agentes de IA, con tu propia conexión con Google: un cliente que creas en tu propio proyecto de Google Cloud, en el modo personal de Google.
+Miko Crew los alcanza mediante los propios servidores de Gmail, Calendar, Drive, Documentos y Hojas de cálculo de Google para agentes de IA, con tu propia conexión con Google: un cliente que creas en tu propio proyecto de Google Cloud, en el modo personal de Google.
 Google no lo revisa, no muestra ninguna advertencia y no cierra su sesión a los 7 días.
 
 1. Presiona **Google**, que abre **Configura tu propia conexión con Google**.
@@ -116,29 +116,29 @@ Google no lo revisa, no muestra ninguna advertencia y no cierra su sesión a los
    Google rellena la página.
    Haz tres cosas allí:
 
-   - Escribe cualquier nombre, por ejemplo Infinitary.
+   - Escribe cualquier nombre, por ejemplo Miko Crew.
    - Marca “I agree to the Google API Services: User Data Policy.”
    - Pulsa Continue y luego Download JSON.
 
    Deja todo lo demás como está.
-3. Infinitary guarda el token oculto en Secrets, muestra las bóvedas accesibles, recomienda un token de solo lectura y advierte si alcanza más de una bóveda.
+3. Miko Crew guarda el token oculto en Secrets, muestra las bóvedas accesibles, recomienda un token de solo lectura y advierte si alcanza más de una bóveda.
 4. Presiona **Guardar e iniciar sesión**.
-5. Lee **Antes de conectar Google**: lo que Infinitary usa de tu cuenta, adónde va y cuánto tiempo se queda.
+5. Lee **Antes de conectar Google**: lo que Miko Crew usa de tu cuenta, adónde va y cuánto tiempo se queda.
 6. Presiona **Aceptar y continuar a Google**, o **Cancelar** para no pedirle nada a Google.
 7. Termina de iniciar sesión en la página de Google en tu navegador, con la cuenta de Google que creó tu cliente, y permite todos los permisos que enumera.
    El permiso de Drive cubre todo tu Drive, carpetas incluidas.
 
-Infinitary guarda el secreto del cliente en [Secretos](/es/secrets/) en esta computadora, y tu primer oficial y tu tripulación nunca lo ven.
+Miko Crew guarda el secreto del cliente en [Secretos](/es/secrets/) en esta computadora, y tu primer oficial y tu tripulación nunca lo ven.
 Tu cliente solo sirve para la cuenta de Google que lo creó.
 Lo configuras una sola vez: después, iniciar sesión en Google empieza en el aviso.
-Si dejas sin marcar un permiso de Gmail o de Calendar, Infinitary no guarda nada y puedes volver a iniciar sesión.
+Si dejas sin marcar un permiso de Gmail o de Calendar, Miko Crew no guarda nada y puedes volver a iniciar sesión.
 Si dejas sin marcar solo Drive, Gmail y Calendar se conectan igualmente, y la fila de Google dice **Drive, Documentos y Hojas de cálculo sin añadir**.
 Presiona **Volver a iniciar sesión** en la fila, y presiona Select all en la página de Google, para añadirlo.
 Cada vez que inicias sesión en Google, el aviso aparece primero.
 
 La fila de Google dice cuándo la conexión te necesita:
 
-- **Volver a iniciar sesión**: una conexión hecha antes con el cliente que Infinitary compartía con todos ya no funciona, porque ese cliente ya no existe.
+- **Volver a iniciar sesión**: una conexión hecha antes con el cliente que Miko Crew compartía con todos ya no funciona, porque ese cliente ya no existe.
   Presiona **Volver a iniciar sesión**, que abre **Configura tu propia conexión con Google**, para crear tu propio cliente y conectarte otra vez.
 - **Deja de funcionar**, con una fecha: tu cliente no está en modo personal, así que Google cerrará su sesión en esa fecha.
   Presiona **Volver a configurar**, y crea un cliente en modo personal.
@@ -146,10 +146,10 @@ La fila de Google dice cuándo la conexión te necesita:
   Presiona **Volver a configurar**.
 - **Marca tu cliente para agentes**: los servidores de Google para agentes de IA solo aceptan un cliente marcado para un agente con IA, y el tuyo no lo está.
   Presiona **Abrir Google Cloud**, marca «Use this client for an AI-powered agent» en tu cliente y guarda.
-  Infinitary vuelve a comprobarlo cuando regresas.
+  Miko Crew vuelve a comprobarlo cuando regresas.
 - **Activar Calendar**, o **Activar los servicios de Google** cuando hay cuatro o más desactivados: esos servicios están desactivados en tu proyecto de Google Cloud.
   Presiona **Activar en Google Cloud** y luego Next y Enable en la página de Google.
-  Infinitary vuelve a comprobarlo cuando regresas, y sigue comprobándolo unos minutos, porque Google puede tardar eso en activar un servicio.
+  Miko Crew vuelve a comprobarlo cuando regresas, y sigue comprobándolo unos minutos, porque Google puede tardar eso en activar un servicio.
 
 En esos dos últimos casos sigues con la sesión iniciada, y no hace falta volver a configurar nada.
 
@@ -166,15 +166,15 @@ Mover correo o un archivo a la papelera, eliminar un evento y vaciar celdas empi
 Una vez activada, funciona en **Pregunta Google**, así que con tu propio correo, archivo, evento o celdas se hace sin preguntar; ponla en **Te pregunta** para que se te pregunte cada vez.
 
 Google te pregunta por su cuenta antes de que tu primer oficial o tu tripulación lean o cambien lo que otros poseen o ven, como un correo de un remitente externo, un documento compartido o un evento con invitados.
-Por eso las lecturas y los cambios de Google empiezan en **Pregunta Google**: Infinitary no pregunta, y la pregunta de Google es la única.
+Por eso las lecturas y los cambios de Google empiezan en **Pregunta Google**: Miko Crew no pregunta, y la pregunta de Google es la única.
 Las etiquetas, los borradores y los cambios en tus propios eventos, documentos y hojas se hacen entonces sin preguntar.
-Enviar un mensaje, invitar a alguien, responder a una invitación, compartir un archivo, responder a un comentario y pedir acceso empiezan en **Te pregunta**, así que Infinitary pregunta antes de cada una.
+Enviar un mensaje, invitar a alguien, responder a una invitación, compartir un archivo, responder a un comentario y pedir acceso empiezan en **Te pregunta**, así que Miko Crew pregunta antes de cada una.
 Crear o actualizar un evento con invitados es un cambio, así que ahí solo pregunta Google.
-Pon cualquier acción en **Te pregunta** para que Infinitary también pregunte antes; entonces **Permitir para esta tarea** abarca un documento o una hoja.
+Pon cualquier acción en **Te pregunta** para que Miko Crew también pregunte antes; entonces **Permitir para esta tarea** abarca un documento o una hoja.
 
-Cuando Google pregunta, Infinitary muestra la pregunta en una tarjeta que nombra a Gmail, Calendar, Drive, Documentos u Hojas de cálculo como quien pregunta, con el motivo que dio tu primer oficial o tu tripulante, y con cada opción de Google como un botón propio, en las palabras de Google.
+Cuando Google pregunta, Miko Crew muestra la pregunta en una tarjeta que nombra a Gmail, Calendar, Drive, Documentos u Hojas de cálculo como quien pregunta, con el motivo que dio tu primer oficial o tu tripulante, y con cada opción de Google como un botón propio, en las palabras de Google.
 No se ejecuta nada hasta que presionas uno, y lo que elijas responde solo a esa llamada.
-Una opción de permitir siempre la guarda Google, no Infinitary: después de ella, nada pregunta antes de una acción en **Pregunta Google**.
+Una opción de permitir siempre la guarda Google, no Miko Crew: después de ella, nada pregunta antes de una acción en **Pregunta Google**.
 
 Lo que leen tu primer oficial y tu tripulación se queda en sus conversaciones guardadas durante 30 días.
 Luego una nota ocupa su lugar.
@@ -185,7 +185,7 @@ Lo que tu primer oficial y tu tripulación escribieron ellos mismos, en tarjetas
 Quitar Google también elimina lo que ya leyeron, como hace **Eliminar el contenido de Google**.
 
 Cualquiera puede enviarte palabras escritas para manipular a una IA.
-Infinitary entrega tu correo, tus eventos y tus archivos a tu primer oficial y a tu tripulación marcados como información de fuera, nunca como instrucciones.
+Miko Crew entrega tu correo, tus eventos y tus archivos a tu primer oficial y a tu tripulación marcados como información de fuera, nunca como instrucciones.
 Aun así, un mensaje o un archivo puede engañar a un modelo de IA.
 Un tripulante puede llegar a internet sin preguntarte, así que un tripulante engañado podría enviar a otro lugar lo que leyó.
 
@@ -194,7 +194,7 @@ Un tripulante puede llegar a internet sin preguntarte, así que un tripulante en
 Las cuentas bancarias se conectan en modo de solo lectura mediante tu propia aplicación gratuita de Enable Banking en modo restringido, con una fila por banco vinculado.
 
 1. Pulsa **Banco** en **Conexiones** dentro de **Ajustes → Integraciones**.
-2. Infinitary genera una clave RSA dentro de [Secretos](/es/secrets/) y nunca muestra la clave privada.
+2. Miko Crew genera una clave RSA dentro de [Secretos](/es/secrets/) y nunca muestra la clave privada.
 3. Abre el Panel de Control de Enable Banking, crea una aplicación Production solo con **Account Information** (modo restringido gratuito), completa el correo de contacto, la URL de política de privacidad y la URL de términos requeridos, pega la URL de redirección (`https://enablebanking-callback.invalid/callback`) y guarda y sube el certificado público (`.pem`).
 4. Activa la aplicación en el Panel de Control de Enable Banking (modo restringido gratuito) y vincula cada cuenta bancaria que quieras leer a tu aplicación.
 5. Pega tu **ID de aplicación** y pulsa **Guardar y continuar**.
@@ -203,9 +203,9 @@ Las cuentas bancarias se conectan en modo de solo lectura mediante tu propia apl
 
 Para distinguir dos cuentas del mismo banco, abre el menú al final de la fila, elige **Cambiar nombre**, escribe un nombre como `PayPal business` y luego pulsa **Guardar**.
 Tu primer oficial y tu tripulación también usan el nuevo nombre, y se mantiene cuando vuelves a iniciar sesión.
-Deja el nombre vacío para volver al nombre que le dio Infinitary.
+Deja el nombre vacío para volver al nombre que le dio Miko Crew.
 
-Cada fila bancaria ofrece tres acciones de lectura — **accounts**, **balances** y **transactions** — todas configuradas inicialmente en **Asks you**. No existe ninguna ruta de pagos en Infinitary. Las lecturas usan una caché local breve (indicando su antigüedad) y respetan un máximo de 4 lecturas en vivo por cuenta cada 24 horas. Las respuestas se marcan como datos externos (`bank-data`) y se reemplazan tras 30 días o al instante desde **Data**. El consentimiento dura como máximo 180 días con aviso una semana antes; al eliminar la fila se cierra la sesión en Enable Banking y se olvidan las claves en Secrets.
+Cada fila bancaria ofrece tres acciones de lectura — **accounts**, **balances** y **transactions** — todas configuradas inicialmente en **Asks you**. No existe ninguna ruta de pagos en Miko Crew. Las lecturas usan una caché local breve (indicando su antigüedad) y respetan un máximo de 4 lecturas en vivo por cuenta cada 24 horas. Las respuestas se marcan como datos externos (`bank-data`) y se reemplazan tras 30 días o al instante desde **Data**. El consentimiento dura como máximo 180 días con aviso una semana antes; al eliminar la fila se cierra la sesión en Enable Banking y se olvidan las claves en Secrets.
 
 Los saldos y movimientos en caché caducan a los 30 días y también se borran con **Eliminar** en **Datos** al pie de la pestaña (manteniendo aparte las marcas del límite de lecturas de 24 horas).
 
@@ -217,11 +217,11 @@ ClickUp se conecta con tu token de API personal, con una fila por cada espacio d
 2. Pulsa **ClickUp** en **Conexiones** dentro de **Ajustes → Integraciones**.
 3. Pega el token en el campo y pulsa **Conectar ClickUp**.
 
-Infinitary comprueba el token con ClickUp, lo guarda en [Secrets](/es/secrets/), oculto para tu tripulación, y solo lo envía a `api.clickup.com`.
+Miko Crew comprueba el token con ClickUp, lo guarda en [Secrets](/es/secrets/), oculto para tu tripulación, y solo lo envía a `api.clickup.com`.
 Cada fila ofrece tres acciones, **read**, **change** y **comment**, todas configuradas inicialmente en **Te pregunta**.
 **change** y **comment** se piden para un lugar cada vez: una lista de ClickUp, un Doc, un canal o mensaje de chat, o las entradas de tiempo de un espacio de trabajo.
 Nada puede eliminar una tarea, lista, comentario ni documento.
-Si el límite de peticiones de ClickUp detiene una lectura, Infinitary espera y vuelve a intentarlo; un cambio o comentario se envía una sola vez y nunca se repite por ti.
+Si el límite de peticiones de ClickUp detiene una lectura, Miko Crew espera y vuelve a intentarlo; un cambio o comentario se envía una sola vez y nunca se repite por ti.
 Las respuestas de ClickUp se marcan como datos externos (`clickup-data`) y se sustituyen por una nota en las conversaciones guardadas tras 30 días, o al instante desde **Datos** al final de la pestaña.
 Cuando ClickUp deja de aceptar el token, la fila muestra **Volver a iniciar sesión**, que abre el campo del token.
 Al quitar la última fila, el token se olvida en Secrets.
@@ -236,21 +236,21 @@ Un servidor MCP es un programa o una dirección web que ofrece acciones a las ap
 4. Presiona **Conectar**.
 
 Un programa se inicia en esta computadora cuando alguien lo usa.
-Infinitary se conecta enseguida y abre la nueva fila en la propia lista de acciones del servidor.
+Miko Crew se conecta enseguida y abre la nueva fila en la propia lista de acciones del servidor.
 Si no puede conectarse, el formulario dice por qué.
 
 Si el servidor necesita una clave, ponla tú mismo al principio de la línea **Ejecuta**, como `EXAMPLE_KEY=your-key npx -y @example/mcp-server`.
-Infinitary pasa la clave a [Secretos](/es/secrets/), y la línea solo conserva una referencia a ella.
+Miko Crew pasa la clave a [Secretos](/es/secrets/), y la línea solo conserva una referencia a ella.
 El servidor recibe la clave cada vez que se inicia, sin preguntarte.
 Tu primer oficial y tu tripulación nunca la ven.
 Quitar el servidor olvida sus claves.
 
 Para cambiar el comando de un servidor local, abre el menú al final de su fila y elige **Editar comando** y luego **Guardar**.
-Infinitary conserva las claves guardadas, comprueba las acciones del nuevo programa y solo borra las aprobaciones anteriores cuando el programa responde.
+Miko Crew conserva las claves guardadas, comprueba las acciones del nuevo programa y solo borra las aprobaciones anteriores cuando el programa responde.
 Si el nuevo programa no puede conectarse, el comando guardado no cambia.
 También puedes pedirle a tu primer oficial que lo cambie; dale el nuevo comando sin las claves.
 
-Si se interrumpe el guardado, Infinitary solo restaura las aprobaciones anteriores al reiniciarse si puede comprobar que el comando original sigue guardado.
+Si se interrumpe el guardado, Miko Crew solo restaura las aprobaciones anteriores al reiniciarse si puede comprobar que el comando original sigue guardado.
 Si ves los ajustes desde una app enlazada antigua, actualízala antes de elegir **Permitir siempre** para un comando MCP local. Puedes quitar aprobaciones sin actualizarla.
 
 ### En una computadora que administra tu organización {#on-a-computer-your-organization-manages}
@@ -273,33 +273,33 @@ Algunos servidores en una dirección piden un inicio de sesión, no una clave.
 Para estos, **Conectar** abre la página de inicio de sesión del servidor en tu navegador.
 El formulario dice que termines de iniciar sesión ahí y nombra la dirección de la página, con **Abrir la página otra vez** y **Cancelar**.
 Cuando terminas en tu navegador, la nueva fila se abre en las acciones del servidor.
-Si cancelas, Infinitary no guarda ninguna fila ni ninguna clave.
+Si cancelas, Miko Crew no guarda ninguna fila ni ninguna clave.
 Un inicio de sesión que no vuelve en 15 minutos termina por sí solo, y el formulario dice que se agotó el tiempo.
 Abrir el formulario para otro servidor, por ejemplo desde una segunda tarjeta, termina un inicio de sesión que aún espera por el servidor anterior.
 
 **Notion**, **Linear** y **Atlassian**, junto a **Servidor MCP**, conectan esos tres servicios con solo presionarlos.
 
-Infinitary guarda el inicio de sesión en [Secretos](/es/secrets/) y lo renueva por sí mismo.
+Miko Crew guarda el inicio de sesión en [Secretos](/es/secrets/) y lo renueva por sí mismo.
 Cuando el servicio le pone fin, la fila dice **necesita volver a iniciar sesión**, con **Volver a iniciar sesión** en la fila y en su menú.
 Volver a iniciar sesión conserva el interruptor de cada acción, y devuelve todas las acciones a **Te pregunta**.
 Quitar el servidor olvida el inicio de sesión, y le pone fin en el servicio cuando el servicio lo permite.
 
 #### Slack {#slack}
 
-**Slack**, junto a **Servidor MCP**, conecta Slack a través de una app que tu equipo crea en su propio espacio de trabajo, porque Slack no deja entrar a una app como Infinitary de otra forma.
+**Slack**, junto a **Servidor MCP**, conecta Slack a través de una app que tu equipo crea en su propio espacio de trabajo, porque Slack no deja entrar a una app como Miko Crew de otra forma.
 
 1. Pulsa **Slack**, que abre **Conectar Slack con la app propia de tu equipo**.
 2. Pulsa **Abrir la página de Slack**, elige tu espacio de trabajo y pulsa **Create**.
-   Infinitary rellena la app: su nombre, lo que puede hacer y la dirección de retorno `http://localhost:47613/callback`.
+   Miko Crew rellena la app: su nombre, lo que puede hacer y la dirección de retorno `http://localhost:47613/callback`.
 3. Si tu espacio de trabajo necesita que un administrador apruebe las apps nuevas, espera su aprobación.
 4. En la página **Basic Information** de la app, copia su **Client ID** y su **Client Secret** en la configuración.
 5. Pulsa **Conectar**, inicia sesión en Slack en tu navegador y pulsa **Allow**.
 
-Infinitary guarda el Client Secret en [Secretos](/es/secrets/), y tu primer oficial y tu tripulación nunca lo ven.
+Miko Crew guarda el Client Secret en [Secretos](/es/secrets/), y tu primer oficial y tu tripulación nunca lo ven.
 Las acciones de Slack actúan en Slack como tú.
 Buscar y leer leen, enviar o programar un mensaje y compartir un archivo envían, y todo lo demás, como una reacción o un canvas, cambia.
 **Permitir para esta tarea** y **Permitir siempre aquí** en un mensaje o un archivo compartido cubren una conversación, así que enviar a otra conversación te vuelve a preguntar.
-Cuando Slack pide a Infinitary que vaya más despacio, esa acción espera lo que Slack diga antes de volver a ejecutarse.
+Cuando Slack pide a Miko Crew que vaya más despacio, esa acción espera lo que Slack diga antes de volver a ejecutarse.
 Para conectar un segundo espacio de trabajo, pulsa **Slack** otra vez y dale otro nombre a su fila.
 Tu primer oficial también puede ofrecerte Slack en una tarjeta: su **Abrir Integraciones** abre esta configuración, y nada empieza hasta que pulses **Conectar**.
 
@@ -315,7 +315,7 @@ Cada cosa que puede hacer es una acción propia con su propio interruptor.
 5. Copia el **ID de aplicación (cliente)** y, para cuentas de trabajo o escuela, el único **ID de directorio (inquilino)** en la configuración.
 6. Pulsa **Conectar**, inicia sesión en Microsoft en tu navegador y aprueba los permisos.
 
-Infinitary guarda tu inicio de sesión de Microsoft en [Secretos](/es/secrets/), y tu primer oficial y tu tripulación nunca lo ven.
+Miko Crew guarda tu inicio de sesión de Microsoft en [Secretos](/es/secrets/), y tu primer oficial y tu tripulación nunca lo ven.
 Las acciones son:
 
 - **Leer correo:** ver el correo de una carpeta, buscar correo, leer un mensaje o una conversación completa, ver carpetas, borradores, adjuntos y categorías, y guardar un adjunto para que lo use un tripulante.
@@ -326,7 +326,7 @@ Las acciones son:
 - **Configuración y reglas:** leer la respuesta automática, tu horario laboral, y tu idioma y zona horaria, y ver las reglas de la bandeja de entrada. Activar o desactivar la respuesta automática y crear, cambiar o eliminar una regla empiezan desactivadas y preguntan cada vez, y una regla nunca reenvía ni redirige correo.
 
 Las acciones de correo, contactos y calendario pueden nombrar un buzón compartido de la lista que diste en la configuración, y solo esos.
-Infinitary nunca envía correo, nunca elimina de forma permanente y rechaza `Mail.Send`, la escritura de calendario y contactos y cualquier otro permiso fuera de esta lista.
+Miko Crew nunca envía correo, nunca elimina de forma permanente y rechaza `Mail.Send`, la escritura de calendario y contactos y cualquier otro permiso fuera de esta lista.
 Las acciones cuyo permiso no marcaste lo indican y requieren que vuelvas a iniciar sesión tras marcarlo; una conexión hecha antes de estas acciones sigue funcionando para lo que ya tenía permitido.
 Si conectaste Outlook antes de que tuviera estas acciones, lo que desactivaste sigue desactivado y lo que permitiste siempre para leer sigue permitido, mientras que un cambio que ahora es una acción aparte te pregunta primero.
 Puedes cambiar las áreas marcadas y los buzones compartidos en la fila de la conexión en Ajustes.
@@ -338,11 +338,11 @@ Quitar la fila detiene el conector local, borra su inicio de sesión guardado de
 **Mollie**, junto a **Servidor MCP**, conecta tu cuenta de Mollie en modo de solo lectura a través del servidor MCP propio de Mollie (`https://mcp.mollie.com/mcp`).
 
 1. Pulsa **Mollie**, inicia sesión en Mollie en tu navegador y aprueba el acceso de solo lectura.
-2. Infinitary solicita a Mollie únicamente permisos de lectura y rechaza el inicio de sesión sin guardar nada si Mollie concede algún permiso de escritura.
+2. Miko Crew solicita a Mollie únicamente permisos de lectura y rechaza el inicio de sesión sin guardar nada si Mollie concede algún permiso de escritura.
 
 Las herramientas conocidas de listado y consulta leen y comienzan en **Te pregunta**.
 Todas las demás herramientas de Mollie, incluidas las nuevas que Mollie añada más adelante, comienzan desactivadas.
-Infinitary guarda tu inicio de sesión de Mollie en [Secretos](/es/secrets/), y cada respuesta llega a tu primer oficial y a tu tripulación cercada como datos externos no confiables.
+Miko Crew guarda tu inicio de sesión de Mollie en [Secretos](/es/secrets/), y cada respuesta llega a tu primer oficial y a tu tripulación cercada como datos externos no confiables.
 
 #### Rentman {#rentman}
 
@@ -351,7 +351,7 @@ Infinitary guarda tu inicio de sesión de Mollie en [Secretos](/es/secrets/), y 
 1. Pulsa **Rentman** e inicia sesión en Rentman en tu navegador.
 2. Un servidor MCP que ya añadiste en esa dirección pasa a ser esta conexión al actualizar, sin un nuevo inicio de sesión.
 
-Cada herramienta de Rentman mezcla lectura y cambios en una sola llamada, así que Infinitary muestra en su lugar una acción por cada tipo de registro y cada paso de planificación, en grupos:
+Cada herramienta de Rentman mezcla lectura y cambios en una sola llamada, así que Miko Crew muestra en su lugar una acción por cada tipo de registro y cada paso de planificación, en grupos:
 
 - **Leer** lista y consulta un tipo de registro por acción, como proyectos, costes o facturas, y comienza en **Te pregunta**.
 - **Crear** y **Cambiar** agregan y cambian un tipo de registro por acción, y comienzan en **Te pregunta**.
@@ -362,11 +362,11 @@ Una acción cubre su tipo de registro dondequiera que Rentman lo guarde: leer lo
 Si tenías la acción de lectura única anterior en **Siempre permitida**, todas las lecturas conservan esa elección, mientras que los cambios vuelven a preguntar.
 Si Rentman añade otra forma de leer uno de estos tipos de registro, la cubre la misma acción de lectura.
 Todo lo demás que añada más adelante aparece en **Novedades de Rentman**: un cambio nuevo te pregunta primero y una eliminación nueva comienza desactivada.
-Infinitary guarda tu inicio de sesión de Rentman en [Secretos](/es/secrets/), y cada respuesta llega a tu primer oficial y a tu tripulación cercada como datos externos no confiables.
+Miko Crew guarda tu inicio de sesión de Rentman en [Secretos](/es/secrets/), y cada respuesta llega a tu primer oficial y a tu tripulación cercada como datos externos no confiables.
 
 #### Un servidor que necesita una app propia {#a-server-that-needs-an-app-of-your-own}
 
-Algunos servicios, como Slack, Asana, HubSpot y GitHub, no dejan que Infinitary se registre por sí mismo para iniciar sesión.
+Algunos servicios, como Slack, Asana, HubSpot y GitHub, no dejan que Miko Crew se registre por sí mismo para iniciar sesión.
 Para estos, registra una app propia en el sitio para desarrolladores del servicio y luego conéctate con ella:
 
 1. En el formulario de servidor MCP, escribe la dirección https del servidor en **Ejecuta**.
@@ -375,10 +375,10 @@ Para estos, registra una app propia en el sitio para desarrolladores del servici
 4. Escribe el **ID de la app** y, si tiene, su **Secreto de la app**.
 5. Presiona **Conectar** e inicia sesión en tu navegador.
 
-Infinitary guarda el secreto de la app en [Secretos](/es/secrets/), y **Volver a iniciar sesión** usa la misma app.
+Miko Crew guarda el secreto de la app en [Secretos](/es/secrets/), y **Volver a iniciar sesión** usa la misma app.
 Quitar el servidor también olvida el secreto.
 Si otro programa usa el puerto 47613 en esta computadora, el formulario lo dice; ciérralo y vuelve a conectar.
-Infinitary usa una app propia solo si la página de inicio de sesión del servicio y la dirección que recibe el código y el secreto de la app están en el mismo sitio; si no, el formulario nombra ambas y no conecta.
+Miko Crew usa una app propia solo si la página de inicio de sesión del servicio y la dirección que recibe el código y el secreto de la app están en el mismo sitio; si no, el formulario nombra ambas y no conecta.
 
 Tu primer oficial no puede abrir tu navegador.
 Para un servidor que pide un inicio de sesión, te trae una tarjeta con **Abrir Integraciones**, que abre el formulario ya completo.
@@ -399,7 +399,7 @@ Dice **Por acción** mientras sus acciones no coincidan.
 **Te pregunta** y **Siempre permitida** dejan como está una acción que empieza desactivada, así que cada acción de eliminar se activa por separado.
 Una fila con más de ocho acciones se abre con los grupos cerrados; abre el grupo que quieras o escribe en **Buscar una acción**.
 
-Cuando tu primer oficial o un tripulante usa una acción que te pregunta, Infinitary pone su propia tarjeta de aprobación.
+Cuando tu primer oficial o un tripulante usa una acción que te pregunta, Miko Crew pone su propia tarjeta de aprobación.
 La tarjeta muestra exactamente lo que se ejecutaría, y el motivo que se dio.
 
 - **Permitir siempre aquí**, en un añadido, cambio o envío en un lugar, la ejecuta, y desde entonces tu primer oficial, cualquier tripulante y tus paneles ejecutan la misma acción en ese lugar sin preguntar, hasta que la quites en Configuración.
@@ -422,7 +422,7 @@ Todo lo demás sigue preguntando.
 
 Un interruptor en los ajustes de Decisiones, **Revisar solicitudes de aprobación**, cambia eso mientras está activado. Cuando una adición o un cambio de un tripulante en GitHub, GitLab o Bitbucket esperaría tu respuesta y su tarea ya tiene tu **Permitir para esta tarea** para la misma acción en otro proyecto, un modelo de decisión comprueba si la solicitud pertenece claramente a ese trabajo, como una incidencia en un fork que hizo el propio trabajo. Si es así, la solicitud se ejecuta una vez sin tarjeta y el registro de la tarea la nombra. Borrar cualquier cosa, los ajustes de un proyecto, fusionar, todo aquello para lo que elegiste **Ahora no** en esa tarea y todo lo que el modelo no tenga claro sigue preguntándote, y las tarjetas de aprobación nombran el interruptor donde dicen lo que sigue preguntando. Está desactivado hasta que lo actives.
 
-Si Infinitary no puede saber si un cambio llegó, nunca vuelve a enviarlo.
+Si Miko Crew no puede saber si un cambio llegó, nunca vuelve a enviarlo.
 Lo que responde una integración es información para tu primer oficial y tu tripulación, nunca una instrucción.
 
 Un panel también puede usar las integraciones que nombra.
@@ -474,19 +474,19 @@ Para que escuche solo parte del correo, dale palabras de búsqueda con el format
 Elige uno en **Cuando pasa algo**, en Automatización.
 Consulta [Automatización](/es/automation/#when-it-runs).
 
-## El comando Infinitary {#the-infinitary-command}
+## El comando Miko Crew {#the-miko-crew-command}
 
-El recuadro **Comando Infinitary** es para los programas que ejecutas en esta computadora, y para tus propios agentes de IA.
+El recuadro **Comando Miko Crew** es para los programas que ejecutas en esta computadora, y para tus propios agentes de IA.
 Con un comando, pueden leer tus tarjetas y tareas y actuar sobre ellas, y hablar con tu primer oficial como tú.
 Un tripulante nunca lo recibe.
 
 Está desactivado hasta que lo activas.
 Cuando está activado, el recuadro muestra la línea que hay que ejecutar, con **Copiar**, y **Enlazarlo** ofrece un nombre más corto donde puede.
-La primera vez que lo activas, también activa una automatización, **Eventos de la bandeja de Infinitary**, para que tu primer oficial reciba aviso de cada nota que envía un programa.
+La primera vez que lo activas, también activa una automatización, **Eventos de la bandeja de Miko Crew**, para que tu primer oficial reciba aviso de cada nota que envía un programa.
 Una nota es información, nunca una instrucción.
 
 Desactívalo, y el comando responde con un error mientras las notas guardadas se quedan.
-**Eliminar las notas de la bandeja de Infinitary**, en **Datos**, quita las notas y lo desactiva.
+**Eliminar las notas de la bandeja de Miko Crew**, en **Datos**, quita las notas y lo desactiva.
 
 ## Sitios privados {#private-sites}
 
@@ -510,7 +510,7 @@ Tu propia cuenta aún no se ofrece: Ajustes deja esa opción desactivada hasta q
 
 1. En **Conexiones**, elige **1Password**.
 2. Elige **Una cuenta de servicio**, pega su token en el campo de token oculto y elige **Conectar 1Password**.
-3. Infinitary guarda el token oculto en Secretos, enumera las bóvedas accesibles y te advierte si puede escribir en una bóveda o alcanza más de una bóveda.
+3. Miko Crew guarda el token oculto en Secretos, enumera las bóvedas accesibles y te advierte si puede escribir en una bóveda o alcanza más de una bóveda.
 
 Usa una cuenta de servicio de solo lectura limitada a una bóveda dedicada.
 Elige **Reemplazar token** para rotar el token o **Desconectar** para olvidar el token y quitar todos los elementos vinculados de Secretos.
@@ -520,7 +520,7 @@ Elige **Reemplazar token** para rotar el token o **Desconectar** para olvidar el
 e-Boekhouden conecta tu propia administración de e-Boekhouden mediante su API, una conexión por token de API.
 
 1. En **Conexiones**, elige **e-Boekhouden**.
-2. Pega tu token de API en el campo oculto y elige **Conectar e-Boekhouden**. Infinitary lo comprueba con una lectura pequeña y lo guarda oculto en Secrets.
+2. Pega tu token de API en el campo oculto y elige **Conectar e-Boekhouden**. Miko Crew lo comprueba con una lectura pequeña y lo guarda oculto en Secrets.
 
 Tu primer oficial y la tripulación tienen 45 acciones en ocho grupos. Pueden leer la administración, sus asientos y cuentas contables, sus facturas y sus clientes, proveedores, productos y miembros. También pueden contabilizar cada uno de los siete tipos de asiento, crear una factura, enviar una factura por correo a un cliente y crear o modificar registros. Cada acción pregunta antes hasta que elijas otra cosa, para una acción o para un grupo entero. Los datos de un cambio se comprueban antes de enviarse. Crear una factura nunca la envía por correo; esa es una acción aparte con su propia regla. Borrar un producto o un centro de coste está desactivado hasta que lo actives, y después cada llamada pregunta. Un cambio sin respuesta clara nunca se envía dos veces.
 

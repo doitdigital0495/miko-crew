@@ -10,7 +10,7 @@ import { folderOwners, under, workingFoldersFromLsof } from "./workingFolders";
  */
 describe("a program's working folder names its task", () => {
   it("matches a working folder the system names by its real path to the task's folder", async () => {
-    const tasksDir = scratchDir("infinitary-working-folders-");
+    const tasksDir = scratchDir("miko-crew-working-folders-");
     const work = join(tasksDir, "worktrees", "task-a");
     const temp = join(tasksDir, "tasks", "task-a", "temp");
     const other = join(tasksDir, "worktrees", "task-b");

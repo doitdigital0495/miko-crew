@@ -54,7 +54,7 @@ function shortText(value: unknown, max: number): string | undefined {
  * Unknown fields are ignored. Any other shape is no reading, never a zero.
  *
  * A known id keeps its label and scope. Any other id is given one of
- * Infinitary's own (`reader_1`, `reader_2`, ...) so it bounds the whole
+ * Miko Crew's own (`reader_1`, `reader_2`, ...) so it bounds the whole
  * account: an id such as `seven_day_x` or `overage_y` would otherwise take
  * a model's scope or bound nothing (`classifyProviderWindows`).
  */

@@ -13,7 +13,7 @@ import { createApi } from "./api";
 
 /**
  * The one frozen `window.infinitary` API (docs/architecture.md section 4), also
- * `window.firstmate`, its name before the Infinitary rename, built over
+ * `window.firstmate`, its name before the Miko Crew rename, built over
  * Electron's IPC (./api.ts).
  * Responses and pushed payloads from main are zod-validated before the
  * renderer sees them, completing the both-directions validation the
@@ -38,8 +38,8 @@ function deepFreeze<T extends object>(value: T): T {
   return Object.freeze(value);
 }
 
-// The one API under Infinitary's name, and under Firstmate 3000's beside it
-// (the Infinitary rename keeps the old names readable): the same frozen
+// The one API under Miko Crew's name, and under Firstmate 3000's beside it
+// (the Miko Crew rename keeps the old names readable): the same frozen
 // surface twice, never a second one.
 const frozen = deepFreeze(api);
 contextBridge.exposeInMainWorld("infinitary", frozen);

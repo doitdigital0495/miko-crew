@@ -2,7 +2,7 @@ import { askedResetMark, type ResetOutsideKind, writeResetMark } from "@core/res
 import type { ResetAnswer } from "@shared/reset";
 
 /**
- * Reset Infinitary, once the person confirmed it in Settings → General
+ * Reset Miko Crew, once the person confirmed it in Settings → General
  * (docs/reset.md, "Before it quits"). The system confirms the person at
  * this computer; then the first mate undoes what its own
  * side set up elsewhere; this program clears what only it reaches; the mark
@@ -23,7 +23,7 @@ export type RunningResetSeams = {
    * answer, and nothing changes here either.
    */
   askHome?: () => Promise<boolean>;
-  /** The first mate's own undoing (`inf:app:reset-prepare`). */
+  /** The first mate's own undoing (`miko:app:reset-prepare`). */
   prepare: () => Promise<unknown>;
   /**
    * What this program clears outside the folder now, by kind: true once

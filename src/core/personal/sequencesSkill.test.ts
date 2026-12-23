@@ -26,7 +26,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-const fresh = () => join(scratchDir("infinitary-sequences-"), "personal");
+const fresh = () => join(scratchDir("miko-crew-sequences-"), "personal");
 
 describe("packaged plan steps", () => {
   it("recognizes only a packaged plan line, whitespace-normalized", () => {

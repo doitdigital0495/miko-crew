@@ -69,7 +69,7 @@ description: Что такое задача, как она проходит пу
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **Бэклог**: она ждёт, когда вы нажмёте **Запустить**.
   Задача, которую член экипажа создал, работая над другой задачей, при наведении на неё или на её плитку на доске сообщает, посмотрел ли её уже старпом, а если посмотрел — почему она ждёт вас.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **В очереди**: она запустится сама, когда сможет.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Запускается**: Infinitary готовит для неё члена экипажа.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Запускается**: Miko Crew готовит для неё члена экипажа.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **В работе**: член экипажа работает над ней прямо сейчас.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **В работе, идёт фоновая работа**: то, что запустил её член экипажа, например долгая сборка или прогон тестов, ещё выполняется.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **В работе, ждёт проверок**: её член экипажа ждёт, пока закончатся проверки её изменения.
@@ -288,9 +288,9 @@ description: Что такое задача, как она проходит пу
 - Она запускается, только когда каждая из этих задач слила своё изменение или завершилась, не оставив ничего для слияния.
 - Если одну из них снимут, шаг ничего не делает, а старпом сообщает вам об этом.
 - Если вы просили выполнить шаг, когда работа войдёт в релиз, он ждёт, пока работа не окажется в одном из тегов вашего проекта; см. [Автоматизация](/ru/automation/#when-it-runs).
-  Infinitary сам читает теги вашего проекта каждые 5 минут, поэтому шаг запускается вскоре после того, как работа окажется в теге; у проекта, который никогда не ставит теги на свои релизы, шагу нечего ждать.
+  Miko Crew сам читает теги вашего проекта каждые 5 минут, поэтому шаг запускается вскоре после того, как работа окажется в теге; у проекта, который никогда не ставит теги на свои релизы, шагу нечего ждать.
 
-Infinitary не добавляет к слитому изменению слов, закрывающих issue, поэтому issue закрывается через собственную задачу этого шага.
+Miko Crew не добавляет к слитому изменению слов, закрывающих issue, поэтому issue закрывается через собственную задачу этого шага.
 
 ## Закрытие задачи {#closing-a-task}
 

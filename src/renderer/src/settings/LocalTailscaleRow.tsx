@@ -8,7 +8,7 @@ import { TailscaleWayRow } from "./DevicesLinks";
  * computer that controls another computer's first mate (docs/view.md,
  * "Settings on a view"; design skill `components/devices/DevicesTab`). It
  * reads and sets this computer's helper through the local
- * `inf:devices:local-tailscale:*` channels, never the first mate's computer:
+ * `miko:devices:local-tailscale:*` channels, never the first mate's computer:
  * one `userData/tailscale` state belongs to each computer, whichever first
  * mate it controls. It stands on this computer's row in the list that
  * computer answers, and on `ThisComputerAlone` while that list cannot be read.

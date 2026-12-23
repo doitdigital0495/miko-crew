@@ -11,7 +11,7 @@ export default async function setup(): Promise<() => void> {
     existsSync(process.env.INFINITARY_FIXTURE_PID ?? "")
   )
     return () => {};
-  const folder = scratchDir("infinitary-browser-unowned-");
+  const folder = scratchDir("miko-crew-browser-unowned-");
   await leaveProgram(folder);
   return () => rmSync(folder, { recursive: true, force: true });
 }

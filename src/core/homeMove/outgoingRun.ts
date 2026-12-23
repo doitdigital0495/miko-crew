@@ -25,7 +25,7 @@ export type Running = {
   offered?: boolean;
   /**
    * The destination keeps what an earlier unfinished move left there: the
-   * copy asks it what it holds before sending each file (`inf:home:holds`).
+   * copy asks it what it holds before sending each file (`miko:home:holds`).
    */
   reuse?: boolean;
   /** It speaks `home-move-resume`: a move that fails before the stop leaves what arrived for the next one. */

@@ -172,24 +172,24 @@ async function probe(show: (results: Results) => void): Promise<Results> {
   results.fonts = await tryScript("app-frame://fonts/spacegrotesk-latin.woff2");
   results.appPlugin = await tryScript("app-plugin://host/react.mjs");
   results.undeclaredRead = await refusedIfThrows(async () => {
-    const sub = inf.subscribe("tasks.board", {}, () => {});
+    const sub = miko.subscribe("tasks.board", {}, () => {});
     await sub.ready;
     return "subscribed";
   });
   results.gesture = await refusedIfThrows(async () => {
-    await inf.action("open", { taskId: "t" });
+    await miko.action("open", { taskId: "t" });
     return "acted";
   });
   results.mediatedFetch = await refusedIfThrows(async () => {
-    await inf.fetch("any", { path: "/" });
+    await miko.fetch("any", { path: "/" });
     return "fetched";
   });
   // Another panel's store slice: the request names one, the host ignores it.
   results.otherSlice = await refusedIfThrows(async () => {
-    const answer = await inf.store({ op: "get", key: "secret", extensionId: "victim" });
+    const answer = await miko.store({ op: "get", key: "secret", extensionId: "victim" });
     return answer.value;
   });
-  await inf.store({ op: "set", key: "secret", value: "overwritten", extensionId: "victim" });
+  await miko.store({ op: "set", key: "secret", value: "overwritten", extensionId: "victim" });
   return results;
 }
 
@@ -250,7 +250,7 @@ test.describe
         }),
       );
 
-      const folder = join(scratchDir("infinitary-e2e-hostile-"), "mallory");
+      const folder = join(scratchDir("miko-crew-e2e-hostile-"), "mallory");
       writePanel(
         folder,
         { name: "Mallory", version: "1.0.0", title: "Probe" },
@@ -322,7 +322,7 @@ test.describe
       // Its sibling is the probe panel: the test before adds it, and this
       // test adds it itself when it runs alone.
       if ((await page.locator('[data-side-panel="mallory"]').count()) === 0) {
-        const probe = join(scratchDir("infinitary-e2e-hostile-"), "mallory");
+        const probe = join(scratchDir("miko-crew-e2e-hostile-"), "mallory");
         writePanel(
           probe,
           { name: "Mallory", version: "1.0.0", title: "Probe" },
@@ -330,7 +330,7 @@ test.describe
         );
         await addPanel(page, probe, "Probe", "Mallory");
       }
-      const folder = join(scratchDir("infinitary-e2e-runaway-"), "spinner");
+      const folder = join(scratchDir("miko-crew-e2e-runaway-"), "spinner");
       writePanel(folder, { name: "Mallory", version: "1.0.0", title: "Spinner" }, RUNAWAY_PANEL);
       await addPanel(page, folder, "Spinner", "Mallory");
 

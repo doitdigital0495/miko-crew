@@ -107,7 +107,7 @@ describe("a Pi call as Claude Code's hook input", () => {
       { text: "Halfway." },
       new Set(["note_progress"]),
     );
-    expect(call).toEqual({ tool: "mcp__infinitary__note_progress", input: { text: "Halfway." } });
+    expect(call).toEqual({ tool: "mcp__mikocrew__note_progress", input: { text: "Halfway." } });
   });
 });
 

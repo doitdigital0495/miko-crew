@@ -73,8 +73,8 @@ async function openAppearance(app: LaunchedApp): Promise<void> {
 }
 
 test("Fonts: any installed font for the app, reading and code, chosen by keys, followed by an open card and kept across a restart", async () => {
-  const userDataDir = scratchDir("infinitary-fonts-");
-  const homeDir = scratchDir("infinitary-fonts-home-");
+  const userDataDir = scratchDir("miko-crew-fonts-");
+  const homeDir = scratchDir("miko-crew-fonts-home-");
   let installed = "";
   const first = await launchApp({ withMockProvider: true, userDataDir, homeDir });
   try {

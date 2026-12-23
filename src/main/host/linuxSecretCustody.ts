@@ -145,9 +145,9 @@ export type LinuxSecretCustody = SecretCustody & {
 };
 
 const LABEL: Record<CustodySlot, string> = {
-  root: "Infinitary Secrets root key",
-  "authority-head": "Infinitary Secrets rules check",
-  "post-quantum": "Infinitary Standby Secrets post-quantum lock",
+  root: "Miko Crew Secrets root key",
+  "authority-head": "Miko Crew Secrets rules check",
+  "post-quantum": "Miko Crew Standby Secrets post-quantum lock",
 };
 const SLOTS: readonly CustodySlot[] = ["root", "authority-head"];
 
@@ -488,7 +488,7 @@ function bindLibsecret(): LibsecretService {
   const glib = koffi.load("libglib-2.0.so.0");
   const gio = koffi.load("libgio-2.0.so.0");
   const objects = koffi.load("libgobject-2.0.so.0");
-  const GError = koffi.struct("InfinitarySecretsGError", {
+  const GError = koffi.struct("MikoCrewSecretsGError", {
     domain: "uint32",
     code: "int",
     message: "void *",
@@ -607,7 +607,7 @@ function bindLibsecret(): LibsecretService {
   // This call runs on the main thread and completes on the default GLib main
   // context, which Electron's main thread runs; nothing waits on it.
   // i18n-exempt: a C function type, GIO's GAsyncReadyCallback
-  const asyncReadyType = "void InfinitarySecretsAsyncReady(void *source, void *result, void *data)";
+  const asyncReadyType = "void MikoCrewSecretsAsyncReady(void *source, void *result, void *data)";
   const asyncReady = koffi.proto(asyncReadyType);
   const createCollection = secret.func("secret_collection_create", "void", [
     "void *",

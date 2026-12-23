@@ -812,7 +812,7 @@ function HomeDevicesTab({
     }
   }, []);
 
-  // Restart Infinitary (docs/devices.md, "Restarting"): its row reads restarting from the core's
+  // Restart Miko Crew (docs/devices.md, "Restarting"): its row reads restarting from the core's
   // list while it runs; a refusal's two lines stand where any other refusal here does.
   const restart = useCallback(
     async (deviceId: string) => {

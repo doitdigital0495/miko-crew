@@ -86,7 +86,7 @@ const REPAIRS = {
 type Repair = keyof typeof REPAIRS;
 
 function project() {
-  const repo = scratchDir("infinitary-repair-lineage-");
+  const repo = scratchDir("miko-crew-repair-lineage-");
   run(repo, "init", "--initial-branch=main");
   run(repo, "config", "user.name", "Ada Crew");
   run(repo, "config", "user.email", "ada@example.com");
@@ -185,7 +185,7 @@ function batchRecord(facts: Project, base: (typeof BASES)[number]): BatchRecord 
           title: member.taskId,
           body: "",
           at: 2,
-          branch: `inf/${member.taskId}`,
+          branch: `miko/${member.taskId}`,
           head: member.head,
           commit: member.head,
         })),
@@ -198,7 +198,7 @@ function batchRecord(facts: Project, base: (typeof BASES)[number]): BatchRecord 
       title: taskId,
       body: "",
       at: 2,
-      branch: `inf/${taskId}`,
+      branch: `miko/${taskId}`,
       head,
       commit: head,
     });
@@ -232,7 +232,7 @@ function authorization(approvedHead: string): MergeAuthorization {
       host: "github.com",
       owner: "example",
       name: "meter",
-      branch: "inf/own",
+      branch: "miko/own",
       delivery: "direct-pr",
       method: "squash",
     },
@@ -274,7 +274,7 @@ describe("a repair declared none, read from the approved version's own base", ()
           ? {
               shape: {
                 kind: "implement",
-                built_on: { task: part.key, branch: "inf/part", head: facts.part },
+                built_on: { task: part.key, branch: "miko/part", head: facts.part },
               },
             }
           : {}),

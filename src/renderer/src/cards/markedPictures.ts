@@ -90,7 +90,7 @@ function decoded(src: string): Promise<HTMLImageElement> {
 
 /**
  * A picture this window may read the pixels of. A card's own picture is asked of the core by its
- * minted name, as a view's frames ask (`inf:cards:picture`): the frame scheme's copy is another
+ * minted name, as a view's frames ask (`miko:cards:picture`): the frame scheme's copy is another
  * origin's, which a drawing surface refuses to give back. A `data:` picture is the window's own.
  */
 export async function readable(src: string): Promise<HTMLImageElement> {

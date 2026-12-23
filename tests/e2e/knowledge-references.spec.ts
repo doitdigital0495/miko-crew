@@ -77,7 +77,7 @@ async function hideBrowser(page: Page): Promise<void> {
 }
 
 test("an answer's finding opens the inspector, a task's Knowledge used opens the revision it used beside the current one, and Ask about this starts a message that nothing sends", async () => {
-  const userDataDir = scratchDir("infinitary-knowledge-references-");
+  const userDataDir = scratchDir("miko-crew-knowledge-references-");
   const k = await seedKnowledge(userDataDir);
   // Firstmate's answer cites the two findings it relies on by their ids,
   // beside an id-shaped word that names no entry.
@@ -92,9 +92,9 @@ test("an answer's finding opens the inspector, a task's Knowledge used opens the
       "<p>The retry path hands the original message back for another attempt, so it keeps its identity.</p>" +
       "<p>That does not make every failed request safe to send again.</p>" +
       "<h4>Based on these findings</h4>" +
-      `<ul><li>A retry keeps the original message identity <span class="inf-mono">${k.keeps}</span></li>` +
-      `<li>Every failed request is safe to send again <span class="inf-mono">${k.returns}</span></li></ul>` +
-      '<p class="inf-muted">f-zzzzzz names nothing, so it stays text.</p>',
+      `<ul><li>A retry keeps the original message identity <span class="miko-mono">${k.keeps}</span></li>` +
+      `<li>Every failed request is safe to send again <span class="miko-mono">${k.returns}</span></li></ul>` +
+      '<p class="miko-muted">f-zzzzzz names nothing, so it stays text.</p>',
     actions: [],
     status: "ready",
     createdAt: Date.now(),
@@ -113,8 +113,8 @@ test("an answer's finding opens the inspector, a task's Knowledge used opens the
       await expect(linkedReferences(body)).toHaveCount(2);
       await expect(linkedReferences(body)).toHaveText([k.keeps, k.returns]);
       // Checked with evidence, and contradicted by a check with evidence.
-      await expect(reference(body, k.keeps)).toHaveAttribute("data-inf-standing", "ok");
-      await expect(reference(body, k.returns)).toHaveAttribute("data-inf-standing", "warn");
+      await expect(reference(body, k.keeps)).toHaveAttribute("data-miko-standing", "ok");
+      await expect(reference(body, k.returns)).toHaveAttribute("data-miko-standing", "warn");
       // A reference is read by what it says, not only by its id.
       await expect(reference(body, k.keeps)).toHaveAttribute(
         "aria-label",

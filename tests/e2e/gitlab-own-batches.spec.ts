@@ -61,7 +61,7 @@ const passed = (iid: number) => ({
  */
 test("approved changes of a GitLab project merge in batches of the captain's own: one kept as written, two kept as their own commits after Try again by keys", async () => {
   test.setTimeout(5 * 60_000);
-  const userDataDir = scratchDir("infinitary-gitlab-own-batches-");
+  const userDataDir = scratchDir("miko-crew-gitlab-own-batches-");
   const repoDir = join(userDataDir, "field-notes");
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" })

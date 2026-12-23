@@ -27,7 +27,7 @@ afterAll(async () => {
 });
 
 function profileWithGrok(): string {
-  const userData = scratchDir("infinitary-account-models-");
+  const userData = scratchDir("miko-crew-account-models-");
   const store = join(userData, "accounts", "xai", "acct_grok");
   mkdirSync(store, { recursive: true, mode: 0o700 });
   writeFileSync(

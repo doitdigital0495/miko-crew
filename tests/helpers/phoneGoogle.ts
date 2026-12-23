@@ -40,7 +40,7 @@ export const PHONE_GOOGLE_CLIENT_FILE = JSON.stringify({
 export function phoneGoogleControls(core: Core, stand: GoogleStandIn) {
   const pages: { url: string; id: string; port: number }[] = [];
   const stop = core.events.subscribe((channel, payload) => {
-    if (channel === "inf:app:sign-in-page") pages.push(payload as (typeof pages)[number]);
+    if (channel === "miko:app:sign-in-page") pages.push(payload as (typeof pages)[number]);
   });
   /**
    * The person approves on the newest sign-in page: the address the
@@ -71,7 +71,7 @@ export function phoneGoogleControls(core: Core, stand: GoogleStandIn) {
     withoutDrive: boolean;
     own: { file: string; id: string };
   }> => {
-    const view = await core.dispatch("inf:integrations:list", []);
+    const view = await core.dispatch("miko:integrations:list", []);
     const google = view.integrations.find((integration) => integration.kind === "google");
     const entry = view.addable.find((addable) => addable.kind === "google");
     const page = pages.at(-1);
@@ -91,11 +91,11 @@ export function phoneGoogleControls(core: Core, stand: GoogleStandIn) {
    * Google refused.
    */
   const markRefused = async (refused: boolean): Promise<{ refused: string | null }> => {
-    const listed = await core.dispatch("inf:integrations:list", []);
+    const listed = await core.dispatch("miko:integrations:list", []);
     const row = listed.integrations.find((integration) => integration.kind === "google");
     if (!row) throw new Error("The computer is not signed in to Google");
     stand.knobs.agentRefused = refused;
-    const view = await core.dispatch("inf:integrations:check", [row.id]);
+    const view = await core.dispatch("miko:integrations:check", [row.id]);
     const google = view.integrations.find((integration) => integration.id === row.id);
     return { refused: google?.client?.mcp?.refused ?? null };
   };
@@ -106,11 +106,11 @@ export function phoneGoogleControls(core: Core, stand: GoogleStandIn) {
    * it, as when Google applies Enable a while after the person returns.
    */
   const calendarOff = async (): Promise<{ off: string[] }> => {
-    const listed = await core.dispatch("inf:integrations:list", []);
+    const listed = await core.dispatch("miko:integrations:list", []);
     const row = listed.integrations.find((integration) => integration.kind === "google");
     if (!row) throw new Error("The computer is not signed in to Google");
     stand.knobs.off.add("calendar");
-    const view = await core.dispatch("inf:integrations:check", [row.id]);
+    const view = await core.dispatch("miko:integrations:check", [row.id]);
     return {
       off:
         view.integrations.find((integration) => integration.id === row.id)?.client?.mcp?.off ?? [],

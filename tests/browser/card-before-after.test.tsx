@@ -78,7 +78,7 @@ test("a completion card's pictures are reachable in order and its facts stay bes
       return {
         alt: image.alt,
         section: heading,
-        fresh: image.closest("[data-inf-new]") !== null,
+        fresh: image.closest("[data-miko-new]") !== null,
       };
     }),
   );
@@ -124,7 +124,7 @@ test("a completion card's pictures are reachable in order and its facts stay bes
   }
 
   const marked = await inCardBody(TITLE, () => {
-    const figures = [...document.querySelectorAll("[data-inf-new]")];
+    const figures = [...document.querySelectorAll("[data-miko-new]")];
     const tag = (el: Element) => {
       const generated = getComputedStyle(el, "::before");
       if (generated.content === "none" || generated.display === "none") return null;

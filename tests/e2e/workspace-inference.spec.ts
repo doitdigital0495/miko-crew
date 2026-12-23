@@ -298,7 +298,7 @@ test("the captain can set project policy from a project's page in settings", asy
   const alphaName = repoAlpha.split("/").at(-1) as string;
   // Pull requests require an approved address. Keep the accordion journey’s
   // fixture local and disposable, without changing its policy assertions.
-  const origin = scratchDir("infinitary-policy-origin-");
+  const origin = scratchDir("miko-crew-policy-origin-");
   execFileSync("git", ["-C", origin, "init", "--bare", "--initial-branch=main"], {
     env: hostEnv({ HOME: launched.homeDir }),
   });

@@ -52,7 +52,7 @@ describe.runIf(live)("the live Pi catalog (pi.dev overlay, live catalog probe)",
       context.skip("pi.dev did not answer");
       return;
     }
-    const dir = scratchDir("infinitary-pi-live-");
+    const dir = scratchDir("miko-crew-pi-live-");
     writeFileSync(
       join(dir, "auth.json"),
       JSON.stringify({

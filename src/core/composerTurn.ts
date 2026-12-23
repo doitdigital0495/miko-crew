@@ -5,7 +5,7 @@ import { type MessageFile, withKeptFiles, withPastedFiles } from "./overflow";
 
 /** The view's actual new input, before attachment decoration; internal replays do not use this boundary. */
 export function prepareComposerTurn(
-  turn: InvokeRequest<"inf:converse">[0],
+  turn: InvokeRequest<"miko:converse">[0],
   sourceComputer?: FileReferenceComputer,
 ) {
   const input: Exclude<typeof turn, string> = typeof turn === "string" ? { text: turn } : turn;

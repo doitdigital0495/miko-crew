@@ -106,7 +106,7 @@ export function fseventsdHelperPath(app: {
 /**
  * launchd runs the signed helper, which hands the script to the system shell:
  * macOS names the Login Items entry after the program a job runs, and with
- * the app's bundle id beside it lists the entry under Infinitary.
+ * the app's bundle id beside it lists the entry under Miko Crew.
  */
 export function fseventsdJobPlist(
   paths: Pick<typeof autoRestartPaths, "helper" | "script"> = autoRestartPaths,
@@ -259,7 +259,7 @@ async function jobLoaded(): Promise<boolean> {
 }
 
 /**
- * Whether a release of Infinitary signed this program. Every release signs it
+ * Whether a release of Miko Crew signed this program. Every release signs it
  * with a fresh timestamp, so a copy an earlier release installed differs from
  * this build's in its bytes and still passes; codesign reads it without
  * administrator rights.

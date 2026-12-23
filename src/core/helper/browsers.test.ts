@@ -90,7 +90,7 @@ describe("a work computer's own browser limit", () => {
 // that runs its task restarts, so the home must hear that page then.
 describe('a work computer after its restart (docs/task-browser.md, "After a restart")', () => {
   it("tells the home the page kept with a task it holds, though no browser spoke since the restart", async () => {
-    const folders = scratchDir("infinitary-held-tasks-");
+    const folders = scratchDir("miko-crew-held-tasks-");
     // What the quit before the restart kept with the task.
     keptPagesIn((task) => join(folders, task)).write("t1", {
       fact: {
@@ -105,7 +105,7 @@ describe('a work computer after its restart (docs/task-browser.md, "After a rest
       },
     });
     const browsers = await computerBrowsers(folders, () => ["t1", "t2"]);
-    expect(await browsers.answer("inf:task-browser:facts", [])).toEqual({
+    expect(await browsers.answer("miko:task-browser:facts", [])).toEqual({
       facts: [
         {
           task: "t1",
@@ -176,12 +176,12 @@ describe('a work computer\'s kept page and outage, heard at the home (docs/task-
         heldTasks: () => ["t1"],
         // What reaches the home: each fact as it changes, and each event once.
         tell: async (channel, args) => {
-          if (channel !== "inf:work:browser") return;
+          if (channel !== "miko:work:browser") return;
           const [{ task, fact }] = args as [{ task: string; fact: TaskBrowserFact | null }];
           home.heardFact("work", task, fact);
         },
         ask: async (channel, args) => {
-          if (channel !== "inf:work:browser-event") return;
+          if (channel !== "miko:work:browser-event") return;
           const [{ task, event }] = args as [
             { task: string; event: Parameters<PlacedBrowsers["heardEvent"]>[2] },
           ];
@@ -262,9 +262,9 @@ describe('a work computer\'s browser stop, heard at the home (docs/task-browser.
       heldTasks: () => ["t1", "t2", "t3", "t4", "t5"],
       tell: async () => undefined,
       ask: async (channel, args) => {
-        if (channel !== "inf:work:browser-event") return;
+        if (channel !== "miko:work:browser-event") return;
         // What the home's request schema takes from the wire, never the sender's own object.
-        const [{ task, event }] = workRequests["inf:work:browser-event"].request.parse(args);
+        const [{ task, event }] = workRequests["miko:work:browser-event"].request.parse(args);
         sent.push(event.kind);
         home.heardEvent("work", task, event);
       },
@@ -360,10 +360,10 @@ describe("a work computer's browser under the home's policy key (docs/task-brows
       taskFolder: (task) => join(folders, task),
       heldTasks: () => ["t1", "t2", "t3", "t4"],
       tell: async (channel, args) => {
-        if (channel !== "inf:work:browser-policy") return { sites: [] };
+        if (channel !== "miko:work:browser-policy") return { sites: [] };
         // HomeLink.invoke refuses at once while the home is out of reach.
         if (!home.answers) throw new Error("The home is out of reach.");
-        workRequests["inf:work:browser-policy"].request.parse(args);
+        workRequests["miko:work:browser-policy"].request.parse(args);
         return { installedOnly: placed.installedOnly() };
       },
       ask: async () => undefined,
@@ -509,9 +509,9 @@ describe("a work computer's browser under its own and its home's browser rules (
       keysDir: join(dir, "task-channel"),
       evidenceDir: (task) => join(dir, task, "evidence"),
       tell: async (channel, args) => {
-        if (channel !== "inf:work:browser-policy") return { sites: [] };
+        if (channel !== "miko:work:browser-policy") return { sites: [] };
         if (!home.answers) throw new Error("The home is out of reach.");
-        workRequests["inf:work:browser-policy"].request.parse(args);
+        workRequests["miko:work:browser-policy"].request.parse(args);
         // What the home's answer carries: its engine key, and its browser keys once it lists them.
         return {
           installedOnly: placed.installedOnly(),
@@ -621,7 +621,7 @@ describe("a work computer's browser under its own and its home's browser rules (
     expect(there.computer.browsers.fact("t1")).not.toHaveProperty("httpLocked");
     home.effective = { ...NO_POLICY, disableBrowserHttpOverride: true };
     // Read off the open browser, with no new open that would ask the home on its own.
-    await there.computer.answer("inf:task-browser:policy", [{ disabled: false }]);
+    await there.computer.answer("miko:task-browser:policy", [{ disabled: false }]);
     await flush();
     expect(there.computer.browsers.fact("t1")).toMatchObject({ state: "open", httpLocked: true });
   });

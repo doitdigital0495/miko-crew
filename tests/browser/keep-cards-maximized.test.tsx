@@ -32,12 +32,12 @@ test("Keep cards maximized carries a maximize and a restore to every card in the
   const home = subscribed(await seededHome({ titles: TITLES }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  const read = home["inf:settings:appearance:get"];
+  const read = home["miko:settings:appearance:get"];
   if (!read || typeof read === "function") throw new Error("The home reads no appearance");
   let saved: Appearance = read;
   const saves: Appearance[] = [];
-  bridge.answer("inf:settings:appearance:get", () => saved);
-  bridge.answer("inf:settings:appearance:set", (appearance) => {
+  bridge.answer("miko:settings:appearance:get", () => saved);
+  bridge.answer("miko:settings:appearance:set", (appearance) => {
     saves.push(appearance);
     saved = appearance;
     return saved;

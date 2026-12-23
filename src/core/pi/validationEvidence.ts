@@ -101,7 +101,7 @@ export async function keepValidationEvidence(
         throw new Error("A validation recording needs its still poster.");
       const image = `<img src="${attribute(moving ? source.poster! : source.path)}" alt="${attribute(source.description)}">`;
       const body = moving
-        ? `<figure data-inf-demo="${attribute(source.path)}">${image}</figure>`
+        ? `<figure data-miko-demo="${attribute(source.path)}">${image}</figure>`
         : image;
       const kept = await verifyCardImages(body, root);
       const picture = kept.pictures[0];

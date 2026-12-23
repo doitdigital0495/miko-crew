@@ -137,7 +137,7 @@ export class ShellHome {
     // computer from its own reading, and tells it when the captain acts on a phone.
     const stopHearingPhone = this.host.attendance
       ? core.events.subscribe((channel) => {
-          if (channel === "inf:window:captain-on-phone") this.host.attendance?.phoneActed();
+          if (channel === "miko:window:captain-on-phone") this.host.attendance?.phoneActed();
         })
       : () => {};
     this.host.mode = {

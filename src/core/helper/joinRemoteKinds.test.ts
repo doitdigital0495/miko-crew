@@ -16,12 +16,12 @@ import { runCli } from "./cli";
  * kind the organization leaves out, before it dials, naming what it allows.
  */
 async function joinUnder(kinds: readonly string[], at: string) {
-  const policyDir = scratchDir("infinitary-join-kinds-policy-");
+  const policyDir = scratchDir("miko-crew-join-kinds-policy-");
   writeFileSync(
     join(policyDir, "managed-policy.json"),
     JSON.stringify({ allowRemoteAccess: kinds }),
   );
-  const dataDir = join(scratchDir("infinitary-join-kinds-"), "work");
+  const dataDir = join(scratchDir("miko-crew-join-kinds-"), "work");
   mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const link = buildPairingLink({ kind: "mac", at, key: "k".repeat(43), code: "c".repeat(43) });
   const stdout = new PassThrough();

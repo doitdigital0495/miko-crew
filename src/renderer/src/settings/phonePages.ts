@@ -531,11 +531,11 @@ export type PhoneRule = {
 
 export type RuleInput = {
   rule: AutomationRule;
-  /** The rule's next dates as the computer plans them (`inf:automation:preview`), or null while they are unread. */
+  /** The rule's next dates as the computer plans them (`miko:automation:preview`), or null while they are unread. */
   dates: number[] | null;
   /** Its runs, newest first, or null while they are unread. */
   runs: AutomationRun[] | null;
-  /** The projects a rule can be about, as the computer's Automation lists them (`inf:projects:list`). */
+  /** The projects a rule can be about, as the computer's Automation lists them (`miko:projects:list`). */
   projects: Pick<ProjectView, "id" | "name" | "archived">[];
   integrations: IntegrationsView | null;
   home: string;
@@ -927,7 +927,7 @@ function costOf(limit: CostLimit | null | undefined): PhoneProject["cost"] {
 /** Settings → Projects on the phone: each project and the standing choices its row holds. */
 export function projectsPage(input: {
   repos: RepoView[];
-  /** The projects the repositories belong to (`inf:projects:list`); absent from an older phone. */
+  /** The projects the repositories belong to (`miko:projects:list`); absent from an older phone. */
   projects?: ProjectView[];
   /** The projects folder, or null while it is unread. */
   folder: string | null;

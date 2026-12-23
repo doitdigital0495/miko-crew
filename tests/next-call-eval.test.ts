@@ -53,7 +53,7 @@ const assistant = (id: string, content: unknown[]): Entry =>
 const call = (id: string, tool: string, input: unknown) => ({
   type: "tool_use",
   id,
-  name: `mcp__infinitary__${tool}`,
+  name: `mcp__mikocrew__${tool}`,
   input,
 });
 const result = (id: string, content: unknown, isError = false) => ({
@@ -70,17 +70,17 @@ const shape = {
   tools: [
     { name: "Bash", description: "Run a command", input_schema: { type: "object" } },
     {
-      name: "mcp__infinitary__note_progress",
+      name: "mcp__mikocrew__note_progress",
       description: "Note progress",
       input_schema: { type: "object" },
     },
     {
-      name: "mcp__infinitary__github_read",
+      name: "mcp__mikocrew__github_read",
       description: "Read the host",
       input_schema: { type: "object" },
     },
     {
-      name: "mcp__infinitary__web_read",
+      name: "mcp__mikocrew__web_read",
       description: "Read a page",
       input_schema: { type: "object" },
     },
@@ -116,7 +116,7 @@ const bash = (request: number, command: string): ObservedCall => ({
 });
 const app = (request: number, tool: string, input: unknown): ObservedCall => ({
   request,
-  name: `mcp__infinitary__${tool}`,
+  name: `mcp__mikocrew__${tool}`,
   input,
 });
 
@@ -138,8 +138,8 @@ describe("the next-call fork", () => {
       required: ["path"],
     });
     expect(fork.recorded.map((recorded) => recorded.name)).toEqual([
-      "mcp__infinitary__github_read",
-      "mcp__infinitary__note_progress",
+      "mcp__mikocrew__github_read",
+      "mcp__mikocrew__note_progress",
     ]);
     expect(fork.contextTokens).toBe(40_604);
     expect(fork.effort).toBe("high");
@@ -197,7 +197,7 @@ describe("the next-call fork", () => {
       system: [shape.system[0]!, { type: "text", text: `${shape.system[1]!.text}\n\n${note}` }],
     };
     const brief = user([
-      { type: "text", text: "Read runs with mcp__infinitary__github_read, then report." },
+      { type: "text", text: "Read runs with mcp__mikocrew__github_read, then report." },
     ]);
     const recorded = transcript.map((entry) =>
       entry.type === "api-request-shape"
@@ -210,7 +210,7 @@ describe("the next-call fork", () => {
     expect(fork.system).toContain(
       withAppToolWords("commands", () => crewmateBackendNote("claude")),
     );
-    expect(fork.system).not.toContain("mcp__infinitary__");
+    expect(fork.system).not.toContain("mcp__mikocrew__");
     expect(fork.entries[0]!.message?.content).toEqual([
       { type: "text", text: "Read runs with infinitary-forge-axi read, then report." },
     ]);
@@ -234,7 +234,7 @@ describe("the next-call fork", () => {
         (entry) => entry.attachment?.type === "prompt_snapshot",
       )?.attachment;
     const asCommands = served("commands");
-    expect(asCommands?.systemPrompt?.join("\n")).not.toContain("mcp__infinitary__");
+    expect(asCommands?.systemPrompt?.join("\n")).not.toContain("mcp__mikocrew__");
     expect(asCommands?.systemPrompt?.at(-1)).toContain(
       withAppToolWords("commands", () => crewmateBackendNote("claude")),
     );
@@ -242,7 +242,7 @@ describe("the next-call fork", () => {
     // web_read is not bridged, so it stays a typed tool in both arms.
     expect(asCommands?.tools?.map((tool) => tool.name)).toEqual([
       "Bash",
-      "mcp__infinitary__web_read",
+      "mcp__mikocrew__web_read",
     ]);
     expect(served("tools")).toEqual(snapshot.attachment);
   });

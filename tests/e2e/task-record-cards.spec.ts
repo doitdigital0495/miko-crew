@@ -45,7 +45,7 @@ async function click(node: ReturnType<Page["locator"]>) {
 }
 
 test("a closed task's record lists its cards newest first and opens one as the read-only past card", async () => {
-  const userDataDir = scratchDir("infinitary-record-cards-");
+  const userDataDir = scratchDir("miko-crew-record-cards-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const task = seedTask(tasks, {
@@ -135,7 +135,7 @@ test("a closed task's record lists its cards newest first and opens one as the r
 });
 
 test("a card still on the stage reads On the stage and its link focuses the live card", async () => {
-  const userDataDir = scratchDir("infinitary-record-cards-open-");
+  const userDataDir = scratchDir("miko-crew-record-cards-open-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const task = seedTask(tasks, {
@@ -192,7 +192,7 @@ test("a card still on the stage reads On the stage and its link focuses the live
 });
 
 test("INF-2794: a note's Got it reads it quietly and its record keeps a focusable link", async () => {
-  const userDataDir = scratchDir("infinitary-record-cards-cross-");
+  const userDataDir = scratchDir("miko-crew-record-cards-cross-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const task = seedTask(tasks, {

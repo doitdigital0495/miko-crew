@@ -21,11 +21,11 @@ import { openSize, openWindow } from "./window";
 export const selected = (title = ANNOTATION_TITLE) =>
   inCardBody(title, () => window.getSelection()?.toString() ?? "");
 export const caretDrawn = () =>
-  inCardBody(ANNOTATION_TITLE, () => document.querySelector("[data-inf-visual-caret]") !== null);
+  inCardBody(ANNOTATION_TITLE, () => document.querySelector("[data-miko-visual-caret]") !== null);
 export const cursorDrawn = (title = ANNOTATION_TITLE) =>
-  inCardBody(title, () => document.querySelector("[data-inf-cursor]") !== null);
+  inCardBody(title, () => document.querySelector("[data-miko-cursor]") !== null);
 export const cursorChar = (title = ANNOTATION_TITLE) =>
-  inCardBody(title, () => document.querySelector("[data-inf-cursor]")?.textContent ?? "");
+  inCardBody(title, () => document.querySelector("[data-miko-cursor]")?.textContent ?? "");
 export const strip = () => document.querySelector("[data-visual-keys]");
 
 /** The seeded home's card titled `title` under the Vim keys; `input` is the seed's (`seededHome`). */
@@ -36,9 +36,9 @@ export async function vimWindow(
   const home = await seededHome(input);
   const bridge = fakeBridge(home);
   const vim = { saved: presetKeymap("vim"), unreadable: false };
-  bridge.answer("inf:keyboard:keymap", keymapSnapshot(vim, 1));
+  bridge.answer("miko:keyboard:keymap", keymapSnapshot(vim, 1));
   // The window tells main its panels' commands and installs the keys main answers.
-  bridge.answer("inf:keyboard:panels", (panels) =>
+  bridge.answer("miko:keyboard:panels", (panels) =>
     keymapSnapshot(vim, 1, panels as PanelCommand[]),
   );
   await openSize();
@@ -49,7 +49,7 @@ export async function vimWindow(
 }
 
 export const command = (bridge: FakeBridge, id: ShellCommandId) =>
-  bridge.push("inf:keyboard:command", { command: id });
+  bridge.push("miko:keyboard:command", { command: id });
 
 /** Find in this card with `words`, Enter leaving the field for the card as Vim's / does. */
 export async function findWords(words: string): Promise<void> {
@@ -62,6 +62,6 @@ export async function findWords(words: string): Promise<void> {
 /** Steps the find field's current match to the body's first, from the title's. */
 export async function toBodyMatch(title = ANNOTATION_TITLE): Promise<void> {
   await expect
-    .poll(() => inCardBody(title, () => CSS.highlights.get("inf-find-current")?.size))
+    .poll(() => inCardBody(title, () => CSS.highlights.get("miko-find-current")?.size))
     .toBe(1);
 }

@@ -49,7 +49,7 @@
 /* The fact strip (FI3-1159): the model, its intelligence level and its
    reasoning (FI3-439), the change, its checks and a review, each cell a
    micro label over a one-line value, the cells wrapping whole - the merge
-   card's strip (`.inf-facts` in frameStylesheet.ts) in the window's own
+   card's strip (`.miko-facts` in frameStylesheet.ts) in the window's own
    type, with the footnote under it. A hairline parts it from the rows. */
 .fm-task-facts .strip {
   margin-top: 10px;

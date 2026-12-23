@@ -33,7 +33,7 @@ import {
 export const KIMI_USAGE_URL = "https://api.kimi.com/coding/v1/usages";
 
 /**
- * What Infinitary says about a Kimi Code sign-in that answered with no
+ * What Miko Crew says about a Kimi Code sign-in that answered with no
  * window: what happened on this read, never that the credential cannot
  * expose usage.
  */
@@ -65,7 +65,7 @@ const MEMBERSHIP_NAMES: Record<string, string> = {
 
 export type KimiUsageParse =
   | { kind: "windows"; windows: QuotaWindowView[]; plan?: string }
-  /** The answer's shape, with nothing Infinitary reads as a window. */
+  /** The answer's shape, with nothing Miko Crew reads as a window. */
   | { kind: "empty"; plan?: string }
   | { kind: "unrecognized" };
 

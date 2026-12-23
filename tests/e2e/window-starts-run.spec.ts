@@ -88,7 +88,7 @@ test.afterEach(() => {
 });
 
 function seededDataDir(port: number): string {
-  const userDataDir = scratchDir("infinitary-window-starts-run-");
+  const userDataDir = scratchDir("miko-crew-window-starts-run-");
   seedMockModelCatalog(userDataDir, mockModelsJson(port));
   const db = openDatabase(userDataDir);
   try {
@@ -97,7 +97,7 @@ function seededDataDir(port: number): string {
       author: "host",
       priority: HOST_CARD_PRIORITY,
       title: CARD_TITLE,
-      meta: "Infinitary",
+      meta: "Miko Crew",
       body: "<p>Shown by the first mate the window started in a program of its own.</p>",
       actions: [],
       status: "ready",
@@ -152,7 +152,7 @@ async function openGeneral(opened: LaunchedApp): Promise<void> {
 const noticeOver = (page: Page) => page.locator("[data-command-stopped]");
 
 /**
- * Promised result: opening Infinitary with no command running starts
+ * Promised result: opening Miko Crew with no command running starts
  * `<app> run` through this account's service manager and opens beside it,
  * showing that first mate's card. Settings → General offers Stop and moves
  * Start at login to the command. Quit closes only the window: the command
@@ -168,9 +168,9 @@ test("the window starts the command in the background, quits alone, and stops it
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("miko-crew-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
-    const program = join(scratchDir("infinitary-window-starts-run-program-"), "Infinitary");
+    const program = join(scratchDir("miko-crew-window-starts-run-program-"), "Infinitary");
     writeFileSync(program, "this version\n");
     const env = {
       ...standIn.env,
@@ -314,11 +314,11 @@ test("a window whose user systemd cannot be asked runs its own first mate in one
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("miko-crew-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
     standIn.noUserManager();
     const relaunchNote = join(
-      scratchDir("infinitary-window-starts-run-relaunch-"),
+      scratchDir("miko-crew-window-starts-run-relaunch-"),
       "relaunch.json",
     );
     const opened = await launchApp({
@@ -367,7 +367,7 @@ test("Restart it ends a command that does not answer and the window joins the on
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("miko-crew-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
     const env = {
       ...standIn.env,
@@ -433,8 +433,8 @@ test("Restart it ends a command that does not answer and the window joins the on
 test("Start it here ends a command that does not answer and opens beside the one its job started again", async () => {
   test.setTimeout(420_000);
   const provider = await startMockProvider();
-  const hold = join(scratchDir("infinitary-window-starts-run-hold-"), "hold");
-  const relaunchNote = join(scratchDir("infinitary-window-starts-run-relaunch-"), "relaunch.json");
+  const hold = join(scratchDir("miko-crew-window-starts-run-hold-"), "hold");
+  const relaunchNote = join(scratchDir("miko-crew-window-starts-run-relaunch-"), "relaunch.json");
   let waiting: ReturnType<typeof spawn> | null = null;
   try {
     const userDataDir = seededDataDir(provider.port);
@@ -453,7 +453,7 @@ test("Start it here ends a command that does not answer and opens beside the one
       expect(rest.filter(folder)).toEqual([`--user-data-dir=${userDataDir}`]);
       return rest.filter((arg) => !folder(arg));
     };
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("miko-crew-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
     const env = {
       ...standIn.env,
@@ -481,7 +481,7 @@ test("Start it here ends a command that does not answer and opens beside the one
             INFINITARY_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(userDataDir)),
             ...env,
           },
-          cwd: scratchDir("infinitary-window-starts-run-cwd-"),
+          cwd: scratchDir("miko-crew-window-starts-run-cwd-"),
         },
       );
       waiting = started;
@@ -695,7 +695,7 @@ test("Start it here on saved data from a newer version asks the background job n
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("miko-crew-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
     const env = { ...standIn.env, INFINITARY_WINDOW_STARTS_RUN: "1" };
 
@@ -753,8 +753,8 @@ test("Start it here on a folder joined to another computer opens the view and as
     const invite = await home.page.evaluate(() =>
       window.infinitary.devices.invite({ kind: "mac" }),
     );
-    const userDataDir = scratchDir("infinitary-window-starts-run-joined-");
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const userDataDir = scratchDir("miko-crew-window-starts-run-joined-");
+    const homeDir = scratchDir("miko-crew-window-starts-run-home-");
     const name = { INFINITARY_DEVICE_NAME: "MacBook Air" };
     const view = await launchApp({ userDataDir, homeDir, env: name });
     opened.push(view);
@@ -860,8 +860,8 @@ test("a computer added by its address while closed lets the run's Start at login
       env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
     });
     opened.push(home);
-    const userDataDir = scratchDir("infinitary-window-starts-run-added-");
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const userDataDir = scratchDir("miko-crew-window-starts-run-added-");
+    const homeDir = scratchDir("miko-crew-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
     const env = {
       ...standIn.env,
@@ -953,7 +953,7 @@ test("a computer added by its address while closed lets the run's Start at login
 // answered a launch tells it by what it runs as and ends, starting nothing. On a Mac it sends that
 // window nothing, since macOS reaches one process of several only with the person's consent to
 // control the app, so that window hears no reopen; with no window's answer to confirm it, the launch
-// tells the person to click Infinitary in the Dock, in the language a launch speaks at its start: English for a German
+// tells the person to click Miko Crew in the Dock, in the language a launch speaks at its start: English for a German
 // computer that chose nothing, and a pseudo-language as itself; a check's hidden launch says those words in its output
 // instead of showing them. The older window keeps the folder and its first mate. Only a Mac has a
 // Dock to name; elsewhere the launch quits at once, as for any window.
@@ -966,7 +966,7 @@ test("a launch refused by a window that answers no launch ends, telling the pers
   let launch: ReturnType<typeof spawn> | null = null;
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("miko-crew-window-starts-run-home-");
     const older = await launchApp({
       userDataDir,
       homeDir,
@@ -992,7 +992,7 @@ test("a launch refused by a window that answers no launch ends, telling the pers
               INFINITARY_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(userDataDir)),
               INFINITARY_LANGUAGE: computer,
             },
-            cwd: scratchDir("infinitary-window-starts-run-cwd-"),
+            cwd: scratchDir("miko-crew-window-starts-run-cwd-"),
           },
         );
         let said = "";
@@ -1031,7 +1031,7 @@ test("a task keeps running while the window quits, and the window opened again f
   const provider = await startMockProvider({ scenarios: [heldMoveTurn] });
   try {
     const userDataDir = seededDataDir(provider.port);
-    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    const homeDir = scratchDir("miko-crew-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
     const env = { ...standIn.env, INFINITARY_WINDOW_STARTS_RUN: "1" };
     const open = () => launchApp({ userDataDir, homeDir, env });

@@ -85,7 +85,7 @@ export async function googleWorld(
   /**
    * False is a released build, which names no client: a new sign-in needs
    * the person's own, and nothing renews an earlier sign-in made with
-   * Infinitary's retired client.
+   * Miko Crew's retired client.
    */
   runClient = true,
 ): Promise<GoogleWorld> {

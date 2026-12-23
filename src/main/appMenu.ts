@@ -25,7 +25,7 @@ import type { InstalledKeymap, SizeCommandHandlers } from "./keyboard";
  * View menu's zoom items running the size commands, after About the
  * Check for Updates… item (greyed out on a copy that cannot check), then
  * Settings…, Keyboard Settings… and Reset All Keys…, and a Help menu
- * whose What’s New in Infinitary opens the newest release note again
+ * whose What’s New in Miko Crew opens the newest release note again
  * (docs/release-notes.md "Reading a note again"). Every item that runs a
  * command shows that command's first key from the installed map, and the
  * menu is built again at every install, so it never shows a key the window
@@ -122,7 +122,7 @@ const NAMED_ROLES = new Set(["appmenu", "about", "hide", "quit"]);
 export type AppMenuNames = {
   /** `app.name`, which Electron's own items are worded with. */
   electron: string;
-  /** The bundle's name (`APP_IDENTITIES`): Infinitary, or Infinitary Dev for a development build. */
+  /** The bundle's name (`APP_IDENTITIES`): Miko Crew, or Infinitary Dev for a development build. */
   app: string;
 };
 

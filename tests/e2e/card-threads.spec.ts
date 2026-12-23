@@ -128,7 +128,7 @@ test.beforeAll(async () => {
   launched = await launchApp({
     withMockProvider: true,
     scenarios: [threadSettle, firstmateThread],
-    userDataDir: scratchDir("infinitary-card-threads-"),
+    userDataDir: scratchDir("miko-crew-card-threads-"),
   });
 });
 
@@ -761,7 +761,7 @@ test("INF-1879: a lone replied-under card stays open while put away and returns 
 });
 
 test("ready waiting follows reachable choices through a reply, reload and return beside working siblings", async () => {
-  const userDataDir = scratchDir("infinitary-ready-waiting-");
+  const userDataDir = scratchDir("miko-crew-ready-waiting-");
   const db = openDatabase(userDataDir);
   const parent = seedTask(new TaskService({ db, strict: true }), {
     id: "ready-parent",
@@ -957,7 +957,7 @@ test("ready waiting follows reachable choices through a reply, reload and return
  * here is removed.
  */
 function pastePointer(paste: string): { before: string; after: string } {
-  initOverflowDir(scratchDir("infinitary-paste-pointer-"));
+  initOverflowDir(scratchDir("miko-crew-paste-pointer-"));
   const kept: MessageFile[] = [];
   const sent = withPastedFiles("", [{ text: paste }], kept);
   const path = kept[0]?.path;

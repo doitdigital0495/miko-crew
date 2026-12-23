@@ -5,9 +5,9 @@ How a feature behaves is in its code and its page under `docs/`.
 
 ## What this project is
 
-Infinitary is an Electron desktop app with an iPhone and iPad companion: a first mate and a crew of AI agents that work on the person's own computer and model subscriptions.
+Miko Crew is an Electron desktop app with an iPhone and iPad companion: a first mate and a crew of AI agents that work on the person's own computer and model subscriptions.
 The app needs no account of ours, and the person's work never passes through us readable (`docs/phone-push.md`, `docs/sharing.md`).
-Product vision and interaction model: `.claude/skills/infinitary-design/readme.md`.
+Product vision and interaction model: `.claude/skills/miko-crew-design/readme.md`.
 
 ## Principles (captain; the record is `docs/principles.md`)
 
@@ -42,7 +42,7 @@ Product vision and interaction model: `.claude/skills/infinitary-design/readme.m
 
 ## Every change
 
-1. UI follows the `infinitary-design` skill: consume its tokens, and extend the skill before inventing a rule.
+1. UI follows the `miko-crew-design` skill: consume its tokens, and extend the skill before inventing a rule.
 2. Every word a person reads follows the vocabulary and goes in the catalog in every catalog language in the same change (`docs/i18n.md`, "Translating"). Text served to a model stays English.
 3. A change a person notices adds a note under `release-notes/changes/`, and a feature, improvement or removal names the docs site page it updated or says why none needs to; internal work adds an exclusion with a reason (`docs/release-notes.md`).
 4. Regenerate a generated file with its script; never hand-edit one (`*.generated.ts`, the phone's message files, `docs/contract.json`, `CHANGELOG.md`).
@@ -50,7 +50,7 @@ Product vision and interaction model: `.claude/skills/infinitary-design/readme.m
 6. An edited test file needs three passing runs with no retries: unit files locally, journeys and phone parts through the requests in `docs/testing.md`, "What a task branch requests", made once at the final version.
 7. This project merges in batches: a change is a task's pushed branch with no pull request of its own (`docs/testing.md`, "The swept batch").
 8. Commit subjects are `type(scope): summary` (`CONTRIBUTING.md`). Final reports carry Intent, What changed, Verified, Risk, Not done (`docs/delivery-rigor.md`).
-9. When proposing changes (plans, merge cards, reports), label each piece plainly as a repo rule (only how we work in our own repositories) or an app change (exposed to all Infinitary users).
+9. When proposing changes (plans, merge cards, reports), label each piece plainly as a repo rule (only how we work in our own repositories) or an app change (exposed to all Miko Crew users).
    Work grown from an outside issue or pull request opens its reports, plans and merge cards with the outside request (`docs/outside-intake.md`, "The outside request first").
 
 ## Where the ground truth lives

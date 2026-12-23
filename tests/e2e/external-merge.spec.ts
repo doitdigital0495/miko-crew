@@ -22,7 +22,7 @@ for (const complete of [true, false]) {
     ? "a declared final external merge closes the task and preserves unpublished work"
     : "a prerequisite external merge preserves unfinished tasks, instructions and the working copy";
   test(title, async () => {
-    const root = scratchDir("infinitary-external-merge-");
+    const root = scratchDir("miko-crew-external-merge-");
     const repoDir = join(root, "repo");
     const worktreeDir = join(root, "worktree");
     const taskId = "externalmerge";

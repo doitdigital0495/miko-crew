@@ -170,7 +170,7 @@ export async function scriptedClaudeWorld(
     clientDir: string;
   }
 > {
-  const root = scratchDir("infinitary-claude-scripted-contract-");
+  const root = scratchDir("miko-crew-claude-scripted-contract-");
   const configDir = join(root, "claude-config");
   const homeDir = join(root, "home");
   const claudeDir = join(root, "claude");

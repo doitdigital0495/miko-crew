@@ -27,7 +27,7 @@ import { pressKey } from "./windowKeys";
  * timing ceiling and no disabled summaries. The desktop lane owns pointer input.
  */
 test("rapid Tasks row sweeps leave unchanged offscreen geometry alone", async () => {
-  const userDataDir = scratchDir("infinitary-now-hover-");
+  const userDataDir = scratchDir("miko-crew-now-hover-");
   const db = openDatabase(userDataDir);
   const count = 1_200;
   try {
@@ -168,7 +168,7 @@ test("rapid Tasks row sweeps leave unchanged offscreen geometry alone", async ()
 // The geometry cache must remain live: retaining positions must not hide edges
 // on inspection or leave old lines after the captain changes the visible list.
 test("cached Tasks positions follow dependency inspection, folding and filtering", async () => {
-  const userDataDir = scratchDir("infinitary-now-edges-");
+  const userDataDir = scratchDir("miko-crew-now-edges-");
   const db = openDatabase(userDataDir);
   const pairs = Array.from({ length: DEPENDENCY_VISUAL.edgeLanes + 1 }, (_, i) => ({
     blocker: `blocker-${i}`,

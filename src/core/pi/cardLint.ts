@@ -170,7 +170,7 @@ function escapedBodyRefusal(body: string): string | undefined {
  * Consent (docs/secrets.md, "Asking to keep a secret"; INF-4239): a
  * password field on an agent's own card would carry what the captain types
  * back as the card's answer, into the agent's wake, the card's thread and
- * the task record. Infinitary's own ask draws that field outside the card's
+ * the task record. Miko Crew's own ask draws that field outside the card's
  * page instead, so an agent card that holds one is refused and pointed to
  * the ask. A markup field and a script that makes one are both read.
  */
@@ -366,7 +366,7 @@ export function preansweredQuestions(body: string): PreansweredQuestion[] {
  * A radio, checkbox or select question a card asks, as the captain's answer
  * names it: its control name, the values of its options, and the words of
  * the fieldset legend it sits in (empty when none). A Something else row
- * (`data-inf-write-in`) and a select's empty Choose option are no options:
+ * (`data-miko-write-in`) and a select's empty Choose option are no options:
  * one card can end a question with the row and another mark it options-only.
  */
 export type CardChoiceQuestion = { name: string; legend: string; values: string[] };
@@ -400,14 +400,14 @@ export function cardChoiceQuestions(body: string): CardChoiceQuestion[] {
         add(
           name,
           legend,
-          attrs["data-inf-write-in"] === undefined ? (attrs.value ?? "on") : undefined,
+          attrs["data-miko-write-in"] === undefined ? (attrs.value ?? "on") : undefined,
         );
         continue;
       }
       if (tag === "select" && name && attrs.disabled === undefined) {
         add(name, legend, undefined);
         for (const { option } of selectOptions(node))
-          if (option.attribs?.["data-inf-write-in"] === undefined)
+          if (option.attribs?.["data-miko-write-in"] === undefined)
             add(name, legend, optionValue(option));
         continue;
       }
@@ -425,7 +425,7 @@ export function cardChoiceQuestions(body: string): CardChoiceQuestion[] {
 /**
  * The answers a card proposes for every question it asks, as the frame
  * bridge reads a skipped question's Default (`frameFormScript.ts`,
- * `answerOf`): the options marked `data-inf-recommended`, else those
+ * `answerOf`): the options marked `data-miko-recommended`, else those
  * written checked or selected, else a single-row select's first valued
  * option; a text field's prefilled words; a hidden field's value. A
  * Something else row is never proposed. Undefined when a required question
@@ -547,13 +547,13 @@ export const PREANSWERED_WORDS = "arrives already answered";
 function preansweredRefusal(body: string): string | undefined {
   const first = preansweredQuestions(body)[0];
   if (!first) return undefined;
-  return `the required question "${first.name}" ${PREANSWERED_WORDS} (${first.answered}), so the captain could send it before reading the options; leave radio, checkbox and select questions unpicked - a select opens on an empty <option value="">Choose</option> - and put data-inf-recommended on the input or option you recommend.`;
+  return `the required question "${first.name}" ${PREANSWERED_WORDS} (${first.answered}), so the captain could send it before reading the options; leave radio, checkbox and select questions unpicked - a select opens on an empty <option value="">Choose</option> - and put data-miko-recommended on the input or option you recommend.`;
 }
 
 /**
  * Every radio or select question in a body that the captain may skip and
  * that marks no option (INF-4425): not required, arriving unanswered, with
- * no `data-inf-recommended` on any of its options. A skip sends the marked
+ * no `data-miko-recommended` on any of its options. A skip sends the marked
  * option, so a question with none would send nothing the author can act on.
  * Grouping and `required` read the way the frame bridge reads them: by
  * name, a disabled control is no question, and one required control makes
@@ -575,18 +575,18 @@ export const UNMARKED_SKIP_WORDS = "may be skipped but marks no option";
 function unmarkedSkipRefusal(body: string): string | undefined {
   const first = unmarkedSkippableQuestions(body)[0];
   if (!first) return undefined;
-  return `the question "${first.name}" ${UNMARKED_SKIP_WORDS}, so a skip would send nothing; put data-inf-recommended on the option you would act on if the captain skips it - the app shows it as Default and a skip sends it - or, when you need the captain's own answer, add required to the question.`;
+  return `the question "${first.name}" ${UNMARKED_SKIP_WORDS}, so a skip would send nothing; put data-miko-recommended on the option you would act on if the captain skips it - the app shows it as Default and a skip sends it - or, when you need the captain's own answer, add required to the question.`;
 }
 
 /**
  * Consent: the mark on a question's Something else row (FI3-1002), as a
  * refusal names it. Every hook is read in either spelling (`hasHook`), so a
- * card a crewmate on the other side of the Infinitary rename writes passes
+ * card a crewmate on the other side of the Miko Crew rename writes passes
  * too.
  */
-const WRITE_IN_MARK = "data-inf-write-in";
+const WRITE_IN_MARK = "data-miko-write-in";
 /** The mark on a question's fieldset or select whose options are the only answers. */
-const OPTIONS_ONLY_MARK = "data-inf-options-only";
+const OPTIONS_ONLY_MARK = "data-miko-options-only";
 
 /**
  * A choice question that gives the captain no way to write an answer that
@@ -600,7 +600,7 @@ export type WriteInGap = { name: string; control: "radio" | "checkbox" | "select
 
 /**
  * Every choice question in a body that offers options with no Something
- * else row (`data-inf-write-in`) and no `data-inf-options-only` on its
+ * else row (`data-miko-write-in`) and no `data-miko-options-only` on its
  * fieldset or select. A radio group and a dropdown with an option need one,
  * and so does a group of two or more checkboxes; a lone checkbox is a
  * switch, and text fields need none. Grouping reads the way the frame
@@ -766,7 +766,7 @@ export function lintCardShape(card: ShapedCard): string | undefined {
   if (figureRefusal) return figureRefusal;
   // A named control is a question on every card, whatever its shape
   // (INF-8777's approved plan): a preview keeps its own settings out of these
-  // rules by leaving them unnamed and staging them with inf.stage, or by
+  // rules by leaving them unnamed and staging them with miko.stage, or by
   // carrying them in a hidden field, which no rule below reads.
   const escaped = escapedBodyRefusal(card.body);
   if (escaped) return escaped;
@@ -1019,11 +1019,11 @@ function readPictureDeclaration(body: string): PictureDeclaration {
 
 /** Consent: the one refusal for a merge card that shows no picture and states no reason. */
 export const COMPLETION_PICTURES_REFUSAL =
-  "the merge card shows no pictures: put at least one result picture under After and, for each existing view it changed, its picture under Before; mark a figure data-inf-new when the view is new, so it needs no Before picture; or, when a person sees nothing different, state why in one sentence in an element marked data-inf-no-picture.";
+  "the merge card shows no pictures: put at least one result picture under After and, for each existing view it changed, its picture under Before; mark a figure data-miko-new when the view is new, so it needs no Before picture; or, when a person sees nothing different, state why in one sentence in an element marked data-miko-no-picture.";
 
 /**
  * A physical limit: the elements the New tag cannot be drawn on - the card
- * stylesheet draws it as `[data-inf-new]::before`, and these generate no
+ * stylesheet draws it as `[data-miko-new]::before`, and these generate no
  * `::before` box in the app's Chromium (measured in the card frame, FI3-770).
  */
 const NO_NEW_TAG = new Set(["img", "svg", "video", "canvas", "iframe", "object", "embed", "input"]);
@@ -1045,7 +1045,7 @@ function untaggedNewMark(body: string): string | undefined {
 }
 
 export function untaggedNewMarkRefusal(element: string): string {
-  return `data-inf-new is on the <${element}> itself, which cannot draw the New tag, so the new view would read as missing its Before picture; put data-inf-new on the <figure> that holds the <${element}> instead.`;
+  return `data-miko-new is on the <${element}> itself, which cannot draw the New tag, so the new view would read as missing its Before picture; put data-miko-new on the <figure> that holds the <${element}> instead.`;
 }
 
 /**
@@ -1061,7 +1061,7 @@ export function untaggedNewMarkRefusal(element: string): string {
  * click rests on them. The picture check reads only what the body declares,
  * never the change, never which view a picture shows, and never how many
  * there are above one; a Quick-care task is exempt. On every crewmate card,
- * at every rigor level, a data-inf-new mark sits only where the New tag can
+ * at every rigor level, a data-miko-new mark sits only where the New tag can
  * be drawn: a picture marked itself would show no tag.
  */
 export function lintCrewmateCard(

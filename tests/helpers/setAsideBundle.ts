@@ -14,7 +14,7 @@ import { scratchDir } from "./scratchDirs";
  */
 export async function bundleSetAside(): Promise<{ setAsideProcess: string; recordHolder: string }> {
   const root = resolve(__dirname, "../..");
-  const outDir = scratchDir("infinitary-set-aside-");
+  const outDir = scratchDir("miko-crew-set-aside-");
   const sqlite = pathToFileURL(
     createRequire(join(root, "package.json")).resolve("better-sqlite3"),
   ).href;

@@ -16,7 +16,7 @@ import type { FileRouter } from "./fileRouter";
  * The home's side of handing over a card's file (docs/card-authoring.md,
  * "Files for the captain"): a window whose Save the captain clicked, or a
  * phone whose Open the captain pressed (docs/ios.md, "Files on a card"), asks
- * for the file a piece at a time (`inf:cards:file`), and this reads it from
+ * for the file a piece at a time (`miko:cards:file`), and this reads it from
  * wherever its kept copy is - the home's own card copies, or a computer that
  * runs work, where it is set aside and read by the file orders
  * (docs/files.md). Nothing is read before that click or press, and nothing is

@@ -59,7 +59,7 @@ test.afterEach(async () => {
 
 /** A project where it lives, a bare repository on this disk, and the home's clone of it. */
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-runs-on-");
+  const root = scratchDir("miko-crew-e2e-runs-on-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -78,7 +78,7 @@ async function homeAndComputer(): Promise<{ app: LaunchedApp; page: Page; device
   apps.push(app);
   const { page } = app;
   const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-computer-");
+  const dataDir = scratchDir("miko-crew-e2e-computer-");
   const joined = await joinHome({
     text: invite.link,
     dataDir,

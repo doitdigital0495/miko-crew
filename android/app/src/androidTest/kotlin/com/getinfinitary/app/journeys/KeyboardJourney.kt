@@ -23,7 +23,7 @@ import kotlin.math.roundToInt
 
 /**
  * What the keyboard parts share (`keyboard-pinned`, `keyboard-scrolling`, `keyboard-ways-out` and `body-field`): the
- * iPhone's `keyboardViewportProbe`, `cardReplyRoom` and `bodyFieldProbe` (ios/Infinitary/InfinitaryUITests/
+ * iPhone's `keyboardViewportProbe`, `cardReplyRoom` and `bodyFieldProbe` (ios/MikoCrew/MikoCrewUITests/
  * PhoneJourney.swift and PhoneJourney+BodyField.swift), read on Android.
  *
  * A look reads the app's own Compose tree from inside its process, since UiAutomator reports a node only as far as its

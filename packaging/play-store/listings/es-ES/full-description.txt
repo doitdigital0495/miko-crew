@@ -1,4 +1,4 @@
-Infinitary para Android te mantiene en contacto con Infinitary en tu computadora, donde un primer oficial y una tripulación de agentes de IA trabajan en tus proyectos con tus propias suscripciones de modelos.
+Miko Crew para Android te mantiene en contacto con Miko Crew en tu computadora, donde un primer oficial y una tripulación de agentes de IA trabajan en tus proyectos con tus propias suscripciones de modelos.
 
 Desde tu teléfono puedes:
 - Responder las tarjetas que te presenta tu primer oficial: una elección, un plan para aprobar, un cambio para fusionar.
@@ -7,4 +7,4 @@ Desde tu teléfono puedes:
 
 Tu trabajo sigue siendo tuyo. Tus mensajes y respuestas van solo a tu propia computadora, mediante una conexión cifrada que solo confía en la clave de tu computadora. No envía nada a proveedores de IA, no necesita cuenta y no muestra anuncios.
 
-Para empezar: instala Infinitary en tu computadora Mac, Windows o Linux desde getinfinitary.com, abre Configuración, Dispositivos, Un teléfono, y escanea el código con esta app.
+Para empezar: instala Miko Crew en tu computadora Mac, Windows o Linux desde getinfinitary.com, abre Configuración, Dispositivos, Un teléfono, y escanea el código con esta app.

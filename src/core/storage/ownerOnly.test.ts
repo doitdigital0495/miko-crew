@@ -250,7 +250,7 @@ describe("a folder the app made inside its private data folder", () => {
 
 describe("keeping folders owner-only", () => {
   it("makes a folder outside the profile owner-only, and leaves it alone the next time", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "Infinitary");
+    const folder = join(scratchDir("fm-owner-only-"), "Miko Crew");
     const pc = windows({ [folder]: AT_DRIVE_TOP });
     const first = await keepOwnerOnly([folder], pc.run);
     expect(first.kept).toEqual([{ kind: "owner-only", path: folder, changed: true }]);
@@ -267,7 +267,7 @@ describe("keeping folders owner-only", () => {
   const AS_BUILT_IN_ADMIN = `O:LAG:${GROUP}D:(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;LA)`;
 
   it("keeps a folder of the PC's built-in Administrator, which Windows writes by its own name", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "InfinitaryWork");
+    const folder = join(scratchDir("fm-owner-only-"), "MikoCrewWork");
     const pc = windows({ [folder]: AS_BUILT_IN_ADMIN }, [], {
       user: ADMIN,
       local: { LA: ADMIN },
@@ -284,7 +284,7 @@ describe("keeping folders owner-only", () => {
   it("reads a list it set with the number the run that read it back answered", async () => {
     // A folder the built-in Administrator made: owned by the Administrators group, the owner
     // Windows gives by default to what an elevated administrator creates, with its parent's entries.
-    const folder = join(scratchDir("fm-owner-only-"), "Infinitary");
+    const folder = join(scratchDir("fm-owner-only-"), "Miko Crew");
     const pc = windows(
       { [folder]: `O:BAG:${GROUP}D:(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;LA)` },
       [],
@@ -302,7 +302,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("refuses a folder the built-in Administrator owns to another account", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "InfinitaryWork");
+    const folder = join(scratchDir("fm-owner-only-"), "MikoCrewWork");
     const pc = windows({ [folder]: AS_BUILT_IN_ADMIN }, [], {
       local: { LA: "S-1-5-21-1004336348-1177238915-682003330-500" },
     });
@@ -312,7 +312,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("refuses a folder written by the PC's own name when Windows did not say whose it is", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "InfinitaryWork");
+    const folder = join(scratchDir("fm-owner-only-"), "MikoCrewWork");
     const pc = windows({ [folder]: AS_BUILT_IN_ADMIN }, [], {
       user: "S-1-5-21-1004336348-1177238915-682003330-500",
     });
@@ -321,7 +321,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("refuses a folder another account owns, without changing it", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "Infinitary");
+    const folder = join(scratchDir("fm-owner-only-"), "Miko Crew");
     const pc = windows({ [folder]: OTHERS_FOLDER });
     const { kept } = await keepOwnerOnly([folder], pc.run);
     expect(kept).toEqual([{ kind: "unsafe", path: folder, why: "other-owner" }]);
@@ -329,7 +329,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("refuses a folder on a drive that takes no access list", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "Infinitary");
+    const folder = join(scratchDir("fm-owner-only-"), "Miko Crew");
     const pc = windows({ [folder]: NO_LIST }, [folder]);
     const { kept } = await keepOwnerOnly([folder], pc.run);
     expect(kept[0]).toMatchObject({ kind: "unsafe", why: "no-list" });
@@ -338,7 +338,7 @@ describe("keeping folders owner-only", () => {
   it("keeps a folder whose path has letters outside English, however the path is printed back", async () => {
     // Windows PowerShell 5.1 prints in the console's old code page, so a
     // profile such as C:\Users\José came back with its letters replaced.
-    const folder = join(scratchDir("fm-owner-only-"), "José", "Infinitary");
+    const folder = join(scratchDir("fm-owner-only-"), "José", "Miko Crew");
     const pc = windows({ [folder]: AT_DRIVE_TOP }, [], {
       printed: (path) => path.replace(/é/g, "\uFFFD"),
     });
@@ -347,7 +347,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("refuses a folder whose new list Windows handed down to only some of its files, and sets it again next time", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "Infinitary");
+    const folder = join(scratchDir("fm-owner-only-"), "Miko Crew");
     const failing = windows({ [folder]: AT_DRIVE_TOP }, [], { failsPartWay: [folder] });
     const { kept } = await keepOwnerOnly([folder], failing.run);
     expect(kept[0]).toMatchObject({ kind: "unsafe", why: "unfinished" });
@@ -363,7 +363,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("sets the list again when an earlier launch ended before the hand-down finished", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "Infinitary");
+    const folder = join(scratchDir("fm-owner-only-"), "Miko Crew");
     const pc = windows({ [folder]: AT_DRIVE_TOP });
     const ended = async () => {
       throw new Error("PowerShell ended with null");
@@ -379,7 +379,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("refuses every folder when Windows cannot be asked", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "Infinitary");
+    const folder = join(scratchDir("fm-owner-only-"), "Miko Crew");
     const { kept } = await keepOwnerOnly([folder], async () => {
       throw new Error("PowerShell ended with 1");
     });

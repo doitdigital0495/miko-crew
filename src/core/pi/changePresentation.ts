@@ -120,7 +120,7 @@ async function readPart(
 export function storyPartRefusal(part: string, title: string): string | undefined {
   // The part sits inside the app's own merge card: it carries no question
   // or button, since only the app's merge action answers that card.
-  if (/<\s*(?:input|select|textarea|button|form)\b/i.test(part) || /data-inf-action\b/i.test(part))
+  if (/<\s*(?:input|select|textarea|button|form)\b/i.test(part) || /data-miko-action\b/i.test(part))
     return "the part is pictures and words only, with no question, field or button; the merge card's one answer is the app's merge action.";
   return lintCardShape({ title, body: part, actions: [] });
 }
@@ -191,7 +191,7 @@ export async function stageChangePresentation(
   const body = selected
     .map((media) => {
       const text = presentationHtmlText;
-      return `<figure${media.poster ? ` data-inf-demo="${text(media.path)}"` : ""}><img src="${text(media.poster ?? media.path)}" alt="${text(media.alt)}"></figure>`;
+      return `<figure${media.poster ? ` data-miko-demo="${text(media.path)}"` : ""}><img src="${text(media.poster ?? media.path)}" alt="${text(media.alt)}"></figure>`;
     })
     .join("\n");
   const copies = new Set<string>();

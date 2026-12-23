@@ -69,7 +69,7 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **백로그**: 선장님이 **시작**을 누르기를 기다려요.
   크루원이 다른 작업을 하다가 만든 작업은, 그 작업이나 작업 보드의 타일에 포인터를 올리면 일등항해사가 이미 살펴봤는지, 살펴본 뒤에는 왜 선장님을 기다리는지 알려 줘요.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **대기 중**: 할 수 있을 때 저절로 시작해요.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **시작 중**: Infinitary가 선원을 준비하고 있어요.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **시작 중**: Miko Crew가 선원을 준비하고 있어요.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **작업 중**: 지금 선원이 일하고 있어요.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **작업 중, 백그라운드 작업**: 긴 빌드나 테스트 실행처럼 선원이 시작한 것이 아직 실행 중이에요.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **작업 중, 검사 기다리는 중**: 선원이 변경의 검사가 끝나기를 기다려요.
@@ -289,9 +289,9 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 - 그 작업들이 모두 변경을 병합했거나 병합할 것 없이 끝난 뒤에야 시작해요.
 - 그중 하나가 중단되면, 그 단계는 아무것도 하지 않고 일등항해사가 알려 줘요.
 - 일이 릴리스에 포함된 뒤에 하라고 부탁했다면, 프로젝트의 태그 하나가 그 일을 담을 때까지 기다려요. [자동화](/ko/automation/#when-it-runs)를 참고하세요.
-  Infinitary는 5분마다 프로젝트의 태그를 직접 읽으므로, 태그가 일을 담으면 곧 단계가 시작돼요. 릴리스에 태그를 붙이지 않는 프로젝트에서는 기다릴 대상이 없어요.
+  Miko Crew는 5분마다 프로젝트의 태그를 직접 읽으므로, 태그가 일을 담으면 곧 단계가 시작돼요. 릴리스에 태그를 붙이지 않는 프로젝트에서는 기다릴 대상이 없어요.
 
-Infinitary는 병합된 변경에 이슈를 닫는 말을 넣지 않으므로, 이슈는 그 단계의 작업을 통해 닫혀요.
+Miko Crew는 병합된 변경에 이슈를 닫는 말을 넣지 않으므로, 이슈는 그 단계의 작업을 통해 닫혀요.
 
 ## 작업 닫기 {#closing-a-task}
 

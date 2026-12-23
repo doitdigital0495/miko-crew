@@ -84,7 +84,7 @@ describe("the home's connection", () => {
     const quiet = await pausedDevice(await at.join(), false);
     const gone: WorkDeviceContact[] = [];
     at.connection.onWorkDevice((contact) => gone.push(contact));
-    const asked = at.connection.ask(workGrant.deviceId, "inf:session:roster", []);
+    const asked = at.connection.ask(workGrant.deviceId, "miko:session:roster", []);
     void asked.catch(() => {});
     let finished = false;
     let repeatedFinished = false;
@@ -294,7 +294,7 @@ describe("the home's connection", () => {
     // An impostor with a key of its own, holding a port as another macOS
     // user could while the home is not listening.
     const impostor = new DevicePairing({
-      dir: join(scratchDir("infinitary-impostor-"), "devices"),
+      dir: join(scratchDir("miko-crew-impostor-"), "devices"),
     });
     const heard: Buffer[] = [];
     const ended: Promise<void>[] = [];
@@ -381,11 +381,11 @@ describe("the home's connection", () => {
     const b = await connectClient(kept);
 
     // A request already on its way when the device is removed is never answered.
-    void a.invoke("inf:app:healthcheck", []).catch(() => {});
+    void a.invoke("miko:app:healthcheck", []).catch(() => {});
     at.pairing.remove(gone.deviceId);
     // A push made right after Remove returns reaches only the device that stays.
     changed(at.events);
-    await b.push((push) => push.channel === "inf:models:changed");
+    await b.push((push) => push.channel === "miko:models:changed");
     expect(await a.closed).toBe(CONNECTION_CLOSE.unpaired);
     expect(a.pushes).toEqual([]);
     expect(at.asked).toEqual([]);
@@ -403,7 +403,7 @@ describe("the home's connection", () => {
     await phone.unpaired;
     // A push made after Remove returns reaches only the device that stays.
     changed(at.events);
-    await kept.push((push) => push.channel === "inf:models:changed");
+    await kept.push((push) => push.channel === "miko:models:changed");
     expect(phone.pushes).toEqual([]);
     // Its own close, which the home echoes, ends the connection; the home closed nothing first.
     expect(await phone.close()).toBe(1005);
@@ -464,8 +464,8 @@ describe("the home's connection", () => {
     expect(a.welcome.catchUp).toBe("reload");
 
     changed(at.events);
-    at.events.emit("inf:cards", []);
-    const seen = (push: { channel: string }) => push.channel === "inf:cards";
+    at.events.emit("miko:cards", []);
+    const seen = (push: { channel: string }) => push.channel === "miko:cards";
     const [fromA, fromB] = await Promise.all([a.push(seen), b.push(seen)]);
     expect(fromA).toEqual(fromB);
     expect(a.pushes.map((push) => push.seq)).toEqual([1, 2]);
@@ -482,13 +482,13 @@ describe("the home's connection", () => {
     await first.close();
 
     changed(at.events);
-    at.events.emit("inf:cards", []);
+    at.events.emit("miko:cards", []);
     const back = await connectClient(grant, { cursor, protocolVersion: "12.0.0", viewFloor: 11 });
     expect(back.welcome.catchUp).toBe("replay");
     expect(back.welcome.seq).toBe(cursor.seq + 2);
     expect(back.pushes.map((push) => [push.seq, push.channel])).toEqual([
-      [cursor.seq + 1, "inf:models:changed"],
-      [cursor.seq + 2, "inf:cards"],
+      [cursor.seq + 1, "miko:models:changed"],
+      [cursor.seq + 2, "miko:cards"],
     ]);
     changed(at.events);
     await back.push((push) => push.seq === cursor.seq + 3);
@@ -518,22 +518,22 @@ describe("the home's connection", () => {
     const review = card("card-review", "Review of the catch-up");
     /** What a view reads first on a reload, as a home with these three cards answers it. */
     const reloads = [
-      "inf:cards:list",
-      "inf:feed:recent",
-      "inf:tasks:board",
-      "inf:conversation:last-turn",
-      "inf:conversation:state",
-      "inf:computers:presence",
+      "miko:cards:list",
+      "miko:feed:recent",
+      "miko:tasks:board",
+      "miko:conversation:last-turn",
+      "miko:conversation:state",
+      "miko:computers:presence",
     ] as const;
     const reloadReads = (async (channel) => {
-      if (channel === "inf:cards:list") return [findings, plan, review];
-      if (channel === "inf:feed:recent")
+      if (channel === "miko:cards:list") return [findings, plan, review];
+      if (channel === "miko:feed:recent")
         return [{ kind: "info", text: "INF-3750 reported the catch-up findings", at: 2000 }];
-      if (channel === "inf:tasks:board")
+      if (channel === "miko:tasks:board")
         return { seq: 7, at: 2000, projects: [], tasks: [], links: [] };
-      if (channel === "inf:conversation:last-turn") return null;
-      if (channel === "inf:conversation:state") return { busy: false };
-      if (channel === "inf:computers:presence") return [];
+      if (channel === "miko:conversation:last-turn") return null;
+      if (channel === "miko:conversation:state") return { busy: false };
+      if (channel === "miko:computers:presence") return [];
       throw new Error(`Unexpected request ${channel}`);
     }) as CoreDispatch;
 
@@ -547,17 +547,17 @@ describe("the home's connection", () => {
       const cursor = first.cursor();
       await first.close();
 
-      at.events.emit("inf:cards", [findings]);
-      at.events.emit("inf:cards", [findings, plan]);
+      at.events.emit("miko:cards", [findings]);
+      at.events.emit("miko:cards", [findings, plan]);
       changed(at.events);
-      at.events.emit("inf:cards", [findings, plan, review]);
+      at.events.emit("miko:cards", [findings, plan, review]);
       const back = await connectClient(grant, { cursor });
       expect(back.welcome.catchUp).toBe("replay");
       expect(back.pushes.map((push) => [push.seq - cursor.seq, push.channel])).toEqual([
         [1, REPLACED_PUSH_CHANNEL],
         [2, REPLACED_PUSH_CHANNEL],
-        [3, "inf:models:changed"],
-        [4, "inf:cards"],
+        [3, "miko:models:changed"],
+        [4, "miko:cards"],
       ]);
       expect(back.pushes.at(-1)?.payload).toEqual([findings, plan, review]);
       // A device on the old spelling hears the empty push in its own.
@@ -581,11 +581,11 @@ describe("the home's connection", () => {
       // A short gap, one reply line, is lighter than a reload. Streamed pieces of a reply take no number at all
       // (docs/connection.md, "Live pushes"), so the missed pushes here are the first mate's reply lines.
       const reply = (text: string) =>
-        at.events.emit("inf:event", { type: "firstmate_reply", text });
+        at.events.emit("miko:event", { type: "firstmate_reply", text });
       reply("The board is most of the wait.");
       const short = await connectClient(grant, { cursor });
       expect(short.welcome.catchUp).toBe("replay");
-      expect(short.pushes.map((push) => push.channel)).toEqual(["inf:event"]);
+      expect(short.pushes.map((push) => push.channel)).toEqual(["miko:event"]);
       await short.close();
 
       // Many reply lines outweigh reading the three cards, Activity and the board again.
@@ -619,8 +619,8 @@ describe("the home's connection", () => {
     });
     const at = await home({
       dispatch: (async (channel) => {
-        if (channel === "inf:cards:list") return [card];
-        if (channel === "inf:cards:minimize") return { ok: true };
+        if (channel === "miko:cards:list") return [card];
+        if (channel === "miko:cards:minimize") return { ok: true };
         throw new Error("Unexpected request");
       }) as CoreDispatch,
     });
@@ -637,27 +637,27 @@ describe("the home's connection", () => {
     const phone = await connectClient(grant, { system: { system: "ios" } });
     const legacyDecoder = cardSchema.omit({ currentUpdateId: true, currentUpdateSeen: true });
     expect(old.welcome.access).toBe("read");
-    const listed = await old.invoke("inf:cards:list", []);
+    const listed = await old.invoke("miko:cards:list", []);
     expect(legacyDecoder.parse(listed[0])).toMatchObject({ id: card.id, seen: true });
     expect(listed[0]?.currentUpdateId).toBeUndefined();
-    expect((await newer.invoke("inf:cards:list", []))[0]?.currentUpdateId).toBe(
+    expect((await newer.invoke("miko:cards:list", []))[0]?.currentUpdateId).toBe(
       card.currentUpdateId,
     );
-    expect((await current.invoke("inf:cards:list", []))[0]?.currentUpdateId).toBe(
+    expect((await current.invoke("miko:cards:list", []))[0]?.currentUpdateId).toBe(
       card.currentUpdateId,
     );
-    expect((await phone.invoke("inf:cards:list", []))[0]?.currentUpdateId).toBe(
+    expect((await phone.invoke("miko:cards:list", []))[0]?.currentUpdateId).toBe(
       card.currentUpdateId,
     );
-    expect(await current.invoke("inf:cards:minimize", [card.id, true])).toEqual({ ok: true });
-    expect(await phone.invoke("inf:cards:minimize", [card.id, false])).toEqual({ ok: true });
-    at.events.emit("inf:cards", [card]);
-    const oldPush = await old.push((push) => push.channel === "inf:cards");
+    expect(await current.invoke("miko:cards:minimize", [card.id, true])).toEqual({ ok: true });
+    expect(await phone.invoke("miko:cards:minimize", [card.id, false])).toEqual({ ok: true });
+    at.events.emit("miko:cards", [card]);
+    const oldPush = await old.push((push) => push.channel === "miko:cards");
     expect(legacyDecoder.parse((oldPush.payload as unknown[])[0])).toMatchObject({ id: card.id });
-    expect((await newer.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+    expect((await newer.push((push) => push.channel === "miko:cards")).payload).toEqual([card]);
     const cursor = old.cursor();
     await old.close();
-    at.events.emit("inf:cards", [{ ...card, currentUpdateSeen: true }]);
+    at.events.emit("miko:cards", [{ ...card, currentUpdateSeen: true }]);
     const back = await connectClient(grant, { cursor, protocolVersion: "12.0.0", viewFloor: 11 });
     expect(back.welcome.catchUp).toBe("replay");
     const replay = await back.push((push) => push.seq > cursor.seq);
@@ -707,7 +707,7 @@ describe("the home's connection", () => {
       });
       const at = await home({
         dispatch: (async (channel) => {
-          if (channel === "inf:cards:list") return [card];
+          if (channel === "miko:cards:list") return [card];
           throw new Error("Unexpected request");
         }) as CoreDispatch,
       });
@@ -716,18 +716,18 @@ describe("the home's connection", () => {
       const current = await connectClient(grant, peer);
       const phone = await connectClient(grant, { system: { system: "ios" }, changes: [] });
       const legacyDecoder = cardSchema.omit({ ended: true });
-      const listed = await old.invoke("inf:cards:list", []);
+      const listed = await old.invoke("miko:cards:list", []);
       expect(legacyDecoder.parse(listed[0])).toMatchObject({ id: card.id, noteDone: ENDED_CLOSE });
-      expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-      expect((await phone.invoke("inf:cards:list", []))[0]).toEqual(card);
-      at.events.emit("inf:cards", [card]);
-      const oldPush = await old.push((push) => push.channel === "inf:cards");
+      expect((await current.invoke("miko:cards:list", []))[0]).toEqual(card);
+      expect((await phone.invoke("miko:cards:list", []))[0]).toEqual(card);
+      at.events.emit("miko:cards", [card]);
+      const oldPush = await old.push((push) => push.channel === "miko:cards");
       expect(legacyDecoder.parse((oldPush.payload as unknown[])[0])).toMatchObject({ id: card.id });
-      expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
-      expect((await phone.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+      expect((await current.push((push) => push.channel === "miko:cards")).payload).toEqual([card]);
+      expect((await phone.push((push) => push.channel === "miko:cards")).payload).toEqual([card]);
       const cursor = old.cursor();
       await old.close();
-      at.events.emit("inf:cards", [{ ...card, seen: true }]);
+      at.events.emit("miko:cards", [{ ...card, seen: true }]);
       const back = await connectClient(grant, { cursor, protocolVersion: "14.0.0", changes: [] });
       expect(back.welcome.catchUp).toBe("replay");
       const replay = await back.push((push) => push.seq > cursor.seq);
@@ -767,7 +767,7 @@ describe("the home's connection", () => {
     });
     const at = await home({
       dispatch: (async (channel) => {
-        if (channel === "inf:cards:list") return [card];
+        if (channel === "miko:cards:list") return [card];
         throw new Error("Unexpected request");
       }) as CoreDispatch,
     });
@@ -781,17 +781,17 @@ describe("the home's connection", () => {
     const current = await connectClient(grant, { protocolVersion: PROTOCOL_VERSION, changes: [] });
     const phone = await connectClient(grant, { system: { system: "ios" }, changes: [] });
     const legacyDecoder = cardSchema.omit({ files: true }).strict();
-    expect(legacyDecoder.parse((await old.invoke("inf:cards:list", []))[0])).toMatchObject({
+    expect(legacyDecoder.parse((await old.invoke("miko:cards:list", []))[0])).toMatchObject({
       id: card.id,
     });
-    expect((await named.invoke("inf:cards:list", []))[0]).toEqual(card);
-    expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-    expect((await phone.invoke("inf:cards:list", []))[0]).toEqual(card);
-    at.events.emit("inf:cards", [card]);
-    const oldPush = await old.push((push) => push.channel === "inf:cards");
+    expect((await named.invoke("miko:cards:list", []))[0]).toEqual(card);
+    expect((await current.invoke("miko:cards:list", []))[0]).toEqual(card);
+    expect((await phone.invoke("miko:cards:list", []))[0]).toEqual(card);
+    at.events.emit("miko:cards", [card]);
+    const oldPush = await old.push((push) => push.channel === "miko:cards");
     expect(legacyDecoder.parse((oldPush.payload as unknown[])[0])).toMatchObject({ id: card.id });
-    expect((await named.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
-    expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+    expect((await named.push((push) => push.channel === "miko:cards")).payload).toEqual([card]);
+    expect((await current.push((push) => push.channel === "miko:cards")).payload).toEqual([card]);
     await old.close();
     await named.close();
     await current.close();
@@ -859,14 +859,14 @@ describe("the home's connection", () => {
       // What each channel answers, with the arguments a view sends it: a
       // reply answers the card's thread, and showing a closed card its past.
       const answers: Record<string, { args: unknown[]; value: unknown }> = {
-        "inf:cards:past": { args: [past.id], value: past },
-        "inf:cards:reply": { args: [thread.cardId, "Thanks."], value: thread },
-        "inf:cards:show": { args: [past.id], value: past },
-        "inf:cards:show-past": { args: [past.id], value: past },
-        "inf:cards:thread": { args: [thread.cardId], value: thread },
+        "miko:cards:past": { args: [past.id], value: past },
+        "miko:cards:reply": { args: [thread.cardId, "Thanks."], value: thread },
+        "miko:cards:show": { args: [past.id], value: past },
+        "miko:cards:show-past": { args: [past.id], value: past },
+        "miko:cards:thread": { args: [thread.cardId], value: thread },
       };
       expect(asked).toEqual(Object.keys(answers).sort());
-      expect(heard).toEqual(["inf:cards:thread"]);
+      expect(heard).toEqual(["miko:cards:thread"]);
 
       const prior = `${Number(SHARED_CARDS_SINCE.split(".")[0]) - 1}.0.0`;
       const at = await home({
@@ -915,7 +915,7 @@ describe("the home's connection", () => {
         expect(await named.invoke(channel, args), channel).toEqual(value);
       }
       for (const channel of heard) {
-        at.events.emit(channel as "inf:cards:thread", thread);
+        at.events.emit(channel as "miko:cards:thread", thread);
         const pushed = await old.push((push) => push.channel === channel);
         expect(linesOf(pushed.payload).map((line) => legacyLine.parse(line).id)).toEqual([1, 2]);
         expect((await newer.push((push) => push.channel === channel)).payload).toEqual(thread);
@@ -946,9 +946,9 @@ describe("the home's connection", () => {
     const at = await home({ dispatch: (async () => thread) as CoreDispatch });
     const grant = await at.join();
     const current = await connectClient(grant, { changes: [] });
-    expect(await current.invoke("inf:cards:thread", [thread.cardId])).toEqual(thread);
-    at.events.emit("inf:cards:thread", thread);
-    expect((await current.push((push) => push.channel === "inf:cards:thread")).payload).toEqual(
+    expect(await current.invoke("miko:cards:thread", [thread.cardId])).toEqual(thread);
+    at.events.emit("miko:cards:thread", thread);
+    expect((await current.push((push) => push.channel === "miko:cards:thread")).payload).toEqual(
       thread,
     );
     await current.close();
@@ -986,35 +986,35 @@ describe("the home's connection", () => {
     const heard: WorkDeviceContact[] = [];
     at.connection.onWorkDevice((contact) => heard.push(contact));
     // Not connected: refused at once, nothing queued.
-    await expect(at.connection.ask(grant.deviceId, "inf:session:roster", [])).rejects.toThrow(
+    await expect(at.connection.ask(grant.deviceId, "miko:session:roster", [])).rejects.toThrow(
       DeviceOutOfReachError,
     );
 
     const answering = await connectClient(grant, {
       answer: (channel) => {
-        if (channel === "inf:session:roster") return { tasksDir: "/w/tasks", tasks: [] };
+        if (channel === "miko:session:roster") return { tasksDir: "/w/tasks", tasks: [] };
         throw new Error(`${channel} is not a request this computer answers.`);
       },
     });
     await expect.poll(() => heard).toEqual([{ deviceId: grant.deviceId, contact: "in-reach" }]);
-    expect(await at.connection.ask(grant.deviceId, "inf:session:roster", [])).toEqual({
+    expect(await at.connection.ask(grant.deviceId, "miko:session:roster", [])).toEqual({
       tasksDir: "/w/tasks",
       tasks: [],
     });
     // The device's refusal is the answer.
-    await expect(at.connection.ask(grant.deviceId, "inf:session:launch", [])).rejects.toThrow(
+    await expect(at.connection.ask(grant.deviceId, "miko:session:launch", [])).rejects.toThrow(
       "not a request this computer answers",
     );
     expect(answering.asked.map((ask) => ask.channel)).toEqual([
-      "inf:session:roster",
-      "inf:session:launch",
+      "miko:session:roster",
+      "miko:session:launch",
     ]);
     await answering.close();
     await expect.poll(() => heard.at(-1)).toEqual({ deviceId: grant.deviceId, contact: "gone" });
 
     // One that goes before it answers: refused, and never asked again here.
     const silent = await connectClient(grant);
-    const waiting = at.connection.ask(grant.deviceId, "inf:session:roster", []);
+    const waiting = at.connection.ask(grant.deviceId, "miko:session:roster", []);
     // Observe rejection when the ask is created, before either socket can close.
     // Keep the original promise rejected for the refusal assertion below.
     void waiting.catch(() => {});
@@ -1025,12 +1025,12 @@ describe("the home's connection", () => {
     // Handling it must not depend on which end observes the socket close first.
     await new Promise<void>((resolve) => setImmediate(resolve));
     await expect(waiting).rejects.toThrow(DeviceOutOfReachError);
-    expect(silent.asked).toEqual([{ channel: "inf:session:roster", args: [] }]);
+    expect(silent.asked).toEqual([{ channel: "miko:session:roster", args: [] }]);
 
     // A view is never asked anything.
     const viewGrant = await at.join("view");
     const view = await connectClient(viewGrant);
-    await expect(at.connection.ask(viewGrant.deviceId, "inf:session:roster", [])).rejects.toThrow(
+    await expect(at.connection.ask(viewGrant.deviceId, "miko:session:roster", [])).rejects.toThrow(
       DeviceOutOfReachError,
     );
     expect(view.asked).toEqual([]);
@@ -1072,7 +1072,7 @@ describe("the home's connection", () => {
     const grant = await at.join();
 
     const early = await connectClient(grant, { hello: false });
-    early.sendRaw(JSON.stringify({ t: "invoke", id: 1, channel: "inf:app:healthcheck", args: [] }));
+    early.sendRaw(JSON.stringify({ t: "invoke", id: 1, channel: "miko:app:healthcheck", args: [] }));
     expect(await early.closed).toBe(CONNECTION_CLOSE.protocol);
 
     const garbled = await connectClient(grant);
@@ -1118,7 +1118,7 @@ describe("the home's connection", () => {
     at.link();
     await at.connection.settled();
     expect(at.connection.listening()).toEqual([`127.0.0.1:${at.port}`]);
-    expect(await a.invoke("inf:app:healthcheck", [])).toMatchObject({
+    expect(await a.invoke("miko:app:healthcheck", [])).toMatchObject({
       protocolVersion: PROTOCOL_VERSION,
     });
   });

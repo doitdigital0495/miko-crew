@@ -23,7 +23,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const KEPT = [...APP_KEPT_PARTS].sort();
 
 function setup() {
-  const paths = appPathsFor(scratchDir("infinitary-closed-files-"));
+  const paths = appPathsFor(scratchDir("miko-crew-closed-files-"));
   let now = 100 * DAY;
   const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => now, strict: true });
   const workspace = new WorkspaceService(paths, {
@@ -515,7 +515,7 @@ describe("a closed task's leftover files", () => {
 
   it("removes a link as a link, never what it points at, and leaves a task folder that is a link", async () => {
     const { paths, tasks, workspace, files, pass, closed } = setup();
-    const outside = scratchDir("infinitary-closed-files-outside-");
+    const outside = scratchDir("miko-crew-closed-files-outside-");
     writeFileSync(join(outside, "precious.txt"), "keep me");
     closed("linked");
     symlinkSync(outside, join(paths.crewmatesDir, "linked", "evidence", "out"));

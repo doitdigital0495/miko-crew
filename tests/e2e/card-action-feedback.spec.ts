@@ -133,7 +133,7 @@ async function clickDiscard(page: Page) {
  * dirty git worktree, real IPC, and the persisted record.
  */
 test("the captain's Discard drops unmerged work and keeps its edits saved", async () => {
-  const userDataDir = scratchDir("infinitary-action-");
+  const userDataDir = scratchDir("miko-crew-action-");
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
   const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" });
@@ -193,7 +193,7 @@ test("the captain's Discard drops unmerged work and keeps its edits saved", asyn
  * persisted feed.
  */
 test("a refused discard acknowledges the click and explains why after the card is gone", async () => {
-  const userDataDir = scratchDir("infinitary-action-refused-");
+  const userDataDir = scratchDir("miko-crew-action-refused-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   seedTask(tasks, { id: "choice", title: DECISION_TASK_TITLE, kind: "decision", status: "idle" });
@@ -227,7 +227,7 @@ test("a refused discard acknowledges the click and explains why after the card i
 });
 
 test("a refused choice on a closed task leaves its open card on screen and runs no effect", async () => {
-  const userDataDir = scratchDir("infinitary-unavailable-choice-");
+  const userDataDir = scratchDir("miko-crew-unavailable-choice-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   seedTask(tasks, { id: "closed", title: "Closed work", status: "cancelled" });
@@ -272,7 +272,7 @@ test("a refused choice on a closed task leaves its open card on screen and runs 
 });
 
 test("transported reply and embedded-action refusals keep readable reasons and unsent drafts", async () => {
-  const userDataDir = scratchDir("infinitary-card-refusal-");
+  const userDataDir = scratchDir("miko-crew-card-refusal-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "readable-refusal",
@@ -329,7 +329,7 @@ test("transported reply and embedded-action refusals keep readable reasons and u
     });
 
     await test.step("a rejected embedded choice gets the same clean transport reason", async () => {
-      await holdRequest(app, "inf:cards:act", {});
+      await holdRequest(app, "miko:cards:act", {});
       const frame = cardBody(page, REFUSAL_TITLE);
       await frame
         .getByRole("button", { name: "Choose in the card", exact: true })
@@ -343,7 +343,7 @@ test("transported reply and embedded-action refusals keep readable reasons and u
     });
 
     await test.step("a rejected reply keeps its lone card with words and pictures intact", async () => {
-      await holdRequest(app, "inf:cards:reply", { cardId: "readable-refusal", messages: [] });
+      await holdRequest(app, "miko:cards:reply", { cardId: "readable-refusal", messages: [] });
       const draft = "Can you explain the other choice?";
       const composer = cardReply(page);
       await composer.field.fill(draft);
@@ -380,7 +380,7 @@ test("transported reply and embedded-action refusals keep readable reasons and u
 
 /** Deliberately invalid action id over real IPC; no acceptance/refusal handler is stubbed. */
 test("an undeclared choice leaves its card and answer task open, then a declared choice still works", async () => {
-  const userDataDir = scratchDir("infinitary-undeclared-choice-");
+  const userDataDir = scratchDir("miko-crew-undeclared-choice-");
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
   const branch = "fm/task-undeclared-answer";
@@ -443,7 +443,7 @@ test("an undeclared choice leaves its card and answer task open, then a declared
     // Corrupt this one request, not the host response: the real action
     // interface receives a choice the shown card did not declare.
     await app.evaluate(({ ipcMain }) => {
-      const channel = "inf:cards:act";
+      const channel = "miko:cards:act";
       const handlers = (
         ipcMain as typeof ipcMain & {
           _invokeHandlers: Map<string, Parameters<typeof ipcMain.handle>[1]>;

@@ -1,4 +1,4 @@
-import type { PanelAutomationRule, PanelKeptJob, PanelProps } from "@infinitary/contracts";
+import type { PanelAutomationRule, PanelKeptJob, PanelProps } from "@mikocrew/contracts";
 import {
   AUTOMATION_STATE_TONES,
   AUTOMATION_STATE_WORDS,
@@ -10,7 +10,7 @@ import {
   focusWithRing,
   PanelExpandChevron,
   Row,
-} from "@infinitary/ui";
+} from "@mikocrew/ui";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   useCallback,

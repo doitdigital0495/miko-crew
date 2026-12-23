@@ -35,7 +35,7 @@ const ANTIGRAVITY: ProviderView = {
 };
 
 test("an Antigravity chip shows Google's terms first, and only Sign in with Google starts the sign-in", async () => {
-  const bridge = fakeBridge({ "inf:app:open-external": undefined });
+  const bridge = fakeBridge({ "miko:app:open-external": undefined });
   Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
   const picks: string[] = [];
   let cancelled = 0;
@@ -71,7 +71,7 @@ test("an Antigravity chip shows Google's terms first, and only Sign in with Goog
     await userEvent.click(step.querySelectorAll("a")[1] as HTMLAnchorElement);
     await userEvent.click(step.querySelectorAll("a")[2] as HTMLAnchorElement);
     await expect
-      .poll(() => bridge.requests("inf:app:open-external"))
+      .poll(() => bridge.requests("miko:app:open-external"))
       .toEqual([[ANTIGRAVITY_TERMS_URL], [ANTIGRAVITY_FAQ_URL], [ANTIGRAVITY_TERMS_REPLY_URL]]);
     expect(picks).toEqual([]);
 

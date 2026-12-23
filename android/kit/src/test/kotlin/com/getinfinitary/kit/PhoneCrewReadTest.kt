@@ -11,7 +11,7 @@ import org.junit.Test
  * The iPhone kit's `PhoneCrewReadTests`, replayed on Android: the captain's choice on the long Crewmate tab, whose read
  * each second carries lines only when the transcript changed. The record names the revision it draws, and the home
  * answers that it still stands with no lines (`crewmate-transcript-held`); the shapes are the published contract's
- * answers to `inf:tasks:crewmate`.
+ * answers to `miko:tasks:crewmate`.
  */
 class PhoneCrewReadTest {
     @Before fun words() = EnglishWords.use()

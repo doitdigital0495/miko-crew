@@ -40,7 +40,7 @@ fakeCrewTimersEachTest();
 // (docs/test-cohorts.md).
 vi.setConfig({ testTimeout: 10_000 });
 
-const NEW = "inf/meter-on-newer-main";
+const NEW = "miko/meter-on-newer-main";
 const TITLE = "The meter reads true";
 const evidence = "Rebuilt the meter fix on the newer main instead of rebasing the old branch.";
 

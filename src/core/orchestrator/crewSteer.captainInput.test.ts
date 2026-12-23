@@ -174,7 +174,7 @@ describe("captain input from the Crewmate tab", () => {
     });
     await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
     // Where a sent file's whole text is kept for its reader.
-    initOverflowDir(scratchDir("infinitary-crewmate-tab-files-"));
+    initOverflowDir(scratchDir("miko-crew-crewmate-tab-files-"));
     const accepted: InboxRow[] = [];
     h.inbox.onEnqueue((row) => {
       if (row.recipient === taskId) accepted.push(row);

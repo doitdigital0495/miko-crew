@@ -165,11 +165,11 @@ async function seededMerge(
   arrange: (stub: DataCenterStub, push: (subject: string) => void) => void,
   crewVerdict: "ready" | "red" = "ready",
 ) {
-  const userDataDir = scratchDir("infinitary-bitbucket-dc-merge-");
+  const userDataDir = scratchDir("miko-crew-bitbucket-dc-merge-");
   const taskId = "notestask";
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = `inf/sync-notes-${taskId}`;
+  const branch = `miko/sync-notes-${taskId}`;
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
   git("-C", repoDir, "config", "user.email", "test@localhost");
@@ -348,7 +348,7 @@ async function send(page: Page, text: string) {
 }
 
 test("a crewmate opens a pull request on a Data Center server, its build statuses read as the checks, and the captain's click merges that version", async () => {
-  const userDataDir = scratchDir("infinitary-bitbucket-dc-delivery-");
+  const userDataDir = scratchDir("miko-crew-bitbucket-dc-delivery-");
   const bare = join(userDataDir, "field-notes-server.git");
   git("init", "--bare", "--initial-branch=main", bare);
   const dir = join(userDataDir, "field-notes");

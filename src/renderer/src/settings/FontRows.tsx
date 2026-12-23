@@ -5,7 +5,7 @@ import { useShellStore } from "../app/store";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
 import { SettingRow } from "./settingRows";
 
-/** The picker's value for Infinitary's own font: never a family name. */
+/** The picker's value for Miko Crew's own font: never a family name. */
 const OWN = "";
 
 type LocalFont = { family: string };
@@ -18,7 +18,7 @@ let installed: Promise<string[]> | undefined;
  * window through the browser's own list (`queryLocalFonts`, allowed for the
  * window alone, src/main/security/permissions.ts). A family whose name starts
  * with a dot is one the system keeps for itself. None when the list cannot
- * be read: the rows still offer Infinitary's font and the computer's own.
+ * be read: the rows still offer Miko Crew's font and the computer's own.
  */
 export function installedFonts(): Promise<string[]> {
   installed ??= (async () => {
@@ -43,7 +43,7 @@ const WORDS: Record<FontSlot, { title: () => string; description: () => string }
   code: { title: m.settingsFontCode, description: m.settingsFontCodeDescription },
 };
 
-/** What the picker calls Infinitary's own font for a slot; reading's follows the app's. */
+/** What the picker calls Miko Crew's own font for a slot; reading's follows the app's. */
 function ownFontLabel(slot: FontSlot): string {
   return slot === "reading"
     ? m.settingsFontSameAsApp()
@@ -105,7 +105,7 @@ function FontRow({ slot, families }: { slot: FontSlot; families: string[] | null
 
 /**
  * The font rows of Settings → Appearance (docs/fonts.md): the app, reading
- * and code, each Infinitary's own font, this computer's own, or any font
+ * and code, each Miko Crew's own font, this computer's own, or any font
  * installed on it. A choice changes the window at once.
  */
 export function FontRows() {

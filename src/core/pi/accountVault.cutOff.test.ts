@@ -116,7 +116,7 @@ function bridge(): AuthInteractionBridge & { notices: AuthNotice[]; prompts: Aut
 }
 
 function freshPaths() {
-  return appPathsFor(scratchDir("infinitary-vault-"));
+  return appPathsFor(scratchDir("miko-crew-vault-"));
 }
 
 beforeEach(() => {
@@ -321,7 +321,7 @@ describe("a typed cut-off on the account", () => {
   });
 
   // Reported: after a Fable reset, Claude's "weekly (with overage)" meter read 0
-  // in Infinitary while every other meter was green and the Claude client
+  // in Miko Crew while every other meter was green and the Claude client
   // served. The client streams the Fable limit's refusal as
   // seven_day_overage_included with the week's reset; a Fable reset gives the
   // usage back but keeps that reset time. Wired as homeQuota wires the sensor,

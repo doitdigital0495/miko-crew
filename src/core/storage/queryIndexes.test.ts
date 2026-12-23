@@ -20,7 +20,7 @@ import { TaskEventStore } from "./taskEventStore";
 
 describe("deferred query indexes", () => {
   it("skips building missing or outdated indexes during deferred open and keeps reads working", () => {
-    const dir = scratchDir("inf-defer-indexes-");
+    const dir = scratchDir("miko-defer-indexes-");
     const setup = openDatabase(dir);
     let now = 1_000;
     const tasks = new TaskService({ db: setup, strict: true, now: () => ++now });
@@ -81,7 +81,7 @@ describe("deferred query indexes", () => {
   });
 
   it("warms tables, builds pending indexes after start, drops obsolete ones, and logs completion", async () => {
-    const dir = scratchDir("inf-defer-schedule-");
+    const dir = scratchDir("miko-defer-schedule-");
     const setup = openDatabase(dir);
     const tasks = new TaskService({ db: setup, strict: true, now: () => 2_000 });
     seedTask(tasks, { id: "t-warm", title: "Warm task", status: "idle" });
@@ -137,7 +137,7 @@ describe("deferred query indexes", () => {
   });
 
   it("cancels scheduled index builds cleanly on dispose", async () => {
-    const dir = scratchDir("inf-defer-cancel-");
+    const dir = scratchDir("miko-defer-cancel-");
     const setup = openDatabase(dir);
     setup.exec("DROP INDEX task_events_stop_line");
     setup.close();
@@ -159,7 +159,7 @@ describe("deferred query indexes", () => {
   });
 
   it("reports nothing pending once createQueryIndexes has run", () => {
-    const dir = scratchDir("inf-defer-current-");
+    const dir = scratchDir("miko-defer-current-");
     const db = openDatabase(dir);
     try {
       createQueryIndexes(db);

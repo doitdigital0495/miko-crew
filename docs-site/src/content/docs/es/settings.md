@@ -26,17 +26,17 @@ Las flechas arriba y abajo se mueven entre ellas, y Escape o **Atrás** salen de
 
 También puedes pedirle a tu primer oficial que cambie una opción por ti, como «cambia al tema claro» o «activa la música ambiental».
 
-Cuando una tarjeta te pide cambiar un ajuste, su botón dice dónde está ese ajuste, como **Configuración › Integraciones › Comando de Infinitary**, cuando lo señalas o llegas a él con Tab.
+Cuando una tarjeta te pide cambiar un ajuste, su botón dice dónde está ese ajuste, como **Configuración › Integraciones › Comando de Miko Crew**, cuando lo señalas o llegas a él con Tab.
 Al pulsarlo se abre esa sección con el ajuste a la vista y su control listo, y cambiarlo sigue siendo tu decisión.
 
 Para encontrar un ajuste por sus palabras, escribe en **Buscar un ajuste**, arriba de la lista de secciones, o pulsa ⌘K (Ctrl+K en Linux y Windows) y escribe allí.
 Palabras como bandeja, tema o gasto encuentran el ajuste aunque su nombre no las tenga; elige uno con las flechas y pulsa Enter para abrirlo como lo hace el botón de una tarjeta.
 
-<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="La búsqueda de comandos tras escribir inbox: un grupo Ajustes muestra Comando de Infinitary, con su sección, Integraciones, en la línea de abajo. Encima aparece un comando de la ventana cuyas palabras incluyen inbox." width="600" height="300" />
-<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="La búsqueda de comandos tras escribir inbox: un grupo Ajustes muestra Comando de Infinitary, con su sección, Integraciones, en la línea de abajo. Encima aparece un comando de la ventana cuyas palabras incluyen inbox." width="600" height="300" />
+<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="La búsqueda de comandos tras escribir inbox: un grupo Ajustes muestra Comando de Miko Crew, con su sección, Integraciones, en la línea de abajo. Encima aparece un comando de la ventana cuyas palabras incluyen inbox." width="600" height="300" />
+<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="La búsqueda de comandos tras escribir inbox: un grupo Ajustes muestra Comando de Miko Crew, con su sección, Integraciones, en la línea de abajo. Encima aparece un comando de la ventana cuyas palabras incluyen inbox." width="600" height="300" />
 
-<img class="picture-dark" src="/pictures/settings-dark.webp" alt="Configuración abierta en General: las secciones a la izquierda, de General a Devices con Observe debajo, y las filas Start at login, Show in dock, notificaciones, Dictation, Your panels, Keep a closed task's working files, Purge task data y Reset Infinitary. Sobre las secciones está el campo Buscar un ajuste, y bajo la fila de notificaciones está la fila de acciones del equipo." width="1280" height="866" />
-<img class="picture-light" src="/pictures/settings-light.webp" alt="Configuración abierta en General: las secciones a la izquierda, de General a Devices con Observe debajo, y las filas Start at login, Show in dock, notificaciones, Dictation, Your panels, Keep a closed task's working files, Purge task data y Reset Infinitary. Sobre las secciones está el campo Buscar un ajuste, y bajo la fila de notificaciones está la fila de acciones del equipo." width="1280" height="866" />
+<img class="picture-dark" src="/pictures/settings-dark.webp" alt="Configuración abierta en General: las secciones a la izquierda, de General a Devices con Observe debajo, y las filas Start at login, Show in dock, notificaciones, Dictation, Your panels, Keep a closed task's working files, Purge task data y Reset Miko Crew. Sobre las secciones está el campo Buscar un ajuste, y bajo la fila de notificaciones está la fila de acciones del equipo." width="1280" height="866" />
+<img class="picture-light" src="/pictures/settings-light.webp" alt="Configuración abierta en General: las secciones a la izquierda, de General a Devices con Observe debajo, y las filas Start at login, Show in dock, notificaciones, Dictation, Your panels, Keep a closed task's working files, Purge task data y Reset Miko Crew. Sobre las secciones está el campo Buscar un ajuste, y bajo la fila de notificaciones está la fila de acciones del equipo." width="1280" height="866" />
 
 ## Las secciones {#the-sections}
 
@@ -60,7 +60,7 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 
 ## General {#general}
 
-- **Abrir al iniciar sesión** abre Infinitary cuando inicias sesión en tu computadora.
+- **Abrir al iniciar sesión** abre Miko Crew cuando inicias sesión en tu computadora.
 - **Mostrar en el Dock**, en una Mac, oculta el icono del Dock cuando está desactivado, mientras la ventana se queda.
 - **Avisarme cuando mi primer oficial me necesite** envía una notificación discreta para decisiones e informes mientras la ventana está en segundo plano.
 - **Hooks** ejecuta tus propios hooks de Claude Code antes y después de cada llamada de un tripulante, igual con modelos de Claude, Pi y Antigravity.
@@ -80,24 +80,24 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
   **Abrir carpeta** los muestra, y **Eliminar** los elimina todos tras una pregunta; un tiempo más corto dice de cuántas tareas elimina archivos y pregunta antes.
   En una computadora que hace trabajo, pasan a una carpeta de archivos de trabajo conservados en esa computadora, y la fila muestra cuánto conserva cada computadora.
   Una computadora con una versión anterior sigue borrando la carpeta temporal de una tarea al cerrarse, y deja sus demás archivos donde están hasta que termina el tiempo.
-  Algunos archivos se van por su propia regla elijas lo que elijas: los archivos de Google a los 30 días, la copia de trabajo de una tarea al cerrarse y los archivos que Infinitary crea para sí mismo.
-  Otros quedan fuera del alcance de Infinitary: los archivos propios de los programas de IA, los borradores que dejan en la carpeta temporal de tu computadora, lo que guardan los proveedores de IA, los registros en el host de tu proyecto y tus copias de seguridad.
+  Algunos archivos se van por su propia regla elijas lo que elijas: los archivos de Google a los 30 días, la copia de trabajo de una tarea al cerrarse y los archivos que Miko Crew crea para sí mismo.
+  Otros quedan fuera del alcance de Miko Crew: los archivos propios de los programas de IA, los borradores que dejan en la carpeta temporal de tu computadora, lo que guardan los proveedores de IA, los registros en el host de tu proyecto y tus copias de seguridad.
 - **Eliminar los datos de las tareas** quita todas las tareas, con su copia de trabajo, sus notas, sus tarjetas y sus archivos de trabajo conservados, y el conocimiento que registró tu tripulación.
   Tus proyectos, inicios de sesión y configuración se conservan.
   Presiona **Eliminar** y luego **Confirmar la eliminación**.
-- **Restablecer Infinitary** devuelve Infinitary en esta computadora al estado en que quedó al instalarlo.
-  Elimina todo lo que Infinitary guarda aquí, incluidas las tareas, los inicios de sesión, los Secretos, la configuración y los dispositivos vinculados, mientras que los proyectos en tus propias carpetas conservan todos sus archivos y commits.
-  Presiona **Restablecer**, luego **Restablecer Infinitary**, y confirma que eres tú como te lo pida tu computadora.
-  Consulta [Restablecer Infinitary](/es/update-and-remove/#reset-infinitary).
+- **Restablecer Miko Crew** devuelve Miko Crew en esta computadora al estado en que quedó al instalarlo.
+  Elimina todo lo que Miko Crew guarda aquí, incluidas las tareas, los inicios de sesión, los Secretos, la configuración y los dispositivos vinculados, mientras que los proyectos en tus propias carpetas conservan todos sus archivos y commits.
+  Presiona **Restablecer**, luego **Restablecer Miko Crew**, y confirma que eres tú como te lo pida tu computadora.
+  Consulta [Restablecer Miko Crew](/es/update-and-remove/#reset-miko-crew).
 - **Compartir** contiene el interruptor **Diagnósticos**, una línea sobre lo que nos dice la búsqueda de actualizaciones diga lo que diga ese interruptor, y **Lo que saldría de esta computadora**.
   **Política de privacidad** abre nuestra política de privacidad, que está en inglés, en tu navegador; la Configuración del teléfono → **General** también la tiene.
   Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Versión** nombra la versión que usas, y vuelve a abrir cada nota de versión que se te mostró.
-  Debajo, Infinitary dice si estás al día, con un botón como **Buscar actualizaciones**.
-  Consulta [Actualizar y quitar Infinitary](/es/update-and-remove/).
+  Debajo, Miko Crew dice si estás al día, con un botón como **Buscar actualizaciones**.
+  Consulta [Actualizar y quitar Miko Crew](/es/update-and-remove/).
 
 En una computadora que administra tu organización, General también muestra **Establecido por tu organización**: lo que su directiva desactiva y de dónde viene cada ajuste.
-Nada ahí se puede cambiar en la app; consulta [Administrar Infinitary en tu organización](/es/manage-in-your-organization/).
+Nada ahí se puede cambiar en la app; consulta [Administrar Miko Crew en tu organización](/es/manage-in-your-organization/).
 
 En una computadora que controla a tu primer oficial desde otro lugar, General también enumera **Inicios de sesión en sitios web**: los sitios en los que iniciaste sesión en el [navegador de una tarea](/es/the-crews-browser/#signed-in-sites) ahí.
 En la computadora donde vive tu primer oficial, están en **Sitios con sesión iniciada**, en **Secretos**.
@@ -121,27 +121,27 @@ Con **Tus paneles** desactivado, la lista aparece debajo del interruptor en **Aj
   40 % es el valor predeterminado, que mantiene el texto legible sobre un escritorio claro.
 - **Tema** es **Oscuro**, **Claro** o uno de trece temas con el nombre que les dio su autor, como **Dracula**, **Catppuccin Mocha** o **Rosé Pine Dawn**.
   Tu elección cambia al instante los colores de la ventana, sus tarjetas y sus paneles, y las flechas del teclado pasan de una opción a otra.
-  Para tener un tema propio, descríbeselo a tu primer oficial, por ejemplo «una terminal verde antigua»: lo guarda en **Tuyos** y lo aplica al instante, e Infinitary mantiene cada color fácil de leer.
+  Para tener un tema propio, descríbeselo a tu primer oficial, por ejemplo «una terminal verde antigua»: lo guarda en **Tuyos** y lo aplica al instante, e Miko Crew mantiene cada color fácil de leer.
   **Describe el tuyo** empieza ese mensaje, y **Quitar** borra el tema tuyo que tienes puesto.
   Tus temas están en todas tus computadoras, así que **Quitar** lo saca de todas, y una computadora que lo tenía puesto vuelve a **Oscuro** o **Claro**.
 
 ### Fuentes {#fonts}
 
-Infinitary tiene tres fuentes que puedes elegir:
+Miko Crew tiene tres fuentes que puedes elegir:
 
 - **Fuente de la app**: las palabras de la ventana, sus paneles, botones y Configuración.
 - **Fuente de lectura**: lo que escribe la tripulación en las tarjetas.
   Se queda en **La misma que la fuente de la app** hasta que elijas otra.
 - **Fuente de código**: el código, las teclas y las claves de las tareas.
 
-Cada una ofrece la fuente propia de Infinitary, **Fuente de esta computadora**, o una de tus **Fuentes instaladas**.
+Cada una ofrece la fuente propia de Miko Crew, **Fuente de esta computadora**, o una de tus **Fuentes instaladas**.
 
 ### Idioma {#language}
 
-**Idioma** define las palabras que muestra Infinitary, y el idioma en el que te escriben tu primer oficial y tu tripulación.
+**Idioma** define las palabras que muestra Miko Crew, y el idioma en el que te escriben tu primer oficial y tu tripulación.
 El inglés es el predeterminado.
 Los demás son chino simplificado, chino tradicional, japonés, coreano, español, francés, alemán, portugués como se escribe en Brasil, vietnamita, árabe y ruso, cada uno nombrado en su propio idioma.
-Algunas partes de Infinitary todavía se muestran en inglés.
+Algunas partes de Miko Crew todavía se muestran en inglés.
 
 ### Sonido {#sound}
 
@@ -150,11 +150,11 @@ Sigue a la tripulación, y suena cuando algo te espera.
 Está desactivada hasta que la activas.
 
 - **Estilo** elige la música, entre diez estilos de cuatro tipos: **Espacio**, **Piratas**, **Náutico** e **Isla**.
-  Empieza en **Infinitary**.
+  Empieza en **Miko Crew**.
 - **Tu propia música** tiene **Describe la tuya**, que empieza un mensaje para tu primer oficial.
   Describe la música que quieres, y tu primer oficial la escribe como un estilo, en la lista **Tuyos** de **Estilo**.
   **Quitar** aparece mientras está elegido uno de tus propios estilos, y lo saca de la lista.
-  Tus estilos también están en todas tus computadoras, así que **Quitar** lo saca de todas, y una computadora que lo reproducía pasa a **Infinitary**.
+  Tus estilos también están en todas tus computadoras, así que **Quitar** lo saca de todas, y una computadora que lo reproducía pasa a **Miko Crew**.
 - **Volumen** define qué tan fuerte suena la música.
 - **Pausar cuando no estés**, en una Mac o una PC con Windows, pausa la música mientras tu pantalla está apagada o bloqueada, para que no mantenga despierta tu computadora.
   Vuelve a sonar cuando regresas, y está activado hasta que lo desactivas.
@@ -168,7 +168,7 @@ La búsqueda de comandos también tiene **Reproducir o detener la música ambien
 
 Un manual es una guía escrita que tu primer oficial y tu tripulación siguen para un tipo de trabajo.
 
-- **Incluidos** enumera los que vienen con Infinitary.
+- **Incluidos** enumera los que vienen con Miko Crew.
   **Ver** lee uno, y su interruptor lo activa o lo desactiva.
 - **Tuyos** enumera los manuales que agregaste o hiciste con tu primer oficial.
 - **Crea los tuyos** tiene **Tu carpeta de manuales**, donde viven, con **Abrir carpeta**.

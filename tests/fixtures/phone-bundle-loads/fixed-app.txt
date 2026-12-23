@@ -1,4 +1,4 @@
-Infinitary.app/Infinitary:
+MikoCrew.app/Miko Crew:
 Load command 15
           cmd LC_LOAD_DYLIB
       cmdsize 48

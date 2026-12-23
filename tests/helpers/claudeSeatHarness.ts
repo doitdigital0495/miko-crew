@@ -41,7 +41,7 @@ export function answerTool<N extends ScriptedCall["name"]>(
   beginAnthropicStream(res, 42, request.n);
   writeAnthropicToolUse(res, 0, {
     id: `toolu_${request.n}`,
-    name: `mcp__infinitary__${name}`,
+    name: `mcp__mikocrew__${name}`,
     args,
   });
   finishAnthropicStream(res, "tool_use", 7);
@@ -170,7 +170,7 @@ type Settings = NonNullable<Parameters<ResolveClaudeSettings>[0]["serverManagedS
  * reach it.
  */
 export function claudePolicyClient(policy: Settings): string {
-  const path = join(scratchDir("infinitary-claude-policy-client-"), "claude");
+  const path = join(scratchDir("miko-crew-claude-policy-client-"), "claude");
   writeFileSync(
     path,
     `#!/bin/sh\nexec '${sdkBundledClaudeClient()}' --managed-settings '${JSON.stringify(policy)}' "$@"\n`,
@@ -195,7 +195,7 @@ export function claudePolicyClient(policy: Settings): string {
  * first fetch does.
  */
 export function claudeOrganizationClient(saves?: Settings): string {
-  const path = join(scratchDir("infinitary-claude-organization-client-"), "claude");
+  const path = join(scratchDir("miko-crew-claude-organization-client-"), "claude");
   writeFileSync(
     path,
     [
@@ -225,7 +225,7 @@ export function claudeOrganizationClient(saves?: Settings): string {
  */
 export function claudeSeatBox(api: StubApi, client?: string, policy?: Settings): ClaudeSeatBox {
   if (policy && !client) client = claudePolicyClient(policy);
-  const home = scratchDir("infinitary-claude-seat-home-");
+  const home = scratchDir("miko-crew-claude-seat-home-");
   const stub = writeMockClaudeClient(home, {
     turns: {
       baseUrl: api.url,

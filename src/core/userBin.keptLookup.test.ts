@@ -38,7 +38,7 @@ afterEach(() => {
 
 describe("keptProgramLookup", () => {
   it("checks the search path once for repeated reads, and again when PATH changes", () => {
-    const home = scratchDir("inf-kept-lookup-");
+    const home = scratchDir("miko-kept-lookup-");
     const empty = join(home, "empty");
     const bin = join(home, "bin");
     mkdirSync(empty);
@@ -54,7 +54,7 @@ describe("keptProgramLookup", () => {
   });
 
   it("keeps a miss without checking again, and sees and tells of a later install after the background check", async () => {
-    const bin = join(scratchDir("inf-kept-lookup-"), "bin");
+    const bin = join(scratchDir("miko-kept-lookup-"), "bin");
     mkdirSync(bin);
     let now = 0;
     let changes = 0;

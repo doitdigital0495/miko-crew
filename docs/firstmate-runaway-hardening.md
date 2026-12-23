@@ -2,7 +2,7 @@
 
 The first mate flagship is the captain's persisted model (`SettingsStore.getFirstmateModel`), or the subscription-derived default `resolveModel` picks once and stores.
 A runaway refusal does not change that choice.
-Bound the model's reasoning around the close; do not add `inf:firstmate:abort`.
+Bound the model's reasoning around the close; do not add `miko:firstmate:abort`.
 
 Pi bounds the seat's reasoning with `thinkingLevel` (`FIRSTMATE_OPERATIONAL_THINKING_LEVEL`, sent as `reasoning.effort`).
 It does not apply `max_output_tokens` or idle timeouts to a live thinking stream, and `usage.reasoning` arrives only when the request ends.
@@ -89,7 +89,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 - The first mate's own turn is bounded (captain decision fm3000-firstmate-empty-turn-instruction, revised 2026-09-03): the contract ends a turn with one short sentence, the reply line since INF-772 - never an empty turn ("write nothing" drove grok into a 21-minute silence loop) and never the exact token `done` (grok-4.6 fixated and looped on it).
   The turn still ends on the model's natural stop; the instruction just requires some brief output.
   `FIRSTMATE_OPERATIONAL_THINKING_LEVEL` (`low`) is the Pi-native effort Pi actually sends on openai-responses / xAI; `FIRSTMATE_MAX_OUTPUT_TOKENS` still clamps `model.maxTokens` but xAI does not apply `max_output_tokens` to reasoning (Pi gap).
-  `PI_PROVIDER_TIMEOUT_MS` is Pi's `retry.provider.timeoutMs`; a continuously streaming thinking loop can ignore it, so `FIRSTMATE_REQUEST_TIMEOUT_MS` aborts one uninterrupted inference internally (not a user-facing `inf:firstmate:abort`; `FIRSTMATE_TURN_TIMEOUT_MS` is only a loose last-resort backstop).
+  `PI_PROVIDER_TIMEOUT_MS` is Pi's `retry.provider.timeoutMs`; a continuously streaming thinking loop can ignore it, so `FIRSTMATE_REQUEST_TIMEOUT_MS` aborts one uninterrupted inference internally (not a user-facing `miko:firstmate:abort`; `FIRSTMATE_TURN_TIMEOUT_MS` is only a loose last-resort backstop).
   Error-turn thinking is stripped from live session state so it cannot poison the next prompt.
   Repeated `max_time_limit` / token-generation failures refuse the next idle turn until Retry, a captain message, or the 15-minute retry; they do not change the captain's chosen flagship.
   The supervisor's shared tick still watchdogs through `checkQuiet` (feed line at 10 quiet minutes, informational card at 20).

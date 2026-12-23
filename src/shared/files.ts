@@ -55,18 +55,18 @@ export type FileSnapshot = z.infer<typeof fileSnapshotSchema>;
  * everything it set aside.
  */
 export const fileOrders = {
-  "inf:files:list": {
+  "miko:files:list": {
     effect: "read",
     request: z.tuple([z.object({ path: pathSchema })]),
     response: fileListingSchema,
   },
-  "inf:files:snapshot": {
+  "miko:files:snapshot": {
     effect: "change",
     request: z.tuple([z.object({ path: pathSchema })]),
     response: fileSnapshotSchema,
   },
   /** The copy set aside, from `offset`: at most `FILE_PIECE_BYTES`. */
-  "inf:files:read": {
+  "miko:files:read": {
     effect: "read",
     request: z.tuple([z.object({ id: z.string().uuid(), offset: z.number().int().nonnegative() })]),
     response: z.object({
@@ -76,13 +76,13 @@ export const fileOrders = {
       data: z.string(),
     }),
   },
-  "inf:files:release": {
+  "miko:files:release": {
     effect: "change",
     request: z.tuple([z.object({ id: z.string().uuid() })]),
     response: z.object({ ok: z.literal(true) }),
   },
 } as const satisfies Record<
-  `inf:files:${string}`,
+  `miko:files:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 

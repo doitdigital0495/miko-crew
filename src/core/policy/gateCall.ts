@@ -5,7 +5,7 @@ import { actionKey, runsUnder, verdictOf } from "./actionOrder";
 
 /**
  * Asks the home's action gate about one call: this Mac's own, or the home's
- * over `inf:work:action-gate`, with the approval the call is held under here.
+ * over `miko:work:action-gate`, with the approval the call is held under here.
  */
 export type ActionGateAsk = (
   action: GateAction,

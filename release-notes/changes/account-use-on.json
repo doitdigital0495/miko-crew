@@ -4,7 +4,7 @@
       "id": "account-use-on",
       "kind": "feature",
       "title": "Choose which projects each account works on",
-      "body": "Each connected account, on this computer and on a computer that runs work, now has Use on in its menu: All projects, the default, or Selected projects, ticked in a list under the row. A limited account shows how many projects it serves, such as 2 projects, and a project's page lists the accounts its work may use. Work in a project uses only accounts set to All projects or that list it, including when an account runs out and work moves on. Work tied to no project uses only accounts on All projects. Infinitary no longer sorts Claude plans into work and personal.",
+      "body": "Each connected account, on this computer and on a computer that runs work, now has Use on in its menu: All projects, the default, or Selected projects, ticked in a list under the row. A limited account shows how many projects it serves, such as 2 projects, and a project's page lists the accounts its work may use. Work in a project uses only accounts set to All projects or that list it, including when an account runs out and work moves on. Work tied to no project uses only accounts on All projects. Miko Crew no longer sorts Claude plans into work and personal.",
       "area": "subscriptions",
       "picture": {
         "dark": "account-use-on-dark.webp",

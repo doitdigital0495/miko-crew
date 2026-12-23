@@ -146,7 +146,7 @@ describe("one delivery from a crewmate's lane", () => {
     // The sweep's steer, refused there, carries the messages that fit and leaves the rest due.
     await h.supervisor.watch.sweepTaskLane(h.taskId, Date.now() + 3_600_000);
     expect(frames).toHaveLength(1);
-    expect(frames[0]?.channel).toBe("inf:session:steer");
+    expect(frames[0]?.channel).toBe("miko:session:steer");
     expect(frames[0]?.text).toContain("Note 2.");
     expect(frames[0]?.text).not.toContain("Note 3.");
 
@@ -156,11 +156,11 @@ describe("one delivery from a crewmate's lane", () => {
     vi.setSystemTime(Date.now() + 3_600_000);
     await h.supervisor.watch.sweepTaskLane(h.taskId, Date.now());
     await vi.waitFor(() => expect(frames).toHaveLength(2));
-    expect(frames[1]?.channel).toBe("inf:session:prompt");
+    expect(frames[1]?.channel).toBe("miko:session:prompt");
     expect(frames[1]?.text).not.toContain("Note 3.");
     h.crewmate.finishPrompt();
     await vi.waitFor(() => expect(frames).toHaveLength(3));
-    expect(frames[2]?.channel).toBe("inf:session:prompt");
+    expect(frames[2]?.channel).toBe("miko:session:prompt");
     for (const frame of frames) expect(frame.bytes).toBeLessThanOrEqual(CONNECTION_MAX_FRAME_BYTES);
     const prompted = frames.slice(1).map((frame) => frame.text);
     for (const n of notes)
@@ -192,7 +192,7 @@ describe("one delivery from a crewmate's lane", () => {
     await h.supervisor.watch.sweepTaskLane(h.taskId, Date.now());
     await vi.waitFor(() => expect(frames).toHaveLength(before + 1));
     const first = frames[before];
-    expect(first?.channel).toBe("inf:session:prompt");
+    expect(first?.channel).toBe("miko:session:prompt");
     expect(first?.text).toContain("1. Did the meter count press 1,");
     expect(first?.text).toContain("Note 1.");
     expect(first?.text).not.toContain("Note 2.");
@@ -200,7 +200,7 @@ describe("one delivery from a crewmate's lane", () => {
     await vi.waitFor(() => expect(frames).toHaveLength(before + 2));
     const prompted = frames.slice(before);
     for (const frame of prompted) {
-      expect(frame.channel).toBe("inf:session:prompt");
+      expect(frame.channel).toBe("miko:session:prompt");
       expect(frame.bytes).toBeLessThanOrEqual(CONNECTION_MAX_FRAME_BYTES);
     }
     for (const n of [1, 2])
@@ -229,7 +229,7 @@ describe("one delivery from a crewmate's lane", () => {
     vi.setSystemTime(Date.now() + 3_600_000);
     await h.supervisor.watch.sweepTaskLane(h.taskId, Date.now());
     await vi.waitFor(() => expect(frames).toHaveLength(2));
-    expect(frames[1]?.channel).toBe("inf:session:prompt");
+    expect(frames[1]?.channel).toBe("miko:session:prompt");
     expect(frames[1]?.text).toContain("Count the second screen too.");
     expect(frames[1]?.images).toBe(1);
     expect(h.tasks.get(h.taskId)?.status).toBe("active");
@@ -271,14 +271,14 @@ describe("one delivery from a crewmate's lane", () => {
     expect(fresh.facts.deliverableRows(h.taskId, Date.now()).map(noteOf)).toEqual(["1", "2"]);
     await fresh.watch.sweepTaskLane(h.taskId, Date.now());
     await vi.waitFor(() => expect(frames).toHaveLength(1));
-    expect(frames[0]?.channel).toBe("inf:session:prompt");
+    expect(frames[0]?.channel).toBe("miko:session:prompt");
     expect(frames[0]?.text).toContain("1. Did the meter count press 1,");
     expect(frames[0]?.text).toContain("Note 1.");
     expect(frames[0]?.text).not.toContain("Note 2.");
     boot.finishPrompt();
     await vi.waitFor(() => expect(frames).toHaveLength(2));
     for (const frame of frames) {
-      expect(frame.channel).toBe("inf:session:prompt");
+      expect(frame.channel).toBe("miko:session:prompt");
       expect(frame.bytes).toBeLessThanOrEqual(CONNECTION_MAX_FRAME_BYTES);
     }
     for (const n of [1, 2])

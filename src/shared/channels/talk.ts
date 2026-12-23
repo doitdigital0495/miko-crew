@@ -33,7 +33,7 @@ import { type ChannelDeclaration, okSchema, pastedFilesSchema } from "./common";
 
 /** Talking to the first mate, a task's own controls and the projects it works in. */
 export const talkChannels = {
-  "inf:converse": {
+  "miko:converse": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -96,7 +96,7 @@ export const talkChannels = {
   },
   // Taking back the captain's newest message to the first mate within a
   // minute of sending it (docs/task-capture.md, "Taking back a message").
-  "inf:conversation:take-back": {
+  "miko:conversation:take-back": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -104,7 +104,7 @@ export const talkChannels = {
     response: takeBackResultSchema,
   },
   // The conversation owner's current busy state, before the view hears live state changes.
-  "inf:conversation:state": {
+  "miko:conversation:state": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -115,7 +115,7 @@ export const talkChannels = {
   // captain's newest message and the Firstmate's reply line kept beside it,
   // with the round before it (`previous`), read once as the window opens; `user_turn` and `firstmate_reply` carry
   // it after that.
-  "inf:conversation:last-turn": {
+  "miko:conversation:last-turn": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -126,7 +126,7 @@ export const talkChannels = {
   // captain's messages, their presses of a card's buttons and their lines under
   // cards, each with what answered it, newest first. A window reads it when
   // the conversation card opens and again as it scrolls back.
-  "inf:conversation:thread": {
+  "miko:conversation:thread": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -137,21 +137,21 @@ export const talkChannels = {
   // the record that sent it, from a view shape's `sent`, and its number from
   // 1. It answers the picture, or that its kept copy is gone or changed; a
   // record or number that names no picture is refused.
-  "inf:pictures:sent": {
+  "miko:pictures:sent": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([sentPictureOwnerSchema, z.number().int().min(1).max(64)]),
     response: sentPictureReadSchema,
   },
-  "inf:task:abort": {
+  "miko:task:abort": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string()]),
     response: okSchema,
   },
-  "inf:task:delete": {
+  "miko:task:delete": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -162,7 +162,7 @@ export const talkChannels = {
   // the captain typed is his steer on the crewmate's own lane, and ⌃C or
   // Stop is his interrupt of its running turn. A refusal comes back as
   // text and writes nothing.
-  "inf:task:steer": {
+  "miko:task:steer": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -184,7 +184,7 @@ export const talkChannels = {
     ]),
     response: crewSendResultSchema,
   },
-  "inf:task:interrupt": {
+  "miko:task:interrupt": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -198,7 +198,7 @@ export const talkChannels = {
   // comes back as text and a feed line; stop and continue refuse as a feed
   // line. A move a panel made on the captain's click names that panel, so
   // the task's record says where it came from (docs/ui-plugins.md).
-  "inf:task:run": {
+  "miko:task:run": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -219,7 +219,7 @@ export const talkChannels = {
   // docs/task-record.md, "One close as done"): the captain's own word that
   // started work is done. The answer is the close's own words, or a refusal
   // at a real limit as text, which writes nothing.
-  "inf:task:close-done": {
+  "miko:task:close-done": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -231,7 +231,7 @@ export const talkChannels = {
   // the captain's click or key. A fact on the task's own record, whatever
   // its state; a pin a panel made names that panel, as a move does. A
   // refusal comes back as text and writes nothing.
-  "inf:task:pin": {
+  "miko:task:pin": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -245,7 +245,7 @@ export const talkChannels = {
   // exactly these of its project's, by id, as the captain's own, and each
   // change writes one quiet line on its timeline. A refusal comes back as
   // text and writes nothing.
-  "inf:task:tags": {
+  "miko:task:tags": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -259,14 +259,14 @@ export const talkChannels = {
   // task"): where the task could move, and the move itself - to a computer
   // that runs work by its device id or `this-mac`, or null to cancel a move
   // that still waits. A refusal comes back as text and writes nothing.
-  "inf:task:move-options": {
+  "miko:task:move-options": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64)]),
     response: moveOptionsSchema,
   },
-  "inf:task:move": {
+  "miko:task:move": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -286,7 +286,7 @@ export const talkChannels = {
   // model menu"): each Difficulty level with the app's pick there and the
   // models placed there, each that cannot take the task now marked with
   // why. A task that cannot switch answers why as text.
-  "inf:task:switch-options": {
+  "miko:task:switch-options": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -299,7 +299,7 @@ export const talkChannels = {
   // "now" for Switch now, which ends that turn and carries the work on; or
   // null for Keep, which ends a switch still waiting. A refusal comes back
   // as text and writes nothing.
-  "inf:task:switch-model": {
+  "miko:task:switch-model": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -319,14 +319,14 @@ export const talkChannels = {
     ]),
   },
   // Setup, policy and removal share the action catalog with Settings.
-  "inf:repos:list": {
+  "miko:repos:list": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.array(repoViewSchema),
   },
-  "inf:repos:setup": {
+  "miko:repos:setup": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -338,7 +338,7 @@ export const talkChannels = {
   // mate's proposal puts one up, or the project it already is comes back.
   // Nothing is added until the captain clicks Add project there. The path is
   // on this computer, so only its own window asks.
-  "inf:repos:offer-folder": {
+  "miko:repos:offer-folder": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -346,14 +346,14 @@ export const talkChannels = {
     response: folderOfferSchema,
   },
   // Tasks still on a project: the one guard behind removal, read up front.
-  "inf:repos:removal": {
+  "miko:repos:removal": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1)]),
     response: repoRemovalSchema,
   },
-  "inf:repos:remove": {
+  "miko:repos:remove": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -363,7 +363,7 @@ export const talkChannels = {
   // Repositories join another project with their tasks, keys kept
   // (INF-5005): the catalog's project-move line, from the first mate's
   // exact-change card or the captain's own words.
-  "inf:repos:move": {
+  "miko:repos:move": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -376,7 +376,7 @@ export const talkChannels = {
     ]),
     response: repoMoveResultSchema,
   },
-  "inf:repos:configure": {
+  "miko:repos:configure": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -386,7 +386,7 @@ export const talkChannels = {
   // The captain's Apply of a repository's waiting change to its own
   // `.infinitary/settings.json`, at the commit Settings showed
   // (docs/project-files.md, "Settings"); refused once the change moved.
-  "inf:repos:apply-file-settings": {
+  "miko:repos:apply-file-settings": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -396,7 +396,7 @@ export const talkChannels = {
   // A by-hand answer to a held batch of the captain's own approved changes
   // (Settings -> Projects, docs/forge.md "A held batch"): try it again, or
   // send changes back, each with its reason.
-  "inf:repos:batch-answer": {
+  "miko:repos:batch-answer": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -406,7 +406,7 @@ export const talkChannels = {
   // The captain's control of a project's batches (docs/forge.md, "Batch
   // controls"), from the Batches panel or the first mate: start the next batch
   // now, pause or resume new batches, or stop the open batch.
-  "inf:repos:batch-control": {
+  "miko:repos:batch-control": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -415,7 +415,7 @@ export const talkChannels = {
   },
   // The Batches panel's read (docs/forge.md, "The Batches panel"): each
   // batched project's line, open batch, changes left out and last day.
-  "inf:batches:list": {
+  "miko:batches:list": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -425,14 +425,14 @@ export const talkChannels = {
   // Where new projects go (Settings -> Projects): the folder clone and init
   // create their directories in. Null puts it back to the app's own fleet
   // root; projects already set up never move.
-  "inf:repos:folder": {
+  "miko:repos:folder": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: projectsFolderViewSchema,
   },
-  "inf:repos:folder:set": {
+  "miko:repos:folder:set": {
     effect: "change",
     surface: "core",
     reach: "views",

@@ -168,7 +168,7 @@ describe("the captain's view of a task's browser", () => {
 
 describe('a stopped page kept with its task (docs/task-browser.md, "After a restart")', () => {
   it("reads a page open at the quit as stopped by it after the restart, and opens it again there", async () => {
-    const folders = scratchDir("infinitary-kept-pages-");
+    const folders = scratchDir("miko-crew-kept-pages-");
     const kept = keptPagesIn((taskId) => join(folders, taskId));
     const before = harness({ keptPages: kept, session: "run-1" });
     await before.browsers.forTask("t1").navigate({ url: "http://localhost:5173/settings" });
@@ -191,7 +191,7 @@ describe('a stopped page kept with its task (docs/task-browser.md, "After a rest
   });
 
   it("keeps a page that may hold the captain's sign-in without its query and fragment", async () => {
-    const folders = scratchDir("infinitary-kept-pages-");
+    const folders = scratchDir("miko-crew-kept-pages-");
     const kept = keptPagesIn((taskId) => join(folders, taskId));
     const before = harness({ keptPages: kept, session: "run-1" });
     await before.browsers
@@ -211,7 +211,7 @@ describe('a stopped page kept with its task (docs/task-browser.md, "After a rest
   });
 
   it("keeps a stopped browser's page and its reason, and forgets it once the task closes", async () => {
-    const folders = scratchDir("infinitary-kept-pages-");
+    const folders = scratchDir("miko-crew-kept-pages-");
     const kept = keptPagesIn((taskId) => join(folders, taskId));
     const before = harness({ keptPages: kept, session: "run-1" });
     await before.browsers.forTask("t1").navigate({ url: "http://localhost:5173/" });

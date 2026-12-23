@@ -46,7 +46,7 @@ import { fontFaceUrls } from "./fontFaces";
  * Pictures by reference (card pictures, phase 2 of the locked plan; captain's
  * rounds 1-4 on `fm3000-card-images-proposal-s1`). A picture is markup: an
  * `<img src="<working-copy path>" alt="<what it proves>">` wherever it belongs
- * in the body, and several inside `<figure class="inf-pictures">` are one
+ * in the body, and several inside `<figure class="miko-pictures">` are one
  * group. The host walks the body with the parser the card lint uses, verifies
  * every picture that names a working-copy path, copies the verified bytes
  * under the task, and rewrites ONLY that tag's `src` (to the frame scheme's
@@ -60,7 +60,7 @@ import { fontFaceUrls } from "./fontFaces";
  * copies and nothing else.
  *
  * A demo recording (docs/card-authoring.md "Demo recordings") is markup too:
- * `<figure data-inf-demo="<path to an MP4 or a GIF>">` holding exactly one `<img>`, its
+ * `<figure data-miko-demo="<path to an MP4 or a GIF>">` holding exactly one `<img>`, its
  * poster - a frame of the recording - and usually a `<figcaption>`. The host
  * verifies the recording and its poster as one attachment: the poster as any
  * picture, the recording's boxes (`readDemoVideo`), the poster's shape
@@ -69,19 +69,19 @@ import { fontFaceUrls } from "./fontFaces";
  * the single-play fallback when no MP4 could be made - is read instead by
  * `readDemoGif`, whose walk decodes every frame and refuses a loop
  * instruction, and goes through no probe. It copies the recording beside
- * the pictures and rewrites only that figure's `data-inf-demo` (to the frame
- * scheme's `media` host), `data-inf-demo-duration` (from the file) and
- * `data-inf-demo-sound` (`true` when the MP4 keeps a sound track; an
+ * the pictures and rewrites only that figure's `data-miko-demo` (to the frame
+ * scheme's `media` host), `data-miko-demo-duration` (from the file) and
+ * `data-miko-demo-sound` (`true` when the MP4 keeps a sound track; an
  * author's own mark on a silent one becomes `false`). A recording is never named by a
  * URL: one that is refuses the card.
  *
  * A sound clip (docs/card-authoring.md "Sound clips") is markup too:
- * `<figure data-inf-sound="<path to an M4A, MP3 or WAV>">`, usually with a
+ * `<figure data-miko-sound="<path to an M4A, MP3 or WAV>">`, usually with a
  * `<figcaption>`. The host reads the clip by its own bytes (`readSoundClip`)
  * and decodes it at its start, middle and end in the same isolated probe,
  * with its sound off, copies it beside the demo recordings and rewrites only
- * that figure's `data-inf-sound` (to the frame scheme's `media` host) and
- * `data-inf-sound-duration` (from the file). The body never loads it: the
+ * that figure's `data-miko-sound` (to the frame scheme's `media` host) and
+ * `data-miko-sound-duration` (from the file). The body never loads it: the
  * card's own chrome plays it on the captain's press. A clip has no length
  * limit, only a size limit, and is never named by a URL.
  *
@@ -100,7 +100,7 @@ import { fontFaceUrls } from "./fontFaces";
  * `MAX_DATA_FILE_BYTES`, copies it beside the pictures under a name its own
  * bytes give it, and rewrites only that `src` (to `cardDataUrl`). No host of
  * the frame scheme serves it and a frame loads nothing by it: the body's own
- * script asks the bridge for the text (`inf.data`). One named by a URL is
+ * script asks the bridge for the text (`miko.data`). One named by a URL is
  * left as written.
  */
 
@@ -111,19 +111,19 @@ export const MAX_DEMO_BYTES = 16 * 1024 * 1024;
 export const MAX_CARD_PICTURE_BYTES = 64 * 1024 * 1024;
 
 /** The attribute that makes a figure a demo, naming its recording. */
-export const DEMO_ATTRIBUTE = "data-inf-demo";
+export const DEMO_ATTRIBUTE = "data-miko-demo";
 /** The attribute the host writes on a demo figure: how long its recording plays, in milliseconds. */
-export const DEMO_DURATION_ATTRIBUTE = "data-inf-demo-duration";
+export const DEMO_DURATION_ATTRIBUTE = "data-miko-demo-duration";
 /** The attribute the host writes on a demo figure: whether its recording keeps a sound track. */
-export const DEMO_SOUND_ATTRIBUTE = "data-inf-demo-sound";
+export const DEMO_SOUND_ATTRIBUTE = "data-miko-demo-sound";
 
 /** The largest sound clip a card may carry; it counts toward the card's total with its pictures. */
 export const MAX_SOUND_CLIP_BYTES = 16 * 1024 * 1024;
 
 /** The attribute that makes a figure a sound clip, naming its file. */
-export const SOUND_ATTRIBUTE = "data-inf-sound";
+export const SOUND_ATTRIBUTE = "data-miko-sound";
 /** The attribute the host writes on a sound figure: how long its clip plays, in milliseconds. */
-export const SOUND_DURATION_ATTRIBUTE = "data-inf-sound-duration";
+export const SOUND_DURATION_ATTRIBUTE = "data-miko-sound-duration";
 
 /**
  * How long the host's probe may take over one recording before the card is
@@ -176,7 +176,7 @@ export type TypefaceProbe = (
 export const MAX_DATA_FILE_BYTES = 8 * 1024 * 1024;
 
 /** The class that makes a figure one group of pictures (the frame stylesheet lays it out). */
-export const PICTURE_GROUP_CLASS = "inf-pictures";
+export const PICTURE_GROUP_CLASS = "miko-pictures";
 
 /** Where a crewmate's pictures come from and where the host keeps its copies. */
 export type CardPictureRoot = {
@@ -240,7 +240,7 @@ type FoundImage = {
   groupKey: string;
 };
 
-/** One `figure[data-inf-demo]` the walk found: its start tag's range and the pictures inside it. */
+/** One `figure[data-miko-demo]` the walk found: its start tag's range and the pictures inside it. */
 type FoundDemo = {
   start: number;
   end: number;
@@ -275,13 +275,13 @@ function attribute(tag: FoundTag, name: string): string | undefined {
 type Found = {
   images: FoundImage[];
   demos: FoundDemo[];
-  /** Elements other than a figure that carry `data-inf-demo`, by tag name. */
+  /** Elements other than a figure that carry `data-miko-demo`, by tag name. */
   misplaced: string[];
   /** Whether a demo figure sits inside another. */
   nested: boolean;
-  /** Each `figure[data-inf-sound]`'s start tag. */
+  /** Each `figure[data-miko-sound]`'s start tag. */
   sounds: FoundTag[];
-  /** Elements other than a figure that carry `data-inf-sound`, by tag name. */
+  /** Elements other than a figure that carry `data-miko-sound`, by tag name. */
   misplacedSounds: string[];
   /** Whether a sound figure sits inside a demo or another sound figure, or is a demo itself. */
   soundInside: boolean;

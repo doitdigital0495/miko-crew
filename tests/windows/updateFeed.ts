@@ -172,7 +172,7 @@ export async function makeFeedCertificate(
   const thumbprint = ps<string>(
     `
     $ErrorActionPreference = 'Stop'
-    $c = New-SelfSignedCertificate -Subject 'CN=localhost' -TextExtension @('2.5.29.19={critical}{text}ca=1', '2.5.29.17={text}DNS=localhost&IPAddress=127.0.0.1&IPAddress=::1') -KeyUsage CertSign, DigitalSignature, KeyEncipherment -CertStoreLocation Cert:\\CurrentUser\\My -NotAfter (Get-Date).AddDays(2) -KeyExportPolicy Exportable -FriendlyName 'Infinitary update check feed'
+    $c = New-SelfSignedCertificate -Subject 'CN=localhost' -TextExtension @('2.5.29.19={critical}{text}ca=1', '2.5.29.17={text}DNS=localhost&IPAddress=127.0.0.1&IPAddress=::1') -KeyUsage CertSign, DigitalSignature, KeyEncipherment -CertStoreLocation Cert:\\CurrentUser\\My -NotAfter (Get-Date).AddDays(2) -KeyExportPolicy Exportable -FriendlyName 'Miko Crew update check feed'
     $c.Thumbprint`,
   );
   // From here the certificate is in this person's store: a step that fails
@@ -310,7 +310,7 @@ fetch(url)
     SCRIPT: script,
     URL: url,
     OUT: out,
-    NAME: "Infinitary update check reading",
+    NAME: "Miko Crew update check reading",
   };
   ps(
     `

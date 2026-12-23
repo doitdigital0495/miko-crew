@@ -5,7 +5,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 
 /**
- * Infinitary's own ask to keep a secret, typed on the phone (docs/secrets.md, "Asking to keep a secret"), the iPhone's
+ * Miko Crew's own ask to keep a secret, typed on the phone (docs/secrets.md, "Asking to keep a secret"), the iPhone's
  * `PhoneSecretAsk`. A host card's Save secret button carries the secrets it asks for as its host effect's argument, as on
  * the Mac (`secretKeepFields`); the phone draws one masked field each and sends what was typed with that button's
  * one-time pass in its own request, never as a card choice, so a value never reaches a card answer, its thread or the
@@ -48,7 +48,7 @@ data class PhoneSecretAsk(
     }
 
     companion object {
-        /** The ask a card carries, or null: only an Infinitary card whose button names the secrets as the Mac reads them. */
+        /** The ask a card carries, or null: only a Miko Crew card whose button names the secrets as the Mac reads them. */
         fun of(card: PhoneCard): PhoneSecretAsk? {
             if (card.author != "host") return null
             for (action in card.actions.filter(::isKeep)) {

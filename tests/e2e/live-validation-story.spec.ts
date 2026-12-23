@@ -35,7 +35,7 @@ const READING_LOG = "The reopened task reading";
  * opens in the log reader from a name-and-size line, never inside the card (INF-3887).
  */
 test("a saved story shows its recorded scenarios and opens their kept evidence", async () => {
-  const userDataDir = scratchDir("infinitary-validation-story-");
+  const userDataDir = scratchDir("miko-crew-validation-story-");
   const { branchHead } = seedRepo(userDataDir);
   const head = branchHead("main");
   const id = "validation-story";

@@ -45,7 +45,7 @@ describe("several first mates on one computer", () => {
     const air = shell(undefined, work);
     // The stand-in core's own answers, but for a first mate that already did something.
     air.own.dispatch.mockImplementation(async (channel) =>
-      channel === "inf:app:first-run"
+      channel === "miko:app:first-run"
         ? { gateOpen: true, firstTurnAt: Date.UTC(2026, 10, 2), untouched: false }
         : { ownCore: channel },
     );
@@ -76,7 +76,7 @@ describe("several first mates on one computer", () => {
         listedAsWork: false,
       }),
     ]);
-    expect(await air.shell.dispatch("inf:app:healthcheck", [])).toMatchObject({
+    expect(await air.shell.dispatch("miko:app:healthcheck", [])).toMatchObject({
       platform: "other-os",
     });
     // The window shows that one alone: its own first mate's pushes about its work stay out of it.
@@ -90,9 +90,9 @@ describe("several first mates on one computer", () => {
     };
     // This computer keeps no standby copy of its own first mate yet.
     const ownStandbys: StandbyViews = { standbys: [] };
-    air.own.core.events.emit("inf:cards", ownDeck);
-    air.own.core.events.emit("inf:cards:draft", ownDraft);
-    air.own.core.events.emit("inf:standby:views", ownStandbys);
+    air.own.core.events.emit("miko:cards", ownDeck);
+    air.own.core.events.emit("miko:cards:draft", ownDraft);
+    air.own.core.events.emit("miko:standby:views", ownStandbys);
     expect(
       air.pushes.filter(
         ({ payload }) => payload === ownDeck || payload === ownDraft || payload === ownStandbys,
@@ -106,13 +106,13 @@ describe("several first mates on one computer", () => {
     const posted = air.notified.at(-1) as { opening?: () => Promise<boolean> };
     await expect(posted.opening?.()).resolves.toBe(true);
     expect(air.shell.thisMac()).toMatchObject({ role: "home" });
-    expect(await air.shell.dispatch("inf:app:healthcheck", [])).toEqual({
-      ownCore: "inf:app:healthcheck",
+    expect(await air.shell.dispatch("miko:app:healthcheck", [])).toEqual({
+      ownCore: "miko:app:healthcheck",
     });
     expect(air.shell.ownNotifications.focused()).toBe(true);
     // Shown again, its own pushes reach the window.
-    air.own.core.events.emit("inf:cards", ownDeck);
-    expect(air.pushes.at(-1)).toEqual({ channel: "inf:cards", payload: ownDeck });
+    air.own.core.events.emit("miko:cards", ownDeck);
+    expect(air.pushes.at(-1)).toEqual({ channel: "miko:cards", payload: ownDeck });
 
     await expect(air.shell.show(id)).resolves.toBe(true);
     await air.until(() => air.view().contact === "in-reach");
@@ -132,22 +132,22 @@ describe("several first mates on one computer", () => {
     await air.shell.join(await pro.link("mac"));
     await air.until(() => air.view().contact === "in-reach");
     // MacBook Pro's link keeps a look of its own, started from MacBook Pro's (Light, 125%).
-    await air.until(() => air.pushes.some((push) => push.channel === "inf:shell:preferences"));
+    await air.until(() => air.pushes.some((push) => push.channel === "miko:shell:preferences"));
     const removal = { kind: "theme", id: "own-moss" } as const;
-    expect(await air.shell.dispatch("inf:settings:own-list:remove", [removal])).toEqual({
-      ownCore: "inf:settings:own-list:remove",
+    expect(await air.shell.dispatch("miko:settings:own-list:remove", [removal])).toEqual({
+      ownCore: "miko:settings:own-list:remove",
     });
-    expect(await air.shell.dispatch("inf:settings:own-list:get", [])).toEqual({
-      ownCore: "inf:settings:own-list:get",
+    expect(await air.shell.dispatch("miko:settings:own-list:get", [])).toEqual({
+      ownCore: "miko:settings:own-list:get",
     });
-    expect(pro.asked).not.toContain("inf:settings:own-list:remove");
-    air.own.core.events.emit("inf:shell:preferences", DEFAULT_SHELL_PREFERENCES);
+    expect(pro.asked).not.toContain("miko:settings:own-list:remove");
+    air.own.core.events.emit("miko:shell:preferences", DEFAULT_SHELL_PREFERENCES);
     const own = air.own.core.services.preferences.get().appearance;
-    const looks = air.pushes.filter((push) => push.channel === "inf:shell:preferences");
+    const looks = air.pushes.filter((push) => push.channel === "miko:shell:preferences");
     expect(looks.map((push) => (push.payload as ShellPreferences).appearance)).toEqual(
       looks.map(() => own),
     );
-    expect(await air.shell.dispatch("inf:shell:preferences", [])).toEqual(
+    expect(await air.shell.dispatch("miko:shell:preferences", [])).toEqual(
       air.shell.preferences.get(),
     );
   });
@@ -212,7 +212,7 @@ describe("several first mates on one computer", () => {
         : claim(body, on);
     };
     // This computer could run work: the background that would start it, and the work folder.
-    const dataDir = join(scratchDir("infinitary-shell-work-"), "work");
+    const dataDir = join(scratchDir("miko-crew-shell-work-"), "work");
     // The run the background starts takes the work folder, as a real one does.
     const background = vi.fn(async () => {
       lockFolder(dataDir);
@@ -248,38 +248,38 @@ describe("several first mates on one computer", () => {
     const proId = air.shell.firstMatesView().shown;
     // Shown, it hears the window come to the front, and someone here with it (a computer that cannot tell).
     air.shell.windowFront(true);
-    await air.until(() => pro.lastSaid("inf:window:front") === true);
-    await air.until(() => pro.lastSaid("inf:window:someone-here") === true);
+    await air.until(() => pro.lastSaid("miko:window:front") === true);
+    await air.until(() => pro.lastSaid("miko:window:someone-here") === true);
     const dials = air.sockets.length;
 
     await air.shell.show(OWN_FIRST_MATE);
     // In the background its link stays open, and it hears the window is not its own.
-    await air.until(() => pro.lastSaid("inf:window:front") === false);
+    await air.until(() => pro.lastSaid("miko:window:front") === false);
     expect(air.sockets).toHaveLength(dials);
     expect(air.shell.firstMatesView().rows.find((row) => row.id === proId)?.reach).toBe("answers");
-    const fronts = pro.windowSaid.filter(({ channel }) => channel === "inf:window:front").length;
+    const fronts = pro.windowSaid.filter(({ channel }) => channel === "miko:window:front").length;
     // The window coming to the front again is this computer's own first mate's: the other hears nothing of it.
     air.shell.windowFront(false);
     air.shell.windowFront(true);
     await air.until(
       () =>
-        pro.windowSaid.filter(({ channel }) => channel === "inf:window:someone-here").at(-1)
+        pro.windowSaid.filter(({ channel }) => channel === "miko:window:someone-here").at(-1)
           ?.said === true &&
-        pro.windowSaid.filter(({ channel }) => channel === "inf:window:someone-here").length >= 3,
+        pro.windowSaid.filter(({ channel }) => channel === "miko:window:someone-here").length >= 3,
     );
-    expect(pro.windowSaid.filter(({ channel }) => channel === "inf:window:front")).toHaveLength(
+    expect(pro.windowSaid.filter(({ channel }) => channel === "miko:window:front")).toHaveLength(
       fronts,
     );
     // Whether someone is here, it hears each change of, shown or not.
     air.shell.windowFront(false);
-    await air.until(() => pro.lastSaid("inf:window:someone-here") === false);
+    await air.until(() => pro.lastSaid("miko:window:someone-here") === false);
     air.shell.windowFront(true);
-    await air.until(() => pro.lastSaid("inf:window:someone-here") === true);
-    expect(pro.lastSaid("inf:window:front")).toBe(false);
+    await air.until(() => pro.lastSaid("miko:window:someone-here") === true);
+    expect(pro.lastSaid("miko:window:front")).toBe(false);
 
     // Shown again over the link already open: no new dial, and it hears the window is in front.
     await air.shell.show(proId);
-    await air.until(() => pro.lastSaid("inf:window:front") === true);
+    await air.until(() => pro.lastSaid("miko:window:front") === true);
     expect(air.sockets).toHaveLength(dials);
     expect(air.view()).toMatchObject({ contact: "in-reach", name: "MacBook Pro" });
 
@@ -336,7 +336,7 @@ describe("several first mates on one computer", () => {
       for (const order of orders) {
         // What each kept first mate heard of the window's front, by its device's id on that first mate.
         const heardFront = new Map<string, boolean>();
-        const dir = join(scratchDir("infinitary-shell-front-"), "joined");
+        const dir = join(scratchDir("miko-crew-shell-front-"), "joined");
         const list = new FirstMates(dir);
         // With none of its own, MacBook Pro is the top entry, as a first launch's join left it.
         if (!own) list.joinAsTop(grants.pro, 1, "MacBook Pro");
@@ -360,9 +360,9 @@ describe("several first mates on one computer", () => {
                 removed: false,
               }),
               invoke: (async (channel: string, args: unknown[]) => {
-                if (channel === "inf:window:front")
+                if (channel === "miko:window:front")
                   heardFront.set(options.grant.deviceId, args[0] === true);
-                if (channel === "inf:cards:list") return [];
+                if (channel === "miko:cards:list") return [];
                 return { ok: true };
               }) as never,
               leave: async () => true,
@@ -408,7 +408,7 @@ describe("several first mates on one computer", () => {
     // Each change reaches the window's list as a push.
     expect(
       air.pushes
-        .filter(({ channel }) => channel === "inf:devices:first-mates")
+        .filter(({ channel }) => channel === "miko:devices:first-mates")
         .map(
           ({ payload }) => (payload as FirstMatesView).rows.find((row) => row.id === proId)?.reach,
         )
@@ -429,7 +429,7 @@ describe("several first mates on one computer", () => {
       window: true,
       user: { name: "sam", uid: 501 },
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("miko-crew-shell-"), "joined");
     new JoinedHome(joinedDir).join(held, Date.now());
     const air = shell(joinedDir);
     await air.shell.start();
@@ -443,7 +443,7 @@ describe("several first mates on one computer", () => {
     await air.until(() => reach() === "cannot-control");
     expect(
       air.pushes
-        .filter(({ channel }) => channel === "inf:devices:first-mates")
+        .filter(({ channel }) => channel === "miko:devices:first-mates")
         .map(
           ({ payload }) =>
             (payload as FirstMatesView).rows.find((row) => row.id === PRIMARY)?.reach,
@@ -468,7 +468,7 @@ describe("several first mates on one computer", () => {
       window: true,
       user: { name: "sam", uid: 501 },
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("miko-crew-shell-"), "joined");
     new JoinedHome(joinedDir).join(held, Date.now());
     const workDir = keptCopy();
     const air = shell(
@@ -503,7 +503,7 @@ describe("several first mates on one computer", () => {
     await air.until(
       () =>
         air.pushes
-          .filter(({ channel }) => channel === "inf:devices:first-mates")
+          .filter(({ channel }) => channel === "miko:devices:first-mates")
           .map(({ payload }) => (payload as FirstMatesView).rows.find((r) => r.id === PRIMARY))
           .at(-1)?.takeOver?.ready === true,
     );
@@ -532,7 +532,7 @@ describe("several first mates on one computer", () => {
       window: true,
       user: { name: "sam", uid: 501 },
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("miko-crew-shell-"), "joined");
     new JoinedHome(joinedDir).join(held, Date.now());
     const workDir = keptCopy();
     const work = new JoinedHome(workDir);
@@ -591,9 +591,9 @@ describe("several first mates on one computer", () => {
     await air.shell.show(OWN_FIRST_MATE);
     const [device] = pro.pairing.list();
     const deviceId = device?.id ?? "";
-    expect(pro.askWindow("reminders", deviceId, "inf:keyboard:reminders")).toBe(true);
+    expect(pro.askWindow("reminders", deviceId, "miko:keyboard:reminders")).toBe(true);
     expect(
-      pro.askWindow("off", deviceId, "inf:devices:local-tailscale:set", [{ enabled: false }]),
+      pro.askWindow("off", deviceId, "miko:devices:local-tailscale:set", [{ enabled: false }]),
     ).toBe(true);
     await air.until(() => pro.windowAnswers.length > 0);
     expect(air.own.tailscale.setEnabled).toHaveBeenCalledWith(false);
@@ -615,8 +615,8 @@ describe("several first mates on one computer", () => {
     await air.shell.join(await pro.link("mac"));
     await air.until(() => air.view().contact === "in-reach");
     // Its cards read at the start are old news until that read was answered.
-    await air.until(() => pro.asked.includes("inf:cards:list"));
-    await air.shell.dispatch("inf:app:healthcheck", []);
+    await air.until(() => pro.asked.includes("miko:cards:list"));
+    await air.shell.dispatch("miko:app:healthcheck", []);
     const proId = air.shell.firstMatesView().shown;
     await air.shell.show(OWN_FIRST_MATE);
     // The window is in front, showing this computer's own first mate.
@@ -635,7 +635,7 @@ describe("several first mates on one computer", () => {
     expect(
       air.pushes.filter(
         ({ channel, payload }) =>
-          channel === "inf:cards" &&
+          channel === "miko:cards" &&
           Array.isArray(payload) &&
           payload.some((card: Card) => card.id === "report"),
       ),
@@ -645,9 +645,9 @@ describe("several first mates on one computer", () => {
     pro.stage.notifications = false;
     pro.show([...pro.stage.cards, shown("quiet", { title: "Not now" })]);
     await air.until(
-      () => pro.asked.filter((asked) => asked === "inf:settings:notifications:get").length >= 2,
+      () => pro.asked.filter((asked) => asked === "miko:settings:notifications:get").length >= 2,
     );
-    await air.shell.dispatch("inf:app:healthcheck", []);
+    await air.shell.dispatch("miko:app:healthcheck", []);
     expect(air.notified).toHaveLength(1);
 
     // A click shows that first mate, and the windows start over to take its card.
@@ -707,9 +707,9 @@ describe("several first mates on one computer", () => {
       window: true,
       user: sam,
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("miko-crew-shell-"), "joined");
     new JoinedHome(joinedDir).join(held, Date.now());
-    const dataDir = join(scratchDir("infinitary-shell-work-"), "work");
+    const dataDir = join(scratchDir("miko-crew-shell-work-"), "work");
     const works = await claimLink(await pro.link("mac"), {
       kind: "mac",
       name: "MacBook Air",
@@ -721,8 +721,8 @@ describe("several first mates on one computer", () => {
     await air.until(() => air.view().contact === "in-reach");
     // Its cards read at the start are old news; a card is news only once that read was answered,
     // which a dispatch asked after it on the same connection waits for.
-    await air.until(() => pro.asked.includes("inf:cards:list"));
-    await air.shell.dispatch("inf:app:healthcheck", []);
+    await air.until(() => pro.asked.includes("miko:cards:list"));
+    await air.shell.dispatch("miko:app:healthcheck", []);
     // MacBook Pro's first mate answers with a card while the window is not focused: it posts.
     pro.show([shown("plan", { title: "Plan ready" })]);
     await air.until(() => air.notified.length === 1);
@@ -734,19 +734,19 @@ describe("several first mates on one computer", () => {
 
     // One look: a change made while Studio is shown is the look MacBook Pro's first mate shows with.
     const layout = { ...DEFAULT_LAYOUT, collapsedPanels: { tasks: true } };
-    await air.shell.dispatch("inf:settings:layout:set", [layout]);
+    await air.shell.dispatch("miko:settings:layout:set", [layout]);
     // Only the shown first mate hears the window is in front.
     air.shell.windowFront(true);
-    await air.until(() => studio.lastSaid("inf:window:front") === true);
-    expect(pro.lastSaid("inf:window:front") ?? false).toBe(false);
+    await air.until(() => studio.lastSaid("miko:window:front") === true);
+    expect(pro.lastSaid("miko:window:front") ?? false).toBe(false);
 
     // The card MacBook Pro posted while it was shown: its click, after the switch, shows it.
     const posted = air.notified[0] as { opening?: () => Promise<boolean> };
     await expect(posted.opening?.()).resolves.toBe(true);
     expect(air.shell.firstMatesView().shown).toBe(PRIMARY);
-    await air.until(() => pro.lastSaid("inf:window:front") === true);
-    expect(studio.lastSaid("inf:window:front")).toBe(false);
-    expect(await air.shell.dispatch("inf:settings:layout:get", [])).toEqual(layout);
+    await air.until(() => pro.lastSaid("miko:window:front") === true);
+    expect(studio.lastSaid("miko:window:front")).toBe(false);
+    expect(await air.shell.dispatch("miko:settings:layout:get", [])).toEqual(layout);
 
     // Shown Studio again, MacBook Pro takes off the entry the window held: its link carries on
     // as the entry its work keeps, in the background, with no start-over and Studio still shown.
@@ -763,6 +763,6 @@ describe("several first mates on one computer", () => {
     expect(air.shell.firstMatesView().shown).toBe(studioId);
     expect(air.restartWindows.mock.calls.length).toBe(restarts);
     expect(air.joined.left()).toBeNull();
-    expect(await air.shell.dispatch("inf:settings:layout:get", [])).toEqual(layout);
+    expect(await air.shell.dispatch("miko:settings:layout:get", [])).toEqual(layout);
   });
 });

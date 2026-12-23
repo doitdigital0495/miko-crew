@@ -27,7 +27,7 @@ export const panelFilesSchema = z
     /**
      * The first mate's own version of the app: the files were built for the
      * panel library of that version, which a window on it serves from its own
-     * build and any other view asks the first mate for (`inf:plugins:library`).
+     * build and any other view asks the first mate for (`miko:plugins:library`).
      */
     builtFor: z.string().min(1).max(64),
     /** Every built file, by its forward-slashed path under the panel's version, base64. */

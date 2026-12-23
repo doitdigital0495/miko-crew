@@ -54,7 +54,7 @@ function run(root: string, args: string[], input: string, env: Record<string, st
 }
 
 it("hands the worker the link as a file and deletes it after the join", () => {
-  const root = scratchDir("inf-wsl-over-ssh-");
+  const root = scratchDir("miko-wsl-over-ssh-");
   const joined = run(root, ["join"], `${LINK}\n`);
   expect(joined.status, joined.stderr).toBe(0);
   const commands = readFileSync(join(root, "commands.log"), "utf8");
@@ -69,7 +69,7 @@ it("hands the worker the link as a file and deletes it after the join", () => {
 });
 
 it("joins nothing without a link", () => {
-  const root = scratchDir("inf-wsl-over-ssh-");
+  const root = scratchDir("miko-wsl-over-ssh-");
   const joined = run(root, ["join"], "");
   expect(joined.status).toBe(1);
   expect(joined.stderr).toContain("No link on standard input.");
@@ -77,7 +77,7 @@ it("joins nothing without a link", () => {
 });
 
 it("exits 3 once the computer's look says the home removed it", () => {
-  const root = scratchDir("inf-wsl-over-ssh-");
+  const root = scratchDir("miko-wsl-over-ssh-");
   const running = run(root, ["sample"], "", {
     SAMPLE_WORDS: "2026-01-01T00:00:00Z · service active · runs package",
   });

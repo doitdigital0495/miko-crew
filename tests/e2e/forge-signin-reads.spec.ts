@@ -179,9 +179,9 @@ async function writeAskJourney(title: string, evidenceName: string): Promise<str
   await send(page, `${SPAWN_PROMPT_MARKER} ${title}`);
   const card = shownCard(page, WRITE_ASK_CARD_TITLE);
   await expect(card).toBeVisible({ timeout: 45_000 });
-  const strip = cardBody(page, WRITE_ASK_CARD_TITLE).locator('[data-inf-call="write"]');
-  await expect(strip.locator("[data-inf-call-line]")).toHaveText(request);
-  await expect(strip.locator("[data-inf-call-body]")).toHaveText(
+  const strip = cardBody(page, WRITE_ASK_CARD_TITLE).locator('[data-miko-call="write"]');
+  await expect(strip.locator("[data-miko-call-line]")).toHaveText(request);
+  await expect(strip.locator("[data-miko-call-body]")).toHaveText(
     JSON.stringify(JSON.parse(call.body ?? "{}"), null, 2),
   );
   expect(sent()).toEqual([]);
@@ -296,7 +296,7 @@ for (const runtime of READER_RUNTIMES) {
     const cardTitle = cardReaderWritesTitle({ place: "GitHub" });
     const card = shownCard(page, cardTitle);
     await expect(card).toBeVisible({ timeout: 45_000 });
-    const rows = cardBody(page, cardTitle).locator("[data-inf-ask-row]");
+    const rows = cardBody(page, cardTitle).locator("[data-miko-ask-row]");
     await expect(rows).toHaveCount(2, { timeout: 45_000 });
     await expect(rows.nth(0)).toContainText(issue as string);
     await expect(rows.nth(1)).toContainText(dispatch as string);

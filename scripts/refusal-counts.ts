@@ -1,5 +1,5 @@
 /**
- * Counts refused Infinitary app-tool calls in crewmate sessions for the weekly
+ * Counts refused Miko Crew app-tool calls in crewmate sessions for the weekly
  * reach audit (`docs/agents-reach.md`, "The weekly audit", step 4).
  *
  * Reads session JSONL files in both the Claude (`tool_use` / `tool_result`) and
@@ -21,7 +21,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defaultUserDataDir } from "./dispatch-corpus/userData.ts";
 
-const APP_TOOL_PREFIX = "mcp__infinitary__";
+const APP_TOOL_PREFIX = "mcp__mikocrew__";
 const RETRY_LOOKAHEAD = 40;
 const DEFAULT_DAYS = 7;
 const DEFAULT_TOP = 10;
@@ -663,7 +663,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         "  --all               Scan all timestamps with no cutoff",
         "  --top <n>           Number of costliest refusals to list (default: 10)",
         "  --dir <path>        Session root directory to scan (repeatable)",
-        "  --user-data <path>  Infinitary userData directory (scans crewmates/ and work/tasks/)",
+        "  --user-data <path>  Miko Crew userData directory (scans crewmates/ and work/tasks/)",
         "  --json              Print the report as JSON",
       ].join("\n"),
     );

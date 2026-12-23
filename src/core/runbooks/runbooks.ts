@@ -403,7 +403,7 @@ export class Runbooks {
   view(id: string, temporaryRoot: string): string {
     const source = this.bundled.find((entry) => entry.manifest.id === id);
     if (!source) throw new Error("Choose a built-in runbook to view.");
-    const parent = mkdtempSync(join(temporaryRoot, "infinitary-runbook-"));
+    const parent = mkdtempSync(join(temporaryRoot, "miko-crew-runbook-"));
     chmodSync(parent, 0o700);
     const dir = join(parent, source.manifest.id);
     const copy = (from: string, to: string) => {

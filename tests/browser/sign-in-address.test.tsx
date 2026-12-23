@@ -37,7 +37,7 @@ test("auth_url step copies the sign-in address and reports opener failure", asyn
   });
 
   const bridge = fakeBridge({
-    "inf:app:open-external": () => {
+    "miko:app:open-external": () => {
       throw new Error("xdg-open failed with exit code 3");
     },
   });
@@ -119,7 +119,7 @@ test("device-code step shows its address to copy and reports opener failure", as
   // Main's Linux opener rejects when xdg-open exits non-zero, as xdg-utils
   // 1.1.3 does under WSL with no Linux browser.
   const bridge = fakeBridge({
-    "inf:app:open-external": () => {
+    "miko:app:open-external": () => {
       throw new Error("Could not open a browser for this link.");
     },
   });
@@ -170,10 +170,10 @@ test("device-code step shows its address to copy and reports opener failure", as
     expect(copied).toEqual([DEVICE_PAGE, "WDJB-MJHT"]);
 
     // A later press the opener takes clears the alert.
-    bridge.answer("inf:app:open-external", { ok: true });
+    bridge.answer("miko:app:open-external", { ok: true });
     await userEvent.click(button(step, "Copy code and open GitHub"));
     await expect.poll(() => step.querySelector("[data-sign-in-open-failed]")).toBeNull();
-    expect(bridge.requests("inf:app:open-external")).toEqual([[DEVICE_PAGE], [DEVICE_PAGE]]);
+    expect(bridge.requests("miko:app:open-external")).toEqual([[DEVICE_PAGE], [DEVICE_PAGE]]);
   } finally {
     root.unmount();
     mount.remove();

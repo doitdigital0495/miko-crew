@@ -21,8 +21,8 @@ import { cutText } from "@shared/textCut";
 
 /**
  * A connection file is Pi's own models.json (pi.dev/schemas/models.schema.json),
- * read with Infinitary's stricter rules: each `providers` entry with a base
- * address and one of the three protocols is one connection. Infinitary's own
+ * read with Miko Crew's stricter rules: each `providers` entry with a base
+ * address and one of the three protocols is one connection. Miko Crew's own
  * settings sit in an `infinitary` object, so a later Pi key never collides
  * with them. Nothing in the file can send a key: each computer keeps its own.
  */
@@ -41,7 +41,7 @@ const REASONING_COMPAT: Record<string, "boolean" | "string"> = {
   forceAdaptiveThinking: "boolean",
   allowEmptySignature: "boolean",
 };
-/** The Pi model settings Infinitary reads; the rest are said to go unused. */
+/** The Pi model settings Miko Crew reads; the rest are said to go unused. */
 const MODEL_KEYS = new Set([
   "id",
   "name",
@@ -86,7 +86,7 @@ function stripJsonComments(text: string): string {
  * A header value as Pi reads it (its resolve-config-value template): a
  * leading `!` runs a command, `$NAME` or `${NAME}` anywhere fills in an
  * environment variable, and `$$` or `$!` stand for a plain `$` or `!`.
- * Infinitary runs and reads neither, so a value holding one is undefined;
+ * Miko Crew runs and reads neither, so a value holding one is undefined;
  * any other value comes back unescaped, as Pi would send it.
  */
 function literalHeaderValue(value: string): string | undefined {

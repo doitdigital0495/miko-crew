@@ -33,7 +33,7 @@ describe("several first mates beside a command's first mate", () => {
     const air = shell();
     // A first mate here that was used, so the join keeps it.
     air.own.dispatch.mockImplementation(async (channel) =>
-      channel === "inf:app:first-run"
+      channel === "miko:app:first-run"
         ? { gateOpen: true, firstTurnAt: Date.UTC(2026, 10, 2), untouched: false }
         : { ownCore: channel },
     );
@@ -62,7 +62,7 @@ describe("several first mates beside a command's first mate", () => {
     const reachOf = (id: string) => at.shell.firstMatesView().rows.find((r) => r.id === id)?.reach;
     await vi.waitFor(() => expect(reachOf(proId)).toBe("answers"), WAIT);
     // Its link tells MacBook Pro this window is not in front, as every link in the background does.
-    expect(pro.lastSaid("inf:window:front")).toBe(false);
+    expect(pro.lastSaid("miko:window:front")).toBe(false);
 
     await expect(at.shell.showFirstMate(proId)).resolves.toEqual({ shown: true });
     expect(at.shell.firstMatesView()).toMatchObject({ shown: proId });
@@ -70,7 +70,7 @@ describe("several first mates beside a command's first mate", () => {
       () => expect(at.shell.thisMac()).toMatchObject({ role: "view", contact: "in-reach" }),
       WAIT,
     );
-    expect(await at.shell.dispatch("inf:app:healthcheck", [])).toMatchObject({
+    expect(await at.shell.dispatch("miko:app:healthcheck", [])).toMatchObject({
       platform: "other-os",
     });
     expect(at.shell.controlsAnother()).toBe(true);
@@ -78,15 +78,15 @@ describe("several first mates beside a command's first mate", () => {
     // The command's first mate keeps running, and its pushes about its work stay out of the window.
     expect(at.starter.stops).toBe(0);
     const ownDeck = [shown("own-card")];
-    command.run.core.events.emit("inf:cards", ownDeck);
+    command.run.core.events.emit("miko:cards", ownDeck);
     await new Promise((resolve) => setTimeout(resolve, 200));
     expect(at.pushes.filter(({ payload }) => payload === ownDeck)).toEqual([]);
     expect(at.shell.ownNotifications.focused()).toBe(false);
 
     await expect(at.shell.show(OWN_FIRST_MATE)).resolves.toBe(true);
     expect(at.shell.thisMac()).toMatchObject({ role: "home", byCommand: true });
-    expect(await at.shell.dispatch("inf:app:healthcheck", [])).toEqual({
-      run: "inf:app:healthcheck",
+    expect(await at.shell.dispatch("miko:app:healthcheck", [])).toEqual({
+      run: "miko:app:healthcheck",
     });
     await vi.waitFor(() => expect(reachOf(proId)).toBe("answers"), WAIT);
   }, 30_000);
@@ -108,8 +108,8 @@ describe("several first mates beside a command's first mate", () => {
       await policy.refresh();
       expect(at.shell.firstMatesView().shown).toBe(OWN_FIRST_MATE);
       expect(at.shell.thisMac()).toMatchObject({ role: "home", byCommand: true });
-      await expect(at.shell.dispatch("inf:app:healthcheck", [])).resolves.toEqual({
-        run: "inf:app:healthcheck",
+      await expect(at.shell.dispatch("miko:app:healthcheck", [])).resolves.toEqual({
+        run: "miko:app:healthcheck",
       });
       await expect(at.shell.showFirstMate(proId)).resolves.toEqual({
         shown: false,
@@ -194,8 +194,8 @@ describe("several first mates beside a command's first mate", () => {
               removed: false,
             }),
             invoke: (async (channel: string, args: unknown[]) => {
-              if (channel === "inf:window:front") proHeard = args[0] === true;
-              if (channel === "inf:cards:list") return [];
+              if (channel === "miko:window:front") proHeard = args[0] === true;
+              if (channel === "miko:cards:list") return [];
               return { ok: true };
             }) as never,
             leave: async () => true,
@@ -206,7 +206,7 @@ describe("several first mates beside a command's first mate", () => {
       const pro = at.shell.firstMates.add(grant, 1, "MacBook Pro");
       at.shell.firstMates.show(OWN_FIRST_MATE, 2);
       await at.start();
-      const commandSaid = () => command.asked("inf:window:front") as unknown[][];
+      const commandSaid = () => command.asked("miko:window:front") as unknown[][];
       let said = commandSaid().length;
       let inFront = false;
       let shownNow: string = OWN_FIRST_MATE;

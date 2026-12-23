@@ -28,7 +28,7 @@ type Waiting = {
  * window"): one ask goes to one computer's window as a live frame, and that
  * window's own answer, by the ask's id, resolves it. The first mate asks look,
  * layout, update and key reminder channels; the home's Devices also asks the
- * local built-in Tailscale channels (`inf:devices:local-tailscale:*`). The id
+ * local built-in Tailscale channels (`miko:devices:local-tailscale:*`). The id
  * goes to one connection alone, so only that connection can answer it. A
  * window that is not connected, or is from before, is never asked; one that
  * does not answer in time may or may not have made the change, and the caller
@@ -107,7 +107,7 @@ export class ViewWindows {
   }
 
   /**
-   * A window's answer (`inf:view:answer`): heard only from the window that
+   * A window's answer (`miko:view:answer`): heard only from the window that
    * was asked, as the captain at that computer, or as the window on this
    * one; any other answer changes nothing.
    */

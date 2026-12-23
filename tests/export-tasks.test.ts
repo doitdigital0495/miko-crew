@@ -22,7 +22,7 @@ const direct: MainDeps = { loadRecords: async () => ({ records }) };
 let roots: string[] = [];
 
 function userData(): string {
-  const dir = scratchDir("infinitary-export-tasks-");
+  const dir = scratchDir("miko-crew-export-tasks-");
   roots.push(dir);
   return dir;
 }

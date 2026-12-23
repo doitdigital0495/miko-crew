@@ -147,7 +147,7 @@ Câu trả lời dưới một thẻ được hiển thị khi thuyền phó c�
 - Gõ vào ô và nhấn một lựa chọn để gửi lời của bạn kèm lựa chọn đó.
 
 Câu trả lời được gửi tới người đã viết thẻ.
-Trên một thẻ do chính Infinitary đưa ra, câu trả lời được gửi tới thủy thủ đã yêu cầu thẻ đó, hoặc nếu không thì tới thuyền phó của bạn.
+Trên một thẻ do chính Miko Crew đưa ra, câu trả lời được gửi tới thủy thủ đã yêu cầu thẻ đó, hoặc nếu không thì tới thuyền phó của bạn.
 Câu trả lời đầu tiên mở một chuỗi trao đổi bên cạnh thẻ, và người viết trả lời tại đó.
 Ô trả lời và các nút của thẻ chuyển xuống cuối chuỗi trao đổi, với **TrÃ² chuyá»n** vẫn ở cuối, sau lựa chọn chính.
 Khi người viết thay đổi thẻ để trả lời, thẻ được sửa ngay tại chỗ, và chuỗi trao đổi ghi lại điều đó.
@@ -170,7 +170,7 @@ Lời bạn được giữ làm câu trả lời của thẻ, nên cùng câu h�
 
 Bạn cũng có thể chọn các từ trong thẻ và nhấn **Ghi chú** bên dưới chúng.
 **Sao chép** nằm bên cạnh và sao chép nguyên vẹn các từ đã chọn, như ⌘C (Ctrl+C trên Linux và Windows).
-Nhấp chuột phải vào các từ đã chọn trong cửa sổ chính của Infinitary sẽ mở một menu có **Sao chép**; trong ô nhập chữ, menu còn có **Cắt**, **Dán** và **Chọn tất cả**.
+Nhấp chuột phải vào các từ đã chọn trong cửa sổ chính của Miko Crew sẽ mở một menu có **Sao chép**; trong ô nhập chữ, menu còn có **Cắt**, **Dán** và **Chọn tất cả**.
 Trang web trên thẻ mục Trình duyệt của một tác vụ, ảnh đang mở và đồ thị kiến thức giữ menu chuột phải riêng của chúng.
 
 Bạn cũng có thể di chuyển con trỏ qua các từ của thẻ và chọn hoặc trả lời bằng bàn phím, giống như chế độ normal và visual của Vim.
@@ -322,7 +322,7 @@ Một bước làm trên trang web cũng có thể có **Làm trong trình duy�
 **Từ chối** cho biết bạn sẽ không làm việc đó: thẻ đóng lại, bước bị bỏ qua, và thuyền phó của bạn nhận được lời từ chối của bạn kèm mọi điều bạn đã gõ.
 
 Một bước cần quyền quản trị, chẳng hạn dựng lại hệ thống của một máy Mac, hiện nguyên vẹn lệnh chính xác của nó, kèm **Sao chép**.
-Trong cửa sổ Infinitary trên một máy tính mà bước đó nêu, **Chạy trong Terminal** mở lệnh trong terminal của chính bạn ở đó.
+Trong cửa sổ Miko Crew trên một máy tính mà bước đó nêu, **Chạy trong Terminal** mở lệnh trong terminal của chính bạn ở đó.
 Terminal hiện lại lệnh và chỉ chạy khi bạn nhấn Return; đóng cửa sổ thì không có gì chạy.
 Kết quả quay về luồng của thẻ cùng phần cuối đầu ra, và một bước hoàn tất khi lệnh thành công sẽ tự hoàn tất.
 Trong cửa sổ trên máy tính khác, hoặc trên điện thoại, thẻ cho biết nơi nhấn **Chạy trong Terminal**.

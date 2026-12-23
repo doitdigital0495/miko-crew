@@ -4,7 +4,7 @@ import type { CoreServices } from "../coreServices";
 type LocalYesHandlers = {
   [C in Extract<
     CoreInvokeChannel,
-    "inf:local-yes:get" | "inf:local-yes:answer" | "inf:local-yes:end"
+    "miko:local-yes:get" | "miko:local-yes:answer" | "miko:local-yes:end"
   >]: (...args: InvokeRequest<C>) => InvokeResponse<C>;
 };
 
@@ -17,12 +17,12 @@ type LocalYesHandlers = {
 export function localYesHandlers(services: Pick<CoreServices, "localYes">): LocalYesHandlers {
   const { localYes } = services;
   return {
-    "inf:local-yes:get": () => localYes.state(),
-    "inf:local-yes:answer": (ask, answer) => {
+    "miko:local-yes:get": () => localYes.state(),
+    "miko:local-yes:answer": (ask, answer) => {
       localYes.answer({ ask }, answer);
       return localYes.state();
     },
-    "inf:local-yes:end": (device) => {
+    "miko:local-yes:end": (device) => {
       localYes.end(device);
       return localYes.state();
     },

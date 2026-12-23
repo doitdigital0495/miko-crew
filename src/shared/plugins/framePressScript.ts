@@ -68,7 +68,7 @@ export const WEBKIT_HIGHLIGHT_DELAY_MS = 120;
  */
 export const FRAME_PRESS_SCRIPT = `  var press = { held: null, released: null, acted: false };
   var PRESS_OWN = "input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]), textarea, select, option, [contenteditable]:not([contenteditable=false]), video, audio, canvas, [draggable=true]";
-  var PRESS_CONTROL = "a[href], button, label, summary, input, [role=button], [data-inf-action], [data-inf-draft], [data-inf-log], [data-inf-demo-play], img, svg";
+  var PRESS_CONTROL = "a[href], button, label, summary, input, [role=button], [data-miko-action], [data-miko-draft], [data-miko-log], [data-miko-demo-play], img, svg";
   function takesOwnTouches(element) {
     for (var at = element; at && at.nodeType === 1; at = at.parentElement) {
       var action = getComputedStyle(at).touchAction;
@@ -82,7 +82,7 @@ export const FRAME_PRESS_SCRIPT = `  var press = { held: null, released: null, a
   }
   function pressClick(held, at) {
     var activation = navigator.userActivation;
-    if (activation && !activation.isActive && held.target.closest("[data-inf-picture]")) return;
+    if (activation && !activation.isActive && held.target.closest("[data-miko-picture]")) return;
     press.acted = true;
     held.target.dispatchEvent(new MouseEvent("click", {
       bubbles: true, cancelable: true, composed: true, view: window, detail: 1,

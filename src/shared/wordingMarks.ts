@@ -230,9 +230,9 @@ function sidesOf(figure: Node): { before: Side; after: Side } | undefined {
 
 /**
  * The old and new wording figure drawn (docs/card-authoring.md, "Old and new
- * wording"): the author writes a `figure[data-inf-wording]` holding the
- * wording in force in `blockquote[data-inf-before]` and the proposed wording
- * in `blockquote[data-inf-after]`, plain text, and every reader draws it
+ * wording"): the author writes a `figure[data-miko-wording]` holding the
+ * wording in force in `blockquote[data-miko-before]` and the proposed wording
+ * in `blockquote[data-miko-after]`, plain text, and every reader draws it
  * from `cardBodyMarkup`. Each quote keeps its own opening tag and gains its
  * label and marks inside a side the frame stylesheet sets beside the other.
  * A figure the app cannot draw - a quote missing, doubled, unclosed or
@@ -264,7 +264,7 @@ export function withWordings(html: string): string {
       edits.push({
         at: start,
         end,
-        put: `<div data-inf-wording-side="${key}"><p class="inf-quote-k">${escapeHtml(label)}</p>${open}${marked}</blockquote></div>`,
+        put: `<div data-miko-wording-side="${key}"><p class="miko-quote-k">${escapeHtml(label)}</p>${open}${marked}</blockquote></div>`,
       });
     };
     drawn("before", sides.before, m.cardWordingBefore(), marks.before);

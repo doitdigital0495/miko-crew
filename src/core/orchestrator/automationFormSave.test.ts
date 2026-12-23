@@ -35,7 +35,7 @@ function renameInSettings(at: string) {
   const { scheduler, created, form } = openInSettings(at);
   const request = saveOf({ ...form, name: "New" });
   if (typeof request === "string") throw new Error(request);
-  // The fields the inf:automation:save handler passes (src/core/dispatcher.ts).
+  // The fields the miko:automation:save handler passes (src/core/dispatcher.ts).
   const saved = scheduler.update(created.id, {
     name: request.name,
     spec: request.spec,

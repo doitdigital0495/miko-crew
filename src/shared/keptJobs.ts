@@ -77,7 +77,7 @@ export type KeptRemoveResult = z.infer<typeof keptRemoveResultSchema>;
  * in the job's kept folder. A remove that ran cleanly takes the folder with
  * it. The computer refuses a folder outside its own kept folder.
  */
-export const KEPT_JOB_ORDER = "inf:computer:kept-job";
+export const KEPT_JOB_ORDER = "miko:computer:kept-job";
 export const keptJobOrders = {
   [KEPT_JOB_ORDER]: {
     effect: "change",

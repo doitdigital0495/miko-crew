@@ -29,7 +29,7 @@ describe(script, () => {
   let registry: Awaited<ReturnType<typeof npmRegistryStandIn>> | undefined;
 
   beforeEach(() => {
-    folder = scratchDir("infinitary-installed-packages-");
+    folder = scratchDir("miko-crew-installed-packages-");
   });
 
   afterEach(async () => {

@@ -60,7 +60,7 @@ test("sites and their popups see Chrome from the first request without replaying
   browserName,
 }, info) => {
   void browserName;
-  const dir = scratchDir("infinitary-browser-user-agent-");
+  const dir = scratchDir("miko-crew-browser-user-agent-");
   const require = createRequire(import.meta.url);
   const { build } = createRequire(require.resolve("vite"))("esbuild") as {
     build: (options: unknown) => Promise<unknown>;

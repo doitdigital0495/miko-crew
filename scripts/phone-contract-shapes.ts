@@ -25,9 +25,9 @@ export function assertPhoneReaderShapes(contract: ReaderContract): void {
         throw new Error(`${name} must require ${field}: ${type} for the phone decoder`);
     }
   };
-  requireRows("inf:cards:list", contract.requests["inf:cards:list"]?.response, cards);
-  requireRows("inf:feed:recent", contract.requests["inf:feed:recent"]?.response, feed);
-  requireRows("inf:cards", contract.pushes["inf:cards"]?.payload, cards);
+  requireRows("miko:cards:list", contract.requests["miko:cards:list"]?.response, cards);
+  requireRows("miko:feed:recent", contract.requests["miko:feed:recent"]?.response, feed);
+  requireRows("miko:cards", contract.pushes["miko:cards"]?.payload, cards);
 
   // INF-64 piece 5: every required native field is guarded at the published boundary.
   const object = (schema: Schema | undefined): Schema | undefined =>
@@ -41,46 +41,46 @@ export function assertPhoneReaderShapes(contract: ReaderContract): void {
   };
   const task = { id: "string", key: "string", projectId: "string", kind: "string", title: "string", status: "string", createdAt: "number", blockedBy: "array" };
   for (const [name, schema] of [
-    ["inf:tasks:board", contract.requests["inf:tasks:board"]?.response],
-    ["inf:tasks", contract.pushes["inf:tasks"]?.payload],
+    ["miko:tasks:board", contract.requests["miko:tasks:board"]?.response],
+    ["miko:tasks", contract.pushes["miko:tasks"]?.payload],
   ] as const) {
     requireFields(name, schema, { seq: "number", tasks: "array", projects: "array" });
     requireRows(name, schema?.properties?.tasks, task);
     requireRows(`${name} projects`, schema?.properties?.projects, { id: "string", name: "string" });
   }
   // INF-1854: the phone folds a board delta onto the board it holds rather than re-reading the whole board.
-  const delta = contract.pushes["inf:tasks:delta"]?.payload;
-  requireFields("inf:tasks:delta", delta, { baseSeq: "number", seq: "number", upserts: "array", removed: "array", projects: "array", links: "object" });
-  requireRows("inf:tasks:delta upserts", delta?.properties?.upserts, task);
-  requireRows("inf:tasks:delta projects", delta?.properties?.projects, { id: "string", name: "string" });
+  const delta = contract.pushes["miko:tasks:delta"]?.payload;
+  requireFields("miko:tasks:delta", delta, { baseSeq: "number", seq: "number", upserts: "array", removed: "array", projects: "array", links: "object" });
+  requireRows("miko:tasks:delta upserts", delta?.properties?.upserts, task);
+  requireRows("miko:tasks:delta projects", delta?.properties?.projects, { id: "string", name: "string" });
   for (const side of ["added", "removed"]) {
-    requireRows(`inf:tasks:delta links ${side}`, delta?.properties?.links?.properties?.[side], { fromId: "string", toId: "string", type: "string" });
+    requireRows(`miko:tasks:delta links ${side}`, delta?.properties?.links?.properties?.[side], { fromId: "string", toId: "string", type: "string" });
   }
-  requireRows("inf:tasks:search", contract.requests["inf:tasks:search"]?.response, task);
-  const detail = contract.requests["inf:tasks:detail"]?.response;
-  requireFields("inf:tasks:detail", detail, task);
+  requireRows("miko:tasks:search", contract.requests["miko:tasks:search"]?.response, task);
+  const detail = contract.requests["miko:tasks:detail"]?.response;
+  requireFields("miko:tasks:detail", detail, task);
   requireRows("task events", detail?.properties?.events, { id: "number", at: "number", actor: "string", kind: "string", text: "string" });
   // INF-82: the character follows the first mate's real busy event, never task or socket traffic.
-  const event = contract.pushes["inf:event"]?.payload;
+  const event = contract.pushes["miko:event"]?.payload;
   const busy = (event?.anyOf ?? event?.oneOf)?.find((part) => part.properties?.type?.const === "firstmate_state");
   requireFields("firstmate_state", busy, { busy: "boolean" });
-  requireFields("inf:conversation:state", contract.requests["inf:conversation:state"]?.response, { busy: "boolean" });
-  const firstRun = object(contract.requests["inf:app:first-run"]?.response);
-  requireFields("inf:app:first-run", firstRun, { gateOpen: "boolean" });
+  requireFields("miko:conversation:state", contract.requests["miko:conversation:state"]?.response, { busy: "boolean" });
+  const firstRun = object(contract.requests["miko:app:first-run"]?.response);
+  requireFields("miko:app:first-run", firstRun, { gateOpen: "boolean" });
   const nullableNumber = (schema: Schema | undefined) =>
     schema?.anyOf?.some((part) => part.type === "number") && schema.anyOf.some((part) => part.type === "null");
   if (!firstRun?.required?.includes("firstTurnAt") || !nullableNumber(firstRun.properties?.firstTurnAt))
-    throw new Error("inf:app:first-run must require firstTurnAt: number | null for the phone decoder");
+    throw new Error("miko:app:first-run must require firstTurnAt: number | null for the phone decoder");
   if (firstRun.properties?.greetingState?.type !== "string")
-    throw new Error("inf:app:first-run must expose greetingState: string for the phone decoder");
-  requireRows("inf:computers:presence", contract.requests["inf:computers:presence"]?.response, { id: "string", name: "string" });
-  requireRows("inf:computers:presence push", contract.pushes["inf:computers:presence"]?.payload, { id: "string", name: "string" });
-  const last = object(contract.requests["inf:conversation:last-turn"]?.response);
+    throw new Error("miko:app:first-run must expose greetingState: string for the phone decoder");
+  requireRows("miko:computers:presence", contract.requests["miko:computers:presence"]?.response, { id: "string", name: "string" });
+  requireRows("miko:computers:presence push", contract.pushes["miko:computers:presence"]?.payload, { id: "string", name: "string" });
+  const last = object(contract.requests["miko:conversation:last-turn"]?.response);
   requireFields("last turn", last, { you: "string" });
   requireFields("last reply", last?.properties?.reply, { text: "string" });
   // INF-6366: the phone's strip and Conversation read the computer's paged conversation.
-  const page = contract.requests["inf:conversation:thread"]?.response;
-  requireFields("inf:conversation:thread", page, { rounds: "array", more: "boolean" });
+  const page = contract.requests["miko:conversation:thread"]?.response;
+  requireFields("miko:conversation:thread", page, { rounds: "array", more: "boolean" });
   const round = page?.properties?.rounds?.items;
   for (const variant of round?.anyOf ?? round?.oneOf ?? [round]) {
     requireFields("conversation round", variant, { id: "string", at: "number", kind: "string" });
@@ -89,7 +89,7 @@ export function assertPhoneReaderShapes(contract: ReaderContract): void {
   }
   // The answer is the whole transcript, or, to a read naming the revision it holds, that it still stands or the
   // lines from the first one that moved.
-  const crewAnswers = contract.requests["inf:tasks:crewmate"]?.response;
+  const crewAnswers = contract.requests["miko:tasks:crewmate"]?.response;
   const crew =
     crewAnswers?.anyOf?.find((part) => part.properties?.lines && !part.properties?.from) ?? object(crewAnswers);
   requireFields("crewmate", crew, { taskId: "string", earlier: "integer", lines: "array", revision: "string" });
@@ -108,11 +108,11 @@ export function assertPhoneReaderShapes(contract: ReaderContract): void {
     const line = answer?.properties?.lines?.items;
     for (const variant of line?.anyOf ?? line?.oneOf ?? [line]) requireFields("crew line", variant, { id: "string", kind: "string" });
   }
-  requireFields("live crewmate", contract.requests["inf:tasks:crewmate:live"]?.response, { text: "string" });
-  requireFields("crew result", contract.requests["inf:tasks:crewmate:result"]?.response, { text: "string", cut: "integer" });
+  requireFields("live crewmate", contract.requests["miko:tasks:crewmate:live"]?.response, { text: "string" });
+  requireFields("crew result", contract.requests["miko:tasks:crewmate:result"]?.response, { text: "string", cut: "integer" });
   // INF-1109: the phone's approval names each requested secret by its label, environment, reference and version.
-  const approvals = contract.requests["inf:secrets:approvals"]?.response;
-  requireFields("inf:secrets:approvals", approvals, { availability: "string", offered: "boolean", waiting: "array" });
+  const approvals = contract.requests["miko:secrets:approvals"]?.response;
+  requireFields("miko:secrets:approvals", approvals, { availability: "string", offered: "boolean", waiting: "array" });
   const use = { request: "string", digest: "string", expires: "number", reason: "string", recipient: "string", secrets: "array", facts: "array" };
   requireRows("waiting uses", approvals?.properties?.waiting, use);
   requireRows("requested secrets", approvals?.properties?.waiting?.items?.properties?.secrets, { ref: "string", label: "string", version: "number", environment: "string" });

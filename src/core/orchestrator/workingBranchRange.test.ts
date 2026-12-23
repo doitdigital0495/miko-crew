@@ -27,7 +27,7 @@ const git = (cwd: string, ...args: string[]) =>
 // out commits already on that branch.
 describe("a range against a working branch", () => {
   it("leaves a teammate's commit on the working branch out of the opened range", async () => {
-    const root = scratchDir("infinitary-working-branch-range-");
+    const root = scratchDir("miko-crew-working-branch-range-");
     const bare = join(root, "origin.git");
     const folder = join(root, "folder");
     execFileSync("git", ["init", "--bare", "--initial-branch=main", bare], { stdio: "pipe" });
@@ -79,7 +79,7 @@ describe("a range against a working branch", () => {
   });
 
   it("keeps a teammate's commit in the range when no working branch is set", async () => {
-    const root = scratchDir("infinitary-working-branch-range-empty-");
+    const root = scratchDir("miko-crew-working-branch-range-empty-");
     const bare = join(root, "origin.git");
     const folder = join(root, "folder");
     execFileSync("git", ["init", "--bare", "--initial-branch=main", bare], { stdio: "pipe" });
@@ -135,7 +135,7 @@ const OLDER = "Update README.md";
  * names `dev`. The task's change has a saved story to publish.
  */
 async function ontoDev() {
-  const root = scratchDir("infinitary-open-request-base-");
+  const root = scratchDir("miko-crew-open-request-base-");
   const bare = join(root, "origin.git");
   const seed = join(root, "seed");
   execFileSync("git", ["init", "--bare", "--initial-branch=main", bare], { stdio: "pipe" });

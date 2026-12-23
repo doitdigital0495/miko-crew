@@ -51,7 +51,7 @@ describe("a proposed folder", () => {
   };
 
   it("reads a relative path from the home folder", async () => {
-    const home = scratchDir("infinitary-setup-home-");
+    const home = scratchDir("miko-crew-setup-home-");
     const meter = join(home, "github", "octo", "meter");
     mkdirSync(meter, { recursive: true });
     const { setups, checked, cards } = proposer(home);
@@ -61,7 +61,7 @@ describe("a proposed folder", () => {
   });
 
   it("refuses a folder that is not there with the folders of a similar name and Choose folder", async () => {
-    const home = scratchDir("infinitary-setup-home-");
+    const home = scratchDir("miko-crew-setup-home-");
     const meter = join(home, "github", "octo", "meter");
     mkdirSync(meter, { recursive: true });
     const managedPath = join(home, "projects", "meter-web");
@@ -87,7 +87,7 @@ describe("a proposed folder", () => {
   });
 
   it("offers Choose folder alone when no folder has a similar name", async () => {
-    const home = scratchDir("infinitary-setup-home-");
+    const home = scratchDir("miko-crew-setup-home-");
     const { setups } = proposer(home);
     await expect(setups.propose({ kind: "adopt", path: "~/meter" })).rejects.toThrow(
       `No folder exists at ${join(home, "meter")}, and no folder with a similar name was found.`,
@@ -122,7 +122,7 @@ describe("the setup card for a folder a removed project left", () => {
       raiseCard: (card) => bodies.push(card.body),
       tell: () => undefined,
       broadcast: () => undefined,
-      home: scratchDir("infinitary-setup-home-"),
+      home: scratchDir("miko-crew-setup-home-"),
     });
     return { setups, bodies };
   };
@@ -130,7 +130,7 @@ describe("the setup card for a folder a removed project left", () => {
   it.each(["clone", "adopt"] as const)(
     "names the folder and links it where it is for a %s proposal",
     async (kind) => {
-      const folder = join(scratchDir("infinitary-fleet-"), "field-notes");
+      const folder = join(scratchDir("miko-crew-fleet-"), "field-notes");
       mkdirSync(folder);
       const { setups, bodies } = proposer(folder);
       await setups.propose(
@@ -139,8 +139,8 @@ describe("the setup card for a folder a removed project left", () => {
           : { kind, path: folder },
       );
       const body = bodies[0] ?? "";
-      expect(body).toContain(`<span class="inf-fact-v inf-mono">${folder}</span>`);
-      expect(body).toContain(`<span class="inf-fact-v inf-mono">${origin}</span>`);
+      expect(body).toContain(`<span class="miko-fact-v miko-mono">${folder}</span>`);
+      expect(body).toContain(`<span class="miko-fact-v miko-mono">${origin}</span>`);
       expect(body).toContain("Linked where it is");
       expect(body).not.toContain("Cloned into your projects folder");
       expect(body).toContain(
@@ -269,7 +269,7 @@ describe("batch project-setup proposals", () => {
     );
     expect(card.title).toBe("Add 2 projects?");
     expect(card.actions.map((a) => a.label)).toEqual(["Add projects", "Not now"]);
-    expect(card.body).toContain("data-inf-card-words");
+    expect(card.body).toContain("data-miko-card-words");
     expect(card.body).toContain("projectsMoveNotNow");
     expect(card.body).toContain("projectsSetupBatchSuggested");
     expect(card.body).toContain(`name="include" value="${alphaToken}" checked`);
@@ -337,7 +337,7 @@ describe("batch project-setup proposals", () => {
     const configured: { id: string; patch: Record<string, unknown> }[] = [];
     const addedNames: string[] = [];
     setups.bindDispatch((async (channel: string, args: unknown[]) => {
-      if (channel === "inf:repos:setup") {
+      if (channel === "miko:repos:setup") {
         const spec = args[0] as Extract<RepoSetupSpec, { kind: "init" }>;
         addedNames.push(spec.name);
         return {
@@ -345,7 +345,7 @@ describe("batch project-setup proposals", () => {
           repo: repoView(`r-${spec.name}`, spec.name, `/tmp/${spec.name}`, null),
         };
       }
-      if (channel === "inf:repos:configure") {
+      if (channel === "miko:repos:configure") {
         const [id, patch] = args as [string, Record<string, unknown>];
         configured.push({ id, patch });
         return { ...repoView(id, id.slice(2), `/tmp/${id}`, null), ...patch };
@@ -448,7 +448,7 @@ describe("batch project-setup proposals", () => {
     if (addArg?.kind !== "host") throw new Error("expected host effect");
 
     setups.bindDispatch((async (channel: string, args: unknown[]) => {
-      if (channel === "inf:repos:setup") {
+      if (channel === "miko:repos:setup") {
         const spec = args[0] as RepoSetupSpec;
         if (spec.kind === "clone") {
           const refusal = signInRefusal({ host: "github.com", name: "GitHub" });
@@ -541,7 +541,7 @@ describe("batch project-setup proposals", () => {
         const setupOrder: string[] = [];
         const configuredByIdx = new Map<number, Record<string, unknown>>();
         setups.bindDispatch((async (channel: string, args: unknown[]) => {
-          if (channel === "inf:repos:setup") {
+          if (channel === "miko:repos:setup") {
             const spec = args[0] as Extract<RepoSetupSpec, { kind: "init" }>;
             setupOrder.push(spec.name);
             const idx = Number(spec.name.slice(1));
@@ -550,7 +550,7 @@ describe("batch project-setup proposals", () => {
             const repo = repoView(`r-${idx}`, spec.name, `/tmp/${spec.name}`, null);
             return { created: st !== "already", repo };
           }
-          if (channel === "inf:repos:configure") {
+          if (channel === "miko:repos:configure") {
             const [id, patch] = args as [string, Record<string, unknown>];
             const idx = Number(id.slice(2));
             configuredByIdx.set(idx, patch);
@@ -726,7 +726,7 @@ describe("batch project-setup proposals", () => {
       let setupCalls = 0;
       let configuredPatch: Record<string, unknown> | undefined;
       setups.bindDispatch((async (channel: string, args: unknown[]) => {
-        if (channel === "inf:repos:setup") {
+        if (channel === "miko:repos:setup") {
           setupCalls++;
           if (setupCalls === 1) {
             const refusal = signInRefusal({ host: "github.com", name: "GitHub" });
@@ -737,7 +737,7 @@ describe("batch project-setup proposals", () => {
             repo: repoView("r-alori", "alori", "/tmp/alori", "https://github.com/octo/alori.git"),
           };
         }
-        if (channel === "inf:repos:configure") {
+        if (channel === "miko:repos:configure") {
           configuredPatch = args[1] as Record<string, unknown>;
           return {
             ...repoView("r-alori", "alori", "/tmp/alori", "https://github.com/octo/alori.git"),
@@ -807,7 +807,7 @@ describe("batch project-setup proposals", () => {
 
       let setupCalls = 0;
       setups.bindDispatch((async (channel: string) => {
-        if (channel === "inf:repos:setup") {
+        if (channel === "miko:repos:setup") {
           setupCalls++;
           const refusal = signInRefusal({ host: "github.com", name: "GitHub" });
           throw new SignInRequiredError(refusal.text, refusal);
@@ -827,7 +827,7 @@ describe("batch project-setup proposals", () => {
     });
 
     it("clears a waiting clone landing when a second add on the same offer chooses the link landing", async () => {
-      const folder = scratchDir("inf-setup-link-");
+      const folder = scratchDir("miko-setup-link-");
       const { setups, cards, wakes } = makeHarness(async () => ({
         name: "alori",
         origin: "https://github.com/octo/alori.git",
@@ -845,7 +845,7 @@ describe("batch project-setup proposals", () => {
 
       const setupKinds: string[] = [];
       setups.bindDispatch((async (channel: string, args: unknown[]) => {
-        if (channel === "inf:repos:setup") {
+        if (channel === "miko:repos:setup") {
           const spec = args[0] as RepoSetupSpec;
           setupKinds.push(spec.kind);
           if (spec.kind === "clone") {
@@ -897,7 +897,7 @@ describe("batch project-setup proposals", () => {
 
       const setupSpecs: string[] = [];
       setups.bindDispatch((async (channel: string, args: unknown[]) => {
-        if (channel === "inf:repos:setup") {
+        if (channel === "miko:repos:setup") {
           const spec = args[0] as RepoSetupSpec;
           setupSpecs.push(spec.kind);
           if (spec.kind === "clone") {
@@ -952,7 +952,7 @@ describe("batch project-setup proposals", () => {
       let signedIn = false;
       const setupNames: string[] = [];
       setups.bindDispatch((async (channel: string, args: unknown[]) => {
-        if (channel === "inf:repos:setup") {
+        if (channel === "miko:repos:setup") {
           const spec = args[0] as RepoSetupSpec;
           const name = spec.kind === "clone" ? (spec.name ?? "cloned") : "local";
           setupNames.push(name);
@@ -1064,7 +1064,7 @@ describe("batch project-setup proposals", () => {
                   let phase: "first" | "second-add" | "resume" = "first";
                   let lastPatch: Record<string, unknown> | undefined;
                   setups.bindDispatch((async (channel: string, args: unknown[]) => {
-                    if (channel === "inf:repos:setup") {
+                    if (channel === "miko:repos:setup") {
                       const spec = args[0] as RepoSetupSpec;
                       if (spec.kind === "init") {
                         return {
@@ -1105,7 +1105,7 @@ describe("batch project-setup proposals", () => {
                         ),
                       };
                     }
-                    if (channel === "inf:repos:configure") {
+                    if (channel === "miko:repos:configure") {
                       lastPatch = args[1] as Record<string, unknown>;
                       return {
                         ...repoView(

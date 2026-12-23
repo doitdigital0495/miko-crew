@@ -62,7 +62,7 @@ export function viewTailscale(
 }
 
 /**
- * The arguments of `inf:work:tailscale` and `inf:view:tailscale`: a home that
+ * The arguments of `miko:work:tailscale` and `miko:view:tailscale`: a home that
  * lists `computer-private-network` hears the private network too, and an
  * older one, which reads the argument list strictly, the status alone.
  */

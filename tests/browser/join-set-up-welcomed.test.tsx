@@ -23,7 +23,7 @@ test("once the command the window started welcomes it, both joins are offered be
   // fires early, so an ask the five-second timer makes comes at least that long after the first.
   const asks: { at: number; welcomed: boolean }[] = [];
   let welcomed = false;
-  bridge.answer("inf:devices:follow-added", () => {
+  bridge.answer("miko:devices:follow-added", () => {
     asks.push({ at: performance.now(), welcomed });
     return {
       followed: false,

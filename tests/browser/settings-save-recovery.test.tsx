@@ -88,21 +88,21 @@ async function closeSettings() {
 
 /** The panels switch and Diagnostics, as the core keeps them. */
 function answerGeneral(bridge: FakeBridge, home: Answers, refuse: Refusals) {
-  const preferences = home["inf:shell:preferences"];
-  const sharingRead = home["inf:settings:sharing:get"];
+  const preferences = home["miko:shell:preferences"];
+  const sharingRead = home["miko:settings:sharing:get"];
   if (!preferences || typeof preferences === "function") throw new Error("No preferences");
   if (!sharingRead || typeof sharingRead === "function") throw new Error("No sharing");
   let saved = preferences;
   let sharing = sharingRead;
-  bridge.answer("inf:shell:preferences", () => saved);
-  bridge.answer("inf:settings:panels:set", async (enabled) => {
-    await refuse.check("inf:settings:panels:set");
+  bridge.answer("miko:shell:preferences", () => saved);
+  bridge.answer("miko:settings:panels:set", async (enabled) => {
+    await refuse.check("miko:settings:panels:set");
     saved = { ...saved, panels: { enabled, offReason: enabled ? null : "captain" } };
     return saved.panels;
   });
-  bridge.answer("inf:settings:sharing:get", () => sharing);
-  bridge.answer("inf:settings:sharing:set", async (channel, enabled) => {
-    await refuse.check("inf:settings:sharing:set");
+  bridge.answer("miko:settings:sharing:get", () => sharing);
+  bridge.answer("miko:settings:sharing:set", async (channel, enabled) => {
+    await refuse.check("miko:settings:sharing:set");
     sharing =
       channel === "diagnostics"
         ? { ...sharing, diagnostics: { ...sharing.diagnostics, enabled } }
@@ -154,12 +154,12 @@ function answerIntelligence(bridge: FakeBridge, refuse: Refusals) {
     ],
   };
   const pool: PiModelRefView[] = Object.keys(starters).map((id) => ({ provider: CODEX, id }));
-  bridge.answer("inf:accounts:list", () => accounts);
-  bridge.answer("inf:quota:snapshot", snapshot);
+  bridge.answer("miko:accounts:list", () => accounts);
+  bridge.answer("miko:quota:snapshot", snapshot);
   // Opening Subscriptions asks the home for any allowance read only on a press; it has none new.
-  bridge.answer("inf:quota:opened", snapshot);
-  bridge.answer("inf:models:available", pool);
-  bridge.answer("inf:models:slots", {
+  bridge.answer("miko:quota:opened", snapshot);
+  bridge.answer("miko:models:available", pool);
+  bridge.answer("miko:models:slots", {
     models: pool.map(({ provider, id }) => ({
       provider,
       providerLabel: providerLabel(provider),
@@ -171,9 +171,9 @@ function answerIntelligence(bridge: FakeBridge, refuse: Refusals) {
     usingDefaults: true,
   });
   let seat: PiModelRefView | null = null;
-  bridge.answer("inf:settings:firstmate-model:get", () => seat);
-  bridge.answer("inf:settings:firstmate-model:set", async (model) => {
-    await refuse.check("inf:settings:firstmate-model:set");
+  bridge.answer("miko:settings:firstmate-model:get", () => seat);
+  bridge.answer("miko:settings:firstmate-model:set", async (model) => {
+    await refuse.check("miko:settings:firstmate-model:set");
     seat = model;
     return seat;
   });
@@ -185,23 +185,23 @@ function answerIntelligence(bridge: FakeBridge, refuse: Refusals) {
     });
     return { ok: true as const };
   };
-  bridge.answer("inf:accounts:set-enabled", async (id, enabled) => {
-    await refuse.check("inf:accounts:set-enabled");
+  bridge.answer("miko:accounts:set-enabled", async (id, enabled) => {
+    await refuse.check("miko:accounts:set-enabled");
     return edit(id, (account) => ({ ...account, enabled }));
   });
-  bridge.answer("inf:accounts:rename", async (id, label) => {
-    await refuse.check("inf:accounts:rename");
+  bridge.answer("miko:accounts:rename", async (id, label) => {
+    await refuse.check("miko:accounts:rename");
     return edit(id, (account) => ({ ...account, label }));
   });
-  bridge.answer("inf:accounts:pin", async (providerId, id) => {
-    await refuse.check("inf:accounts:pin");
+  bridge.answer("miko:accounts:pin", async (providerId, id) => {
+    await refuse.check("miko:accounts:pin");
     accounts = accounts.map((account) =>
       account.providerId === providerId ? { ...account, pinned: account.id === id } : account,
     );
     return { ok: true };
   });
-  bridge.answer("inf:accounts:remove", async (id) => {
-    await refuse.check("inf:accounts:remove");
+  bridge.answer("miko:accounts:remove", async (id) => {
+    await refuse.check("miko:accounts:remove");
     return edit(id, () => null);
   });
 }
@@ -222,28 +222,28 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
   {
     await openSettings();
     await expect.poll(() => checked("your-panels")).toBe("true");
-    refuse.refuseNext("inf:settings:panels:set", REFUSAL, true);
+    refuse.refuseNext("miko:settings:panels:set", REFUSAL, true);
     await userEvent.click(switchOf("your-panels") as HTMLElement);
     await expect.poll(() => switchOf("your-panels")?.disabled).toBe(true);
     refuse.release();
     await expectRefusal(() => alertOf("your-panels"));
     expect(checked("your-panels")).toBe("true");
-    expect(bridge.requests("inf:settings:panels:set")).toEqual([[false]]);
+    expect(bridge.requests("miko:settings:panels:set")).toEqual([[false]]);
     await userEvent.click(switchOf("your-panels") as HTMLElement);
     await expect.poll(() => checked("your-panels")).toBe("false");
     await expect.poll(() => alertOf("your-panels")).toBeNull();
-    expect(bridge.requests("inf:settings:panels:set")).toEqual([[false], [false]]);
+    expect(bridge.requests("miko:settings:panels:set")).toEqual([[false], [false]]);
 
     const before = (await bridge.api.settings.getSharing()).diagnostics.enabled;
     await expect.poll(() => checked("diagnostics")).toBe(String(before));
-    refuse.refuseNext("inf:settings:sharing:set");
+    refuse.refuseNext("miko:settings:sharing:set");
     await userEvent.click(switchOf("diagnostics") as HTMLElement);
     await expectRefusal(() => alertOf("diagnostics"));
     expect(checked("diagnostics")).toBe(String(before));
     await userEvent.click(switchOf("diagnostics") as HTMLElement);
     await expect.poll(() => checked("diagnostics")).toBe(String(!before));
     await expect.poll(() => alertOf("diagnostics")).toBeNull();
-    expect(bridge.requests("inf:settings:sharing:set")).toEqual([
+    expect(bridge.requests("miko:settings:sharing:set")).toEqual([
       ["diagnostics", !before],
       ["diagnostics", !before],
     ]);
@@ -269,7 +269,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
     )?.value;
     if (!pick) throw new Error("The account offers no first mate model");
     expect(picker()?.value).toBe("");
-    refuse.refuseNext("inf:settings:firstmate-model:set", REFUSAL, true);
+    refuse.refuseNext("miko:settings:firstmate-model:set", REFUSAL, true);
     await userEvent.selectOptions(picker() as HTMLSelectElement, pick);
     await expect.poll(() => picker()?.disabled).toBe(true);
     refuse.release();
@@ -279,7 +279,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
     await expect.poll(() => picker()?.value).toBe(pick);
     await expect.poll(() => alertOf("firstmate-model")).toBeNull();
     const chosen = parseOfferingKey(pick);
-    expect(bridge.requests("inf:settings:firstmate-model:set")).toEqual([[chosen], [chosen]]);
+    expect(bridge.requests("miko:settings:firstmate-model:set")).toEqual([[chosen], [chosen]]);
 
     const accountRow = () =>
       document.querySelector<HTMLElement>(`[data-account-row="${ACCOUNT_ID}"]`);
@@ -300,7 +300,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
       changed: () => Promise<void>;
     }[] = [
       {
-        channel: "inf:accounts:set-enabled",
+        channel: "miko:accounts:set-enabled",
         act: () => choose(m.settingsMenuPaused(), "menuitemcheckbox"),
         unchanged: async () => {
           expect(accountRow()?.hasAttribute("data-paused")).toBe(false);
@@ -310,7 +310,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
         },
       },
       {
-        channel: "inf:accounts:rename",
+        channel: "miko:accounts:rename",
         act: async () => {
           await choose("Rename", "menuitem");
           const name = page
@@ -335,7 +335,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
         },
       },
       {
-        channel: "inf:accounts:pin",
+        channel: "miko:accounts:pin",
         act: () => choose(/^Prefer for crew work/, "menuitemcheckbox"),
         unchanged: async () => {
           expect(accountRow()?.querySelectorAll("[data-crew-preferred]")).toHaveLength(0);
@@ -347,7 +347,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
         },
       },
       {
-        channel: "inf:accounts:remove",
+        channel: "miko:accounts:remove",
         act: () => choose("Disconnect", "menuitem"),
         unchanged: async () => {
           await expect.element(accountRow() as HTMLElement).toBeVisible();

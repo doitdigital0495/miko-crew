@@ -43,7 +43,7 @@ async function openRecord(page: Page, key: string, id: string): Promise<void> {
 }
 
 test("a task held on another's finding carries on when that task reports it with its card still up", async () => {
-  const userDataDir = scratchDir("infinitary-finding-relay-");
+  const userDataDir = scratchDir("miko-crew-finding-relay-");
   const db = openDatabase(userDataDir);
   // TaskService performs boot recovery in its constructor, so construct it
   // only before launch. Reconstructing it in a poll writes over live turns.

@@ -80,7 +80,7 @@ function runCli(argv: string[]): { code: number; stderr: string } {
 
 let dir: string;
 beforeEach(() => {
-  dir = scratchDir("infinitary-g1-");
+  dir = scratchDir("miko-crew-g1-");
 });
 afterEach(() => {
   rmSync(dir, { recursive: true, force: true });

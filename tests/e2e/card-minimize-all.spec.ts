@@ -39,7 +39,7 @@ function putAside(page: Page): Promise<Record<string, boolean>> {
 
 test("⌥⇧⌘M puts every card aside in one press and brings them back on an empty stage", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-minimize-all-");
+  const userDataDir = scratchDir("miko-crew-minimize-all-");
   const db = openDatabase(userDataDir);
   try {
     const store = new CardStore(db);

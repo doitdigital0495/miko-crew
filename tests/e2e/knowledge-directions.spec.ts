@@ -61,7 +61,7 @@ const PERSONAL = {
 
 /** The captain requested a journey of both record types and how Firstmate receives them. */
 test("directions stay distinct from personal facts in the browser and in Firstmate's served context", async () => {
-  const userDataDir = scratchDir("infinitary-knowledge-directions-");
+  const userDataDir = scratchDir("miko-crew-knowledge-directions-");
   await seedKnowledge(userDataDir);
   const knowledge = new KnowledgeService({
     dir: join(userDataDir, "knowledge"),
@@ -258,7 +258,7 @@ test("directions stay distinct from personal facts in the browser and in Firstma
  * catalog as every setting: one Activity line, and its reason kept.
  */
 test("a direction the captain chose on a crewmate's card is saved without him typing it", async () => {
-  const userDataDir = scratchDir("infinitary-relayed-direction-");
+  const userDataDir = scratchDir("miko-crew-relayed-direction-");
   const seen: RelayedDirectionSeen = { results: [] };
   const app = await launchApp({
     userDataDir,
@@ -338,7 +338,7 @@ test("a direction the captain chose on a crewmate's card is saved without him ty
 
 /** The captain has eight current directions, five for this project; no archive is needed. */
 test("eight active directions survive carryover, stable restart, forget and purge without an old writer", async () => {
-  const userDataDir = scratchDir("infinitary-active-directions-");
+  const userDataDir = scratchDir("miko-crew-active-directions-");
   const seeded = await seedKnowledge(userDataDir);
   // Reconstitute the stopped pre-retirement schema. The reference family was
   // project-owned then; one captain-owned reference must remain unchanged.

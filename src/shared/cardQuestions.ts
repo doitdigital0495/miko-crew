@@ -59,7 +59,7 @@ export function openingOptions(select: ControlNode): {
 /**
  * One question by name: `offered` when it has an option to pick, `required`
  * when any control is, `marked` when an option carries
- * `data-inf-recommended`, `picked` when it arrives with an option chosen (a
+ * `data-miko-recommended`, `picked` when it arrives with an option chosen (a
  * radio or checkbox written `checked`, or a select opening on a value), and
  * `answered` when it sends an answer unpicked (`picked`, or a checkbox
  * group, which sends what is ticked). `at` is the offset of its first

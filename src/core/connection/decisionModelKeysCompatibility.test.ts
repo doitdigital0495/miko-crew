@@ -31,7 +31,7 @@ it("shows an older view a decision model's key as a kept sign-in, and a current 
   const view = await secrets.keys.view();
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:secrets:view") return view;
+      if (channel === "miko:secrets:view") return view;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -46,13 +46,13 @@ it("shows an older view a decision model's key as a kept sign-in, and a current 
   const entry = (ref: string | undefined, entries: { ref: string; consumer?: string }[]) =>
     entries.find((each) => each.ref === ref);
 
-  const read = await older.invoke("inf:secrets:view", []);
+  const read = await older.invoke("miko:secrets:view", []);
   expect(olderSecrets.safeParse(read).success).toBe(true);
   expect(entry(decision, read.entries)).toMatchObject({ label: "Jev key", kept: true });
   expect(entry(decision, read.entries)?.consumer).toBeUndefined();
   expect(entry(search, read.entries)?.consumer).toBe("web-search");
 
-  const now = secretsViewSchema.parse(await current.invoke("inf:secrets:view", []));
+  const now = secretsViewSchema.parse(await current.invoke("miko:secrets:view", []));
   expect(entry(decision, now.entries)?.consumer).toBe("decision-models");
   await older.close();
   await current.close();

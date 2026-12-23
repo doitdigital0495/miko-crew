@@ -13,8 +13,8 @@ const POINTED = {
 } as const;
 
 export const asked: HomeRead[] = [
-  ...[POINTED.front.card, POINTED.aside.card].map((id): HomeRead => ["inf:cards:thread", [id]]),
-  ...[POINTED.front.task, POINTED.aside.task].map((id): HomeRead => ["inf:tasks:detail", [id]]),
+  ...[POINTED.front.card, POINTED.aside.card].map((id): HomeRead => ["miko:cards:thread", [id]]),
+  ...[POINTED.front.task, POINTED.aside.task].map((id): HomeRead => ["miko:tasks:detail", [id]]),
 ];
 
 /**

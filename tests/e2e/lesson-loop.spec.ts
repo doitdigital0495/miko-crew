@@ -80,7 +80,7 @@ const choose = (page: Page, name: string) =>
  */
 test("a lesson plays in one card, keeps its records and welcomes the learner back", async () => {
   test.setTimeout(300_000);
-  const userDataDir = scratchDir("infinitary-lessons-");
+  const userDataDir = scratchDir("miko-crew-lessons-");
   const workspace = join(userDataDir, "fleet", "personal");
   const evidence = process.env.INFINITARY_LESSON_EVIDENCE;
   if (evidence) mkdirSync(evidence, { recursive: true });

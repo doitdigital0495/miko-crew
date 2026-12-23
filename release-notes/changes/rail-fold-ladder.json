@@ -4,7 +4,7 @@
       "id": "rail-fold-ladder",
       "kind": "feature",
       "title": "Crowded rails keep every panel within reach",
-      "body": "When the window is too short for every panel on a side, the panels nearest the middle fold to their headers, then gather in a More row. Expand a panel yourself to keep it open longer. Choosing one from More moves it closer to the end of its side, and it keeps that place after you reopen Infinitary.",
+      "body": "When the window is too short for every panel on a side, the panels nearest the middle fold to their headers, then gather in a More row. Expand a panel yourself to keep it open longer. Choosing one from More moves it closer to the end of its side, and it keeps that place after you reopen Miko Crew.",
       "area": "settings",
       "picture": {
         "dark": "rail-fold-ladder-dark.webp",

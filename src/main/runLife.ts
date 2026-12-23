@@ -251,7 +251,7 @@ export class RunLife {
       this.end = {
         reason: "signal",
         exitCode: 0,
-        lines: [`Infinitary stopped after ${signal}.`],
+        lines: [`Miko Crew stopped after ${signal}.`],
       };
       this.stop();
     });

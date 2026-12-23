@@ -27,7 +27,7 @@ const app: PhoneProcess = {
   pid: 7109,
   parent: launcher.pid,
   started: "Fri Oct 30 16:48:24 2026",
-  executable: `/Users/admin/Library/Developer/CoreSimulator/Devices/${simulator}/data/Containers/Bundle/Application/B7D618A6-F4D5-4EC0-91B6-6516C3C7A0AD/Infinitary.app/Infinitary`,
+  executable: `/Users/admin/Library/Developer/CoreSimulator/Devices/${simulator}/data/Containers/Bundle/Application/B7D618A6-F4D5-4EC0-91B6-6516C3C7A0AD/MikoCrew.app/MikoCrew`,
 };
 const owner = { simulator, launcher, manager };
 const web: PhoneProcess = {

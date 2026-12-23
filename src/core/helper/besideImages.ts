@@ -22,7 +22,7 @@ import type { ToolOutput } from "../session/tools";
  * what a picture spent is booked at the home.
  */
 
-/** The home's answer to `inf:work:image-choice`. */
+/** The home's answer to `miko:work:image-choice`. */
 export type HomeImageChoice = {
   choice: ImageGenerationChoice;
   model?: { provider: string; id: string };
@@ -41,7 +41,7 @@ export type BesideImagesHere = {
 };
 
 type AskHome = (
-  channel: "inf:work:image-choice" | "inf:work:image-usage",
+  channel: "miko:work:image-choice" | "miko:work:image-usage",
   args: Record<string, unknown>,
 ) => Promise<unknown>;
 
@@ -80,7 +80,7 @@ export function conversationImages(
     let model: HomeImageChoice["model"];
     const choice = async (): Promise<ImageGenerationChoice> => {
       try {
-        const answer = (await input.ask("inf:work:image-choice", {})) as HomeImageChoice;
+        const answer = (await input.ask("miko:work:image-choice", {})) as HomeImageChoice;
         model = answer.model;
         // A home without `grok-pictures` leaves the Grok switch out and never
         // showed its row, so Grok makes no picture under it.
@@ -116,7 +116,7 @@ export function conversationImages(
         model: () => model,
         onPlanRefused: (account) => refusals.mark(account),
         recordUsage: ({ taskId: _task, ...spent }: { taskId: string } & SpentPicture) => {
-          void input.ask("inf:work:image-usage", { ...spent }).catch((error: unknown) =>
+          void input.ask("miko:work:image-usage", { ...spent }).catch((error: unknown) =>
             // i18n-exempt: a line in this computer's own log, read in English like its others
             input.log(`a picture's usage could not be booked: ${messageOf(error)}`),
           );

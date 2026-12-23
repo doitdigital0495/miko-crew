@@ -123,7 +123,7 @@ export class PlacedOpens {
       );
     if (spec.runbookSkills?.length && !this.options.devices.takesCurrentWork(deviceId))
       throw new Error(
-        `Update Infinitary on ${this.reach.nameOf(deviceId)} before it can receive this task's runbook skills.`,
+        `Update Miko Crew on ${this.reach.nameOf(deviceId)} before it can receive this task's runbook skills.`,
       );
     const resume = crewmateResumeToken(spec.shape.record.resume);
     const supportsSpeed = takesSpeed(this.options.devices.version(deviceId)?.contract);
@@ -195,9 +195,9 @@ export class PlacedOpens {
         order: async <C extends WorkOrderChannel>(channel: C, args: unknown) => {
           // A reopen asks first and routes before it opens: words wait for
           // that open, and go back to their lane unspent if it did not open.
-          const words = channel === "inf:session:prompt" || channel === "inf:session:steer";
+          const words = channel === "miko:session:prompt" || channel === "miko:session:steer";
           if (words && (await placed.reopening) === false) throw new NotOpenThere(task);
-          if (channel === "inf:session:prompt") {
+          if (channel === "miko:session:prompt") {
             // A computer that would serve the working copy's skills anyway
             // takes no words: the task waits, open, for its update and carries
             // on by itself once it lists the change (docs/managed-policy.md).
@@ -228,7 +228,7 @@ export class PlacedOpens {
             // A reopen that began while the project was followed is waited for too.
             if ((await placed.reopening) === false) throw new NotOpenThere(task);
           }
-          if (channel === "inf:session:prompt") {
+          if (channel === "miko:session:prompt") {
             await readyPlacedPrompt({
               browser: this.options.browsers?.(),
               device: deviceId,
@@ -417,7 +417,7 @@ export class PlacedOpens {
         this.reach.listsChange(deviceId, FRESH_OPEN);
       const asked = freshBrowserless ? { ...spec, fresh: true as const } : spec;
       return await openWithBrowserPolicy(deviceId, task, asked, browser, () =>
-        this.options.devices.ask(deviceId, "inf:session:open", [
+        this.options.devices.ask(deviceId, "miko:session:open", [
           { orderId: `open:${task}:${randomUUID()}`, task, spec: asked },
         ]),
       );

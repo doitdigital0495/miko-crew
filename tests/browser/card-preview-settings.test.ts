@@ -43,7 +43,7 @@ const apply = ${
 };
 function stage() {
   document.getElementById("reading").textContent = tilt.value + "°";
-  inf.stage("look", { tiltDeg: Number(tilt.value), label: label.value }, apply);
+  miko.stage("look", { tiltDeg: Number(tilt.value), label: label.value }, apply);
 }
 tilt.oninput = stage;
 label.onchange = stage;

@@ -293,7 +293,7 @@ export class ComputerConnectionUpdates {
   /**
    * Match to this Mac's source (docs/devices.md, "Matching the home's
    * build"): a Mac that runs work and lists `source-builds` is asked to
-   * build this Mac's commit (`inf:source:build`). It gets the committed
+   * build this Mac's commit (`miko:source:build`). It gets the committed
    * tree from here with its own key, installs and builds it, and its
    * background starts the build on trial. Each step it is on is said in the
    * feed, as the count of a copy is; a step that failed changed nothing

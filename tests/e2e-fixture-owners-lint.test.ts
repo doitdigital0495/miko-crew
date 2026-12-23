@@ -6,7 +6,7 @@ import { lintFixtureOwners } from "./lint/e2eFixtureOwners";
 
 /** INF-2394 measure 4: the lint finds home preparation and saved-state seeds before their one-off migration. */
 function fixture(source: string, owner = "") {
-  const dir = scratchDir("infinitary-fixture-owner-lint-");
+  const dir = scratchDir("miko-crew-fixture-owner-lint-");
   const file = join(dir, "journey.spec.ts");
   writeFileSync(file, source);
   writeFileSync(join(dir, "owner.ts"), owner);
@@ -89,7 +89,7 @@ launchApp({ prepareHome(home) { seed(home); } });
       `export function seedAccounts(userDataDir: string) { writeFileSync(join(userDataDir, "accounts", "registry.json"), registry); }`,
     );
     expect(lintFixtureOwners([owner])).toHaveLength(2);
-    const nested = join(scratchDir("infinitary-owned-fixtures-"), "fixtures");
+    const nested = join(scratchDir("miko-crew-owned-fixtures-"), "fixtures");
     mkdirSync(nested);
     const declared = join(nested, "accounts.ts");
     writeFileSync(
@@ -103,7 +103,7 @@ launchApp({ prepareHome(home) { seed(home); } });
   // allowance-pending-on-connect journeys before they moved to seedQuotaFixture.
   it("refuses a quota snapshot written by hand in a scratch folder, not other scratch files", () => {
     const { file } = fixture(`
-const fixtureDir = scratchDir("infinitary-quota-fixture-");
+const fixtureDir = scratchDir("miko-crew-quota-fixture-");
 writeFileSync(join(fixtureDir, "snapshot.json"), JSON.stringify(buildQuotaFixture(Date.now())));
 const snapshot = join(fixtureDir, "snapshot.json");
 writeFileSync(snapshot, JSON.stringify({ generatedAt, providers: [] }));

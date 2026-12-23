@@ -44,7 +44,7 @@ import { UBUNTU_PACKAGE_BIN, ubuntuPackageRelease } from "./ubuntuPackage";
  * `work join`, the copy kept in that account's Applications folder runs its
  * own `start-at-boot`, which starts a first mate there with the record that
  * account already has, or a fresh one. Nothing there joins this computer's
- * first mate; the window joins the one there after (`inf:devices:join-at`).
+ * first mate; the window joins the one there after (`miko:devices:join-at`).
  *
  * A root sign-in on Linux makes an ordinary account named `infinitary` once
  * the person agreed, carrying the keys root's SSH lets in, and goes on as
@@ -121,7 +121,7 @@ export async function homeAt(
     if ("asks" in gated) return gated;
     if ("refusal" in gated) return stop(gated.refusal, reachOf(gated.reach));
     if (cancelled()) return stop("cancelled");
-    // 2. A sign-in with the person's own SSH, or the password once, which lets Infinitary's own key in.
+    // 2. A sign-in with the person's own SSH, or the password once, which lets Miko Crew's own key in.
     at = "sign-in";
     step.say("reaching", remoteLoginWords.reaching(address));
     const signedIn = await signIn(reach, address, options.password, step);
@@ -180,15 +180,15 @@ export async function homeAt(
       if (recheck) return stop(...recheck);
       look = again;
     }
-    // Infinitary open there already answers this computer with a link: connect to it instead.
+    // Miko Crew open there already answers this computer with a link: connect to it instead.
     const link = await reach.askLink(address);
     if ("refusal" in link) return stop(link.refusal, reachOf(link.reach));
     if ("link" in link || link.none === COMPUTER_LINK_NONE.tooOld)
       return { asks: "runs", address, name: computer };
-    // Only an account with no Infinitary open goes on: any other answer means one may run there.
+    // Only an account with no Miko Crew open goes on: any other answer means one may run there.
     if (link.none !== COMPUTER_LINK_NONE.notOpen) return stop(linkNoneStop(link.none));
     if (cancelled()) return stop("cancelled");
-    // 4. Infinitary: the Ubuntu package, or the copy for its system kept in its Applications folder.
+    // 4. Miko Crew: the Ubuntu package, or the copy for its system kept in its Applications folder.
     at = "send";
     step.say("setting-up", remoteLoginWords.settingUp(computer), {
       name: computer,

@@ -55,7 +55,7 @@ import { pressKey } from "./windowKeys";
  */
 
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-computer-project-");
+  const root = scratchDir("miko-crew-e2e-computer-project-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -74,7 +74,7 @@ test("another user on this Mac joins with a command made from Firstmate's card, 
   const runs: HelperRun[] = [];
   try {
     const { page } = app;
-    const dataDir = scratchDir("infinitary-e2e-builder-");
+    const dataDir = scratchDir("miko-crew-e2e-builder-");
     const run = () => {
       const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
       if (!started.ok) throw new Error(started.reason);
@@ -225,7 +225,7 @@ test("this Mac's address changes: a computer added by a command says how it come
   process.env.PI_OFFLINE = "1";
   let app: LaunchedApp = await launchApp({ withMockProvider: true });
   const runs: HelperRun[] = [];
-  const dataDir = scratchDir("infinitary-e2e-builder-");
+  const dataDir = scratchDir("miko-crew-e2e-builder-");
   const run = workRuns(runs, dataDir);
   const runCommand = async (command: string) =>
     joinHome({
@@ -303,7 +303,7 @@ test("a computer on another version of Firstmate: the app brings an older one to
   try {
     const { page } = app;
     const thisVersion = await app.app.evaluate(({ app: electron }) => electron.getVersion());
-    const dataDir = scratchDir("infinitary-e2e-older-");
+    const dataDir = scratchDir("miko-crew-e2e-older-");
     const run = (versions: { appVersion: string; protocolVersion?: string }) => {
       const started = startHelper({
         dataDir,

@@ -35,7 +35,7 @@ const replyNotice = (kind: ComposerNotice) =>
 
 test("a card reply takes a whole set of pictures, refuses one past the shared size with the shared notice, and takes multiple lines", async () => {
   const bridge = fakeBridge(subscribed(await seededHome({ title: TITLE, actions: ACTIONS })));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -76,6 +76,6 @@ test("a card reply takes a whole set of pictures, refuses one past the shared si
       message: "both lines show",
     })
     .toBe(true);
-  expect(bridge.requests("inf:cards:reply")).toEqual([]);
+  expect(bridge.requests("miko:cards:reply")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

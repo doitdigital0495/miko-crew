@@ -36,7 +36,7 @@ const server = createServer({ cert: readFileSync(certificate), key: readFileSync
       return;
     }
     const name = path.split("/").at(-1);
-    const version = /^Infinitary-(.+)-universal\.zip$/.exec(name ?? "")?.[1];
+    const version = /^Miko Crew-(.+)-universal\.zip$/.exec(name ?? "")?.[1];
     if (!version || path !== `/releases/v${version}/${name}` || !digests[name]) {
       response.writeHead(404).end(); return;
     }

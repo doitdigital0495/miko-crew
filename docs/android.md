@@ -1,11 +1,11 @@
-# Infinitary on Android
+# Miko Crew on Android
 
 The Android app is the second phone app beside the iPhone and iPad app (`docs/ios.md`), built from INF-10335's approved plan.
 Like the iPhone app, it is a view of a computer, not a separate first mate or a place that runs work: it reads a computer through the published connection contract (`docs/contract.md`, `docs/connection.md`).
 Its code lives in `android/`, which Phase 0 adds, and it reaches parity with the iPhone app in four phases, each ending at a gate the crew checks before the next phase starts.
 The parity ledger at the end of this page names, for every part of the iPhone's check, its Android journey or the phase that builds it.
 
-Each piece of this work is either an app change, which every Infinitary user meets, or a repo rule, which changes only how this project is built, checked and released.
+Each piece of this work is either an app change, which every Miko Crew user meets, or a repo rule, which changes only how this project is built, checked and released.
 The Android app, the desktop's knowledge of an Android phone and the phone generators' Android outputs are app changes.
 The written rules, the Android lane in CI and the Play release workflow are repo rules.
 
@@ -46,7 +46,7 @@ Android 10 is the lowest version the app supports.
 The app is native Kotlin with Jetpack Compose screens and Material 3 components (the captain's toolkit answer on INF-10335).
 
 - **The kit.**
-  The iPhone's `InfinitaryKit` is ported to plain Kotlin: the session (hello, replay and catch-up, frame parts, pings, silence watch, dial rounds and reach states), pinned TLS 1.3 with a client certificate, the push seal and the task rules.
+  The iPhone's `MikoCrewKit` is ported to plain Kotlin: the session (hello, replay and catch-up, frame parts, pings, silence watch, dial rounds and reach states), pinned TLS 1.3 with a client certificate, the push seal and the task rules.
   The phone's private key stays in Android Keystore, in StrongBox where the phone has it.
   The kit's tests replay the same fixtures the iPhone kit reads, so both phones read the computer alike.
   On Android, a connection that ends before its catch-up showed counts as a failed round and waits as one does, so a read the phone refuses on every connection waits longer each round (#1955; `PhoneSessionTest`), while the iPhone dials again at once.
@@ -94,7 +94,7 @@ The sheet takes an account and computer, such as `kun@studio`, and an optional p
 The phone signs in through JSch (`com.github.mwiede:jsch`), a pure Java SSH client, with Bouncy Castle for its X25519 and Ed25519, which Android's Java does not name.
 Its own SSH key is a second P-256 key in Android Keystore (`PhoneSshKeys`), in StrongBox where the phone has it, that signs there and never leaves it; JSch asks it for each signature, and its public line, `ecdsa-sha2-nistp256 … infinitary-phone`, is what the computer's `authorized_keys` holds.
 A computer's key is trusted on first use: the first sign-in stops before anything is sent and shows its `SHA256:` fingerprint, and only the person's Trust keeps it, by address and port, in `TrustedHomes.json` in the no-backup folder; a kept key is never replaced, and any other key there stops the sign-in.
-Signed in, the phone runs only the generated `PhoneSSHCommand` (`src/shared/phoneLink.ts`), which asks the open Infinitary there for a one-use phone link, and joins with that link, the typed address first at the link's port; the link is never shown.
+Signed in, the phone runs only the generated `PhoneSSHCommand` (`src/shared/phoneLink.ts`), which asks the open Miko Crew there for a one-use phone link, and joins with that link, the typed address first at the link's port; the link is never shown.
 When the computer does not let the key in and takes a password, the person types it once: the phone signs in with it only to run the generated command that appends its key line to `authorized_keys`, keeps none of it, and signs in with the key again; Copy this phone's key puts the same line on the clipboard instead.
 Only the attempt on the sheet acts on its sign-in's answer, so Cancel or a new attempt makes an earlier answer change nothing.
 The app targets Android 16 (API 36), where `INTERNET` covers the local network; targeting Android 17 (API 37) needs `ACCESS_LOCAL_NETWORK` declared and asked for at run time before the list, the sweep or a sign-in to a local address works, and its refusal then gets words of its own, as the iPhone's Local Network refusal has.
@@ -103,7 +103,7 @@ The `address` part (`AddressJourney`) signs in to the test home's own OpenSSH se
 ### Tailscale in this app
 
 Your computer in Settings holds **Tailscale in this app**, off by default, as the iPhone's Settings → Devices does (`docs/ios.md`, "Tailscale in this app"; `TailscaleSection`, `PhoneTailscaleController` in the kit).
-Turning it on joins the person's Tailscale network from inside Infinitary with an embedded Tailscale device (`android/tailscale`, `tsnet` in user space, BSD-3-Clause, with Tailscale's log upload compiled out), so a phone needs neither the Tailscale app nor Android's one VPN slot.
+Turning it on joins the person's Tailscale network from inside Miko Crew with an embedded Tailscale device (`android/tailscale`, `tsnet` in user space, BSD-3-Clause, with Tailscale's log upload compiled out), so a phone needs neither the Tailscale app nor Android's one VPN slot.
 Sign-in opens Tailscale's own page in a Custom Tab, never a typed key, and names the device `infinitary-` plus the phone's name; its state lives in the app's no-backup folder, `InfinitaryTailscale`, so a backup or a new phone never carries the device along.
 A person without an account sees that a free Tailscale account is needed with a link to `https://login.tailscale.com/start`, and an expired key shows **Sign in again**.
 Tailscale's coordination server still learns device names, addresses, and when devices are online.
@@ -118,12 +118,12 @@ A join by link that fails before any route answers its preflight, from a link ca
 Coming back from the sign-in page without signing in, while no computer is kept, turns it back off and forgets the link.
 
 The phone tells the computer it shows whether it is on Tailscale (`PhoneTailscaleReporter`; `docs/devices.md`, "Who is on Tailscale"): whether Tailscale in this app runs, and whether the phone holds an address in `100.64.0.0/10` on a VPN tunnel interface (`tun*`), which only the Tailscale app gives it.
-It sends `inf:devices:phone-tailscale`, a read, so a view-only phone sends it too, at each welcome of a computer whose welcome lists `phone-tailscale`, then again whenever its reading changes, looking every 15 seconds, and nothing while the device is still starting.
+It sends `miko:devices:phone-tailscale`, a read, so a view-only phone sends it too, at each welcome of a computer whose welcome lists `phone-tailscale`, then again whenever its reading changes, looking every 15 seconds, and nothing while the device is still starting.
 `PhoneTailscaleTest` and `TailscalePairingTest` in the kit hold the status mapping, the address rule, the dial round's lead, the report, and the never-twice join rule: every combination of the direct join's outcome, whether its preflight answered, whether Tailscale is on and running, the link's addresses and the Tailscale pairing's outcome, and, through the real transports, a link whose direct pairing reached the computer and then broke; the `tailscale` part (`TailscaleJourney`) joins the test home through a stand-in device (`PhoneTailscaleStandIn`) whose SOCKS5 port is real, and checks the offer, Live over Tailscale, the device list, the section's states and a direct route winning over Tailscale.
 
 ### The sample
 
-The first screen says the app works with Infinitary on a computer, links the downloads page, and offers **Look around a sample**, which opens a made-up computer, as on the iPhone (`docs/ios.md`, "The sample").
+The first screen says the app works with Miko Crew on a computer, links the downloads page, and offers **Look around a sample**, which opens a made-up computer, as on the iPhone (`docs/ios.md`, "The sample").
 `PhoneSampleHome` in the kit answers the same connection a joined computer answers, in this process, through a `PhoneSocket` that stands in for the pinned WebSocket; the app's own views draw its cards, tasks and Activity.
 Its words are the catalog's `phoneSample*` messages in the phone's language, its data is the iPhone's three cards and four tasks, and it dials nothing and keeps nothing: no key in Android Keystore, no saved computer and no notification ask.
 Answering a card takes it off the stack and moves its task to Done; a reply under a card joins its thread; a message to the first mate gets one fixed reply saying it stayed on the phone; a started task's Crewmate tab reads an empty session; any other ask is refused with a line saying the sample cannot do it.
@@ -196,14 +196,14 @@ A read card's sighting goes once the computer is in reach and counts at once, so
 Each press shows the first new card in the stack's order that it has not shown or left, and once it has shown them all it goes away, whether or not their sightings reached the computer, rather than going round again; before it goes, it comes back once to each card it passed before that card read; a card update that arrives later is new to it again.
 The walk starts over, as the row's place does, when Home's row is built again, such as after another tab showed on a compact window.
 When the shown card leaves the row, an unread card comes up first, else the card after it, else the one before it, by the Mac's rule (`PhoneCardDeparture`).
-A closed card the computer opens again (`inf:cards:show-past`, heard as `past_card_shown`), or one a task record opens ("Tasks, Activity and the record"), is read with `inf:cards:past` into `PhoneSession.pastCards` and then shown, standing alone on Home, read-only, as the iPhone's past card does (`PastCard.kt`): the Past mark, how it ended and when, the answers and the words its closing choice sent, its thread as it closed, and its choices with no press, the one chosen drawn with an accent edge.
+A closed card the computer opens again (`miko:cards:show-past`, heard as `past_card_shown`), or one a task record opens ("Tasks, Activity and the record"), is read with `miko:cards:past` into `PhoneSession.pastCards` and then shown, standing alone on Home, read-only, as the iPhone's past card does (`PastCard.kt`): the Past mark, how it ended and when, the answers and the words its closing choice sent, its thread as it closed, and its choices with no press, the one chosen drawn with an accent edge.
 It has no reply field and is not marked seen; its minus is Hide, which gives the row back on the card it covered, and it also goes once another card is shown or the stack holds it again.
 A window made again, as for a new appearance or language, keeps it, or keeps it hidden.
 A message sent while it stands names it as `pastCardId`.
 A card's pictures, project fonts, recordings, sound clips and proof logs come through the pinned connection by their minted names alone, as the iPhone's `CardAssets` reads them (`PhoneCardAssets`); any other address a body asks for loads nothing.
 A read waits until the computer is in reach and asks again after a reconnect, so a card drawn before its pictures could be read still shows them.
 A recording or clip arrives in 1 MB pieces up to 16 MB, any other file up to 8 MB, and a body keeps up to 32 MB of what it read, in memory only.
-A body's `inf.data(src)` reaches native code only for a data file the body names; native code checks the minted name again and reads the computer's copy as text, up to 8 MB, each time it is asked (`inf:cards:data`, `docs/card-authoring.md`, "Data by reference").
+A body's `miko.data(src)` reaches native code only for a data file the body names; native code checks the minted name again and reads the computer's copy as text, up to 8 MB, each time it is asked (`miko:cards:data`, `docs/card-authoring.md`, "Data by reference").
 A card's own script reads live what its crewmate declared, as on the iPhone (`docs/ui-plugins.md`, "A card's reads"): native code grants the card's `reads` and `sql` to its body only while the card is neither past nor ended, and never to a cover (the kit's `PhoneCardReads`).
 The page's `ask` goes to the computer only on a read's channel (`PhonePanelRequest.cardReads`) through `PhoneSession.panelAsk`, and while the body grants any read it hears the session's pushes and reloads (`PhoneSession.hearReads`), so it redraws as the record changes.
 A card its author ended keeps its offer, so its body stays, shown or beside the shown card: each read it no longer grants ends with `read_not_declared` and the body keeps what it drew; a past card's body is granted nothing.
@@ -252,7 +252,7 @@ The first read after joining or a reload learns the cards without announcing the
 ### The message box and the Conversation
 
 The message box floats over Home with the last two rounds above it, the older one dimmed and fading once the newest round is complete: a completed reply, or any card round; while a card is on the stage only the newest round shows, as on the iPhone.
-As on the iPhone (`docs/ios.md`, "Talk and tasks"), a round is a message, the captain's press of a card's own button or a line typed under a card: the session reads the newest two from the computer's paged conversation (`inf:conversation:thread`, limit 2) on reach, when the cards, a card's thread or the last turn change, and when the project focus moves, and takes each message's reply line from the last turn (`PhoneSession.stripRounds`, `PhoneConversation.strip`); a computer that refuses the read gets the last turn's two messages.
+As on the iPhone (`docs/ios.md`, "Talk and tasks"), a round is a message, the captain's press of a card's own button or a line typed under a card: the session reads the newest two from the computer's paged conversation (`miko:conversation:thread`, limit 2) on reach, when the cards, a card's thread or the last turn change, and when the project focus moves, and takes each message's reply line from the last turn (`PhoneSession.stripRounds`, `PhoneConversation.strip`); a computer that refuses the read gets the last turn's two messages.
 A round's bubble reads as the iPhone's and the Mac's (`docs/composer.md`, "The last turn"): a message that sent only pictures reads "A picture", and one that sent only files names its first file.
 A card round is one row, clear of the first mate's 24 dp mark column: the card mark and title, 8 dp, then Chose “…” or the typed words in the bubble, which keeps up to 55% of the row; while the first mate works on a newest card round that was no message, its ember mark stands in that column with no words.
 Home's stage draws above the message box, so a round's touch area, which Android widens to 48 dp, never takes the bottom of the card pager's own.
@@ -264,7 +264,7 @@ The words and photos stay while Tasks or Activity is shown and when Android make
 A message is shown at the tap and comes back into the box when the computer refuses it.
 The newest message may be taken back for its first minute by the Mac's rules, as on the iPhone (`docs/ios.md`, "Talk and tasks"; `docs/task-capture.md`, "Taking back a message"), once the computer lists `take-back-message` and while changes are on (`PhoneSession.canTakeBack`, `PhoneTakeBack` in the kit).
 While it may, a revert icon with no words of its own stands just left of its bubble in a 44 by 32 dp touch area, labeled Revert your last message, and a long press on the bubble, or the context-menu key or Shift+F10 on its round, offers Revert your last message and Edit your last message; both leave when the minute ends, and never stand on the older round, a card round or a message still sending.
-Revert sends `inf:conversation:take-back` and the round reads Reverted at the tap (`PhoneIntent.Kind.TakeBack`, folded over the last turn by `PhoneIntentFold.lastTurn`), settling on the last turn the phone then reads again, since no push follows; a refusal takes it back and says why.
+Revert sends `miko:conversation:take-back` and the round reads Reverted at the tap (`PhoneIntent.Kind.TakeBack`, folded over the last turn by `PhoneIntentFold.lastTurn`), settling on the last turn the phone then reads again, since no push follows; a refusal takes it back and says why.
 Edit puts the message's words in the box, in front of anything typed and with the cursor after them, marked Replaces your last message with a cross that drops the mark and keeps the words, so the next send goes as a new message; an emptied box drops the mark too, and a mark already shown stays past the minute until that message is no longer the newest or is taken back (`PhoneTakeBack.replaces`).
 The send carries `replaces` (`PhoneSession.replace`), so the computer takes the old message back as it keeps the new one, and the strip shows the old one Reverted under the new one at the tap.
 A message taken back reads Reverted before its faint bubble, its words struck, on the strip and in the Conversation, where a replacement folds the words it replaced under Edited.
@@ -274,13 +274,13 @@ On a computer that lets the phone only read, the box sends plain words to a home
 Pressing the rounds opens the Conversation sheet: Everything reads the computer's pages of 30 rounds oldest first, with day and time marks, and Cards lists the cards waiting on the captain and those they answered.
 While it is open it reads its newest page again each time the session reads a newest page for the message area unlike the one it held (`PhoneSession.conversationRevision`, the iPhone's `conversationRevision`), so a card answered meanwhile shows there.
 A computer from before the Conversation answers no read, so the last turn stands in and the sheet says so.
-The pictures and files the captain sent show under their words in the Conversation, a card's thread and a steer (`SentRows`, `docs/composer.md`, "Pictures you sent" and "Files you sent"): each picture is read small with `inf:pictures:sent` once its row draws, and again each time contact comes back In reach (`PhoneSession.reachCount`) for a picture whose read failed; a read a reconnect cuts off is asked again on the next reach, as a card's own files are, even when the reach line never left In reach; a press opens the picture viewer titled Pictures you sent, which reads each picture in full only while it is open and pages the pictures read when it opened, so one read later joins the next time it opens; a copy that is gone draws a dashed tile that says so once the viewer closes, and a paste is a row named Pasted text with its size, never its words.
+The pictures and files the captain sent show under their words in the Conversation, a card's thread and a steer (`SentRows`, `docs/composer.md`, "Pictures you sent" and "Files you sent"): each picture is read small with `miko:pictures:sent` once its row draws, and again each time contact comes back In reach (`PhoneSession.reachCount`) for a picture whose read failed; a read a reconnect cuts off is asked again on the next reach, as a card's own files are, even when the reach line never left In reach; a press opens the picture viewer titled Pictures you sent, which reads each picture in full only while it is open and pages the pictures read when it opened, so one read later joins the next time it opens; a copy that is gone draws a dashed tile that says so once the viewer closes, and a paste is a row named Pasted text with its size, never its words.
 
 ### Files on a card
 
 A card draws its latest version's files for the captain (`docs/card-authoring.md`, "Files for the captain") as the iPhone does (`docs/ios.md`, "Files on a card"; `CardFileRows`): the micro label, the name in mono and its size, folding at five files into three rows and a counting row with Show all and Show fewer, and no Save all; a reference's `kind` is the desktop's, which the phone ignores (`card-file-kind`).
 A past card draws them too.
-Open reads the file a piece of 1 MB at a time through `inf:cards:file`, with a progress bar and Cancel, and a folded list keeps the row of a file still opening; each piece and the whole file are checked against the card's size and sha256, and a mismatch, a refusal or Cancel removes everything written, the row saying why in the refusal's own words (`PhoneCardFileFetch`, `PhoneCardFileOpening`).
+Open reads the file a piece of 1 MB at a time through `miko:cards:file`, with a progress bar and Cancel, and a folded list keeps the row of a file still opening; each piece and the whole file are checked against the card's size and sha256, and a mismatch, a refusal or Cancel removes everything written, the row saying why in the refusal's own words (`PhoneCardFileFetch`, `PhoneCardFileOpening`).
 The copy waits in a folder of its own inside `card-files` in the app's private cache (`PhoneCardFileStore`) and is shown through the app's FileProvider with a read grant, in the app that views its type or, where none does, the share sheet (`CardFileViewer`).
 The viewer is started for a result, so its return removes the copy.
 The share sheet's close sends the app no signal it can trust, since it starts through launchers that answer, pause and refocus the app before it shows, so its copy stays until the next open or until the rows go, and the rows are free again at once.
@@ -292,7 +292,7 @@ The captain's panels show on a fourth tab, Panels, by the iPhone's rules (`docs/
 Each panel is one System WebView (`PanelPage`) holding the trusted parent page that runs only the generated `PanelHost.generated.js`, which frames the panel's own code in a sandboxed frame at its own host.
 A System WebView frame at a custom scheme runs no module script, so Android serves each host the iPhone names `app-frame://<host>/` at `https://<host>.appassets.androidplatform.net/` instead, through the WebView's request interception and never the network; the page is told that site and maps the panel's addresses, its import map, pins and frame policy there.
 Every other address answers not found, the WebView reads no file and no content address, and only the panel's own frame may navigate, to its own host.
-The parent page reaches native code only through a web message listener (`WebViewCompat.addWebMessageListener`) limited to the page's own origin and its main frame, never a JavaScript interface, and native code passes an ask to the computer only on the channels `PhonePanelGate` allows: the iPhone's `PhonePanelRequest` list, an ask that names a panel naming this one, `inf:plugins:settings:change` only for a panel handed a setting, and task moves only for a panel that moves tasks; the channels native code asks for itself, `inf:plugins:kept-file` among them, are refused to the page.
+The parent page reaches native code only through a web message listener (`WebViewCompat.addWebMessageListener`) limited to the page's own origin and its main frame, never a JavaScript interface, and native code passes an ask to the computer only on the channels `PhonePanelGate` allows: the iPhone's `PhonePanelRequest` list, an ask that names a panel naming this one, `miko:plugins:settings:change` only for a panel handed a setting, and task moves only for a panel that moves tasks; the channels native code asks for itself, `miko:plugins:kept-file` among them, are refused to the page.
 A phone whose System WebView cannot carry web messages draws no panel, so the tab never shows there, as it draws no card body.
 Every WebView of the app shares one renderer process, and every page's client claims its end (`WebRenderer`), so a renderer Android ends never ends the app: a panel's page is drawn afresh as a page that stopped answering is, and card bodies and pictures are drawn afresh at once.
 A panel as tall as its drawing counts toward the GPU's limit on the frost as a card body does ("Floating surfaces").
@@ -300,7 +300,7 @@ A panel's taps point at the phone's own things as on the iPhone; Android's Setti
 
 ### Files a panel shows
 
-A panel's `files.show` opens a kept file as the iPhone's does (`docs/ios.md`, "Files a panel shows"): native code reads it through `inf:plugins:kept-file` a piece of 1 MB at a time, the first piece naming the file the panel asked for, each piece and the whole file checked against its size and sha256 (`PhonePanelKeptFile`, `PhoneCardFileOpening.startKept`).
+A panel's `files.show` opens a kept file as the iPhone's does (`docs/ios.md`, "Files a panel shows"): native code reads it through `miko:plugins:kept-file` a piece of 1 MB at a time, the first piece naming the file the panel asked for, each piece and the whole file checked against its size and sha256 (`PhonePanelKeptFile`, `PhoneCardFileOpening.startKept`).
 The strip under the panel, or under its card on Home, shows Waiting for your computer with Cancel, then the file's row with how much arrived, a progress bar and Cancel, and a refusal or mismatch in the computer's own words; the copy is kept, shown and removed as a card's file's is ("Files on a card").
 
 ### Settings
@@ -308,7 +308,7 @@ The strip under the panel, or under its card on Home, shows Waiting for your com
 Settings opens from the bar's leading button: your computers with Leave and Forget and Add another computer ("Several computers"), Appearance, Notifications ("Card alerts"), Integrations once the computer in use answered its connections, Devices while the computer offers Secrets approvals ("Secrets approvals"), and General, with the app's version and that computer's own update under it.
 General ends with **Privacy policy** (`phoneSettingsPrivacy`), which opens the published policy (`PhoneContract.privacyPolicyPage`) in the phone's browser, as the iPhone's General does (`docs/ios.md`, "Native shell and component ownership"); Google Play's Privacy policy declaration asks for that link inside the app as well as on the listing.
 Appearance offers Device, Dark, Light, the built-in color themes and the computer's own themes, set on this phone only.
-Above them it shows the computer's own Group crew animation by project switch, as the computer's Appearance does, once the computer reads that switch (`crew-grouping`) and two projects of the person's own are on its board, or once it is on; turning it changes the computer's setting with `inf:settings:crew-grouping:set`, so the computer's scene and every phone's follow, and a computer that cannot group the crew leaves it out and groups by computer.
+Above them it shows the computer's own Group crew animation by project switch, as the computer's Appearance does, once the computer reads that switch (`crew-grouping`) and two projects of the person's own are on its board, or once it is on; turning it changes the computer's setting with `miko:settings:crew-grouping:set`, so the computer's scene and every phone's follow, and a computer that cannot group the crew leaves it out and groups by computer.
 Text size follows the system font scale into cards through `text-scale`, and the language is Android's per-app language on Android 13 and later and the phone's language before that.
 Appearance's Language row names the language the app speaks in that language's own name (`English`, `日本語`, `العربية`), as the iPhone's does, and opens the app's own language page in Android's Settings, or the phone's languages before Android 13.
 The name is the catalog language Android picked the app's words from, so a phone language the catalog lacks reads `English` (`docs/android-build.md`, "Words").
@@ -317,15 +317,15 @@ The name is the catalog language Android picked the app's words from, so a phone
 
 Settings → Integrations has the computer's Google row, the iPhone's (`docs/ios.md`, "Google in Settings"): who is signed in there, the person's own client set up from its file, Google's notice before anything is asked, Sign in, the client's states with Google Cloud's steps, and Sign out (`PhoneGoogle`, `GoogleSection.kt`).
 The sign-in runs on the computer and its keys stay there.
-On `inf:app:sign-in-page` the phone listens on the same port of its own loopback address (`PhoneSignInReturnListener`) and opens the page in a Custom Tab, the phone's own browser over the app, since Google refuses its sign-in in an app's own web view; a phone with no browser that offers Custom Tabs opens it in the browser it has.
-The listener passes only GET, as its path, to `inf:integrations:sign-in-return` and answers the browser with the page the computer said; when it cannot listen, or the return could not reach the computer, the row asks for the address the browser ended on.
+On `miko:app:sign-in-page` the phone listens on the same port of its own loopback address (`PhoneSignInReturnListener`) and opens the page in a Custom Tab, the phone's own browser over the app, since Google refuses its sign-in in an app's own web view; a phone with no browser that offers Custom Tabs opens it in the browser it has.
+The listener passes only GET, as its path, to `miko:integrations:sign-in-return` and answers the browser with the page the computer said; when it cannot listen, or the return could not reach the computer, the row asks for the address the browser ended on.
 The browser sends the app away, so while a sign-in waits the session keeps its connection past its away wait (`holdsWhileAway`), until the computer stops waiting for the browser after 15 minutes (`SIGN_IN_WAIT_MS`, carried as `PhoneGoogleWords.signInWaitMs`); the row stops waiting then too, since a computer that restarted never says the sign-in ended.
 The row belongs to the joined session in `PhoneHome`, not to a window, so a waiting sign-in outlives a rotation or theme change that makes the window again.
 Back from Google Cloud the app's next resume asks the computer to check Google again, as the iPhone's scene does.
 
 #### Updating the computer
 
-Settings → General shows Infinitary on the computer, with where its update stands and Update or Update later, and the line under the message box shows the same while the versions differ, an update moves or the last one failed, as on the iPhone (`docs/ios.md`, "Updating the computer"; `PhoneHomeUpdate`, `HomeUpdateControls.kt`).
+Settings → General shows Miko Crew on the computer, with where its update stands and Update or Update later, and the line under the message box shows the same while the versions differ, an update moves or the last one failed, as on the iPhone (`docs/ios.md`, "Updating the computer"; `PhoneHomeUpdate`, `HomeUpdateControls.kt`).
 Update asks first, naming the running work that finishes before the restart; a phone that only reads still sends Update and Update later.
 
 ### Card alerts
@@ -338,7 +338,7 @@ The config's API key is restricted to the app's package with the committed debug
   The first welcome from a computer that takes alerts shows one sentence, naming Google as the relay's way to the phone; Turn on then asks Android's own question on Android 13 and later, once.
   Not now stays until Settings' Turn on.
 - **The registration.**
-  `PhonePushes` keeps one FCM token and the relay's grant for every kept computer, and a sealing key of its own for each; each welcome hands that computer `inf:devices:push` with `service: "fcm"` only when its hello lists `phone-push-fcm`, and null while alerts are off.
+  `PhonePushes` keeps one FCM token and the relay's grant for every kept computer, and a sealing key of its own for each; each welcome hands that computer `miko:devices:push` with `service: "fcm"` only when its hello lists `phone-push-fcm`, and null while alerts are off.
   A new token asks the relay for a grant, which arrives through FCM, and each kept computer gets a renew letter; leaving or forgetting a computer writes it a stop letter, and forgetting the last gives up the token.
   The keys, token and grant are kept in one file in the no-backup folder, sealed under an AES key Android Keystore makes and never lets out (`CardAlertStore`).
 - **An alert.**
@@ -371,8 +371,8 @@ The `cards-secret` part (`CardsSecretJourney`) keeps a secret from a stale and t
 
 ### Take over
 
-Out of reach, Your computer offers Take over with each computer that keeps a copy of the record, as the welcome lists them, read live over that computer's own `/phone` link pinned to its key (`inf:standby:offer`), as on the iPhone (`docs/devices.md`, "Taking over from a phone"; `TakeOverSection.kt`, `PhoneTakeOver.kt`).
-Take over asks once in place, then the fingerprint, face or screen lock, and sends `inf:standby:take-over`; the phone then finds the home on that computer with no new code.
+Out of reach, Your computer offers Take over with each computer that keeps a copy of the record, as the welcome lists them, read live over that computer's own `/phone` link pinned to its key (`miko:standby:offer`), as on the iPhone (`docs/devices.md`, "Taking over from a phone"; `TakeOverSection.kt`, `PhoneTakeOver.kt`).
+Take over asks once in place, then the fingerprint, face or screen lock, and sends `miko:standby:take-over`; the phone then finds the home on that computer with no new code.
 The `take-over` part (`TakeOverJourney`) starts a standby with `tests/helpers/phoneTakeOver.ts`, stops the home, takes over and checks the phone is live at the new home while the old one and a second new one are refused; the journey runner forwards each port the standby lists in `standby-state` while the class runs.
 
 ### Keyboard
@@ -444,7 +444,7 @@ The strip, the message box and the notices blur the screen under them with Haze;
 A view cannot blur a `SurfaceView`'s pixels, so over the crew scene the scene's own pen blurs and tints the region under each floating surface, which then draws only its border.
 Home and Panels also draw the solid panel while they keep a card body or a panel's page taller than the GPU's largest texture (`PhoneGpu`): the frost draws the screen under it in an offscreen layer, where Android cannot fit such a WebView and ends the app.
 Both looks are pictured in the checks.
-The app keeps Infinitary's own tokens, fonts and color themes and does not use Dynamic Color; the design skill's `components/devices/PhoneView.prompt.md` gains an Android section before the first screen is built.
+The app keeps Miko Crew's own tokens, fonts and color themes and does not use Dynamic Color; the design skill's `components/devices/PhoneView.prompt.md` gains an Android section before the first screen is built.
 
 ## Quality without a phone of our own
 
@@ -493,7 +493,7 @@ An upload runs four jobs in order, each only after the one before passed:
    The build's source commit is tagged `android-v<version>`, apart from the desktop's `v<version>` and the iPhone's `phone-v<version>`, as "The phone's tag" in `docs/ios.md` says; it is the only job whose token may write.
 
 Play App Signing holds the key the installed app is signed with, so the upload key only proves that an upload came from this project, and Google can replace a lost one.
-The upload key and the service account's key are kept in Infinitary's Secrets and copied to the `android-release` environment, which only `main` may use; only the bundle, internal track and move jobs name it, and the bundle job reads `main`'s Gradle cache without writing one.
+The upload key and the service account's key are kept in Miko Crew's Secrets and copied to the `android-release` environment, which only `main` may use; only the bundle, internal track and move jobs name it, and the bundle job reads `main`'s Gradle cache without writing one.
 
 A move sends a build the internal track already holds to the closed test (Play's `alpha` track) or to production: dispatch with `move` and `build`, the upload run's number.
 Each move asks the captain first, as TestFlight's external groups and the App Store do.
@@ -507,8 +507,8 @@ A view-breaking desktop release waits for the Android build as well as the iPhon
 The crew does the setup after merge; the captain gives only the sign-ins and the consents each step names.
 
 1. The captain signs in to Play Console and Google Cloud in the task's browser.
-2. In Play Console, the crew creates the app **Infinitary** with the package `com.getinfinitary.app`, and accepts Play App Signing on the captain's yes.
-3. The crew makes the upload key, a PKCS #12 keystore whose one key has the alias `upload` and the same password as the store, inside an `infinitary-secrets-axi bring` run, which keeps the keystore and its password in Infinitary's Secrets without any agent seeing them.
+2. In Play Console, the crew creates the app **Miko Crew** with the package `com.getinfinitary.app`, and accepts Play App Signing on the captain's yes.
+3. The crew makes the upload key, a PKCS #12 keystore whose one key has the alias `upload` and the same password as the store, inside an `infinitary-secrets-axi bring` run, which keeps the keystore and its password in Miko Crew's Secrets without any agent seeing them.
 4. In Google Cloud, the crew makes a service account and keeps its JSON key in Secrets the same way, then invites it in Play Console's Users and permissions for this app only, allowed to release to testing tracks and production and to manage the store presence, since a move publishes the listing.
 5. On the repository, the crew creates the `android-release` environment through GitHub's API, allows deployments only from `main`, and sets `ANDROID_UPLOAD_KEYSTORE` (the keystore in base64), `ANDROID_UPLOAD_KEY_PASSWORD` and `PLAY_SERVICE_ACCOUNT_JSON` from Secrets with `infinitary-secrets-axi inject`.
 6. Play takes a new app's first bundle only from Play Console: the crew dispatches with `hand_upload`, which builds, checks and keeps the signed bundle without sending it, and uploads that bundle to the internal track in the task's browser.
@@ -525,12 +525,12 @@ Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePa
 
 ## Fork releases
 
-This fork carries the app in every release (`docs/alpha.md`, "Fork releases"; repo rule, fork only: no other Infinitary user's app or release changes).
+This fork carries the app in every release (`docs/alpha.md`, "Fork releases"; repo rule, fork only: no other Miko Crew user's app or release changes).
 Each build's `android` job runs the release type, not debuggable and shrunk by R8, from the release's source commit on `ubuntu-24.04`.
 Its version name is the release's version, such as `0.8.19-alpha.9001`.
 Its version code is `androidVersionCode` in `scripts/fork-release.ts`: major, minor, patch and the fork alpha's place in its range worked into one number, so it rises with every release, 0.8.19-alpha.9001 being 8019001, and stays above the 1 of the first file, which `android.yml` builds.
 Android installs an update only over a lower version code, and the number stays below Google Play's ceiling of 2,100,000,000 up to version 20.99.999.
-The build passes `-Pinfinitary.signWith=debug`, which signs the release type with `android/app/debug.keystore`, the public key every debug build carries, so a phone that joined with the first file updates over it without removing the app, keeps its join and keeps its card alerts, whose API key accepts that one certificate ("Card alerts").
+The build passes `-Pmikocrew.signWith=debug`, which signs the release type with `android/app/debug.keystore`, the public key every debug build carries, so a phone that joined with the first file updates over it without removing the app, keeps its join and keeps its card alerts, whose API key accepts that one certificate ("Card alerts").
 The cost is that the key is public: anyone could sign an app that installs over this one, so an update comes only from the home's own address.
 A private key of our own would need the phone to remove the app and join again once, and would stop card alerts until the API key lists it.
 Play's upload key signs nothing here, and the file is never uploaded to Play.
@@ -552,7 +552,7 @@ A part the iPhone gains adds a row in the same change, and a part the Android ap
 If the journey needs a feature another task has not built, keep the phase first in the Android cell, then write `pending` and the owning task's key.
 That task adds the passing emulator journey with its feature and replaces the pending entry with the journey's class name.
 The ledger is empty when every row names a journey, which is the Phase 3 gate.
-A row marked pending names the feature tasks that build what its journey checks; the journey's test class waits on the branch `inf/android-journeys-pending-features` and returns with its feature, in the same change that replaces the row's pending mark with its name.
+A row marked pending names the feature tasks that build what its journey checks; the journey's test class waits on the branch `miko/android-journeys-pending-features` and returns with its feature, in the same change that replaces the row's pending mark with its name.
 A journey back without some of its iPhone part's cards names them here with the task that owns them, which brings them back from that branch.
 
 | iPhone part | iPhone test | Android |

@@ -10,7 +10,7 @@ import { TaskEventStore } from "./taskEventStore";
 // Exercise its real statement and SQLite access path, not source text or
 // returned-row counts (a walk can return nothing).
 it("seeks the captain's recent clicks without walking other actors' history after reopening", () => {
-  const dir = scratchDir("infinitary-task-event-clicks-");
+  const dir = scratchDir("miko-crew-task-event-clicks-");
   const before = openDatabase(dir);
   const tasks = new TaskService({ db: before, now: () => 1000 });
   seedTask(tasks, { id: "panels", title: "Build personal panels", status: "running" });

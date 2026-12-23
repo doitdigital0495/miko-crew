@@ -341,7 +341,7 @@ describe("FirstmateAgent", () => {
   });
 
   // Intent: INF-7554, piece 1 of the approved plan. Asked to restart
-  // Infinitary on a computer its own computer reached over SSH, the first
+  // Miko Crew on a computer its own computer reached over SSH, the first
   // mate said it could not; while a computer carries the SSH fact, the
   // context's computers rule tells it to plan such a step as a task instead.
   it("serves the SSH reach rule only while a computer carries its SSH address (INF-7554)", async () => {
@@ -631,7 +631,7 @@ describe("FirstmateAgent", () => {
     // The real sign-in service over a real store; only the host's answer
     // to "who is this?" is scripted.
     let answer: ForgeWhoAmI = { state: "ok", login: "octo" };
-    const store = new ForgeSignInStore(scratchDir("infinitary-lives-signins-"));
+    const store = new ForgeSignInStore(scratchDir("miko-crew-lives-signins-"));
     const signIns = new ForgeSignIns({
       store,
       providers: [
@@ -655,7 +655,7 @@ describe("FirstmateAgent", () => {
       },
     });
     const folder = (name: string, origin: string) => {
-      const dir = scratchDir(`infinitary-lives-${name}-`);
+      const dir = scratchDir(`miko-crew-lives-${name}-`);
       execFileSync("git", ["init", "--initial-branch=main", dir], { stdio: "pipe" });
       execFileSync("git", ["-C", dir, "remote", "add", "origin", origin], { stdio: "pipe" });
       return dir;
@@ -718,7 +718,7 @@ describe("FirstmateAgent", () => {
       nameOf: (id: string) => (id === "mini" ? "Kun's Mac mini" : id),
     } as unknown as CrewMachines;
     const adopt = async (repos: RepoRegistry, name: string) => {
-      const dir = scratchDir(`infinitary-places-${name}-`);
+      const dir = scratchDir(`miko-crew-places-${name}-`);
       execFileSync("git", ["init", "--initial-branch=main", dir], { stdio: "pipe" });
       execFileSync(
         "git",
@@ -1246,7 +1246,7 @@ describe("FirstmateAgent", () => {
     // off the body's shape now that the live-prototype kind is retired.
     supervisor.addFirstmateCard({
       title: "Preview",
-      body: '<div class="inf-row">secret markup</div><script>draw();</script>',
+      body: '<div class="miko-row">secret markup</div><script>draw();</script>',
       actions: [{ id: "hold", label: "Hold", default: true }],
     });
     const card = supervisor.cards.snapshot()[0];

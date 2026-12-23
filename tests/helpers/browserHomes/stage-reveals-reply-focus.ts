@@ -5,7 +5,7 @@ import type { HomeRead } from "../browserFreshHome";
 type Input = { cardId: string; title: string };
 
 /** The card's thread, empty until the captain replies, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", ["lone"]]];
+export const asked: HomeRead[] = [["miko:cards:thread", ["lone"]]];
 
 /** A lone note of the first mate's, the only card on the stack. */
 export default function seed(userDataDir: string, { cardId, title }: Input): void {

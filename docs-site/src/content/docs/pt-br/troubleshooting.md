@@ -18,7 +18,7 @@ source:
     "289823aac24ea8ee"
   "#the-window-stops-answering":
     "a961dd55a956a04f"
-  "#infinitary-could-not-start":
+  "#miko-crew-could-not-start":
     "4fe5c8eebae5340b"
   "#reset-from-a-terminal":
     "86d79a4f756d1371"
@@ -29,10 +29,10 @@ source:
   "#still-stuck":
     "0226f3408ff7aff0"
 title: Solução de problemas
-description: Problemas comuns no Infinitary, as palavras que o app mostra para cada um e o que fazer.
+description: Problemas comuns no Miko Crew, as palavras que o app mostra para cada um e o que fazer.
 ---
 
-Cada problema abaixo começa com as palavras que o Infinitary mostra para você.
+Cada problema abaixo começa com as palavras que o Miko Crew mostra para você.
 
 ## Uma assinatura precisa que você faça login de novo {#a-subscription-needs-you-to-sign-in-again}
 
@@ -94,21 +94,21 @@ Em uma tarefa que mescla por conta própria, uma correção que mudou o trabalho
 ## Outro computador está fora de alcance {#another-computer-is-out-of-reach}
 
 Uma janela em outro computador diz “Alterações desativadas até” o outro computador “voltar. Ele pode estar em repouso, ou em outra rede.”
-Ou: “O Infinitary está fechado em” aquele computador.
+Ou: “O Miko Crew está fechado em” aquele computador.
 
-1. Acorde o computador onde seu imediato mora e abra o Infinitary nele.
+1. Acorde o computador onde seu imediato mora e abra o Miko Crew nele.
 2. Coloque os dois computadores na mesma rede, ou na mesma rede privada.
 3. Em Ajustes → **Dispositivos**, pressione **Tentar de novo** na linha dele.
 
 Se um computador que você adicionou pelo endereço tiver um endereço novo, abra o menu dele, os três pontos na linha dele, e escolha **Mudar endereço**.
-No Mac, o macOS pode impedir o Infinitary de usar a rede local até que alguém naquele Mac permita.
+No Mac, o macOS pode impedir o Miko Crew de usar a rede local até que alguém naquele Mac permita.
 A linha dele então oferece **Adicionar pelo endereço** no lugar.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
 
 ## Um computador aparece duas vezes {#a-computer-is-listed-twice}
 
 Ajustes → **Dispositivos** mostra o mesmo nome duas vezes: uma linha ao alcance e outra fora de alcance, ainda com tarefas.
-Isso acontece quando um computador que roda trabalho entra de novo depois que o trabalho salvo dele foi excluído, ou depois que o Infinitary foi instalado do zero lá.
+Isso acontece quando um computador que roda trabalho entra de novo depois que o trabalho salvo dele foi excluído, ou depois que o Miko Crew foi instalado do zero lá.
 A linha ao alcance diz “Uma entrada anterior com este nome e usuário está fora de alcance”.
 
 1. Na linha ao alcance, pressione **Continuar as tarefas dele aqui**.
@@ -123,48 +123,48 @@ Veja [O que exclui seu trabalho salvo](/pt-br/update-and-remove/#what-deletes-yo
 ## A janela para de responder {#the-window-stops-answering}
 
 Espere um momento primeiro.
-Se ela continuar travada, encerre o Infinitary e abra-o de novo.
+Se ela continuar travada, encerre o Miko Crew e abra-o de novo.
 As mensagens que seu imediato ou um tripulante não tinham terminado são retomadas quando ele abre.
 
-## O Infinitary não conseguiu iniciar {#infinitary-could-not-start}
+## O Miko Crew não conseguiu iniciar {#miko-crew-could-not-start}
 
-Depois de duas inicializações que pararam antes de o Infinitary terminar de iniciar, ele mostra uma tela com o título “O Infinitary não conseguiu iniciar”.
+Depois de duas inicializações que pararam antes de o Miko Crew terminar de iniciar, ele mostra uma tela com o título “O Miko Crew não conseguiu iniciar”.
 A tela diz “Ele parou duas vezes antes de terminar de iniciar. Seu trabalho salvo não foi alterado.”
 
-- **Tentar de novo** inicia o Infinitary mais uma vez.
-- **Redefinir o Infinitary** recomeça como se ele tivesse acabado de ser instalado.
+- **Tentar de novo** inicia o Miko Crew mais uma vez.
+- **Redefinir o Miko Crew** recomeça como se ele tivesse acabado de ser instalado.
   Ele pergunta primeiro, com **Manter tudo** para voltar, e depois seu computador confirma que é você.
-  Ele apaga tudo o que o Infinitary guarda neste computador, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
-- **Sair** fecha a tela, que aparece de novo na próxima vez que o Infinitary iniciar.
+  Ele apaga tudo o que o Miko Crew guarda neste computador, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
+- **Sair** fecha a tela, que aparece de novo na próxima vez que o Miko Crew iniciar.
 
-As telas que o Infinitary mostra quando não consegue abrir seu trabalho salvo também oferecem **Redefinir o Infinitary**.
-Veja [Redefinir o Infinitary](/pt-br/update-and-remove/#reset-infinitary) para saber o que uma redefinição apaga.
+As telas que o Miko Crew mostra quando não consegue abrir seu trabalho salvo também oferecem **Redefinir o Miko Crew**.
+Veja [Redefinir o Miko Crew](/pt-br/update-and-remove/#reset-miko-crew) para saber o que uma redefinição apaga.
 
 ### Redefinir por um terminal {#reset-from-a-terminal}
 
-Quando nenhuma janela abre, encerre o Infinitary e execute isto em um terminal:
+Quando nenhuma janela abre, encerre o Miko Crew e execute isto em um terminal:
 
 ```sh
 infinitary reset
 ```
 
 Em um Mac, digite `/Applications/Infinitary.app/Contents/MacOS/Infinitary` no lugar de `infinitary`, e para um AppImage, digite o caminho do arquivo.
-Seu computador confirma que é você, e o comando responde “O Infinitary foi redefinido. Na próxima vez, ele abre na tela de boas-vindas.”
-Enquanto o Infinitary está aberto neste computador, ou quando você não confirma, o comando diz que nada foi redefinido.
+Seu computador confirma que é você, e o comando responde “O Miko Crew foi redefinido. Na próxima vez, ele abre na tela de boas-vindas.”
+Enquanto o Miko Crew está aberto neste computador, ou quando você não confirma, o comando diz que nada foi redefinido.
 
 ## O macOS pergunta sobre dados de outros apps {#macos-asks-about-other-apps-data}
 
-O macOS pode perguntar “O Infinitary gostaria de acessar dados de outros apps.”
+O macOS pode perguntar “O Miko Crew gostaria de acessar dados de outros apps.”
 Isso acontece quando a busca de um tripulante alcança arquivos que outro app guarda.
-O trabalho do Infinitary raramente precisa deles, então **Não Permitir** costuma ser suficiente.
+O trabalho do Miko Crew raramente precisa deles, então **Não Permitir** costuma ser suficiente.
 O registro da tarefa diz que ela está “Aguardando o macOS” até você responder, e então a busca continua.
 
 ## O Claude Code não está instalado {#claude-code-is-missing}
 
 Para usar uma assinatura do Claude, instale primeiro o Claude Code nesse computador.
-Sem ele, o Infinitary diz “O Claude Code não está instalado neste computador. Instale-o para usar o Claude aqui.”
+Sem ele, o Miko Crew diz “O Claude Code não está instalado neste computador. Instale-o para usar o Claude aqui.”
 Se o seu for antigo demais, ele diz a versão necessária e pede para rodar `claude update`.
-Em outro computador, o Claude Code faz login lá por conta própria: faça login nele lá uma vez, e o Infinitary usa esse login.
+Em outro computador, o Claude Code faz login lá por conta própria: faça login nele lá uma vez, e o Miko Crew usa esse login.
 
 ## Ainda com problemas {#still-stuck}
 

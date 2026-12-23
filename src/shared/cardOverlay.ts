@@ -158,7 +158,7 @@ export function overlayBounds(workArea: Rect, rightToLeft = false, wide = false,
 }
 
 /** The preload's argument that makes a window's page the overlay's. */
-const CARD_OVERLAY_ARG = "--inf-card-overlay";
+const CARD_OVERLAY_ARG = "--miko-card-overlay";
 /** The `<html data-card-overlay>` mark the preload sets on the overlay's page before its first paint. */
 export const CARD_OVERLAY_ATTRIBUTE = "data-card-overlay";
 

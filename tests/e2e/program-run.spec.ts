@@ -36,7 +36,7 @@ import {
  */
 
 function project(): string {
-  const dir = join(scratchDir("infinitary-e2e-program-"), "meterlab");
+  const dir = join(scratchDir("miko-crew-e2e-program-"), "meterlab");
   const git = (args: string[]) => execFileSync("git", args, { cwd: dir });
   execFileSync("git", ["init", "--quiet", "--initial-branch=main", dir]);
   writeFileSync(join(dir, "README.md"), "# meterlab\n");
@@ -46,7 +46,7 @@ function project(): string {
 }
 
 test("a crewmate's program files its parts as child tasks, hands each result on, closes done with its result and steers the crewmate", async () => {
-  const userDataDir = scratchDir("infinitary-program-run-");
+  const userDataDir = scratchDir("miko-crew-program-run-");
   const db = openDatabase(userDataDir);
   // TaskService performs boot recovery in its constructor, so construct it
   // only before launch. Reconstructing it in a poll writes over live turns.

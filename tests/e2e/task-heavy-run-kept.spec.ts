@@ -73,7 +73,7 @@ async function openTimeline(page: Page, key: string) {
 
 test("a run on the first mate's computer is kept on its task once, read as Checks and Waiting in line, and stays after a restart", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-e2e-heavy-run-kept-");
+  const userDataDir = scratchDir("miko-crew-e2e-heavy-run-kept-");
   let app = await launchApp({ userDataDir, scenarios: [loadRun], withMockProvider: true });
   let work: string | undefined;
   try {
@@ -192,7 +192,7 @@ const rows =
 
 test("a run that ended on a joined computer before its app started is kept on its task once it is in reach", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-e2e-heavy-run-kept-home-");
+  const userDataDir = scratchDir("miko-crew-e2e-heavy-run-kept-home-");
   const db = openDatabase(userDataDir);
   const task = seedTask(new TaskService({ db, strict: true }), {
     id: "chart-harbour",
@@ -207,7 +207,7 @@ test("a run that ended on a joined computer before its app started is kept on it
     const invite = await app.page.evaluate(() =>
       window.infinitary.devices.invite({ kind: "work" }),
     );
-    const dataDir = scratchDir("infinitary-e2e-heavy-run-kept-computer-");
+    const dataDir = scratchDir("miko-crew-e2e-heavy-run-kept-computer-");
     const joined = await joinHome({
       text: invite.link,
       dataDir,

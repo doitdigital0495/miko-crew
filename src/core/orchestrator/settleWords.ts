@@ -105,7 +105,7 @@ export function folderNotUpdatedText(
   const why = `Merged, but your project's folder was not brought up to date: ${folderRefreshWords(cause)}.`;
   if (!repair) return why;
   return repair.filed
-    ? `${why} Infinitary started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`
+    ? `${why} Miko Crew started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`
     : `${why} ${repair.key} "${FOLDER_REPAIR_TITLE}" is already doing it.`;
 }
 
@@ -128,7 +128,7 @@ export function folderMissingText(
   const why = `Your project's folder ${folder} is missing, so ${what}.`;
   if (!repair) return why;
   return repair.filed
-    ? `${why} Infinitary started ${repair.key} "${FOLDER_REPAIR_TITLE}" to bring it back.`
+    ? `${why} Miko Crew started ${repair.key} "${FOLDER_REPAIR_TITLE}" to bring it back.`
     : `${why} ${repair.key} "${FOLDER_REPAIR_TITLE}" is already bringing it back.`;
 }
 
@@ -139,7 +139,7 @@ export function folderMissingText(
  */
 export function pullLeftOpenText(repair: { key: string; filed: boolean }): string {
   return repair.filed
-    ? `Infinitary started ${repair.key} "${PULL_REPAIR_TITLE}" to close it.`
+    ? `Miko Crew started ${repair.key} "${PULL_REPAIR_TITLE}" to close it.`
     : `${repair.key} "${PULL_REPAIR_TITLE}" is already closing it.`;
 }
 
@@ -167,7 +167,7 @@ export function closedWithoutClick(reason: string): ClosedWithoutClick | undefin
  * instead.
  */
 export const CLOSE_LINE_MARK = "data-close-line";
-const CLOSE_LINE_OPEN = `<p class="inf-panel" ${CLOSE_LINE_MARK}>`;
+const CLOSE_LINE_OPEN = `<p class="miko-panel" ${CLOSE_LINE_MARK}>`;
 const CLOSE_LINE = new RegExp(`${CLOSE_LINE_OPEN}[\\s\\S]*?</p>`);
 
 export function closedLine(key: string, outcome: ClosedWithoutClick, sentence?: string): string {
@@ -218,7 +218,7 @@ export function droppedSaid(sentence: string): Said {
  * its `data-merge-line` mark, never by its words.
  */
 export const MERGE_LINE_MARK = "data-merge-line";
-const MERGE_LINE_OPEN = `<p class="inf-panel" ${MERGE_LINE_MARK}>`;
+const MERGE_LINE_OPEN = `<p class="miko-panel" ${MERGE_LINE_MARK}>`;
 const MERGE_LINE = new RegExp(`${MERGE_LINE_OPEN}[\\s\\S]*?</p>`);
 
 const MERGE_SETTING_SAID = {
@@ -239,7 +239,7 @@ export function mergedWords(at: string, onItsOwn: boolean): string {
 }
 
 export function pendingMergeLine(source: keyof typeof MERGE_SETTING_WORDS): string {
-  return `${MERGE_LINE_OPEN}${saidMark(said("mergesOnItsOwn"), "strong")} · ${saidMark(said("mergesNext"))}<br>${saidMark(MERGE_SETTING_SAID[source], "span", 'class="inf-muted"')}</p>`;
+  return `${MERGE_LINE_OPEN}${saidMark(said("mergesOnItsOwn"), "strong")} · ${saidMark(said("mergesNext"))}<br>${saidMark(MERGE_SETTING_SAID[source], "span", 'class="miko-muted"')}</p>`;
 }
 
 /** The line after the merge; `change` is the pull request as the card names it ("PR #476"). */
@@ -255,8 +255,8 @@ export function mergedLine(input: {
   const change = input.change
     ? ` · ${
         input.change.url && /^https:\/\//.test(input.change.url)
-          ? `<a class="inf-mono" href="${escapeCardText(input.change.url)}">${escapeCardText(input.change.label)}</a>`
-          : `<span class="inf-mono">${escapeCardText(input.change.label)}</span>`
+          ? `<a class="miko-mono" href="${escapeCardText(input.change.url)}">${escapeCardText(input.change.label)}</a>`
+          : `<span class="miko-mono">${escapeCardText(input.change.label)}</span>`
       }`
     : "";
   const continues = input.continues ? `<br>${saidMark(said("mergeContinues"))}` : "";
@@ -308,7 +308,7 @@ export function contributionStatusLine(record: TaskRecord): string {
   const change = record.delivery?.prNumber;
   const link =
     url && /^https:\/\//.test(url) && change !== undefined
-      ? ` · <a class="inf-mono" href="${escapeCardText(url)}">${escapeCardText(changeName(record, change))}</a>`
+      ? ` · <a class="miko-mono" href="${escapeCardText(url)}">${escapeCardText(changeName(record, change))}</a>`
       : "";
   return `${MERGE_LINE_OPEN}<strong>${words}</strong>${link}</p>`;
 }

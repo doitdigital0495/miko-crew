@@ -1,7 +1,7 @@
 # A .env file
 
 A `.env` file holds `NAME=value` lines; comments, blank lines, an `export` prefix and quoted or multi-line values are read as a `.env` loader reads them.
-Infinitary reads the file itself, so you never open it.
+Miko Crew reads the file itself, so you never open it.
 
 ## Which file
 
@@ -11,7 +11,7 @@ A file whose values are encrypted (dotenvx, sops) holds no usable values: report
 
 ## Bring
 
-Leave `secrets` out, so Infinitary reads the file first and its card lists every name it found, for the captain to tick:
+Leave `secrets` out, so Miko Crew reads the file first and its card lists every name it found, for the captain to tick:
 
 ```sh
 infinitary-secrets-axi bring --id dotenv-shop --reason 'Move the secrets in the .env file of the shop project into Secrets' --from '{"tool":".env file","source":{"file":"/Users/me/code/shop/.env"},"reads":"lines"}'

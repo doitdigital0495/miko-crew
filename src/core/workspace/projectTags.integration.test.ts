@@ -30,7 +30,7 @@ const run = (dir: string, ...args: string[]) =>
 
 /** A folder with three commits on main, oldest first. */
 function history(): { folder: string; commits: string[] } {
-  const folder = scratchDir("infinitary-ancestry-");
+  const folder = scratchDir("miko-crew-ancestry-");
   run(folder, "init", "--quiet", "--initial-branch=main");
   const commits = ["first", "second", "third"].map((title) => {
     run(folder, "commit", "--quiet", "--allow-empty", "-m", title);
@@ -55,7 +55,7 @@ describe("holds", () => {
 
   it("keeps no answer from a git failure, so a commit fetched later is found", async () => {
     const upstream = history();
-    const folder = scratchDir("infinitary-ancestry-clone-");
+    const folder = scratchDir("miko-crew-ancestry-clone-");
     run(folder, "clone", "--quiet", upstream.folder, ".");
     run(upstream.folder, "commit", "--quiet", "--allow-empty", "-m", "fourth");
     const fourth = run(upstream.folder, "rev-parse", "HEAD");
@@ -76,7 +76,7 @@ describe("holds", () => {
     const [first, second, third] = upstream.commits as [string, string, string];
     run(upstream.folder, "branch", "side", first);
     // The folder holds main's newest commit and the side branch's, with the history between them cut.
-    const folder = scratchDir("infinitary-ancestry-shallow-");
+    const folder = scratchDir("miko-crew-ancestry-shallow-");
     run(folder, "clone", "--quiet", "--depth=1", `file://${upstream.folder}`, ".");
     run(folder, "fetch", "--quiet", "--depth=1", "origin", "side:side");
     const kept = new KeptAncestry(10);

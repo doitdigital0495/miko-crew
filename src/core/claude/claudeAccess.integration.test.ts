@@ -77,7 +77,7 @@ function tokenCommand(home: string): { command: string; runs: () => number } {
 function boxedCrewmate(
   access: (home: string) => ClaudeAccessSettings | Promise<ClaudeAccessSettings>,
 ) {
-  const home = scratchDir("infinitary-claude-access-home-");
+  const home = scratchDir("miko-crew-claude-access-home-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "settings", ...(client ? { client } : {}) },
@@ -97,7 +97,7 @@ function boxedCrewmate(
     accessSettings: () => settings,
   });
   const spec = crewmateSessionSpec(
-    appPathsFor(scratchDir("infinitary-claude-access-app-")),
+    appPathsFor(scratchDir("miko-crew-claude-access-app-")),
     {
       ...crewmateToolDelegate(),
       machineId: LOCAL_MACHINE_ID,

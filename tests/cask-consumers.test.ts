@@ -92,7 +92,7 @@ type Run = { status: number | null; stdout: string; stderr: string };
 
 /** The scratch world: an isolated Homebrew, its tap, and the stand-in artifacts. */
 function scratchWorld(installed: string, version: string) {
-  const dir = realpathSync(scratchDir("infinitary-cask-consumers-"));
+  const dir = realpathSync(scratchDir("miko-crew-cask-consumers-"));
   const prefix = join(dir, "homebrew");
   const home = join(dir, "home");
   const applications = join(dir, "Applications");
@@ -185,7 +185,7 @@ function scratchWorld(installed: string, version: string) {
   // The stand-in app: the real bundle's name and shape, the stand-in's id,
   // numeric bundle versions, and its logical version where the test reads it.
   const artifactsByVersion = new Map<string, { zip: string; sha256: string }>();
-  const standIn = (version: string, name = "Infinitary", bundleId = STAND_IN_BUNDLE_ID) => {
+  const standIn = (version: string, name = "Miko Crew", bundleId = STAND_IN_BUNDLE_ID) => {
     const known = artifactsByVersion.get(`${name} ${version}`);
     if (known) return known;
     const app = join(artifacts, name, version, `${name}.app`);
@@ -304,7 +304,7 @@ function scratchWorld(installed: string, version: string) {
 
   const appSupport = join(home, "Library", "Application Support");
   const dataRoot = join(appSupport, "infinitary");
-  const installedVersion = (app = "Infinitary") =>
+  const installedVersion = (app = "Miko Crew") =>
     readFileSync(
       join(applications, `${app}.app`, "Contents", "Resources", "logical-version"),
       "utf8",
@@ -962,10 +962,10 @@ hooks.sort_by { |artifact| phases.index(artifact.class.dsl_key) }.each(&:install
   // Homebrew upgrade loads the installed cask's own file, quits and removes
   // Firstmate 3000.app, then installs whatever app the new version names"):
   // someone on Firstmate 3000's alpha cask runs the command they always ran
-  // and lands on Infinitary, its marker in Infinitary's folder saying so, and
-  // Infinitary's own reader keeps naming that command.
+  // and lands on Miko Crew, its marker in Miko Crew's folder saying so, and
+  // Miko Crew's own reader keeps naming that command.
   it.each(versions)(
-    "Homebrew %s moves a Firstmate 3000 alpha installation to Infinitary through its usual command",
+    "Homebrew %s moves a Firstmate 3000 alpha installation to Miko Crew through its usual command",
     async (version) => {
       const world = scratchWorld(homebrew as string, version);
       const { brewOk } = world;
@@ -1052,7 +1052,7 @@ hooks.sort_by { |artifact| phases.index(artifact.class.dsl_key) }.each(&:install
         channel: "alpha",
         cameThroughOldCask: true,
       });
-      // Firstmate 3000's saved work waits, untouched, for Infinitary's first launch to move it.
+      // Firstmate 3000's saved work waits, untouched, for Miko Crew's first launch to move it.
       expect(world.savedWork(oldRoot)).toEqual(seeded);
 
       const tapped = brewOk("--repository", OLD).trim();

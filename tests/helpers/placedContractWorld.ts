@@ -129,7 +129,7 @@ export async function placedContractWorld<T extends Pick<ContractWorld, "factory
   started.closes.push(() => db.close());
   const now = options.now ?? (() => Date.now());
   const tasks = new TaskService({ db, now });
-  const homeRoot = scratchDir("infinitary-placed-contract-home-");
+  const homeRoot = scratchDir("miko-crew-placed-contract-home-");
   const pairing = new DevicePairing({
     dir: join(homeRoot, "devices"),
     onProblem: () => {},
@@ -168,7 +168,7 @@ export async function placedContractWorld<T extends Pick<ContractWorld, "factory
     reopened: () => {},
   });
   const dispatch = (async (channel, rawArgs, actor) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "miko:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -196,7 +196,7 @@ export async function placedContractWorld<T extends Pick<ContractWorld, "factory
   await connection.settled();
 
   // The computer, joined as another user, whose working copy for the task is its own folder.
-  const dataDir = scratchDir("infinitary-placed-contract-computer-");
+  const dataDir = scratchDir("miko-crew-placed-contract-computer-");
   const joined = await joinHome({
     text: link,
     dataDir,

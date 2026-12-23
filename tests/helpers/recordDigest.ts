@@ -31,7 +31,7 @@ function isDatabase(path: string): boolean {
 
 /** One database's rows, read from a scratch copy; throws when it does not open whole. */
 export function databaseDigest(file: string): string {
-  const copy = join(scratchDir("infinitary-record-digest-"), "read.db");
+  const copy = join(scratchDir("miko-crew-record-digest-"), "read.db");
   copyFileSync(file, copy);
   if (existsSync(`${file}-wal`)) copyFileSync(`${file}-wal`, `${copy}-wal`);
   const db = new Database(copy, { readonly: true });

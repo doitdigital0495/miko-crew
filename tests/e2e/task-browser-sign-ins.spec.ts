@@ -37,7 +37,7 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
   const site = new URL(url).host;
-  const userDataDir = scratchDir("infinitary-trusted-site-");
+  const userDataDir = scratchDir("miko-crew-trusted-site-");
   // The captain signed in to the club in the kept profile once, under Ask me each time.
   new WebSignIns(join(userDataDir, "web-sign-ins")).record(site, { automatic: false });
   let launched = await launchSecrets({ userDataDir, scenarios: [savedSiteVisit] });

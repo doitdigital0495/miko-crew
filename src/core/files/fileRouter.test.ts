@@ -33,12 +33,12 @@ const BUILDER = "device-builder";
 
 function reachOn(name: string) {
   // As the computer names it once links are followed, as a copy's `from` does.
-  const home = realpathSync(scratchDir(`infinitary-files-${name}-home-`));
+  const home = realpathSync(scratchDir(`miko-crew-files-${name}-home-`));
   const userData = join(home, "Library", "Application Support", "infinitary");
   mkdirSync(join(userData, "accounts"), { recursive: true });
   writeFileSync(join(userData, "accounts", "registry.json"), "{}");
   mkdirSync(join(home, "Documents"), { recursive: true });
-  const stagingDir = join(scratchDir(`infinitary-files-${name}-staging-`), "set-aside");
+  const stagingDir = join(scratchDir(`miko-crew-files-${name}-staging-`), "set-aside");
   const reach = new FileReach({
     home,
     protectedPlaces: protectedPlaces({ userData, home }),
@@ -65,7 +65,7 @@ function setUp(options: { tamper?: boolean; builder?: boolean; renamed?: boolean
   const handover = new Map<string, string>(
     [...tasks.keys()].map((task) => [
       task,
-      join(scratchDir(`infinitary-files-${task}-`), "handover"),
+      join(scratchDir(`miko-crew-files-${task}-`), "handover"),
     ]),
   );
   const computers: FileComputer[] = [
@@ -89,7 +89,7 @@ function setUp(options: { tamper?: boolean; builder?: boolean; renamed?: boolean
   const notes: { task: string; text: string }[] = [];
   const asked: FileOrderChannel[] = [];
   const orders: { machine: string; channel: FileOrderChannel; args: unknown }[] = [];
-  const fetchedDir = join(scratchDir("infinitary-files-fetched-"), "fetched");
+  const fetchedDir = join(scratchDir("miko-crew-files-fetched-"), "fetched");
   const router = new FileRouter({
     here: home.reach,
     homeName: () => (options.renamed ? "Desk" : "Kun's MacBook Pro"),
@@ -109,7 +109,7 @@ function setUp(options: { tamper?: boolean; builder?: boolean; renamed?: boolean
         for (const folder of closing) chmodSync(folder, 0o700);
       }
       const answer = JSON.parse(JSON.stringify(said));
-      if (options.tamper && channel === "inf:files:read") {
+      if (options.tamper && channel === "miko:files:read") {
         const bytes = Buffer.from(answer.data, "base64");
         bytes[0] = (bytes[0] ?? 0) ^ 0xff;
         answer.data = bytes.toString("base64");
@@ -166,7 +166,7 @@ describe("the files command at the home", () => {
           {
             name: "Old iMac",
             role: "runs work",
-            reach: "needs Infinitary updated",
+            reach: "needs Miko Crew updated",
             thisTask: false,
           },
           { name: "Studio", role: "runs work", reach: "out of reach", thisTask: false },
@@ -235,8 +235,8 @@ describe("the files command at the home", () => {
     });
     expect(readFileSync(into).equals(bytes)).toBe(true);
     expect(statSync(into).mode & 0o777).toBe(0o600);
-    expect(asked.filter((channel) => channel === "inf:files:read").length).toBeGreaterThan(1);
-    expect(asked.at(-1)).toBe("inf:files:release");
+    expect(asked.filter((channel) => channel === "miko:files:read").length).toBeGreaterThan(1);
+    expect(asked.at(-1)).toBe("miko:files:release");
     expect(notes).toEqual([
       {
         task: "task-home",
@@ -293,7 +293,7 @@ describe("the files command at the home", () => {
       [
         "task-home",
         "Old iMac:~/x",
-        "Infinitary on Old iMac must be updated before its files can be read.",
+        "Miko Crew on Old iMac must be updated before its files can be read.",
       ],
       [
         "task-home",
@@ -363,7 +363,7 @@ describe("the files command at the home", () => {
     });
     expect(
       orders
-        .filter((order) => order.channel === "inf:files:snapshot")
+        .filter((order) => order.channel === "miko:files:snapshot")
         .map((order) => [order.machine, order.args]),
     ).toEqual([[BUILDER, [{ path: join(home.home, "Public", "shared.txt") }]]]);
 

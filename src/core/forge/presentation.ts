@@ -281,13 +281,13 @@ function legacyPresentationCardBody(story: ChangePresentation): string {
             if (entry.poster && !asset.durationMs)
               throw new Error("The recording's measured duration is missing.");
             const demo = entry.poster
-              ? ` data-inf-demo="${assetUrl(entry.asset)}" data-inf-demo-duration="${asset.durationMs}"`
+              ? ` data-miko-demo="${assetUrl(entry.asset)}" data-miko-demo-duration="${asset.durationMs}"`
               : "";
-            return `<figure${view.kind === "new" ? " data-inf-new" : ""}${demo}><img src="${assetUrl(entry.poster ?? entry.asset)}" alt="${text(entry.alt)}" width="${poster.width}" height="${poster.height}"><figcaption>${text(view.caption)}</figcaption></figure>${entry.applicability ? `<p>Evidence applicability: ${text(entry.applicability)}</p>` : ""}`;
+            return `<figure${view.kind === "new" ? " data-miko-new" : ""}${demo}><img src="${assetUrl(entry.poster ?? entry.asset)}" alt="${text(entry.alt)}" width="${poster.width}" height="${poster.height}"><figcaption>${text(view.caption)}</figcaption></figure>${entry.applicability ? `<p>Evidence applicability: ${text(entry.applicability)}</p>` : ""}`;
           })
           .join("\n");
         return figures && adjacentPictures(story, view, role)
-          ? `<div class="inf-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${figures}</div>`
+          ? `<div class="miko-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${figures}</div>`
           : figures;
       })
       .join("\n");
@@ -302,10 +302,10 @@ function legacyPresentationCardBody(story: ChangePresentation): string {
     "<h3>After</h3>",
     paragraphs(story.after),
     views("after"),
-    story.noPicture ? `<p data-inf-no-picture>${text(story.noPicture)}</p>` : "",
+    story.noPicture ? `<p data-miko-no-picture>${text(story.noPicture)}</p>` : "",
     "<h4>Verified</h4>",
     paragraphs(story.verification),
-    `<p class="inf-mono">${text(versionWords(story))}</p>`,
+    `<p class="miko-mono">${text(versionWords(story))}</p>`,
     story.unfinished.length ? `<h4>Not done</h4>${paragraphs(story.unfinished)}` : "",
   ]
     .filter(Boolean)

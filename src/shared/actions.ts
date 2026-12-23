@@ -101,14 +101,14 @@ export function integrationSignInValue(
   channel: CoreInvokeChannel,
   args: readonly unknown[],
 ): { kind?: IntegrationKind; host?: string } {
-  if (channel === "inf:integrations:sign-in") return { kind: args[0] as IntegrationKind };
-  if (channel === "inf:forges:sign-in") {
+  if (channel === "miko:integrations:sign-in") return { kind: args[0] as IntegrationKind };
+  if (channel === "miko:forges:sign-in") {
     const host = String(args[0]);
     if (host === INTEGRATIONS_SIGN_IN_HOST) return { kind: "github" };
     const kind = signInHost(kindByName(host))?.serverIntegration;
     return kind ? { kind, host } : { host };
   }
-  if (channel === "inf:forges:sign-in-cli") {
+  if (channel === "miko:forges:sign-in-cli") {
     // GitHub CLI's sign-in serves GitHub hosts alone: github.com, or GitHub Enterprise.
     const host = hostOfAddress(String(args[0])) ?? undefined;
     if (host === INTEGRATIONS_SIGN_IN_HOST) return { kind: "github" };
@@ -134,8 +134,8 @@ function presence(field: "startAtLogin" | "showInDock", label: string): ActionLi
     area: "general",
     tier: "asked",
     fields: [field],
-    change: "inf:presence:set",
-    current: "inf:presence:get",
+    change: "miko:presence:set",
+    current: "miko:presence:get",
     value: z.strictObject({ enabled: z.boolean() }),
     line: `${label} when asked.`,
     toRequest: (v, c) => [{ ...(c as object), [field]: v.enabled }],
@@ -224,8 +224,8 @@ const actionLines = {
     area: "projects",
     tier: "hands",
     proposes: true,
-    change: "inf:repos:setup",
-    current: "inf:repos:list",
+    change: "miko:repos:setup",
+    current: "miko:repos:list",
     value: projectSetupProposalSchema,
     line: "Propose a project at any time - on the captain's message, a crewmate's report, or your own judgment: app_change checks it, changes nothing, and puts up the captain's setup card, where only their Start or Add project click adds it. clone needs origin (remote URL), init needs name (new local project), adopt needs path (an existing folder, read from the home folder unless absolute; a plain one gets git). clone and init go in the projects folder; adopt links in place, and the card also offers a fresh clone when the folder has a remote. Pass key (2-4 letters or digits, INF for INF-1) only when the captain chose the task key; otherwise the app derives one from the name, and it refuses a key another project has. To add a repository to an existing project instead, pass project (that project's task key) and no key; its tasks then take that key, and Scratch and the personal workspace take none. Suggest delivery, autonomy, rigor and runsOn (work computer name/id, or null) only when you know them; the card otherwise shows today's defaults. Pass work whenever the captain's ask names work: a few words for what you start once they add it, which the setup card leads with. To propose 2 to 24 projects on one card, pass kind batch with projects (each a single proposal plus an optional one-line note shown beside its row) and one shared work: every row arrives ticked and opens to its five settings, and Add projects sets up each ticked row independently. You hear once how they answered. A project already on the list gets no card and is named instead; project-move puts it in another project. Settings adds its own projects at once.",
     toRequest: (v, _c, expandHome) => {
@@ -243,8 +243,8 @@ const actionLines = {
   "project-remove": {
     area: "projects",
     tier: "own-words",
-    change: "inf:repos:remove",
-    current: "inf:repos:list",
+    change: "miko:repos:remove",
+    current: "miko:repos:list",
     value: z.strictObject({ repoId: z.string().min(1) }),
     line: "Remove a project from the list when the captain asks you to in their own words. Its folder, files and history are never touched, and finished tasks stay readable. Refused while tasks are still planned or working on it; the refusal names them. To combine projects, move repositories with project-move, never remove and add them back.",
     toRequest: (v) => [v.repoId],
@@ -254,8 +254,8 @@ const actionLines = {
   "project-settings": {
     area: "projects",
     tier: "asked",
-    change: "inf:repos:configure",
-    current: "inf:repos:list",
+    change: "miko:repos:configure",
+    current: "miko:repos:list",
     value: z.strictObject({
       repoId: z.string().min(1),
       changes: repoPolicyPatchSchema,
@@ -270,8 +270,8 @@ const actionLines = {
   "project-file-apply": {
     area: "projects",
     tier: "yours",
-    change: "inf:repos:apply-file-settings",
-    current: "inf:repos:list",
+    change: "miko:repos:apply-file-settings",
+    current: "miko:repos:list",
     value: z.strictObject({
       repoId: z.string().min(1),
       commit: z.string().regex(/^[0-9a-f]{40}$/),
@@ -294,8 +294,8 @@ const actionLines = {
   "project-move": {
     area: "projects",
     tier: "asked",
-    change: "inf:repos:move",
-    current: "inf:projects:list",
+    change: "miko:repos:move",
+    current: "miko:projects:list",
     value: z.strictObject({
       repoIds: z.array(z.string().min(1)).min(1),
       project: repoMoveTargetSchema,
@@ -324,8 +324,8 @@ const actionLines = {
   "project-name": {
     area: "projects",
     tier: "asked",
-    change: "inf:projects:rename",
-    current: "inf:projects:list",
+    change: "miko:projects:rename",
+    current: "miko:projects:list",
     value: z.strictObject({
       projectId: z.string().min(1),
       name: z.string().trim().min(1),
@@ -351,8 +351,8 @@ const actionLines = {
   "project-runs-on": {
     area: "projects",
     tier: "asked",
-    change: "inf:devices:runs-on",
-    current: "inf:repos:list",
+    change: "miko:devices:runs-on",
+    current: "miko:repos:list",
     value: z.strictObject({
       repoId: z.string().min(1),
       deviceId: z.string().min(1).max(64).nullable(),
@@ -379,8 +379,8 @@ const actionLines = {
     area: "general",
     tier: "hands",
     handover: "devices",
-    change: "inf:devices:invite",
-    current: "inf:devices:list",
+    change: "miko:devices:invite",
+    current: "miko:devices:list",
     value: z.strictObject({
       name: deviceNameSchema.optional(),
       how: z.enum(["link", "command", "another-user", "address", "phone"]).optional(),
@@ -432,7 +432,7 @@ const actionLines = {
           title: name ? `Add your ${name} by a command` : `Add a ${COMPUTER.one} by a command`,
           paragraphs: [
             `Make the command here, then run it once in Terminal on ${name ? `your ${name}` : `that ${COMPUTER.one}`}.`,
-            "It works once, for ten minutes, or thirty when it downloads Infinitary there. Only your click can make it, so I never see it.",
+            "It works once, for ten minutes, or thirty when it downloads Miko Crew there. Only your click can make it, so I never see it.",
           ],
           label: "Make the command",
           decline: "Not now",
@@ -443,7 +443,7 @@ const actionLines = {
         title: name ? `Connect your ${name}` : `Connect a ${COMPUTER.one}`,
         paragraphs: [
           `Your first mate stays on ${HERE.this}. ${name ? `Your ${name}` : `Your other ${COMPUTER.one}`} will show it and can run work for it.`,
-          `Make a link here, then paste it into Infinitary on ${name ? `your ${name}` : `your other ${COMPUTER.one}`}.`,
+          `Make a link here, then paste it into Miko Crew on ${name ? `your ${name}` : `your other ${COMPUTER.one}`}.`,
           "It works once, for ten minutes. Only your click can make it, so I never see it.",
         ],
         label: "Make a link",
@@ -459,8 +459,8 @@ const actionLines = {
     area: "integrations",
     tier: "hands",
     handover: "settings",
-    change: "inf:browser:private-sites:add",
-    current: "inf:browser:private-sites",
+    change: "miko:browser:private-sites:add",
+    current: "miko:browser:private-sites",
     value: z.strictObject({ site: z.string().min(1).max(2_048) }),
     line: "Offer to let task browsers on every computer reach a private site - one on an office, home or VPN network - when a crewmate's report or the captain names one: app_change puts up the app's own card, and only the captain's Allow click adds it to Settings → Integrations → Private sites. Pass site: the name the crewmate gave (wiki.corp.example), or a suffix of two or more parts (.corp.example.com) for every name under it, never an address. A listed site opens over https or http from any page; it never reaches loopback, link-local or cloud metadata addresses, so a program that listens only inside this computer stays out of reach.",
     toRequest: (v) => [v.site],
@@ -494,8 +494,8 @@ const actionLines = {
     area: "general",
     tier: "hands",
     handover: "devices",
-    change: "inf:devices:remove",
-    current: "inf:devices:list",
+    change: "miko:devices:remove",
+    current: "miko:devices:list",
     value: z.strictObject({ deviceId: z.string().min(1) }),
     line: `Remove a device when the captain asks: app_change offers the captain one card whose button removes it in Settings → Devices. Only the captain's click removes it; it is cut off at once and needs a new link or command to join again. A computer that runs work has its tasks stopped and its unmerged work brought here first, then removes what was set up there, and its projects run on ${HERE.this}. Name it by its id from app_state.`,
     toRequest: (v) => [v.deviceId],
@@ -552,9 +552,9 @@ const actionLines = {
     tier: "hands",
     handover: "devices",
     change: null,
-    current: "inf:devices:list",
+    current: "miko:devices:list",
     value: z.strictObject({ deviceId: z.string().min(1) }),
-    line: `Update Infinitary on a computer that runs work when the captain asks: app_change offers them one card whose button brings it to ${HERE.this}'s version - over Remote Login for a ${COMPUTER.one} added by its address, where an Ubuntu install may ask the password of its account there; over the network for any other, except a joined Linux ${COMPUTER.one} that keeps no copy of its own or is too old to say whether it does: one that keeps a copy is still updated over the network, one running Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04 has that package updated over Remote Login, which may ask the password of its account there, and any other is updated there - or, for one too old to update from here, makes the command to run there once. Its running work stops for a moment and goes on after. When this computer runs Infinitary from its code, otherVersion names a source commit instead: that card has a Mac get this computer's committed code, build it and start from it, asks once for each computer and then matches it by itself, keeps that computer's running work paused through the whole download, install and build, which takes minutes, and refuses a computer that is not a Mac. A computer in reach on another version says so as otherVersion in app_state; the app updates an older one by itself as it connects, except a joined Linux ${COMPUTER.one} that keeps no copy of its own or is too old to say, and raises the same card itself when it does not, so offering it then finds that card standing. Name it by its id from app_state.`,
+    line: `Update Miko Crew on a computer that runs work when the captain asks: app_change offers them one card whose button brings it to ${HERE.this}'s version - over Remote Login for a ${COMPUTER.one} added by its address, where an Ubuntu install may ask the password of its account there; over the network for any other, except a joined Linux ${COMPUTER.one} that keeps no copy of its own or is too old to say whether it does: one that keeps a copy is still updated over the network, one running Miko Crew's Ubuntu package on Ubuntu 24.04 or 26.04 has that package updated over Remote Login, which may ask the password of its account there, and any other is updated there - or, for one too old to update from here, makes the command to run there once. Its running work stops for a moment and goes on after. When this computer runs Miko Crew from its code, otherVersion names a source commit instead: that card has a Mac get this computer's committed code, build it and start from it, asks once for each computer and then matches it by itself, keeps that computer's running work paused through the whole download, install and build, which takes minutes, and refuses a computer that is not a Mac. A computer in reach on another version says so as otherVersion in app_state; the app updates an older one by itself as it connects, except a joined Linux ${COMPUTER.one} that keeps no copy of its own or is too old to say, and raises the same card itself when it does not, so offering it then finds that card standing. Name it by its id from app_state.`,
     toRequest: () => [],
     readValue: (c) => ({
       devices: (c as DeviceView[]).map(
@@ -570,7 +570,7 @@ const actionLines = {
         }),
       ),
     }),
-    done: () => "offered to update Infinitary on a computer",
+    done: () => "offered to update Miko Crew on a computer",
     offer: (v, c) => {
       const device = (c as DeviceView[]).find((candidate) => candidate.id === v.deviceId);
       if (!device) throw new Error("No device with that id is on the list. Look with app_state.");
@@ -584,7 +584,7 @@ const actionLines = {
         );
       if (installedThere(device)) throw new Error(installItThereWords(label));
       const cardId = `app-device-update-${cardSlug(device.id)}`;
-      const title = `Update Infinitary on ${label}`;
+      const title = `Update Miko Crew on ${label}`;
       const stops = "Its running work stops for a moment and goes on after.";
       // This computer's code, which the captain's yes lets that computer build and run from
       // now on: said as the card the app raises for it says it (docs/devices.md, "Matching the home's build").
@@ -614,7 +614,7 @@ const actionLines = {
               ? [remoteLoginWords.updateLocalCopyOffer()]
               : device.system === "linux" && route
                 ? [
-                    `I copy ${HERE.this}'s Infinitary there over Remote Login, with your own SSH key, and start it again.`,
+                    `I copy ${HERE.this}'s Miko Crew there over Remote Login, with your own SSH key, and start it again.`,
                     route,
                   ]
                 : [remoteLoginWords.updateDownloadOffer()],
@@ -626,7 +626,7 @@ const actionLines = {
         };
       if (!other) {
         if (device.inReach)
-          throw new Error(`${label} already runs ${HERE.this}'s version of Infinitary.`);
+          throw new Error(`${label} already runs ${HERE.this}'s version of Miko Crew.`);
         throw new Error(
           `${label} is out of reach, so ${HERE.this} cannot tell its version or update it now. Ask again once it is back.`,
         );
@@ -637,7 +637,7 @@ const actionLines = {
           cardId,
           title,
           paragraphs: [
-            "Its version of Infinitary is too old to update from here, so it needs a new command.",
+            "Its version of Miko Crew is too old to update from here, so it needs a new command.",
             hereAsUser
               ? `Make the command here, then run it once in Terminal as ${userDisplayName(device.user as string)}.`
               : `Make the command here, then run it once in Terminal on ${label}.`,
@@ -652,11 +652,11 @@ const actionLines = {
         ...offerParts([
           [
             hereAsUser
-              ? `I start it again on ${HERE.this}'s own Infinitary.`
+              ? `I start it again on ${HERE.this}'s own Miko Crew.`
               : (route ??
                 (other.downloads
                   ? remoteLoginWords.updateConnectionDownloadOffer()
-                  : `I send ${HERE.this}'s Infinitary to it over your network, and it starts again.`)),
+                  : `I send ${HERE.this}'s Miko Crew to it over your network, and it starts again.`)),
           ],
           [stops],
         ]),
@@ -672,7 +672,7 @@ const actionLines = {
     handover: "subscriptions",
     multiMachine: true,
     change: null,
-    current: "inf:devices:sign-ins",
+    current: "miko:devices:sign-ins",
     value: z.strictObject({
       deviceId: z.string().min(1).max(64),
       provider: z.string().min(1).max(256),
@@ -753,7 +753,7 @@ const actionLines = {
     "general",
     "hands",
     `A link carries every address ${HERE.this} has. There is nothing to choose in Settings → Devices.`,
-    ["inf:devices:address:set"],
+    ["miko:devices:address:set"],
     "devices",
     `changed where devices find ${HERE.this}`,
   ),
@@ -762,7 +762,7 @@ const actionLines = {
     "hands",
     // i18n-exempt: served to the first mate, a model, never shown
     `Settings → Devices lists each address a window gave ${HERE.this}, under ${HERE.this}'s own row, each with Remove.`,
-    ["inf:devices:added-address:remove"],
+    ["miko:devices:added-address:remove"],
     "devices",
     // i18n-exempt: activity trail line matching sibling device-* actions
     `removed an address a window gave ${HERE.this}`,
@@ -771,8 +771,8 @@ const actionLines = {
     area: "general",
     tier: "hands",
     handover: "devices",
-    change: "inf:devices:tailscale:set",
-    current: "inf:devices:tailscale:get",
+    change: "miko:devices:tailscale:set",
+    current: "miko:devices:tailscale:get",
     value: z.strictObject({ enabled: z.boolean() }),
     // i18n-exempt: served to the first mate model (English)
     line: `Turn ${HERE.this}'s built-in Tailscale device on or off when asked. Off by default. Only the captain's click in Settings → Devices changes it; app_change puts up the consent card.`,
@@ -807,10 +807,10 @@ const actionLines = {
     fields: ["fonts"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     value: z.strictObject({ slot: z.enum(FONT_SLOTS), font: fontFamilySchema.nullable() }),
-    line: "Set the font of one place when asked: app (the window's words), reading (what the crew writes on cards) or code. font is a family installed on the captain's computer by its exact name, system-ui (ui-monospace for code) for the computer's own font, or null for Infinitary's own. Reading follows the app font while it is null. Settings → Appearance lists the installed fonts.",
+    line: "Set the font of one place when asked: app (the window's words), reading (what the crew writes on cards) or code. font is a family installed on the captain's computer by its exact name, system-ui (ui-monospace for code) for the computer's own font, or null for Miko Crew's own. Reading follows the app font while it is null. Settings → Appearance lists the installed fonts.",
     toRequest: (v, c) => {
       const slot = v.slot as FontSlot;
       const font = v.font as string | null;
@@ -825,13 +825,13 @@ const actionLines = {
       const fonts = (v.fonts ?? {}) as FontChoices;
       const chosen = FONT_SLOTS.filter((slot) => fonts[slot]);
       return chosen.length === 0
-        ? "set every font to Infinitary's own"
+        ? "set every font to Miko Crew's own"
         : `set the fonts: ${chosen.map((slot) => `${slot} ${fonts[slot]}`).join(", ")}`;
     },
     settled: (from, to) => {
       const was = (from.fonts ?? {}) as FontChoices;
       const now = (to.fonts ?? {}) as FontChoices;
-      const named = (font: string | undefined) => font ?? "Infinitary's own";
+      const named = (font: string | undefined) => font ?? "Miko Crew's own";
       const moved = FONT_SLOTS.filter((slot) => was[slot] !== now[slot]);
       return moved.length === 0
         ? "kept the fonts"
@@ -841,8 +841,8 @@ const actionLines = {
   ...panelLines,
   "voice-model": {
     ...owned(
-      "inf:voice:ensure-model",
-      "inf:voice:status",
+      "miko:voice:ensure-model",
+      "miko:voice:status",
       "Download the local voice model when asked; audio stays on this machine.",
       "voice model ready",
     ),
@@ -856,7 +856,7 @@ const actionLines = {
     "intelligence",
     "hands",
     "Add or sign in again to an account in Settings → Intelligence.",
-    ["inf:accounts:add", "inf:accounts:sign-in"],
+    ["miko:accounts:add", "miko:accounts:sign-in"],
     "subscriptions",
     "account sign-in requested",
   ),
@@ -864,7 +864,7 @@ const actionLines = {
     "intelligence",
     "hands",
     "Enter a custom connection in Settings → Intelligence.",
-    ["inf:accounts:custom:save"],
+    ["miko:accounts:custom:save"],
     "subscriptions",
     "custom connection saved",
   ),
@@ -872,7 +872,7 @@ const actionLines = {
     "intelligence",
     "hands",
     "Enter or remove a decision key in Settings → Intelligence.",
-    ["inf:decisions:key:set", "inf:decisions:key:remove"],
+    ["miko:decisions:key:set", "miko:decisions:key:remove"],
     "subscriptions",
     "decision key changed",
   ),
@@ -885,13 +885,13 @@ const actionLines = {
     "general",
     "asked",
     "Use update_task, interrupt_crewmate or steer_crewmate for task start, stop, continue and drop, and move_task to move started work to another computer.",
-    ["inf:task:abort", "inf:task:delete", "inf:task:run", "inf:task:move"],
+    ["miko:task:abort", "miko:task:delete", "miko:task:run", "miko:task:move"],
   ),
   settle: guidance(
     "general",
     "asked",
     "Use settle_task for merge or discard; an ask-first merge still needs the captain's click.",
-    ["inf:task:close-done"],
+    ["miko:task:close-done"],
   ),
   "card-close": guidance(
     "general",
@@ -908,8 +908,8 @@ const actionLines = {
   "show-card": {
     area: "general",
     tier: "asked",
-    change: "inf:cards:show",
-    current: "inf:app:healthcheck",
+    change: "miko:cards:show",
+    current: "miko:app:healthcheck",
     value: z.strictObject({ cardId: z.string().trim().min(1).max(128) }),
     line: "Bring a card forward when the captain asks to show or revisit it. A minimized open card returns to the stack; a closed card is read-only. Read cardId from open cards or resolution.card.id in tasks by key. It makes no new card and runs nothing. Never minimize a card yourself.",
     alwaysTrail: true,
@@ -920,8 +920,8 @@ const actionLines = {
   "show-whats-new": {
     area: "general",
     tier: "asked",
-    change: "inf:release-notes:show",
-    current: "inf:release-notes:list",
+    change: "miko:release-notes:show",
+    current: "miko:release-notes:list",
     value: z.strictObject({ version: z.string().trim().min(1).max(64).optional() }),
     line: "Bring a release note forward on the captain's stage when asked what is new or to read the notes again: the newest that listed changes, or the one for a version in current. An open note comes to the front, a closed one comes back read-only. It makes no new card.",
     alwaysTrail: true,
@@ -935,8 +935,8 @@ const actionLines = {
     area: "general",
     tier: "judgment",
     alwaysTrail: true,
-    change: "inf:knowledge:direction:set",
-    current: "inf:knowledge:directions",
+    change: "miko:knowledge:direction:set",
+    current: "miko:knowledge:directions",
     value: directionValueSchema,
     line: "Add, revise or retire one of the captain's standing directions on your own judgment of what they want, whatever began the turn: their words, their choice on any card, a click. evidence is the reason its history keeps. add takes text and scope: everywhere (Everywhere: you and every crewmate read it, in every project or none, for how work is done), captain (First mate only: no crewmate reads it, for how you run the work, such as routing, merges and starts) or a project id (you and that project's crewmates). A heard direction is a yes wherever a crewmate reads it. revise takes id and text, and scope to move it, keeping its id and history; widening to everywhere needs from, the captain's own words or click; retire takes id; expectedRevision is optional. from cites where the captain's own words for this change were heard: turn for words they typed this turn, a card's id for their reply or click there, or crewmate-tab or standing with task naming the task; the host checks them and marks the revision heard there, and refuses a citation it cannot find, saving nothing. Leave from out to save on your judgment alone: the revision is not heard, even when an earlier one was, guides work as an instruction, and is no yes. until {task: a key} on add or revise keeps a rule the captain wants now only until that open task is done: a change task when its change ships, a side-effect task or one assigned to you by closing done after its own waits (a tag holding a build, an outside event). The app retires it then and tells you if the task closes any other way; a revise without until keeps the current one, and until null clears it.",
     toRequest: (v, _current, _expandHome, evidence) => {
@@ -999,8 +999,8 @@ const actionLines = {
   "show-in-dock": presence("showInDock", "show in dock"),
   "release-page": {
     ...owned(
-      "inf:update:open-release",
-      "inf:update:status",
+      "miko:update:open-release",
+      "miko:update:status",
       "Open the release page when asked.",
       "release page opened",
     ),
@@ -1013,15 +1013,15 @@ const actionLines = {
     "integrations",
     "hands",
     "The captain enters or removes an integration's key in Settings → Integrations, never in a message, a card or a task; integrations shows only whether each is kept.",
-    ["inf:integrations:secret", "inf:integrations:client"],
+    ["miko:integrations:secret", "miko:integrations:client"],
     "settings",
     "integration key changed",
   ),
   "integration-check": {
     area: "integrations",
     tier: "asked",
-    change: "inf:integrations:check",
-    current: "inf:integrations:list",
+    change: "miko:integrations:check",
+    current: "miko:integrations:list",
     value: z.strictObject({ id: integrationIdSchema }),
     line: "Check an integration's connection now when asked; its row and integrations read the same answer.",
     toRequest: (v) => [v.id],
@@ -1040,8 +1040,8 @@ const actionLines = {
   "forge-sign-out": {
     area: "projects",
     tier: "own-words",
-    change: "inf:forges:sign-out",
-    current: "inf:forges:list",
+    change: "miko:forges:sign-out",
+    current: "miko:forges:list",
     value: z.strictObject({
       host: z.string().trim().toLowerCase().min(1).max(253),
       deviceId: z.string().min(1).max(64).optional(),
@@ -1068,8 +1068,8 @@ const actionLines = {
   diagnostics: {
     fields: ["diagnostics"],
     ...owned(
-      "inf:settings:sharing:set",
-      "inf:settings:sharing:get",
+      "miko:settings:sharing:set",
+      "miko:settings:sharing:get",
       "Diagnostics stays yours: Settings → General, beside the preview.",
       "diagnostics changed",
     ),
@@ -1082,8 +1082,8 @@ const actionLines = {
   contribution: {
     fields: ["contribution"],
     ...owned(
-      "inf:settings:sharing:set",
-      "inf:settings:sharing:get",
+      "miko:settings:sharing:set",
+      "miko:settings:sharing:get",
       "Contribution stays yours; unavailable until its terms are published.",
       "contribution changed",
     ),
@@ -1095,8 +1095,8 @@ const actionLines = {
   },
   "sharing-ask": {
     ...owned(
-      "inf:settings:sharing:ask",
-      "inf:settings:sharing:get",
+      "miko:settings:sharing:ask",
+      "miko:settings:sharing:get",
       "Answering the sharing ask stays yours in Settings → General.",
       "sharing ask answered",
     ),
@@ -1104,15 +1104,15 @@ const actionLines = {
     readValue: (c) => ({ askPending: (c as SharingView).askPending }),
   },
   purge: owned(
-    "inf:retention:purge",
-    "inf:app:healthcheck",
+    "miko:retention:purge",
+    "miko:app:healthcheck",
     "Purge stays yours in Settings → General; it erases this conversation.",
     "task data purged",
   ),
   "panels-switch": {
     ...owned(
-      "inf:settings:panels:set",
-      "inf:shell:preferences",
+      "miko:settings:panels:set",
+      "miko:shell:preferences",
       "The panels switch stays yours in Settings → General.",
       "panels switch changed",
     ),
@@ -1124,8 +1124,8 @@ const actionLines = {
     fields: ["enabled", "key"],
     area: "general",
     tier: "own-words",
-    change: "inf:settings:dictation:set",
-    current: "inf:settings:dictation:get",
+    change: "miko:settings:dictation:set",
+    current: "miko:settings:dictation:get",
     value: z
       .strictObject({ enabled: z.boolean().optional(), key: dictationKeySchema.optional() })
       .refine((v) => v.enabled !== undefined || v.key !== undefined, {
@@ -1147,8 +1147,8 @@ const actionLines = {
   "firstmate-model": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:firstmate-model:set",
-    current: "inf:settings:firstmate-model:get",
+    change: "miko:settings:firstmate-model:set",
+    current: "miko:settings:firstmate-model:get",
     value: z.strictObject({
       model: z.strictObject({ provider: z.string().min(1), id: z.string().min(1) }).nullable(),
     }),
@@ -1161,8 +1161,8 @@ const actionLines = {
   "firstmate-account": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:firstmate-account:set",
-    current: "inf:settings:firstmate-account:get",
+    change: "miko:settings:firstmate-account:set",
+    current: "miko:settings:firstmate-account:get",
     value: z.strictObject({ accountId: z.string().min(1).nullable() }),
     line: "Choose which account of its model's provider the first mate answers on, by id; null lets the app pick by allowance when it next binds. Applies after this answer, never mid-turn. Crew work's preferred account is account-prefer.",
     toRequest: (v) => [v.accountId],
@@ -1172,8 +1172,8 @@ const actionLines = {
   "crew-slots": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:models:slots:set",
-    current: "inf:models:slots",
+    change: "miko:models:slots:set",
+    current: "miko:models:slots",
     value: z.strictObject({
       key: z.string().regex(/^[^/]+\/.+$/),
       slot: slotSchema,
@@ -1187,8 +1187,8 @@ const actionLines = {
   "crew-speed": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:models:speed:set",
-    current: "inf:models:slots",
+    change: "miko:models:speed:set",
+    current: "miko:models:slots",
     value: z.strictObject({ key: z.string().regex(/^[^/]+\/.+$/), speed: crewSpeedSchema }),
     line: "Set one Codex model’s crew speed across supporting accounts. Ultrafast uses 8× plan allowance or 6× purchased credits; Standard is the default. The first mate and Decisions stay Standard.",
     toRequest: (v) => [v.key, v.speed],
@@ -1198,8 +1198,8 @@ const actionLines = {
   "crew-reasoning": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:models:reasoning:set",
-    current: "inf:models:slots",
+    change: "miko:models:reasoning:set",
+    current: "miko:models:slots",
     value: z.strictObject({
       key: z.string().regex(/^[^/]+\/.+$/),
       slot: slotSchema,
@@ -1214,8 +1214,8 @@ const actionLines = {
   "crew-slots-reset": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:models:slots:reset",
-    current: "inf:models:slots",
+    change: "miko:models:slots:reset",
+    current: "miko:models:slots",
     value: z.strictObject({ provider: z.string().min(1).optional() }),
     line: "Reset crew slots to starters for one provider, or all providers when omitted.",
     toRequest: (v) => (v.provider ? [v.provider] : []),
@@ -1226,8 +1226,8 @@ const actionLines = {
     fields: ["pins", "dormantPins"],
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:routing:set",
-    current: "inf:settings:routing:get",
+    change: "miko:settings:routing:set",
+    current: "miko:settings:routing:get",
     value: z
       .strictObject({
         pins: z
@@ -1238,7 +1238,7 @@ const actionLines = {
       .refine((v) => (v.pins === undefined) !== (v.restore === undefined), {
         message: "model-pins takes pins, or restore alone",
       }),
-    line: "Replace the ordered model pins that Infinitary tries first. restore true puts back the saved pins (dormant) after the current ones, as Settings → Intelligence's Restore does.",
+    line: "Replace the ordered model pins that Miko Crew tries first. restore true puts back the saved pins (dormant) after the current ones, as Settings → Intelligence's Restore does.",
     toRequest: (v, c) => {
       const routing = c as RoutingSettings;
       if (v.restore !== true) return [{ ...routing, pins: v.pins }];
@@ -1256,8 +1256,8 @@ const actionLines = {
     fields: ["answerer"],
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:decisions:set",
-    current: "inf:settings:decisions",
+    change: "miko:settings:decisions:set",
+    current: "miko:settings:decisions",
     value: z.strictObject({ answerer: decisionAnswererSchema }),
     line: "Choose the decision model. Existing outbound consent is preserved; keys and consent stay in Settings.",
     toRequest: (v, c) => [{ ...(c as DecisionsView).settings, answerer: v.answerer }],
@@ -1267,8 +1267,8 @@ const actionLines = {
   "refresh-usage": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:quota:refresh",
-    current: "inf:quota:snapshot",
+    change: "miko:quota:refresh",
+    current: "miko:quota:snapshot",
     value: z.strictObject({}),
     line: "Refresh subscription usage when asked; unknown remains unknown.",
     toRequest: () => [],
@@ -1278,8 +1278,8 @@ const actionLines = {
   "account-rename": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:accounts:rename",
-    current: "inf:accounts:list",
+    change: "miko:accounts:rename",
+    current: "miko:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       label: z.string().trim().min(1).max(64),
@@ -1295,8 +1295,8 @@ const actionLines = {
   "account-pause": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:accounts:set-enabled",
-    current: "inf:accounts:list",
+    change: "miko:accounts:set-enabled",
+    current: "miko:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       paused: z.boolean(),
@@ -1312,8 +1312,8 @@ const actionLines = {
   "account-prefer": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:accounts:pin",
-    current: "inf:accounts:list",
+    change: "miko:accounts:pin",
+    current: "miko:accounts:list",
     value: z.strictObject({
       provider: z.string().min(1),
       accountId: z.string().min(1).nullable(),
@@ -1333,8 +1333,8 @@ const actionLines = {
   "account-use-on": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:accounts:use-on",
-    current: "inf:accounts:list",
+    change: "miko:accounts:use-on",
+    current: "miko:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       projects: useOnSchema.nullable(),
@@ -1354,8 +1354,8 @@ const actionLines = {
   "account-keep-going": {
     area: "intelligence",
     tier: "own-words",
-    change: "inf:accounts:keep-going",
-    current: "inf:accounts:list",
+    change: "miko:accounts:keep-going",
+    current: "miko:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       on: z.boolean(),
@@ -1379,8 +1379,8 @@ const actionLines = {
   "account-disconnect": {
     area: "intelligence",
     tier: "own-words",
-    change: "inf:accounts:remove",
-    current: "inf:accounts:list",
+    change: "miko:accounts:remove",
+    current: "miko:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       deviceId: z.string().min(1).max(64).optional(),
@@ -1393,8 +1393,8 @@ const actionLines = {
   "custom-connection-file": {
     area: "intelligence",
     tier: "own-words",
-    change: "inf:accounts:custom:file:set",
-    current: "inf:accounts:custom:file",
+    change: "miko:accounts:custom:file:set",
+    current: "miko:accounts:custom:file",
     value: z.strictObject({ path: z.string().trim().min(1).max(4096).nullable() }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "The connection file this computer reads custom connections from, in Pi's models.json format; null reads none. Only on the captain's own words. The app never writes it, and each connection in it still waits for the captain's approval in Settings → Intelligence.",
@@ -1410,8 +1410,8 @@ const actionLines = {
   "projects-folder": {
     area: "projects",
     tier: "own-words",
-    change: "inf:repos:folder:set",
-    current: "inf:repos:folder",
+    change: "miko:repos:folder:set",
+    current: "miko:repos:folder",
     value: z.strictObject({ path: z.string().trim().min(1).nullable() }),
     line: "Where new projects go; null restores the default. Only on the captain's own words. Existing projects stay put; a missing folder is refused.",
     toRequest: (v, _current, expandHome) => [v.path === null ? null : expandHome(v.path as string)],
@@ -1422,8 +1422,8 @@ const actionLines = {
   "cost-limit": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:cost-limit:set",
-    current: "inf:settings:cost-limit:get",
+    change: "miko:settings:cost-limit:set",
+    current: "miko:settings:cost-limit:get",
     value: z.strictObject({ limit: costLimitSchema }),
     line: "Set the app's per-task cost limit when asked: {usd} in estimated US dollars, or {none:true} for no limit. It counts each task and everything under it, parts included. Project and task choices take precedence. The default lives in Settings → Intelligence.",
     toRequest: (v) => [v.limit],
@@ -1436,8 +1436,8 @@ const actionLines = {
   notifications: {
     area: "general",
     tier: "asked",
-    change: "inf:settings:notifications:set",
-    current: "inf:settings:notifications:get",
+    change: "miko:settings:notifications:set",
+    current: "miko:settings:notifications:get",
     value: z.strictObject({ enabled: z.boolean() }),
     line: "Turn notifications on or off when asked.",
     toRequest: (v) => [v.enabled],
@@ -1447,8 +1447,8 @@ const actionLines = {
   runbook: {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:runbooks:set",
-    current: "inf:settings:runbooks:get",
+    change: "miko:settings:runbooks:set",
+    current: "miko:settings:runbooks:get",
     value: z.strictObject({ id: z.string(), enabled: z.boolean() }),
     line: "Turn a named runbook on or off when asked. Read the available names and ids first.",
     toRequest: (v) => [v.id, v.enabled],
@@ -1459,8 +1459,8 @@ const actionLines = {
   "runbook-copy": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:runbooks:copy",
-    current: "inf:settings:runbooks:get",
+    change: "miko:settings:runbooks:copy",
+    current: "miko:settings:runbooks:get",
     value: z.strictObject({ id: z.string(), copyId: z.string(), name: z.string().min(1) }),
     line: "Copy a built-in runbook into the personal workspace when asked. Choose an unused copyId and a name. The copy starts off and its path is returned in the runbooks list. Edit its files there; turning it on with runbook turns the named built-in off. To restore ours, turn the copy off and ours on.",
     toRequest: (v) => [v.id, v.copyId, v.name],
@@ -1471,8 +1471,8 @@ const actionLines = {
   "personal-resources": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:personal-resources:set",
-    current: "inf:settings:personal-resources:get",
+    change: "miko:settings:personal-resources:set",
+    current: "miko:settings:personal-resources:get",
     value: z.strictObject({ enabled: z.boolean() }),
     line: `Use each ${COMPUTER.one}'s own global instructions and skills for crewmates when asked. Crew rules govern delivery; personal instructions guide style and judgment. MCP and hooks stay off.`,
     toRequest: (v) => [v.enabled],
@@ -1485,8 +1485,8 @@ const actionLines = {
     fields: ["collapsedPanels"],
     area: "panels",
     tier: "asked",
-    change: "inf:settings:layout:set",
-    current: "inf:settings:layout:get",
+    change: "miko:settings:layout:set",
+    current: "miko:settings:layout:get",
     value: z.strictObject({ surface: z.string().min(1).max(64), collapsed: z.boolean() }),
     line: "Collapse or expand a panel by its surface id when asked.",
     toRequest: (v, current) => [
@@ -1508,8 +1508,8 @@ const actionLines = {
   "kept-job-remove": {
     area: "automation",
     tier: "asked",
-    change: "inf:automation:kept-remove",
-    current: "inf:automation:kept",
+    change: "miko:automation:kept-remove",
+    current: "miko:automation:kept",
     value: z.strictObject({ id: z.string().trim().min(1).max(256) }),
     line: "Remove one job kept running past its task's close, by id, when asked: its recorded remove runs on the computer it runs on. A remove that does not finish keeps it listed.",
     toRequest: (v, current) => {

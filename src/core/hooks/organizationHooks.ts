@@ -19,7 +19,7 @@ import { matcherReads } from "./hookWire";
 
 /**
  * An administrator's hooks (docs/hooks.md, "An organization's hooks"): the
- * `hooks` key of the managed policy, in Claude Code's shape. Infinitary runs
+ * `hooks` key of the managed policy, in Claude Code's shape. Miko Crew runs
  * each `command` hook at `PreToolUse` and `PostToolUse` as written - the
  * administrator installed what it runs, so no copy is kept - ahead of the
  * person's hooks, whether or not Hooks is on. One it cannot run as written
@@ -86,7 +86,7 @@ function refusal(problem: OrganizationHookProblem): string {
     args: "it names arguments apart from its command",
   };
   // i18n-exempt: served to the crewmate's model, never shown
-  return `the organization's policy writes it in a way Infinitary cannot run: ${why[problem]}`;
+  return `the organization's policy writes it in a way Miko Crew cannot run: ${why[problem]}`;
 }
 
 function nameOf(command: string): string {
@@ -97,7 +97,7 @@ function nameOf(command: string): string {
 
 /**
  * The organization's hooks that run at the gate, from what a task's policy
- * comes to: each `command` hook at an event Infinitary runs. A matcher that
+ * comes to: each `command` hook at an event Miko Crew runs. A matcher that
  * is not a regular expression covers every call, so its refusal stops them.
  */
 export function organizationRuns(hooks: PolicyHooks | undefined): HookRun[] {

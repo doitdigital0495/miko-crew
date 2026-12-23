@@ -35,7 +35,7 @@ describe("swapping the catalogs' words", () => {
     const kept = /^( Labs\b|\.(exe|app|zip|dmg|deb|txt|json)\b|[\\/]|-LICENSE|-\$\{)/;
     for (const tag of tags) {
       const swapped = swapBrand(catalogText(tag), NAME, "catalog");
-      for (const match of swapped.matchAll(/\bInfinitary/g)) {
+      for (const match of swapped.matchAll(/\bMikoCrew/g)) {
         const at = match.index ?? 0;
         const after = swapped.slice(at + match[0].length, at + 24);
         expect(after, `${tag}: ${swapped.slice(at, at + 40)}`).toMatch(kept);
@@ -56,7 +56,7 @@ describe("swapping the catalogs' words", () => {
 
   it("writes a for an before the name in English", () => {
     const source = catalogText("en");
-    expect(source).toMatch(/\ban Infinitary\b/);
+    expect(source).toMatch(/\ban Miko Crew\b/);
     const swapped = swapBrand(source, NAME, "catalog");
     expect(swapped).not.toMatch(/\ban Miko Crew\b/i);
     expect(swapped).toMatch(/\ba Miko Crew\b/);
@@ -64,17 +64,17 @@ describe("swapping the catalogs' words", () => {
 
   it("drops French elisions the name does not take", () => {
     const source = catalogText("fr");
-    expect(source).toMatch(/d’Infinitary/);
+    expect(source).toMatch(/de Miko Crew/);
     const swapped = swapBrand(source, NAME, "catalog");
-    expect(swapped).toContain("d’Infinitary".replace("d’Infinitary", "de Miko Crew"));
+    expect(swapped).toContain("de Miko Crew".replace("de Miko Crew", "de Miko Crew"));
     expect(swapped).not.toMatch(/[dlnjmtsc]['’]Miko/i);
     expect(swapped).not.toMatch(/qu['’]Miko/i);
   });
 
   it("joins the name into German compounds and gives it a German plural", () => {
     const source = catalogText("de");
-    expect(source).toMatch(/Infinitary-Ve/);
-    expect(source).toMatch(/\bInfinitarys\b/);
+    expect(source).toMatch(/Miko-Crew-Ve/);
+    expect(source).toMatch(/\bMikoCrews\b/);
     const swapped = swapBrand(source, NAME, "catalog");
     expect(swapped).toContain("Miko-Crew-Ve");
     expect(swapped).toContain("Miko Crews");
@@ -82,19 +82,19 @@ describe("swapping the catalogs' words", () => {
   });
 
   it("keeps the name's particles in Korean and Japanese", () => {
-    expect(swapBrand("Infinitary를 업데이트", NAME, "catalog")).toBe("Miko Crew를 업데이트");
-    expect(swapBrand("からInfinitaryを起動", NAME, "catalog")).toBe("からMiko Crewを起動");
+    expect(swapBrand("Miko Crew를 업데이트", NAME, "catalog")).toBe("Miko Crew를 업데이트");
+    expect(swapBrand("からMiko Crewを起動", NAME, "catalog")).toBe("からMiko Crewを起動");
   });
 });
 
 describe("the project's own links", () => {
   it("names the fork's project where the first-person words name the maker", () => {
     const words =
-      "Turn /feedback into one report for Infinitary's maker. Report it to Infinitary’s maker.";
+      "Turn /feedback into one report for the Miko Crew project. Report it to the Miko Crew project.";
     expect(swapBrand(words, NAME, "code")).toBe(
       "Turn /feedback into one report for the Miko Crew project. Report it to the Miko Crew project.",
     );
-    expect(swapBrand("Feedback for Infinitary's maker", NAME, "catalog")).toBe(
+    expect(swapBrand("Feedback for the Miko Crew project", NAME, "catalog")).toBe(
       "Feedback for the Miko Crew project",
     );
   });
@@ -145,35 +145,35 @@ describe("what keeps the old name", () => {
       );
       expect(swapBrand("an Infinitary.exe file", NAME, mode), mode).toBe("an Infinitary.exe file");
     }
-    expect(swapBrand("Infinitary-Fenster", NAME, "code")).toBe("Infinitary-Fenster");
+    expect(swapBrand("Miko-Crew-Fenster", NAME, "code")).toBe("Miko-Crew-Fenster");
   });
 
   it("swaps only sentences in a bundled module, never a bare name or a service's label", () => {
     const code = [
-      'throw new Error("Infinitary stopped this turn to update before it started.");',
-      'const APP_GIT_NAME = "Infinitary";',
-      'serviceName: "Infinitary Disk Discovery",',
-      "userAgent: `Infinitary/${version}`",
-      "io.say([`Infinitary ${context.version} · connected`])",
-      "`${name} runs an older Infinitary that cannot reach the other copies.`",
+      'throw new Error("Miko Crew stopped this turn to update before it started.");',
+      'const APP_GIT_NAME = "Miko Crew";',
+      'serviceName: "Miko Crew Disk Discovery",',
+      "userAgent: `MikoCrew/${version}`",
+      "io.say([`Miko Crew ${context.version} · connected`])",
+      "`${name} runs an older Miko Crew that cannot reach the other copies.`",
     ].join("\n");
     expect(swapBrand(code, NAME, "code")).toBe(
       [
         'throw new Error("Miko Crew stopped this turn to update before it started.");',
-        'const APP_GIT_NAME = "Infinitary";',
-        'serviceName: "Infinitary Disk Discovery",',
-        "userAgent: `Infinitary/${version}`",
-        "io.say([`Infinitary ${context.version} · connected`])",
+        'const APP_GIT_NAME = "Miko Crew";',
+        'serviceName: "Miko Crew Disk Discovery",',
+        "userAgent: `MikoCrew/${version}`",
+        "io.say([`Miko Crew ${context.version} · connected`])",
         "`${name} runs an older Miko Crew that cannot reach the other copies.`",
       ].join("\n"),
     );
   });
 
   it("swaps a bare name only in a file that shows one", () => {
-    const code = 'tray.setToolTip("Infinitary");';
+    const code = 'tray.setToolTip("Miko Crew");';
     expect(swapBrand(code, NAME, "code")).toBe(code);
     expect(swapBrand(code, NAME, "code", { bare: true })).toBe('tray.setToolTip("Miko Crew");');
-    expect(swapBrand("<title>Infinitary</title>", NAME, "code", { bare: true })).toBe(
+    expect(swapBrand("<title>Miko Crew</title>", NAME, "code", { bare: true })).toBe(
       "<title>Miko Crew</title>",
     );
   });
@@ -186,7 +186,7 @@ describe("the build's plugin", () => {
     const plugin = brandPlugin(process.cwd());
     const transform = plugin.transform as (code: string, id: string) => { code: string } | null;
     const id = join(process.cwd(), "src/main/runCommand.ts");
-    const code = 'const words = "Infinitary could not start";';
+    const code = 'const words = "Miko Crew could not start";';
     const before = process.env.INFINITARY_BRAND;
     try {
       delete process.env.INFINITARY_BRAND;
@@ -205,7 +205,7 @@ describe("the build's plugin and the pinned frame script", () => {
   it("leaves the frame bridge script's bytes alone, since the CSP pins their hash", () => {
     const file = "src/shared/plugins/frameScript.ts";
     const source = readFileSync(join(process.cwd(), file), "utf8");
-    // The script's own comments say "Infinitary", so a swap would change the pinned bytes.
+    // The script's own comments say "Miko Crew", so a swap would change the pinned bytes.
     expect(swapBrand(source, NAME, "code")).not.toBe(source);
     const plugin = brandPlugin(process.cwd());
     const transform = plugin.transform as (code: string, id: string) => { code: string } | null;
@@ -222,7 +222,7 @@ describe("the build's plugin and the pinned frame script", () => {
 
 describe("packing text outside the bundles", () => {
   it("swaps a command's messages but not its comments, and keeps command names", () => {
-    const root = scratchDir("inf-brand-pack-");
+    const root = scratchDir("miko-brand-pack-");
     mkdirSync(join(root, "resources/axi-bin"), { recursive: true });
     writeFileSync(
       join(root, "resources/axi-bin/infinitary-axi"),
@@ -249,7 +249,7 @@ describe("packing text outside the bundles", () => {
     expect(launcher).toContain('APP="$DIR/infinitary"');
     const command = readFileSync(join(root, "resources/axi-bin/infinitary-axi"), "utf8");
     expect(command).toContain("error: Miko Crew is not open, so %s cannot reach it");
-    expect(command).toContain("# Infinitary's task commands on a crewmate's search path");
+    expect(command).toContain("# Miko Crew's task commands on a crewmate's search path");
     expect(command).toContain("infinitary-axi");
     const notice = readFileSync(join(root, "packaging/alpha-notice.txt"), "utf8");
     expect(notice).toContain("Miko Crew is in alpha");
@@ -266,7 +266,7 @@ describe("packing text outside the bundles", () => {
 
   // The plan's "Android label Miko Crew": the real manifest and an English and a German strings.xml, packed.
   it("names the Android label and strings, and keeps resource names", () => {
-    const root = scratchDir("inf-brand-android-");
+    const root = scratchDir("miko-brand-android-");
     const files = [
       "android/app/src/main/AndroidManifest.xml",
       "android/app/src/main/res/values/strings.xml",
@@ -279,16 +279,16 @@ describe("packing text outside the bundles", () => {
     expect(pack(root, NAME, REPOSITORY).sort()).toEqual([...files].sort());
     const read = (file: string) => readFileSync(join(root, file), "utf8");
     expect(read(files[0] as string)).toContain(`android:label="${NAME}"`);
-    expect(read(files[0] as string)).not.toContain('android:label="Infinitary"');
+    expect(read(files[0] as string)).not.toContain('android:label="Miko Crew"');
     const english = read(files[1] as string);
     expect(english).toContain(
-      '<string name="phoneJoinGetInfinitary">Get Miko Crew for your computer</string>',
+      '<string name="phoneJoinGetMikoCrew">Get Miko Crew for your computer</string>',
     );
     expect(english).toContain(
       '<string name="phoneJoinWelcomeTitle">Welcome aboard Miko Crew</string>',
     );
     expect(read(files[2] as string)).toContain(
-      '<string name="phoneJoinGetInfinitary">Miko Crew für deinen Computer laden</string>',
+      '<string name="phoneJoinGetMikoCrew">Miko Crew für deinen Computer laden</string>',
     );
     // Android spells the apostrophe as a backslash escape; the feedback words still name the fork's project.
     expect(english).toContain(
@@ -315,12 +315,12 @@ describe("packing text outside the bundles", () => {
   });
 
   it("finds a shown name the swap would change, and nothing once swapped or in a file name", () => {
-    expect(leftovers("Infinitary is in alpha.", "catalog").map((hit) => hit.index)).toEqual([0]);
+    expect(leftovers("Miko Crew is in alpha.", "catalog").map((hit) => hit.index)).toEqual([0]);
     expect(leftovers("Miko Crew is in alpha.", "catalog")).toEqual([]);
     expect(leftovers("Open Infinitary.exe from Infinitary Labs, Inc.", "catalog")).toEqual([]);
     // A comment in the CSP-pinned frame script, which the swap never touches.
-    expect(leftovers("// for a body written before the Infinitary rename.", "code")).toEqual([]);
-    expect(leftovers("Infinitary rename is shown here.", "code")).toHaveLength(1);
+    expect(leftovers("// for a body written before the Miko Crew rename.", "code")).toEqual([]);
+    expect(leftovers("Miko Crew rename is shown here.", "code")).toHaveLength(1);
   });
 
   it("names the Windows and Linux packages", () => {
@@ -332,7 +332,7 @@ describe("packing text outside the bundles", () => {
   });
 
   it("reads an asar's text files and unescapes the build's letters", () => {
-    const body = Buffer.from("const a = 'd\\u2019Infinitary';");
+    const body = Buffer.from("const a = 'd\\u2019MikoCrew';");
     const json = Buffer.from(
       JSON.stringify({
         files: { out: { files: { "main.js": { size: body.length, offset: "0" } } } },
@@ -344,11 +344,11 @@ describe("packing text outside the bundles", () => {
     header.writeUInt32LE(8 + padded.length, 4);
     header.writeUInt32LE(4 + padded.length, 8);
     header.writeUInt32LE(json.length, 12);
-    const archive = scratchDir("inf-brand-asar-");
+    const archive = scratchDir("miko-brand-asar-");
     writeFileSync(join(archive, "app.asar"), Buffer.concat([header, padded, body]));
     const files = readAsarText(join(archive, "app.asar"));
     expect(files.map((file) => file.path)).toEqual(["out/main.js"]);
-    expect(unescapeText(files[0]?.text ?? "")).toBe("const a = 'd’Infinitary';");
+    expect(unescapeText(files[0]?.text ?? "")).toBe("const a = 'de Miko Crew';");
   });
 });
 

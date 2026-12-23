@@ -62,47 +62,47 @@ export function commandRun() {
   };
   run.dispatch.mockImplementation((async (channel: string, args: unknown[]) => {
     switch (channel) {
-      case "inf:shell:preferences":
+      case "miko:shell:preferences":
         return there.look;
-      case "inf:settings:appearance:set":
+      case "miko:settings:appearance:set":
         there.look = { ...there.look, appearance: args[0] as ShellPreferences["appearance"] };
-        run.core.events.emit("inf:shell:preferences", there.look);
+        run.core.events.emit("miko:shell:preferences", there.look);
         return there.look.appearance;
-      case "inf:settings:keys:get":
+      case "miko:settings:keys:get":
         return { saved: there.keys, unreadable: false };
-      case "inf:settings:keys:set":
+      case "miko:settings:keys:set":
         there.keys = args[0] as SavedKeymap;
         return { ok: true };
-      case "inf:presence:get":
+      case "miko:presence:get":
         return { startAtLogin: false, showInDock: there.showInDock };
-      case "inf:settings:dictation:get":
+      case "miko:settings:dictation:get":
         return { enabled: there.dictation, key: "AltRight" };
-      case "inf:settings:dictation:set":
+      case "miko:settings:dictation:set":
         there.dictation = (args[0] as { enabled: boolean }).enabled;
         return { enabled: there.dictation, key: "AltRight" };
-      case "inf:own-window:here":
+      case "miko:own-window:here":
         there.here += 1;
         return { ok: true };
-      case "inf:own-window:focused":
+      case "miko:own-window:focused":
         there.focused += 1;
         return { ok: true };
-      case "inf:own-window:answer":
+      case "miko:own-window:answer":
         there.answers.push(args);
         return { ok: true };
-      case "inf:cards:list":
+      case "miko:cards:list":
         return there.cards;
-      case "inf:settings:notifications:get":
+      case "miko:settings:notifications:get":
         return true;
-      case "inf:update:hold":
+      case "miko:update:hold":
         there.holds.push(args[0]);
         return { saved: true, work: { state: "resuming", tasks: ["Fix the flaky test"] } };
       default:
         return { run: channel };
     }
   }) as never);
-  const doorDir = join(scratchDir("infinitary-shell-beside-"), "local-door");
+  const doorDir = join(scratchDir("miko-crew-shell-beside-"), "local-door");
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-shell-beside-"), "devices"),
+    dir: join(scratchDir("miko-crew-shell-beside-"), "devices"),
     onProblem: () => {},
   });
   let connection: HomeConnection | null = null;
@@ -144,7 +144,7 @@ export function silentRun() {
   const command = commandRun();
   const answer = command.run.dispatch.getMockImplementation();
   command.run.dispatch.mockImplementation(((channel: string, args: unknown[]) =>
-    channel === "inf:own-window:here"
+    channel === "miko:own-window:here"
       ? new Promise(() => {})
       : answer?.(channel as never, args as never)) as never);
   // How it answers once it does, as a program started again in its place would.
@@ -231,12 +231,12 @@ export function besideShell(
     stopped: [] as (OwnedRun | undefined)[],
   };
   const made = new Shell({
-    joined: new JoinedHome(join(scratchDir("infinitary-shell-beside-"), "joined"), () => {}),
+    joined: new JoinedHome(join(scratchDir("miko-crew-shell-beside-"), "joined"), () => {}),
     openPage,
     beside: {
       door: doorDir,
       crewmatesDir: "/run/crewmates",
-      look: new JoinedHome(join(scratchDir("infinitary-shell-beside-"), "look"), () => {}),
+      look: new JoinedHome(join(scratchDir("miko-crew-shell-beside-"), "look"), () => {}),
       status: () => command.records,
       startEntry: () => command.entry,
       // The entry's own wait is the rule's (besideRun.test.ts); here the window only waits to join.
@@ -315,7 +315,7 @@ export function besideShell(
      */
     start: async () => {
       await made.start();
-      await made.dispatch("inf:conversation:state", []).catch(() => {});
+      await made.dispatch("miko:conversation:state", []).catch(() => {});
     },
     startCore,
     relaunch,

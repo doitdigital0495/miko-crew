@@ -13,7 +13,7 @@ import { CLAUDE_ACCESS_REASON } from "./outcome";
 
 /**
  * The quota sensor (decision D-7): fetch usage windows from first-party
- * provider APIs with Infinitary-managed keys (Pi ModelRuntime.getAuth refreshes
+ * provider APIs with Miko Crew-managed keys (Pi ModelRuntime.getAuth refreshes
  * OAuth). Snapshots persist so the shell can show last-known state (visibly
  * stale) after a restart. Per-provider failures never crash the app.
  */

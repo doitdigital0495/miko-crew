@@ -27,7 +27,7 @@ export function pathWithOwnPython(
     env,
     encoding: "utf8",
   }).trim();
-  const folder = scratchDir("infinitary-own-python-");
+  const folder = scratchDir("miko-crew-own-python-");
   symlinkSync(interpreter, join(folder, "python3"));
   return path ? `${folder}${delimiter}${path}` : folder;
 }

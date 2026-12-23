@@ -54,7 +54,7 @@ for (const part of parts) {
     part.output,
     template
       .replace("<style data-source></style>\n", "")
-      .replace("<script data-source></script>", () => `<script data-inf-part="${part.source}"></script>`),
+      .replace("<script data-source></script>", () => `<script data-miko-part="${part.source}"></script>`),
   ]);
   appParts[part.source] = { style: css, script: js };
   const tokens = await minified(
@@ -89,7 +89,7 @@ for (const part of appOnlyParts) {
       write: false,
       minify: true,
       target: "es2022",
-      lib: { entry: fileURLToPath(new URL(part.entry, import.meta.url)), name: "InfinitaryPart", formats: ["iife"] },
+      lib: { entry: fileURLToPath(new URL(part.entry, import.meta.url)), name: "MikoCrewPart", formats: ["iife"] },
     },
   });
   const chunk = Array.isArray(result) ? result[0]?.output[0] : undefined;

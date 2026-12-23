@@ -321,7 +321,7 @@ test("an unsafe data reader's reply that names a heard direction waits on the re
     )
     .toBe(true);
   await showCard(page, title);
-  const rows = cardBody(page, title).locator("[data-inf-ask-row]");
+  const rows = cardBody(page, title).locator("[data-miko-ask-row]");
   await expect(rows).toHaveCount(1, { timeout: 45_000 });
   await expect(rows.nth(0)).toContainText(REPLY_CALL);
   expect(github?.requests()).not.toContain(REPLY_CALL);
@@ -372,7 +372,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
   // kept write cannot carry one.
   await send(page, SEND_TO_STAND.ask);
   const row = await rowTitled(page, SEND_TO_STAND.title);
-  const strip = cardBody(page, KEPT_REPLY_CARD_TITLE).locator('[data-inf-call="standing"]');
+  const strip = cardBody(page, KEPT_REPLY_CARD_TITLE).locator('[data-miko-call="standing"]');
   await expect(strip).toContainText(STANDING_DIRECTION.text, { timeout: 60_000 });
   expect(
     (launched?.mockProvider?.requestBodies() ?? []).some(

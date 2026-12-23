@@ -10,7 +10,7 @@ import java.util.Base64
 
 /**
  * The captain's panels on the phone, the iPhone kit's `PhonePanels.swift` (docs/android.md, "Panels"). The computer
- * answers its panels (`inf:plugins:personal:list`) and its layout (`inf:shell:preferences`); the phone draws the ones a
+ * answers its panels (`miko:plugins:personal:list`) and its layout (`miko:shell:preferences`); the phone draws the ones a
  * rail on the computer would draw, as one column in the rails' order, each from its own files and the library they were
  * built for.
  */
@@ -60,10 +60,10 @@ data class PhonePanel(
         val since: String, val tries: Int, val answer: String, val asked: Boolean,
     )
 
-    /** One of the app's own panels, whose files come from `inf:plugins:app-panel-files`. */
+    /** One of the app's own panels, whose files come from `miko:plugins:app-panel-files`. */
     val isApp: Boolean get() = source == PhoneAppPanelList.SOURCE
 
-    /** What `inf:plugins:files` names it by, or "app" for one of the app's own. */
+    /** What `miko:plugins:files` names it by, or "app" for one of the app's own. */
     val filesSource: String get() = if (isApp) PhoneAppPanelList.SOURCE else if (source == "installed") "installed" else "yours"
 
     /** The header's owner word: an added plugin's name; none for the captain's own or the app's own, as on the desktop. */
@@ -264,7 +264,7 @@ object PhonePanelList {
 }
 
 /**
- * The app's own panels the computer shows (`inf:plugins:app-panels`), drawn on the Panels tab as the captain's are. The
+ * The app's own panels the computer shows (`miko:plugins:app-panels`), drawn on the Panels tab as the captain's are. The
  * phone leaves out the ones it already draws as tabs of its own, and any whose id one of the captain's panels holds.
  */
 object PhoneAppPanelList {
@@ -366,7 +366,7 @@ class PhonePanelLibrary(val version: String, val files: Map<String, PhonePanelFi
     fun save(caches: File) = PhonePinnedFiles.save(files, folder(caches, version))
 
     companion object {
-        /** Reads a library answer (`inf:plugins:library`), refusing it whole when any file fails its pin. */
+        /** Reads a library answer (`miko:plugins:library`), refusing it whole when any file fails its pin. */
         fun read(answer: JsonElement?, version: String): PhonePanelLibrary {
             if (answer !is JsonObject) throw PhonePanelFailure.NotServed
             if (answer["version"].text != version || answer["files"] !is kotlinx.serialization.json.JsonArray) throw PhonePanelFailure.Unreadable
@@ -381,7 +381,7 @@ class PhonePanelLibrary(val version: String, val files: Map<String, PhonePanelFi
     }
 }
 
-/** A panel's own built files (`inf:plugins:files`): the library version they import, and each file with its pin. */
+/** A panel's own built files (`miko:plugins:files`): the library version they import, and each file with its pin. */
 class PhonePanelFiles(val builtFor: String, val files: Map<String, PhonePanelFile>) {
     fun save(folder: File) {
         PhonePinnedFiles.save(files, folder)
@@ -402,7 +402,7 @@ class PhonePanelFiles(val builtFor: String, val files: Map<String, PhonePanelFil
             return PhonePanelFiles(builtFor, files)
         }
 
-        /** One of the app's own panels' files (`inf:plugins:app-panel-files`), each checked against the computer's pin. */
+        /** One of the app's own panels' files (`miko:plugins:app-panel-files`), each checked against the computer's pin. */
         fun readPinned(answer: JsonElement?): PhonePanelFiles {
             if (answer !is JsonObject) throw PhonePanelFailure.NotServed
             val builtFor = answer["builtFor"].text ?: throw PhonePanelFailure.Unreadable

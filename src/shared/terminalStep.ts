@@ -164,7 +164,7 @@ export const terminalStepPressSchema = z.object({
 export type TerminalStepPress = z.infer<typeof terminalStepPressSchema>;
 
 /** The order the home sends a computer that runs work to open a step there. */
-export const TERMINAL_STEP_ORDER = "inf:computer:terminal-step";
+export const TERMINAL_STEP_ORDER = "miko:computer:terminal-step";
 export const terminalStepRunSchema = z.object({
   runId: z.string().min(1).max(64),
   task: z.string().min(1).max(128),

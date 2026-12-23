@@ -47,7 +47,7 @@ import "./conversation.css";
  * - their messages and the first mate's replies, their presses of a card's
  * buttons and the lines they typed under cards - oldest at the top, the
  * newest at the foot, read a page at a time from the core
- * (`inf:conversation:thread`). Its Cards view lists the cards waiting on
+ * (`miko:conversation:thread`). Its Cards view lists the cards waiting on
  * them, then the cards they answered. Reading it tells the first mate
  * nothing. Under a project focus the core reads only that project's rounds
  * and those about no project, and Waiting on you holds back the cards the

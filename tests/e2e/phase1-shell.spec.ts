@@ -32,7 +32,7 @@ for (const theme of themes) {
       launched = await launchApp({
         withMockProvider: true,
         env: {
-          INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+          INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")),
         },
       });
       await expect

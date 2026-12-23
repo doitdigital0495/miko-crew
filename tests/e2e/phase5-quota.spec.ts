@@ -290,13 +290,13 @@ let launched: LaunchedApp;
 
 test.beforeAll(async () => {
   const fixtureDir = seedQuotaFixture(
-    scratchDir("infinitary-quota-fixture-"),
+    scratchDir("miko-crew-quota-fixture-"),
     buildQuotaFixture(Date.now()),
     MODELS_FIXTURE,
   );
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedAccounts(userDataDir);
-  const claudeClient = writeMockClaudeClient(scratchDir("infinitary-claude-stub-"));
+  const claudeClient = writeMockClaudeClient(scratchDir("miko-crew-claude-stub-"));
   launched = await launchSignedInClaude(CLAUDE_PERSONAL, {
     withMockProvider: true,
     userDataDir,

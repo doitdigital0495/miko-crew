@@ -62,7 +62,7 @@ describe("ensure-electron-installed.mjs", () => {
   let projectDir: string;
 
   beforeEach(() => {
-    projectDir = scratchDir("infinitary-electron-install-");
+    projectDir = scratchDir("miko-crew-electron-install-");
   });
 
   afterEach(() => {
@@ -139,7 +139,7 @@ describe(".github/actions/electron-download", () => {
   let folder: string;
 
   beforeEach(() => {
-    folder = scratchDir("infinitary-electron-download-");
+    folder = scratchDir("miko-crew-electron-download-");
   });
 
   afterEach(() => {
@@ -287,7 +287,7 @@ describe(".github/actions/electron-download", () => {
     // A stand-in archive for each chip, served by a stand-in release server.
     const archives = new Map<Arch, ManifestEntry & { body: Buffer }>();
     for (const arch of ARCHES) {
-      const tree = join(scratchDir("infinitary-git-tree-"), "tree");
+      const tree = join(scratchDir("miko-crew-git-tree-"), "tree");
       mkdirSync(join(tree, "bin"), { recursive: true });
       mkdirSync(join(tree, "libexec", "git-core"), { recursive: true });
       writeFileSync(join(tree, "bin", "git"), randomBytes(1024));
@@ -316,10 +316,10 @@ describe(".github/actions/electron-download", () => {
     // A scratch home too, so a script that ignored the folder would miss it here, never write home.
     const before = { cache: process.env.INFINITARY_BUNDLED_GIT_CACHE, home: process.env.HOME };
     process.env.INFINITARY_BUNDLED_GIT_CACHE = folder;
-    process.env.HOME = scratchDir("infinitary-git-home-");
+    process.env.HOME = scratchDir("miko-crew-git-home-");
     try {
       // The first runner fetches both, into the folder the step names.
-      await ensureBundledGit({ vendorDir: join(scratchDir("infinitary-copy-"), "git"), entryFor });
+      await ensureBundledGit({ vendorDir: join(scratchDir("miko-crew-copy-"), "git"), entryFor });
       expect(asked.sort()).toEqual(ARCHES.map((arch) => `/${entryFor(arch).name}`).sort());
       const kept = globSync(pattern).sort();
       expect(kept.map((file) => basename(file))).toEqual(
@@ -327,13 +327,13 @@ describe(".github/actions/electron-download", () => {
       );
 
       // The next fresh runner starts with only what the cache restored.
-      const saved = scratchDir("infinitary-saved-");
+      const saved = scratchDir("miko-crew-saved-");
       for (const file of kept) copyFileSync(file, join(saved, basename(file)));
       rmSync(folder, { recursive: true, force: true });
       mkdirSync(folder, { recursive: true });
       for (const file of kept) copyFileSync(join(saved, basename(file)), file);
       asked.length = 0;
-      const vendorDir = join(scratchDir("infinitary-copy-"), "git");
+      const vendorDir = join(scratchDir("miko-crew-copy-"), "git");
       await ensureBundledGit({ vendorDir, entryFor });
       expect(asked).toEqual([]);
       for (const arch of ARCHES) {
@@ -392,7 +392,7 @@ describe("every package step in the release path", { timeout: 10_000 }, () => {
   let served: Record<string, string>;
 
   beforeEach(async () => {
-    folder = scratchDir("infinitary-electron-zips-");
+    folder = scratchDir("miko-crew-electron-zips-");
     asked = [];
     // A zip's bytes stand in for Electron's; the checksums name them as
     // Electron's own package names its zips'.

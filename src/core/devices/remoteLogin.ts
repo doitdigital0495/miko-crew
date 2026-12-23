@@ -418,10 +418,10 @@ export class RemoteLogin {
   }
 
   /**
-   * Asks the Infinitary open on the computer at `text` for a one-use link
+   * Asks the Miko Crew open on the computer at `text` for a one-use link
    * for this computer (docs/view.md, "Joining by its address"), as this
    * app's first launch joins it: the key line first, then a sign-in with the
-   * captain's own SSH, or the password asked once to let Infinitary's own key
+   * captain's own SSH, or the password asked once to let Miko Crew's own key
    * in, then the one fixed command (`COMPUTER_LINK_COMMAND`). Nothing is
    * written to the feed, and nothing is installed or started there. The link
    * comes back only to the program that asked, never a page: the main
@@ -609,7 +609,7 @@ export class RemoteLogin {
             const idleTimeoutMs = this.options.idleTimeoutMs ?? IDLE_TIMEOUT_MS;
             let ran: Awaited<ReturnType<typeof runSsh>> | undefined;
             let starting = false;
-            // Infinitary began to go there: its download answered, or SSH read
+            // Miko Crew began to go there: its download answered, or SSH read
             // more of the copy than a pipe holds, which it does only once signed in.
             let sending = false;
             const sayStarting = () =>

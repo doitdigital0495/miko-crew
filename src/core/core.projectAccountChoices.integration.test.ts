@@ -10,7 +10,7 @@ vi.mock("./utilityQos", async (importOriginal) =>
 );
 
 test("INF-8793: only opted-in limited accounts gain access to the newly created project", async () => {
-  const home = scratchDir("infinitary-project-account-choices-");
+  const home = scratchDir("miko-crew-project-account-choices-");
   seedAccountRoot(home);
   const identities = [
     ["acct_studio", "Studio"],
@@ -36,7 +36,7 @@ test("INF-8793: only opted-in limited accounts gain access to the newly created 
   const core = await startCore(fakeHost(home).host);
   try {
     const add = async (name: string, choices: (typeof accounts)[number][] = []) => {
-      const result = await core.dispatch("inf:repos:setup", [
+      const result = await core.dispatch("miko:repos:setup", [
         { kind: "init", name },
         choices.map((accountId) => ({ accountId })),
       ]);
@@ -47,10 +47,10 @@ test("INF-8793: only opted-in limited accounts gain access to the newly created 
     const { project: studioProject, result: studioSetup } = await add("studio-site");
     const studio = studioProject.id;
     const client = (await add("client-site")).project.id;
-    await core.dispatch("inf:accounts:use-on", [a, [studio]]);
-    await core.dispatch("inf:accounts:use-on", [b, [client]]);
+    await core.dispatch("miko:accounts:use-on", [a, [studio]]);
+    await core.dispatch("miko:accounts:use-on", [b, [client]]);
     const listed = async (id: string) =>
-      (await core.dispatch("inf:accounts:list", [])).find((row) => row.id === id)?.useOn;
+      (await core.dispatch("miko:accounts:list", [])).find((row) => row.id === id)?.useOn;
     const expectedA = [studio];
     const expectedB = [client];
     for (const [name, allowA, allowB] of [
@@ -72,7 +72,7 @@ test("INF-8793: only opted-in limited accounts gain access to the newly created 
       expect(await listed(b)).toEqual(expectedB);
       expect(await listed(unrestricted)).toBeUndefined();
     }
-    const existing = await core.dispatch("inf:repos:setup", [
+    const existing = await core.dispatch("miko:repos:setup", [
       { kind: "adopt", path: studioSetup.repo.path },
       [{ accountId: b }],
     ]);

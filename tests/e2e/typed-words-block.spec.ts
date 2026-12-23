@@ -169,7 +169,7 @@ test("typed words travel as their own text block, and the effort stays medium wi
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
 test("a home whose settings file names high effort sends a captain turn at high", async ({}, testInfo) => {
-  const userDataDir = scratchDir("infinitary-typed-words-effort-");
+  const userDataDir = scratchDir("miko-crew-typed-words-effort-");
   // e2e-fixture: input -- Author the home's settings file, which the person writes and the app only reads.
   writeFileSync(join(userDataDir, "settings.json"), '{ "firstmateEffort": "high" }\n');
   const launched = await launchApp({

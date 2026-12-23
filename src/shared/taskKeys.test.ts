@@ -14,7 +14,7 @@ describe("taskKeysIn", () => {
 
   it("reads keys in markup and in the text around tags", () => {
     expect(
-      taskKeysIn('<p>See <code>FI3-594</code>,<span class="inf-mono">SCR-2</span></p>'),
+      taskKeysIn('<p>See <code>FI3-594</code>,<span class="miko-mono">SCR-2</span></p>'),
     ).toEqual(["FI3-594", "SCR-2"]);
   });
 

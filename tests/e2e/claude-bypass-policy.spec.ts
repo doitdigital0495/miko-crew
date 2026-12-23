@@ -34,7 +34,7 @@ const BYPASS_AND_AUTO_OFF = {
 
 /** The SDK's own client started under `policy`, and the app handed the same policy. */
 function underPolicy(policy: object): { client: string; env: Record<string, string> } {
-  const dir = scratchDir("infinitary-claude-policy-client-");
+  const dir = scratchDir("miko-crew-claude-policy-client-");
   const client = join(dir, "claude");
   writeFileSync(
     client,

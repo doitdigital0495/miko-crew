@@ -5,7 +5,7 @@ import { FRAME_TEMPLATE_MAX_BYTES } from "./plugins/frameDocument";
  * One crewmate tool call as the action gate reads it (docs/action-gate.md):
  * every model's runtime hands the gate the same typed facts before a call
  * runs, and a computer that runs work hands them to its home
- * (`inf:work:action-gate`).
+ * (`miko:work:action-gate`).
  */
 
 /** The runtime that asks: Claude's client, Pi in process, or the Antigravity program. */

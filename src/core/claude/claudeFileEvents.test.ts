@@ -10,7 +10,7 @@ import { fseventsdSampler } from "../placed/fseventsdReading";
 
 afterEach(scriptedRecordsFlushed);
 
-// The approved file change service plan reopens Infinitary's Claude connection at the next turn.
+// The approved file change service plan reopens Miko Crew's Claude connection at the next turn.
 it("finishes the current Claude turn before replacing its attachment after fseventsd restarts", async () => {
   const first = {
     pid: 4487,
@@ -44,7 +44,7 @@ it("finishes the current Claude turn before replacing its attachment after fseve
     },
   });
   const session = await scriptedClaudeFactory({
-    configDir: scratchDir("infinitary-claude-file-events-"),
+    configDir: scratchDir("miko-crew-claude-file-events-"),
     query: claude.factory,
   }).open(codingSpec({ binding: { backend: "claude", accountId: "claude" }, cwd: "/worktree" }));
   const turn = session.prompt("Read the project.");

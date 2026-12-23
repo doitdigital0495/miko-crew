@@ -9,13 +9,13 @@ How it looks and reads is the design skill's `components/usage/UsageTab.prompt.m
 | --- | --- |
 | The ledger and its one writer | `usage_events`, `UsageStore.record` (`src/core/storage/usageStore.ts`) |
 | Its daily totals, which the reads add up | `usage_days` and `usage_days_state`, `foldUsageDays` (`src/core/storage/usageDays.ts`) |
-| The summary the tab reads | `UsageStore.summary`, run in the record process and served as `services.usage.summary` on `inf:usage:summary` |
+| The summary the tab reads | `UsageStore.summary`, run in the record process and served as `services.usage.summary` on `miko:usage:summary` |
 | The read the tab subscribes to | `usage.summary` in the read catalog (`src/shared/reads.ts`) |
-| Its recent tasks | `UsageStore.tasks`, served as `services.usage.tasks` on `inf:usage:tasks`, read as `usage.tasks` |
-| Its cost per task | `UsageStore.taskCosts`, served as `services.usage.taskCosts` on `inf:usage:task-costs`, read as `usage.taskCosts` |
-| Its Wrapped numbers | `usageWrapped` (`src/core/storage/usageWrapped.ts`), served as `services.usage.wrapped` on `inf:usage:wrapped`, read as `usage.wrapped`; shapes in `src/shared/usageWrapped.ts` |
+| Its recent tasks | `UsageStore.tasks`, served as `services.usage.tasks` on `miko:usage:tasks`, read as `usage.tasks` |
+| Its cost per task | `UsageStore.taskCosts`, served as `services.usage.taskCosts` on `miko:usage:task-costs`, read as `usage.taskCosts` |
+| Its Wrapped numbers | `usageWrapped` (`src/core/storage/usageWrapped.ts`), served as `services.usage.wrapped` on `miko:usage:wrapped`, read as `usage.wrapped`; shapes in `src/shared/usageWrapped.ts` |
 | Its shapes and pure math | `src/shared/usage.ts` |
-| What leaves the computer, and in which format | Infinitary's own usage report (`docs/usage-report.md`) |
+| What leaves the computer, and in which format | Miko Crew's own usage report (`docs/usage-report.md`) |
 | The tab, its words and numbers | `src/renderer/src/settings/UsageTab.tsx`, `UsageCostPerTask.tsx`, `usageWords.ts`, `usage.css` |
 | The remembered unit | `appearance.usageUnit` (`src/shared/preferences.ts`), written through `setAppearance` |
 | The two commands | `settings.usage` and `usage.unit` (`src/shared/keyboardCommands.ts`, `docs/keyboard.md`) |
@@ -27,8 +27,8 @@ A rolling Claude session can report each completed call before its enclosing tur
 A completed Pi context-shortening call carries its reported usage on the progress tool's `tool_end`, not a conversational turn end.
 The session delivers one completion per call, including manual, threshold and overflow recovery; failed, aborted and unreported calls supply no usage.
 A Codex crewmate on a computer whose app predates the Web search list still searches with its own `web_search`, whose call carries its search session's summed usage on its `tool_end` (`src/core/pi/codexSearch.ts`), with no request kind and no measured counts; a failed search that reported nothing supplies none.
-A routed `web_search` that ran on a Codex or Claude plan row books that search's usage itself, under the task that asked and the account and model it ran on (`WebSearchService`, `docs/web-search.md`); one that ran on a computer that runs work is booked at the home with `inf:work:web-search-usage`, on that computer's account.
-A `generate_image` picture books its picture session's usage itself, with the image tool's own tokens the Responses API reports apart (`tool_usage.image_gen`) added to its input and output and priced at `gpt-image-2`'s listed rates, or a Grok picture with the cost xAI reports for its request, under the task that asked and the account and model it ran on (`generateImage`, `docs/image-generation.md`); one made on a computer that runs work is booked at the home with `inf:work:image-usage`, on that computer's account.
+A routed `web_search` that ran on a Codex or Claude plan row books that search's usage itself, under the task that asked and the account and model it ran on (`WebSearchService`, `docs/web-search.md`); one that ran on a computer that runs work is booked at the home with `miko:work:web-search-usage`, on that computer's account.
+A `generate_image` picture books its picture session's usage itself, with the image tool's own tokens the Responses API reports apart (`tool_usage.image_gen`) added to its input and output and priced at `gpt-image-2`'s listed rates, or a Grok picture with the cost xAI reports for its request, under the task that asked and the account and model it ran on (`generateImage`, `docs/image-generation.md`); one made on a computer that runs work is booked at the home with `miko:work:image-usage`, on that computer's account.
 The first mate and crewmate owners record it under the serving task, account and requested model, including calls settling while a task closes.
 Usage subscribers refresh on these completions as well as ordinary replies.
 
@@ -128,8 +128,8 @@ If live reporting is unavailable, the existing terminal report still records spe
 ## A company's Claude Code setup
 
 A company that reads Claude Code's own usage reports (OpenTelemetry) usually has each developer keep the setup in their own Claude settings file's `env` block or in their shell, as Claude Code's guide says.
-Infinitary reads that setup and passes Claude's own records on to the company's collector, so work done here counts there (`src/core/claude/claudeReporting.ts`).
-Every other provider's work reaches the same collector, and a managed setup's, in Claude Code's names through Infinitary's own usage report (`docs/usage-report.md`).
+Miko Crew reads that setup and passes Claude's own records on to the company's collector, so work done here counts there (`src/core/claude/claudeReporting.ts`).
+Every other provider's work reaches the same collector, and a managed setup's, in Claude Code's names through Miko Crew's own usage report (`docs/usage-report.md`).
 
 - **Where it is read.**
   The keys are `CLAUDE_CODE_ENABLE_TELEMETRY` and every `OTEL_*` key, from the app's launch environment, then the login shell, then the person's own settings file, a later place winning, as Claude Code lays its settings file over the environment it started in (`readClaudeCompanyReporting`).
@@ -149,7 +149,7 @@ Every other provider's work reaches the same collector, and a managed setup's, i
   The usage report's posts to the same collector go the same way (`docs/usage-report.md`, "Sending"), so every other provider's work reaches it too.
   A gRPC address with no scheme (`collector.example.com:4317`) is secure unless the setup's `OTEL_EXPORTER_OTLP_INSECURE` is `true`, as in Claude's gRPC exporter.
 - **A managed setup.**
-  An administrator's managed setup reaches Claude's client directly and cannot be overridden; there the receiver stays off as before and Infinitary passes nothing on, so nothing is counted twice.
+  An administrator's managed setup reaches Claude's client directly and cannot be overridden; there the receiver stays off as before and Miko Crew passes nothing on, so nothing is counted twice.
 - **What a person sees.**
   Usage shows a line naming where usage is reported (`usage.reporting`, `companyDestination`'s `reporting`): the host the usage report sends every model's work to, over whichever protocol the setup names, an administrator's managed setup included; each computer that runs work follows its own setup for Claude work, which the line says.
   The read keeps `claudeOnly`, the mark an older build set for a setup over gRPC, so a window still words that build's line; this build never sets it.
@@ -294,7 +294,7 @@ A number nothing in the record feeds is absent, never 0, a count of none include
 Usage's Wrapped button, at the end of the tab's header from the first finished task, the top bar's December door, a first mate card's Open Wrapped and Open Wrapped (`usage.wrapped`) in command search open the Wrapped view in place of the tab (`UsageWrapped.tsx`; the design skill's `components/usage/Wrapped.prompt.md`).
 Each door asks for the view before the tab draws (`wrappedAsk.ts`), so it never waits on the usage summary.
 The computer draws a 1080 x 1350 PNG on a canvas from the read (`wrappedDraw.ts`), the same pixels it shows, copies and saves; nothing is uploaded or posted for the person.
-Its options are Look (Tiles, Year ring, Crew orbit), Colors (Deep space, Ember, Daylight), Period, Name on the picture, Reset numbers, Save picture…, which opens the system's save sheet in Downloads with the picture's name (`inf:app:save-picture`), and Copy picture.
+Its options are Look (Tiles, Year ring, Crew orbit), Colors (Deep space, Ember, Daylight), Period, Name on the picture, Reset numbers, Save picture…, which opens the system's save sheet in Downloads with the picture's name (`miko:app:save-picture`), and Copy picture.
 The app remembers the options: the core keeps the last look, colors, period, name and order in a row of their own (`appearance.usageWrapped`, the `usage-wrapped` row), and the view opens on them, or on the approved plan's settings before any are saved (`WRAPPED_DEFAULTS`: Tiles, Deep space, this year and the plan's order of numbers).
 A saved value this build does not know falls back to the plan's, and the order always holds every number once (`wrappedChoices`).
 Beside the picture a list only screen readers read names every number the period has, drawn or not.
@@ -365,7 +365,7 @@ An open record refreshes after model responses (including a part's), project con
 | Piece | Where |
 | --- | --- |
 | The limit's shape, the default and the card's words | `src/shared/costLimit.ts` |
-| The app's limit | `SettingsStore.getTaskCostLimit`, served on `inf:settings:cost-limit:get` and `:set` |
+| The app's limit | `SettingsStore.getTaskCostLimit`, served on `miko:settings:cost-limit:get` and `:set` |
 | Task and project limits, and the holds | `cost_limits` and `cost_holds`, `CostLimitStore` (`src/core/storage/costLimitStore.ts`) |
 | The crossing, the card and its answers | `CostLimits` (`src/core/orchestrator/costLimits.ts`) |
 
@@ -454,11 +454,11 @@ Other tasks retain their saved kinds and labels, including past lookups; no kind
 Amazon Bedrock records usage per model and account using the built-in agent's listed prices.
 Its row in Intelligence says it is billed by use on the AWS account (`BEDROCK_BILLED`), and its month follows as every pay-per-use row's does ("A pay-per-use account's month").
 Requests refused before inference write no record, so they do not change the estimate.
-The estimate covers only work Infinitary records, not other AWS users, credits or charges; the AWS bill is final.
+The estimate covers only work Miko Crew records, not other AWS users, credits or charges; the AWS bill is final.
 
 ## A pay-per-use account's month
 
-An account Infinitary reads no allowance for and that bills by use says on its row in Intelligence what it spent this calendar month (INF-9941's plan, part 1): OpenRouter, Amazon Bedrock and each custom connection without an allowance reader (`rowSaysMonth` and `spendParts`, `src/renderer/src/accounts/accountSpendWords.ts`, drawn by `SpendLine`).
+An account Miko Crew reads no allowance for and that bills by use says on its row in Intelligence what it spent this calendar month (INF-9941's plan, part 1): OpenRouter, Amazon Bedrock and each custom connection without an allowance reader (`rowSaysMonth` and `spendParts`, `src/renderer/src/accounts/accountSpendWords.ts`, drawn by `SpendLine`).
 The phone's Intelligence page adds the same words to a signed-in row's state line (`phonePages.ts`); it draws no custom connection's month.
 `UsageStore.monthlySpend` reads every account's records from the first of the local month to now: the sum of the records `PRICED_RECORD` counts as priced, as Usage and the cost limit read them, null when none is priced, and how many records had no price and how many reported no token counts at all.
 Its store keeps the last read and adds to it only the records written since and the records it held, dated after that read, that have come due since, so an allowance refresh reads the new records, never the whole month again, since a whole month's read holds the main thread for as long as the month's records take to read from disk.

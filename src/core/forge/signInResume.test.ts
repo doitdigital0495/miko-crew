@@ -79,7 +79,7 @@ describe("forge sign-in resume (#613)", () => {
   it("resumes a failed project-setup clone once after GitHub sign-in and records success in Activity", async () => {
     const feed: string[] = [];
     core.events.subscribe((channel, event) => {
-      if (channel !== "inf:event") return;
+      if (channel !== "miko:event") return;
       const e = event as { type: string; text?: string };
       if (e.text) feed.push(`${e.type}: ${e.text}`);
     });
@@ -118,7 +118,7 @@ describe("forge sign-in resume (#613)", () => {
       const setupCard = core.services.supervisor.cards
         .snapshot()
         .find((c) => c.id.startsWith("card-project-setup-"));
-      await core.dispatch("inf:cards:act", [
+      await core.dispatch("miko:cards:act", [
         setupCard?.id ?? "",
         "add",
         "chrome",
@@ -149,8 +149,8 @@ describe("forge sign-in resume (#613)", () => {
       core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
       const heardBeforeClick = fmRows.length;
 
-      await core.dispatch("inf:cards:act", [cardId, "sign-in", "chrome"]);
-      await core.dispatch("inf:forges:sign-in", ["github.com"]);
+      await core.dispatch("miko:cards:act", [cardId, "sign-in", "chrome"]);
+      await core.dispatch("miko:forges:sign-in", ["github.com"]);
       github.device.approve();
 
       await waitFor(() => setupCalls === 2, 20_000);
@@ -194,8 +194,8 @@ describe("forge sign-in resume (#613)", () => {
     core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
     const heardBeforeClick = fmRows.length;
 
-    await core.dispatch("inf:cards:act", [cardId, "sign-in", "chrome"]);
-    await core.dispatch("inf:forges:sign-in", ["github.com"]);
+    await core.dispatch("miko:cards:act", [cardId, "sign-in", "chrome"]);
+    await core.dispatch("miko:forges:sign-in", ["github.com"]);
     github.device.approve();
 
     await waitFor(
@@ -215,7 +215,7 @@ describe("forge sign-in resume (#613)", () => {
   it("wakes the first mate and records Activity when a GitLab kind-name sign-in card completes sign-in", async () => {
     const feed: string[] = [];
     const unsubscribe = core.events.subscribe((channel, event) => {
-      if (channel !== "inf:event") return;
+      if (channel !== "miko:event") return;
       const e = event as { type: string; text?: string };
       if (e.text) feed.push(`${e.type}: ${e.text}`);
     });
@@ -237,8 +237,8 @@ describe("forge sign-in resume (#613)", () => {
       core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
       const heardBeforeClick = fmRows.length;
 
-      await core.dispatch("inf:cards:act", [cardId, "sign-in", "chrome"]);
-      const signedIn = await core.dispatch("inf:forges:sign-in-key", [
+      await core.dispatch("miko:cards:act", [cardId, "sign-in", "chrome"]);
+      const signedIn = await core.dispatch("miko:forges:sign-in-key", [
         { kind: "gitlab", address: "gitlab.com", key: GITLAB_STUB_KEY },
       ]);
       expect(signedIn).toEqual({ ok: true, host: "gitlab.com" });

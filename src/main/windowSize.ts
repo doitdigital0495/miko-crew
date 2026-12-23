@@ -49,11 +49,11 @@ function sizeChanger(door: SizeDoor) {
         const size = steppedSize(current, direction);
         if (size === current || !line.change) return;
         await door.dispatch(
-          line.change as "inf:settings:appearance:set",
+          line.change as "miko:settings:appearance:set",
           line.toRequest({ size }, appearance, (path) => path),
         );
       })
-      // A refused step (Infinitary still starting) changes nothing; the next one starts over.
+      // A refused step (Miko Crew still starting) changes nothing; the next one starts over.
       .catch(() => {});
   };
 }

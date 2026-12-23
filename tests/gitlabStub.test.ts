@@ -499,7 +499,7 @@ describe("a saved story through the real GitLab forge and the stand-in", () => {
 
   async function arrange() {
     const { gitlab, forge } = await forgeOver("gitlab.com", { [STORY_BRANCH]: HEAD });
-    const root = scratchDir("infinitary-gitlab-story-");
+    const root = scratchDir("miko-crew-gitlab-story-");
     const media = join(root, "cards");
     const worktree = join(root, "work");
     mkdirSync(media);

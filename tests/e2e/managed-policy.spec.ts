@@ -35,7 +35,7 @@ function section(page: Page) {
 }
 
 test("Administrator policy: read-only rows on a managed computer, the strictest source wins, unreadable turns both off, and changes apply both ways", async () => {
-  const policyDir = scratchDir("infinitary-policy-");
+  const policyDir = scratchDir("miko-crew-policy-");
   const app = await launchApp({ env: { INFINITARY_MANAGED_POLICY_DIR: policyDir } });
   try {
     const { page } = app;
@@ -242,7 +242,7 @@ test("Administrator policy: read-only rows on a managed computer, the strictest 
 // built-in its copy replaced, a new crewmate gets none of the person's own
 // instructions or skills, and the switch is refused until the policy lifts.
 test("Administrator policy: turning off personal resources holds the switch, the runbooks and the crew", async () => {
-  const policyDir = scratchDir("infinitary-policy-personal-");
+  const policyDir = scratchDir("miko-crew-policy-personal-");
   const app = await launchApp({
     env: { INFINITARY_MANAGED_POLICY_DIR: policyDir },
     withMockProvider: true,
@@ -349,7 +349,7 @@ test("Administrator policy: turning off personal resources holds the switch, the
 // a runbook it names that is not installed; lifting the policy brings back
 // both choices without a restart.
 test("Administrator policy: a locked update channel and locked runbooks show their value and sources and refuse a change", async () => {
-  const policyDir = scratchDir("infinitary-policy-values-");
+  const policyDir = scratchDir("miko-crew-policy-values-");
   const app = await launchApp({ env: { INFINITARY_MANAGED_POLICY_DIR: policyDir } });
   try {
     const { page, userDataDir } = app;

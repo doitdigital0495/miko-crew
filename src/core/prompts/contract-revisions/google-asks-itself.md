@@ -1,7 +1,7 @@
 # Google asks alone before its reads and changes
 
-INF-10361 asked whether a place that asks the person itself should leave Infinitary's own card out, and the captain answered "Reads and changes: Infinitary asks only before sends".
-Google's reads and changes now start at Always allowed, drawn in Settings as Google asks, and only its sends keep Infinitary's card; every call to Google needs a reason, since Google's own question shows it.
+INF-10361 asked whether a place that asks the person itself should leave Miko Crew's own card out, and the captain answered "Reads and changes: Miko Crew asks only before sends".
+Google's reads and changes now start at Always allowed, drawn in Settings as Google asks, and only its sends keep Miko Crew's card; every call to Google needs a reason, since Google's own question shows it.
 A connection whose place asks itself carries `asks` in the integrations list and in a show, saying the place asks the captain itself and may still hold an allowed call on its own question.
 
 What the first mate is now told:

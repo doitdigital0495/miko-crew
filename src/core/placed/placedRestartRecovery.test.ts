@@ -246,7 +246,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
       const answer = await ask(device, channel, args);
       if (
-        channel === "inf:session:open" &&
+        channel === "miko:session:open" &&
         (args as [{ spec: { reattach?: boolean } }])[0].spec.reattach !== true
       ) {
         home.supervisor.placedLetGo(taskId);
@@ -419,7 +419,7 @@ describe("reopening after a work computer restarts, when the task's model left e
       const ask = target.devices.ask.bind(target.devices);
       vi.spyOn(target.devices, "ask").mockImplementation(async (device, channel, args) => {
         const [open] = args as [{ spec?: { fresh?: boolean; notOpened?: boolean } }];
-        if (channel === "inf:session:open" && open.spec?.fresh === true && failing) {
+        if (channel === "miko:session:open" && open.spec?.fresh === true && failing) {
           expect(open.spec.notOpened).toBe(true);
           refused += 1;
           return { notOpened: "This model is not served here right now." };
@@ -539,7 +539,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
       const [open] = args as [{ spec?: { reattach?: boolean; model?: { id: string } } }];
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:open" && open.spec?.reattach !== true && open.spec?.model) {
+      if (channel === "miko:session:open" && open.spec?.reattach !== true && open.spec?.model) {
         opened.push(open.spec.model.id);
         if (open.spec.model.id === SOL.id) {
           const slots = home.slots;
@@ -647,7 +647,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     vi.spyOn(first.devices, "ask").mockImplementation(async (device, channel, args) => {
       const [open] = args as [{ spec?: { reattach?: boolean; model?: { id: string } } }];
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:open" && open.spec?.model?.id === SOL.id) {
+      if (channel === "miko:session:open" && open.spec?.model?.id === SOL.id) {
         first.slots?.setSlotMembership(`${SOL.provider}/${SOL.id}`, "medium", false);
         first.slots?.setSlotMembership(`${STARTER.provider}/${STARTER.id}`, "medium", true);
         solOpened = true;
@@ -674,7 +674,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     const opens: boolean[] = [];
     const again = home.devices.ask.bind(home.devices);
     vi.spyOn(home.devices, "ask").mockImplementation((device, channel, args) => {
-      if (channel === "inf:session:open") {
+      if (channel === "miko:session:open") {
         const [open] = args as [{ spec: { reattach?: boolean } }];
         opens.push(open.spec.reattach === true);
       }
@@ -732,7 +732,7 @@ describe("reopening after a work computer restarts, when the task's model left e
       refusedAtStart = next.supervisor.moves.refusedThere(taskId);
       const ask = next.devices.ask.bind(next.devices);
       vi.spyOn(next.devices, "ask").mockImplementation((device, channel, args) => {
-        if (channel === "inf:session:open") {
+        if (channel === "miko:session:open") {
           const [open] = args as [{ spec: { reattach?: boolean } }];
           opens.push(open.spec.reattach === true);
         }
@@ -774,14 +774,14 @@ describe("reopening after a work computer restarts, when the task's model left e
     const ask = home.devices.ask.bind(home.devices);
     vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
       // Asked what it serves once the conversation opened, it does not answer.
-      if (channel === "inf:sign-ins:list" && armed) {
+      if (channel === "miko:sign-ins:list" && armed) {
         armed = false;
         unread += 1;
         throw new DeviceOutOfReachError();
       }
       const answer = await ask(device, channel, args);
       const [open] = args as [{ spec?: { reattach?: boolean; model?: { id: string } } }];
-      if (channel === "inf:session:open" && open.spec?.model?.id === SOL.id && failing)
+      if (channel === "miko:session:open" && open.spec?.model?.id === SOL.id && failing)
         armed = open.spec.reattach !== true;
       return answer;
     });
@@ -825,7 +825,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
       const answer = await ask(device, channel, args);
       const [open] = args as [{ spec?: { reattach?: boolean; model?: { id: string } } }];
-      if (channel === "inf:session:open" && open.spec?.model?.id === SOL.id && losing) {
+      if (channel === "miko:session:open" && open.spec?.model?.id === SOL.id && losing) {
         if (open.spec.reattach !== true) {
           lost += 1;
           throw new DeviceOutOfReachError();
@@ -875,7 +875,7 @@ describe("reopening after a work computer restarts, when the task's model left e
         { spec?: { reattach?: boolean; notOpened?: boolean; model?: { id: string } } },
       ];
       if (
-        channel === "inf:session:open" &&
+        channel === "miko:session:open" &&
         open.spec?.model?.id === SOL.id &&
         !open.spec.reattach
       ) {
@@ -982,7 +982,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     const opens: { reattach: boolean; model?: string }[] = [];
     const ask = home.devices.ask.bind(home.devices);
     vi.spyOn(home.devices, "ask").mockImplementation((device, channel, args) => {
-      if (channel === "inf:session:open") {
+      if (channel === "miko:session:open") {
         const [open] = args as [{ spec: { reattach?: boolean; model?: { id: string } } }];
         opens.push({
           reattach: open.spec.reattach === true,
@@ -1095,7 +1095,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     const ask = home.devices.ask.bind(home.devices);
     vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:open") {
+      if (channel === "miko:session:open") {
         const state = (answer as { state?: { model?: unknown; accountId?: unknown } }).state;
         if (state) opened.push({ model: state.model, accountId: state.accountId });
       }
@@ -1143,7 +1143,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(await home.placed.deleteOutside(record, DUE)).toBe("changed");
     // This Mac let its conversation go before it asked, and asked no hold it cannot read.
     expect(letGo).toHaveBeenCalledWith(taskId, undefined, true);
-    const cleanup = asked.find((ask) => ask.channel === "inf:session:delete-outside");
+    const cleanup = asked.find((ask) => ask.channel === "miko:session:delete-outside");
     expect(cleanup?.args).not.toHaveProperty("0.holdReopen");
     expect(filesHolding(there, SECRET)).toEqual([]);
     expect(filesHolding(here, SECRET)).toEqual([]);
@@ -1177,7 +1177,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     const answer = gate();
     let opens = 0;
     const asked = recordAsks(home, async (channel) => {
-      if (channel === "inf:session:open" && opens++ === 0) await answer.held;
+      if (channel === "miko:session:open" && opens++ === 0) await answer.held;
     });
     home.supervisor.placedLetGo(taskId);
     const steered = home.supervisor.steer.steerCrewmate(taskId, "Carry on.", "captain");
@@ -1186,7 +1186,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     if (!record) throw new Error("no task record");
 
     expect(await home.placed.deleteOutside(record, DUE)).toBe("unasked");
-    expect(asked.map((entry) => entry.channel)).not.toContain("inf:session:delete-outside");
+    expect(asked.map((entry) => entry.channel)).not.toContain("miko:session:delete-outside");
     answer.open();
     await steered;
     await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("Carried on.");
@@ -1219,7 +1219,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     starterLeft(home);
     const answer = gate();
     const asked = recordAsks(home, async (channel) => {
-      if (channel === "inf:session:delete-outside") await answer.held;
+      if (channel === "miko:session:delete-outside") await answer.held;
     });
     const record = home.tasks.get(taskId);
     if (!record) throw new Error("no task record");
@@ -1228,10 +1228,10 @@ describe("reopening after a work computer restarts, when the task's model left e
     const cleaning = home.placed.deleteOutside(record, DUE);
     await expect
       .poll(() => asked.map((ask) => ask.channel))
-      .toContain("inf:session:delete-outside");
+      .toContain("miko:session:delete-outside");
     const steered = home.supervisor.steer.steerCrewmate(taskId, "And now?", "captain");
     await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("running");
-    expect(asked.map((ask) => ask.channel)).not.toContain("inf:session:open");
+    expect(asked.map((ask) => ask.channel)).not.toContain("miko:session:open");
     expect(api.requests.length).toBe(requests);
 
     answer.open();
@@ -1264,7 +1264,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     starterLeft(home);
     let lose = true;
     recordAsks(home, async (channel) => {
-      if (channel !== "inf:session:delete-outside" || !lose) return;
+      if (channel !== "miko:session:delete-outside" || !lose) return;
       lose = false;
       throw new Error("The connection dropped.");
     });
@@ -1338,7 +1338,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     const answer = gate();
     let answeredThere = false;
     const asked = recordAsks(home, async (channel) => {
-      if (channel !== "inf:session:delete-outside") return;
+      if (channel !== "miko:session:delete-outside") return;
       answeredThere = true;
       await answer.held;
     });
@@ -1353,7 +1353,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     await at.restartComputer();
     await expect.poll(() => reopens.mock.calls.some(([id]) => id === taskId)).toBe(true);
     const steered = home.supervisor.steer.steerCrewmate(taskId, "And now?", "captain");
-    expect(asked.map((ask) => ask.channel)).not.toContain("inf:session:open");
+    expect(asked.map((ask) => ask.channel)).not.toContain("miko:session:open");
 
     answer.open();
     expect(await cleaning).toBe("unchanged");

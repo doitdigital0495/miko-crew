@@ -63,7 +63,7 @@ describe("a bare task command on a computer that runs work", () => {
   it("reads the home's facts for the bare command when the home lists task-command-facts", async () => {
     const { commands, homes } = channel();
     const at = await placed({ commands, homeChanges: CONTRACT_CHANGES.names });
-    at.home.answer("inf:work:task-command-facts", { facts: FACTS });
+    at.home.answer("miko:work:task-command-facts", { facts: FACTS });
     at.spec.appCommands = true;
     await at.open();
     const appHome = homes[0];
@@ -78,7 +78,7 @@ describe("a bare task command on a computer that runs work", () => {
   }, async () => {
     const { commands, homes } = channel();
     const at = await placed({ commands, homeChanges: CONTRACT_CHANGES.names });
-    const held = at.home.hold("inf:work:task-command-facts");
+    const held = at.home.hold("miko:work:task-command-facts");
     at.spec.appCommands = true;
     await at.open();
     const started = Date.now();

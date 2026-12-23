@@ -82,7 +82,7 @@ class PhoneSessionStripTest {
         assertEquals(listOf("also remind me to check usage on friday", "move it to Monday"), session.stripRounds.value.map { it.you })
         assertTrue(session.stripRounds.value.none { it.card != null })
         // It is not asked again on this connection: a card's press reads nothing more.
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(StandInComputer.home.list.drop(1)))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:cards", "payload" to JsonArray(StandInComputer.home.list.drop(1)))
         runCurrent()
         assertEquals(1, computer.conversationReads().size)
     }
@@ -136,7 +136,7 @@ class PhoneSessionStripTest {
                     seq += 1
                     // A press takes the card off the stack; the next brings the stack back as it was.
                     val payload = JsonArray(if (seq % 2 == 1) cards.drop(1) else cards)
-                    computer.frame("t" to "push", "seq" to seq, "channel" to "inf:cards", "payload" to payload)
+                    computer.frame("t" to "push", "seq" to seq, "channel" to "miko:cards", "payload" to payload)
                     runCurrent()
                 }
                 "answer" -> if (answered < computer.conversationReads().size) answerNext()
@@ -187,7 +187,7 @@ class PhoneSessionStripTest {
             when (step) {
                 "card" -> {
                     seq += 1
-                    computer.frame("t" to "push", "seq" to seq, "channel" to "inf:cards", "payload" to pressed["after"]["cards"])
+                    computer.frame("t" to "push", "seq" to seq, "channel" to "miko:cards", "payload" to pressed["after"]["cards"])
                     runCurrent()
                 }
                 "answer before", "answer after" -> if (answered < computer.conversationReads().size) {

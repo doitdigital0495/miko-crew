@@ -46,13 +46,13 @@ const git = (dir: string, ...args: string[]) =>
 function shop(classifier?: KindClassifier) {
   const crewmate = fakeCrewmate();
   const h = setup(crewmate, { realWorkspace: true, ...(classifier ? { classifier } : {}) });
-  const origin = scratchDir("infinitary-tag-origin-");
+  const origin = scratchDir("miko-crew-tag-origin-");
   git(origin, "init", "--bare", "--initial-branch=main");
-  const upstream = scratchDir("infinitary-tag-upstream-");
+  const upstream = scratchDir("miko-crew-tag-upstream-");
   git(upstream, "clone", "--quiet", origin, ".");
   git(upstream, "commit", "--allow-empty", "-m", "init");
   git(upstream, "push", "--quiet", "origin", "HEAD:main");
-  const folder = scratchDir("infinitary-tag-folder-");
+  const folder = scratchDir("miko-crew-tag-folder-");
   git(folder, "clone", "--quiet", "--no-tags", origin, ".");
   seedProject(h.db, { id: "shop", name: "shop", path: folder, origin, delivery: "direct-pr" });
 
@@ -275,7 +275,7 @@ describe("a tag wait (INF-7716 Part 1)", () => {
   // Plan: "a folder with no origin reads its own tags".
   it("reads a project folder's own tags when it has no origin", async () => {
     const h = setup(fakeCrewmate(), { realWorkspace: true });
-    const folder = scratchDir("infinitary-tag-local-");
+    const folder = scratchDir("miko-crew-tag-local-");
     git(folder, "init", "--quiet", "--initial-branch=main");
     git(folder, "commit", "--allow-empty", "-m", "init");
     seedProject(h.db, { id: "notes", name: "notes", path: folder, delivery: "direct-pr" });
@@ -294,7 +294,7 @@ describe("a tag wait (INF-7716 Part 1)", () => {
     expect(await reader.holding([sort], "^v[0-9]")).toBeUndefined();
     git(folder, "tag", "v1.0.0");
     // A tag belongs to one project, so work merged in two never reaches one, though each has a v1.0.0.
-    const pad = scratchDir("infinitary-tag-pad-");
+    const pad = scratchDir("miko-crew-tag-pad-");
     git(pad, "init", "--quiet", "--initial-branch=main");
     git(pad, "commit", "--allow-empty", "-m", "Open the pad");
     git(pad, "tag", "v1.0.0");
@@ -415,7 +415,7 @@ describe("a tag-moment side-effect task (INF-7716 Part 1)", () => {
     // INF-7716 Part 3: the reply cites "the first tag holding all of the work", so the brief names the tag found.
     await vi.waitFor(() =>
       expect(h.crewmate.promptCalls.join("\n")).toContain(
-        "Its moment is a tag: Infinitary started this task once the tag v0.8.15-alpha.1, one of the project's tags whose name matches the regular expression ^v[0-9], held every merged wait",
+        "Its moment is a tag: Miko Crew started this task once the tag v0.8.15-alpha.1, one of the project's tags whose name matches the regular expression ^v[0-9], held every merged wait",
       ),
     );
   });

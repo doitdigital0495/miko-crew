@@ -31,9 +31,9 @@ const CARDS: { title: string; body: string; actions: CardAction[] }[] = [
     title: CHOICE_TITLE,
     body:
       `<p>${LEAD}</p>` +
-      '<p class="inf-muted">Mocking time leaves write order uncertain.</p>' +
+      '<p class="miko-muted">Mocking time leaves write order uncertain.</p>' +
       figure("Mock clock can leave the race", "Mock clock", "Race can return") +
-      '<p class="inf-muted">Awaiting the queue orders both writes.</p>' +
+      '<p class="miko-muted">Awaiting the queue orders both writes.</p>' +
       figure("Await queue orders the writes", "Await queue", "Ordered writes") +
       `<details><summary>${DISCLOSURE}</summary><p>${DETAIL}</p></details>`,
     actions: [
@@ -44,7 +44,7 @@ const CARDS: { title: string; body: string; actions: CardAction[] }[] = [
   {
     title: NOTE_TITLE,
     body:
-      '<p>Codex weekly at <span class="inf-mono">41%</span> - routing stays put.</p>' +
+      '<p>Codex weekly at <span class="miko-mono">41%</span> - routing stays put.</p>' +
       '<svg viewBox="0 0 200 8" width="100%" role="img" aria-label="Codex weekly quota">' +
       '<rect width="200" height="8" rx="4" style="fill:var(--bg-3)"></rect>' +
       '<rect width="82" height="8" rx="4" style="fill:var(--accent)"></rect></svg>' +
@@ -57,10 +57,10 @@ const CARDS: { title: string; body: string; actions: CardAction[] }[] = [
     body: [
       "<style>.course-row{display:flex;gap:14px;padding:6px 0}</style>",
       "<h2>Course options</h2>",
-      '<p class="inf-muted">Pick a heading; this preview is sandboxed.</p>',
+      '<p class="miko-muted">Pick a heading; this preview is sandboxed.</p>',
       '<div class="course-row">',
-      '<button type="button" data-inf-action="hold-course">Hold course</button>',
-      '<button type="button" data-inf-action="new-course">Plot new course</button>',
+      '<button type="button" data-miko-action="hold-course">Hold course</button>',
+      '<button type="button" data-miko-action="new-course">Plot new course</button>',
       "</div>",
     ].join(""),
     actions: [
@@ -96,7 +96,7 @@ function bodyTextShows(title: string, text: string): Promise<boolean> {
 
 test("a decision reads whole at the smallest window: its footer, its long body, its extra prose and a reply draft", async () => {
   const bridge = fakeBridge(subscribed(await seededHome({ cards: CARDS })));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => pager(3)).not.toBeNull();
@@ -187,11 +187,11 @@ test("a decision reads whole at the smallest window: its footer, its long body, 
     await expect
       .element(page.getByRole("button", { name: DEFAULT_ACTION, exact: true }))
       .toBeEnabled();
-    expect(bridge.requests("inf:cards:act")).toEqual([]);
+    expect(bridge.requests("miko:cards:act")).toEqual([]);
     await toggle();
     await expect.poll(() => bodyTextShows(CHOICE_TITLE, DETAIL)).toBe(false);
     await openSize();
   }
-  expect(bridge.requests("inf:cards:reply")).toEqual([]);
+  expect(bridge.requests("miko:cards:reply")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

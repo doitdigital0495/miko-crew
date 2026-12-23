@@ -83,7 +83,7 @@ function stopFixturePids(file: string): void {
 
 describe("the run's private temp root", () => {
   it("passes a run whose scratch directories were all removed, and leaves the shared temp dir as it found it", () => {
-    const shared = scratchDir("infinitary-shared-tmp-");
+    const shared = scratchDir("miko-crew-shared-tmp-");
 
     const run = runFixture(shared);
 
@@ -93,7 +93,7 @@ describe("the run's private temp root", () => {
   }, 120_000);
 
   it("fails a run that left a directory behind, naming it, and still removes it", () => {
-    const shared = scratchDir("infinitary-shared-tmp-");
+    const shared = scratchDir("miko-crew-shared-tmp-");
 
     const run = runFixture(shared, { INFINITARY_FIXTURE_LEAK: "infinitary-fixture-stray-" });
 
@@ -109,7 +109,7 @@ describe("the run's private temp root", () => {
   it.each(["file", "cwd", "kill", "socket", "multiple"])(
     "ends a %s leftover, fails by pid and name, and removes the run root",
     (mode) => {
-      const shared = scratchDir("infinitary-program-run-");
+      const shared = scratchDir("miko-crew-program-run-");
       const pidFile = join(shared, "leftover.pid");
       try {
         const run = runFixture(shared, {
@@ -138,7 +138,7 @@ describe("the run's private temp root", () => {
   it.each(["clean", "multiple"])(
     "applies end-and-fail to a %s Playwright run too",
     (mode) => {
-      const shared = scratchDir("infinitary-journey-run-");
+      const shared = scratchDir("miko-crew-journey-run-");
       const pidFile = join(shared, "journey.pid");
       try {
         const run = runFixture(
@@ -173,7 +173,7 @@ describe("the run's private temp root", () => {
   it.each(["clean", "multiple"])(
     "closes Vitest's own Chromium without hiding a %s daemon case",
     (mode) => {
-      const shared = scratchDir("infinitary-browser-run-");
+      const shared = scratchDir("miko-crew-browser-run-");
       const pidFile = join(shared, "unowned.pid");
       try {
         const run = runFixture(
@@ -208,7 +208,7 @@ describe("the run's private temp root", () => {
   it.runIf(process.platform === "linux")(
     "keeps Chromium's shared memory in its own folder, so a file a Chromium process leaves fails no run",
     () => {
-      const shared = scratchDir("infinitary-chromium-run-");
+      const shared = scratchDir("miko-crew-chromium-run-");
       const record = join(shared, "shared-memory.txt");
 
       const run = runFixture(shared, { INFINITARY_FIXTURE_CHROMIUM: record }, browserConfig);
@@ -226,7 +226,7 @@ describe("the run's private temp root", () => {
   );
 
   it("still fails a browser run that left a directory behind, naming only it", () => {
-    const shared = scratchDir("infinitary-browser-leak-");
+    const shared = scratchDir("miko-crew-browser-leak-");
     const chromium: Record<string, string> =
       process.platform === "linux"
         ? { INFINITARY_FIXTURE_CHROMIUM: join(shared, "shared-memory.txt") }
@@ -246,7 +246,7 @@ describe("the run's private temp root", () => {
   }, 120_000);
 
   it("leaves a non-provider program in a browser profile folder to that folder's owner", () => {
-    const shared = scratchDir("infinitary-browser-owner-");
+    const shared = scratchDir("miko-crew-browser-owner-");
     const pidFile = join(shared, "browser.pid");
     try {
       const run = runFixture(shared, {
@@ -263,7 +263,7 @@ describe("the run's private temp root", () => {
   }, 120_000);
 
   it("keeps production descendant protection but lets a finished runner find its own child", async () => {
-    const folder = scratchDir("infinitary-run-child-");
+    const folder = scratchDir("miko-crew-run-child-");
     const child = await startHolder(folder);
     try {
       expect(await findFolderHolders([folder])).toEqual({ status: "checked", holders: [] });
@@ -279,7 +279,7 @@ describe("the run's private temp root", () => {
   }, 120_000);
 
   it("ends an abandoned run's holder before sweeping, but leaves a live run's holder alone", async () => {
-    const shared = scratchDir("infinitary-abandoned-program-");
+    const shared = scratchDir("miko-crew-abandoned-program-");
     const exited = spawnSync(process.execPath, ["-e", ""]);
     const abandoned = join(shared, "infinitary-runs", `unit-${exited.pid}-KILLED`);
     const live = join(shared, "infinitary-runs", `unit-${process.pid}-LIVE00`);
@@ -305,7 +305,7 @@ describe("the run's private temp root", () => {
   }, 120_000);
 
   it("sweeps a root a killed run left, and never one whose run is still going", () => {
-    const shared = scratchDir("infinitary-shared-tmp-");
+    const shared = scratchDir("miko-crew-shared-tmp-");
     const exited = spawnSync(process.execPath, ["-e", ""]);
     const killedUnit = join(shared, "infinitary-runs", `unit-${exited.pid}-KILLED`);
     const killedE2e = join(shared, "infinitary-runs", `e2e-${exited.pid}-KILLED`);
@@ -326,7 +326,7 @@ describe("the run's private temp root", () => {
 describe("shared-code process-state guard", () => {
   const sharedConfig = join(__dirname, "fixtures", "shared-code", "vitest.config.ts");
   it("reuses the module cache across two files without leaking process state", () => {
-    const run = runFixture(scratchDir("infinitary-shared-code-"), {}, sharedConfig);
+    const run = runFixture(scratchDir("miko-crew-shared-code-"), {}, sharedConfig);
     expect(run.status).toBe(0);
     expect(run.output).toContain("2 passed");
   }, 120_000);
@@ -335,7 +335,7 @@ describe("shared-code process-state guard", () => {
     "refuses a %s leak instead of silently restoring it",
     (leak) => {
       const run = runFixture(
-        scratchDir("infinitary-shared-code-"),
+        scratchDir("miko-crew-shared-code-"),
         { INFINITARY_FIXTURE_STATE_LEAK: leak },
         sharedConfig,
       );
@@ -350,7 +350,7 @@ describe("shared-code process-state guard", () => {
   // (INF-9787, fix 8): the guard still refuses the write there, as it does on CI.
   it("refuses the Claude SDK's directory write when the shell already holds it", () => {
     const run = runFixture(
-      scratchDir("infinitary-shared-code-"),
+      scratchDir("miko-crew-shared-code-"),
       { INFINITARY_FIXTURE_STATE_LEAK: "sdk-cwd", NoDefaultCurrentDirectoryInExePath: "1" },
       sharedConfig,
     );

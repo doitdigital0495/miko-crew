@@ -51,7 +51,7 @@ source "$ROOT/scripts/virtual-mac/borrow.sh"
 case "${1:-}" in
   run)
     [ "$#" -ge 3 ] || usage
-    borrow_virtual_mac "Infinitary phone check" "$@"
+    borrow_virtual_mac "Miko Crew phone check" "$@"
     out="$2"
     shift 2
     # Keep the borrow until the gates and cleanup finish, including failure.

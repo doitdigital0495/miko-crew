@@ -137,7 +137,7 @@ describe("FrameMountRegistry", () => {
     expect(mounts.cardDocument("c1")?.body).toContain(`<script>${script}</script>`);
     // Its page is born held: its own script waits until the card is shown (FI3-871).
     expect(mounts.cardDocument("c1")?.body).toContain(
-      '<html lang="en" dir="ltr" data-theme="dark" data-inf-held>',
+      '<html lang="en" dir="ltr" data-theme="dark" data-miko-held>',
     );
     // The bridge is the only script the host adds.
     expect(mounts.cardDocument("c1")?.body.match(/<script>/g)).toHaveLength(2);

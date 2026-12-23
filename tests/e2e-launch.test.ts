@@ -15,7 +15,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 const temporaryDirs: string[] = [];
 
 function temporaryCheckout() {
-  const dir = scratchDir("infinitary-e2e-launch-");
+  const dir = scratchDir("miko-crew-e2e-launch-");
   temporaryDirs.push(dir);
   return dir;
 }
@@ -58,7 +58,7 @@ describe("e2e Electron launch guard", () => {
  */
 describe("the hermetic environment", () => {
   it("sends a seeded Claude login's allowance read to a port nothing listens on", () => {
-    const dir = scratchDir("infinitary-e2e-launch-env-");
+    const dir = scratchDir("miko-crew-e2e-launch-env-");
     const env = hermeticEnv({ userDataDir: dir, homeDir: dir, loopbackPort: "40123" });
 
     // Read as the app reads it; with nothing named the sensor asks CLAUDE_USAGE_URL.
@@ -70,7 +70,7 @@ describe("the hermetic environment", () => {
   // INF-14077: GitHub's answer to a made-up Enterprise sign-in changed from
   // 401 to 422, and the Copilot sign-in journey failed with it.
   it("sends a seeded Copilot sign-in's allowance read to a port nothing listens on", () => {
-    const dir = scratchDir("infinitary-e2e-launch-env-");
+    const dir = scratchDir("miko-crew-e2e-launch-env-");
     const env = hermeticEnv({ userDataDir: dir, homeDir: dir, loopbackPort: "40123" });
 
     // With nothing named the sensor asks the GitHub the account signed in to.
@@ -81,7 +81,7 @@ describe("the hermetic environment", () => {
     expect(new URL(asked).origin).toBe("http://127.0.0.1:9");
   });
 
-  it("sends phone pushes to the dead loopback relay instead of Infinitary's relay", () => {
+  it("sends phone pushes to the dead loopback relay instead of Miko Crew's relay", () => {
     const dir = temporaryCheckout();
     const env = hermeticEnv({ userDataDir: dir, homeDir: dir, loopbackPort: "40123" });
 
@@ -101,7 +101,7 @@ describe("the hermetic environment", () => {
   )(
     "asks a port nothing listens on for the allowance of a %s %s",
     async (label, signIn, { quotaId, piId }) => {
-      const dir = scratchDir("infinitary-e2e-launch-env-");
+      const dir = scratchDir("miko-crew-e2e-launch-env-");
       const env = hermeticEnv({ userDataDir: dir, homeDir: dir, loopbackPort: "40123" });
       const asked: string[] = [];
       const read = createQuotaFetcher({

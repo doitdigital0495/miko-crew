@@ -89,7 +89,7 @@ export type FromHomeContext = {
    * Asks the person here for a yes to an update, where this computer's own
    * policy sets `requireLocalApproval` (docs/managed-policy.md, "A yes on
    * this computer"): anything but `allowed` leaves everything as it was, and
-   * `no-run` says no Infinitary runs here to ask them. An update runs
+   * `no-run` says no Miko Crew runs here to ask them. An update runs
    * unasked where this is absent.
    */
   askYes?: () => Promise<"allowed" | LocalYesUpdateState>;
@@ -192,7 +192,7 @@ export async function updateFromHome(
           app: kept,
         }).catch(() => "failed" as const)
       : "none";
-  // A copy under another name - the app on the other side of the Infinitary
+  // A copy under another name - the app on the other side of the Miko Crew
   // rename - replaces the one here once the record names it. A background
   // that would not move to it left the one here running as it was.
   if (before.app && before.app !== kept) {

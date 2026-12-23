@@ -25,7 +25,7 @@ const draft = (text: string): MainDraft => ({
 test("a window takes the overlay's kept words into its empty box, at start and when told, never over its own words", async () => {
   const bridge = fakeBridge(subscribed(freshHome()));
   const kept: MainDraft[] = [draft("Typed in the overlay with no window open")];
-  bridge.answer("inf:composer:take-kept", () => kept.shift() ?? null);
+  bridge.answer("miko:composer:take-kept", () => kept.shift() ?? null);
   await openSize();
   await openWindow(bridge);
 
@@ -34,17 +34,17 @@ test("a window takes the overlay's kept words into its empty box, at start and w
 
   // Section: told of more kept words while its box holds words, the window leaves them kept.
   kept.push(draft("Typed in a later overlay"));
-  const asked = bridge.requests("inf:composer:take-kept").length;
-  bridge.push("inf:composer:kept", {});
+  const asked = bridge.requests("miko:composer:take-kept").length;
+  bridge.push("miko:composer:kept", {});
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  expect(bridge.requests("inf:composer:take-kept")).toHaveLength(asked);
+  expect(bridge.requests("miko:composer:take-kept")).toHaveLength(asked);
   expect(messageBox()?.value).toBe("Typed in the overlay with no window open");
 
   // Section: with its box emptied, the window takes them when told again.
   await userEvent.click(messageBoxLocator());
   await userEvent.keyboard("{ControlOrMeta>}a{/ControlOrMeta}{Backspace}");
   await expect.poll(() => messageBox()?.value).toBe("");
-  bridge.push("inf:composer:kept", {});
+  bridge.push("miko:composer:kept", {});
   await expect.poll(() => messageBox()?.value).toBe("Typed in a later overlay");
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

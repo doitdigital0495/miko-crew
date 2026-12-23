@@ -26,7 +26,7 @@ source:
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
     "06967864c42e18e7"
-  "#infinitary-on-your-home-screen":
+  "#miko-crew-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
@@ -39,12 +39,12 @@ source:
   "#leave-or-remove":
     "059e1311ef9c76b1"
 title: iPhone 和 iPad
-description: 在 App Store 取得 iPhone 和 iPad 版 Infinitary，然後加入你的電腦來讀卡片、傳訊息。
+description: 在 App Store 取得 iPhone 和 iPad 版 Miko Crew，然後加入你的電腦來讀卡片、傳訊息。
 ---
 
 如果組織關閉大副所在電腦的遠端存取，你的 iPhone 或 iPad 會顯示該電腦無法連線。限制解除後，無須重新配對即可連線。
 
-iPhone 和 iPad 上的 Infinitary 會顯示你電腦上的大副。
+iPhone 和 iPad 上的 Miko Crew 會顯示你電腦上的大副。
 你的大副、它的任務和這些任務的工作，都留在你的電腦上。
 手機會顯示它的卡片、任務和動態，並把你的訊息和回答傳到那裡。
 
@@ -52,15 +52,15 @@ iPhone 和 iPad 上的 Infinitary 會顯示你電腦上的大副。
 
 ## 取得它 {#getting-it}
 
-在 [App Store](https://apps.apple.com/app/infinitary/id6838484382) 取得 iPhone 和 iPad 版 Infinitary。
-想搶先試用新版本，請[寫信到 help@getinfinitary.com 加入 TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request)。
+在 [App Store](https://apps.apple.com/app/infinitary/id6838484382) 取得 iPhone 和 iPad 版 Miko Crew。
+想搶先試用新版本，請[寫信到 help@getinfinitary.com 加入 TestFlight](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request)。
 
 ## 加入你的電腦 {#join-your-computer}
 
 1. 在電腦上打開設定 → **裝置**，按 **+ 手機**。
-   如果還沒有手機加入，會先顯示一個開啟 App Store 的條碼：用手機相機掃描它來取得 Infinitary。
+   如果還沒有手機加入，會先顯示一個開啟 App Store 的條碼：用手機相機掃描它來取得 Miko Crew。
    然後按 **我已有 App**，畫面上會出現一個要掃描的條碼，旁邊附上它的連結。
-2. 在手機上打開 Infinitary。
+2. 在手機上打開 Miko Crew。
    它會用三種方式歡迎你加入：**掃描條碼**、**貼上它的連結** 和 **用位址加入**。
 3. 選擇 **掃描條碼**，把相機對準電腦上的條碼。
 4. 確認電腦的名稱，然後按 **加入** 和那個名稱。
@@ -82,7 +82,7 @@ iPhone 和 iPad 上的 Infinitary 會顯示你電腦上的大副。
 它會打開一台虛構的電腦，裡面有一些卡片、任務和動態，你可以回答卡片、傳送訊息。
 一切都只留在你的手機上，訊息會收到一則這樣說明的回覆。
 要返回，請點一下頂部列下方的 **離開範例**，或在設定 → **你的電腦** 中點一下。
-第一個畫面也連結了 **為你的電腦取得 Infinitary**，因為手機 App 需搭配你電腦上的 Infinitary 使用。
+第一個畫面也連結了 **為你的電腦取得 Miko Crew**，因為手機 App 需搭配你電腦上的 Miko Crew 使用。
 
 ## 多台電腦 {#more-than-one-computer}
 
@@ -149,17 +149,17 @@ iPhone 和 iPad 上的 Infinitary 會顯示你電腦上的大副。
 
 iPhone 或 iPad 上的設定 → 外觀 → **主題** 只屬於這台裝置。
 可以選 **跟隨裝置**、**深色**、**淺色**，或電腦上沿用作者命名的十三個主題之一，例如 **Dracula** 或 **Catppuccin Latte**。
-選好後，整個 App 會立刻換成新的顏色，卡片也一樣，關閉 Infinitary 後仍會保留。
+選好後，整個 App 會立刻換成新的顏色，卡片也一樣，關閉 Miko Crew 後仍會保留。
 你的電腦和其他裝置各自保留自己的主題。
 你在電腦上和大副一起做的主題會顯示在 **你的** 下，在電腦上改動後這裡也會跟著變。
 如果你有多台電腦，**你的** 會列出每台電腦上的主題，切換電腦後你選的主題仍然選著。
 
 ## 在打開的摺疊 iPhone 上讀卡片 {#read-a-card-on-an-open-foldable-iphone}
 
-在設定 → 外觀底下開啟 **在摺痕處分開** 後，你讀卡片時 Infinitary 會把側邊面板收起來，讓卡片有更多空間。
+在設定 → 外觀底下開啟 **在摺痕處分開** 後，你讀卡片時 Miko Crew 會把側邊面板收起來，讓卡片有更多空間。
 用設定旁邊的 **顯示面板** 把任務、動態和你的面板叫回來，或用 **摺疊面板** 回到卡片。
 你顯示出來的面板，在新卡片送達時仍會保持開啟。
-如果面板會在你打字時自動收起，Infinitary 會等鍵盤關閉後再收。
+如果面板會在你打字時自動收起，Miko Crew 會等鍵盤關閉後再收。
 沒有打開任何卡片時，會顯示面板。
 碰一下卡片就能把最後一則回覆收起來，點一下訊息框就能再看到它。
 卡片角落的 **放大卡片** 也會把訊息框隱藏起來。
@@ -172,14 +172,14 @@ iPhone 或 iPad 上的設定 → 外觀 → **主題** 只屬於這台裝置。
 
 訊息框位於 **首頁** 的底部。
 可以打字，或用鍵盤本身的聽寫功能，也可以從相片圖庫附加照片。
-一則訊息可以附加合計最多 25 MB 的照片；電腦上的 Infinitary 版本較舊時，最多附加四張。
+一則訊息可以附加合計最多 25 MB 的照片；電腦上的 Miko Crew 版本較舊時，最多附加四張。
 在任務的紀錄裡，它 **船員** 分頁底部的方塊也能附加照片，不輸入文字也能傳送。
 你最近的訊息和大副的回覆會顯示在訊息框上方。
 
-## 主畫面上的 Infinitary {#infinitary-on-your-home-screen}
+## 主畫面上的 Miko Crew {#miko-crew-on-your-home-screen}
 
-加入 Infinitary 小工具，不必打開 App 就能看到等你處理的內容。
-在主畫面的空白處按住，點一下**編輯**，再點一下**加入小工具**，然後選擇小、中或大尺寸的 **Infinitary**。
+加入 Miko Crew 小工具，不必打開 App 就能看到等你處理的內容。
+在主畫面的空白處按住，點一下**編輯**，再點一下**加入小工具**，然後選擇小、中或大尺寸的 **Miko Crew**。
 
 - 小工具會計算手機所顯示電腦上所有專案中等你處理的任務和工作中的任務，並列出最新的等待卡片和工作中任務的名稱。
 - 點一下卡片會在**首頁**中打開它，點一下工作中的任務會在**任務**中打開它的紀錄。
@@ -187,21 +187,21 @@ iPhone 或 iPad 上的設定 → 外觀 → **主題** 只屬於這台裝置。
 - 大尺寸小工具有訊息框：點一下會打開**首頁**，可直接輸入。
 - 沒有等你處理的卡片時，小工具會顯示你的大副。
 
-小工具以手機自己的主題，顯示 Infinitary 最後看到的內容和看到的時間。
-Infinitary 在手機上打開期間它會更新；Infinitary 關閉期間，每當你的電腦傳送或撤回卡片通知，它也會更新。
+小工具以手機自己的主題，顯示 Miko Crew 最後看到的內容和看到的時間。
+Miko Crew 在手機上打開期間它會更新；Miko Crew 關閉期間，每當你的電腦傳送或撤回卡片通知，它也會更新。
 卡片和任務名稱在手機解鎖時顯示。
-離開或忘記所顯示的電腦後，小工具會清空，並提示你打開 Infinitary。
+離開或忘記所顯示的電腦後，小工具會清空，並提示你打開 Miko Crew。
 
 ## 捷徑和 Siri {#shortcuts-and-siri}
 
-Infinitary 會在「捷徑」App 中加入三個動作，你也可以透過 Siri 或 Spotlight 執行它們。
+Miko Crew 會在「捷徑」App 中加入三個動作，你也可以透過 Siri 或 Spotlight 執行它們。
 
-- **傳訊息給大副**不必打開 Infinitary，就會傳一則訊息給手機所顯示電腦上的大副。
+- **傳訊息給大副**不必打開 Miko Crew，就會傳一則訊息給手機所顯示電腦上的大副。
   只有你的電腦收到訊息後，它才會說已傳送；如果你的電腦 15 秒內都無法連線，它會說沒有傳送任何內容，而且不會重試。
 - **查看等你處理的項目**會說出有多少任務在等你處理、有多少任務在工作，列出等待卡片的名稱，並顯示中尺寸小工具。
-  如果你的電腦無法連線，它會用 Infinitary 最後看到的內容和看到的時間來回答。
+  如果你的電腦無法連線，它會用 Miko Crew 最後看到的內容和看到的時間來回答。
   在捷徑中，它會把數量和等待卡片交給下一個動作。
-- **打開等待中的卡片**會在第一張等待卡片或你選擇的卡片上打開 Infinitary。
+- **打開等待中的卡片**會在第一張等待卡片或你選擇的卡片上打開 Miko Crew。
 
 手機鎖定時，每個動作都會先要求 Face ID 或密碼。
 沒有任何動作會回答卡片或更改你的工作。
@@ -210,27 +210,27 @@ Infinitary 會在「捷徑」App 中加入三個動作，你也可以透過 Siri
 
 手機的設定會顯示你電腦的 **專案**、**智慧等級**、**作業手冊**、**用量** 和 **自動化**，用的是你電腦上的同樣字詞。
 當你的電腦有更新可以安裝時，手機可以開始安裝，它會先問過你。
-請看 [更新與移除 Infinitary](/zh-hant/update-and-remove/#your-other-computers-and-your-phone)。
+請看 [更新與移除 Miko Crew](/zh-hant/update-and-remove/#your-other-computers-and-your-phone)。
 
 ## 電腦連絡不上時 {#when-your-computer-is-out-of-reach}
 
-手機需要你的電腦保持喚醒，而且 Infinitary 是開著的。
-如果連不到它，手機會顯示「你的電腦連絡不上。請確認 Infinitary 已開啟，而且兩台裝置在同一個網路上。」
+手機需要你的電腦保持喚醒，而且 Miko Crew 是開著的。
+如果連不到它，手機會顯示「你的電腦連絡不上。請確認 Miko Crew 已開啟，而且兩台裝置在同一個網路上。」
 
 如果你的電腦現在在另一個位址應答，例如在大副搬遷之後，打開手機的設定，點一下 **你的電腦**，使用 **透過其他位址連線**：輸入位址，然後點一下 **試試看**。
 只有當你的電腦在那裡用它自己的金鑰應答時，手機才會保存這個位址，然後在那裡連線。
 在大副搬到另一台電腦之前，手機也會像你的其他裝置一樣，檢查能否連到那台電腦。
 
-開啟通知後，即使手機上的 Infinitary 已關閉，手機也會為每張新卡片顯示一則通知。
+開啟通知後，即使手機上的 Miko Crew 已關閉，手機也會為每張新卡片顯示一則通知。
 當你在顯示大副的電腦前時，手機保持安靜；期間到來的卡片會在你離開後送達手機：五分鐘沒有使用鍵盤或滑鼠，或螢幕一鎖定即算離開。你已在電腦上看過的卡片不會送達。
 保留多台電腦時，每台電腦都會送出自己的通知，通知會標出它來自哪台電腦；點一下通知就會顯示那台電腦並打開卡片。
-在你顯示另一台電腦時，每台電腦仍會繼續送出通知：每當通知權限更新時，你的手機都會透過 Infinitary 的中繼服務留給它一封封好的信，只有那台電腦讀得到。
+在你顯示另一台電腦時，每台電腦仍會繼續送出通知：每當通知權限更新時，你的手機都會透過 Miko Crew 的中繼服務留給它一封封好的信，只有那台電腦讀得到。
 
 ## App 內建 Tailscale {#tailscale-in-this-app}
 
-如果您的 iPhone 或 iPad 已在使用其他 VPN App，iOS 一次只允許執行一個 VPN App。在 Infinitary 中開啟**設定 → 裝置**並開啟**App 內建 Tailscale**（預設關閉），即可在不安裝 Tailscale App、也不佔用 iOS VPN 通道的情況下直接加入您的 Tailscale 網路。若在 Tailscale 關閉時首次透過連結加入於電腦回應前失敗，且連結包含 Tailscale 位址，錯誤列會提供**開啟 App 內建 Tailscale**，登入並在 Tailscale 啟動後自動重試該連結。
+如果您的 iPhone 或 iPad 已在使用其他 VPN App，iOS 一次只允許執行一個 VPN App。在 Miko Crew 中開啟**設定 → 裝置**並開啟**App 內建 Tailscale**（預設關閉），即可在不安裝 Tailscale App、也不佔用 iOS VPN 通道的情況下直接加入您的 Tailscale 網路。若在 Tailscale 關閉時首次透過連結加入於電腦回應前失敗，且連結包含 Tailscale 位址，錯誤列會提供**開啟 App 內建 Tailscale**，登入並在 Tailscale 啟動後自動重試該連結。
 
-在 App 內瀏覽器工作表中登入 Tailscale 頁面即可；需要免費的 Tailscale 帳號，Infinitary 會以 `infinitary-` 加上裝置名稱加入並關閉 Tailscale 日誌上傳，但 Tailscale 協調伺服器仍會得知裝置名稱、位址與上線狀態。Infinitary 會先嘗試電腦儲存的直連位址，並在同一輪連線中於 1.5 秒後啟動 Tailscale 位址，先連上者勝出，下次重新連線時仍優先直連。捷徑、多台電腦與透過連結加入皆可正常運作；**接手**維持直連。透過此方式連線時，狀態列會顯示**已透過 Tailscale 連線**，金鑰過期時會提示**重新登入**。
+在 App 內瀏覽器工作表中登入 Tailscale 頁面即可；需要免費的 Tailscale 帳號，Miko Crew 會以 `infinitary-` 加上裝置名稱加入並關閉 Tailscale 日誌上傳，但 Tailscale 協調伺服器仍會得知裝置名稱、位址與上線狀態。Miko Crew 會先嘗試電腦儲存的直連位址，並在同一輪連線中於 1.5 秒後啟動 Tailscale 位址，先連上者勝出，下次重新連線時仍優先直連。捷徑、多台電腦與透過連結加入皆可正常運作；**接手**維持直連。透過此方式連線時，狀態列會顯示**已透過 Tailscale 連線**，金鑰過期時會提示**重新登入**。
 ## 退出或移除 {#leave-or-remove}
 
 如果不想再顯示你的電腦，打開手機的設定，點一下 **你的電腦**，選擇帶有電腦名稱的 **退出**。

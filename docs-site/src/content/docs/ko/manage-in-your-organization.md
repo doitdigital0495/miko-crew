@@ -16,7 +16,7 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "f4eca0dd4a180786"
-  "#the-addresses-of-infinitarys-own-mcp-connections":
+  "#the-addresses-of-miko-crews-own-mcp-connections":
     "4c5abda72eb12768"
   "#mcp-servers-on-this-computer":
     "b192c7f15c4bcc97"
@@ -66,18 +66,18 @@ source:
     "bab1f76afa9a90de"
   "#what-the-audit-log-leaves-out":
     "b8c39dcd133b423f"
-  "#infinitary-is-its-own-harness":
+  "#miko-crew-is-its-own-harness":
     "d9d106eb6360d399"
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
-title: 조직에서 Infinitary 관리하기
+title: 조직에서 Miko Crew 관리하기
 description: 관리자용. 관리하는 컴퓨터에서 선원들의 브라우저, 원격 접근, 진단, 각 사람의 사용량 보고를 Mac 프로파일, Windows 그룹 정책 또는 정책 파일로 끄고, 선원들의 브라우저가 여는 사이트와 로그인하는 계정을 제한하고, 다른 기기가 컴퓨터를 조작하기 전에 허용을 받도록 하고, 선원들이 스스로 하는 범위를 제한하고, 선원들의 각 동작 전에 자체 훅을 실행하고, 선원들이 닿는 MCP 서버, 읽는 스킬, 런북과 패널을 가져오는 곳을 제한하고, 사용량, 오류, 감사 로그를 자체 컬렉터로 보내요.
 ---
 
-이 페이지는 Infinitary가 실행되는 컴퓨터의 관리자를 위한 거예요.
-설정한 정책은 관리하는 컴퓨터에서 Infinitary의 일부를 끄고, 그 컴퓨터를 쓰는 사람도, 그 컴퓨터에서 작업하는 프로젝트도 다시 켤 수 없어요.
+이 페이지는 Miko Crew가 실행되는 컴퓨터의 관리자를 위한 거예요.
+설정한 정책은 관리하는 컴퓨터에서 Miko Crew의 일부를 끄고, 그 컴퓨터를 쓰는 사람도, 그 컴퓨터에서 작업하는 프로젝트도 다시 켤 수 없어요.
 이를 위해 계정이나 저희 서버는 필요 없어요. 각 컴퓨터는 관리자만 쓸 수 있는 곳에서 정책을 읽어요.
 
 ## 끌 수 있는 것 {#what-you-can-turn-off}
@@ -88,14 +88,14 @@ description: 관리자용. 관리하는 컴퓨터에서 선원들의 브라우�
 | --- | --- |
 | `disableBrowser` | 선원들의 브라우저. 어떤 작업도 자체 브라우저로 웹 페이지를 열지 않고, 작업에 **브라우저** 탭이 없어요. 이미 열린 브라우저는 닫혀요. |
 | `disableRemoteAccess` | 다른 기기와 주고받는 모든 연결. 휴대폰, 태블릿, 다른 컴퓨터는 페어링하거나 연결할 수 없고, 내장 Tailscale, SSH 연결, 다른 컴퓨터에 둔 일등항해사의 사본, 휴대폰 알림이 멈춰요. 이 컴퓨터 자체의 창과 명령줄만 일등항해사에게 닿아요. |
-| `disableDiagnostics` | 진단. Infinitary는 이 컴퓨터와 페어링된 휴대폰에서 진단을 보관하지도 보내지도 않고, 설치 ID와 전송을 기다리는 이벤트를 잊어요. |
+| `disableDiagnostics` | 진단. Miko Crew는 이 컴퓨터와 페어링된 휴대폰에서 진단을 보관하지도 보내지도 않고, 설치 ID와 전송을 기다리는 이벤트를 잊어요. |
 | `disableUsageConnection` | 그 사람이 직접 설정하는 사용량 보고. 설정에서 보고 연결을 추가하거나 편집할 수 없고, 이미 저장된 연결은 아무것도 보내지 않지만, **제거**는 계속 제공돼요. Claude Code 관리형 설정에 있는 회사의 보고 설정은 이 연결이 아니며 계속 보고해요. |
 
 각 컴퓨터는 자기 정책을 읽어요.
 작업이 그 사람의 다른 컴퓨터에서 실행되면 두 컴퓨터의 정책 중 더 엄격한 쪽을 따르므로, 일등항해사가 있는 컴퓨터의 정책은 거기서 다른 곳으로 보내는 작업에도 적용돼요.
 진단과 사용량 보고 연결은 일등항해사가 있는 컴퓨터에서만 보내므로, `disableDiagnostics`와 `disableUsageConnection`은 그 컴퓨터에 적용돼요.
 
-키를 모르는 버전의 Infinitary는 그 키를 설정에 표시하고, 그 키에 대해서는 아무것도 끄지 않아요.
+키를 모르는 버전의 Miko Crew는 그 키를 설정에 표시하고, 그 키에 대해서는 아무것도 끄지 않아요.
 
 ## 일부 종류의 원격 연결만 허용하기 {#allow-only-some-kinds-of-remote-connection}
 
@@ -123,18 +123,18 @@ Windows에서 이 정책을 **사용 안 함**으로 설정하거나 줄 없이 
 ## 다른 기기가 컴퓨터를 조작하기 전에 그 사람에게 묻기 {#ask-the-person-before-another-device-drives-a-computer}
 
 스위치가 하나 더 있어요. `requireLocalApproval`은 원격 접근을 켜 둔 채 먼저 물어요.
-자체 정책에서 이 값을 `true`로 설정한 컴퓨터에서는 그 컴퓨터 앞에 있는 사람이 허용할 때까지 다른 기기가 다음과 같이 그곳의 Infinitary를 조작할 수 없어요.
+자체 정책에서 이 값을 `true`로 설정한 컴퓨터에서는 그 컴퓨터 앞에 있는 사람이 허용할 때까지 다른 기기가 다음과 같이 그곳의 Miko Crew를 조작할 수 없어요.
 
-- 다른 컴퓨터의 일등항해사가 그곳에서 선원 대화를 열거나, 메시지를 보내거나, 그곳에서 파일을 복사하거나, 그곳의 Infinitary를 업데이트하는 것
+- 다른 컴퓨터의 일등항해사가 그곳에서 선원 대화를 열거나, 메시지를 보내거나, 그곳에서 파일을 복사하거나, 그곳의 Miko Crew를 업데이트하는 것
 - 다른 컴퓨터의 창, 또는 휴대폰이나 태블릿이 그곳에 있는 일등항해사를 조작하는 것
 
-그 사람은 그 컴퓨터의 Infinitary 창에서, **허용**과 **나중에**가 있는 시스템 알림에서, 또는 화면이 없는 컴퓨터에서는 터미널의 `work allow`와 `work end`로 답해요.
+그 사람은 그 컴퓨터의 Miko Crew 창에서, **허용**과 **나중에**가 있는 시스템 알림에서, 또는 화면이 없는 컴퓨터에서는 터미널의 `work allow`와 `work end`로 답해요.
 선원들이 시작한 프로그램은 답할 수 없어요.
 허용은 요청한 기기를 밝히고 8시간 동안 유지되며, 그 사람이 설정이나 `work end`로 더 일찍 끝낼 수 있어요.
 업데이트는 매번 묻고, 그곳의 버전과 바뀔 버전을 밝혀요.
 터미널에서는 `work allow --update`로 그 한 번의 업데이트만 허용해요.
 컴퓨터가 기다리는 동안 다른 기기의 작업에는 그 컴퓨터 이름과 함께 **허용 대기 중**이 표시돼요.
-**나중에** 다음에는 Infinitary가 스스로 배치한 작업은 다른 컴퓨터로 가고, 직접 그 컴퓨터에 둔 작업은 시작할 때까지 백로그에서 기다려요.
+**나중에** 다음에는 Miko Crew가 스스로 배치한 작업은 다른 컴퓨터로 가고, 직접 그 컴퓨터에 둔 작업은 시작할 때까지 백로그에서 기다려요.
 
 ## 승인 모드와 자동 검토 {#approval-modes-and-automatic-review}
 
@@ -204,13 +204,13 @@ Windows에서 이 정책을 **사용 안 함**으로 설정하거나 줄 없이 
 ```
 
 각 이벤트에는 훅 그룹이 들어 있고, 각 그룹의 `matcher`는 모든 모델에서 그 그룹이 다루는 동작을 지정해요. 예를 들어 셸 명령에는 `Bash`, 편집과 새 파일에는 `Edit|Write`를 써요.
-Infinitary는 동작 전인 `PreToolUse`와 동작 후인 `PostToolUse`에서 `command` 훅을 실행해요. 다른 이벤트나 유형의 훅은 설정에 실행되지 않는 훅으로 표시돼요.
+Miko Crew는 동작 전인 `PreToolUse`와 동작 후인 `PostToolUse`에서 `command` 훅을 실행해요. 다른 이벤트나 유형의 훅은 설정에 실행되지 않는 훅으로 표시돼요.
 훅은 Claude Code에서와 같은 방식으로 답해요. 동작 전에는 종료 코드 2나 `deny`가 동작을 멈추고, `ask`는 그 사람이 허용할 때까지 동작을 보류해요. 동작 후에는 종료 코드 2나 `block`이 결과를 실패로 처리해요.
 시작할 수 없거나 초 단위의 `timeout`(생략하면 60)을 넘겨 실행되는 훅은 동작을 멈추거나, 동작 후라면 그 결과를 실패로 처리해요.
 
 훅이 실행하는 프로그램은 관리자만 쓸 수 있는 폴더에 절대 경로로 설치하세요. 프로그램을 바꿀 수 있는 사람이 훅이 하는 일을 정하기 때문이에요.
-Infinitary가 적힌 그대로 실행할 수 없는 훅은 다루는 모든 동작을 멈추므로, 실수가 있어도 동작이 그냥 통과하지 않아요. 예를 들어 절대 경로 없이 적은 프로그램이나 스크립트, 프로젝트 폴더에 있는 파일, 정규 표현식이 아닌 `matcher`, 1초에서 600초 사이가 아닌 `timeout`이 그래요.
-Infinitary는 Claude Code의 `if` 필터를 읽지 않으므로, 이 필터가 있는 훅은 `matcher`가 다루는 모든 동작에서 실행돼요.
+Miko Crew가 적힌 그대로 실행할 수 없는 훅은 다루는 모든 동작을 멈추므로, 실수가 있어도 동작이 그냥 통과하지 않아요. 예를 들어 절대 경로 없이 적은 프로그램이나 스크립트, 프로젝트 폴더에 있는 파일, 정규 표현식이 아닌 `matcher`, 1초에서 600초 사이가 아닌 `timeout`이 그래요.
+Miko Crew는 Claude Code의 `if` 필터를 읽지 않으므로, 이 필터가 있는 훅은 `matcher`가 다루는 모든 동작에서 실행돼요.
 
 모든 곳의 훅은 합쳐지고, 몇 곳에서 같은 훅을 적어도 각 훅은 한 번만 실행돼요.
 읽을 수 없는 곳은 훅을 추가하지 않고 `allowManagedHooksOnly`를 켜요.
@@ -244,16 +244,16 @@ Claude에서는 Claude Code 자체의 관리형 설정에도 있는 훅을 Claud
 어느 한 곳이라도 거부한 도구는 거부됩니다.
 도구 이름에도 `*`를 쓸 수 있으므로, `delete_*`는 이름이 `delete_`로 시작하는 모든 도구를 거부합니다.
 Notion, Linear, Atlassian, Slack, Google 서비스도 MCP 서버로 연결되며, `https://mcp.slack.com/mcp`, `https://gmailmcp.googleapis.com/mcp/v1` 같은 주소로 대조됩니다.
-Outlook은 주소가 아니라 명령으로 대조됩니다. 회사 또는 학교 계정은 입력한 테넌트 그대로 `["infinitary-outlook-mcp", "--tenant", "contoso.com"]`, 개인 계정은 `["infinitary-outlook-mcp", "--personal"]`입니다.
+Outlook은 주소가 아니라 명령으로 대조됩니다. 회사 또는 학교 계정은 입력한 테넌트 그대로 `["miko-crew-outlook-mcp", "--tenant", "contoso.com"]`, 개인 계정은 `["miko-crew-outlook-mcp", "--personal"]`입니다.
 `allowedMcpServers`가 설정되어 있는 동안에는 `PATH`나 다른 코드를 불러오는 변수(예: `NODE_OPTIONS`, `LD_PRELOAD`, `DYLD_INSERT_LIBRARIES`)를 설정하는 명령이 거부되므로, 목록에 있는 명령은 자기 프로그램만 실행합니다.
 목록에 없는 서버는 추가할 수 없고, 이전에 추가한 서버는 멈추고 **조직이 차단함**으로 표시됩니다. 키와 로그인은 그 사람이 제거하거나 관리자가 허용할 때까지 유지됩니다.
 목록이 Google의 서비스를 하나도 허용하지 않으면 Google 행은 **조직이 차단함**으로 표시되고 로그인은 유지됩니다. 목록이 일부를 허용하는 동안에는 나머지 서비스에 대한 크루의 작업이 거부됩니다.
 Windows에서는 각 항목을 JSON 텍스트로 한 줄에 하나씩 씁니다(예: `{"serverUrl":"https://mcp.notion.com/*"}`).
-Infinitary는 이 키만 읽습니다. Claude Code 관리 설정의 `allowedMcpServers`와 `deniedMcpServers`는 Claude Code를 제한할 뿐 Infinitary는 제한하지 않습니다.
+Miko Crew는 이 키만 읽습니다. Claude Code 관리 설정의 `allowedMcpServers`와 `deniedMcpServers`는 Claude Code를 제한할 뿐 Miko Crew는 제한하지 않습니다.
 각 샘플에 두 목록이 모두 들어 있습니다. Mac 프로파일에서는 두 목록을 감싼 주석 두 줄을 삭제하고(각 항목은 `<array>` 안의 `<dict>`입니다), Windows에서는 **Allow only some MCP servers**(일부 MCP 서버만 허용)와 **Block some MCP tools**(일부 MCP 도구 차단)를 사용으로 설정하고, 파일을 쓸 때는 `mcp-servers.json`을 `managed-policy.d`에 추가하세요.
 샘플의 항목은 내 항목으로 바꾸세요. 바꾸기 전까지 목록은 샘플에 적힌 서버만 허용합니다.
 
-### Infinitary 자체 MCP 연결의 주소 {#the-addresses-of-infinitarys-own-mcp-connections}
+### Miko Crew 자체 MCP 연결의 주소 {#the-addresses-of-miko-crews-own-mcp-connections}
 
 Slack, Google 서비스, 그리고 설정에서 고르는 Notion, Linear, Atlassian은 다음 주소로 연결되므로, 목록은 항목이 그 주소와 일치할 때만 각 연결을 허용해요.
 
@@ -278,8 +278,8 @@ Drive 없이 로그인한 Google 계정은 Gmail과 Calendar에만 닿고, 목�
 이 컴퓨터를 가리키는 다른 모든 주소 표기는 연결하기 전에 거부돼요. `[::1]`, 다른 `127.` 주소, `0.0.0.0`, 이 컴퓨터의 다른 이름, 포트가 없는 주소, 1024보다 낮은 포트가 그래요.
 그 사람이 서버를 제거하거나 키가 없어질 때까지, 이전에 그런 주소로 추가한 서버는 **제거**와 함께 목록에 남지만 시작되지 않고, 이미 실행 중인 서버는 멈춰요.
 서버가 지정한 이 컴퓨터의 로그인 페이지에도 같은 규칙이 적용돼요.
-Infinitary가 프로그램으로 시작하는 서버는 주소로 연결하지 않으므로 이 키와 상관없고, 그런 서버는 `allowedMcpServers`가 제한해요.
-로그인이 돌아오는 곳처럼 이 컴퓨터에서 Infinitary 자체가 연결을 받는 곳은 MCP 서버가 아니므로 그대로 유지돼요.
+Miko Crew가 프로그램으로 시작하는 서버는 주소로 연결하지 않으므로 이 키와 상관없고, 그런 서버는 `allowedMcpServers`가 제한해요.
+로그인이 돌아오는 곳처럼 이 컴퓨터에서 Miko Crew 자체가 연결을 받는 곳은 MCP 서버가 아니므로 그대로 유지돼요.
 
 ## 스킬과 그 사람의 리소스 끄기 {#turn-off-skills-and-the-persons-own-resources}
 
@@ -289,7 +289,7 @@ Infinitary가 프로그램으로 시작하는 서버는 주소로 연결하지 �
 | --- | --- |
 | `disablePersonalResources` | 그 사람의 전역 지침과 스킬, 그리고 내장 런북의 사본을 포함한 그 사람의 런북. 사본이 대신하던 내장 런북이 다시 그 자리에서 제공되고, 내장 런북은 복사할 수 없어요. |
 | `disableClaudePluginSkills` | 그 사람이 켠 Claude Code 플러그인의 스킬. |
-| `disableRepositorySkills` | 모든 모델에서, 프로젝트 자체 폴더에 있는 스킬. 프로젝트의 `AGENTS.md`, 그것이 없으면 `CLAUDE.md`는 계속 불러오고, Infinitary가 제공하는 런북도 마찬가지예요. |
+| `disableRepositorySkills` | 모든 모델에서, 프로젝트 자체 폴더에 있는 스킬. 프로젝트의 `AGENTS.md`, 그것이 없으면 `CLAUDE.md`는 계속 불러오고, Miko Crew가 제공하는 런북도 마찬가지예요. |
 
 선원들의 대화는 열릴 때 이 키를 읽으므로, 바뀐 내용은 작업이 다음에 시작할 때부터 적용되고 이미 열린 대화는 읽은 내용을 유지해요.
 작업은 실행되는 모든 컴퓨터에서 이 키를 따르고, `disablePersonalResources` 아래에서 작업을 실행하는 컴퓨터는 일등항해사의 컴퓨터에서 보낸 사본이든 자기 것이든 그 사람의 리소스를 전혀 읽지 않아요.
@@ -387,7 +387,7 @@ Mac에서는 각 규칙을 `<array>` 안의 `<dict>`로, 파일에서는 위의 
 
 빈 목록은 어떤 곳도 허용하지 않고, 읽을 수 없는 곳도 아무것도 허용하지 않아요.
 여러 곳이 목록을 정하면, 출처가 각 목록의 항목과 맞아야 해요.
-Infinitary는 무엇이든 가져오기 전에 출처를 확인하고, 사용자가 **추가**를 누를 때 한 번 더 확인해요.
+Miko Crew는 무엇이든 가져오기 전에 출처를 확인하고, 사용자가 **추가**를 누를 때 한 번 더 확인해요.
 목록에 없는 곳에서 이전에 추가한 런북이나 패널은 작동하지 않고, 설정에 **조직이 차단함**과 **제거**가 표시돼요.
 기본 제공 런북은 계속 작동하고, 사용자가 직접 만든 런북과 패널도 마찬가지예요.
 각 샘플에 이 목록이 들어 있어요. Mac 프로파일에서는 목록을 감싼 주석 두 줄을 삭제하고, Windows에서는 **Allow runbooks and panels only from some places**(일부 곳에서만 런북과 패널 허용)를 사용으로 설정한 뒤 한 줄에 항목을 하나씩 넣고, 파일을 쓸 때는 `install-sources.json`을 `managed-policy.d`에 추가하세요.
@@ -405,8 +405,8 @@ Infinitary는 무엇이든 가져오기 전에 출처를 확인하고, 사용자
 
 ## 정책이 있는 곳 {#where-the-policy-lives}
 
-Infinitary는 아래 중 정책이 있는 모든 곳을 시작할 때마다, 그리고 변경 후 30초 안에 다시, 재시작 없이 읽어요.
-그 사람의 홈 폴더나 Infinitary 자체 데이터에 있는 것은 절대 정책으로 읽지 않아요.
+Miko Crew는 아래 중 정책이 있는 모든 곳을 시작할 때마다, 그리고 변경 후 30초 안에 다시, 재시작 없이 읽어요.
+그 사람의 홈 폴더나 Miko Crew 자체 데이터에 있는 것은 절대 정책으로 읽지 않아요.
 
 | 컴퓨터 | 위치 | 쓰는 사람 |
 | --- | --- | --- |
@@ -428,7 +428,7 @@ Mac 한 대에서 시험해 보려면 파일을 연 다음, 시스템 설정 →
 ### Windows에서 {#on-windows}
 
 `Infinitary.admx`를 `C:\Windows\PolicyDefinitions`에, `Infinitary.adml`을 `C:\Windows\PolicyDefinitions\en-US`에 복사하거나, 도메인의 중앙 저장소에 복사하세요.
-그러면 정책이 컴퓨터 구성과 사용자 구성 모두에서 **관리 템플릿** → **Infinitary** 아래에 나타나요.
+그러면 정책이 컴퓨터 구성과 사용자 구성 모두에서 **관리 템플릿** → **Miko Crew** 아래에 나타나요.
 **사용**은 값 `1`을 써서 해당 부분을 끄고, **사용 안 함**은 `0`을 써서 아무것도 끄지 않아요.
 **Limit the crew's approval modes**(선원들의 승인 모드 제한)에는 허용할 모드를 한 줄에 하나씩, **Automatic review rules**(자동 검토 규칙)에는 각 목록의 규칙을 한 줄에 하나씩, **Run your organization's hooks**(조직의 훅 실행)에는 설명에 나온 대로 훅을 한 줄의 JSON 텍스트로 넣어요.
 템플릿 없이 하려면 두 정책 키 중 하나 아래에 각 스위치를 값이 `1`인 `REG_DWORD`로, `allowedApprovalModes`를 모드의 `REG_MULTI_SZ`로, `autoReview`를 목록마다 목록 이름을 딴 규칙의 `REG_MULTI_SZ`를 하나씩 담은 하위 키로, `hooks`를 훅의 JSON 텍스트를 담은 `REG_SZ`로 직접 설정하세요.
@@ -495,7 +495,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 
 ### 각 컴퓨터가 읽는 방식 {#how-each-computer-reads-it}
 
-각 컴퓨터는 Infinitary가 시작할 때, 그리고 그 뒤 `policyRefreshMinutes`마다 주소를 읽으며, 요청에는 컴퓨터나 사람을 알 수 있는 내용이 전혀 없어요.
+각 컴퓨터는 Miko Crew가 시작할 때, 그리고 그 뒤 `policyRefreshMinutes`마다 주소를 읽으며, 요청에는 컴퓨터나 사람을 알 수 있는 내용이 전혀 없어요.
 프록시 없이 직접 연결하고, 리디렉션을 따르지 않아요.
 고정한 키로 서명이 확인되고, 일련번호가 마지막으로 적용한 것보다 낮지 않고, 만료되지 않은 사본만 적용하며, 마지막으로 받은 올바른 사본을 보관해 주소에 닿을 수 없는 동안에도 `expires`까지 계속 적용해요.
 첫 번째 올바른 사본을 받기 전, 그리고 응답의 서명이 잘못됐거나 더 오래됐거나 만료된 경우에는 주소를 읽을 수 없는 것으로 간주해 모든 부분을 꺼요.
@@ -508,8 +508,8 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 그곳의 어떤 것도 앱에서 바꿀 수 없어요.
 읽을 수 없는 위치, 그리고 이 버전이 모르는 키나 값은 각각 자기 줄을 따로 가져요.
 
-<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="설정의 일반에서 Infinitary 재설정과 공유 사이에 조직에서 설정함이 있는 화면. 작업 브라우저와 다른 기기에서의 연결이 모두 꺼짐이고, 구성 프로파일에서 설정됐어요." width="984" height="492" />
-<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="설정의 일반에서 Infinitary 재설정과 공유 사이에 조직에서 설정함이 있는 화면. 작업 브라우저와 다른 기기에서의 연결이 모두 꺼짐이고, 구성 프로파일에서 설정됐어요." width="984" height="492" />
+<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="설정의 일반에서 Miko Crew 재설정과 공유 사이에 조직에서 설정함이 있는 화면. 작업 브라우저와 다른 기기에서의 연결이 모두 꺼짐이고, 구성 프로파일에서 설정됐어요." width="984" height="492" />
+<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="설정의 일반에서 Miko Crew 재설정과 공유 사이에 조직에서 설정함이 있는 화면. 작업 브라우저와 다른 기기에서의 연결이 모두 꺼짐이고, 구성 프로파일에서 설정됐어요." width="984" height="492" />
 
 - 선원들의 브라우저가 꺼져 있으면 작업에 **브라우저** 탭이 없고, 브라우저를 요청한 선원은 조직이 이를 껐다는 안내를 받아요.
   예전부터 보관된 웹사이트 로그인은 설정에 계속 표시되고, **제거**도 계속 제공돼요.
@@ -540,13 +540,13 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 - iPhone과 iPad 앱은 자체 정책을 읽지 않아요. 원격 접근이 꺼진 컴퓨터를 정책은 언급하지 않고 연락 닿지 않음으로 표시해요.
 - 원격 접근이 꺼져 있어도 컴퓨터는 사용하는 AI 제공업체와 프로젝트가 있는 호스트에 계속 연결하고, 업데이트도 계속 확인해요.
 - `disableRepositorySkills`가 켜져 있어도 프로젝트의 `AGENTS.md`나 `CLAUDE.md`는 모든 선원에게 빠짐없이 전달되고, 선원의 셸은 스킬 파일을 포함해 프로젝트의 어떤 파일이든 여전히 읽을 수 있어요.
-- `allowedMcpServers`와 `deniedMcpTools`는 MCP 연결만 제한해요. GitHub, GitLab, GitHub Enterprise, Bitbucket, Infinitary 명령은 MCP 연결이 아니므로 그대로 유지돼요.
+- `allowedMcpServers`와 `deniedMcpTools`는 MCP 연결만 제한해요. GitHub, GitLab, GitHub Enterprise, Bitbucket, Miko Crew 명령은 MCP 연결이 아니므로 그대로 유지돼요.
 - 선원의 셸은 MCP 클라이언트나 서버 자체의 프로그램을 포함해 승인 모드가 허락하는 어떤 프로그램이든 실행할 수 있고, 어떤 MCP 키도 이를 보지 못해요. 셸이 실행하는 것은 `allowedApprovalModes`, `autoReview`, `hooks`가 제한해요.
 - Claude 선원은 정책과 상관없이 프로젝트의 `.mcp.json`, 그 사람의 claude.ai 커넥터, Claude Code 플러그인의 MCP 서버를 절대 불러오지 않아요.
 
 ## 사용량, 오류, 감사 로그를 컬렉터로 보내기 {#send-usage-errors-and-an-audit-log-to-your-collector}
 
-Infinitary는 여러 컴퓨터에서 운영하는 데 필요한 것을 조직의 OpenTelemetry 컬렉터로 보내요: 모든 AI 제공자의 사용량, 오류, 하트비트, 그리고 선원들이 그 사람의 프로젝트 밖에서 한 일의 감사 로그예요.
+Miko Crew는 여러 컴퓨터에서 운영하는 데 필요한 것을 조직의 OpenTelemetry 컬렉터로 보내요: 모든 AI 제공자의 사용량, 오류, 하트비트, 그리고 선원들이 그 사람의 프로젝트 밖에서 한 일의 감사 로그예요.
 이를 위한 자체 설정은 없어요: Claude Code의 관리 설정에 있는 보고 설정, 즉 관리자가 Claude Code 자체의 보고를 모으려고 이미 쓰는 파일을 읽어요.
 이 파일을 직접 읽기 때문에, 아무도 Claude Code를 쓰거나 로그인하지 않는 컴퓨터도 보고를 보내요.
 그 사람의 설정에 있는 어떤 것도 이를 덮어쓰지 않고, 앱에서 이를 없앨 수도 없어요.
@@ -565,7 +565,7 @@ Infinitary는 여러 컴퓨터에서 운영하는 데 필요한 것을 조직의
 | Windows | `C:\Program Files\ClaudeCode\managed-settings.json` |
 | Linux | `/etc/claude-code/managed-settings.json` |
 
-기기 관리 서비스가 `com.anthropic.claudecode`용 Mac 프로파일이나 Windows 레지스트리처럼 Claude Code가 읽는 다른 방법으로 같은 설정을 전달해도 Infinitary는 그것을 읽어요.
+기기 관리 서비스가 `com.anthropic.claudecode`용 Mac 프로파일이나 Windows 레지스트리처럼 Claude Code가 읽는 다른 방법으로 같은 설정을 전달해도 Miko Crew는 그것을 읽어요.
 시작할 샘플을 내려받으세요:
 
 - [Mac 또는 Linux용 관리 설정](/policy/claude-code/managed-settings.json) (`claude-code/managed-settings.json`)
@@ -598,24 +598,24 @@ Infinitary는 여러 컴퓨터에서 운영하는 데 필요한 것을 조직의
 | `otelHeadersHelper` | 토큰처럼 컬렉터가 요구하는 헤더를 출력하는 명령. |
 
 Claude Code 자체 클라이언트도 같은 파일을 읽고 자기 보고를 보내므로, 모든 제공자의 작업이 같은 이름으로 도착해요.
-`policyHelper`를 쓰는 관리 설정 파일에서는 Infinitary가 아무것도 보내지 않아요. 그 도우미가 무엇을 정하는지 Infinitary는 알 수 없기 때문이에요.
+`policyHelper`를 쓰는 관리 설정 파일에서는 Miko Crew가 아무것도 보내지 않아요. 그 도우미가 무엇을 정하는지 Miko Crew는 알 수 없기 때문이에요.
 
 ### 컬렉터의 토큰을 파일에 넣지 않기 {#keep-the-collectors-token-out-of-the-file}
 
 관리 설정 파일은 컴퓨터를 쓰는 모든 계정이 읽을 수 있어야 하므로, `OTEL_EXPORTER_OTLP_HEADERS` 등에 적은 토큰은 모든 로컬 계정이 읽을 수 있어요.
 대신 `otelHeadersHelper`를 쓰세요: `{"Authorization": "Bearer …"}`처럼 헤더의 JSON 객체를 출력하는 명령이에요.
-Infinitary는 Claude Code와 똑같이 처음 보낼 때와 그 뒤 29분마다 이 명령을 실행하므로, 짧게 유효한 토큰을 내줄 수 있어요.
+Miko Crew는 Claude Code와 똑같이 처음 보낼 때와 그 뒤 29분마다 이 명령을 실행하므로, 짧게 유효한 토큰을 내줄 수 있어요.
 모든 계정이 읽을 수 있는 파일 대신, 기기 관리 서비스나 컴퓨터 자체의 인증서처럼 알맞은 계정만 읽을 수 있는 곳에서 명령이 토큰을 가져오게 하세요.
 Claude Code는 `http/protobuf`와 `http/json`에서만 명령의 헤더를 쓰므로, 명령을 쓴다면 샘플의 프로토콜을 그대로 두세요.
 
 ### 도착하는 것 {#what-arrives}
 
-모든 기록에는 `infinitary.computer`(일등항해사가 있는 컴퓨터는 `home`, 그 작업을 실행하는 컴퓨터는 `work`), `host.name`으로 컴퓨터 이름, `user.name`으로 Infinitary가 실행되는 계정, 그리고 있다면 `user.email`로 그 사람의 Claude Code 로그인 이메일이 붙어요.
+모든 기록에는 `mikocrew.computer`(일등항해사가 있는 컴퓨터는 `home`, 그 작업을 실행하는 컴퓨터는 `work`), `host.name`으로 컴퓨터 이름, `user.name`으로 Miko Crew가 실행되는 계정, 그리고 있다면 `user.email`로 그 사람의 Claude Code 로그인 이메일이 붙어요.
 
 - **사용량**: 메트릭 `claude_code.cost.usage`와 `claude_code.token.usage`, 그리고 AI 호출마다 `claude_code.api_request` 로그 기록이 오고, Claude Code가 자기 것에 붙이듯 각각에 `provider`가 붙어요.
-- **오류**: 일등항해사나 선원의 실패한 단계마다, 실패로 끝난 작업마다, Infinitary 자체 프로세스의 충돌마다 `infinitary.error` 로그 기록이 오고, `error.source`, `error.kind`, 역할, 제공자, 모델이 붙어요.
+- **오류**: 일등항해사나 선원의 실패한 단계마다, 실패로 끝난 작업마다, Miko Crew 자체 프로세스의 충돌마다 `mikocrew.error` 로그 기록이 오고, `error.source`, `error.kind`, 역할, 제공자, 모델이 붙어요.
   `OTEL_LOG_TOOL_DETAILS`가 켜져 있으면 키를 가리고 1,000자에서 자른 오류의 `message`를 더해요.
-- **하트비트**: 5분마다 메트릭 `infinitary.heartbeat`, 그리고 `infinitary.report.waiting`(아래 "보고가 멈춘 컴퓨터 알아차리기" 참고).
+- **하트비트**: 5분마다 메트릭 `mikocrew.heartbeat`, 그리고 `mikocrew.report.waiting`(아래 "보고가 멈춘 컴퓨터 알아차리기" 참고).
 - **감사 이벤트**: 아래에 이름이 나오는 로그 기록.
 
 ### 감사 이벤트 {#the-audit-events}
@@ -625,30 +625,30 @@ Claude Code는 `http/protobuf`와 `http/json`에서만 명령의 헤더를 쓰�
 
 | 필드 | 담는 것 |
 | --- | --- |
-| `infinitary.audit.id` | 이벤트마다 하나인 ID로, 도착하는 모든 컬렉터에서 같아서 중복을 버릴 수 있어요. |
-| `infinitary.task.id`, `infinitary.task.key` | 이벤트가 속한 작업. |
-| `infinitary.role` | `firstmate` 또는 `crewmate`. |
-| `infinitary.harness` | `pi`, `claude` 또는 `antigravity`. |
+| `mikocrew.audit.id` | 이벤트마다 하나인 ID로, 도착하는 모든 컬렉터에서 같아서 중복을 버릴 수 있어요. |
+| `mikocrew.task.id`, `mikocrew.task.key` | 이벤트가 속한 작업. |
+| `mikocrew.role` | `firstmate` 또는 `crewmate`. |
+| `mikocrew.harness` | `pi`, `claude` 또는 `antigravity`. |
 
 이벤트와 각 이벤트의 필드, 그리고 `OTEL_LOG_TOOL_DETAILS`가 각각에 더하는 것은 다음과 같아요:
 
-- `infinitary.browser.page`: 선원들의 브라우저가 열었거나 거부당한 페이지마다.
+- `mikocrew.browser.page`: 선원들의 브라우저가 열었거나 거부당한 페이지마다.
   `url.domain`으로 사이트, `browser.outcome`(`opened` 또는 `refused`), 거부된 경우 `browser.refusal`로 이유가 붙어요.
   이 스위치는 `url.full`로 전체 주소를 더해요.
-- `infinitary.browser.download`: 다운로드마다, 시작할 때 한 번과 끝날 때 한 번(`download.phase`).
+- `mikocrew.browser.download`: 다운로드마다, 시작할 때 한 번과 끝날 때 한 번(`download.phase`).
   `url.domain`, `file.size`, `download.outcome`(`completed`, `cancelled`, `interrupted` 또는 `not-saved`), 완료된 다운로드의 끝에는 `file.hash.sha256`으로 파일의 SHA-256이 붙어요.
   이 스위치는 `url.full`과 `file.name`으로 파일 이름을 더해요.
-- `infinitary.integration.call`: 연동 호출마다.
+- `mikocrew.integration.call`: 연동 호출마다.
   `integration.kind`, `integration.connection`, `integration.action`, `integration.effect`(`reads`, `changes` 또는 `sends`), `integration.caller`, `integration.approval`로 실행을 허락한 승인, `integration.outcome`(`ran`, `refused`, `unknown` 또는 `asked`)이 붙어요.
   이 스위치는 `integration.input`으로 2,000자에서 자른 호출의 입력을 더해요.
 - `tool_name`이 `Bash`인 `claude_code.tool_result`: 일등항해사나 선원이 요청한 셸 명령마다, Claude Code가 자기 것을 보내는 방식 그대로.
-  `tool_use_id`, `success`, `duration_ms`, 프로그램 이름을 `bash_command`로 담은 `tool_parameters`, 알 수 있으면 `infinitary.shell.exit_code`로 종료 코드가 붙어요.
-  이 스위치는 전체 명령과 그 설명을 `tool_parameters`에 `full_command`와 `description`으로 더하고(`tool_input`에도 똑같이), 프로젝트 기준 상대 폴더를 `infinitary.shell.folder`로 더해요. 명령은 2,000자에서 잘라요.
-- `infinitary.shell.job_end`: 백그라운드에서 계속 실행된 명령이 끝날 때.
-  `tool_use_id`, `infinitary.shell.job_id`, `infinitary.shell.exit_code`, `success`, `duration_ms`가 붙어요.
+  `tool_use_id`, `success`, `duration_ms`, 프로그램 이름을 `bash_command`로 담은 `tool_parameters`, 알 수 있으면 `mikocrew.shell.exit_code`로 종료 코드가 붙어요.
+  이 스위치는 전체 명령과 그 설명을 `tool_parameters`에 `full_command`와 `description`으로 더하고(`tool_input`에도 똑같이), 프로젝트 기준 상대 폴더를 `mikocrew.shell.folder`로 더해요. 명령은 2,000자에서 잘라요.
+- `mikocrew.shell.job_end`: 백그라운드에서 계속 실행된 명령이 끝날 때.
+  `tool_use_id`, `mikocrew.shell.job_id`, `mikocrew.shell.exit_code`, `success`, `duration_ms`가 붙어요.
 
-Infinitary가 알아보는 키, 토큰, 비밀번호는 자르기 전에 가려지고, 주소의 사용자 이름과 비밀번호는 빠져요.
-Claude에서 실행되는 작업은 Infinitary의 `claude_code.tool_result`를 보내지 않아요: 같은 `OTEL_LOG_TOOL_DETAILS`에 따라 Claude Code 자체 클라이언트가 자기 명령마다 하나씩 보내요.
+Miko Crew가 알아보는 키, 토큰, 비밀번호는 자르기 전에 가려지고, 주소의 사용자 이름과 비밀번호는 빠져요.
+Claude에서 실행되는 작업은 Miko Crew의 `claude_code.tool_result`를 보내지 않아요: 같은 `OTEL_LOG_TOOL_DETAILS`에 따라 Claude Code 자체 클라이언트가 자기 명령마다 하나씩 보내요.
 
 ### 감사 이벤트를 SIEM으로 전달하기 {#forward-audit-events-to-your-siem}
 
@@ -662,11 +662,11 @@ processors:
     logs:
       log_record:
         - >-
-          not (body == "infinitary.browser.page"
-          or body == "infinitary.browser.download"
-          or body == "infinitary.integration.call"
+          not (body == "mikocrew.browser.page"
+          or body == "mikocrew.browser.download"
+          or body == "mikocrew.integration.call"
           or body == "claude_code.tool_result"
-          or body == "infinitary.shell.job_end")
+          or body == "mikocrew.shell.job_end")
 
 service:
   pipelines:
@@ -682,11 +682,11 @@ service:
 
 ### 보고가 멈춘 컴퓨터 알아차리기 {#notice-a-computer-that-stops-reporting}
 
-각 컴퓨터는 Infinitary가 시작될 때와 그 뒤 5분마다 `infinitary.heartbeat`를 보내고, 여기에는 `host.name`, `user.name`, `infinitary.version`으로 버전, `infinitary.policy.digest`로 읽은 정책의 다이제스트, `infinitary.policy.on`으로 정책이 끄는 부분이 붙어요.
+각 컴퓨터는 Miko Crew가 시작될 때와 그 뒤 5분마다 `mikocrew.heartbeat`를 보내고, 여기에는 `host.name`, `user.name`, `mikocrew.version`으로 버전, `mikocrew.policy.digest`로 읽은 정책의 다이제스트, `mikocrew.policy.on`으로 정책이 끄는 부분이 붙어요.
 컴퓨터가 잠자기 상태이거나 꺼져 있을 거라 예상하는 시간보다 오래 하트비트가 멈춘 컴퓨터, 그리고 다이제스트가 같은 그룹의 나머지와 다른 컴퓨터에 경고를 거세요. 다이제스트가 다르면 누군가 정책을 바꾸거나 없앴다는 뜻이에요.
 
-컬렉터에 연결할 수 없으면 Infinitary는 보낼 것을 최대 7일 또는 100 MB까지 컴퓨터에 보관하고, 컬렉터가 응답하면 보낸 뒤, 버려야 했던 것을 세는 `error.kind` `report_dropped`인 `infinitary.error`를 보내요.
-`infinitary.report.waiting`은 대기 중인 묶음을 세므로, 공백 뒤에 한꺼번에 몰려오면 컴퓨터가 조용해진 것이 아니라 장애가 있었다는 뜻이에요.
+컬렉터에 연결할 수 없으면 Miko Crew는 보낼 것을 최대 7일 또는 100 MB까지 컴퓨터에 보관하고, 컬렉터가 응답하면 보낸 뒤, 버려야 했던 것을 세는 `error.kind` `report_dropped`인 `mikocrew.error`를 보내요.
+`mikocrew.report.waiting`은 대기 중인 묶음을 세므로, 공백 뒤에 한꺼번에 몰려오면 컴퓨터가 조용해진 것이 아니라 장애가 있었다는 뜻이에요.
 보내기가 1분 동안 실패하면 설정 → **사용량**이 보고가 컬렉터에 닿지 않는다고 그 사람에게 알려요.
 
 ### 감사 로그가 다루지 않는 것 {#what-the-audit-log-leaves-out}
@@ -700,10 +700,10 @@ service:
 - 작업이 끝날 때 멈춘 백그라운드 명령의 종료.
 - 비밀 정보 사용과 병합: 비밀 정보는 사용 기록을 따로 보관해요.
 
-## Infinitary는 자체 하네스예요 {#infinitary-is-its-own-harness}
+## Miko Crew는 자체 하네스예요 {#miko-crew-is-its-own-harness}
 
-Infinitary는 일등항해사와 선원들이 실행되는 하네스예요.
-Infinitary는 다른 프로그램, 즉 Infinitary 안의 Pi와 그 사람이 설치한 Claude Code와 Antigravity 프로그램을 통해 모델을 실행하지만, 선원들을 각 프로그램 자체의 정책에 맡기지는 않아요.
+Miko Crew는 일등항해사와 선원들이 실행되는 하네스예요.
+Miko Crew는 다른 프로그램, 즉 Miko Crew 안의 Pi와 그 사람이 설치한 Claude Code와 Antigravity 프로그램을 통해 모델을 실행하지만, 선원들을 각 프로그램 자체의 정책에 맡기지는 않아요.
 선원들의 규칙은 한 곳, 이 페이지의 정책에서 설정하고, 작업이 어느 모델이나 제공자에서 실행되든 같은 규칙이 적용돼요.
 
 ### Claude Code나 Codex 정책 옮겨 오기 {#carry-over-a-claude-code-or-codex-policy}
@@ -711,69 +711,69 @@ Infinitary는 다른 프로그램, 즉 Infinitary 안의 Pi와 그 사람이 설
 아래의 각 항목은 함께 적힌 Claude Code나 Codex 설정에 해당하므로, 기존 정책을 여기서 다시 쓸 수 있어요.
 
 - **규칙을 설정하는 곳**
-  - Infinitary: 이 페이지의 정책으로, Mac 구성 프로파일, Windows 그룹 정책, 정책 파일 또는 정책 주소로 설정해요.
+  - Miko Crew: 이 페이지의 정책으로, Mac 구성 프로파일, Windows 그룹 정책, 정책 파일 또는 정책 주소로 설정해요.
   - Claude Code: 관리형 설정으로, `managed-settings.json`, 기기 관리 프로파일, Windows 레지스트리 또는 서버 관리형 설정으로 설정해요.
   - Codex: `requirements.toml`과 관리형 구성.
 - **여러 곳이 합쳐지는 방식**
-  - Infinitary: 모든 곳 중 가장 엄격한 값이 우선하고, 읽을 수 없는 곳은 가장 엄격한 것으로 간주돼요.
+  - Miko Crew: 모든 곳 중 가장 엄격한 값이 우선하고, 읽을 수 없는 곳은 가장 엄격한 것으로 간주돼요.
   - Claude Code: 관리형 계층이 다른 모든 설정 계층보다 우선해요.
   - Codex: requirements가 구성에서 고를 수 있는 것을 제한해요.
 - **허용되는 승인 모드**
-  - Infinitary: `allowedApprovalModes`.
+  - Miko Crew: `allowedApprovalModes`.
   - Claude Code: `permissions.disableBypassPermissionsMode`와 `permissions.disableAutoMode`.
   - Codex: `allowed_approval_policies`와 `allowed_approvals_reviewers`.
 - **선원들이 사람에게 묻는 때**
-  - Infinitary: **전체 권한**, **자동 검토**, **먼저 묻기** 중 하나인 **선원들의 동작**, 민감하거나 비용이 드는 일에 대한 카드, 그리고 모든 병합에 필요한 그 사람의 클릭.
+  - Miko Crew: **전체 권한**, **자동 검토**, **먼저 묻기** 중 하나인 **선원들의 동작**, 민감하거나 비용이 드는 일에 대한 카드, 그리고 모든 병합에 필요한 그 사람의 클릭.
   - Claude Code: 권한 모드(`defaultMode`)와 `ask` 규칙.
   - Codex: `approval_policy`.
 - **자동 검토자의 규칙**
-  - Infinitary: `autoReview`.
+  - Miko Crew: `autoReview`.
   - Claude Code: 같은 네 목록을 쓰는 `autoMode`.
   - Codex: Auto-review의 `guardian_policy_config`.
 - **선원이 하는 각 동작**
-  - Infinitary: 모든 모델에서 모든 동작 전에 하는 한 번의 확인으로, 선원 자신의 사본 안에서의 읽기와 편집은 실행되고 나머지는 승인 모드가 정해요.
+  - Miko Crew: 모든 모델에서 모든 동작 전에 하는 한 번의 확인으로, 선원 자신의 사본 안에서의 읽기와 편집은 실행되고 나머지는 승인 모드가 정해요.
   - Claude Code: `PreToolUse` 훅과 권한 규칙(`permissions.allow`, `ask`, `deny`).
   - Codex: 승인 정책과 샌드박스.
 - **각 동작을 확인하는 훅**
-  - Infinitary: Claude Code 형식의 `hooks`와 `allowManagedHooksOnly`, 모든 모델에 적용돼요.
+  - Miko Crew: Claude Code 형식의 `hooks`와 `allowManagedHooksOnly`, 모든 모델에 적용돼요.
   - Claude Code: 관리형 설정의 `hooks`와 `allowManagedHooksOnly`.
   - Codex: 해당하는 것이 없어요.
 - **선원들이 건드릴 수 있는 것**
-  - Infinitary: 각 선원은 프로젝트의 자기 사본에서 작업하고, Infinitary에는 자체 샌드박스가 없어요.
+  - Miko Crew: 각 선원은 프로젝트의 자기 사본에서 작업하고, Miko Crew에는 자체 샌드박스가 없어요.
   - Claude Code: `sandbox`와 권한 규칙.
   - Codex: `allowed_permission_profiles` 또는 `allowed_sandbox_modes`.
 - **연결하는 외부 도구**
-  - Infinitary: 연동으로, 각 동작을 항상, 한 작업에서, 한 번만 허용하거나 매번 물어요.
+  - Miko Crew: 연동으로, 각 동작을 항상, 한 작업에서, 한 번만 허용하거나 매번 물어요.
   - Claude Code: `allowedMcpServers`와 `deniedMcpServers`.
   - Codex: `mcp_servers`.
 - **선원들의 브라우저와 다른 기기에서의 연결**
-  - Infinitary: `disableBrowser`와 `disableRemoteAccess`.
+  - Miko Crew: `disableBrowser`와 `disableRemoteAccess`.
   - Claude Code와 Codex: 해당하는 것이 없어요.
 - **실행되는 모델**
-  - Infinitary: 그 사람이 연결한 계정과, 그중에서 Infinitary가 고르는 모델.
+  - Miko Crew: 그 사람이 연결한 계정과, 그중에서 Miko Crew가 고르는 모델.
   - Claude Code: `model`과 `availableModels`.
   - Codex: `model`.
 - **회사를 위한 사용량 기록**
-  - Infinitary: 관리형 설정에 있는 Claude Code 보고 설정은 계속 보고하고, `disableUsageConnection`은 그 사람이 직접 설정한 보고를 꺼요.
+  - Miko Crew: 관리형 설정에 있는 Claude Code 보고 설정은 계속 보고하고, `disableUsageConnection`은 그 사람이 직접 설정한 보고를 꺼요.
   - Claude Code: `env` 보고 키와 `otelHeadersHelper`.
   - Codex: `otel`.
 
-Codex의 requirements는 읽지 않아요. Codex 모델은 Pi를 통해 Infinitary 안에서 실행되고, 거기서는 이 페이지의 정책만 적용되기 때문이에요.
+Codex의 requirements는 읽지 않아요. Codex 모델은 Pi를 통해 Miko Crew 안에서 실행되고, 거기서는 이 페이지의 정책만 적용되기 때문이에요.
 기존 Codex 정책은 여기서 다시 쓰세요. 다시 쓰기 전까지 Codex 모델은 이 페이지의 정책만 따라요.
 
 ### Claude Code와 Antigravity가 여전히 적용하는 것 {#what-claude-code-and-antigravity-still-enforce}
 
-Infinitary가 모델을 실행할 때 거치는 프로그램 중 두 개는 자체 회사 정책을 가진 완전한 프로그램으로, Infinitary가 무엇을 요청하든 모든 대화 안에서 그 정책을 적용해요.
+Miko Crew가 모델을 실행할 때 거치는 프로그램 중 두 개는 자체 회사 정책을 가진 완전한 프로그램으로, Miko Crew가 무엇을 요청하든 모든 대화 안에서 그 정책을 적용해요.
 둘 중 하나에서 실행되는 모델은 이 페이지의 정책과 그 프로그램의 정책, 두 가지를 따르고, Pi를 거치는 모델은 이 페이지의 정책만 따라요.
 
 - **Claude Code**는 모든 대화에서 관리형 설정을 읽어요. `deny`와 `ask` 규칙, 훅, 샌드박스, MCP 서버 목록, 자동 모드의 `autoMode` 규칙, 받아들이는 권한 모드예요.
-  Infinitary는 그 설정이 허용하는 모드만 요청해요. 허용되면 권한 우회, 아니면 자동 모드, 그것도 아니면 먼저 묻기 모드이고, 이 모드에서는 읽기와 선원 자신의 사본 안에서의 편집을 뺀 모든 동작이 카드에서 그 사람의 허락을 기다려요.
+  Miko Crew는 그 설정이 허용하는 모드만 요청해요. 허용되면 권한 우회, 아니면 자동 모드, 그것도 아니면 먼저 묻기 모드이고, 이 모드에서는 읽기와 선원 자신의 사본 안에서의 편집을 뺀 모든 동작이 카드에서 그 사람의 허락을 기다려요.
   서버 관리형 설정은 Claude Code가 시작된 뒤에야 도착할 수 있어요. 그 설정이 권한 우회를 끄면 선원의 Claude Code는 그 설정이 허용하는 모드로 바뀌고, 선원은 계속 일해요.
   Claude Code가 사람에게 맡기려고 멈춰 둔 동작은 카드에서 그 사람이 허락한 뒤에만 실행돼요.
-  Claude Code 정책이 자동 모드를 강제하면 Claude 자체의 검토자가 각 동작을 판단하고, 내 `autoReview` 규칙은 그 검토자에게 `autoMode` 설정으로 전달되며, Infinitary의 검토자에게는 따로 묻지 않으므로 검토가 두 번 겹치지 않아요.
+  Claude Code 정책이 자동 모드를 강제하면 Claude 자체의 검토자가 각 동작을 판단하고, 내 `autoReview` 규칙은 그 검토자에게 `autoMode` 설정으로 전달되며, Miko Crew의 검토자에게는 따로 묻지 않으므로 검토가 두 번 겹치지 않아요.
   설정 → **일반**에는 권한 우회를 끄는 Claude Code 정책이 표시되고, Claude 선원이 어떤 모드로 일하는지 알려 줘요.
 - **Antigravity**는 그 사람의 Google 계정과 Google 약관 아래에서 자체 에이전트 루프를 실행해요.
-  모든 동작 전에 Infinitary에 묻고, Infinitary는 다른 모든 모델과 같은 확인으로, **자동 검토**에서는 자체 검토자를 써서 각각에 답해요.
+  모든 동작 전에 Miko Crew에 묻고, Miko Crew는 다른 모든 모델과 같은 확인으로, **자동 검토**에서는 자체 검토자를 써서 각각에 답해요.
   Antigravity가 스스로 거부한 동작은 계속 거부된 채로 남아요.
 
-Infinitary는 어느 프로그램의 정책도 느슨하게 하지 않아요. 정책을 약하게 하는 설정을 넘기지 않고, 거부된 동작을 다른 방법으로 실행하지도 않아요.
+Miko Crew는 어느 프로그램의 정책도 느슨하게 하지 않아요. 정책을 약하게 하는 설정을 넘기지 않고, 거부된 동작을 다른 방법으로 실행하지도 않아요.

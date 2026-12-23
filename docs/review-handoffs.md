@@ -38,7 +38,7 @@ A handoff the conversation has not read yet is not counted as read: the next tur
 
 ## On another computer
 
-A builder on another computer reads its commits since the read head there: the `inf:working-copy:revision` order carries the read head as `since`, and its answer carries the commits and paths (`src/shared/contract-changes/review-since-read.md`).
+A builder on another computer reads its commits since the read head there: the `miko:working-copy:revision` order carries the read head as `since`, and its answer carries the commits and paths (`src/shared/contract-changes/review-since-read.md`).
 A computer on an older build is not asked, and the handoff names the git commands that read them instead.
 
 ## Tests

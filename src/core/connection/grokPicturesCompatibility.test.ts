@@ -18,8 +18,8 @@ it("lists an older view the Image generation list without its Grok row, and a cu
   const list = imageGenerationView({ grok: false }, () => true);
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:settings:image-generation:get") return list;
-      if (channel === "inf:settings:image-generation:set") return list;
+      if (channel === "miko:settings:image-generation:get") return list;
+      if (channel === "miko:settings:image-generation:set") return list;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -27,8 +27,8 @@ it("lists an older view the Image generation list without its Grok row, and a cu
   const older = await connectClient(grant, { changes: [] });
   const current = await connectClient(grant, { changes: ["grok-pictures"] });
   const asks = [
-    ["inf:settings:image-generation:get", []],
-    ["inf:settings:image-generation:set", [{ codex: true }]],
+    ["miko:settings:image-generation:get", []],
+    ["miko:settings:image-generation:set", [{ codex: true }]],
   ] as const;
   for (const [channel, args] of asks) {
     const read = await older.invoke(channel, [...args] as never);

@@ -3,7 +3,7 @@ import { englishOf, type Said, type SaidPart, said, wordSaid } from "./i18n/said
 
 /**
  * Restart (docs/devices.md, "Restarting"): what Settings → Devices and the
- * first mate's `device-restart` get back from `inf:devices:restart`, as
+ * first mate's `device-restart` get back from `miko:devices:restart`, as
  * typed data. `restarted` once it was asked to restart there, with `back`
  * when it said hello again within the wait; `letGo` when Restart later let
  * it go while its work was being saved, with nothing restarted; `refused`
@@ -12,7 +12,7 @@ import { englishOf, type Said, type SaidPart, said, wordSaid } from "./i18n/said
 export const DEVICE_RESTART_REFUSALS = [
   /** Neither its connection nor this computer's SSH reaches it. */
   "out-of-reach",
-  /** It runs an Infinitary without the restart, which updating starts again anyway. */
+  /** It runs a Miko Crew without the restart, which updating starts again anyway. */
   "update-instead",
   /** Nobody is logged in there as the user its work runs as, so nothing could start it. */
   "not-logged-in",

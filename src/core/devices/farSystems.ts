@@ -22,7 +22,7 @@ import { UBUNTU_KEPT_LINES, UBUNTU_PROBE_LINES } from "./ubuntuPackage";
  * after it (`$1`, `$2`, ...), so nothing a name or an address holds can change
  * what runs.
  *
- * A computer's work may be in either spelling's data folder of the Infinitary
+ * A computer's work may be in either spelling's data folder of the Miko Crew
  * rename (docs/helper.md, "Under the other name"): the look and the copy kept
  * there are found in each folder in turn, newest spelling first, and never in
  * one that moved, which keeps only the move's recovery copy.
@@ -111,7 +111,7 @@ export function onHomeMacWord(device: Pick<DeviceView, "onThisMac">): "true" | "
 export const REMOTE_PATH = /^\/[A-Za-z0-9._/-]{1,1000}$/;
 
 /**
- * A development stand-in's value under either of its names, Infinitary's
+ * A development stand-in's value under either of its names, Miko Crew's
  * winning when it is set, as `@shared/envSettings` reads them.
  */
 function standIn(name: string): string {

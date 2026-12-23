@@ -136,7 +136,7 @@ describe("an unsafe data reader's one approval card", () => {
     expect(card?.body).toContain("POST /repos/octo/meter/issues/12/comments");
     // Each integration row says whether it reads, changes or sends, and names
     // its reason as the crewmate's words, since that model reads strangers'.
-    const row = (id: string) => card?.body.split(`data-inf-ask-row="${id}"`)[1]?.split("</li>")[0];
+    const row = (id: string) => card?.body.split(`data-miko-ask-row="${id}"`)[1]?.split("</li>")[0];
     expect(row("note")).toContain("Notes: Add a note");
     expect(row("note")).toContain(
       "Changes something outside your project. Adds a note to the end of the list.",
@@ -244,7 +244,7 @@ describe("a reword on a reader's full approval card", () => {
     await tick();
     const body = () => h.supervisor.cards.get(cardId)?.body ?? "";
     const shown = () =>
-      [...body().matchAll(/data-inf-(?:ask|build)-row="([^"]+)"/g)].map((m) => m[1]);
+      [...body().matchAll(/data-miko-(?:ask|build)-row="([^"]+)"/g)].map((m) => m[1]);
     const cardOf = (id: string) =>
       h.tasks.get(taskId)?.delivery?.writeAsks?.find((ask) => ask.id === id)?.card;
     expect(shown()).toHaveLength(8);
@@ -279,7 +279,7 @@ describe("a reword on a reader's full approval card", () => {
     ]);
     expect(body()).toContain("because it duplicates #120.");
     expect(body()).not.toContain("We will add this soon.");
-    expect(body()).not.toContain("data-inf-asks-more");
+    expect(body()).not.toContain("data-miko-asks-more");
     expect(body()).not.toContain("Joined while this card waited");
   });
 
@@ -377,7 +377,7 @@ describe("a reword on a reader's full approval card", () => {
   };
   const rowsOn = (h: Awaited<ReturnType<typeof fullCard>>["h"], id: string) =>
     [
-      ...(h.supervisor.cards.get(id)?.body ?? "").matchAll(/data-inf-(?:ask|build)-row="([^"]+)"/g),
+      ...(h.supervisor.cards.get(id)?.body ?? "").matchAll(/data-miko-(?:ask|build)-row="([^"]+)"/g),
     ].map((m) => m[1]);
 
   it("sends a ticked reply on its own card's click, though its issue's offer row waits on a later card", async () => {
@@ -389,8 +389,8 @@ describe("a reword on a reader's full approval card", () => {
 
     expect(shown()).toContain("reply-154");
     expect(cardOf("offer-154")).toBe("write-ask-offer-154");
-    expect(body()).not.toContain("data-inf-waits-for-build");
-    expect(body()).toContain('data-inf-asks-more="2"');
+    expect(body()).not.toContain("data-miko-waits-for-build");
+    expect(body()).toContain('data-miko-asks-more="2"');
     expect(body()).toContain("They come up on a card of their own once you answer this one.");
 
     clickOnce(h, cardId, [
@@ -434,7 +434,7 @@ describe("a reword on a reader's full approval card", () => {
     await tick();
 
     expect(cardOf("reply-170")).toBe("write-ask-reply-170");
-    expect(restarted.cards.get(cardId)?.body).toContain('data-inf-asks-more="1"');
+    expect(restarted.cards.get(cardId)?.body).toContain('data-miko-asks-more="1"');
     await restarted.disposeAll();
   });
 
@@ -443,7 +443,7 @@ describe("a reword on a reader's full approval card", () => {
     // Named to a later card, then the app stopped before the card up was redrawn.
     h.tasks.delivery.keepWriteAsk(taskId, reply("later-152", 152, "We looked into it.", 60));
     h.tasks.delivery.listWriteAsk(taskId, "later-152", "write-ask-later-152");
-    expect(h.supervisor.cards.get(cardId)?.body).not.toContain("data-inf-asks-more");
+    expect(h.supervisor.cards.get(cardId)?.body).not.toContain("data-miko-asks-more");
     h.supervisor.cards.setMinimized(cardId, true);
 
     const restarted = reboot(
@@ -455,7 +455,7 @@ describe("a reword on a reader's full approval card", () => {
     await tick();
 
     const body = restarted.cards.get(cardId)?.body ?? "";
-    expect(body).toContain('data-inf-asks-more="1"');
+    expect(body).toContain('data-miko-asks-more="1"');
     expect(restarted.cards.get(cardId)?.minimized).toBe(true);
     await restarted.disposeAll();
   });
@@ -493,7 +493,7 @@ describe("a reword on a reader's full approval card", () => {
     await tick();
 
     expect(cardOf("later-152")).toBe("write-ask-later-152");
-    expect(restarted.cards.get(cardId)?.body).toContain('data-inf-asks-more="1"');
+    expect(restarted.cards.get(cardId)?.body).toContain('data-miko-asks-more="1"');
     expect(restarted.cards.get(cardId)?.minimized).toBe(true);
     await restarted.disposeAll();
   });
@@ -728,7 +728,7 @@ describe("Don't file on a reader's offer row", () => {
       await tick();
       const card = h.supervisor.cards.get("write-ask-comment");
       expect(card?.body).toContain("POST /repos/octo/meter/issues/13/comments");
-      expect(card?.body).toContain("data-inf-build-row");
+      expect(card?.body).toContain("data-miko-build-row");
 
       h.supervisor.cardActions.act(
         "write-ask-comment",
@@ -849,7 +849,7 @@ describe("the write rule across every built-in offer, choice and button", () => 
     }
     await tick();
     const card = h.supervisor.cards.get("write-ask-ticked");
-    expect(card?.body).toContain("data-inf-build-row");
+    expect(card?.body).toContain("data-miko-build-row");
 
     h.supervisor.cardActions.act(
       "write-ask-ticked",

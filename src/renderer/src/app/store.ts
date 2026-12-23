@@ -203,7 +203,7 @@ type ShellCore = {
    */
   linkReturns: number;
   /**
-   * Whether Settings -> Devices is offered here (`inf:devices:shown`,
+   * Whether Settings -> Devices is offered here (`miko:devices:shown`,
    * docs/devices.md): its commands are listed only then. False until read;
    * a computer that controls the first mate reads it from that computer.
    */
@@ -230,7 +230,7 @@ type ShellCore = {
    */
   firstMateRefused: { id: string; refused: ShowFirstMateRefusal } | null;
   /**
-   * Whether Settings -> Secrets is offered here (`inf:secrets:shown`,
+   * Whether Settings -> Secrets is offered here (`miko:secrets:shown`,
    * docs/secrets.md): a build without protected storage has no tab and its
    * command is not listed. False until read, and on a Mac that controls another.
    */
@@ -238,7 +238,7 @@ type ShellCore = {
   /**
    * Whether no crewmate's use that needs a new approval can be allowed here (`secretsCrewOff`,
    * docs/secrets.md, "On a computer that cannot confirm you"), as
-   * `inf:secrets:shown` answers it: Move from another tool's command is off.
+   * `miko:secrets:shown` answers it: Move from another tool's command is off.
    */
   secretsCrewOff: boolean;
   /**
@@ -296,7 +296,7 @@ function readReleaseNotes(): Promise<void> {
     .catch(() => {});
 }
 
-/** Whether Settings -> Devices is offered (`inf:devices:shown`); unanswered, the last known stays. */
+/** Whether Settings -> Devices is offered (`miko:devices:shown`); unanswered, the last known stays. */
 function readDevicesShown(): void {
   void window.infinitary.devices
     .shown()
@@ -306,7 +306,7 @@ function readDevicesShown(): void {
 
 /**
  * Whether Settings -> Secrets is offered, and whether the crew's part is off
- * (`inf:secrets:shown`), at start and on each Secrets change; unanswered, the
+ * (`miko:secrets:shown`), at start and on each Secrets change; unanswered, the
  * last known stays.
  */
 function readSecretsShown(): void {
@@ -708,7 +708,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   clearPendingDeviceArrival: () => set({ pendingDeviceArrival: null }),
   clearPendingDeviceForgeSignIn: () => set({ pendingDeviceForgeSignIn: null }),
   applyEvent: (event) => {
-    // The shared show-card door (inf:cards:show-past): Firstmate's pointing
+    // The shared show-card door (miko:cards:show-past): Firstmate's pointing
     // and the shell's own gestures open the same held past-card entry.
     if (event.type === "past_card_shown") get().openPastCard(event.cardId);
     if (event.type === "open_card_shown") get().focusCard(event.cardId);

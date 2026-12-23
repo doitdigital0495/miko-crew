@@ -41,7 +41,7 @@ describe("kept jobs", () => {
   });
 
   it("records each kept job once, readable only by the user, by computer and folder", () => {
-    const tasksDir = join(scratchDir("infinitary-kept-jobs-"), "crewmates");
+    const tasksDir = join(scratchDir("miko-crew-kept-jobs-"), "crewmates");
     const record = keptJobsAt(tasksDir, () => 1_700_000_000_000);
     expect(record.list()).toEqual([]);
     expect(record.record([JOB], { computer: null, task: "task-7", key: "INF-7" })).toHaveLength(1);

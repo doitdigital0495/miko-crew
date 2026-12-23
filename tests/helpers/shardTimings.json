@@ -779,7 +779,7 @@
   "src/core/personal/appPanels.test.ts": 1.6,
   "src/core/personal/appPanelsServed.test.ts": 0.1,
   "src/core/personal/compiler.test.ts": 0.2,
-  "src/core/personal/infinitaryEnv.test.ts": 0.7,
+  "src/core/personal/mikoCrewEnv.test.ts": 0.7,
   "src/core/personal/panelBuildTools.test.ts": 0.1,
   "src/core/personal/panelChange.place.test.ts": 0.1,
   "src/core/personal/panelChange.test.ts": 0.1,

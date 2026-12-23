@@ -26,7 +26,7 @@ test.afterEach(async () => {
  * app's own GitHub sign-in.
  */
 test("an unsafe data reader with no project runs in an empty folder of its own and reads no project", async () => {
-  const userDataDir = scratchDir("infinitary-reader-alone-");
+  const userDataDir = scratchDir("miko-crew-reader-alone-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub();
   launched = await launchApp({

@@ -427,7 +427,7 @@ describe("the second-copies ledger", () => {
         "  // vault.views() in a comment, and 'quota.latest(' in a string, count for nothing",
         '  const note = "read quota.latest() here";',
       ].join("\n"),
-      [SETTINGS]: '    "inf:accounts:list": () => services.vault.views(),',
+      [SETTINGS]: '    "miko:accounts:list": () => services.vault.views(),',
       [COPY_RULE]: "  const folder = record.worktreeDir;",
       // An adapter folder reads its own store: that is how the shape is built.
       [PLACED_COPIES]: "  const rows = vault.views();\n  const folder = record.worktreeDir;",

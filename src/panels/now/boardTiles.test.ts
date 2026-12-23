@@ -1,4 +1,4 @@
-import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
+import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@mikocrew/contracts";
 import { BOARD_RECENT_MS } from "@shared/tasks";
 import { describe, expect, it } from "vitest";
 import {

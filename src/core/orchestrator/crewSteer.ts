@@ -331,7 +331,7 @@ export class CrewSteer {
       !this.core.options.machines?.takesResponses?.(record.deviceId)
     )
       throw new Error(
-        "Update Infinitary on the work computer before requesting a tracked response. Nothing was sent.",
+        "Update Miko Crew on the work computer before requesting a tracked response. Nothing was sent.",
       );
     for (const id of source.response?.cancel ?? []) {
       const request = this.core.options.inbox.responseRequest(id);
@@ -1382,7 +1382,7 @@ export class CrewSteer {
 
   /**
    * Why a captain's message with text files cannot reach this task's computer, answered before
-   * the message is accepted: a work computer whose Infinitary takes no hand-over files.
+   * the message is accepted: a work computer whose Miko Crew takes no hand-over files.
    */
   filesRefusal(taskId: string): Error | undefined {
     const machine = this.core.facts.machineOf(taskId);
@@ -1391,7 +1391,7 @@ export class CrewSteer {
     return machines?.sourceFile && machines.takesHandover?.(machine)
       ? undefined
       : new Error(
-          "Update Infinitary on the work computer before it can receive this message’s attachments.",
+          "Update Miko Crew on the work computer before it can receive this message’s attachments.",
         );
   }
 

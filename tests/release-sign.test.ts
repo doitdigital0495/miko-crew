@@ -14,7 +14,7 @@ const identity = JSON.parse(
 
 // The universal build's app and two of the files electron-builder's signer walks inside it.
 const app = join(root, "dist/mac-universal/Infinitary.app");
-const helper = join(app, "Contents/Frameworks/Infinitary Helper (Renderer).app");
+const helper = join(app, "Contents/Frameworks/MikoCrew Helper (Renderer).app");
 const background = join(app, "Contents/MacOS/Infinitary Background");
 const electronBuilderOptions = (filePath: string) => ({
   entitlements: join(root, "packaging/entitlements.plist"),

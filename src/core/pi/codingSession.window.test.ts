@@ -50,7 +50,7 @@ async function world(): Promise<{ runtime: ModelRuntime; root: string; stub: Stu
   // Every request counts, a summary request as much as a turn's.
   const stub = await startStubApi(() => true);
   api = stub;
-  const root = scratchDir("infinitary-pi-window-");
+  const root = scratchDir("miko-crew-pi-window-");
   const store = join(root, "store");
   mkdirSync(store, { recursive: true, mode: 0o700 });
   const modelsPath = join(store, "models.json");

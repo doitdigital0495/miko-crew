@@ -46,7 +46,7 @@ export function icoOf(pictures) {
 }
 
 export function renderAppIco() {
-  const work = mkdtempSync(join(tmpdir(), "infinitary-ico-"));
+  const work = mkdtempSync(join(tmpdir(), "miko-crew-ico-"));
   try {
     const pictures = SIZES.map((size) => {
       const out = join(work, `${size}.png`);

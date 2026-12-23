@@ -97,15 +97,15 @@ function customSequences(length: number): CustomPress[][] {
 test("a crewmate's card opens a custom connection's Edit dialog filled in, and only Save sets the reader", async () => {
   let connectedReader: string | undefined;
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:accounts:list", [CUSTOM_ACCOUNT]);
-  bridge.answer("inf:accounts:custom:list", [CUSTOM_SAVED]);
-  bridge.answer("inf:accounts:custom:file", { path: null, connections: [] });
-  bridge.answer("inf:accounts:custom:profiles", []);
-  bridge.answer("inf:accounts:custom:address", {
+  bridge.answer("miko:accounts:list", [CUSTOM_ACCOUNT]);
+  bridge.answer("miko:accounts:custom:list", [CUSTOM_SAVED]);
+  bridge.answer("miko:accounts:custom:file", { path: null, connections: [] });
+  bridge.answer("miko:accounts:custom:profiles", []);
+  bridge.answer("miko:accounts:custom:address", {
     destination: CUSTOM_SAVED.baseUrl,
     network: "public",
   });
-  bridge.answer("inf:accounts:custom:connect", (input: CustomApiConnectInput) => {
+  bridge.answer("miko:accounts:custom:connect", (input: CustomApiConnectInput) => {
     connectedReader = input.allowanceReader;
     return {
       view: {
@@ -117,18 +117,18 @@ test("a crewmate's card opens a custom connection's Edit dialog filled in, and o
       listed: [{ id: "hub-model", context: 200_000, output: 4096 }],
     };
   });
-  bridge.answer("inf:accounts:custom:save", () => ({
+  bridge.answer("miko:accounts:custom:save", () => ({
     ...CUSTOM_SAVED,
     allowanceReader: connectedReader,
   }));
-  bridge.answer("inf:accounts:custom:cancel", { ok: true });
-  bridge.answer("inf:quota:snapshot", {
+  bridge.answer("miko:accounts:custom:cancel", { ok: true });
+  bridge.answer("miko:quota:snapshot", {
     generatedAt: new Date().toISOString(),
     fetchedAt: Date.now(),
     providers: [],
   });
-  bridge.answer("inf:quota:opened", null);
-  bridge.answer("inf:cards:act", {
+  bridge.answer("miko:quota:opened", null);
+  bridge.answer("miko:cards:act", {
     effect: {
       kind: "open",
       target: "subscriptions",
@@ -161,7 +161,7 @@ test("a crewmate's card opens a custom connection's Edit dialog filled in, and o
     .toBeVisible();
   expect(document.activeElement).toBe(customReaderField());
   expect(customApproval()?.textContent).toBe(COMMAND);
-  expect(bridge.requests("inf:accounts:custom:save")).toEqual([]);
+  expect(bridge.requests("miko:accounts:custom:save")).toEqual([]);
 
   // Section: bounded check over every sequence of up to two other presses (12 runs)
   // leaves the custom connection unsaved.
@@ -174,7 +174,7 @@ test("a crewmate's card opens a custom connection's Edit dialog filled in, and o
         await settle();
       }
       tried += 1;
-      expect(bridge.requests("inf:accounts:custom:save"), run.join(" ")).toEqual([]);
+      expect(bridge.requests("miko:accounts:custom:save"), run.join(" ")).toEqual([]);
     }
   expect(tried).toBe(3 + 9);
 
@@ -185,6 +185,6 @@ test("a crewmate's card opens a custom connection's Edit dialog filled in, and o
   await userEvent.click(button(dialog as HTMLElement, "Save"));
   await expect.poll(customDialog).toBeNull();
   expect(connectedReader).toBe(COMMAND);
-  expect(bridge.requests("inf:accounts:custom:save")).toHaveLength(1);
+  expect(bridge.requests("miko:accounts:custom:save")).toHaveLength(1);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 }, 120_000);

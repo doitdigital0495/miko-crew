@@ -18,7 +18,7 @@ import { pressKey } from "./windowKeys";
  */
 test("a project's working branch is saved by keys and a space is refused", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-working-branch-");
+  const userDataDir = scratchDir("miko-crew-working-branch-");
   const { repoDir } = seedRepo(userDataDir);
   // A save is refused for a branch missing where the project lives, so staging exists there.
   execFileSync("git", ["-C", repoDir, "branch", "staging"], { stdio: "pipe" });

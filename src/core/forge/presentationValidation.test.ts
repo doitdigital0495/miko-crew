@@ -67,7 +67,7 @@ describe("the merge card's live validation table (INF-3887)", () => {
     expect(section).not.toContain("<pre");
     const first = transcripts[0] as (typeof transcripts)[number];
     expect(section).toContain(
-      `<button type="button" data-inf-log="${cardLogUrl(first.file)}" data-inf-log-bytes="${first.bytes}">${first.description}</button>`,
+      `<button type="button" data-miko-log="${cardLogUrl(first.file)}" data-miko-log-bytes="${first.bytes}">${first.description}</button>`,
     );
     expect(section).toContain(fileSizeWords(first.bytes));
     // Every log the card names is one the frame bridge may ask the reader to open.
@@ -81,7 +81,7 @@ describe("the merge card's live validation table (INF-3887)", () => {
   it("opens where the same rows with their transcripts pasted in were refused", () => {
     // What the host wrote before: each transcript inside the row that named it.
     const pasted = section.replace(
-      /<button type="button" data-inf-log="[^"]+" data-inf-log-bytes="\d+">([^<]+)<\/button>/g,
+      /<button type="button" data-miko-log="[^"]+" data-miko-log-bytes="\d+">([^<]+)<\/button>/g,
       (_, description: string) =>
         `<details><summary>${description}</summary><pre>${html(
           transcripts.find((item) => item.description === description)?.text ?? "",

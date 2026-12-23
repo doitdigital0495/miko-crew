@@ -89,7 +89,7 @@ describe("the close's sweep of leftover programs", () => {
     previousId = previous.id;
     taskStopsCommand(join(paths.crewmatesDir, previous.id), () => 0).add({
       label: "scratch macOS machine",
-      command: "tart stop inf-scratch && tart delete inf-scratch",
+      command: "tart stop miko-scratch && tart delete miko-scratch",
     });
 
     const retry = await supervisor.intake.commission({

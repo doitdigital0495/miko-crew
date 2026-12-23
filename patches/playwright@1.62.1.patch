@@ -20,7 +20,7 @@ index c74f5ad64e739161cf1837442394448ab70e34ce..8324bfd204fa7ccc9a9db8b050f3e449
  }
  function deadlineForMatcher(testInfo, timeout) {
 -  const startTime = monotonicTime();
-+  // Infinitary (INF-1083): matcher and test deadlines share the load clock.
++  // Miko Crew (INF-1083): matcher and test deadlines share the load clock.
 +  const startTime = require("playwright-core/lib/coreBundle").iso.deadlineTime();
    const matcherDeadline = timeout ? startTime + timeout : 0;
    const matcherMessage = `Timeout ${timeout}ms exceeded while waiting on the predicate`;
@@ -34,7 +34,7 @@ index 99730640b937be980bbf581a11f193adc45ff008..fd56acb1df710f0c6b8203844c8bac51
  var colors = require("playwright-core/lib/utilsBundle").colors;
  var { ManualPromise: ManualPromise2 } = require("playwright-core/lib/coreBundle").iso;
 -var { monotonicTime } = require("playwright-core/lib/coreBundle").iso;
-+// Infinitary (INF-1083): test, hook and fixture slots count load time and end by
++// Miko Crew (INF-1083): test, hook and fixture slots count load time and end by
 +// their wall cap (playwright-core's deadlineTimer); test durations keep the wall clock.
 +var { deadlineTime: monotonicTime, deadlineTimer, monotonicTime: wallTime } = require("playwright-core/lib/coreBundle").iso;
  var kMaxDeadline = 2147483647;

@@ -157,7 +157,7 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
 
 /**
  * Opens the first main window and follows it: answers what opens the window
- * again, and what follows each release note shown (the `inf:release-notes`
+ * again, and what follows each release note shown (the `miko:release-notes`
  * push), for `startApp` to call from then on.
  */
 export function openMainWindow(start: MainWindowStart): {
@@ -173,7 +173,7 @@ export function openMainWindow(start: MainWindowStart): {
   const win = createMainWindow(start);
   // Every reader of the window's keys follows each install (docs/keyboard.md):
   // the page through its push, and the app menu, built again.
-  shell.keymap.subscribe((snapshot) => broadcast("inf:keyboard:keymap", snapshot));
+  shell.keymap.subscribe((snapshot) => broadcast("miko:keyboard:keymap", snapshot));
   // A menu command never reaches the card overlay, which floats over another app.
   const focusedWindow = () => {
     const focused = BrowserWindow.getFocusedWindow();
@@ -206,13 +206,13 @@ export function openMainWindow(start: MainWindowStart): {
     rebuildMenu();
   };
   void shell
-    .dispatch("inf:release-notes:list", [])
+    .dispatch("miko:release-notes:list", [])
     .then(followReleaseNotes)
     .catch(() => {});
   // Check for Updates… is greyed out on a copy whose installation the app
   // could not confirm, which cannot check (docs/keyboard.md, "The app menu").
   void shell
-    .dispatch("inf:update:status", [])
+    .dispatch("miko:update:status", [])
     .then((status) => {
       if (updatesChecked === checksUpdates(status)) return;
       updatesChecked = checksUpdates(status);

@@ -21,4 +21,4 @@ internal fun json(value: Any?): JsonElement = when (value) {
 
 /** One of the iPhone kit's recorded fixtures, which the Android kit replays from where that kit keeps them. */
 internal fun iosFixture(name: String): JsonElement =
-    PhoneJson.parse(File(System.getProperty("infinitary.iosFixtures") ?: error("The build names the iPhone kit's fixtures"), name).readText())
+    PhoneJson.parse(File(System.getProperty("mikocrew.iosFixtures") ?: error("The build names the iPhone kit's fixtures"), name).readText())

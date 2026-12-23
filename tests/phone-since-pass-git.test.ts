@@ -17,7 +17,7 @@ vi.setConfig({ testTimeout: 10_000 });
 // at its hunk's old start. Each case is diffed by git, as the chooser reads it.
 describe("a diff read after a pass, over generated edits", () => {
   const original = readFileSync(
-    "ios/Infinitary/InfinitaryUITests/PhoneJourney+Sample.swift",
+    "ios/MikoCrew/MikoCrewUITests/PhoneJourney+Sample.swift",
     "utf8",
   ).split("\n");
   // Lines whose text appears once in the file, so a removal git reports is the one the case made.
@@ -33,7 +33,7 @@ describe("a diff read after a pass, over generated edits", () => {
     return lines.join("\n");
   };
   let folder = "";
-  const path = "ios/Infinitary/InfinitaryUITests/PhoneJourney+Sample.swift";
+  const path = "ios/MikoCrew/MikoCrewUITests/PhoneJourney+Sample.swift";
   const diff = (from: string, to: string, fullIndex = false) => {
     writeFileSync(join(folder, "from"), from);
     writeFileSync(join(folder, "to"), to);

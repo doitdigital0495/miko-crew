@@ -37,7 +37,7 @@ export const CREW_DIFF_LINES_MAX = 80;
 /**
  * A picture a tool's result holds, by where it sits in the crewmate's
  * sessions; the picture itself is read on its own when shown
- * (`inf:tasks:crewmate:picture`), never carried in the transcript.
+ * (`miko:tasks:crewmate:picture`), never carried in the transcript.
  */
 export const crewPictureRefSchema = z.object({
   ref: z.string(),
@@ -62,7 +62,7 @@ export type CrewPicture = z.infer<typeof crewPictureSchema>;
 
 /**
  * What a tool call answered, folded under its call to a count. The whole
- * text is read on its own when the fold opens (`inf:tasks:crewmate:result`),
+ * text is read on its own when the fold opens (`miko:tasks:crewmate:result`),
  * so a long session's transcript stays small.
  */
 export const crewResultSchema = z.object({
@@ -130,7 +130,7 @@ export const crewLineSchema = z.discriminatedUnion("kind", [
     undelivered: z.literal(true).optional(),
     /** How the captain sent it: typed here, or replied under a card. */
     via: z.enum(["crewmate-tab", "thread", "other"]).optional(),
-    /** The pictures the captain sent with it, each read with `inf:pictures:sent`. */
+    /** The pictures the captain sent with it, each read with `miko:pictures:sent`. */
     sent: sentPicturesSchema.optional(),
     /**
      * The text files the captain sent with it, by name and size, and their

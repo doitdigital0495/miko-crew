@@ -60,7 +60,7 @@ const OWN_ORIGIN = "http://127.0.0.1:40999";
  * stand-in origin, for what each takes as a sign-in, lists and names as its
  * address. Its catalog refresh asks the closed port, never pi.dev.
  */
-const piStore = scratchDir("infinitary-provider-addresses-pi-");
+const piStore = scratchDir("miko-crew-provider-addresses-pi-");
 const piRuntime = await createModelRuntime({
   authPath: join(piStore, "auth.json"),
   modelsPath: join(piStore, "models.json"),
@@ -231,11 +231,11 @@ function takeEnv(env: NodeJS.ProcessEnv): void {
  * and a packaged entry's script.
  */
 async function launchedCore(packaged: boolean, models: string | undefined): Promise<Run> {
-  const userDataDir = scratchDir("infinitary-provider-addresses-");
+  const userDataDir = scratchDir("miko-crew-provider-addresses-");
   seedSignIns(userDataDir);
   if (models) seedMockModelCatalog(userDataDir, models);
   // A built checkout as `builtAppDir` reads one: the app itself never starts.
-  const checkout = scratchDir("infinitary-provider-addresses-checkout-");
+  const checkout = scratchDir("miko-crew-provider-addresses-checkout-");
   mkdirSync(join(checkout, "out", "main"), { recursive: true });
   writeFileSync(join(checkout, "out", "main", "index.js"), "");
   const started = vi.spyOn(electron, "launch").mockRejectedValue(new Error("held by the test"));
@@ -266,7 +266,7 @@ async function launchedCore(packaged: boolean, models: string | undefined): Prom
 
 /** A work computer's helper in a spec's own process, which `launchApp` never starts. */
 async function helperInSpec(models: string | undefined): Promise<Run> {
-  const dataDir = scratchDir("infinitary-provider-addresses-helper-");
+  const dataDir = scratchDir("miko-crew-provider-addresses-helper-");
   seedSignIns(dataDir);
   if (models) {
     const path = join(dataDir, "pi-base", "models.json");
@@ -274,7 +274,7 @@ async function helperInSpec(models: string | undefined): Promise<Run> {
     writeFileSync(path, models);
   }
   await globalSetup({
-    configFile: join(scratchDir("infinitary-provider-addresses-run-"), "playwright.config.ts"),
+    configFile: join(scratchDir("miko-crew-provider-addresses-run-"), "playwright.config.ts"),
     workers: 1,
   } as FullConfig);
   const accounts = await startComputerAccounts({

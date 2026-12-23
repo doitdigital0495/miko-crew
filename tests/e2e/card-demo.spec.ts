@@ -28,7 +28,7 @@ import { pressKey } from "./windowKeys";
  * A demo recording on a card (docs/card-authoring.md "Demo recordings"). A
  * crewmate writes a real H.264 recording and its poster into its working
  * copy and names them in its completion decision as
- * `<figure data-inf-demo="<recording>"><img src="<poster>">` - the real card
+ * `<figure data-miko-demo="<recording>"><img src="<poster>">` - the real card
  * path. The host plays a recording in its own decoder before the card goes
  * up, so the crewmate's first recording, whose boxes are sound and whose
  * pictures are filler, is refused, and its second is kept and served. In
@@ -117,8 +117,8 @@ test("the host keeps only a recording it could play, and the card shows its post
   expect(await readFile(join(dir, kept[0] ?? ""))).toEqual(DEMO_RECORDING.bytes);
 
   const frame = body(page);
-  const figure = frame.locator("figure[data-inf-demo]");
-  await expect(figure).toHaveAttribute("data-inf-demo", SERVED);
+  const figure = frame.locator("figure[data-miko-demo]");
+  await expect(figure).toHaveAttribute("data-miko-demo", SERVED);
   await expect(figure.getByRole("img", { name: DEMO_POSTER.alt })).toBeVisible();
   await expect(figure.getByRole("button", { name: "Play the demo, 3 seconds" })).toBeVisible();
   await expect(figure.locator("figcaption")).toHaveText(DEMO_CAPTION);
@@ -157,7 +157,7 @@ test("the Play button plays the demo once in the viewer, Replay plays it again, 
   // Back on the Play button inside the card that opened it.
   await expect
     .poll(() =>
-      cardBody(page, DEMO_CARD_TITLE).locator(":focus").getAttribute("data-inf-demo-play"),
+      cardBody(page, DEMO_CARD_TITLE).locator(":focus").getAttribute("data-miko-demo-play"),
     )
     .toBe("");
 });
@@ -235,7 +235,7 @@ test("a demo of the Play journey, recorded by the demo helper, is one the card c
 
 test("the demo plays again after the app restarts and from the card once it is closed, and says so once its recording is gone", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-card-demo-restart-");
+  const userDataDir = scratchDir("miko-crew-card-demo-restart-");
   const mockProvider = await startMockProvider({ scenarios: [demoCard] });
   let app: LaunchedApp | undefined;
   const playFrom = async (page: Page, frame: FrameLocator) => {

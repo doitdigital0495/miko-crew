@@ -13,7 +13,7 @@ import { scratchDir } from "./scratchDirs";
 export async function bundleSqlProcess(): Promise<string> {
   // Read from this file's own address, so a vitest file and the phone test home's module runner both find the root.
   const root = fileURLToPath(new URL("../..", import.meta.url));
-  const outDir = scratchDir("infinitary-sql-process-");
+  const outDir = scratchDir("miko-crew-sql-process-");
   await build({
     configFile: false,
     logLevel: "silent",

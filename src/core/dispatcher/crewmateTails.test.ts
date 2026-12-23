@@ -31,7 +31,7 @@ const line = (seconds: number, text: string) =>
   })}\n`;
 
 function home() {
-  const root = scratchDir("infinitary-crew-tails-dispatch-");
+  const root = scratchDir("miko-crew-crew-tails-dispatch-");
   const dir = join(root, "t1", "sessions");
   mkdirSync(dir, { recursive: true });
   const file = join(dir, `${SESSION}.jsonl`);
@@ -82,10 +82,10 @@ describe("the Crewmate tab's read by reader", () => {
       changes === undefined
         ? undefined
         : { kind: "captain" as const, view: "mac-view", viewChanges: [...changes] };
-    const held = (await dispatch("inf:tasks:crewmate", ["t1"], actor)) as CrewTranscript;
+    const held = (await dispatch("miko:tasks:crewmate", ["t1"], actor)) as CrewTranscript;
     grow(2);
-    const answer = await dispatch("inf:tasks:crewmate", ["t1", held.revision], actor);
-    const whole = (await dispatch("inf:tasks:crewmate", ["t1"], actor)) as CrewTranscript;
+    const answer = await dispatch("miko:tasks:crewmate", ["t1", held.revision], actor);
+    const whole = (await dispatch("miko:tasks:crewmate", ["t1"], actor)) as CrewTranscript;
     expect(transcriptTail(answer)).toBe(tail);
     if (transcriptTail(answer)) expect(answer.lines).toEqual(whole.lines.slice(held.lines.length));
     else expect(answer).toEqual(whole);

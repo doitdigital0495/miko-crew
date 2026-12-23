@@ -335,7 +335,7 @@ describe("verifyCardImages", () => {
     await writeFile(join(at.worktree, "poster.png"), png(4, 4));
     await expect(
       verifyCardImages(
-        `<figure data-inf-demo="C:\\evidence\\gone.mp4"><img src="poster.png" alt="Poster"></figure>`,
+        `<figure data-miko-demo="C:\\evidence\\gone.mp4"><img src="poster.png" alt="Poster"></figure>`,
         at,
       ),
     ).rejects.toThrow(/file not found: C:\\evidence\\gone\.mp4/);
@@ -465,7 +465,7 @@ async function demoRoot(probe: MediaProbe | null = decodes): Promise<CardPicture
 }
 
 const demo = (recording: string, poster = "shots/poster.png", caption = "Drag the row") =>
-  `<figure class="demo" data-inf-demo="${recording}"><img src="${poster}" alt="${caption}, before and after"><figcaption>${caption}.</figcaption></figure>`;
+  `<figure class="demo" data-miko-demo="${recording}"><img src="${poster}" alt="${caption}, before and after"><figcaption>${caption}.</figcaption></figure>`;
 
 describe("verifyCardImages: demo recordings", () => {
   it("copies the recording beside its poster, rewrites only the demo's reference and length, and records it on the poster", async () => {
@@ -499,7 +499,7 @@ describe("verifyCardImages: demo recordings", () => {
       },
     ]);
     expect(body).toBe(
-      `${lead}<figure class="demo" data-inf-demo="app-frame://media/${media?.id}.mp4" data-inf-demo-duration="3000"><img src="app-frame://images/${poster?.id}.png" alt="Drag the row, before and after" width="48" height="27"><figcaption>Drag the row.</figcaption></figure>`,
+      `${lead}<figure class="demo" data-miko-demo="app-frame://media/${media?.id}.mp4" data-miko-demo-duration="3000"><img src="app-frame://images/${poster?.id}.png" alt="Drag the row, before and after" width="48" height="27"><figcaption>Drag the row.</figcaption></figure>`,
     );
     expect(parseCardMediaFileName(`${media?.id}.mp4`)?.taskId).toBe("t1");
     expect(isPlayableDemoSource(`app-frame://media/${media?.id}.mp4`)).toBe(true);
@@ -515,7 +515,7 @@ describe("verifyCardImages: demo recordings", () => {
     await writeFile(join(evidenceDir, "after.png"), png(64, 36));
     const recording = join(evidenceDir, "after.mp4");
     const poster = join(evidenceDir, "after.png");
-    const lied = `<figure data-inf-demo="${recording}" data-inf-demo-duration="1"><img src="${poster}" alt="Again"></figure>`;
+    const lied = `<figure data-miko-demo="${recording}" data-miko-demo-duration="1"><img src="${poster}" alt="Again"></figure>`;
 
     const { body, pictures } = await verifyCardImages(`${demo(recording, poster)}${lied}`, {
       ...at,
@@ -526,7 +526,7 @@ describe("verifyCardImages: demo recordings", () => {
       pictures[0]?.demo?.id,
     ]);
     expect(body).not.toContain(evidenceDir);
-    expect(body.match(/data-inf-demo-duration="2000"/g)).toHaveLength(2);
+    expect(body.match(/data-miko-demo-duration="2000"/g)).toHaveLength(2);
     expect(await copies(at)).toHaveLength(2);
   });
 
@@ -539,18 +539,18 @@ describe("verifyCardImages: demo recordings", () => {
     await writeFile(join(at.worktree, "shots", "quiet.mp4"), movingBoxBytes());
     await writeFile(join(at.worktree, "shots", "poster.png"), png(48, 27));
     const claimed = demo("shots/quiet.mp4").replace(
-      'data-inf-demo="shots/quiet.mp4"',
-      'data-inf-demo="shots/quiet.mp4" data-inf-demo-sound="true"',
+      'data-miko-demo="shots/quiet.mp4"',
+      'data-miko-demo="shots/quiet.mp4" data-miko-demo-sound="true"',
     );
 
     const { body, pictures } = await verifyCardImages(`${demo("shots/heard.mp4")}${claimed}`, at);
 
     const [heard, quiet] = pictures.map((picture) => picture.demo?.id);
     expect(body).toContain(
-      `data-inf-demo="app-frame://media/${heard}.mp4" data-inf-demo-duration="${read.ok ? read.video.durationMs : 0}" data-inf-demo-sound="true"`,
+      `data-miko-demo="app-frame://media/${heard}.mp4" data-miko-demo-duration="${read.ok ? read.video.durationMs : 0}" data-miko-demo-sound="true"`,
     );
     expect(body).toContain(
-      `data-inf-demo="app-frame://media/${quiet}.mp4" data-inf-demo-sound="false" data-inf-demo-duration="3000"`,
+      `data-miko-demo="app-frame://media/${quiet}.mp4" data-miko-demo-sound="false" data-miko-demo-duration="3000"`,
     );
   });
 
@@ -558,7 +558,7 @@ describe("verifyCardImages: demo recordings", () => {
     const at = await demoRoot();
     await writeFile(join(at.worktree, "shots", "demo.mp4"), movingBoxBytes());
     await writeFile(join(at.worktree, "shots", "poster.png"), png(48, 27));
-    const theirs = demo("shots/demo.mp4").replace("data-inf-demo", "data-fm-demo");
+    const theirs = demo("shots/demo.mp4").replace("data-miko-demo", "data-fm-demo");
 
     const { body, pictures } = await verifyCardImages(theirs, at);
 
@@ -566,7 +566,7 @@ describe("verifyCardImages: demo recordings", () => {
     expect(media?.kind).toBe("mp4");
     const src = `app-frame://media/${media?.id}.mp4`;
     expect(body).toContain(`data-fm-demo="${src}"`);
-    expect(body).toContain(`data-inf-demo="${src}"`);
+    expect(body).toContain(`data-miko-demo="${src}"`);
     expect(body).toContain('data-fm-demo-duration="3000"');
     expect(body).not.toContain("shots/demo.mp4");
     expect(demoSources(body)).toEqual(new Set([src]));
@@ -578,23 +578,23 @@ describe("verifyCardImages: demo recordings", () => {
     await writeFile(join(at.worktree, "shots", "poster.png"), png(64, 36));
     const poster = '<img src="shots/poster.png" alt="Poster">';
     for (const [markup, refusal] of [
-      [`<div data-inf-demo="shots/demo.mp4">${poster}</div>`, /belongs on the <figure>/],
-      [`<figure data-inf-demo="shots/demo.mp4"></figure>`, /exactly one <img>/],
-      [`<figure data-inf-demo="shots/demo.mp4">${poster}${poster}</figure>`, /exactly one <img>/],
+      [`<div data-miko-demo="shots/demo.mp4">${poster}</div>`, /belongs on the <figure>/],
+      [`<figure data-miko-demo="shots/demo.mp4"></figure>`, /exactly one <img>/],
+      [`<figure data-miko-demo="shots/demo.mp4">${poster}${poster}</figure>`, /exactly one <img>/],
       [
-        `<figure data-inf-demo="shots/demo.mp4"><img src="data:image/png;base64,iVBORw0KGgo=" alt="P"></figure>`,
+        `<figure data-miko-demo="shots/demo.mp4"><img src="data:image/png;base64,iVBORw0KGgo=" alt="P"></figure>`,
         /exactly one <img>/,
       ],
       [
-        `<figure data-inf-demo="shots/demo.mp4"><figure data-inf-demo="shots/demo.mp4">${poster}</figure></figure>`,
+        `<figure data-miko-demo="shots/demo.mp4"><figure data-miko-demo="shots/demo.mp4">${poster}</figure></figure>`,
         /cannot sit inside another/,
       ],
-      [`<figure data-inf-demo="https://example.com/a.mp4">${poster}</figure>`, /never a URL/],
+      [`<figure data-miko-demo="https://example.com/a.mp4">${poster}</figure>`, /never a URL/],
       [
-        `<figure data-inf-demo="app-frame://media/t1-${"a".repeat(32)}.mp4">${poster}</figure>`,
+        `<figure data-miko-demo="app-frame://media/t1-${"a".repeat(32)}.mp4">${poster}</figure>`,
         /never a URL/,
       ],
-      [`<figure data-inf-demo="">${poster}</figure>`, /never a URL/],
+      [`<figure data-miko-demo="">${poster}</figure>`, /never a URL/],
     ] as const) {
       await expect(verifyCardImages(markup, at), markup).rejects.toThrow(refusal);
     }
@@ -703,7 +703,7 @@ const hears: MediaProbe = async ({ bytes, contentType }) => {
 const clip = (name: string) => readFile(`tests/fixtures/sound/${name}`);
 
 const sound = (path: string, caption = "Narration: what changed") =>
-  `<figure data-inf-sound="${path}"><figcaption>${caption}</figcaption></figure>`;
+  `<figure data-miko-sound="${path}"><figcaption>${caption}</figcaption></figure>`;
 
 // INF-4543, the captain's "A: sound clips only": M4A, MP3 and WAV, held by size alone.
 describe("verifyCardImages: sound clips", () => {
@@ -730,7 +730,7 @@ describe("verifyCardImages: sound clips", () => {
       expect(await readFile(join(at.dir, kept ?? ""))).toEqual(bytes);
       const src = `app-frame://media/${kept}`;
       expect(body).toBe(
-        `<p>Listen.</p><figure data-inf-sound="${src}" data-inf-sound-duration="${read.clip.durationMs}"><figcaption>Narration: what changed</figcaption></figure>`,
+        `<p>Listen.</p><figure data-miko-sound="${src}" data-miko-sound-duration="${read.clip.durationMs}"><figcaption>Narration: what changed</figcaption></figure>`,
       );
       expect(playableSoundKind(src)).toBe(kind);
       expect([...soundSources(body)]).toEqual([src]);
@@ -747,11 +747,11 @@ describe("verifyCardImages: sound clips", () => {
     await writeFile(join(at.worktree, "shots", "huge.wav"), Buffer.alloc(MAX_SOUND_CLIP_BYTES + 1));
     const cases: [string, RegExp][] = [
       [
-        `<p data-inf-sound="shots/tone.m4a">Hear it</p>`,
+        `<p data-miko-sound="shots/tone.m4a">Hear it</p>`,
         /belongs on a <figure> of its own, not on a <p>/,
       ],
       [
-        `<figure data-inf-sound="shots/tone.m4a">${sound("shots/tone.m4a")}</figure>`,
+        `<figure data-miko-sound="shots/tone.m4a">${sound("shots/tone.m4a")}</figure>`,
         /never on or inside a demo or another sound figure/,
       ],
       [sound("https://example.com/tone.m4a"), /never a URL/],
@@ -840,7 +840,7 @@ describe("verifyCardImages: GIF demos", () => {
       sha256: createHash("sha256").update(recording).digest("hex"),
     });
     expect(body).toBe(
-      `<figure class="demo" data-inf-demo="app-frame://media/${media?.id}.gif" data-inf-demo-duration="3000"><img src="app-frame://images/${poster?.id}.png" alt="Drag the row, before and after" width="48" height="27"><figcaption>Drag the row.</figcaption></figure>`,
+      `<figure class="demo" data-miko-demo="app-frame://media/${media?.id}.gif" data-miko-demo-duration="3000"><img src="app-frame://images/${poster?.id}.png" alt="Drag the row, before and after" width="48" height="27"><figcaption>Drag the row.</figcaption></figure>`,
     );
     expect(isPlayableDemoSource(`app-frame://media/${media?.id}.gif`)).toBe(true);
     expect(await copies(at)).toEqual([`${media?.id}.gif`, `${poster?.id}.png`].sort());
@@ -889,7 +889,7 @@ describe("verifyCardImages: GIF demos", () => {
     await expect(
       verifyCardImages('<img src="shots/moves.gif" alt="It moves">', at),
     ).rejects.toThrow(
-      /shots\/moves.gif is a GIF; a GIF moves, so it is a demo: name it in <figure data-inf-demo=/,
+      /shots\/moves.gif is a GIF; a GIF moves, so it is a demo: name it in <figure data-miko-demo=/,
     );
     // A poster must be a still too.
     await expect(verifyCardImages(demo("shots/moves.gif", "shots/moves.gif"), at)).rejects.toThrow(

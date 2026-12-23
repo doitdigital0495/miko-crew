@@ -1,6 +1,6 @@
 # The captain's typed words reach the model as a text block of their own
 
-The captain approved a plan to make Infinitary fit outside measuring tools, which replay a recorded conversation by matching the words a person typed against a whole text block of the request.
+The captain approved a plan to make Miko Crew fit outside measuring tools, which replay a recorded conversation by matching the words a person typed against a whole text block of the request.
 Until now the first mate's input was one string: the context block, any wakes, then `[user]` and the captain's words, so no text block ever held the words alone.
 A crewmate's Crewmate tab line and card thread reply were one string with their lead the same way.
 

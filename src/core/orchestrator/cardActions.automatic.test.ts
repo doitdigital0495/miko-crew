@@ -35,18 +35,18 @@ import type { CrewmateSpec } from "./crewSession";
 fakeCrewTimersEachTest();
 
 const PLAN_BODY = `<p>Two ways to store the meter readings.</p>
-<fieldset data-inf-options-only><legend>Where readings live</legend>
-<input type="radio" name="store" id="store-sqlite" value="sqlite" required data-inf-recommended><label for="store-sqlite">SQLite file</label>
+<fieldset data-miko-options-only><legend>Where readings live</legend>
+<input type="radio" name="store" id="store-sqlite" value="sqlite" required data-miko-recommended><label for="store-sqlite">SQLite file</label>
 <input type="radio" name="store" id="store-json" value="json" required><label for="store-json">JSON files</label>
 </fieldset>`;
 
 /** The same question, revised to recommend JSON files instead. */
-const JSON_BODY = PLAN_BODY.replace(" data-inf-recommended>", ">").replace(
+const JSON_BODY = PLAN_BODY.replace(" data-miko-recommended>", ">").replace(
   'value="json" required>',
-  'value="json" required data-inf-recommended>',
+  'value="json" required data-miko-recommended>',
 );
 /** The same question, revised to recommend nothing. */
-const UNRECOMMENDED_BODY = PLAN_BODY.replace(" data-inf-recommended>", ">");
+const UNRECOMMENDED_BODY = PLAN_BODY.replace(" data-miko-recommended>", ">");
 
 type Raised = {
   project: DecisionCards | undefined;
@@ -61,7 +61,7 @@ async function raised(given: Raised) {
   seedProject(h.db, {
     id: "meter",
     name: "meter",
-    path: scratchDir("infinitary-meter-"),
+    path: scratchDir("miko-crew-meter-"),
     origin: "https://github.com/meter-co/meter.git",
     delivery: "direct-pr",
   });
@@ -258,7 +258,7 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
   it("leaves a card whose required question recommends nothing for the captain", async () => {
     const h = await raised({
       project: "choose",
-      body: PLAN_BODY.replace(" data-inf-recommended", ""),
+      body: PLAN_BODY.replace(" data-miko-recommended", ""),
     });
     expect(h.card?.title).toBe("Pick the readings store");
   });
@@ -276,7 +276,7 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
     seedProject(h.db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-meter-"),
+      path: scratchDir("miko-crew-meter-"),
       origin: "https://github.com/meter-co/meter.git",
       delivery: "direct-pr",
     });
@@ -294,8 +294,8 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
       body: `<p>Part 1 adds the export. Part 2 shows it.</p>
 <fieldset><legend>Where the export shows</legend>
 <label><input type="radio" name="show" value="chart" required> As a chart</label>
-<label><input type="radio" name="show" value="table" required data-inf-recommended> As a table</label>
-<label><input type="radio" name="show" value="other" data-inf-write-in> Something else</label>
+<label><input type="radio" name="show" value="table" required data-miko-recommended> As a table</label>
+<label><input type="radio" name="show" value="other" data-miko-write-in> Something else</label>
 </fieldset>`,
       actions: [
         { id: "abandon", label: "Abandon", declines: true },
@@ -361,7 +361,7 @@ describe("a crewmate's decision card under the Decision cards setting", () => {
     seedProject(h.db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-meter-"),
+      path: scratchDir("miko-crew-meter-"),
       origin: "https://github.com/meter-co/meter.git",
       delivery: "direct-pr",
     });

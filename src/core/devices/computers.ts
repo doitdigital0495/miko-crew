@@ -82,7 +82,7 @@ import {
  * that runs work, whether this Mac's address changed since or macOS there
  * holds its dial on the local network, the projects
  * whose Runs on names it, how many tasks run there, and where its removal
- * stands. It is pushed whole (`inf:devices`) whenever any of that changes.
+ * stands. It is pushed whole (`miko:devices`) whenever any of that changes.
  *
  * Removing a computer that runs work never loses work that never merged:
  * in reach, its projects run on this Mac from then on, each task started
@@ -137,7 +137,7 @@ export class Computers {
   /** Computers out of reach whose tasks are being carried on, with where they go (`carryOn`). */
   private readonly carrying = new Map<string, string>();
   private readonly updating = new Set<string>();
-  /** The line that updates Infinitary's system package by hand, once looked up. */
+  /** The line that updates Miko Crew's system package by hand, once looked up. */
   private readonly packageLines = new PackageLines(
     (chip, kind) => this.options.packageLine?.(chip, kind) ?? Promise.resolve(null),
     () => this.options.now(),
@@ -405,7 +405,7 @@ export class Computers {
     if (!deviceRunsWork(device.kind))
       throw new Error(`${device.name} controls your first mate, and runs no work to update.`);
     if (this.removing.has(deviceId)) throw new Error(`${deviceLabel(device)} is being removed.`);
-    // No home sends a Windows PC a build: a newer Infinitary is installed there.
+    // No home sends a Windows PC a build: a newer Miko Crew is installed there.
     if (installedThere(device)) throw new Error(installItThereWords(deviceLabel(device)));
     const homeApp = this.options.home?.app;
     if (homeApp && !isStableVersion(homeApp) && this.options.keepsStable?.(deviceId))
@@ -642,9 +642,9 @@ export class Computers {
     return map;
   }
 
-  /** `inf:devices:fold` as asked: only a Mac's own window, by its connection's device id, folds its entry. */
+  /** `miko:devices:fold` as asked: only a Mac's own window, by its connection's device id, folds its entry. */
   async foldAsked(rawArgs: unknown, actor: ActionActor | { kind: "device" } | undefined) {
-    const [fold] = parseInvokeRequest("inf:devices:fold", rawArgs);
+    const [fold] = parseInvokeRequest("miko:devices:fold", rawArgs);
     return this.fold(actor?.kind === "captain" ? actor.view : undefined, fold);
   }
 
@@ -963,7 +963,7 @@ export class Computers {
    */
   async workSetupAsked(rawArgs: unknown, actor: ActionActor | { kind: "device" } | undefined) {
     if (actor?.kind !== "captain" || !actor.view) throw new Error(WORK_SETUP_ONLY);
-    const [report] = parseInvokeRequest("inf:devices:work-setup", rawArgs);
+    const [report] = parseInvokeRequest("miko:devices:work-setup", rawArgs);
     this.heardWorkSetup(actor.view, report);
     return { ok: true as const };
   }
@@ -1006,7 +1006,7 @@ export class Computers {
    */
   async appFollowAsked(rawArgs: unknown, actor: ActionActor | { kind: "device" } | undefined) {
     if (actor?.kind !== "captain" || !actor.view) throw new Error(APP_FOLLOW_ONLY);
-    const [report] = parseInvokeRequest("inf:devices:app-follow", rawArgs);
+    const [report] = parseInvokeRequest("miko:devices:app-follow", rawArgs);
     this.heardAppFollow(actor.view, report);
     return { ok: true as const };
   }

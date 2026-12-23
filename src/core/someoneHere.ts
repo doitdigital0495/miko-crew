@@ -1,6 +1,6 @@
 import type { BrowserViewer } from "./browser/browserViews";
 
-/** What one window in a program of its own last said (`inf:window:front`, `inf:window:someone-here`). */
+/** What one window in a program of its own last said (`miko:window:front`, `miko:window:someone-here`). */
 type Word = { front?: boolean; here?: boolean };
 
 /**
@@ -19,12 +19,12 @@ export class SomeoneHere {
   private was = false;
   private readonly leaving = new Set<() => void>();
 
-  /** An older window's `inf:window:front`. */
+  /** An older window's `miko:window:front`. */
   front(window: BrowserViewer, inFront: boolean): void {
     this.say(window, { front: inFront });
   }
 
-  /** A window's `inf:window:someone-here`, which outranks its front from then on. */
+  /** A window's `miko:window:someone-here`, which outranks its front from then on. */
   here(window: BrowserViewer, here: boolean): void {
     this.say(window, { here });
   }

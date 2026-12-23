@@ -103,7 +103,7 @@ import { seedPersonalWorkspace } from "./workspace";
  *   mtimes, because a recursive watch can drop an event under load and a
  *   missed save would leave the old panel drawing. A rescan that did not
  *   change the snapshot is silent - the renderer already has it;
- * - the renderer mounts from ONE snapshot (`inf:plugins:personal`): every
+ * - the renderer mounts from ONE snapshot (`miko:plugins:personal`): every
  *   extension with its title, placement, the compiled panel URL and
  *   version, what its server exports (after clamping), whether its
  *   presence rule is satisfied right now, whether a task on it is active
@@ -112,8 +112,8 @@ import { seedPersonalWorkspace } from "./workspace";
  *   rule has one home and one test.
  *
  * The store (`PersonalStore`) is shared with the dispatcher's
- * `inf:plugins:db` handler through `storeRequest`; a write from any side
- * re-evaluates presence and pushes one `inf:plugins:db` notice.
+ * `miko:plugins:db` handler through `storeRequest`; a write from any side
+ * re-evaluates presence and pushes one `miko:plugins:db` notice.
  *
  * The host-owned switch (Step 5) is the one thing above all of that:
  * `setEnabled(false)` disposes every server module, forgets every compiled
@@ -338,8 +338,8 @@ export class PersonalExtensions {
         const draftOf = draftSliceOwner(slice);
         // A runbook panel's data is apart from its shown id, which its window hears.
         const extensionId = service.ownerOf(slice)?.id ?? (slice.includes(":") ? null : slice);
-        if (draftOf) options.emit("inf:plugins:db", { extensionId: draftOf, key, draft: true });
-        else if (extensionId) options.emit("inf:plugins:db", { extensionId, key });
+        if (draftOf) options.emit("miko:plugins:db", { extensionId: draftOf, key, draft: true });
+        else if (extensionId) options.emit("miko:plugins:db", { extensionId, key });
         service.pushIfChanged();
       }),
       options.tasks.onChange(() => service.pushIfChanged()),
@@ -737,7 +737,7 @@ export class PersonalExtensions {
    */
   refresh(): Promise<void> {
     if (!this.enabled) {
-      if (!this.disposed) this.options.emit("inf:plugins:personal", this.lastSnapshot);
+      if (!this.disposed) this.options.emit("miko:plugins:personal", this.lastSnapshot);
       return Promise.resolve();
     }
     if (this.refreshing) {
@@ -855,7 +855,7 @@ export class PersonalExtensions {
     }
   }
 
-  /** A piece of a file one of the captain's own panels kept (`inf:plugins:kept-file`), from its own alone. */
+  /** A piece of a file one of the captain's own panels kept (`miko:plugins:kept-file`), from its own alone. */
   async keptFilePiece(id: string, fileId: string, offset: number) {
     const entry = this.loaded.get(id);
     if (!this.enabled || !this.options.keptFiles || entry?.source !== "yours")
@@ -1610,7 +1610,7 @@ export class PersonalExtensions {
   private push(): void {
     this.reads.sweep();
     this.lastSnapshot = this.build();
-    this.options.emit("inf:plugins:personal", this.lastSnapshot);
+    this.options.emit("miko:plugins:personal", this.lastSnapshot);
   }
 
   /** Presence and running are derived from data that moves without a file changing. */
@@ -1620,7 +1620,7 @@ export class PersonalExtensions {
     const next = this.build();
     if (JSON.stringify(next) === JSON.stringify(this.lastSnapshot)) return;
     this.lastSnapshot = next;
-    this.options.emit("inf:plugins:personal", next);
+    this.options.emit("miko:plugins:personal", next);
   }
 }
 

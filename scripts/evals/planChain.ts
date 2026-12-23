@@ -295,7 +295,7 @@ export function scoreKeptChain(run: EvalRun): string[] {
   // The app asks careful review on the part rows (INF-7994). emit_card refuses a card that asks
   // it itself; the scorer holds the same line so a host that lets one through still fails. The
   // kept body holds the app's own strip and its ticks first, which the planner did not write.
-  const written = (kept.body ?? "").replace(/<section class="inf-plan-parts"[\s\S]*?<\/section>/, "");
+  const written = (kept.body ?? "").replace(/<section class="miko-plan-parts"[\s\S]*?<\/section>/, "");
   const careful = carefulAskRefusal(kept.parts, written);
   if (careful) failures.push(`The kept plan card asks careful review itself: ${careful}`);
   const questions = cardQuestions(kept.body ?? "");

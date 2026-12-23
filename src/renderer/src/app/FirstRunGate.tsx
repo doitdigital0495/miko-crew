@@ -92,7 +92,7 @@ export function FirstRunGate() {
   // Where the first mate lives, as pressed: nothing until a press, and "ask" after Where I live.
   const [picked, setPicked] = useState<GateChoice | "ask" | null>(null);
   // Another computer's commands end at One already running's paste box, and its
-  // setup, where Infinitary already runs there, at Join by its address.
+  // setup, where Miko Crew already runs there, at Join by its address.
   const [joinOpens, setJoinOpens] = useState<
     { opens: "paste" } | { opens: "address"; address: string } | null
   >(null);
@@ -538,7 +538,7 @@ function GateChoices({ onPick }: { onPick: (choice: GateChoice) => void }) {
 }
 
 /**
- * Another computer, by commands (docs/run.md): install Infinitary there,
+ * Another computer, by commands (docs/run.md): install Miko Crew there,
  * start it at boot, make a link, and paste that link in One already
  * running's paste box, which the last step opens.
  */

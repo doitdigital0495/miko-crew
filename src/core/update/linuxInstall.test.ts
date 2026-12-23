@@ -19,12 +19,12 @@ import {
 const NEW_BUILD = "the new build's bytes";
 
 function installer(spawnImpl = vi.fn()) {
-  const root = scratchDir("inf-linux-install-");
+  const root = scratchDir("miko-linux-install-");
   const dataRoot = join(root, "data");
   const appFolder = join(root, "apps");
   mkdirSync(dataRoot, { recursive: true });
   mkdirSync(appFolder, { recursive: true });
-  const target = join(appFolder, "Infinitary.AppImage");
+  const target = join(appFolder, "Miko Crew.AppImage");
   writeFileSync(target, "the old build's bytes");
   const relaunch = vi.fn();
   const install = createLinuxInstaller({
@@ -69,7 +69,7 @@ describe("the in-app Linux update saves the crew's work before replacing the cop
       }),
     ).rejects.toThrow("Update later");
     expect(readFileSync(f.target, "utf8")).toBe("the old build's bytes");
-    expect(readdirSync(f.appFolder)).toEqual(["Infinitary.AppImage"]);
+    expect(readdirSync(f.appFolder)).toEqual(["Miko Crew.AppImage"]);
     expect(f.relaunch).not.toHaveBeenCalled();
   });
 
@@ -95,7 +95,7 @@ describe("an rpm update on openSUSE", () => {
   };
 
   function pathWith(...programs: string[]) {
-    const bin = scratchDir("inf-linux-path-");
+    const bin = scratchDir("miko-linux-path-");
     for (const program of programs) {
       writeFileSync(join(bin, program), "#!/bin/sh\n", { mode: 0o755 });
     }

@@ -73,8 +73,8 @@ const CATALOG: Catalog = {
 
 /** A profile that last opened the earlier version, with a decision still open. */
 function upgradedProfile(): { userDataDir: string; notes: string } {
-  const userDataDir = scratchDir("infinitary-whats-new-");
-  const notes = scratchDir("infinitary-whats-new-notes-");
+  const userDataDir = scratchDir("miko-crew-whats-new-");
+  const notes = scratchDir("miko-crew-whats-new-notes-");
   writeFileSync(join(notes, "release-notes.json"), JSON.stringify(CATALOG));
   const db = openDatabase(userDataDir);
   const settings = new SettingsStore(db);

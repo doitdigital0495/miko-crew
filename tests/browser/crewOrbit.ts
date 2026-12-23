@@ -87,13 +87,13 @@ export function ringBlur(): number[] {
 
 function replay(bridge: FakeBridge, push: StoryPush): void {
   switch (push.channel) {
-    case "inf:event":
+    case "miko:event":
       bridge.push(push.channel, push.payload);
       break;
-    case "inf:tasks":
+    case "miko:tasks":
       bridge.push(push.channel, push.payload);
       break;
-    case "inf:tasks:delta":
+    case "miko:tasks:delta":
       bridge.push(push.channel, push.payload);
       break;
   }
@@ -114,14 +114,14 @@ export type CrewWindow = {
 export async function openCrewWindow(): Promise<CrewWindow> {
   const story = inject("crewStory");
   const home = freshHome();
-  const firstRun = home["inf:app:first-run"];
+  const firstRun = home["miko:app:first-run"];
   if (!firstRun || typeof firstRun === "function")
     throw new Error("A fresh home answers its first run");
   let board = story.fresh;
   const bridge = fakeBridge({
     ...home,
-    "inf:app:first-run": { ...firstRun, gateOpen: false },
-    "inf:tasks:board": () => board,
+    "miko:app:first-run": { ...firstRun, gateOpen: false },
+    "miko:tasks:board": () => board,
   });
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   await openWindow(bridge);

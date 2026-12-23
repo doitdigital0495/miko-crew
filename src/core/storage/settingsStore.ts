@@ -672,7 +672,7 @@ export class SettingsStore {
    * (`language`), and a look without it follows the computer again: the
    * window always writes the whole look, so a missing language is the
    * captain's choice to follow the computer. The fonts go to their own row
-   * (`fonts`) the same way, and a look without them takes Infinitary's own.
+   * (`fonts`) the same way, and a look without them takes Miko Crew's own.
    * The ambient music's switch and volume go to their own row
    * (`ambient-music`), and a look without them keeps the saved ones; its
    * style goes to `ambient-style` the same way. Keep playing while away is

@@ -35,7 +35,7 @@ const PHONE: DeviceView = {
   controlling: false,
 };
 const OWN = "MacBook Pro";
-/** Infinitary running as another user on this computer, which its row shows as "Running as Builder". */
+/** Miko Crew running as another user on this computer, which its row shows as "Running as Builder". */
 const BUILDER: DeviceView = {
   id: "builder",
   kind: "work",
@@ -69,18 +69,18 @@ test("Rename asks one question in place of a row, This computer's included, and 
   const bridge = fakeBridge(await freshHome());
   let listed: DeviceView[] = [AIR, MINI, STUDIO, PHONE, BUILDER];
   let own: OwnComputerNames = { name: OWN };
-  bridge.answer("inf:devices:list", () => listed);
-  bridge.answer("inf:devices:own-name", () => own);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", (watching) => ({
+  bridge.answer("miko:devices:list", () => listed);
+  bridge.answer("miko:devices:own-name", () => own);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", (watching) => ({
     state: watching ? "looking" : "off",
     user: null,
     macs: [],
   }));
   const taken = "Another device is already called Studio. Choose a name no other device shows.";
-  bridge.answer("inf:devices:rename", (target, name) => {
-    if (name?.toLowerCase() === "studio") throw refusedAs("inf:devices:rename", taken);
+  bridge.answer("miko:devices:rename", (target, name) => {
+    if (name?.toLowerCase() === "studio") throw refusedAs("miko:devices:rename", taken);
     // This computer is not on the list, so its rename pushes no new list, as the home's does not.
     if (target === "this") {
       own = name ? { name: OWN, chosen: name } : { name: OWN };
@@ -91,7 +91,7 @@ test("Rename asks one question in place of a row, This computer's included, and 
       const ownName = device.ownName ?? device.name;
       return name ? { ...device, name, ownName } : { ...device, name: ownName, ownName: undefined };
     });
-    bridge.push("inf:devices", listed);
+    bridge.push("miko:devices", listed);
     return { ok: true };
   });
   await openSize();
@@ -108,7 +108,7 @@ test("Rename asks one question in place of a row, This computer's included, and 
   await userEvent.clear(userInput);
   await userEvent.type(userInput, "Build user{Enter}");
   await gone("[data-device-renaming]");
-  expect(bridge.requests("inf:devices:rename").at(-1)).toEqual(["builder", "Build user"]);
+  expect(bridge.requests("miko:devices:rename").at(-1)).toEqual(["builder", "Build user"]);
   await expect
     .poll(() => row("builder")?.querySelector(".fm-devices-name")?.textContent)
     .toBe("Build user");
@@ -146,7 +146,7 @@ test("Rename asks one question in place of a row, This computer's included, and 
   await userEvent.clear(input);
   await userEvent.type(input, "mini{Enter}");
   await gone("[data-device-renaming]");
-  expect(bridge.requests("inf:devices:rename").slice(1)).toEqual([
+  expect(bridge.requests("miko:devices:rename").slice(1)).toEqual([
     ["mini", "Studio"],
     ["mini", "mini"],
   ]);
@@ -163,7 +163,7 @@ test("Rename asks one question in place of a row, This computer's included, and 
   expect(field.value).toBe("mini");
   await userEvent.type(field, " desk{Escape}");
   await gone("[data-device-renaming]");
-  expect(bridge.requests("inf:devices:rename")).toHaveLength(3);
+  expect(bridge.requests("miko:devices:rename")).toHaveLength(3);
   await expect.poll(focused).toBe(kebab("mini"));
 
   // Section: an empty name goes back to its own name, and the own-name part leaves the line.
@@ -172,7 +172,7 @@ test("Rename asks one question in place of a row, This computer's included, and 
   await userEvent.clear(clearing.querySelector("input") as HTMLInputElement);
   await userEvent.keyboard("{Enter}");
   await gone("[data-device-renaming]");
-  expect(bridge.requests("inf:devices:rename").at(-1)).toEqual(["mini", null]);
+  expect(bridge.requests("miko:devices:rename").at(-1)).toEqual(["mini", null]);
   await expect
     .poll(() => row("mini")?.querySelector(".fm-devices-name")?.textContent)
     .toBe("Mac mini");
@@ -202,7 +202,7 @@ test("Rename asks one question in place of a row, This computer's included, and 
   await userEvent.clear(thisInput);
   await userEvent.type(thisInput, "desk{Enter}");
   await gone("[data-device-renaming]");
-  expect(bridge.requests("inf:devices:rename").at(-1)).toEqual(["this", "desk"]);
+  expect(bridge.requests("miko:devices:rename").at(-1)).toEqual(["this", "desk"]);
   expect(row("this-mac")?.querySelector(".fm-devices-name")?.textContent).toBe("This computer");
   await expect
     .poll(() => row("this-mac")?.querySelector(".fm-devices-detail")?.textContent)

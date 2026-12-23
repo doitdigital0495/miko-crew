@@ -47,7 +47,7 @@ async function closeShown(bridge: FakeBridge, id: string): Promise<Sample[]> {
   const samples = sampleWhileItLeaves(closing);
   await page.elementLocator(cardLeave()).click();
   await expect.poll(() => document.querySelector(`[data-stage-entry-id="${id}"]`)).toBeNull();
-  expect(bridge.requests("inf:cards:close").at(-1)?.[0]).toBe(id);
+  expect(bridge.requests("miko:cards:close").at(-1)?.[0]).toBe(id);
   return samples;
 }
 

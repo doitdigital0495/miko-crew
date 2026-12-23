@@ -72,7 +72,7 @@ export interface SecretCustody {
   /** A lost write reply rejects; it is not a definite locked/unavailable refusal. */
   write(slot: CustodySlot, bytes: Buffer): Promise<CustodyWrite>;
   /**
-   * Deletes the slot's item. Only Reset Infinitary asks it, after the
+   * Deletes the slot's item. Only Reset Miko Crew asks it, after the
    * person's own confirmation (docs/reset.md): the Secrets owner never
    * removes custody, since a missing root beside sealed records is `lost`.
    */

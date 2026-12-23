@@ -493,7 +493,7 @@ export async function startHomeDevices(options: {
     refreshLoad: (computerId) => computerLoads.refresh(computerId),
     onContact: (listener) => workDevices.onWorkDevice(listener),
     emit: (view) => {
-      emit("inf:computers:resources", view);
+      emit("miko:computers:resources", view);
       observePressure(view);
     },
     ...(options.step ? { step: options.step } : {}),
@@ -525,7 +525,7 @@ export async function startHomeDevices(options: {
   });
   const flavor = host.app.flavor ?? (packaged ? "release" : "dev");
   // The Firstmate a computer of another system gets from this one
-  // (docs/devices.md, "Infinitary for another system"): this app's own when it
+  // (docs/devices.md, "Miko Crew for another system"): this app's own when it
   // suits, else the one published for that system at this version. Only an
   // installed release reads the public tap; a development run reads a
   // stand-in tap a test names, or none, and so keeps link pairing.
@@ -580,7 +580,7 @@ export async function startHomeDevices(options: {
         `Only the command for another user on ${HERE.this} adds one that only runs work.`,
       );
     // A Linux home that cannot send itself still makes it: a Linux computer
-    // with Infinitary installed joins with that copy, and any other says
+    // with Miko Crew installed joins with that copy, and any other says
     // this computer has nothing to send it (docs/devices.md, "Joining by a command").
     if (
       request.command === "another-mac" &&
@@ -588,7 +588,7 @@ export async function startHomeDevices(options: {
       !(packaged && host.app.platform !== "darwin")
     )
       throw new Error(
-        `This copy of Infinitary cannot send itself to another ${COMPUTER.one}; only an installed one can.`,
+        `This copy of Miko Crew cannot send itself to another ${COMPUTER.one}; only an installed one can.`,
       );
     // A command for another Mac downloads this computer's published version
     // there first, looked up without downloading it here, and its link lasts
@@ -621,7 +621,7 @@ export async function startHomeDevices(options: {
           link: invite.link,
           homeName,
           launcher,
-          // Another user on a Windows PC runs their own Infinitary from PowerShell.
+          // Another user on a Windows PC runs their own Miko Crew from PowerShell.
           ...(hostPlatform() === "win32"
             ? { windows: { localAppData: process.env.LOCALAPPDATA ?? "" } }
             : {}),
@@ -728,7 +728,7 @@ export async function startHomeDevices(options: {
     avahi: avahiBrowse ? runDnsSd(avahiBrowse) : null,
     ownNames: () => ownNetworkNames(),
     user: thisUser(),
-    changed: (view) => emit("inf:devices:nearby", view),
+    changed: (view) => emit("miko:devices:nearby", view),
   });
   // While a device that dials this computer at an address is on the list,
   // this computer announces itself over Bonjour so that device can find it
@@ -968,10 +968,10 @@ export async function startHomeDevices(options: {
         // Task rows say updating by the same fact: they follow it at once.
         updatingChanged: () => options.scheduleWorkPresentation(),
         emit: (view) => {
-          emit("inf:devices", view);
+          emit("miko:devices", view);
           updateNudge?.appsChanged(view);
           updateNudge?.listChanged(view);
-          emit("inf:computers:presence", computerPresenceOf(view));
+          emit("miko:computers:presence", computerPresenceOf(view));
           deviceSignIns.reachChanged(view);
           deviceSetup?.reachChanged(view);
         },
@@ -1096,7 +1096,7 @@ export async function startHomeDevices(options: {
         const said = JSON.stringify(addresses);
         if (said === addressesSaid) return;
         addressesSaid = said;
-        emit("inf:devices:addresses", addresses);
+        emit("miko:devices:addresses", addresses);
         // An address a window gave, or its Remove: every connected device
         // keeps what a welcome would offer now (docs/devices.md, "An address
         // a window gave").

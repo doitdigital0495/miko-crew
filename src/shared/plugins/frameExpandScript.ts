@@ -1,14 +1,14 @@
 /**
  * Trusted bridge code for a part full screen (docs/card-authoring.md,
- * "A part full screen"), spliced into `FRAME_BRIDGE_SCRIPT`: `inf.expand` and
- * `inf.expanded`, and `fillWindow(part)`, which fixes the part to the window and
+ * "A part full screen"), spliced into `FRAME_BRIDGE_SCRIPT`: `miko.expand` and
+ * `miko.expanded`, and `fillWindow(part)`, which fixes the part to the window and
  * turns two fingers on a touch screen into the scroll and pinch a trackpad
  * sends.
  */
 import { FRAME_EXPAND_STATE_MAX } from "./bridge";
 
-export const FRAME_EXPAND_SCRIPT = `  var expandable = function () { return Array.prototype.slice.call(document.querySelectorAll("[data-inf-expand]")); };
-  // inf.expand: false when the host opens none or the state is too large.
+export const FRAME_EXPAND_SCRIPT = `  var expandable = function () { return Array.prototype.slice.call(document.querySelectorAll("[data-miko-expand]")); };
+  // miko.expand: false when the host opens none or the state is too large.
   var expandPart = function (element, value) {
     var index = expandable().indexOf(element);
     if (!caps.expand || index < 0) return false;
@@ -17,12 +17,12 @@ export const FRAME_EXPAND_SCRIPT = `  var expandable = function () { return Arra
     post({ type: "expand", index: index, state: json });
     return true;
   };
-  // inf.expanded: in the full-screen copy, the state the part opened with; null anywhere else.
+  // miko.expanded: in the full-screen copy, the state the part opened with; null anywhere else.
   var expandedState = function (element) {
-    var stamp = document.querySelector("[data-inf-expanded]");
+    var stamp = document.querySelector("[data-miko-expanded]");
     if (!stamp) return null;
     try {
-      var opened = JSON.parse(stamp.getAttribute("data-inf-expanded"));
+      var opened = JSON.parse(stamp.getAttribute("data-miko-expanded"));
       if (!opened || opened.index !== expandable().indexOf(element)) return null;
       fillWindow(element);
       return opened.state;
@@ -30,7 +30,7 @@ export const FRAME_EXPAND_SCRIPT = `  var expandable = function () { return Arra
       return null;
     }
   };
-  // A part's full-screen copy (stamped data-inf-expanded), once the part
+  // A part's full-screen copy (stamped data-miko-expanded), once the part
   // reads its state back: only that part shows, fixed to the window edge to
   // edge, and the rest of the body leaves the screen and the Tab order. On a
   // touch screen the part takes every finger; two fingers reach it as a

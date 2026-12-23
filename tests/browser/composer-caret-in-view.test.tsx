@@ -77,7 +77,7 @@ async function emptyAndFocus(): Promise<void> {
 test("the message box keeps its caret in view after Shift+Enter at both window sizes, and after its other own edits", async () => {
   // One window per page, as the captain keeps one.
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:converse", { ok: true });
+  bridge.answer("miko:converse", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => messageBox()?.disabled).toBe(false);

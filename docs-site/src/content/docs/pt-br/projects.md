@@ -27,7 +27,7 @@ source:
   "#next":
     "064e29330dd32907"
 title: Projetos
-description: Como adicionar um projeto ao Infinitary, reunir vários repositórios em um só, criar etiquetas para ele, focar a janela em um deles, escolher como as mudanças dele são mescladas e removê-lo.
+description: Como adicionar um projeto ao Miko Crew, reunir vários repositórios em um só, criar etiquetas para ele, focar a janela em um deles, escolher como as mudanças dele são mescladas e removê-lo.
 ---
 
 Um projeto é aquilo em que sua tripulação trabalha: um repositório, ou vários que andam juntos, como um app e o serviço dele.
@@ -49,7 +49,7 @@ Você pode adicionar um projeto de dois jeitos.
 A linha **Adicionar projeto** tem quatro botões:
 
 1. **Pasta neste computador** adiciona uma pasta que você já tem.
-   Se a pasta ainda não usa git, o Infinitary inicia o git nela com um primeiro commit vazio.
+   Se a pasta ainda não usa git, o Miko Crew inicia o git nela com um primeiro commit vazio.
 2. **Repositório do GitHub**, **Repositório do GitLab** ou **Repositório do Bitbucket** clona um projeto de onde ele fica.
    Escolha-o em **Seus repositórios do GitHub**, use **Buscar um repositório** para procurar ou cole o link dele.
    Com muitos repositórios, alguns podem não ter sido verificados, e a lista avisa; cole um link para adicionar um que esteja faltando.
@@ -62,7 +62,7 @@ Os projetos que você já adicionou nunca saem do lugar quando você a muda.
 
 **Chave das tarefas** é opcional.
 Digite até quatro letras ou números, e as tarefas do próximo projeto são numeradas com ela.
-Deixe em branco, e o Infinitary cria uma chave a partir do nome do projeto.
+Deixe em branco, e o Miko Crew cria uma chave a partir do nome do projeto.
 
 Para um projeto em outro host, peça ao seu imediato.
 
@@ -70,7 +70,7 @@ Se houver contas limitadas a projetos selecionados, **Adicionar projeto** as lis
 
 ## Seu login do GitHub, do GitLab ou do Bitbucket {#your-github-gitlab-or-bitbucket-sign-in}
 
-Para clonar um projeto e oferecer as mudanças dele, o Infinitary usa seu login do GitHub, do GitLab ou do Bitbucket.
+Para clonar um projeto e oferecer as mudanças dele, o Miko Crew usa seu login do GitHub, do GitLab ou do Bitbucket.
 
 Se você não tiver feito login quando pressionar **Repositório do GitHub**, **Repositório do GitLab** ou **Repositório do Bitbucket**, a linha mostra **Fazer login no GitHub**, **Fazer login no GitLab** ou **Fazer login no Bitbucket** em vez dos seus projetos.
 Esse botão abre **Ajustes → Integrações**, onde ficam seus logins; veja [Integrações](/pt-br/integrations/).
@@ -133,7 +133,7 @@ Para juntar dois projetos, mova os repositórios de um para o outro.
 
 Cada projeto tem a própria lista de etiquetas, como bug, recurso ou ideia.
 Uma etiqueta tem um nome e uma descrição que diz quais tarefas se encaixam nela.
-As etiquetas ajudam você a encontrar e agrupar tarefas, e o Infinitary não faz mais nada com elas.
+As etiquetas ajudam você a encontrar e agrupar tarefas, e o Miko Crew não faz mais nada com elas.
 
 A página de um projeto lista as etiquetas dele em **Etiquetas**, cada uma com o número de tarefas que a levam.
 
@@ -178,7 +178,7 @@ Feche o resumo e a luz volta.
 Toda chave de tarefa no cabeçalho de um cartão, no seu texto, no seu título e na sua conversa, na página de uma tarefa, no painel Atividade e nos Ajustes tem uma parte do projeto, como `WEB` em `WEB-12`: aponte para ela para ver as contagens e os repositórios desse projeto.
 
 Pressione o **×** ao lado da pílula (**Mostrar todos os projetos**), ou escolha **Todos os projetos** na fileira, para ver tudo de novo.
-O Infinitary lembra do seu foco quando você o reinicia.
+O Miko Crew lembra do seu foco quando você o reinicia.
 
 No seu iPhone ou iPad, toque em **Filtro** à direita da barra superior para focar o celular em um projeto.
 O celular guarda o próprio foco para cada computador, separado do foco no seu computador.
@@ -208,12 +208,12 @@ Um projeto que fica só neste computador oferece apenas **mesclagem local**.
 
 Quando uma mudança está pronta, o tripulante dela traz um cartão de mesclagem.
 O botão do cartão diz o que ele faz, como **Mesclar a solicitação de pull**, **Mesclar o branch** ou **Mesclar no próximo lote**.
-Se as verificações ainda estiverem em execução, o botão diz **Mesclar quando as verificações passarem**, e o Infinitary mescla assim que elas passarem.
+Se as verificações ainda estiverem em execução, o botão diz **Mesclar quando as verificações passarem**, e o Miko Crew mescla assim que elas passarem.
 
 Em um projeto com solicitações de pull em lote, o painel **Lotes** deixa você conduzir os lotes à mão, e seu imediato faz o mesmo quando você pede.
 **Começar agora** começa o lote em espera antes de acabar a espera entre lotes.
 **Pausar** segura os novos lotes, mesmo depois dessa espera e de um reinício, até você apertar **Retomar**.
-Esses botões funcionam do mesmo jeito na janela do Infinitary em outro computador que controla seu imediato.
+Esses botões funcionam do mesmo jeito na janela do Miko Crew em outro computador que controla seu imediato.
 **Parar** fecha o lote em verificação depois de perguntar: as mudanças dele voltam para o começo da fila, mantêm a aprovação e esperam pausadas até você começá-las.
 As verificações dele ainda em andamento onde o projeto fica são canceladas, exceto no Bitbucket Data Center, cujas verificações outro serviço executa.
 **Tentar de novo** aparece em destaque em um lote retido quando uma configuração bloqueia a mesclagem, nenhum reparo está trabalhando nele ou nada está movendo ele (o reparo parou, nenhuma verificação está rodando e nenhuma correção está a caminho), combinando o lote novamente e rodando todas as verificações outra vez.
@@ -249,7 +249,7 @@ A descrição de uma solicitação de pull traz a história da mudança sem linh
 No GitHub, uma mudança **Cuidadoso** termina a descrição com um registro de revisão, oculto na página, só quando as verificações do projeto leem um.
 
 **Informar a ajuda de IA** fica ligado em um projeto cujas mudanças passam por solicitações de pull.
-Quando um tripulante revisa a solicitação de pull de outra pessoa, o comentário que ele publica começa com uma linha dizendo que um tripulante do Infinitary o escreveu.
+Quando um tripulante revisa a solicitação de pull de outra pessoa, o comentário que ele publica começa com uma linha dizendo que um tripulante do Miko Crew o escreveu.
 Mude a linha e pressione **Salvar**, ou desligue a chave para deixá-la de fora.
 
 ## Ajustes a partir dos arquivos de um projeto {#settings-from-a-projects-files}
@@ -291,8 +291,8 @@ Se nenhuma conta puder rodar o projeto, o trabalho dele espera até que alguma p
 
 Remover tira o projeto da lista.
 A pasta dele e as tarefas terminadas ficam.
-Se você adicioná-lo de novo, o Infinitary usa a pasta que ele deixou na sua pasta de projetos em vez de clonar uma segunda cópia, e o projeto recomeça com os ajustes padrão.
-Se o projeto ainda tiver tarefas, o Infinitary diz quais são, e você as termina ou abandona antes.
+Se você adicioná-lo de novo, o Miko Crew usa a pasta que ele deixou na sua pasta de projetos em vez de clonar uma segunda cópia, e o projeto recomeça com os ajustes padrão.
+Se o projeto ainda tiver tarefas, o Miko Crew diz quais são, e você as termina ou abandona antes.
 
 Em um projeto com vários repositórios, **Remover** tira o repositório cuja aba está escolhida, e o projeto fica com os outros.
 

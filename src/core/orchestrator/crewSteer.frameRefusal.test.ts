@@ -59,7 +59,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
   // where no frame bounds a prompt, the message after puts it back and it arrives.
   it("keeps a message no frame of a work computer's link can carry set aside, and holding, until the task runs on this Mac", async () => {
     // Its words past a wake's excerpt spill to a file, as the app's own folder keeps them.
-    initOverflowDir(scratchDir("infinitary-crew-delivery-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-crew-delivery-overflow-"));
     const h = await running({ folders: () => undefined, takesResponses: () => true });
     h.tasks.placement.setDevice(h.taskId, MINI);
     seedDelivery(h.tasks, h.taskId, { mergeAuthorization: standingApproval() });
@@ -210,7 +210,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
   // The link refused it by less than the whole pending-requests block, heading and end included,
   // so once the requests beside it are cancelled the message after puts it back on the same computer.
   it("keeps a message its computer refused with the prompt's context set aside across a restart until it fits", async () => {
-    initOverflowDir(scratchDir("infinitary-crew-delivery-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-crew-delivery-overflow-"));
     const h = await running({ folders: () => undefined, takesResponses: () => true });
     h.tasks.placement.setDevice(h.taskId, MINI);
     seedDelivery(h.tasks, h.taskId, { mergeAuthorization: standingApproval() });
@@ -435,7 +435,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
   // later one's wake is queued while it would fit and read after the setting turned back, so it
   // names the condition, and the first mate's message then leaves it set aside.
   it("weighs a refused relay by the summary rule its prompt would carry now, to the byte", async () => {
-    initOverflowDir(scratchDir("infinitary-crew-delivery-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-crew-delivery-overflow-"));
     let point: SummaryPoint = "automatic";
     const h = await running({ folders: () => undefined }, fakeCrewmate(), {
       summaryPoint: () => point,
@@ -599,7 +599,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
   // the row as far past the frame; reconnecting in the older spelling, a byte shorter, the same
   // row, its context unshortened, goes in a frame exactly at the limit, and its read is declared.
   it("keeps a relay its link refused at a two-digit id set aside until its order fits as the link frames it now", async () => {
-    initOverflowDir(scratchDir("infinitary-crew-delivery-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-crew-delivery-overflow-"));
     const point: SummaryPoint = "automatic";
     const h = await running({ folders: () => undefined }, fakeCrewmate(), {
       summaryPoint: () => point,
@@ -746,7 +746,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
       expect(frames.slice(before).some((frame) => frame.text.includes("Edge message."))).toBe(true),
     );
     const back = frames.slice(before).find((frame) => frame.text.includes("Edge message."));
-    expect(back?.channel).toBe("inf:session:prompt");
+    expect(back?.channel).toBe("miko:session:prompt");
     expect(back?.bytes).toBe(CONNECTION_MAX_FRAME_BYTES);
     expect(tries("Edge message.")).toBe(INBOX_ATTEMPT_MAX + 1);
     const mark = guidanceMarkOf(h.inbox.get(edge.id)?.facts) ?? 0;
@@ -768,7 +768,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
   // mate's next message weighs it without the note: the one that fits to the byte then goes back,
   // whole and without the note, and the one a byte longer stays set aside.
   it("weighs a cut line as it goes back, without the replay note its cut added", async () => {
-    initOverflowDir(scratchDir("infinitary-crew-delivery-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-crew-delivery-overflow-"));
     let reachable = true;
     const h = await running({ folders: () => undefined, ready: () => reachable });
     h.tasks.placement.setDevice(h.taskId, MINI);
@@ -876,7 +876,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
   // a native steer, so it puts the relay back ahead of it, and the steer carries it within one
   // frame; its mark is declared only after the session reads that steer.
   it("puts a relay back as a native steer into a running turn when only a prompt's rule kept it out", async () => {
-    initOverflowDir(scratchDir("infinitary-crew-delivery-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-crew-delivery-overflow-"));
     const h = await running({ folders: () => undefined });
     h.tasks.placement.setDevice(h.taskId, MINI);
     seedDelivery(h.tasks, h.taskId, { mergeAuthorization: standingApproval() });
@@ -984,7 +984,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
       ),
     );
     const back = frames.slice(before).find((frame) => frame.text.includes("Steer message."));
-    expect(back?.channel).toBe("inf:session:steer");
+    expect(back?.channel).toBe("miko:session:steer");
     expect(back?.bytes).toBeLessThanOrEqual(CONNECTION_MAX_FRAME_BYTES);
     const mark = guidanceMarkOf(h.inbox.get(relayed.id)?.facts) ?? 0;
     expect(held()).toContain(`mark ${mark})`);
@@ -1008,7 +1008,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
   // back as a steer of the same weight, which the same computer takes, since the link refused the
   // prompt, never that steer; the waiting relay takes a new mark after it, retiring its old one.
   it("keeps a relay's prompt refusal apart from the steer that later carries it", async () => {
-    initOverflowDir(scratchDir("infinitary-crew-delivery-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-crew-delivery-overflow-"));
     const h = await running({ folders: () => undefined });
     h.tasks.placement.setDevice(h.taskId, MINI);
     seedDelivery(h.tasks, h.taskId, { mergeAuthorization: standingApproval() });
@@ -1098,7 +1098,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
     await relay("Over to you.");
     await vi.waitFor(() => expect(tries("Route message.")).toBe(INBOX_ATTEMPT_MAX + 1));
     const steered = frames.filter((frame) => frame.text.includes("Route message.")).at(-1);
-    expect(steered?.channel).toBe("inf:session:steer");
+    expect(steered?.channel).toBe("miko:session:steer");
     expect(steered?.bytes).toBeLessThanOrEqual(CONNECTION_MAX_FRAME_BYTES);
     const secondMark = guidanceMarkOf(h.inbox.get(routed.id)?.facts) ?? 0;
     expect(secondMark).toBeGreaterThan(firstMark);
@@ -1112,7 +1112,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
     await sweep();
     await vi.waitFor(() => expect(tries("Route message.")).toBe(INBOX_ATTEMPT_MAX + 2));
     const prompted = frames.filter((frame) => frame.text.includes("Route message.")).at(-1);
-    expect(prompted?.channel).toBe("inf:session:prompt");
+    expect(prompted?.channel).toBe("miko:session:prompt");
     expect(prompted?.bytes).toBeGreaterThan(CONNECTION_MAX_FRAME_BYTES);
     await tick();
     await sweep();
@@ -1161,7 +1161,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
       ),
     );
     const back = frames.slice(before).find((frame) => frame.text.includes("Route message."));
-    expect(back?.channel).toBe("inf:session:steer");
+    expect(back?.channel).toBe("miko:session:steer");
     expect(back?.bytes).toBe(steered?.bytes);
     const mark = guidanceMarkOf(h.inbox.get(routed.id)?.facts) ?? 0;
     // The waiting relay took a new mark after the one put back, in the same write that retired its
@@ -1227,7 +1227,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
   // leads the prompt and is no row beside it, so the sweep at the next launch, with no runtime,
   // sets it aside holding, and the first mate's next message leaves it set aside on that computer.
   it("keeps a relay's refusal when a renewed conversation's reason rode with it", async () => {
-    initOverflowDir(scratchDir("infinitary-crew-delivery-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-crew-delivery-overflow-"));
     const h = await running({ folders: () => undefined });
     h.tasks.placement.setDevice(h.taskId, MINI);
     seedDelivery(h.tasks, h.taskId, { mergeAuthorization: standingApproval() });

@@ -37,7 +37,7 @@ const topLine = (page: Page) => page.locator("[data-remote-control]");
 
 test("a Mac joined twice keeps one row, and a Mac on the list twice folds into the row that runs its work while its window stays", async () => {
   test.setTimeout(240_000);
-  const proData = scratchDir("infinitary-one-row-pro-");
+  const proData = scratchDir("miko-crew-one-row-pro-");
   const { repoDir } = seedRepo(proData);
   const db = openDatabase(proData);
   seedProject(db, {
@@ -111,7 +111,7 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
       // Its work kept a row of its own: a join with a fresh link into another
       // folder, which then becomes this Mac's work folder.
       await Promise.all(runs.splice(0).map((run) => run.stop()));
-      const elsewhere = join(scratchDir("infinitary-one-row-work-"), "work");
+      const elsewhere = join(scratchDir("miko-crew-one-row-work-"), "work");
       const joined = await joinHome({
         text: await invite(),
         dataDir: elsewhere,

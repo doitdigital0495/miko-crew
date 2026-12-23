@@ -65,7 +65,7 @@ describe("a page's saved start on a computer that runs work", () => {
     const home = new PlacedBrowsers({
       devices: {
         ask: async (_device, channel, args) => {
-          if (channel === "inf:task-browser:turn") turnHeard += 1;
+          if (channel === "miko:task-browser:turn") turnHeard += 1;
           return computer?.answer(channel, args);
         },
         onWorkDevice: (listener) => {
@@ -102,14 +102,14 @@ describe("a page's saved start on a computer that runs work", () => {
       heldTasks: () => ["t1"],
       // What reaches the home: each fact as it changes, and each event once.
       tell: async (channel, args) => {
-        if (channel !== "inf:work:browser") return;
+        if (channel !== "miko:work:browser") return;
         const [{ task, fact, unstarted }] = args as [
           { task: string; fact: TaskBrowserFact | null; unstarted?: true },
         ];
         home.heardFact("work", task, fact, unstarted);
       },
       ask: async (channel, args) => {
-        if (channel !== "inf:work:browser-event") return;
+        if (channel !== "miko:work:browser-event") return;
         const [{ task, event }] = args as [
           { task: string; event: Parameters<PlacedBrowsers["heardEvent"]>[2] },
         ];
@@ -140,7 +140,7 @@ describe("a page's saved start on a computer that runs work", () => {
       url,
       start: { command: buildCommand(port), withinSeconds: 15, cwd: project },
     });
-    expect(open.next?.[0]).toContain(`Infinitary ran your --start command in ${project}`);
+    expect(open.next?.[0]).toContain(`Miko Crew ran your --start command in ${project}`);
     expect(await answers()).toBe("answered");
     expect(home.fact("t1")).toMatchObject({ state: "open", url });
     await expect.poll(() => home.unstarted("t1"), { timeout: 5_000 }).toBe(false);
@@ -180,7 +180,7 @@ describe("a page's saved start on a computer that runs work", () => {
     const started = async () => {
       expect(await home.reopen("t1")).toEqual({ ok: true });
       await expect.poll(answers, { timeout: 5_000 }).toBe("answered");
-      await computer?.answer("inf:task-browser:turn", [{ task: "t1", running: true }]);
+      await computer?.answer("miko:task-browser:turn", [{ task: "t1", running: true }]);
       expect(await home.stopByCaptain("t1")).toEqual({ ok: true });
       expect(await answers()).toBe("answered");
     };

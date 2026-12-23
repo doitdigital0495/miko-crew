@@ -8,7 +8,7 @@ import type { HomeRead } from "../browserFreshHome";
 const IDS = ["wide-reading", "wide-preview"];
 
 export const asked: HomeRead[] = IDS.map((id) => [
-  "inf:cards:thread",
+  "miko:cards:thread",
   [resolveFirstmateCardId(id)],
 ]);
 

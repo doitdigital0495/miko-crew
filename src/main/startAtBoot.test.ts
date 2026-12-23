@@ -97,7 +97,7 @@ function context(
     unitsDir: join(root, "config", "systemd", "user"),
     daemonsDir: join(root, "Library", "LaunchDaemons"),
     label: LABEL,
-    launcher: { executable: "/opt/Infinitary/infinitary", args: [] },
+    launcher: { executable: "/opt/MikoCrew/infinitary", args: [] },
     dataDir: join(root, "data"),
     env: {},
     cwd: root,
@@ -169,7 +169,7 @@ describe("starting at boot on Linux", () => {
       BOOT_WORDS.log(SERVICE),
     ]);
     const text = readFileSync(unit, "utf8");
-    expect(text).toContain('ExecStart="/opt/Infinitary/infinitary" "--ozone-platform=x11" "run"\n');
+    expect(text).toContain('ExecStart="/opt/MikoCrew/infinitary" "--ozone-platform=x11" "run"\n');
     // An update's 75 starts the new version; a file to fix (78) and a refused
     // data folder (65, #775) are not retried.
     expect(text).toContain("Restart=on-failure\n");
@@ -201,7 +201,7 @@ describe("starting at boot on Linux", () => {
     expect(calls).not.toContain("loginctl enable-linger --no-ask-password fm");
   });
 
-  it("leaves an Infinitary open here alone, and restarts its own run with a new file", async () => {
+  it("leaves a Miko Crew open here alone, and restarts its own run with a new file", async () => {
     const open = context("on", { mainPid: 4242 });
     mkdirSync(open.context.dataDir, { recursive: true });
     symlinkSync("host-777", join(open.context.dataDir, "SingletonLock"));
@@ -222,14 +222,14 @@ describe("starting at boot on Linux", () => {
     writeFileSync(join(root, "settings.json"), '{ "path": ["/usr/bin", "/bin"] }');
     await runStartAtBoot({ off: false, settings: "settings.json" }, c);
     expect(readFileSync(unit, "utf8")).toContain(
-      `ExecStart="/opt/Infinitary/infinitary" "--ozone-platform=x11" "run" "--settings" "${join(root, "settings.json")}"\n`,
+      `ExecStart="/opt/MikoCrew/infinitary" "--ozone-platform=x11" "run" "--settings" "${join(root, "settings.json")}"\n`,
     );
 
     const fresh = context("on");
     writeFileSync(join(fresh.root, "bad.json"), '{ "paths": [] }');
     const refused = await runStartAtBoot({ off: false, settings: "bad.json" }, fresh.context);
     expect(refused.code).toBe(RUN_SETTINGS_EXIT);
-    expect(lines(refused.error)[0]).toMatch(/^Infinitary could not use the settings file /);
+    expect(lines(refused.error)[0]).toMatch(/^Miko Crew could not use the settings file /);
     expect(existsSync(fresh.unit)).toBe(false);
   });
 
@@ -473,7 +473,7 @@ describe("starting at boot on a Mac", () => {
     expect(words).not.toContain(BOOT_WORDS.startedNow);
   });
 
-  it("leaves an Infinitary open here alone, and starts its own run again with the new file", async () => {
+  it("leaves a Miko Crew open here alone, and starts its own run again with the new file", async () => {
     const open = mac();
     mkdirSync(open.context.dataDir, { recursive: true });
     symlinkSync("host-777", join(open.context.dataDir, "SingletonLock"));
@@ -556,7 +556,7 @@ describe("starting at boot on a Mac", () => {
     writeFileSync(join(fresh.root, "bad.json"), '{ "paths": [] }');
     const refused = await runStartAtBoot({ off: false, settings: "bad.json" }, fresh.context);
     expect(refused.code).toBe(RUN_SETTINGS_EXIT);
-    expect(lines(refused.error)[0]).toMatch(/^Infinitary could not use the settings file /);
+    expect(lines(refused.error)[0]).toMatch(/^Miko Crew could not use the settings file /);
     expect(existsSync(fresh.agent)).toBe(false);
     expect(fresh.launchd).toEqual([]);
   });
@@ -704,7 +704,7 @@ describe("starting at sign-in on Windows", () => {
     expect(readRunTask(file)).toEqual({ atLogin: true, settings: join(root, "my settings.json") });
   });
 
-  it("leaves an Infinitary open on the same data folder alone", async () => {
+  it("leaves a Miko Crew open on the same data folder alone", async () => {
     const { calls, context: c, file } = windows();
     mkdirSync(c.dataDir, { recursive: true });
     // Chromium holds the lock file for writing; a file this test may not write stands in for it.
@@ -725,7 +725,7 @@ describe("starting at sign-in on Windows", () => {
     const { context: c, file } = windows({ creates: false });
     const result = await runStartAtBoot({ off: false }, c);
     expect(result.code).toBe(1);
-    expect(lines(result.error)[0]).toMatch(/^Infinitary could not set up its start at boot: /);
+    expect(lines(result.error)[0]).toMatch(/^Miko Crew could not set up its start at boot: /);
     expect(existsSync(file)).toBe(false);
   });
 
@@ -747,7 +747,7 @@ describe("starting at sign-in on Windows", () => {
     const off = await runStartAtBoot({ off: true }, c);
     expect(off.code).toBe(1);
     expect(lines(off.error)).toEqual([
-      "Task Scheduler did not take Infinitary's task away, so it is still registered: ERROR: Access is denied.",
+      "Task Scheduler did not take Miko Crew's task away, so it is still registered: ERROR: Access is denied.",
     ]);
     expect(existsSync(file)).toBe(true);
   });
@@ -764,9 +764,9 @@ describe("starting at sign-in on Windows", () => {
 describe("the words of the command", () => {
   it("reads start-at-boot and its words, and refuses any other", () => {
     expect(
-      startAtBootCommand(["/opt/Infinitary/infinitary", "start-at-boot", "--off"], false),
+      startAtBootCommand(["/opt/MikoCrew/infinitary", "start-at-boot", "--off"], false),
     ).toEqual(["--off"]);
-    expect(startAtBootCommand(["/opt/Infinitary/infinitary", "run"], false)).toBeNull();
+    expect(startAtBootCommand(["/opt/MikoCrew/infinitary", "run"], false)).toBeNull();
     expect(bootAsked([])).toEqual({ off: false });
     expect(bootAsked(["--off"])).toEqual({ off: true });
     expect(bootAsked(["--settings", "s.json"])).toEqual({ off: false, settings: "s.json" });

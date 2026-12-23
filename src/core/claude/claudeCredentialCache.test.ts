@@ -14,7 +14,7 @@ beforeEach(() => {
 });
 
 it("the 60s account health check leaves the remembered sign-in alone, so the next quota tick reads no Keychain VALUE", async () => {
-  const home = scratchDir("infinitary-scratch-home-");
+  const home = scratchDir("miko-crew-scratch-home-");
   const dir = join(home, ".claude");
   mkdirSync(dir);
   writeFileSync(
@@ -65,7 +65,7 @@ it("the 60s account health check leaves the remembered sign-in alone, so the nex
 });
 
 it("a read through Apple's tool that ran out of time is retried on the next tick, never held", async () => {
-  const home = scratchDir("infinitary-scratch-home-");
+  const home = scratchDir("miko-crew-scratch-home-");
   const dir = join(home, ".claude");
   mkdirSync(dir);
   const env = { HOME: home, USER: "someone" };

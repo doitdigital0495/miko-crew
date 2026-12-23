@@ -239,11 +239,11 @@ export const freezeIncidentSchema = z.union([
 export type FreezeIncident = z.infer<typeof freezeIncidentSchema>;
 
 /**
- * The captain's project that is Infinitary's own source, by where it lives,
+ * The captain's project that is Miko Crew's own source, by where it lives,
  * or undefined: the first mate offers a fix task only when there is one
  * (the captain's answer on INF-2061).
  */
-export function infinitaryProject<T extends { id: string; name: string; origin: string | null }>(
+export function mikoCrewProject<T extends { id: string; name: string; origin: string | null }>(
   projects: readonly T[],
   repository = releaseConfig.repository,
 ): T | undefined {

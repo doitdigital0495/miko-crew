@@ -45,7 +45,7 @@ Each computer lists what its finished tasks left (`LeftBehindHere.list`): the ke
 A task counts as finished there only once its close has finished its own cleanup (`LeftoverPrograms.sweeping` here, `LeftBehindHere.sweep` around the close order on a computer that runs work), so nothing the close is about to end is listed.
 Only the stops command's own `left`, read by a cleanup look on that computer, carries each kept stop's command; the order and the notices never do.
 A program the process table cannot be read for is left out, never guessed alive.
-A computer that runs work answers the list through `inf:computer:left-behind`; the home keeps only the tasks it records as finished and names each by its key (`src/core/placed/leftBehindNotices.ts`).
+A computer that runs work answers the list through `miko:computer:left-behind`; the home keeps only the tasks it records as finished and names each by its key (`src/core/placed/leftBehindNotices.ts`).
 The pressure notice and the line-blocked notice carry that list (`docs/heavy-runs.md`, "Capacity and pressure").
 A close that kept a file marks its report on the timeline (`leftoversKeptInFile`); once a list read for a notice shows that task keeps nothing there any more, the home marks the report resolved, so later notices and their Activity line stop naming it (`resolveClearedLeftovers`, `src/core/placed/pressureLeftovers.ts`).
 A report from a close that kept no file stays as it was.
@@ -95,10 +95,10 @@ A job's id is its kept folder's own name, `<task>-<id>`, and for a job on a comp
 Check runs the job's check where it runs and notes on its record whether it exited 0 (running), exited otherwise (not running), ran past the stops' minute, or could not reach that computer.
 Remove asks once, as its button turns into Remove for good, then runs the job's remove there through the catalog's `kept-job-remove`, which the first mate can also run when the captain asks.
 A remove that ran cleanly takes the kept folder and drops the job from `kept/jobs.json`; one that failed, did not finish, or could not reach the computer keeps the job listed with how it went.
-Here the command runs as a close runs a stop, in the kept folder; on a computer that runs work the home sends `inf:computer:kept-job` (`kept-job-orders.md`) with the command it keeps, and that computer runs it only in a folder directly inside its own kept folder.
+Here the command runs as a close runs a stop, in the kept folder; on a computer that runs work the home sends `miko:computer:kept-job` (`kept-job-orders.md`) with the command it keeps, and that computer runs it only in a folder directly inside its own kept folder.
 On either computer a kept folder that is gone is made again before the command runs, so it never runs among other jobs' folders.
 A computer out of reach, or one without that change, runs nothing, and the job stays.
-Beside a remove that did not finish, Forget takes the job off the list without running anything (`inf:automation:kept-forget`, through `KeptJobs.forget`); its words say the job may still run on that computer, whose kept folder stays.
+Beside a remove that did not finish, Forget takes the job off the list without running anything (`miko:automation:kept-forget`, through `KeptJobs.forget`); its words say the job may still run on that computer, whose kept folder stays.
 Forget stays the captain's click: asked to forget one, the first mate's `kept-job-forget` offers a card whose Open Automation opens Settings → Automation on that job (`item` `kept:<id>`), and it is refused for a job whose remove did not fail.
 
 ## A task carried on by another
@@ -114,7 +114,7 @@ Stops kept in a task's folder here run at its close here whatever computer it ra
 ## On a computer that runs work
 
 A computer that runs work gives its crewmates the command (the placed spec's `stops`) and keeps their stops in each task's folder there.
-Its close order, `inf:session:close`, runs the same sweep there once the conversation, its shell commands and its task channel have closed, and before the home retires the working copy or removes the temporary folder, which both follow that order.
+Its close order, `miko:session:close`, runs the same sweep there once the conversation, its shell commands and its task channel have closed, and before the home retires the working copy or removes the temporary folder, which both follow that order.
 The home names the task that carries the work on when it runs on that same computer (`carriedTo`), when the task started (`startedAt`), and `keeps: "keep"` for a merged or answered close (`kept-jobs.md`), and the order's answer carries the report (`leftovers`), which the home writes on the task's timeline once (`PlacedCloses.closeThere`).
 An order that says nothing on keeps, as from a home without the change or for a task that moved off that computer, removes them.
 The report's kept jobs are recorded at the home under that computer, once per kept folder.
@@ -126,7 +126,7 @@ A computer without the change gets neither, and its tasks keep today's close.
 
 ## A page's saved start
 
-A program the host started from a page's saved start (`docs/task-browser.md`, "Starting a page again") is the host's own, not the crewmate's: it needs no registered stop, and the host stops it when the task's browser stops (at the end of a crewmate's turn, if the browser stopped during one), at the task's close before the sweep, and when Infinitary quits.
+A program the host started from a page's saved start (`docs/task-browser.md`, "Starting a page again") is the host's own, not the crewmate's: it needs no registered stop, and the host stops it when the task's browser stops (at the end of a crewmate's turn, if the browser stopped during one), at the task's close before the sweep, and when Miko Crew quits.
 
 ## What it leaves alone
 

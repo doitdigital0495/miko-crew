@@ -14,7 +14,7 @@ source:
     "efd7220e4a5e77e2"
   "#automations-from-a-projects-files":
     "6d32cdeb12e0cfbb"
-  "#when-infinitary-is-closed":
+  "#when-miko-crew-is-closed":
     "75c517d6a88b9a2d"
   "#history":
     "2bf386bd4c89b88d"
@@ -74,7 +74,7 @@ Không có gì được gửi đi.
 - **Một lần** chạy vào một ngày giờ duy nhất.
 - **Khi có sự kiện xảy ra** chạy mỗi khi có điều gì mới xảy ra, chẳng hạn **Một tác vụ đóng lại**, **Công việc đạt tới một tag**, hoặc một sự kiện từ thứ bạn đã kết nối trong Cài đặt.
 
-**Công việc đạt tới một tag** xảy ra khi một trong các tag của dự án chứa toàn bộ công việc đã gộp của các tác vụ bạn nêu tên, và nó cho biết đó là tag nào. Bạn có thể đưa ra một mẫu tên tag, chẳng hạn `^v[0-9]`, để chỉ những tag có tên khớp mới được tính. Infinitary kiểm tra mỗi 5 phút, và một tag được tạo khi ứng dụng đang đóng sẽ được tính ở lần kiểm tra tiếp theo.
+**Công việc đạt tới một tag** xảy ra khi một trong các tag của dự án chứa toàn bộ công việc đã gộp của các tác vụ bạn nêu tên, và nó cho biết đó là tag nào. Bạn có thể đưa ra một mẫu tên tag, chẳng hạn `^v[0-9]`, để chỉ những tag có tên khớp mới được tính. Miko Crew kiểm tra mỗi 5 phút, và một tag được tạo khi ứng dụng đang đóng sẽ được tính ở lần kiểm tra tiếp theo.
 
 Một tự động hóa hằng ngày hoặc hằng tuần giữ **Múi giờ** bạn chọn, để nó chạy cùng một giờ dù máy tính của bạn ở đâu.
 
@@ -115,19 +115,19 @@ Một tự động hóa lặp lại do thuyền phó tự tạo sẽ chờ dư�
 
 Một dự án có thể giữ các tự động hóa bên cạnh mã của nó, trong thư mục `.infinitary` ở cấp trên cùng của kho lưu trữ.
 Mỗi tự động hóa là hai tệp trong `.infinitary/rules`: một tệp `.json` chứa tên và thời điểm chạy, và một tệp `.md` chứa yêu cầu của nó.
-Infinitary đọc chúng từ nhánh mặc định của dự án và liệt kê chúng trong **Cài đặt → Tự động hóa**, kèm tệp và phiên bản chúng đến từ đó.
+Miko Crew đọc chúng từ nhánh mặc định của dự án và liệt kê chúng trong **Cài đặt → Tự động hóa**, kèm tệp và phiên bản chúng đến từ đó.
 
 - Một tự động hóa mới từ các tệp của dự án bắt đầu dưới dạng bản nháp và chỉ chạy khi bạn bật nó.
 - Để thay đổi tên, thời điểm hoặc yêu cầu của nó, hãy thay đổi các tệp của nó trên nhánh mặc định.
   **Thiết lập** hiện chúng nhưng không chỉnh sửa chúng.
 - Một thay đổi do chính bạn gộp có hiệu lực ngay.
   Mọi thay đổi khác đều phải chờ: tự động hóa hiện **Trước**, **Sau** và **Áp dụng**, và tiếp tục chạy những gì bạn đã duyệt cho đến khi bạn chọn **Áp dụng**.
-- Một tệp Infinitary không dùng được sẽ được nêu tên trên trang của dự án trong **Cài đặt → Dự án**, và tự động hóa mà tệp đó khai báo giữ phiên bản đã áp dụng gần nhất.
+- Một tệp Miko Crew không dùng được sẽ được nêu tên trên trang của dự án trong **Cài đặt → Dự án**, và tự động hóa mà tệp đó khai báo giữ phiên bản đã áp dụng gần nhất.
 
-## Khi Infinitary đang đóng {#when-infinitary-is-closed}
+## Khi Miko Crew đang đóng {#when-miko-crew-is-closed}
 
-Tự động hóa chỉ chạy khi Infinitary đang mở và máy tính đang thức.
-Nếu một thời điểm trôi qua khi ứng dụng đang đóng, tự động hóa sẽ chạy một lần khi Infinitary mở lại, và yêu cầu cho biết nó đã lỡ bao nhiêu lần.
+Tự động hóa chỉ chạy khi Miko Crew đang mở và máy tính đang thức.
+Nếu một thời điểm trôi qua khi ứng dụng đang đóng, tự động hóa sẽ chạy một lần khi Miko Crew mở lại, và yêu cầu cho biết nó đã lỡ bao nhiêu lần.
 
 ## Lịch sử {#history}
 

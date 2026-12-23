@@ -21,7 +21,7 @@ import { pressKey } from "./windowKeys";
  */
 // biome-ignore lint/correctness/noEmptyPattern: Playwright needs the fixture slot for testInfo; Electron owns the window.
 test("plain history and deeper exact sources", async ({}, testInfo) => {
-  const userDataDir = scratchDir("infinitary-plain-history-");
+  const userDataDir = scratchDir("miko-crew-plain-history-");
   const db = openDatabase(userDataDir);
   const at = Date.now() - 60_000;
   const now = () => at;

@@ -27,7 +27,7 @@ type Input = {
 };
 
 /** The card's thread, read when it shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [resolveFirstmateCardId(STABLE_ID)]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [resolveFirstmateCardId(STABLE_ID)]]];
 
 /**
  * The card's history, written through the real producer, storage and

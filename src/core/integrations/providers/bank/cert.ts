@@ -96,10 +96,10 @@ export function generateEnableBankingKeyAndCert(now: () => number = Date.now): {
 
   // sha256WithRSAEncryption (1.2.840.113549.1.1.11) + NULL
   const sigAlg = derSequence([derOid("1.2.840.113549.1.1.11"), Buffer.from([0x05, 0x00])]);
-  // CN=Infinitary Enable Banking (2.5.4.3)
+  // CN=Miko Crew Enable Banking (2.5.4.3)
   const name = derSequence([
     // i18n-exempt: X.509 certificate subject CN
-    derSet([derSequence([derOid("2.5.4.3"), derUtf8("Infinitary Enable Banking")])]),
+    derSet([derSequence([derOid("2.5.4.3"), derUtf8("Miko Crew Enable Banking")])]),
   ]);
 
   const startMs = now() - 5 * 60 * 1000;

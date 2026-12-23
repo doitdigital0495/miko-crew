@@ -8,11 +8,11 @@ source:
     "f3732e6db15a8581"
   "#next":
     "f5989e32022b6bee"
-title: Infinitary란
-description: Infinitary는 나만의 AI 스튜디오예요. 일등항해사 한 명과 AI 선원들이 내 컴퓨터에서 일하는 데스크톱 앱이에요.
+title: Miko Crew란
+description: Miko Crew는 나만의 AI 스튜디오예요. 일등항해사 한 명과 AI 선원들이 내 컴퓨터에서 일하는 데스크톱 앱이에요.
 ---
 
-Infinitary는 나만의 AI 스튜디오예요.
+Miko Crew는 나만의 AI 스튜디오예요.
 macOS, Linux, Windows용 데스크톱 앱이에요.
 일등항해사 한 명과 이야기하면, AI 선원들이 일을 해요.
 
@@ -29,20 +29,20 @@ macOS, Linux, Windows용 데스크톱 앱이에요.
 
 ## 나만의 것 {#your-own}
 
-Infinitary는 이미 가지고 있는 AI 구독으로 내 컴퓨터에서 실행돼요.
+Miko Crew는 이미 가지고 있는 AI 구독으로 내 컴퓨터에서 실행돼요.
 
 - **내 컴퓨터.**
   일등항해사, 선원들, 프로젝트가 모두 내 컴퓨터에 있어요.
   일은 내 프로젝트의 작업 사본에서 이루어져요.
 - **내 구독.**
-  Infinitary는 이미 가지고 있는 구독으로 일해요.
+  Miko Crew는 이미 가지고 있는 구독으로 일해요.
   크레딧도 사용량 과금도 없어요. 제공자의 청구서가 곧 모델 요금이에요.
 - **내 기록.**
   모든 작업은 기록을 남겨요. 무엇을 요청했는지, 무엇이 바뀌었는지, 근거, 그리고 무엇을 결정했는지가 남아요.
 
 ## 다음 {#next}
 
-- [Infinitary 설치](/ko/install/)
+- [Miko Crew 설치](/ko/install/)
 - [처음 실행하기](/ko/first-launch/)
 - [첫 작업](/ko/your-first-task/)
 - [요청할 수 있는 일](/ko/what-you-can-ask-for/)

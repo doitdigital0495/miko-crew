@@ -152,17 +152,17 @@ async function launchBatchedHome(): Promise<{
   home: LaunchedApp;
   github: Awaited<ReturnType<typeof startGitHubStub>>;
 }> {
-  const userDataDir = scratchDir("infinitary-paired-panel-home-");
+  const userDataDir = scratchDir("miko-crew-paired-panel-home-");
   const { repoDir, branchHead } = seedRepo(userDataDir);
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" });
   const title = "fix(parser): read dates with a time zone";
-  git("checkout", "--quiet", "-b", "inf/parser", "main");
+  git("checkout", "--quiet", "-b", "miko/parser", "main");
   writeFileSync(join(repoDir, "parser.txt"), `${title}\n`);
   git("add", "parser.txt");
   git("commit", "--quiet", "-m", title);
   git("checkout", "--quiet", "main");
-  const head = branchHead("inf/parser");
+  const head = branchHead("miko/parser");
   const github = await startGitHubStub();
   github.headOf((branch) => branchHead(branch));
   seedGitHubSignIn(userDataDir);
@@ -187,7 +187,7 @@ async function launchBatchedHome(): Promise<{
     title,
     repoId: REPO,
     repoDir,
-    branch: "inf/parser",
+    branch: "miko/parser",
     status: "idle",
     startPolicy: "on-request",
   });
@@ -204,7 +204,7 @@ async function launchBatchedHome(): Promise<{
         host: "github.com",
         owner: "o",
         name: "meterlab",
-        branch: "inf/parser",
+        branch: "miko/parser",
         delivery: "direct-pr",
         method: "squash",
       },
@@ -218,7 +218,7 @@ async function launchBatchedHome(): Promise<{
     line: [
       {
         taskId: "t-parser",
-        branch: "inf/parser",
+        branch: "miko/parser",
         head,
         title,
         body: "",

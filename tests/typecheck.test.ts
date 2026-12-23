@@ -21,7 +21,7 @@ describe("the required tsrs check", () => {
   });
 
   it("checks a referenced real module through fresh, broken, repaired and changed-import builds", () => {
-    const cwd = scratchDir("infinitary-typecheck-");
+    const cwd = scratchDir("miko-crew-typecheck-");
     const source = join(cwd, "runbookWords.ts");
     const original = readFileSync(join(root, "src/core/runbooks/words.ts"), "utf8");
     copyFileSync(join(root, "src/core/runbooks/words.ts"), source);
@@ -104,7 +104,7 @@ describe("the required tsrs check", () => {
   it.skipIf(checkerPackage() !== "tsrs")(
     "does not retry a failed native launch through portable tsrs",
     () => {
-      const cwd = scratchDir("infinitary-typecheck-missing-");
+      const cwd = scratchDir("miko-crew-typecheck-missing-");
       writeFileSync(join(cwd, "tsconfig.json"), JSON.stringify({ files: ["generalWords.ts"] }));
       copyFileSync(
         join(root, "src/renderer/src/settings/generalWords.ts"),
@@ -123,7 +123,7 @@ describe("the required tsrs check", () => {
   it.skipIf(checkerPackage() !== "tsrs")(
     "propagates a native failure exit and termination signal",
     () => {
-      const cwd = scratchDir("infinitary-typecheck-failure-");
+      const cwd = scratchDir("miko-crew-typecheck-failure-");
       const binary = join(cwd, "native-checker");
       const run = () =>
         spawnSync(process.execPath, [script], {

@@ -55,7 +55,7 @@ export const accountViewSchema = z.object({
   budget: accountBudgetSchema.optional(),
   /**
    * Use saved resets on their own (docs/quota.md "Saved resets on their
-   * own"): with work waiting on its spent Codex allowance, Infinitary may
+   * own"): with work waiting on its spent Codex allowance, Miko Crew may
    * use one of its saved resets without a click. Absent is off.
    */
   useSavedResets: z.boolean().optional(),
@@ -83,14 +83,14 @@ export const accountViewSchema = z.object({
   organization: z.string().optional(),
   /**
    * Which login a Claude subscription on this computer uses: its own Claude
-   * Code folder, signed in for Infinitary only, or the Terminal's login an
+   * Code folder, signed in for Miko Crew only, or the Terminal's login an
    * account connected before each kept its own folder still uses
    * (docs/claude-client.md). Absent for other accounts.
    */
   claudeLogin: z.enum(["own-folder", "terminal"]).optional(),
   /**
    * Which login an Antigravity account on this computer uses: its own folder
-   * in the vault, signed in for Infinitary only, or the Terminal's Keychain
+   * in the vault, signed in for Miko Crew only, or the Terminal's Keychain
    * sign-in an account connected before each kept its own folder still uses
    * (docs/antigravity-client.md). Absent for other accounts.
    */

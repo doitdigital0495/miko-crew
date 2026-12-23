@@ -556,7 +556,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       // INF-878, approved B: consent stays open; the record starts closed with separate items.
       const gapBody = parseDocument(cards().find((card) => card.id === cardId)!.body);
       const panel = DomUtils.findOne(
-        (node) => node.attribs["data-inf-call"] === "gap",
+        (node) => node.attribs["data-miko-call"] === "gap",
         gapBody.children,
       )!;
       const details = DomUtils.getElementsByTagName("details", panel)[0]!;
@@ -948,7 +948,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       // holds its main button until one is ticked.
       expect(rows.every((row) => "required" in row.attribs)).toBe(true);
       expect(
-        DomUtils.findOne((node) => "data-inf-check-all" in node.attribs, body.children),
+        DomUtils.findOne((node) => "data-miko-check-all" in node.attribs, body.children),
       ).toBeTruthy();
       // INF-8755: the frame bridge runs Check all, so the checklist carries
       // no script or canvas of its own and stays a plain card of questions.

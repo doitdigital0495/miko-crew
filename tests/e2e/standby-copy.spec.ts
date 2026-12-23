@@ -55,7 +55,7 @@ type Computer = { name: string; dataDir: string; deviceId: string; run: HelperRu
 
 /** A computer that runs work for the home, joined as another Mac and running. */
 async function computer(home: LaunchedApp, name: string): Promise<Computer> {
-  const dataDir = join(scratchDir("infinitary-standby-computer-"), "work");
+  const dataDir = join(scratchDir("miko-crew-standby-computer-"), "work");
   const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
@@ -106,7 +106,7 @@ function homeDigest(userData: string): Record<string, string> | null {
 
 test("two computers keep a live copy: one follows, one stops and catches up, all three records compare equal, and a killed home leaves copies that open", async () => {
   test.setTimeout(300_000);
-  const proDir = scratchDir("infinitary-standby-pro-");
+  const proDir = scratchDir("miko-crew-standby-pro-");
   // One address for the home across its restart, so both computers find it again.
   const env = { ...MACBOOK, INFINITARY_CONNECTION_LOOPBACK_PORT: String(await claimedPort()) };
   const pro = await launchApp({ userDataDir: proDir, env });

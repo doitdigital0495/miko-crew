@@ -28,7 +28,7 @@ import {
 let tls: CollectorTls;
 let nodeDefault: string[];
 beforeAll(() => {
-  tls = collectorTlsFixture(scratchDir("infinitary-trusted-roots-"));
+  tls = collectorTlsFixture(scratchDir("miko-crew-trusted-roots-"));
   nodeDefault = getCACertificates("default");
 });
 afterAll(() => {

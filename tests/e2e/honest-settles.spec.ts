@@ -95,7 +95,7 @@ async function feedTexts(page: Page): Promise<string[]> {
 }
 
 test("discarding a task that never opened a pull request asks GitHub nothing and says only that it is gone", async () => {
-  const userDataDir = scratchDir("infinitary-quiet-discard-");
+  const userDataDir = scratchDir("miko-crew-quiet-discard-");
   const taskId = "neveropened";
   const repo = seedRepo(userDataDir, taskId, { commit: false });
   const github = await startGitHubStub();
@@ -160,7 +160,7 @@ test("discarding a task that never opened a pull request asks GitHub nothing and
 });
 
 test("a put-in the project's host refuses reads plainly in the feed, and the raw words stay on the record", async () => {
-  const userDataDir = scratchDir("infinitary-plain-settle-");
+  const userDataDir = scratchDir("miko-crew-plain-settle-");
   const taskId = "refusedmerge";
   const repo = seedRepo(userDataDir, taskId, { commit: true });
   const github = await startGitHubStub();

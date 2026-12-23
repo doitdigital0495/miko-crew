@@ -23,7 +23,7 @@ const databases: ReturnType<typeof openInMemoryDatabase>[] = [];
 function fixture(renewing = true) {
   let renew = renewing;
   const clock = { now: Date.parse("2026-12-03T16:47:00-08:00") };
-  const dir = scratchDir("infinitary-session-renewal-");
+  const dir = scratchDir("miko-crew-session-renewal-");
   const file = join(dir, ".credentials.json");
   let written = 100;
   const save = (accessToken: string) => {

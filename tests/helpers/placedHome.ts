@@ -691,7 +691,7 @@ export function startPlacedHome(options: {
       supervisor.updates.letGoReturned(deviceId, saveThereFor(devices, deviceId)),
   });
   const dispatch = (async (channel, rawArgs, actor) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "miko:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -703,10 +703,10 @@ export function startPlacedHome(options: {
       throw new Error(`Rejected ${channel}`);
     const [request] = parseInvokeRequest(channel, rawArgs);
     // What a computer says of its own sign-ins is not about a task it holds.
-    if (channel === "inf:work:sign-in")
-      return signIns.step(actor.deviceId, request as InvokeRequest<"inf:work:sign-in">[0]);
-    if (channel === "inf:work:sign-ins")
-      return signIns.changed(actor.deviceId, request as InvokeRequest<"inf:work:sign-ins">[0]);
+    if (channel === "miko:work:sign-in")
+      return signIns.step(actor.deviceId, request as InvokeRequest<"miko:work:sign-in">[0]);
+    if (channel === "miko:work:sign-ins")
+      return signIns.changed(actor.deviceId, request as InvokeRequest<"miko:work:sign-ins">[0]);
     return placed.answer(actor.deviceId, channel, request as InvokeRequest<typeof channel>[0]);
   }) as CoreDispatch;
   let connection: HomeConnection | undefined;

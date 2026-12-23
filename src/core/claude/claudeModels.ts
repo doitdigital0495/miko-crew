@@ -1,7 +1,7 @@
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 
 /**
- * Infinitary's shipped Claude catalog: what a Claude account serves until the
+ * Miko Crew's shipped Claude catalog: what a Claude account serves until the
  * installed client's own catalog has been read, and again whenever that
  * read fails (docs/model-lists.md). Claude's client resolves aliases to the
  * current build, so the list names families rather than dated snapshots.

@@ -120,7 +120,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
   // on a shared runner; the passes, turns, starts and the merge take about
   // two more.
   test.setTimeout(420_000);
-  const userDataDir = scratchDir("infinitary-freeze-journey-");
+  const userDataDir = scratchDir("miko-crew-freeze-journey-");
   // The seed hands this worker's event loop a turn between its transactions,
   // which is when the statements it prepared are freed (WRITES_PER_TURN).
   // Written in one synchronous call it held them all, several gigabytes, and

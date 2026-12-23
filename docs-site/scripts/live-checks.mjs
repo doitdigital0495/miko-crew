@@ -74,7 +74,7 @@ export async function checkLive(origin, { built, fetchImpl = fetch, languages = 
     const html = await response.text();
     results.push(check(`${label}: answers 200`, response.status === 200, `${response.status}`));
     results.push(check(`${label}: HTML`, (response.headers.get("content-type") ?? "").startsWith("text/html")));
-    results.push(check(`${label}: the site's own page`, /<title>[^<]*\| Infinitary<\/title>/.test(html)));
+    results.push(check(`${label}: the site's own page`, /<title>[^<]*\| Miko Crew<\/title>/.test(html)));
     results.push(asBuilt(label, html, key));
     results.push(...headerChecks(label, response));
   }
@@ -82,7 +82,7 @@ export async function checkLive(origin, { built, fetchImpl = fetch, languages = 
   const missing = await get(`${base}/no-such-page-${Date.now().toString(36)}/`);
   const missingHtml = await missing.text();
   results.push(check("unknown address: answers 404", missing.status === 404, `${missing.status}`));
-  results.push(check("unknown address: the site's own not-found page", /<title>404 \| Infinitary<\/title>/.test(missingHtml)));
+  results.push(check("unknown address: the site's own not-found page", /<title>404 \| Miko Crew<\/title>/.test(missingHtml)));
   results.push(asBuilt("unknown address", missingHtml, "notFound"));
   results.push(...headerChecks("unknown address", missing));
 

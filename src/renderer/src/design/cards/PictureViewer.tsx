@@ -123,7 +123,7 @@ export type ViewerMenu = {
 };
 
 /** The event the Save command sends the open viewer (`viewer.save-picture`). */
-export const SAVE_PICTURE_EVENT = "inf-save-picture";
+export const SAVE_PICTURE_EVENT = "miko-save-picture";
 
 /** How long what the menu did stays where the foot's hint is. */
 const SAID_MS = 4000;

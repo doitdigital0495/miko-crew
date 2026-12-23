@@ -38,7 +38,7 @@ const DECISION = "Choose the harbour route";
 const NOTE = "The tide tables are current";
 
 function seeded(): string {
-  const userDataDir = scratchDir("infinitary-row-press-");
+  const userDataDir = scratchDir("miko-crew-row-press-");
   const db = openDatabase(userDataDir);
   try {
     const tasks = new TaskService({ db, strict: true });

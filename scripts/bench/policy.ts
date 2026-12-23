@@ -32,7 +32,7 @@ export function protectedStateDirs(home = homedir()): string[] {
         ? (process.env.APPDATA ?? join(home, "AppData", "Roaming"))
         : (process.env.XDG_CONFIG_HOME ?? join(home, ".config"));
   // Every name the app's folders had, newest first, the release's before the
-  // dev run's: Infinitary's, and Firstmate 3000's, which stays on disk after
+  // dev run's: Miko Crew's, and Firstmate 3000's, which stays on disk after
   // the one-time move.
   const devs = userDataFoldersNewestFirst("dev");
   return userDataFoldersNewestFirst("release")

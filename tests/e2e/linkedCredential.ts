@@ -22,7 +22,7 @@ export const LINKED = {
   target: {
     source: "onepassword" as const,
     vaultId: "vault-staging",
-    vaultName: "Infinitary Staging",
+    vaultName: "Miko Crew Staging",
     itemId: "item-grafana",
     itemName: "Grafana Read-Only",
     fieldId: "field-token",
@@ -31,7 +31,7 @@ export const LINKED = {
 };
 
 export function linkedAccount(): string {
-  const path = join(scratchDir("infinitary-linked-account-"), "onepassword.json");
+  const path = join(scratchDir("miko-crew-linked-account-"), "onepassword.json");
   const data: StandInOnePasswordData = {
     token: LINKED.token,
     vaults: [
@@ -79,7 +79,7 @@ export async function linkCredential(home: LaunchedApp): Promise<string> {
  * holds the value 1Password has, so the value itself never reaches the test.
  */
 export async function runWithLinked(home: LaunchedApp, ref: string, id: string) {
-  const cwd = realpathSync(scratchDir("infinitary-linked-use-"));
+  const cwd = realpathSync(scratchDir("miko-crew-linked-use-"));
   const script = join(cwd, "check-linked.sh");
   writeFileSync(
     script,

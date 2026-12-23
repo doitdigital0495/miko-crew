@@ -63,9 +63,9 @@ export { withMoves } from "./taskView";
  * timeline event becomes a `task_event` FmEvent (its text authored as the
  * feed line, `src/core/tasks/taskFeed.ts`), each touched row a
  * `task_changed`, and the board is pushed once per coalescing window, like
- * `inf:cards`: whole on `inf:tasks` first and after rows vanish, otherwise
- * as what changed on `inf:tasks:delta`. A client that misses a push resyncs
- * from `inf:tasks:board`; `seq` tells it which is newer.
+ * `miko:cards`: whole on `miko:tasks` first and after rows vanish, otherwise
+ * as what changed on `miko:tasks:delta`. A client that misses a push resyncs
+ * from `miko:tasks:board`; `seq` tells it which is newer.
  *
  * The board keeps what its last build read (`BoardCache`; INF-2078, the row
  * cache): one change rebuilds only the rows it reached - the rows the
@@ -91,7 +91,7 @@ export { withMoves } from "./taskView";
  * brings no old parent along (INF-3127); other history stays in the
  * database and is read one task at a time (design section 9.1).
  *
- * After the first push the push is `inf:tasks:delta`, at any board size:
+ * After the first push the push is `miko:tasks:delta`, at any board size:
  * the snapshot is still brought up to date after the commit, but only its
  * difference from the last push crosses, on the same `seq`. The delta is
  * a DIFF of two snapshots, never a replay of the writer's bookkeeping, so
@@ -685,9 +685,9 @@ export class TaskProtocol {
     // What changed, at any size (`taskBoardDeltaSchema`); rows that vanished
     // push the board whole again.
     if (base && !this.rebase) {
-      this.options.emit("inf:tasks:delta", diffTaskBoards(base, board));
+      this.options.emit("miko:tasks:delta", diffTaskBoards(base, board));
     } else {
-      this.options.emit("inf:tasks", board);
+      this.options.emit("miko:tasks", board);
     }
     this.lastPushed = board;
     this.rebase = false;

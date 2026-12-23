@@ -549,7 +549,7 @@ export async function pressKeyTakingFrame(target: Locator, key: string): Promise
 
 /**
  * `pressKey` for a key whose command ends the app, as Try again on the
- * screen shown when Infinitary could not start does, and returns once the
+ * screen shown when Miko Crew could not start does, and returns once the
  * app's process ended. The command runs as the key goes down, so the app can
  * quit before Playwright's release reaches the window, and the press then
  * fails with the window it closed: only a press that failed for another

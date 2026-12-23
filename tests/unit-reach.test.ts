@@ -195,7 +195,7 @@ describe("local direct unit reach", () => {
   // request check and failed the merge batch: the freshness test reads the
   // contracts only through the generator's path, so it declares that read.
   it("routes the personal contracts' freshness test to the PR check when the contracts change", () => {
-    const freshness = "src/core/personal/infinitaryEnv.test.ts";
+    const freshness = "src/core/personal/mikoCrewEnv.test.ts";
     const contracts = relative(root, CONTRACTS_PATH);
     expect(directUnitReach([contracts], [freshness], root)).toEqual([freshness]);
     expect(selectLinuxReach([contracts], root).run).toContain(freshness);

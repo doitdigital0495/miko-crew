@@ -359,7 +359,7 @@ export abstract class ClaudeQueryCore<E extends { type: string }> {
   /**
    * A normalized FmEvent is always one of `E`: both sessions' unions contain
    * FmEvent. A session speaks the spec's tools by their own names: the client
-   * serves each under the app's server (`mcp__infinitary__<name>`), and the
+   * serves each under the app's server (`mcp__mikocrew__<name>`), and the
    * decision record, the feed and the replay read the bare one.
    */
   protected emitAll(events: readonly FmEvent[]): void {

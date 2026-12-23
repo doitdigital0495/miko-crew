@@ -110,7 +110,7 @@ The Edit menu's Redo item reaches the page only when the platform has something 
 - The room: the shell is at most `promptShellMax(innerHeight)` tall, which puts its top exactly at the first mate's frame bottom once the frame has lifted (8 lines at 800 px, about 6 at the 640 px minimum), less `LAST_TURN_RISE` while the last turn shows, and less what collapsed panel headers lift its foot by.
 - Multi-line means a line break, a wrap, or a chip.
   Then the foot row appears (hint, count, send).
-  A first word that starts with `/` and could still be `/feedback` shows the foot row too, its hint naming the command: "/feedback: tell Infinitary's maker about a problem or an idea" (`typingSlashCommand`; `docs/feedback.md`).
+  A first word that starts with `/` and could still be `/feedback` shows the foot row too, its hint naming the command: "/feedback: tell the Miko Crew project about a problem or an idea" (`typingSlashCommand`; `docs/feedback.md`).
   The text keeps the send control's column clear at every height, so it wraps at the same width in both layouts and cannot flip between them.
 - The input is pinned by its bottom, `--prompt-floor` above the floor: at least `--space-9` in a page 864 px tall or taller.
   A shorter page gives back up to 84 px of it, all of it at 720 px (`docs/renderer.md`, "Short windows").
@@ -154,7 +154,7 @@ A round is one thing the captain did and what came back: a message and the reply
   A line typed under the first mate's own card is also a message: its row keeps the reply line under it.
   On a card round the card's name is the round's button: it opens the conversation at that round like the rest of the row, takes the reply line's label on rest, and lights with its round, never on its own; in a message round that names a card the name is plain text.
   Putting a card aside, a card taken down, and a choice its author or its script made are not rounds, as in the conversation.
-  The strip reads the conversation's newest rounds (`inf:conversation:thread`, as many as it shows) again whenever a message, a reply, the cards, a card's thread or the project focus change, and shows that page's rounds, a message among them keeping the window's live reply line and the Reverted mark from either source, while a message sent since the read shows first at once (`stripRounds`, `src/shared/conversation.ts`).
+  The strip reads the conversation's newest rounds (`miko:conversation:thread`, as many as it shows) again whenever a message, a reply, the cards, a card's thread or the project focus change, and shows that page's rounds, a message among them keeping the window's live reply line and the Reverted mark from either source, while a message sent since the read shows first at once (`stripRounds`, `src/shared/conversation.ts`).
   Under a project focus the page holds only the rounds about that project and those about no project, so a message about another project leaves the strip at the next read (`docs/project-focus.md`, "The conversation").
   A home that cannot answer that read shows messages alone, as before.
 - **Working.**
@@ -213,7 +213,7 @@ A round is one thing the captain did and what came back: a message and the reply
   Dissolving never clears a saved message or reply line, and it does not move the input: the older round's room stays reserved and empty, with no link and no dim text.
   Reduced motion cuts the dissolve to an instant and does not shorten the 15 seconds.
   Fading does not move focus, change the draft, or read the reply out again.
-  The saved rounds are the two newest `captain_asks` rows and the reply lines kept beside them (`TaskService.capture.setAskReply`, migration 68), read once as the window opens (`inf:conversation:last-turn`, the older round as its `previous`).
+  The saved rounds are the two newest `captain_asks` rows and the reply lines kept beside them (`TaskService.capture.setAskReply`, migration 68), read once as the window opens (`miko:conversation:last-turn`, the older round as its `previous`).
 - **The conversation.**
   Pressing a round, or Enter or Space on its reply line or a card round's name, opens the conversation at that round from whichever view the stage shows (INF-6337's plan, the captain's Approve and build: "a thread that has everything the user directly interacted with", "a place for people to find their recent cards"); it lands on the round pressed, centered and outlined in `--accent` for a moment.
   It is the stage's third view, beside the list and the stack (INF-10197's approved plan; [`docs/renderer.md`](renderer.md), "The center views"), never an entry of the stack: the pager counts cards only and paging never lands on it.
@@ -230,7 +230,7 @@ A round is one thing the captain did and what came back: a message and the reply
   A tile opens its card in front of the conversation by Depth (`ConversationEntry.opened`): a live card shows on the stack and a closed one as a past card; Esc, the past card's minus, the Conversation segment or the card leaving the stage by Hide or an answer brings the conversation back by Depth, in the view it showed, over the list as it stood when the tile was pressed.
   On a tile ↓ and ↑ go to the next or the previous tile, and Enter opens it.
   Coming back, the conversation shows the rounds already read at the place the captain left, until it closes or is opened afresh at a round from the strip or the command.
-  The rounds come from the core a page at a time (`inf:conversation:thread`, `src/core/storage/conversationRead.ts`): the newest 30, and the 30 before the oldest one shown as a reader scrolls to the oldest end, or at once while what is read does not fill the card; Find in this card searches the rounds read so far.
+  The rounds come from the core a page at a time (`miko:conversation:thread`, `src/core/storage/conversationRead.ts`): the newest 30, and the 30 before the oldest one shown as a reader scrolls to the oldest end, or at once while what is read does not fill the card; Find in this card searches the rounds read so far.
   A page asked for one project (`projectId`) reads on past the rounds it leaves out, so it still holds 30; a change of focus reads the newest page afresh.
   Everything draws only the rounds near the card's visible box, however many pages were read ([`docs/renderer.md`](renderer.md), "Long lists"); a round pressed on the strip that is not drawn yet is scrolled to, drawn, then centred and outlined.
   A round is a `captain_asks` row, a `card_observations` action whose actor is the captain, or a `card_messages` line of the captain's; a choice a card's own script made, a card put aside or taken down, and anything an agent did alone are not rounds.
@@ -286,7 +286,7 @@ The task prompt, a card's reply row (both layouts) and a task's Crewmate tab box
 
 - **Drop and choose.**
   The drop target is the whole input shell, chips included, and only the input under the pointer lights (`--accent` border).
-  **Add files** opens the system picker (`inf:files:choose`: `openFile` with `multiSelections`, every file type) and is the keyboard path to everything a drop does.
+  **Add files** opens the system picker (`miko:files:choose`: `openFile` with `multiSelections`, every file type) and is the keyboard path to everything a drop does.
   A file dropped anywhere else is ignored (`guardStrayFileDrops`): the window never navigates to it or opens it.
   A disabled input (the first-launch gate) and a reply that is sending take no files.
 - **What a file is** is decided from its content: PNG, JPEG, GIF and WebP by their leading bytes, text by strict UTF-8 up to 5 MB (a BOM is kept; NUL and other binary control bytes are not text), and any other file — including text over 5 MB or text that is not strict UTF-8 — as a kept file chip — never by extension or the browser's MIME type.
@@ -302,7 +302,7 @@ The task prompt, a card's reply row (both layouts) and a task's Crewmate tab box
   A non-picture file over 25 MB up to 1 GB (`REFERENCED_FILE_MAX_BYTES`, matching `HANDOVER_FILE_BYTES`), or a file that does not fit what is left of the 25 MB kept-file budget, becomes a reference chip (`size · Stays on this computer`) on the first mate's computer and on any paired computer that runs work when its home lists `message-file-references`: nothing is copied at send, the local host stream-hashes it at intake, the core stamps the sending computer from the authenticated connection and records `{ kind: "reference", name, path, bytes, sha256, computer, computerId }` on `images_json`, the words carry `[attached file: name, size, stays on <computer>: <path>]` with `REFERENCED_FILE_FIRSTMATE_HINT` for the first mate, and the crewmate's brief or steer tells it to copy the file with `infinitary-files-axi get <computer>:<path>` (or read it locally on the same computer), checking its sha256 and saying so plainly if that computer is out of reach or the file changed.
   A non-picture file over 1 GB gets `file-over-1gb`, a generated file over 25 MB with no place on disk gets `file-not-local`, and a full text allowance, a folder, a shortcut (never followed) or a read failure each get their own notice.
 - **A folder dropped on the task prompt** offers itself as a project, in a window on the first mate's own computer.
-  The host answers its path (`inf:files:inspect`), and `inf:repos:offer-folder` puts up the project setup card for it with Add project (`docs/fleet.md`, "Asking the first mate to add a project"); nothing is added until that click.
+  The host answers its path (`miko:files:inspect`), and `miko:repos:offer-folder` puts up the project setup card for it with Add project (`docs/fleet.md`, "Asking the first mate to add a project"); nothing is added until that click.
   A folder already on the list gets the notice `folder-project` ("That folder is already one of your projects"), and one the app refuses gets `folder-not-project` ("That folder could not be added as a project").
   A folder given to a card's reply, to a view, or chosen through **Add files** keeps its notice (`FileDestination.addFolder`).
 - **On an app controlling the first mate on another Mac** (`docs/view.md`), once the home's welcome lists `message-any-files` (`thisMac.anyFiles`), the same shared intake turns any file up to 25 MB together into a chip whose bytes ride the message as staged strings (`docs/connection.md`, "A request longer than a frame").
@@ -333,7 +333,7 @@ A reply typed under a card keeps its pictures once, before its line is written, 
 A view sees each picture as `SentPicture` (`src/shared/attachments.ts`: id, name, type and size), grouped with its owner on `sent`: a card thread's captain line, a past card's carried choice, a conversation round and a Crewmate tab line.
 No view shape names a file; task detail drops a steer event's `pictures` before answering.
 
-`inf:pictures:sent` (`window.infinitary.conversation.sentPicture(owner, number)`) reads one picture by its owner (`ask`, `card-message`, `choice` or `steer`, with that record's id) and its number from 1, in the order it was sent.
+`miko:pictures:sent` (`window.infinitary.conversation.sentPicture(owner, number)`) reads one picture by its owner (`ask`, `card-message`, `choice` or `steer`, with that record's id) and its number from 1, in the order it was sent.
 The core finds the record, checks the copy against its recorded digest, size and type (`loadImages`) and answers `ready` with the bytes, `gone` when the copy is missing, or `changed` when it no longer matches; a record that sent no such picture is refused.
 
 Every place the captain's words show draws the pictures under them the same way (`SentRows.tsx`): the conversation, a card's thread, a past card's carried choice and the Crewmate tab on the Mac, and the conversation, a card's thread, a past card and a task's Crewmate lines on the phone (`PhoneSentRows.swift`).
@@ -365,7 +365,7 @@ Right ⌥ starts talking the moment it goes down.
 Right ⌘ and right ⌃ also hold shortcuts, so their press starts nothing until it is a tap, released within a quarter of a second, or a hold, held that long on its own.
 Another key pressed with one of them before then is that key's shortcut, and it runs with nothing recording: right ⌘+L goes to the main message, right ⌘+Enter sends, right ⌃+U deletes back to the start of the line.
 Another key pressed once a hold has started talking drops what the hold recorded, then does its own work; Escape drops it as it always does.
-A key the window takes before the page, such as ⌘L or a size key, never reaches the page, and Chromium then holds back every key's release until the next key goes down, so the window tells the page that it took a key, never which (`inf:keyboard:taken`), and the press ends there.
+A key the window takes before the page, such as ⌘L or a size key, never reaches the page, and Chromium then holds back every key's release until the next key goes down, so the window tells the page that it took a key, never which (`miko:keyboard:taken`), and the press ends there.
 The window losing focus ends a press too, so a right ⌘+Tab to another app records nothing.
 Off disables the picker but keeps its key, leaves key events alone, and changes the hint to "message your first mate".
 The core persists both choices across launches.
@@ -374,9 +374,9 @@ The downloaded model stays; an already-running download finishes quietly. macOS 
 A computer with no graphics card its speech library can run on has no dictation: the hint reads "message your first mate" and the key does nothing, as on a Mac without WebGPU (`docs/architecture.md` section 8, "Where speech runs").
 
 Microphone access is a line under the input, never a card (design skill `components/voice/VoiceInput.prompt.md`, "Under the pill").
-Each hold reads macOS's answer without asking (`inf:voice:mic-access`, `systemPreferences.getMediaAccessStatus`) before the microphone opens.
+Each hold reads macOS's answer without asking (`miko:voice:mic-access`, `systemPreferences.getMediaAccessStatus`) before the microphone opens.
 While macOS has yet to ask, the line says it is asking and that what you say becomes text on this Mac and is never stored; it goes away by itself once macOS has its answer.
-With access off the hold opens nothing, and the line says so with Close and Open System Settings (Privacy & Security, Microphone; `inf:voice:open-mic-settings`).
+With access off the hold opens nothing, and the line says so with Close and Open System Settings (Privacy & Security, Microphone; `miko:voice:open-mic-settings`).
 On a Mac whose administrator decides, the line says so with Close alone.
 On Windows each hold reads Windows' answer the same way, from its Privacy & security switches, which Windows never asks a person about for a desktop app; access off says to turn it on in Windows Settings, under Privacy & security, Microphone, with Close and Open Windows Settings, which opens that page (`ms-settings:privacy-microphone`, `micSettingsUrl`, `src/main/voice/micAccess.ts`).
 On Linux the lines name the desktop instead of macOS, and access off says to turn it on in the desktop's privacy settings with Close alone, as no desktop gives the app one page to open.

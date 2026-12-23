@@ -186,7 +186,7 @@ describe("usageConnection", () => {
     expect(received.map((entry) => entry.path).sort()).toEqual(["/v1/metrics", "/v1/traces"]);
     for (const entry of received) expect(entry.headers.authorization).toBe(`Bearer ${TOKEN}`);
     const costs = metricsAt(received, "/v1/metrics").filter(
-      (metric: any) => metric.name === "infinitary.cost.usage",
+      (metric: any) => metric.name === "mikocrew.cost.usage",
     );
     expect(costs.flatMap(modelsOf).sort()).toEqual(["gpt-5.5", "gpt-5.5-mini"]);
     expect(secrets.cards).toEqual([]);
@@ -494,7 +494,7 @@ describe("usageConnection", () => {
             .stringValue,
       );
     const metrics = metricsAt(received, "/v1/metrics");
-    const standard = metrics.find((metric: any) => metric.name === "infinitary.cost.usage");
+    const standard = metrics.find((metric: any) => metric.name === "mikocrew.cost.usage");
     const claudeCode = metrics.find((metric: any) => metric.name === "claude_code.cost.usage");
     expect(emails(standard)).toEqual(["ana@example.com"]);
     expect(emails(claudeCode)).toEqual(["ana@example.com"]);
@@ -660,7 +660,7 @@ describe("usageConnection", () => {
     await usage.usageReporter.flush();
     await connection.stop();
     const costs = metricsAt(received, "/v1/metrics").filter(
-      (metric: any) => metric.name === "infinitary.cost.usage",
+      (metric: any) => metric.name === "mikocrew.cost.usage",
     );
     expect(costs.flatMap(modelsOf)).toEqual(["gpt-5.5-mini"]);
   });

@@ -54,7 +54,7 @@ export function fileViewIdOfHost(host: string): string | undefined {
   return FILE_VIEW_ID.test(id) ? id : undefined;
 }
 
-/** One open view, as the window's process answers View (`inf:cards:view-file`). */
+/** One open view, as the window's process answers View (`miko:cards:view-file`). */
 export const fileViewSchema = z.strictObject({
   id: z.string().regex(FILE_VIEW_ID),
   url: z.string(),

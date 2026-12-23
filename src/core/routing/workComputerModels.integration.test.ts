@@ -104,7 +104,7 @@ describe("#706: a work computer's Antigravity models once the home's account is 
       auth: { catalogModels: () => [] } as never,
       broadcast: () => {},
     });
-    // What the work computer says of its own sign-ins (`inf:sign-ins:list`).
+    // What the work computer says of its own sign-ins (`miko:sign-ins:list`).
     const said = async () =>
       signInsReport({
         vault: work.vault,

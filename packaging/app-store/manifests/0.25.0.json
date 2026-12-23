@@ -12,7 +12,7 @@
     "reviewCycle": "0.25.0",
     "releaseType": "AFTER_APPROVAL"
   },
-  "whatsNew": "The first version of Infinitary for iPhone and iPad.",
+  "whatsNew": "The first version of Miko Crew for iPhone and iPad.",
   "content": {
     "metadataHashes": {
       "appName": "2bbc9e60b9d19f62988f24789ba0da72f5b8f109807ebb64ab3a5c8e51950bac",
@@ -255,7 +255,7 @@
     "approved": true,
     "approvedBy": "captain",
     "approvedUtc": "2026-12-01T20:53:10Z",
-    "statement": "I approve the first App Store listing for Infinitary 0.25.0, build 50.1, to go live on Apple’s approval."
+    "statement": "I approve the first App Store listing for Miko Crew 0.25.0, build 50.1, to go live on Apple’s approval."
   },
   "binding": {
     "algorithm": "infinitary-app-store-manifest-v1",

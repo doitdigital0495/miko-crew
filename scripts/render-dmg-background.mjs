@@ -8,7 +8,7 @@ import { app, BrowserWindow } from "electron";
 
 if (!app.commandLine.getSwitchValue("user-data-dir")) throw new Error("A scratch --user-data-dir is required");
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const design = join(root, ".claude/skills/infinitary-design");
+const design = join(root, ".claude/skills/miko-crew-design");
 app.whenReady().then(async () => {
 const window = new BrowserWindow({ show: false, width: 1200, height: 720, useContentSize: true, webPreferences: { offscreen: true, sandbox: true } });
 try {

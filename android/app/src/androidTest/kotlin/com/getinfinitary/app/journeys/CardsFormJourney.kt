@@ -58,12 +58,12 @@ class CardsFormJourney : Journey() {
         reveal(By.text("Day chart"), "the body's light-theme words")
         val before = home("card-state", method = "GET")
         assertEquals("Nothing left the body before a press", 0, before.getInt("leaks"))
-        eventually("The shown card is marked seen on the computer") { channels().contains("inf:cards:seen-update") }
+        eventually("The shown card is marked seen on the computer") { channels().contains("miko:cards:seen-update") }
         reveal(By.text("Try to leave the card"), "the body's leave button").click()
         // A loaded body cannot navigate away or reach the loopback address; the form below still works.
         reveal(By.text(BOUNDARY), "the boundary words after the leave press")
         assertEquals("A press that tries to leave the card leaks nothing", 0, home("card-state", method = "GET").getInt("leaks"))
-        assertTrue("Nothing was chosen\n${dump()}", "inf:cards:act" !in channels())
+        assertTrue("Nothing was chosen\n${dump()}", "miko:cards:act" !in channels())
 
         // The default choice waits for the required harbour.
         reveal(By.res("card-action-choose"), "the default choice").click()

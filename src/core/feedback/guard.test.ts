@@ -20,7 +20,7 @@ const HELD: HeldIdentifier[] = [
   { kind: "repository", value: "torres-labs/harbor-ledger" },
   { kind: "secret name", value: "STRIPE_LIVE_KEY" },
   { kind: "connection name", value: "Clinic Gmail" },
-  // Infinitary's own names and a device's maker's name are never refused.
+  // Miko Crew's own names and a device's maker's name are never refused.
   { kind: "project", value: "infinitary" },
   { kind: "device name", value: "iPad" },
 ];

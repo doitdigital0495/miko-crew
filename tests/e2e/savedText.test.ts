@@ -26,7 +26,7 @@ const KEPT_KEY = JSON.stringify({ type: "api_key", key: TYPED });
 
 /** A user data folder as the device sign-in journey scans it: Chromium's preferences and a computer's account store. */
 function userData() {
-  const dir = scratchDir("infinitary-saved-text-");
+  const dir = scratchDir("miko-crew-saved-text-");
   const preferences = join(dir, "Preferences");
   writeFileSync(preferences, JSON.stringify({ browser: { has_seen_welcome_page: false } }));
   mkdirSync(join(dir, "accounts"));

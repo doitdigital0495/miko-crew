@@ -179,7 +179,7 @@ test("F6 and Shift+F6 go round the window's parts, and the arrows move through t
  * own path (`task.run`), while the keyboard stays in the Tasks list.
  */
 test("a task the keyboard rests on keeps focus, the Tab stop and its summary as it moves to another group", async () => {
-  const userDataDir = scratchDir("infinitary-keyboard-moves-");
+  const userDataDir = scratchDir("miko-crew-keyboard-moves-");
   const db = openDatabase(userDataDir);
   try {
     const now = Date.now();

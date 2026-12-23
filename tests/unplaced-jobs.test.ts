@@ -299,7 +299,7 @@ describe("a batch run's jobs GitHub never placed on a runner", () => {
   it("reads no job of a run that is not a batch pull request's own", async () => {
     for (const run of [
       { ...batch91.run, head_repository: { full_name: "octo-contributor/infinitary-apps" } },
-      { ...batch91.run, head_branch: "inf/some-change" },
+      { ...batch91.run, head_branch: "miko/some-change" },
       { ...batch91.run, path: ".github/workflows/main.yml", event: "push" },
     ]) {
       const api = gitHub({ ...batch91, run });
@@ -722,7 +722,7 @@ describe("unplaced-jobs.yml", () => {
         ended({ head_repository: { full_name: "octo-contributor/infinitary-apps" } }),
       ),
     ).toBe(false);
-    expect(workflowValue(job.if, ended({ head_branch: "inf/some-change" }))).toBe(false);
+    expect(workflowValue(job.if, ended({ head_branch: "miko/some-change" }))).toBe(false);
     expect(workflowValue(job.if, ended({ event: "push" }))).toBe(false);
     expect(workflowValue(job.if, { github: { event_name: "workflow_dispatch" } })).toBe(true);
   });

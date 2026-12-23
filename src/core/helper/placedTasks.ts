@@ -259,16 +259,16 @@ export class PlacedTasks {
 
   /** A source file's pieces arrive in order; retries never append duplicate bytes. */
   sourceFile(
-    input: WorkOrderRequest<"inf:session:source-file">[0],
-  ): Promise<WorkOrderResponse<"inf:session:source-file">> {
+    input: WorkOrderRequest<"miko:session:source-file">[0],
+  ): Promise<WorkOrderResponse<"miko:session:source-file">> {
     const key = `${input.task}/${input.evidence ? "evidence" : (input.into ?? "")}/${input.name}`;
     return this.sourceTransfers.run(key, () => this.writeSourceFile(input));
   }
 
   private async writeSourceFile(
-    input: WorkOrderRequest<"inf:session:source-file">[0],
-  ): Promise<WorkOrderResponse<"inf:session:source-file">> {
-    const [piece] = workOrders["inf:session:source-file"].request.parse([input]);
+    input: WorkOrderRequest<"miko:session:source-file">[0],
+  ): Promise<WorkOrderResponse<"miko:session:source-file">> {
+    const [piece] = workOrders["miko:session:source-file"].request.parse([input]);
     const folders = this.ensure(piece.task);
     if (piece.evidence) return receiveEvidenceFile(folders.evidence, folders.temp, piece);
     // A handed file goes in the temporary folder, so it goes when the task closes.
@@ -316,7 +316,7 @@ export class PlacedTasks {
    * Removes the task's folder whole: its conversation's record, its orders
    * and its outbox. Only for a task its home no longer records here, whose
    * conversation is closed for good and whose working copy is gone
-   * (`SessionHost`, `inf:session:remove`).
+   * (`SessionHost`, `miko:session:remove`).
    */
   remove(task: string): void {
     rmSync(this.folders(task).root, { recursive: true, force: true });
@@ -333,7 +333,7 @@ export class PlacedTasks {
   async removeOwnedTemp(
     task: string,
     keep?: KeptFilesKeep,
-  ): Promise<WorkOrderResponse<"inf:session:clean-temp">> {
+  ): Promise<WorkOrderResponse<"miko:session:clean-temp">> {
     const deletes: Promise<void>[] = [];
     const result = await removeOwnedTempFolder(
       this.folders(task).root,
@@ -355,7 +355,7 @@ export class PlacedTasks {
   async removeLeftovers(
     task: string,
     keep?: KeptFilesKeep,
-  ): Promise<WorkOrderResponse<"inf:session:clean-files">> {
+  ): Promise<WorkOrderResponse<"miko:session:clean-files">> {
     await this.outboxWritten(task);
     if (!this.state(task).closed)
       throw new Error("This task's conversation is not closed here yet.");
@@ -554,7 +554,7 @@ export class PlacedTasks {
   copy(
     task: string,
     from: readonly { name: string; offset: number }[],
-  ): WorkOrderResponse<"inf:session:copy"> {
+  ): WorkOrderResponse<"miko:session:copy"> {
     const dir = this.folders(task).sessions;
     const offsets = new Map(from.map((entry) => [entry.name, entry.offset]));
     let names: string[];
@@ -574,7 +574,7 @@ export class PlacedTasks {
     }
     let budget = PLACED_COPY_CHUNK_BYTES;
     let more = false;
-    const files: WorkOrderResponse<"inf:session:copy">["files"] = [];
+    const files: WorkOrderResponse<"miko:session:copy">["files"] = [];
     for (const name of names) {
       const fd = openSync(join(dir, name), "r");
       try {

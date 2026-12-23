@@ -71,7 +71,7 @@ export type CoreOptions = {
    * The app was started by a command, with no window (docs/run.md): nobody
    * sits at this computer to see a page it opens, so every page it would
    * open in a browser goes to each computer that controls it instead, as a
-   * page a view's own request opens always does (`inf:app:open-page`).
+   * page a view's own request opens always does (`miko:app:open-page`).
    */
   startedByCommand?: boolean;
   /**
@@ -109,7 +109,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   // no notification, and a page's file picker and a panel's picture are
   // the window's to take.
   const ownWindow = options.startedByCommand
-    ? new OwnWindow((asked) => events.emit("inf:own-window:ask", asked))
+    ? new OwnWindow((asked) => events.emit("miko:own-window:ask", asked))
     : undefined;
   const host: HostCapabilities = {
     ...given,
@@ -134,7 +134,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
         }
       : {}),
     openExternal: async (url) =>
-      elsewhere() ? events.emit("inf:app:open-page", { url }) : given.openExternal(url),
+      elsewhere() ? events.emit("miko:app:open-page", { url }) : given.openExternal(url),
     // A sign-in page whose browser comes back to this computer's loopback
     // address goes to the computers that control it with its port, so the
     // one the person is at catches the return and hands it here (docs/view.md,
@@ -144,10 +144,10 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       if (askedFromAView() && !askingViewHas(SIGN_IN_RETURN))
         throw new Error(SIGN_IN_RETURN_WORDS.updateHere);
       const id = signInReturns.open(to);
-      to.ended.addEventListener("abort", () => events.emit("inf:app:sign-in-ended", { id }), {
+      to.ended.addEventListener("abort", () => events.emit("miko:app:sign-in-ended", { id }), {
         once: true,
       });
-      events.emit("inf:app:sign-in-page", { url, id, port: to.port });
+      events.emit("miko:app:sign-in-page", { url, id, port: to.port });
     },
   };
   // A home that stopped for a move and quit before its destination answered
@@ -224,7 +224,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   const customApiFile = followCustomApiFile(services.settings, services.vault, () => {
     services.slots.reconcile();
     services.firstRun.reconcile();
-    events.emit("inf:models:changed", { ok: true });
+    events.emit("miko:models:changed", { ok: true });
   });
   // Each computer that runs work follows the connections here it approved its own from
   // (docs/custom-api.md, "On other computers"); any change to them says the models changed.
@@ -237,7 +237,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     }),
   );
   const stopSendingCustom = events.subscribe((channel) => {
-    if (channel === "inf:models:changed") services.deviceSignIns.sendCustomDefinitions();
+    if (channel === "miko:models:changed") services.deviceSignIns.sendCustomDefinitions();
   });
   const answer = createCoreDispatcher({
     services,

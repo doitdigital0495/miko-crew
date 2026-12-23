@@ -23,8 +23,8 @@ description: Faites lire par votre équipage les nouveaux tickets et demandes de
 ---
 
 Une tournée de réception est une tâche qui lit ce que d’autres ont écrit sur votre projet, comme de nouveaux tickets et demandes de tirage, et rédige ce qu’il faut faire pour chacun.
-Vous la construisez avec des éléments qu’Infinitary a déjà : une automatisation, un équipier qui ne fait que lire et une consigne dans vos propres mots.
-Elle fonctionne pour tout projet qu’Infinitary atteint là où il est hébergé, sur GitHub, GitLab ou Bitbucket.
+Vous la construisez avec des éléments que Miko Crew a déjà : une automatisation, un équipier qui ne fait que lire et une consigne dans vos propres mots.
+Elle fonctionne pour tout projet que Miko Crew atteint là où il est hébergé, sur GitHub, GitLab ou Bitbucket.
 
 ## Lancer une tournée selon un horaire {#start-a-round-on-a-schedule}
 
@@ -53,7 +53,7 @@ Une réponse peut partir sans carte quand vous avez dit, dans vos propres mots, 
 3. Quand une réponse est clairement couverte par votre consigne, l’équipier de cette tâche la publie une fois, sans carte, en nommant votre consigne.
    Une réponse qu’il trouve étrange, ou que votre consigne ne couvre pas, attend votre clic sur une carte.
 
-Infinitary vérifie seulement que votre consigne tient toujours : sa formulation actuelle a été entendue de vous, et elle n’est pas retirée.
+Miko Crew vérifie seulement que votre consigne tient toujours : sa formulation actuelle a été entendue de vous, et elle n’est pas retirée.
 C’est votre équipier qui juge si une réponse est de celles que vos mots autorisent.
 Un oui que vous avez déjà donné sur une carte pour le même travail laisse partir une réponse de la même façon.
 Si vous avez déjà approuvé le même type de réponse, sa carte peut aussi proposer **Oui, et de façon permanente**.
@@ -66,7 +66,7 @@ Quand l’équipier qui lit propose du travail sur un ticket, comme reproduire u
 Pour répondre une fois pour toutes les tournées, choisissez **Démarrer maintenant** ou **Garder pour plus tard** sur cette ligne et cochez **Désormais**, qui nomme l’automatisation.
 La ligne d’une idée propose aussi **Accueillir une demande de tirage** : rien n’est classé, et l’équipier demande, sur une carte à part, à répondre en remerciant son auteur et en disant comment le projet accepte une demande de tirage.
 Quand la ligne du lecteur sur la carte de l’automatisation ne contient que des propositions de lancer du travail, laisse sa réponse sur **Classer comme choisi** et choisis **Envoyer mes choix**.
-Tant que l’automatisation est activée, Infinitary enregistre alors ce travail sans carte, jusqu’à 8 par tournée.
+Tant que l’automatisation est activée, Miko Crew enregistre alors ce travail sans carte, jusqu’à 8 par tournée.
 Pour changer ou effacer cette réponse, demandez-le à votre second.
 
 ## Ce qui vous attend toujours {#what-still-waits-for-you}

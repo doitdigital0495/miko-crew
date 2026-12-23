@@ -6,14 +6,14 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type RunningResetSeams, runReset } from "./running";
 
 /**
- * Reset Infinitary once confirmed (docs/reset.md, "Before it quits"): the
+ * Reset Miko Crew once confirmed (docs/reset.md, "Before it quits"): the
  * captain's ask that it goes back to how it was just installed "no matter
  * what", so no step that fails or hangs stops the mark that asks the next
  * start to wipe the folder.
  */
 
 function seams(overrides: Partial<RunningResetSeams> = {}) {
-  const dataDir = join(scratchDir("inf-reset-running-"), "Infinitary");
+  const dataDir = join(scratchDir("miko-reset-running-"), "Miko Crew");
   mkdirSync(dataDir);
   const steps: string[] = [];
   const base: RunningResetSeams = {

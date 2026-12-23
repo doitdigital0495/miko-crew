@@ -15,17 +15,17 @@ source:
   "#your-first-launch":
     "fb31037e15ecc404"
 title: التثبيت
-description: نزّل الإصدار المستقر من Infinitary لـ Mac أو Linux أو Windows، أو احصل عليه لـ iPhone وiPad من App Store.
+description: نزّل الإصدار المستقر من Miko Crew لـ Mac أو Linux أو Windows، أو احصل عليه لـ iPhone وiPad من App Store.
 ---
 
-نزّل الإصدار المستقر من Infinitary لـ [Mac](https://getinfinitary.com/downloads/#macos) أو [Linux](https://getinfinitary.com/downloads/#linux) أو [Windows](https://getinfinitary.com/downloads/#windows).
+نزّل الإصدار المستقر من Miko Crew لـ [Mac](https://getinfinitary.com/downloads/#macos) أو [Linux](https://getinfinitary.com/downloads/#linux) أو [Windows](https://getinfinitary.com/downloads/#windows).
 إذا أردت التحقق من ملف نزّلته، فقارن مجموعه الاختباري SHA-256 بالمجموع المعروض بجانب ذلك الملف في صفحة التنزيلات.
 
 ## على Mac {#on-a-mac}
 
 نزّل **صورة القرص (.dmg)** لـ Mac بشريحة Apple أو بمعالج Intel.
-افتحها واسحب Infinitary إلى **التطبيقات**.
-إذا اخترت **ZIP** بدلًا من ذلك، فافتحه وانقل تطبيق Infinitary المستخرج إلى **التطبيقات**.
+افتحها واسحب Miko Crew إلى **التطبيقات**.
+إذا اخترت **ZIP** بدلًا من ذلك، فافتحه وانقل تطبيق Miko Crew المستخرج إلى **التطبيقات**.
 
 ## على Linux {#on-linux}
 
@@ -37,7 +37,7 @@ description: نزّل الإصدار المستقر من Infinitary لـ Mac أ�
 
 ## على Windows {#on-windows}
 
-Infinitary لـ Windows إصدار تجريبي.
+Miko Crew لـ Windows إصدار تجريبي.
 نزّل **المثبّت (.exe)** لحاسوب Windows 11 بمعالج Intel أو AMD بمعمارية 64 بت.
 المثبّت غير موقّع بعد بشهادة تتحقق منها Microsoft، لذلك لا يعرف Windows ناشره ويحذّرك مرتين قبل التثبيت:
 
@@ -48,13 +48,13 @@ Infinitary لـ Windows إصدار تجريبي.
 إذا كان التحكم الذكي في التطبيقات مشغّلًا، فإن Windows يحظر هذا الإصدار ولا يقدّم أي طريقة لتشغيله.
 يُرجى إبقاء التحكم الذكي في التطبيقات مشغّلًا وانتظار الإصدار الموقّع.
 
-يثبّت المثبّت Infinitary لك وحدك، ويضيفه إلى قائمة ابدأ ويفتحه.
-إذا لم يكن على حاسوبك Git for Windows، يعرض Infinitary تثبيته عند أول تشغيل، لأن طاقمك يحتاج إليه.
+يثبّت المثبّت Miko Crew لك وحدك، ويضيفه إلى قائمة ابدأ ويفتحه.
+إذا لم يكن على حاسوبك Git for Windows، يعرض Miko Crew تثبيته عند أول تشغيل، لأن طاقمك يحتاج إليه.
 
 ## على iPhone وiPad {#on-iphone-and-ipad}
 
-احصل على Infinitary لـ iPhone وiPad من [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-لتجربة الإصدارات الجديدة مبكرًا، [راسل help@getinfinitary.com للانضمام إلى TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
+احصل على Miko Crew لـ iPhone وiPad من [App Store](https://apps.apple.com/app/infinitary/id6838484382).
+لتجربة الإصدارات الجديدة مبكرًا، [راسل help@getinfinitary.com للانضمام إلى TestFlight](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request).
 انظر [iPhone وiPad](/ar/iphone-and-ipad/) لتعرف كيف تنضم إلى حاسوبك.
 
 ## ما تحتاج إليه {#what-you-need}
@@ -65,11 +65,11 @@ Infinitary لـ Windows إصدار تجريبي.
   يحتاج نائب القبطان إلى اشتراك واحد على الأقل يمكنه الإجابة: Codex أو Grok أو Claude أو Kimi Code أو Copilot أو OpenCode Go، أو OpenRouter بمفتاح API، أو Amazon Bedrock بتسجيل دخولك إلى AWS.
 - **Claude Code، من أجل Claude.**
   إذا كنت تستخدم اشتراك Claude، فثبّت Claude Code على ذلك الحاسوب أولًا.
-  يستخدم Infinitary نسخة Claude Code التي ثبّتها.
+  يستخدم Miko Crew نسخة Claude Code التي ثبّتها.
 
 ## تشغيلك الأول {#your-first-launch}
 
-1. افتح Infinitary.
+1. افتح Miko Crew.
    ترحّب بك النافذة وتعرض زرًّا لكل مزوّد.
 2. اختر مزوّدك وسجّل الدخول بالطريقة التي يطلبها: في متصفحك، أو برمز، أو بمفتاح تلصقه.
 3. حين يستطيع اشتراك الإجابة، يُفتح مربع الرسالة ويصبح نائب القبطان جاهزًا.
@@ -77,5 +77,5 @@ Infinitary لـ Windows إصدار تجريبي.
 أعدّ نائب القبطان على حاسوب يبقى قيد التشغيل قدر الإمكان.
 أجهزتك الأخرى تحتاج إلى أن يكون نائب القبطان مستيقظًا.
 
-لتحديث Infinitary أو إزالته لاحقًا، انظر [تحديث Infinitary وإزالته](/ar/update-and-remove/).
+لتحديث Miko Crew أو إزالته لاحقًا، انظر [تحديث Miko Crew وإزالته](/ar/update-and-remove/).
 إذا لم يعمل شيء ما، فانظر [الحصول على المساعدة](/ar/get-help/).

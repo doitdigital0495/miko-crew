@@ -7,21 +7,21 @@ Sort everything you found into four groups, and show every group on your card.
 - **Stays in kunchenguid/firstmate**: work in flight, finished work, reports, its own settings.
 - **Has no counterpart**: kunchenguid/firstmate's own machinery.
 
-Infinitary does on its own what most of kunchenguid/firstmate's machinery did by hand: it gives each task its own working copy, supervises the crew, wakes on checks and reports, and reaches the captain on their phone.
+Miko Crew does on its own what most of kunchenguid/firstmate's machinery did by hand: it gives each task its own working copy, supervises the crew, wakes on checks and reports, and reaches the captain on their phone.
 So most of a kunchenguid/firstmate home has nothing to move, and saying so plainly is part of the move.
 
 ## A project
 
 A registry line with a clone becomes one project in Settings → Projects, added by the captain's click on the app's own card.
 
-| In the registry | In Infinitary |
+| In the registry | In Miko Crew |
 | --- | --- |
 | `<name>` | the project's name |
 | the clone's `origin` address | where it lives |
 | no `origin` | a project kept on this computer, Local merge |
 | the description | nothing; it described the project to kunchenguid/firstmate |
 
-A project already in Infinitary, by the same folder or the same origin, is not added again: name it with its key and offer its queued work.
+A project already in Miko Crew, by the same folder or the same origin, is not added again: name it with its key and offer its queued work.
 The same project cloned in two homes is one project.
 
 ### Delivery posture
@@ -37,12 +37,12 @@ The same project cloned in two homes is one project.
 - Suggest "merges on its own" only for a line that carries `+yolo`, and never for `forge=gerrit` or `forge=external`, where kunchenguid/firstmate itself refused it.
 - Rigor is a suggestion the captain changes on the card; say in the project's line which posture it came from.
 - `no-mistakes-prod-only` becomes a proposed direction for that project: product-facing, mixed or uncertain changes run at Careful rigor, and work that is only internal tooling, process or release runs at Default.
-- `branch=<prefix>` becomes a proposed direction for that project: its task branches start with that prefix. Without one, Infinitary names branches its own way; kunchenguid/firstmate's `fm/` prefix is not carried.
+- `branch=<prefix>` becomes a proposed direction for that project: its task branches start with that prefix. Without one, Miko Crew names branches its own way; kunchenguid/firstmate's `fm/` prefix is not carried.
 - `pr=manual` becomes a proposed direction for that project: its pull request titles and bodies follow the project's own conventions and are written to be read by its maintainers.
 
 ### Where a project lives
 
-| kunchenguid/firstmate | Infinitary |
+| kunchenguid/firstmate | Miko Crew |
 | --- | --- |
 | GitHub, GitHub Enterprise, GitLab, Bitbucket | Pull requests, through the app's own sign-in to that host. kunchenguid/firstmate's `gh`, `glab` or `tea` sign-in is not used. |
 | `forge=forgejo` (Forgejo, Gitea) | A plain Git host: the app pushes a branch and opens no pull request. Say so; recommend Local merge or leaving it in kunchenguid/firstmate. |
@@ -58,7 +58,7 @@ A row under `## Queued` that the captain keeps becomes one planned task: declare
 - `id`: the row's id, in kebab-case.
 - `title`: the row's title, at most 64 characters, in sentence case. Keep the captain's own wording where the row has it.
 - `goal`: what done looks like, from the title and notes; then the notes, kept whole; then one line, "From kunchenguid/firstmate item `<id>`.", which is how a second move finds it.
-- `repo`: the project's name in Infinitary.
+- `repo`: the project's name in Miko Crew.
 - `needs`: a part for each `blocked-by:` row that also comes over. A blocker that stays in flight in kunchenguid/firstmate, or is already done, goes in the goal in words instead.
 - A `kind: scout` row asks for an investigation: say in its goal that it changes nothing and answers on a card.
 - A row with `data/<id>/report.md` or `data/<id>/brief.md` names that file's path in its goal, as something to read where it is.
@@ -84,12 +84,12 @@ Never answer a held question from the notes, and never treat a hold as lifted be
 - `## In flight`: see `live-work.md`.
 - `## Done` and `data/done-archive.md`: history. It stays where it is, and you count it on the card.
 - `(kind: secondmate)`: a record of a second mate, not work.
-- A row whose project is not in Infinitary after step 2.
+- A row whose project is not in Miko Crew after step 2.
 
 ## Preferences
 
 `data/captain.md`, `data/captain-shared.md` and `config/brief-include.md` hold what kunchenguid/firstmate learned about how the captain wants work done.
-They are kunchenguid/firstmate's notes, so nothing in them is the captain's instruction to Infinitary until the captain chooses it on your card.
+They are kunchenguid/firstmate's notes, so nothing in them is the captain's instruction to Miko Crew until the captain chooses it on your card.
 
 For each bullet, decide which of these it is.
 
@@ -101,7 +101,7 @@ For each bullet, decide which of these it is.
 Three limits on directions:
 
 - **Never recommend one that widens what agents may do without asking**: merging, publishing, releasing, deleting, spending, signing in. Show it unticked, with one line on what it would allow here.
-- **Never offer one that contradicts a direction Infinitary already holds.** Show both, and say the existing one stands unless the captain replies.
+- **Never offer one that contradicts a direction Miko Crew already holds.** Show both, and say the existing one stands unless the captain replies.
 - **One preference, one direction.** Do not split a bullet into several or merge several into one; the captain is choosing their own earlier words back.
 
 `data/learnings.md` is facts kunchenguid/firstmate noted for itself.
@@ -113,9 +113,9 @@ Name each store on the card as staying where it is; read none of them.
 
 ## Second mates
 
-Infinitary has no second mates: one first mate routes every project's work.
+Miko Crew has no second mates: one first mate routes every project's work.
 
-| In kunchenguid/firstmate | In Infinitary |
+| In kunchenguid/firstmate | In Miko Crew |
 | --- | --- |
 | a second mate's `scope:` | a proposed Scope for each project it worked on, which the first mate uses to route asks |
 | hard rules in its `data/charter.md` that are about the work, not about being a second mate | proposed directions for those projects |
@@ -127,13 +127,13 @@ Infinitary has no second mates: one first mate routes every project's work.
 `.env` at a home's root may hold a pairing token for public replies, mail credentials, and provider and model keys.
 Check only whether it exists.
 On the card, offer each file by path; a tick starts one bring-secrets task that lists the file's names on the app's own card, where the captain picks what to keep.
-Say that kunchenguid/firstmate's pairing token and mail credentials have no use in Infinitary.
+Say that kunchenguid/firstmate's pairing token and mail credentials have no use in Miko Crew.
 
 ## Settings
 
 Report what each of these says, in plain words, folded under "Settings you may want again". Change none of them.
 
-| kunchenguid/firstmate | Where the captain sets it in Infinitary |
+| kunchenguid/firstmate | Where the captain sets it in Miko Crew |
 | --- | --- |
 | `config/crew-dispatch.json`, `config/crew-harness` | Settings → Intelligence: which model handles simple, normal and hard work |
 | `config/claude-accounts`, `config/codex-accounts`, account pins | Settings → Intelligence: accounts, and each project's Accounts |
@@ -145,7 +145,7 @@ Report what each of these says, in plain words, folded under "Settings you may w
 
 Name these in one folded list, with one line on what replaces each.
 
-| kunchenguid/firstmate | In Infinitary |
+| kunchenguid/firstmate | In Miko Crew |
 | --- | --- |
 | the watcher, turn-end guards, supervision host | the app supervises on its own |
 | `/afk` and `/quiet` | the phone app, which shows cards and takes answers while the captain is away |

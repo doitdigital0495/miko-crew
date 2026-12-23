@@ -30,13 +30,13 @@ export function standInCore() {
   let windows: ViewWindows | undefined;
   const dispatch = (async (channel, args, actor) => {
     asked.push({ channel, args });
-    if (channel === "inf:view:answer" && windows) {
-      const [id, said] = parseInvokeRequest("inf:view:answer", args);
+    if (channel === "miko:view:answer" && windows) {
+      const [id, said] = parseInvokeRequest("miko:view:answer", args);
       return windows.answered(id, said, actor);
     }
     // A read the home takes its time over, so a device can go mid-request.
-    if (channel === "inf:cards:list") return new Promise(() => {});
-    if (channel === "inf:app:healthcheck")
+    if (channel === "miko:cards:list") return new Promise(() => {});
+    if (channel === "miko:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -44,15 +44,15 @@ export function standInCore() {
         protocolVersion: PROTOCOL_VERSION,
         capabilities: [...HOME_CAPABILITIES],
       };
-    if (channel === "inf:cards:close") return { ok: true };
-    if (channel === "inf:home-move:start-here")
+    if (channel === "miko:cards:close") return { ok: true };
+    if (channel === "miko:home-move:start-here")
       return { ok: true, text: "Your first mate starts here again." };
     // A change the home reads against its real contract, as its dispatcher does.
-    if (channel === "inf:accounts:add" || channel === "inf:task:run")
+    if (channel === "miko:accounts:add" || channel === "miko:task:run")
       return { added: parseInvokeRequest(channel, args) };
-    if (channel === "inf:work:progress") return held.then(() => ({ text: "Noted." }));
+    if (channel === "miko:work:progress") return held.then(() => ({ text: "Noted." }));
     // A message the home reads against its real contract, answered by what it read.
-    if (channel === "inf:converse") {
+    if (channel === "miko:converse") {
       const [said] = parseInvokeRequest(channel, args) as [
         {
           files?: { text: string }[];
@@ -107,7 +107,7 @@ export async function stopHomeLinks(): Promise<void> {
 /**
  * A home on a free loopback port that can stop and start listening again,
  * keeping its pairing; `speaks` stands in the spelling of channel names it
- * writes, as a home that moved to Infinitary writes its own, and `changes`
+ * writes, as a home that moved to Miko Crew writes its own, and `changes`
  * the contract changes its welcome lists.
  *
  * Its pairing has no network of its own and names the port it listens on,
@@ -128,7 +128,7 @@ export async function home(
 ) {
   const core = standInCore();
   const left: DeviceView[] = [];
-  const dir = join(scratchDir("infinitary-home-link-"), "devices");
+  const dir = join(scratchDir("miko-crew-home-link-"), "devices");
   const port = await claimedPort();
   const pairing = new DevicePairing({
     dir,
@@ -201,7 +201,7 @@ export function follow(
     retryMs?: number[];
     pingMs?: number;
     onInvoke?: (channel: string, args: unknown) => Promise<unknown>;
-    /** The spelling of channel names it writes, as a device that moved to Infinitary writes its own. */
+    /** The spelling of channel names it writes, as a device that moved to Miko Crew writes its own. */
     speaks?: Spelling;
     /** The contract version its hello advertises, independent of named additions. */
     protocolVersion?: string;

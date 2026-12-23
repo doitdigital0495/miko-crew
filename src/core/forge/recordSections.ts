@@ -109,7 +109,7 @@ export function liveValidationData(summary: LiveValidationSummary): RecordData {
 }
 
 /** The log reader's own buttons, which a record section may draw (`evidence.card.html`). */
-const LOG_BUTTON = /<button type="button" data-inf-log="[^"<>]*"(?: data-inf-log-bytes="\d+")?>/g;
+const LOG_BUTTON = /<button type="button" data-miko-log="[^"<>]*"(?: data-miko-log-bytes="\d+")?>/g;
 
 /**
  * What a runbook's replacement draws that a merge card cannot hold, by the

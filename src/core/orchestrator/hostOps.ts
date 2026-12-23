@@ -85,7 +85,7 @@ function startWaitRefusal(
 function tagWaitRefusal(handle: string, audience: "tool" | "captain"): string {
   if (audience === "captain") return m.taskStartWaitsTag({ task: handle });
   // i18n-exempt: served to the first mate's start tools, never shown to a person
-  return `Cannot start ${handle} now: its moment is a tag, and it starts once one of its project's tags, matching its moment_tag when one is set, holds all the merged work it waits on, which Infinitary looks for every few minutes. Work that waits on nothing merged never reaches a tag.`;
+  return `Cannot start ${handle} now: its moment is a tag, and it starts once one of its project's tags, matching its moment_tag when one is set, holds all the merged work it waits on, which Miko Crew looks for every few minutes. Work that waits on nothing merged never reaches a tag.`;
 }
 
 /** The one line a Start puts before what waited on a started task's lane in the backlog. */
@@ -282,7 +282,7 @@ export class HostOps {
         return {};
       case "secrets-bring":
       case "secrets-keep":
-        // Its values ride their own request (`inf:secrets:keep`), never a card choice.
+        // Its values ride their own request (`miko:secrets:keep`), never a card choice.
         return {};
       case "turn-on-event-screen":
         this.eventScreen?.(effect.arg);

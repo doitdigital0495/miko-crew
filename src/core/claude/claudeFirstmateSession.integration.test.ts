@@ -170,7 +170,7 @@ describe("the Claude seat on the real client", () => {
 
     const served = api.requests[first];
     expect(served?.body.tools?.map((tool) => tool.name).sort()).toEqual(
-      tools.map((tool) => `mcp__infinitary__${tool.name}`).sort(),
+      tools.map((tool) => `mcp__mikocrew__${tool.name}`).sort(),
     );
     expect(tools).toHaveLength(FIRSTMATE_TOOLS.length);
     const system = (served?.body.system ?? []).map((block) => block.text ?? "").join("\n");

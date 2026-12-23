@@ -39,7 +39,7 @@ async function constellation(page: Page): Promise<string> {
 }
 
 test("a task with parts draws its running parts as a constellation, and its ring counts every part", async () => {
-  const userDataDir = scratchDir("infinitary-program-constellation-");
+  const userDataDir = scratchDir("miko-crew-program-constellation-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
   const worktree = (id: string) => {

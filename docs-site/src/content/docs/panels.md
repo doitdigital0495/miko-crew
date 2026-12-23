@@ -3,7 +3,7 @@ title: Panels
 description: Panels sit on the left and right sides of the window and show your tasks, your crew's activity and anything else you ask your first mate to build.
 ---
 
-A panel is a box on the side of the Infinitary window.
+A panel is a box on the side of the Miko Crew window.
 Panels sit on two rails, one on the left and one on the right, around your conversation with your first mate.
 A rail with nothing to show takes no room.
 
@@ -13,7 +13,7 @@ A collapsed panel can still say, in a few words, what it holds, such as how many
 
 ## The app's own panels
 
-Infinitary comes with these panels.
+Miko Crew comes with these panels.
 
 - **Activity**, at the bottom of the left rail.
   It shows what your first mate and your crew are doing, one line at a time.
@@ -79,7 +79,7 @@ You can remove a panel you asked for, or one you added.
 - **With the keyboard.**
   Press ⌫ on the arrow in the panel's header, or on its row in **Settings**, **Panels**.
 
-Infinitary asks first: **Remove** takes the panel away with its saved data, and **Cancel** keeps it.
+Miko Crew asks first: **Remove** takes the panel away with its saved data, and **Cancel** keeps it.
 While a crewmate is building the panel, it stays; remove it once that task's turn ends.
 The app's own panels cannot be removed, only hidden, and a panel that came with a runbook goes when you turn the runbook off.
 
@@ -97,7 +97,7 @@ See [Keyboard](/keyboard/).
 
 You can ask for a panel of your own.
 Tell your first mate what it should show, such as "Make me a panel that shows the weather in Tokyo".
-A crewmate builds it from the app's own parts, so it looks like the rest of Infinitary.
+A crewmate builds it from the app's own parts, so it looks like the rest of Miko Crew.
 
 After your crew has finished three tasks, an empty **Create your own panel** box appears at the top of the left rail.
 Click it to start the ask in the message box.
@@ -116,7 +116,7 @@ If a panel built earlier does not send this way, ask your first mate to update i
 ## Files a panel shows
 
 A panel you asked for can show you a PDF, a video, a picture or a sound, such as a report it fetched for you.
-Press the panel's button for it, such as **Show**, and the file opens in Infinitary's own viewer over the window.
+Press the panel's button for it, such as **Show**, and the file opens in Miko Crew's own viewer over the window.
 Page and zoom a PDF with the arrow keys and + or -, play a video with Space, and press Esc to go back to the panel.
 **Save** copies the file into your Downloads folder.
 The panel keeps its own copy of each file, up to 2 GB, and lets the oldest go first.
@@ -132,7 +132,7 @@ If another panel shares that data, it stays with the remaining panel.
 The app's own panels stay.
 Turn the switch back on to bring your panels back.
 
-If Infinitary closes twice just after starting, it turns your panels off by itself, in case one of them was the cause.
+If Miko Crew closes twice just after starting, it turns your panels off by itself, in case one of them was the cause.
 The switch then says so.
 Turn them back on when you are ready.
 
@@ -143,4 +143,4 @@ The dot shows when the panel's work in the background stopped or is paused, when
 Rest on the dot, or reach it with Tab, to see one line about it.
 Press the dot, or press Enter, to open its details, then use the button there: **Retry**, **Update panel**, **Ask again** or **Ask the first mate**.
 Press Esc to close the details.
-The Infinitary app on your iPhone or iPad shows the same dot; tap it to read the details.
+The Miko Crew app on your iPhone or iPad shows the same dot; tap it to read the details.

@@ -11,10 +11,10 @@ import { z } from "zod";
  * holds no window state, so the phone's page bundles it alone.
  */
 
-/** The id a panel's frame changes a setting through (`inf.action`). */
+/** The id a panel's frame changes a setting through (`miko.action`). */
 export const PANEL_SETTINGS_ACTION = "settings.change";
 
-/** What `inf:plugins:settings:change` needs from the page's host. */
+/** What `miko:plugins:settings:change` needs from the page's host. */
 export type SettingChanger = (
   extensionId: string,
   action: string,

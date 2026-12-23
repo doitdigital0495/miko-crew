@@ -201,7 +201,7 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
     )
     .toBe(true);
   await showCard(page, title);
-  const rows = cardBody(page, title).locator("[data-inf-ask-row]");
+  const rows = cardBody(page, title).locator("[data-miko-ask-row]");
   await expect(rows).toHaveCount(2, { timeout: 45_000 });
   const [reply, close] = OUTSIDE_ISSUE_WRITES.map((call) => `${call.method} ${call.path}`);
   await expect(rows.nth(0)).toContainText(reply as string);
@@ -259,7 +259,7 @@ test("a ticket in the captain's tracker hears how its fix ended through that int
   test.setTimeout(3 * 60_000);
   const userDataDir = arrange("infinitary-outside-ticket-");
   github = await startGitHubStub();
-  const notes = join(scratchDir("infinitary-outside-notes-"), "notes.json");
+  const notes = join(scratchDir("miko-crew-outside-notes-"), "notes.json");
   writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));
   launched = await launchApp({
     withMockProvider: true,

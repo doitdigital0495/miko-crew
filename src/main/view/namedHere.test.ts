@@ -34,7 +34,7 @@ describe("the first mate's own feed lines on a computer that controls it", () =>
         at: 2,
       },
     ];
-    expect(namedHere("inf:feed:recent", lines, () => "Studio Mac")).toEqual([
+    expect(namedHere("miko:feed:recent", lines, () => "Studio Mac")).toEqual([
       lines[0],
       { kind: "info", text: "Merging on Studio Mac", saidHere: true, at: 2 },
     ]);
@@ -49,7 +49,7 @@ describe("the first mate's own record, cards and places on a computer that contr
     namedHere(channel, answer, () => "MacBook Pro");
 
   it("names its computer in a task's own lines, readings and problem", () => {
-    const record = there("inf:tasks:detail", ownRecord()) as TaskDetail;
+    const record = there("miko:tasks:detail", ownRecord()) as TaskDetail;
     expect(
       record.activityLog.map((row) => [
         row.text,
@@ -84,16 +84,16 @@ describe("the first mate's own record, cards and places on a computer that contr
 
   it("names its computer in the cards it wrote itself, with the change bar moved", () => {
     const cards = ownCards();
-    const [update, pause, soundings] = there("inf:cards:list", cards) as Card[];
+    const [update, pause, soundings] = there("miko:cards:list", cards) as Card[];
     expect(update?.body).toContain("MacBook Pro has alpha 0.7.1-alpha.557.");
-    expect(update?.body).toContain("Update it sends MacBook Pro's Infinitary to it");
+    expect(update?.body).toContain("Update it sends MacBook Pro's Miko Crew to it");
     expect(update?.body).not.toMatch(/this computer/i);
     const mark = update?.changes?.marks[0] ?? -1;
     expect(update?.body.slice(mark)).toMatch(/^<p>Update it sends MacBook Pro/);
     expect(pause?.title).toBe("Your first mate cannot run on MacBook Pro right now");
     expect(soundings).toEqual(cards[2]);
-    expect(there("inf:cards:show", cards[0])).toEqual(update);
-    expect((there("inf:cards:show-past", pastUpdateCard()) as PastCard).body).toBe(update?.body);
+    expect(there("miko:cards:show", cards[0])).toEqual(update);
+    expect((there("miko:cards:show-past", pastUpdateCard()) as PastCard).body).toBe(update?.body);
   });
 
   it("says on that computer where a line said here as a place", () => {
@@ -104,7 +104,7 @@ describe("the first mate's own record, cards and places on a computer that contr
       at: 3,
       saidHere: true,
     };
-    const [named] = there("inf:feed:recent", [line]) as FeedLine[];
+    const [named] = there("miko:feed:recent", [line]) as FeedLine[];
     const movedThere = "harbour-site runs on MacBook Pro now. Its next task starts on MacBook Pro.";
     expect(named).toMatchObject({ text: movedThere, saidHere: true });
     // Worded again in the window's language from its fact, it still names that computer.

@@ -32,13 +32,13 @@ function rowOf(board: TaskBoard, cardId: string): { taskId: string; cardId: stri
 
 test("a Now panel row keeps a maximized card maximized when it points at the card in front or brings a put-aside one back", async () => {
   const home = subscribed(await seededHome());
-  const board = home["inf:tasks:board"] as TaskBoard;
+  const board = home["miko:tasks:board"] as TaskBoard;
   const bridge = fakeBridge(home);
-  const listed = home["inf:cards:list"];
+  const listed = home["miko:cards:list"];
   if (!Array.isArray(listed)) throw new Error("The home reads no cards");
   let cards = listed as Card[];
-  bridge.answer("inf:cards:list", () => cards);
-  bridge.answer("inf:cards:minimize", (id, minimized) => {
+  bridge.answer("miko:cards:list", () => cards);
+  bridge.answer("miko:cards:minimize", (id, minimized) => {
     cards = cards.map((card) => {
       if (card.id !== id) return card;
       const { minimized: _was, ...rest } = card;
@@ -46,12 +46,12 @@ test("a Now panel row keeps a maximized card maximized when it points at the car
     });
     return { ok: true };
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  const read = home["inf:settings:appearance:get"] as Appearance;
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  const read = home["miko:settings:appearance:get"] as Appearance;
   const appearance: Appearance = { ...read, defaultCardSize: "maximized" };
-  bridge.answer("inf:settings:appearance:get", () => appearance);
-  const prefs = home["inf:shell:preferences"] as ShellPreferences;
-  bridge.answer("inf:shell:preferences", () => ({ ...prefs, appearance }));
+  bridge.answer("miko:settings:appearance:get", () => appearance);
+  const prefs = home["miko:shell:preferences"] as ShellPreferences;
+  bridge.answer("miko:shell:preferences", () => ({ ...prefs, appearance }));
   await openSize();
   await openWindow(bridge);
 
@@ -73,7 +73,7 @@ test("a Now panel row keeps a maximized card maximized when it points at the car
 
   // Section: with every card put aside, a row brings its put-aside card back maximized.
   cards = cards.map((card) => ({ ...card, minimized: true }) as Card);
-  bridge.push("inf:cards", cards);
+  bridge.push("miko:cards", cards);
   await expect.poll(front).toBeNull();
   await openTask(rowOf(board, asideCard));
   await expect.poll(front).toBe(asideCard);

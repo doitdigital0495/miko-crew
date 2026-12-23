@@ -17,9 +17,9 @@ import { focusOn, pressKey } from "./windowKeys";
  * ships it (the captain's words: "our antigravity integration should just
  * use whatever sign-in that lives with their agy cli. we should not
  * separately manage sign-ins ... disable the multi-account feature all
- * together"; their answers "Start agy's own sign-in from Infinitary and pass
+ * together"; their answers "Start agy's own sign-in from Miko Crew and pass
  * Google's code" and "Wipe them and remove the extra rows"). Connecting runs
- * agy's own `agy acp --login` with no folder of Infinitary's and no
+ * agy's own `agy acp --login` with no folder of Miko Crew's and no
  * file-token switch, the chip then adds no second account, and the row menu
  * offers no other Google account. A saved setup with two folder sign-ins
  * moves once at start onto its active account: the other row goes, both
@@ -70,7 +70,7 @@ function seed(userDataDir: string, folders: boolean) {
       // e2e-fixture: input -- that folder sign-in's token, which the move must empty and delete.
       writeFileSync(token, "stand-in token bytes");
       // A second name for the token, as an agy still running would hold it open.
-      const outside = join(scratchDir("infinitary-agy-held-"), "token");
+      const outside = join(scratchDir("miko-crew-agy-held-"), "token");
       linkSync(token, outside);
       held.push(outside);
       accounts.push({
@@ -99,7 +99,7 @@ function launch(userDataDir: string, agy: ReturnType<typeof standInAgy>) {
     env: {
       ...ANTIGRAVITY_ONE_ACCOUNT,
       INFINITARY_CLAUDE_USAGE_URL: "http://127.0.0.1:9/usage",
-      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")),
     },
   });
 }
@@ -131,7 +131,7 @@ const ownFolderCards = (page: Awaited<ReturnType<typeof launch>>["page"]) =>
 
 test("connecting Antigravity runs agy's own sign-in, and the chip and row offer no second account", async () => {
   test.setTimeout(2 * 60_000);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seed(userDataDir, false);
   const agy = standInAgy({
     acp: { auth: "required", turns: [] },
@@ -155,7 +155,7 @@ test("connecting Antigravity runs agy's own sign-in, and the chip and row offer 
     const chip = list.locator(`[data-connect-provider="${ANTIGRAVITY_PROVIDER_ID}"]`);
     const warning = list.locator(`[data-sign-in-warning="${ANTIGRAVITY_PROVIDER_ID}"]`);
 
-    await test.step("the terms say Infinitary uses agy's sign-in, and Sign in with Google runs agy's own", async () => {
+    await test.step("the terms say Miko Crew uses agy's sign-in, and Sign in with Google runs agy's own", async () => {
       await expect(chip).toBeVisible({ timeout: 20_000 });
       await pressKey(chip, "Enter");
       await expect(warning).toContainText(m.accountsAntigravityWarningSignIn());
@@ -219,7 +219,7 @@ test("connecting Antigravity runs agy's own sign-in, and the chip and row offer 
 
 test("a saved setup with two Antigravity sign-ins moves once onto its active account", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   const held = seed(userDataDir, true);
   const agy = standInAgy({ acp: { tier: TIER, turns: [] } });
   const first = await launch(userDataDir, agy);

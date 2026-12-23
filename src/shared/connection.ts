@@ -101,7 +101,7 @@ export const fetchAppRequestSchema = z.strictObject({
   /**
    * Asks for the Ubuntu package for that system and chip rather than its
    * AppImage (major 15): the command for another computer
-   * asks it on Ubuntu 24.04 and 26.04 with no Infinitary installed, and
+   * asks it on Ubuntu 24.04 and 26.04 with no Miko Crew installed, and
    * installs it there (docs/devices.md, "Joining by a command"). Only this
    * home's own command asks it, so no older home is ever asked it.
    */
@@ -280,7 +280,7 @@ export const LOCAL_DOOR_FILES = { address: "address", pin: "pin", key: "key", ru
 export const LOCAL_DOOR_KEY_HEADER = "x-infinitary-local-key";
 /**
  * Where `infinitary-axi` posts on the local door's own listener, carrying
- * the door's key in the same header (docs/axi-commands.md, "Infinitary from
+ * the door's key in the same header (docs/axi-commands.md, "Miko Crew from
  * your terminal"). Only the door's listener answers it.
  */
 export const COMMAND_PATH = "/command";
@@ -299,7 +299,7 @@ export const CONNECTION_MAX_FRAME_BYTES = 64 * 1024 * 1024;
  */
 // i18n-exempt: a connection refusal, as every other refusal the link answers is English
 export const FRAME_REFUSAL =
-  "This message is too long to send to the other computer at once, so nothing was sent. Send fewer pictures or shorter files with it, or update Infinitary there.";
+  "This message is too long to send to the other computer at once, so nothing was sent. Send fewer pictures or shorter files with it, or update Miko Crew there.";
 
 const versionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
 
@@ -310,7 +310,7 @@ const versionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
  * it reads nothing from it. A device that knows no such channel ignores it,
  * as it does any push it does not read.
  */
-export const REPLACED_PUSH_CHANNEL = "inf:replaced";
+export const REPLACED_PUSH_CHANNEL = "miko:replaced";
 
 /**
  * The contract change by which a phone says how long its catch-up took
@@ -334,7 +334,7 @@ export const DEVICE_ABILITIES = "device-abilities";
  * The live push that tells a computer's work its own switches again when
  * either changes (`device-abilities`), as its welcome's `abilities` did.
  */
-export const OWN_ABILITIES_LIVE = "inf:devices:own-abilities";
+export const OWN_ABILITIES_LIVE = "miko:devices:own-abilities";
 /** A computer's own switches, as its work hears them: may it control, and may it be given work. */
 export const ownAbilitiesSchema = z.strictObject({ control: z.boolean(), work: z.boolean() });
 export type OwnAbilities = z.infer<typeof ownAbilitiesSchema>;
@@ -348,8 +348,8 @@ export type ConnectionCursor = z.infer<typeof connectionCursorSchema>;
 
 /**
  * The spellings of channel names a side reads (`@shared/codeNames`; the
- * Infinitary rename, docs/connection.md "Two spellings"): `fm` for
- * `inf:cards`, `inf` for `inf:cards`. Each side writes a name in its own
+ * Miko Crew rename, docs/connection.md "Two spellings"): `fm` for
+ * `miko:cards`, `inf` for `miko:cards`. Each side writes a name in its own
  * spelling when the other reads it, and in `fm` otherwise; a side that says
  * nothing reads only `fm`. Open strings, so a later spelling still parses.
  */

@@ -254,7 +254,7 @@ describe("what of a shell command leaves (bounded check)", () => {
           bash_command: shape.program,
         });
         expect(off.flat, label).not.toHaveProperty("tool_input");
-        expect(off.flat, label).not.toHaveProperty("infinitary.shell.folder");
+        expect(off.flat, label).not.toHaveProperty("mikocrew.shell.folder");
         for (const words of [...shape.hidden, ...shape.secrets, "packages/app", "unit tests"])
           expect(off.text, label).not.toContain(words);
 
@@ -266,17 +266,17 @@ describe("what of a shell command leaves (bounded check)", () => {
         expect(parameters.full_command.length, label).toBeLessThanOrEqual(AUDIT_COMMAND_LEAVES_MAX);
         expect(parameters.description, label).toBe("Run the unit tests");
         expect(JSON.parse(on.flat.tool_input ?? "{}").command, label).toBe(parameters.full_command);
-        expect(on.flat["infinitary.shell.folder"], label).toBe("packages/app");
+        expect(on.flat["mikocrew.shell.folder"], label).toBe("packages/app");
         expect(on.flat.duration_ms, label).toBe(
           "durationMs" in answer ? String(answer.durationMs) : undefined,
         );
-        expect(on.flat["infinitary.shell.job_id"], label).toBe(
+        expect(on.flat["mikocrew.shell.job_id"], label).toBe(
           "jobId" in answer ? answer.jobId : undefined,
         );
       }
   });
 
-  it("names a background job's end under Infinitary's own name, with its code and time", () => {
+  it("names a background job's end under Miko Crew's own name, with its code and time", () => {
     const { text, flat } = sent(
       {
         ...BASE,
@@ -289,12 +289,12 @@ describe("what of a shell command leaves (bounded check)", () => {
       },
       false,
     );
-    expect(text).toContain('"stringValue":"infinitary.shell.job_end"');
+    expect(text).toContain('"stringValue":"mikocrew.shell.job_end"');
     expect(flat).toMatchObject({
       "event.name": "shell.job_end",
       tool_use_id: "toolu_01",
-      "infinitary.shell.job_id": "a1b2c3d4",
-      "infinitary.shell.exit_code": JSON.stringify({ intValue: "3" }),
+      "mikocrew.shell.job_id": "a1b2c3d4",
+      "mikocrew.shell.exit_code": JSON.stringify({ intValue: "3" }),
       success: "false",
       duration_ms: "61250",
     });

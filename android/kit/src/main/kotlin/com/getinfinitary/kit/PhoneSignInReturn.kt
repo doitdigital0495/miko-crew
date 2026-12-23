@@ -15,7 +15,7 @@ import java.net.Socket
 import java.net.URI
 
 /**
- * A sign-in page the computer would open for its view (`inf:app:sign-in-page`): the page, the return's id, and the port
+ * A sign-in page the computer would open for its view (`miko:app:sign-in-page`): the page, the return's id, and the port
  * of the computer's own loopback address the page sends the browser back to (docs/android.md, "Google in Settings").
  */
 data class PhoneSignInPage(val url: String, val id: String, val port: Int) {

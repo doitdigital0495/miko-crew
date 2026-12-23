@@ -3,8 +3,8 @@
     {
       "id": "whats-new-follow-on-x",
       "kind": "improvement",
-      "title": "What's new ends by linking Infinitary's own news account",
-      "body": "A What's new note that lists changes now ends with one line that links Infinitary's own account, where news comes out between releases, in your language. The docs' Get help page links it too, and the docs header has its icon beside the community server's.",
+      "title": "What's new ends by linking Miko Crew's own news account",
+      "body": "A What's new note that lists changes now ends with one line that links Miko Crew's own account, where news comes out between releases, in your language. The docs' Get help page links it too, and the docs header has its icon beside the community server's.",
       "area": "updates",
       "picture": {
         "dark": "whats-new-follow-on-x-dark.webp",

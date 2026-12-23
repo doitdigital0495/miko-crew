@@ -262,8 +262,8 @@ test.afterEach(() => {
  * "Automatic on a Windows home").
  */
 function nodeProject(git: string): string {
-  const dir = scratchDir("infinitary-windows-repo-");
-  const origin = scratchDir("infinitary-windows-origin-");
+  const dir = scratchDir("miko-crew-windows-repo-");
+  const origin = scratchDir("miko-crew-windows-origin-");
   execFileSync(git, ["init", "--bare", "--initial-branch=main", origin]);
   const run = (...args: string[]) => execFileSync(git, ["-C", dir, ...args]);
   run("init", "--initial-branch=main");
@@ -334,7 +334,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     expect(top.map((process) => process.parent.toLowerCase())).toEqual(["explorer.exe"]);
   });
 
-  await test.step("while the Git offer holds the data folder with no door open yet, the link command says Infinitary is open here but did not answer", async () => {
+  await test.step("while the Git offer holds the data folder with no door open yet, the link command says Miko Crew is open here but did not answer", async () => {
     // The window takes the folder's lock, a file Chromium holds open that names no process, before
     // it offers Git, and opens the door the command asks at only once the offer is answered.
     let said = "";
@@ -528,7 +528,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       const holder = await holdLockAsStandIn({
         lockFile: join(dataDir, "lockfile"),
         window: lockWindow,
-        control: scratchDir("infinitary-windows-holder-"),
+        control: scratchDir("miko-crew-windows-holder-"),
       });
       holders.push(holder);
       return holder;
@@ -976,7 +976,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     try {
       const { link } = home.pairing.invite({ kind: "work", at: `127.0.0.1:${home.port}` });
       // The line Devices on a Windows home shows for another user on that PC,
-      // naming Infinitary in the folder of whoever runs it.
+      // naming Miko Crew in the folder of whoever runs it.
       const line = joinCommand({
         for: "another-user",
         link,
@@ -1169,8 +1169,8 @@ test("the Windows installer installs for this person, offers Git, starts the com
     const user = userInfo().username;
     const home = await standInHome({ anotherComputer: true });
     // The home's data folder, where the join's fixed command finds its door
-    // as it finds an open Infinitary's on a Mac or a Linux computer.
-    const homeData = scratchDir("infinitary-windows-door-");
+    // as it finds an open Miko Crew's on a Mac or a Linux computer.
+    const homeData = scratchDir("miko-crew-windows-door-");
     const door = await PhoneDoor.open({
       dir: join(homeData, PHONE_DOOR_FOLDER),
       invite: () => home.pairing.invite({ kind: "mac", at: `127.0.0.1:${home.port}` }),
@@ -1383,7 +1383,7 @@ async function jobPidsFile(git: string, repo: string): Promise<string> {
 
 /**
  * A home on this PC's loopback, standing in another Windows account's
- * Infinitary, as a Mac home stands in another macOS user in run-work.spec.ts:
+ * Miko Crew, as a Mac home stands in another macOS user in run-work.spec.ts:
  * its own account is never this one unless `ownSid` names it. `reached` lists each computer that
  * reached it to take its work, once per contact.
  */
@@ -1393,7 +1393,7 @@ async function standInHome(
   const ownSid = options.ownSid ?? "S-1-5-21-1000000000-1000000000-1000000000-1999";
   const port = await claimedPort();
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-windows-home-"), "devices"),
+    dir: join(scratchDir("miko-crew-windows-home-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     port,
@@ -1403,12 +1403,12 @@ async function standInHome(
     // runs work (`joinedKind`, docs/devices.md, "Joining").
     ...(options.anotherComputer ? { joinsFromAnotherMac: true } : {}),
   });
-  /** What a window offered `inf:secrets:enroll` while the home asked it to approve secret uses. */
+  /** What a window offered `miko:secrets:enroll` while the home asked it to approve secret uses. */
   const enrolls: unknown[] = [];
   const connection = startConnection({
     dispatch: (async (channel, rawArgs) => {
       // As the captain's switch on its Devices row does (`ask-phone`): the next read answers `asked`.
-      if (options.asksApproval && channel === "inf:secrets:approvals")
+      if (options.asksApproval && channel === "miko:secrets:approvals")
         return {
           availability: "available",
           home: "stand-in-home",
@@ -1417,7 +1417,7 @@ async function standInHome(
           asked: true,
           waiting: [],
         };
-      if (options.asksApproval && channel === "inf:secrets:enroll") {
+      if (options.asksApproval && channel === "miko:secrets:enroll") {
         enrolls.push((rawArgs as unknown[])[0]);
         return null;
       }
@@ -1511,7 +1511,7 @@ function closeProcessTree(pid: number): void {
 
 /** The force stop of a suspended stand-in run, through its recorded birth (see its caller). */
 async function suspendedRunForce(): Promise<void> {
-  const folder = scratchDir("infinitary-installed-force-");
+  const folder = scratchDir("miko-crew-installed-force-");
   const heartbeat = join(folder, "heartbeat");
   const reading = join(folder, "reading");
   const startedAt = new Date().toISOString();

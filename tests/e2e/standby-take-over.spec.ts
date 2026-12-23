@@ -156,12 +156,12 @@ async function joinHomeAs(home: LaunchedApp, dataDir: string, name: string, kind
 
 test("a copy's window takes over once the home is gone, bringing in the newer copy first, and the old home that returns steps down to it by itself", async () => {
   test.setTimeout(420_000);
-  const proDir = scratchDir("infinitary-take-over-pro-");
+  const proDir = scratchDir("miko-crew-take-over-pro-");
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
   apps.push(pro);
 
   // Mac Studio: its app's data folder, with the work folder inside it.
-  const studioRoot = scratchDir("infinitary-take-over-studio-");
+  const studioRoot = scratchDir("miko-crew-take-over-studio-");
   const dataDir = join(studioRoot, "work");
   const studioPort = await claimedPort();
   const studioCopies = await claimedPort();
@@ -195,7 +195,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
   let studioRun = startStudio();
 
   // Mac mini: another computer that keeps a copy.
-  const miniDir = join(scratchDir("infinitary-take-over-mini-"), "work");
+  const miniDir = join(scratchDir("miko-crew-take-over-mini-"), "work");
   const miniId = await joinHomeAs(pro, miniDir, "Mac mini", "work");
   const mini = startHelper({
     dataDir: miniDir,

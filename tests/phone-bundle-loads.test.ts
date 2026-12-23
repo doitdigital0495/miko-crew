@@ -9,7 +9,7 @@ import { type PhoneBinaryReading, phoneBundleLoadGaps } from "../scripts/phone-b
 // commands: "unfixed" from the project before the runpath setting, "fixed" after it.
 const FIXTURES = join(__dirname, "fixtures", "phone-bundle-loads");
 const reading = (state: "unfixed" | "fixed", part: "app" | "widget"): PhoneBinaryReading => ({
-  binary: part === "app" ? "Infinitary" : "PlugIns/InfinitaryWidget.appex/InfinitaryWidget",
+  binary: part === "app" ? "Miko Crew" : "PlugIns/MikoCrewWidget.appex/MikoCrewWidget",
   loadCommands: readFileSync(join(FIXTURES, `${state}-${part}.txt`), "utf8"),
 });
 // The built bundle's Frameworks folder holds this one file, Xcode's copy of the library.
@@ -21,8 +21,8 @@ describe("a phone bundle's required @rpath loads", () => {
     expect(
       phoneBundleLoadGaps([reading("unfixed", "app"), reading("unfixed", "widget")], inBuiltBundle),
     ).toEqual([
-      "Infinitary requires @rpath/libswiftCompatibilitySpan.dylib, but its runpaths (/usr/lib/swift) reach no file in the bundle",
-      "PlugIns/InfinitaryWidget.appex/InfinitaryWidget requires @rpath/libswiftCompatibilitySpan.dylib, but its runpaths " +
+      "Miko Crew requires @rpath/libswiftCompatibilitySpan.dylib, but its runpaths (/usr/lib/swift) reach no file in the bundle",
+      "PlugIns/MikoCrewWidget.appex/MikoCrewWidget requires @rpath/libswiftCompatibilitySpan.dylib, but its runpaths " +
         "(/usr/lib/swift) reach no file in the bundle",
     ]);
   });
@@ -37,9 +37,9 @@ describe("a phone bundle's required @rpath loads", () => {
     expect(
       phoneBundleLoadGaps([reading("fixed", "app"), reading("fixed", "widget")], () => false),
     ).toEqual([
-      "Infinitary requires @rpath/libswiftCompatibilitySpan.dylib, but its runpaths (/usr/lib/swift, @executable_path/Frameworks) " +
+      "Miko Crew requires @rpath/libswiftCompatibilitySpan.dylib, but its runpaths (/usr/lib/swift, @executable_path/Frameworks) " +
         "reach no file in the bundle",
-      "PlugIns/InfinitaryWidget.appex/InfinitaryWidget requires @rpath/libswiftCompatibilitySpan.dylib, but its runpaths " +
+      "PlugIns/MikoCrewWidget.appex/MikoCrewWidget requires @rpath/libswiftCompatibilitySpan.dylib, but its runpaths " +
         "(/usr/lib/swift, @executable_path/Frameworks, @executable_path/../../Frameworks) reach no file in the bundle",
     ]);
   });

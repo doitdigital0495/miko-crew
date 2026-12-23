@@ -165,7 +165,7 @@ function seedHome(dir: string) {
   seedCard(cards, {
     id: "invite",
     title: INVITE_CARD,
-    body: "<p>Make a link here, then paste it into Infinitary on your iMac.</p>",
+    body: "<p>Make a link here, then paste it into Miko Crew on your iMac.</p>",
     actions: [
       {
         id: "open",
@@ -300,7 +300,7 @@ const recordFiles = (dir: string) =>
 test("a second Mac joins at its first launch, controls this Firstmate, rides out its restart, and leaves", async () => {
   // Three launches of the Mac where Firstmate lives or the one that joins it.
   test.setTimeout(180_000);
-  const homeDir = scratchDir("infinitary-view-home-");
+  const homeDir = scratchDir("miko-crew-view-home-");
   seedHome(homeDir);
   const proEnv = { INFINITARY_DEVICE_NAME: "MacBook Pro" };
   const airEnv = { INFINITARY_DEVICE_NAME: "MacBook Air" };
@@ -542,9 +542,9 @@ test("a file given on the Mac that controls goes with the message up to 25 MB, a
   // A view whose home lists message-any-files takes any file up to 25 MB, and this
   // view-only Mac refuses one over it (docs/view.md, "What the window asks").
   test.setTimeout(120_000);
-  const homeDir = scratchDir("infinitary-view-files-home-");
+  const homeDir = scratchDir("miko-crew-view-files-home-");
   seedHome(homeDir);
-  const files = scratchDir("infinitary-view-files-");
+  const files = scratchDir("miko-crew-view-files-");
   const pdf = join(files, "Harbour survey.pdf");
   const pdfBytes = Buffer.concat([
     Buffer.from("%PDF-1.7\n%"),
@@ -733,7 +733,7 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
         window.infinitary.devices.invite({ kind: "mac" }),
       );
       // The command's join, as it runs in Terminal there, with its yes.
-      const workDir = join(scratchDir("infinitary-view-mini-"), "work");
+      const workDir = join(scratchDir("miko-crew-view-mini-"), "work");
       const joined = await joinHome({
         text: invite.link,
         dataDir: workDir,

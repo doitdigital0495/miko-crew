@@ -45,7 +45,7 @@ async function working() {
   seedProject(h.db, {
     id: "meter",
     name: "meter",
-    path: scratchDir("infinitary-meter-"),
+    path: scratchDir("miko-crew-meter-"),
     origin: "https://github.com/octo/meter.git",
     delivery: "direct-pr",
   });

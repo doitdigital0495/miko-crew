@@ -39,7 +39,7 @@ vi.setConfig({ testTimeout: 300_000 });
 
 describe.runIf(LIVE)("Antigravity on this computer's own sign-in", () => {
   it("runs the largest of the app's crewmate tools and emit_card, cutting none", async () => {
-    const home = scratchDir("infinitary-antigravity-live-");
+    const home = scratchDir("miko-crew-antigravity-live-");
     const cwd = join(home, "project");
     mkdirSync(cwd, { recursive: true });
     const tools = bindTools(CREWMATE_TOOLS, crewmateToolDelegate());

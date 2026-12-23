@@ -35,7 +35,7 @@ describe("PersonalExtensions and a panel's kept files", () => {
   const REPORT = realpathSync("tests/fixtures/pdf/boiler-service-report.pdf");
   const REPORT_SHA = createHash("sha256").update(readFileSync(REPORT)).digest("hex");
   const KEEPER = [
-    'import type { ServerContext } from "@infinitary/contracts";',
+    'import type { ServerContext } from "@mikocrew/contracts";',
     "export const actions = {",
     "  keep: (input: unknown, context: ServerContext) => context.files.keep(input as string),",
     "};",

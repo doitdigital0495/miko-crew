@@ -3,13 +3,13 @@
     {
       "id": "welcome-aboard-captain",
       "kind": "improvement",
-      "title": "The first screen says welcome aboard Infinitary",
-      "body": "On a new setup, the first screen says Welcome aboard Infinitary, Captain. Your first mate asks to be set up on a computer that stays on, and says your other devices need that first mate awake. The subscription choices stay the same.",
+      "title": "The first screen says welcome aboard Miko Crew",
+      "body": "On a new setup, the first screen says Welcome aboard Miko Crew, Captain. Your first mate asks to be set up on a computer that stays on, and says your other devices need that first mate awake. The subscription choices stay the same.",
       "area": "firstmate",
       "picture": {
         "dark": "welcome-aboard-captain-dark.webp",
         "light": "welcome-aboard-captain-light.webp",
-        "alt": "The first screen, with the first mate above Welcome aboard Infinitary, Captain, and a short line about the crew."
+        "alt": "The first screen, with the first mate above Welcome aboard Miko Crew, Captain, and a short line about the crew."
       },
       "provenance": { "origin": "change" }
     },

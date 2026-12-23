@@ -57,7 +57,7 @@ async function setup() {
   secretHistorySchema.parse(secretsView.history[0]);
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:secrets:view") return secretsView;
+      if (channel === "miko:secrets:view") return secretsView;
       throw new Error(`Unexpected request: ${channel}`);
     }) as CoreDispatch,
   });
@@ -69,7 +69,7 @@ it("sends an older view the Secrets view without Always allowed, and a current v
   const changes = ["secrets-from-a-view", "web-search-services"];
   const older = await connectClient(grant, { changes });
   const current = await connectClient(grant, { changes: [...changes, "secrets-always-allowed"] });
-  const read = await older.invoke("inf:secrets:view", []);
+  const read = await older.invoke("miko:secrets:view", []);
   expect(olderSecrets.safeParse(read).success).toBe(true);
   expect(read.grants).toBeUndefined();
   expect(read.grantChoices).toBeUndefined();
@@ -77,7 +77,7 @@ it("sends an older view the Secrets view without Always allowed, and a current v
   expect(read.question?.about).toEqual({ kind: "forget", ref: "staging" });
   expect(read.history[0]).not.toHaveProperty("grant");
   expect(read.history[0]?.approval).toBe("rule");
-  expect(secretsViewSchema.parse(await current.invoke("inf:secrets:view", []))).toEqual(
+  expect(secretsViewSchema.parse(await current.invoke("miko:secrets:view", []))).toEqual(
     secretsView,
   );
   await older.close();

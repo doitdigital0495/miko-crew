@@ -1,9 +1,9 @@
 /* The stage part's marks: each holds its canvases centered, over nothing it lays out. */
-[data-inf-stage] {
+[data-miko-stage] {
   position: relative;
   pointer-events: none;
 }
-[data-inf-stage] canvas {
+[data-miko-stage] canvas {
   position: absolute;
   /* physical: centered both ways with the transform, the same in either direction */
   left: 50%;

@@ -16,7 +16,7 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "f4eca0dd4a180786"
-  "#the-addresses-of-infinitarys-own-mcp-connections":
+  "#the-addresses-of-miko-crews-own-mcp-connections":
     "4c5abda72eb12768"
   "#mcp-servers-on-this-computer":
     "b192c7f15c4bcc97"
@@ -66,19 +66,19 @@ source:
     "bab1f76afa9a90de"
   "#what-the-audit-log-leaves-out":
     "b8c39dcd133b423f"
-  "#infinitary-is-its-own-harness":
+  "#miko-crew-is-its-own-harness":
     "d9d106eb6360d399"
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
-title: Quản lý Infinitary trong tổ chức của bạn
+title: Quản lý Miko Crew trong tổ chức của bạn
 description: Dành cho quản trị viên. Tắt trình duyệt của thủy thủ đoàn, quyền truy cập từ xa, Chẩn đoán và báo cáo mức sử dụng của riêng một người, giới hạn các trang web mà trình duyệt của thủy thủ đoàn mở và các tài khoản nó đăng nhập vào, yêu cầu sự đồng ý trước khi thiết bị khác điều khiển một máy tính, giới hạn mức thủy thủ đoàn tự làm và chạy hook của riêng bạn trước mỗi thao tác của thủy thủ đoàn, giới hạn các máy chủ MCP mà thủy thủ đoàn kết nối tới, các kỹ năng mà nó đọc và nơi lấy quy trình và bảng của nó, trên các máy tính bạn quản lý, bằng hồ sơ cấu hình Mac, Chính sách Nhóm của Windows hoặc một tệp chính sách, và gửi mức sử dụng, lỗi và nhật ký kiểm tra tới bộ thu thập của riêng bạn.
 ---
 
-Trang này dành cho quản trị viên của các máy tính chạy Infinitary.
-Chính sách bạn đặt sẽ tắt một số phần của Infinitary trên máy tính bạn quản lý, và cả người dùng máy lẫn các dự án nó làm việc đều không thể bật lại.
-Infinitary không cần tài khoản hay máy chủ nào của chúng tôi cho việc này: mỗi máy tính đọc chính sách từ những nơi chỉ quản trị viên mới ghi được.
+Trang này dành cho quản trị viên của các máy tính chạy Miko Crew.
+Chính sách bạn đặt sẽ tắt một số phần của Miko Crew trên máy tính bạn quản lý, và cả người dùng máy lẫn các dự án nó làm việc đều không thể bật lại.
+Miko Crew không cần tài khoản hay máy chủ nào của chúng tôi cho việc này: mỗi máy tính đọc chính sách từ những nơi chỉ quản trị viên mới ghi được.
 
 ## Những gì bạn có thể tắt {#what-you-can-turn-off}
 
@@ -88,14 +88,14 @@ Mỗi cài đặt là một công tắc: `true` tắt phần của nó, còn `fa
 | --- | --- |
 | `disableBrowser` | Trình duyệt của thủy thủ đoàn. Không tác vụ nào mở trang web trong trình duyệt riêng của nó, và tác vụ không có thẻ mục **Trình duyệt**. Trình duyệt đang mở sẽ đóng lại. |
 | `disableRemoteAccess` | Mọi kết nối từ hoặc tới thiết bị khác. Điện thoại, máy tính bảng và máy tính khác không thể ghép nối hay kết nối, và Tailscale tích hợp, kết nối qua SSH, bản sao thuyền phó giữ trên máy tính khác cùng thông báo trên điện thoại đều dừng. Chỉ cửa sổ và dòng lệnh của chính máy tính này tới được thuyền phó của nó. |
-| `disableDiagnostics` | Chẩn đoán. Infinitary không giữ và không gửi Chẩn đoán từ máy tính này hay từ các điện thoại đã ghép nối với nó, và quên ID cài đặt cùng các sự kiện đang chờ gửi. |
+| `disableDiagnostics` | Chẩn đoán. Miko Crew không giữ và không gửi Chẩn đoán từ máy tính này hay từ các điện thoại đã ghép nối với nó, và quên ID cài đặt cùng các sự kiện đang chờ gửi. |
 | `disableUsageConnection` | Báo cáo mức sử dụng của riêng người dùng. Không thể thêm hay sửa kết nối báo cáo nào trong Cài đặt, và kết nối đã lưu không gửi gì, trong khi **Gỡ bỏ** vẫn còn. Thiết lập báo cáo của công ty trong cài đặt được quản lý của Claude Code không phải kết nối này và vẫn tiếp tục báo cáo. |
 
 Mỗi máy tính đọc chính sách của riêng nó.
 Khi một tác vụ chạy trên một máy tính khác của cùng người đó, nó tuân theo chính sách nghiêm ngặt hơn trong hai máy, nên chính sách trên máy tính nơi thuyền phó ở cũng áp dụng cho công việc nó gửi đi nơi khác.
 Chẩn đoán và kết nối báo cáo mức sử dụng chỉ gửi từ máy tính nơi thuyền phó ở, nên `disableDiagnostics` và `disableUsageConnection` áp dụng tại đó.
 
-Phiên bản Infinitary không biết một khóa sẽ liệt kê khóa đó trong Cài đặt và không tắt gì vì nó.
+Phiên bản Miko Crew không biết một khóa sẽ liệt kê khóa đó trong Cài đặt và không tắt gì vì nó.
 
 ## Chỉ cho phép một số loại kết nối từ xa {#allow-only-some-kinds-of-remote-connection}
 
@@ -123,18 +123,18 @@ Trên Windows, đặt chính sách đó thành **Disabled**, hoặc bật nó m�
 ## Hỏi người dùng trước khi thiết bị khác điều khiển một máy tính {#ask-the-person-before-another-device-drives-a-computer}
 
 Thêm một công tắc nữa, `requireLocalApproval`, giữ quyền truy cập từ xa bật nhưng hỏi trước.
-Trên máy tính mà chính sách của chính nó đặt công tắc này thành `true`, không thiết bị nào khác điều khiển Infinitary ở đó cho đến khi người ngồi trước máy tính đó đồng ý:
+Trên máy tính mà chính sách của chính nó đặt công tắc này thành `true`, không thiết bị nào khác điều khiển Miko Crew ở đó cho đến khi người ngồi trước máy tính đó đồng ý:
 
-- thuyền phó trên máy tính khác mở một cuộc trò chuyện của thủy thủ đoàn ở đó, gửi tin nhắn cho nó, sao chép tệp từ đó, hoặc cập nhật Infinitary ở đó;
+- thuyền phó trên máy tính khác mở một cuộc trò chuyện của thủy thủ đoàn ở đó, gửi tin nhắn cho nó, sao chép tệp từ đó, hoặc cập nhật Miko Crew ở đó;
 - một cửa sổ trên máy tính khác, hoặc điện thoại hay máy tính bảng, điều khiển thuyền phó sống ở đó.
 
-Người đó trả lời trong cửa sổ Infinitary trên máy tính đó, trong thông báo hệ thống có **Cho phép** và **Để sau**, hoặc, trên máy tính không có màn hình, bằng `work allow` và `work end` trong cửa sổ dòng lệnh.
+Người đó trả lời trong cửa sổ Miko Crew trên máy tính đó, trong thông báo hệ thống có **Cho phép** và **Để sau**, hoặc, trên máy tính không có màn hình, bằng `work allow` và `work end` trong cửa sổ dòng lệnh.
 Chương trình do thủy thủ đoàn khởi chạy không thể trả lời.
 Một sự đồng ý ghi rõ thiết bị đã hỏi và kéo dài 8 giờ, trừ khi người đó kết thúc sớm hơn trong Cài đặt hoặc bằng `work end`.
 Bản cập nhật lần nào cũng hỏi, ghi rõ phiên bản hiện có ở đó và phiên bản sẽ được cập nhật lên.
 Trong terminal, `work allow --update` cho phép riêng lần cập nhật đó.
 Trong khi máy tính chờ, tác vụ của thiết bị kia hiển thị **Đang chờ đồng ý trên** máy tính đó.
-Sau **Để sau**, tác vụ do Infinitary tự đặt sẽ chuyển sang máy tính khác, còn tác vụ bạn đặt trên máy tính đó sẽ chờ trong Kho chờ cho đến khi bạn bắt đầu nó.
+Sau **Để sau**, tác vụ do Miko Crew tự đặt sẽ chuyển sang máy tính khác, còn tác vụ bạn đặt trên máy tính đó sẽ chờ trong Kho chờ cho đến khi bạn bắt đầu nó.
 
 ## Chế độ phê duyệt và rà soát tự động {#approval-modes-and-automatic-review}
 
@@ -204,13 +204,13 @@ Chúng chạy trước hook riêng của mỗi người, ở mọi thao tác ch�
 ```
 
 Mỗi sự kiện chứa các nhóm hook, và `matcher` của mỗi nhóm nêu các thao tác nhóm đó bao quát trên mọi mô hình, chẳng hạn `Bash` cho lệnh shell hoặc `Edit|Write` cho chỉnh sửa và tệp mới.
-Infinitary chạy hook `command` ở `PreToolUse`, trước một thao tác, và ở `PostToolUse`, sau thao tác đó; Cài đặt liệt kê hook của bất kỳ sự kiện hay loại nào khác là không chạy.
+Miko Crew chạy hook `command` ở `PreToolUse`, trước một thao tác, và ở `PostToolUse`, sau thao tác đó; Cài đặt liệt kê hook của bất kỳ sự kiện hay loại nào khác là không chạy.
 Hook trả lời giống như trong Claude Code: trước một thao tác, mã thoát 2 hoặc `deny` dừng thao tác, và `ask` giữ thao tác chờ người đó đồng ý; sau một thao tác, mã thoát 2 hoặc `block` làm kết quả của nó thất bại.
 Hook không khởi động được, hoặc chạy quá `timeout` của nó tính bằng giây (60 khi bỏ trống), sẽ dừng thao tác, hoặc làm kết quả thất bại khi đã chạy xong.
 
 Cài mỗi chương trình mà hook chạy ở một đường dẫn tuyệt đối, trong một thư mục chỉ quản trị viên mới ghi được, vì ai đổi được chương trình thì người đó quyết định hook làm gì.
-Hook mà Infinitary không chạy được đúng như đã viết sẽ dừng mọi thao tác nó bao quát, để một lỗi không bao giờ cho thao tác lọt qua: một chương trình hoặc script ghi thiếu đường dẫn tuyệt đối, một tệp trong thư mục của dự án, một `matcher` không phải biểu thức chính quy, hoặc một `timeout` không nằm trong khoảng 1 đến 600 giây.
-Infinitary không đọc bộ lọc `if` của Claude Code, nên hook có bộ lọc này chạy ở mọi thao tác mà `matcher` của nó bao quát.
+Hook mà Miko Crew không chạy được đúng như đã viết sẽ dừng mọi thao tác nó bao quát, để một lỗi không bao giờ cho thao tác lọt qua: một chương trình hoặc script ghi thiếu đường dẫn tuyệt đối, một tệp trong thư mục của dự án, một `matcher` không phải biểu thức chính quy, hoặc một `timeout` không nằm trong khoảng 1 đến 600 giây.
+Miko Crew không đọc bộ lọc `if` của Claude Code, nên hook có bộ lọc này chạy ở mọi thao tác mà `matcher` của nó bao quát.
 
 Hook của mọi nơi được kết hợp, và mỗi hook chạy một lần dù bao nhiêu nơi nêu nó.
 Một nơi không đọc được sẽ không thêm hook nào và bật `allowManagedHooksOnly`.
@@ -244,16 +244,16 @@ Khi nhiều nơi cùng đặt `allowedMcpServers`, một máy chủ chỉ chạy
 Công cụ bị bất kỳ nơi nào từ chối thì bị từ chối.
 Tên công cụ cũng có thể chứa `*`, nên `delete_*` từ chối mọi công cụ có tên bắt đầu bằng `delete_`.
 Notion, Linear, Atlassian, Slack và các dịch vụ của Google cũng kết nối qua máy chủ MCP, được so khớp theo những địa chỉ như `https://mcp.slack.com/mcp` và `https://gmailmcp.googleapis.com/mcp/v1`.
-Riêng Outlook được so khớp theo lệnh chứ không theo địa chỉ: `["infinitary-outlook-mcp", "--tenant", "contoso.com"]` cho tài khoản cơ quan hoặc trường học, với đối tượng thuê đúng như đã nhập, hoặc `["infinitary-outlook-mcp", "--personal"]` cho tài khoản cá nhân.
+Riêng Outlook được so khớp theo lệnh chứ không theo địa chỉ: `["miko-crew-outlook-mcp", "--tenant", "contoso.com"]` cho tài khoản cơ quan hoặc trường học, với đối tượng thuê đúng như đã nhập, hoặc `["miko-crew-outlook-mcp", "--personal"]` cho tài khoản cá nhân.
 Khi `allowedMcpServers` đang được đặt, lệnh nào đặt `PATH` hoặc một biến nạp mã khác, chẳng hạn `NODE_OPTIONS`, `LD_PRELOAD` hoặc `DYLD_INSERT_LIBRARIES`, đều bị từ chối, để lệnh trong danh sách chỉ chạy chương trình của chính nó.
 Máy chủ không có trong danh sách thì không thêm được, và máy chủ đã thêm trước đó sẽ dừng và hiện **Bị tổ chức của bạn chặn**, vẫn giữ khóa và phiên đăng nhập, cho đến khi người dùng gỡ nó hoặc bạn cho phép nó.
 Hàng của Google hiện **Bị tổ chức của bạn chặn** khi danh sách không cho phép dịch vụ nào của Google, và phiên đăng nhập vẫn được giữ; khi danh sách cho phép một số dịch vụ, các thao tác của đội trên những dịch vụ còn lại bị từ chối.
 Trên Windows, hãy viết mỗi mục dưới dạng văn bản JSON trên một dòng riêng, chẳng hạn `{"serverUrl":"https://mcp.notion.com/*"}`.
-Infinitary chỉ đọc các khóa này: `allowedMcpServers` và `deniedMcpServers` trong cài đặt được quản lý của Claude Code giới hạn Claude Code, không phải Infinitary.
+Miko Crew chỉ đọc các khóa này: `allowedMcpServers` và `deniedMcpServers` trong cài đặt được quản lý của Claude Code giới hạn Claude Code, không phải Miko Crew.
 Mỗi mẫu đều có cả hai danh sách: trong hồ sơ Mac, xóa hai dòng chú thích bao quanh chúng, nơi mỗi mục là một `<dict>` trong một `<array>`; trên Windows, bật **Allow only some MCP servers** và **Block some MCP tools**; với tệp, thêm `mcp-servers.json` vào `managed-policy.d`.
 Hãy thay các mục của mẫu bằng mục của riêng bạn, vì cho tới khi bạn làm vậy, danh sách chỉ cho phép các máy chủ mà nó nêu tên.
 
-### Địa chỉ của các kết nối MCP riêng của Infinitary {#the-addresses-of-infinitarys-own-mcp-connections}
+### Địa chỉ của các kết nối MCP riêng của Miko Crew {#the-addresses-of-miko-crews-own-mcp-connections}
 
 Slack, các dịch vụ của Google và các lựa chọn Notion, Linear và Atlassian trong Cài đặt kết nối tại các địa chỉ này, nên một danh sách chỉ cho phép mỗi kết nối khi có một mục khớp với địa chỉ của nó:
 
@@ -278,8 +278,8 @@ Một tài khoản đăng nhập Google không có Drive chỉ kết nối tới
 Mọi cách viết khác cho một địa chỉ trên máy tính này đều bị từ chối trước khi có bất kỳ kết nối nào: `[::1]`, một địa chỉ `127.` khác, `0.0.0.0`, một tên khác của máy tính này, một địa chỉ không có cổng, và một cổng dưới 1024.
 Một máy chủ đã được thêm trước đó tại một địa chỉ như vậy vẫn nằm trong danh sách với **Gỡ bỏ** nhưng không khởi động, và máy chủ đang chạy sẽ dừng, cho tới khi người dùng gỡ bỏ nó hoặc khóa không còn.
 Một trang đăng nhập trên máy tính này mà một máy chủ nêu ra cũng tuân theo cùng quy tắc.
-Một máy chủ mà Infinitary khởi động dưới dạng chương trình không được kết nối qua địa chỉ, nên khóa này không ảnh hưởng tới nó; `allowedMcpServers` giới hạn nó.
-Các điểm lắng nghe riêng của Infinitary trên máy tính này, chẳng hạn điểm mà một lần đăng nhập quay về, không phải máy chủ MCP và vẫn giữ nguyên.
+Một máy chủ mà Miko Crew khởi động dưới dạng chương trình không được kết nối qua địa chỉ, nên khóa này không ảnh hưởng tới nó; `allowedMcpServers` giới hạn nó.
+Các điểm lắng nghe riêng của Miko Crew trên máy tính này, chẳng hạn điểm mà một lần đăng nhập quay về, không phải máy chủ MCP và vẫn giữ nguyên.
 
 ## Tắt kỹ năng và tài nguyên riêng của người dùng {#turn-off-skills-and-the-persons-own-resources}
 
@@ -289,7 +289,7 @@ Thêm ba công tắc quyết định những gì một thủy thủ đọc ngoà
 | --- | --- |
 | `disablePersonalResources` | Chỉ dẫn và kỹ năng chung của riêng người dùng, và quy trình của riêng họ, kể cả bản sao của quy trình có sẵn. Một quy trình có sẵn mà một bản sao đã thay thế sẽ lại được dùng ở vị trí đó, và việc sao chép một quy trình có sẵn bị từ chối. |
 | `disableClaudePluginSkills` | Kỹ năng từ các plugin Claude Code mà người dùng đã bật. |
-| `disableRepositorySkills` | Kỹ năng từ các thư mục riêng của một dự án, trên mọi mô hình. `AGENTS.md` của dự án, hoặc `CLAUDE.md` của nó khi không có tệp kia, vẫn được nạp, và các quy trình mà Infinitary cung cấp cũng vậy. |
+| `disableRepositorySkills` | Kỹ năng từ các thư mục riêng của một dự án, trên mọi mô hình. `AGENTS.md` của dự án, hoặc `CLAUDE.md` của nó khi không có tệp kia, vẫn được nạp, và các quy trình mà Miko Crew cung cấp cũng vậy. |
 
 Một cuộc trò chuyện của thủy thủ đoàn đọc các khóa này khi nó mở, nên một thay đổi có hiệu lực từ lần khởi động tiếp theo của tác vụ, và một cuộc trò chuyện đã mở giữ những gì nó đã đọc.
 Một tác vụ tuân theo chúng trên mọi máy tính mà nó chạy, và một máy tính chạy công việc dưới `disablePersonalResources` không đọc tài nguyên nào của người dùng, cả bản sao gửi từ máy tính của thuyền phó lẫn tài nguyên của chính nó.
@@ -387,7 +387,7 @@ Mỗi mục là một dòng văn bản:
 
 Danh sách trống không cho phép nơi nào, và một nơi không đọc được cũng không cho phép nơi nào.
 Khi nhiều nơi đặt danh sách, nguồn phải khớp với một mục trong từng nơi.
-Infinitary kiểm tra nguồn trước khi tải bất cứ thứ gì, và kiểm tra lại khi người dùng nhấn **Thêm**.
+Miko Crew kiểm tra nguồn trước khi tải bất cứ thứ gì, và kiểm tra lại khi người dùng nhấn **Thêm**.
 Quy trình hoặc bảng đã thêm trước đó từ một nơi ngoài danh sách sẽ ngừng hoạt động, và Cài đặt hiển thị nó là **Bị tổ chức của bạn chặn** với **Gỡ bỏ**.
 Các quy trình tích hợp sẵn vẫn hoạt động, và các quy trình và bảng do người dùng tự làm cũng vậy.
 Mỗi mẫu đều có danh sách này: trong hồ sơ Mac, xóa hai dòng chú thích bao quanh danh sách; trên Windows, bật **Allow runbooks and panels only from some places** và ghi mỗi mục trên một dòng; với tệp, thêm `install-sources.json` vào `managed-policy.d`.
@@ -405,8 +405,8 @@ Mỗi mẫu cũng có ví dụ về hook của tổ chức bạn, về một dan
 
 ## Chính sách nằm ở đâu {#where-the-policy-lives}
 
-Infinitary đọc mọi nơi dưới đây có chứa chính sách, mỗi lần khởi động và lại trong vòng 30 giây sau khi có thay đổi, không cần khởi động lại.
-Không có gì trong thư mục cá nhân của người dùng hay trong dữ liệu riêng của Infinitary được đọc như chính sách.
+Miko Crew đọc mọi nơi dưới đây có chứa chính sách, mỗi lần khởi động và lại trong vòng 30 giây sau khi có thay đổi, không cần khởi động lại.
+Không có gì trong thư mục cá nhân của người dùng hay trong dữ liệu riêng của Miko Crew được đọc như chính sách.
 
 | Máy tính | Nơi | Ai ghi |
 | --- | --- | --- |
@@ -428,7 +428,7 @@ Hồ sơ được cài cho một tài khoản chỉ áp dụng cho tài khoản 
 ### Trên Windows {#on-windows}
 
 Sao chép `Infinitary.admx` vào `C:\Windows\PolicyDefinitions` và `Infinitary.adml` vào `C:\Windows\PolicyDefinitions\en-US`, hoặc vào kho trung tâm của miền.
-Khi đó các chính sách xuất hiện dưới **Administrative Templates** → **Infinitary**, ở cả Computer Configuration lẫn User Configuration.
+Khi đó các chính sách xuất hiện dưới **Administrative Templates** → **Miko Crew**, ở cả Computer Configuration lẫn User Configuration.
 **Enabled** ghi giá trị `1`, tắt phần của nó, còn **Disabled** ghi `0`, không tắt gì cả.
 **Limit the crew's approval modes** nhận các chế độ được phép, mỗi dòng một chế độ, **Automatic review rules** nhận quy tắc của từng danh sách, mỗi dòng một quy tắc, và **Run your organization's hooks** nhận hook dưới dạng văn bản JSON trên một dòng, như phần giải thích của nó cho thấy.
 Nếu không có các mẫu, hãy tự đặt mỗi công tắc dưới dạng `REG_DWORD` có giá trị `1` dưới một trong hai khóa chính sách, `allowedApprovalModes` dưới dạng `REG_MULTI_SZ` gồm các chế độ, `autoReview` dưới dạng một khóa con chứa một `REG_MULTI_SZ` quy tắc cho mỗi danh sách, đặt theo tên danh sách, và `hooks` dưới dạng `REG_SZ` chứa văn bản JSON của hook.
@@ -495,7 +495,7 @@ Ghim thêm khóa thứ hai để chuyển sang khóa mới mà không bị gián
 
 ### Mỗi máy tính đọc nó thế nào {#how-each-computer-reads-it}
 
-Mỗi máy tính đọc địa chỉ khi Infinitary khởi động, rồi cứ mỗi `policyRefreshMinutes` phút, và yêu cầu không chứa gì nêu tên máy tính hay người dùng.
+Mỗi máy tính đọc địa chỉ khi Miko Crew khởi động, rồi cứ mỗi `policyRefreshMinutes` phút, và yêu cầu không chứa gì nêu tên máy tính hay người dùng.
 Nó kết nối trực tiếp, không qua proxy, và không đi theo chuyển hướng.
 Nó chỉ áp dụng một bản khi một khóa đã ghim xác minh được chữ ký, số serial không thấp hơn bản áp dụng gần nhất và bản đó chưa hết hạn, và nó giữ bản tốt gần nhất, bản này vẫn có hiệu lực khi không kết nối được tới địa chỉ, cho đến thời điểm `expires` của nó.
 Trước bản tốt đầu tiên, và khi câu trả lời bị ký sai, cũ hơn hoặc đã hết hạn, địa chỉ được tính là không đọc được, tức là tắt mọi phần.
@@ -508,8 +508,8 @@ Cài đặt → **Chung** hiển thị **Do tổ chức của bạn đặt**, ch
 Không có gì ở đó có thể thay đổi trong ứng dụng.
 Một nơi không đọc được, và các khóa hay giá trị mà phiên bản này không biết, đều có một hàng riêng.
 
-<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Cài đặt, Chung, với Do tổ chức của bạn đặt nằm giữa Đặt lại Infinitary và Chia sẻ: Trình duyệt tác vụ và Kết nối từ thiết bị khác đều hiển thị Tắt, từ hồ sơ cấu hình." width="984" height="492" />
-<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Cài đặt, Chung, với Do tổ chức của bạn đặt nằm giữa Đặt lại Infinitary và Chia sẻ: Trình duyệt tác vụ và Kết nối từ thiết bị khác đều hiển thị Tắt, từ hồ sơ cấu hình." width="984" height="492" />
+<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Cài đặt, Chung, với Do tổ chức của bạn đặt nằm giữa Đặt lại Miko Crew và Chia sẻ: Trình duyệt tác vụ và Kết nối từ thiết bị khác đều hiển thị Tắt, từ hồ sơ cấu hình." width="984" height="492" />
+<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Cài đặt, Chung, với Do tổ chức của bạn đặt nằm giữa Đặt lại Miko Crew và Chia sẻ: Trình duyệt tác vụ và Kết nối từ thiết bị khác đều hiển thị Tắt, từ hồ sơ cấu hình." width="984" height="492" />
 
 - Khi trình duyệt của thủy thủ đoàn bị tắt, tác vụ không có thẻ mục **Trình duyệt**, và thủy thủ nào xin trình duyệt sẽ được cho biết tổ chức của bạn đã tắt nó.
   Các đăng nhập trang web giữ từ trước vẫn được liệt kê trong Cài đặt, và **Gỡ bỏ** vẫn còn.
@@ -540,13 +540,13 @@ Xem [Cài đặt](/vi/settings/#general) để biết phần còn lại của Ch
 - Ứng dụng iPhone và iPad không tự đọc chính sách nào: nó hiển thị máy tính đã tắt quyền truy cập từ xa là ngoài tầm với, mà không nêu tên chính sách.
 - Khi quyền truy cập từ xa bị tắt, máy tính vẫn kết nối tới các nhà cung cấp AI bạn dùng và các máy chủ nơi lưu trữ dự án, và vẫn kiểm tra bản cập nhật.
 - Khi `disableRepositorySkills` bật, `AGENTS.md` hoặc `CLAUDE.md` của dự án vẫn tới được mọi thủy thủ một cách trọn vẹn, và shell của một thủy thủ vẫn có thể đọc bất kỳ tệp nào trong dự án, kể cả tệp của một kỹ năng.
-- `allowedMcpServers` và `deniedMcpTools` chỉ giới hạn kết nối MCP: GitHub, GitLab, GitHub Enterprise, Bitbucket và Lệnh Infinitary không phải kết nối MCP và vẫn giữ nguyên.
+- `allowedMcpServers` và `deniedMcpTools` chỉ giới hạn kết nối MCP: GitHub, GitLab, GitHub Enterprise, Bitbucket và Lệnh Miko Crew không phải kết nối MCP và vẫn giữ nguyên.
 - Shell của một thủy thủ có thể chạy bất kỳ chương trình nào mà chế độ phê duyệt của nó cho phép, kể cả một ứng dụng khách MCP hay chương trình riêng của một máy chủ, và không khóa MCP nào thấy điều đó; `allowedApprovalModes`, `autoReview` và `hooks` giới hạn những gì shell chạy.
 - Thủy thủ Claude không bao giờ nạp `.mcp.json` của dự án, các trình kết nối claude.ai của người dùng hay máy chủ MCP từ các plugin Claude Code của họ, bất kể chính sách nói gì.
 
 ## Gửi mức sử dụng, lỗi và nhật ký kiểm tra tới bộ thu thập của bạn {#send-usage-errors-and-an-audit-log-to-your-collector}
 
-Infinitary gửi tới bộ thu thập OpenTelemetry của tổ chức bạn những gì bạn cần để vận hành nó trên nhiều máy tính: mức sử dụng của mọi nhà cung cấp AI, lỗi, nhịp tim và nhật ký kiểm tra về những gì thủy thủ đoàn đã làm bên ngoài các dự án của người dùng.
+Miko Crew gửi tới bộ thu thập OpenTelemetry của tổ chức bạn những gì bạn cần để vận hành nó trên nhiều máy tính: mức sử dụng của mọi nhà cung cấp AI, lỗi, nhịp tim và nhật ký kiểm tra về những gì thủy thủ đoàn đã làm bên ngoài các dự án của người dùng.
 Nó không có cài đặt riêng cho việc này: nó đọc thiết lập báo cáo trong cài đặt được quản lý của Claude Code, tệp mà quản trị viên vốn đã dùng để thu thập báo cáo của chính Claude Code.
 Nó tự đọc tệp đó, nên một máy tính không ai dùng hay đăng nhập Claude Code cũng gửi báo cáo.
 Không gì trong cài đặt riêng của người dùng ghi đè được thiết lập này, và họ không thể gỡ bỏ nó trong ứng dụng.
@@ -565,7 +565,7 @@ Cài đặt → **Chung** nêu tên máy chủ của bộ thu thập trong **Do 
 | Windows | `C:\Program Files\ClaudeCode\managed-settings.json` |
 | Linux | `/etc/claude-code/managed-settings.json` |
 
-Infinitary đọc cùng các cài đặt đó khi dịch vụ quản lý thiết bị của bạn phân phối chúng theo một cách khác mà Claude Code đọc được, chẳng hạn hồ sơ cấu hình Mac cho `com.anthropic.claudecode` hoặc sổ đăng ký (registry) của Windows.
+Miko Crew đọc cùng các cài đặt đó khi dịch vụ quản lý thiết bị của bạn phân phối chúng theo một cách khác mà Claude Code đọc được, chẳng hạn hồ sơ cấu hình Mac cho `com.anthropic.claudecode` hoặc sổ đăng ký (registry) của Windows.
 Tải một mẫu để bắt đầu:
 
 - [Cài đặt được quản lý cho Mac hoặc Linux](/policy/claude-code/managed-settings.json) (`claude-code/managed-settings.json`)
@@ -598,24 +598,24 @@ Tải một mẫu để bắt đầu:
 | `otelHeadersHelper` | Một lệnh in ra các tiêu đề (header) mà bộ thu thập của bạn yêu cầu, chẳng hạn một token. |
 
 Ứng dụng khách của chính Claude Code đọc cùng tệp này và gửi báo cáo của riêng nó, nên công việc của mọi nhà cung cấp đều đến dưới cùng các tên.
-Tệp cài đặt được quản lý dùng `policyHelper` khiến Infinitary không gửi gì, vì nó không bao giờ biết trình trợ giúp đó quyết định gì.
+Tệp cài đặt được quản lý dùng `policyHelper` khiến Miko Crew không gửi gì, vì nó không bao giờ biết trình trợ giúp đó quyết định gì.
 
 ### Giữ token của bộ thu thập ngoài tệp {#keep-the-collectors-token-out-of-the-file}
 
 Tệp cài đặt được quản lý phải đọc được bởi mọi tài khoản dùng máy tính, nên token ghi trong đó, chẳng hạn trong `OTEL_EXPORTER_OTLP_HEADERS`, có thể bị mọi tài khoản cục bộ đọc.
 Thay vào đó hãy dùng `otelHeadersHelper`: một lệnh in ra một đối tượng JSON gồm các tiêu đề, chẳng hạn `{"Authorization": "Bearer …"}`.
-Infinitary chạy nó giống như Claude Code, khi gửi lần đầu và lại sau mỗi 29 phút, nên lệnh có thể cấp một token ngắn hạn.
+Miko Crew chạy nó giống như Claude Code, khi gửi lần đầu và lại sau mỗi 29 phút, nên lệnh có thể cấp một token ngắn hạn.
 Hãy để lệnh lấy token từ nơi chỉ những tài khoản phù hợp đọc được, chẳng hạn dịch vụ quản lý thiết bị của bạn hoặc chứng chỉ của chính máy tính, thay vì từ một tệp mà mọi tài khoản đều đọc được.
 Claude Code chỉ dùng tiêu đề của lệnh qua `http/protobuf` và `http/json`, nên nếu bạn dùng lệnh này, hãy giữ giao thức của các mẫu.
 
 ### Những gì được gửi đến {#what-arrives}
 
-Mọi bản ghi đều mang `infinitary.computer` (`home` cho máy tính nơi thuyền phó ở, `work` cho máy tính chạy tác vụ của nó), tên máy tính dưới dạng `host.name`, tài khoản mà Infinitary chạy dưới dạng `user.name`, và email đăng nhập Claude Code của người dùng dưới dạng `user.email` nếu có.
+Mọi bản ghi đều mang `mikocrew.computer` (`home` cho máy tính nơi thuyền phó ở, `work` cho máy tính chạy tác vụ của nó), tên máy tính dưới dạng `host.name`, tài khoản mà Miko Crew chạy dưới dạng `user.name`, và email đăng nhập Claude Code của người dùng dưới dạng `user.email` nếu có.
 
 - **Sử dụng**: các số liệu `claude_code.cost.usage` và `claude_code.token.usage` cùng một bản ghi log `claude_code.api_request` cho mỗi lần gọi AI, mỗi mục có `provider` riêng, giống cách Claude Code đặt tên cho mục của chính nó.
-- **Lỗi**: một bản ghi log `infinitary.error` cho mỗi bước thất bại của thuyền phó hoặc một thủy thủ, mỗi tác vụ kết thúc thất bại và mỗi lần các tiến trình của chính Infinitary bị sập, kèm `error.source`, `error.kind`, vai trò, nhà cung cấp và mô hình.
+- **Lỗi**: một bản ghi log `mikocrew.error` cho mỗi bước thất bại của thuyền phó hoặc một thủy thủ, mỗi tác vụ kết thúc thất bại và mỗi lần các tiến trình của chính Miko Crew bị sập, kèm `error.source`, `error.kind`, vai trò, nhà cung cấp và mô hình.
   Khi bật `OTEL_LOG_TOOL_DETAILS`, nó thêm `message` của lỗi, với các khóa bị ẩn và cắt ở 1.000 ký tự.
-- **Nhịp tim**: số liệu `infinitary.heartbeat` mỗi 5 phút, và `infinitary.report.waiting` ("Nhận ra máy tính ngừng gửi báo cáo" bên dưới).
+- **Nhịp tim**: số liệu `mikocrew.heartbeat` mỗi 5 phút, và `mikocrew.report.waiting` ("Nhận ra máy tính ngừng gửi báo cáo" bên dưới).
 - **Sự kiện kiểm tra**: các bản ghi log được nêu bên dưới.
 
 ### Các sự kiện kiểm tra {#the-audit-events}
@@ -625,30 +625,30 @@ Mỗi sự kiện còn mang:
 
 | Trường | Chứa |
 | --- | --- |
-| `infinitary.audit.id` | Một mã cho mỗi sự kiện, giống nhau trên mọi bộ thu thập mà nó tới, để có thể bỏ bản lặp. |
-| `infinitary.task.id`, `infinitary.task.key` | Tác vụ mà nó thuộc về. |
-| `infinitary.role` | `firstmate` hoặc `crewmate`. |
-| `infinitary.harness` | `pi`, `claude` hoặc `antigravity`. |
+| `mikocrew.audit.id` | Một mã cho mỗi sự kiện, giống nhau trên mọi bộ thu thập mà nó tới, để có thể bỏ bản lặp. |
+| `mikocrew.task.id`, `mikocrew.task.key` | Tác vụ mà nó thuộc về. |
+| `mikocrew.role` | `firstmate` hoặc `crewmate`. |
+| `mikocrew.harness` | `pi`, `claude` hoặc `antigravity`. |
 
 Các sự kiện, trường riêng của chúng, và những gì `OTEL_LOG_TOOL_DETAILS` thêm vào mỗi sự kiện:
 
-- `infinitary.browser.page`: mỗi trang mà trình duyệt của thủy thủ đoàn đã mở hoặc bị từ chối.
+- `mikocrew.browser.page`: mỗi trang mà trình duyệt của thủy thủ đoàn đã mở hoặc bị từ chối.
   Sự kiện mang trang web dưới dạng `url.domain`, `browser.outcome` (`opened` hoặc `refused`) và, khi bị từ chối, lý do dưới dạng `browser.refusal`.
   Công tắc thêm địa chỉ đầy đủ dưới dạng `url.full`.
-- `infinitary.browser.download`: mỗi lượt tải xuống, một lần khi bắt đầu và một lần khi kết thúc (`download.phase`).
+- `mikocrew.browser.download`: mỗi lượt tải xuống, một lần khi bắt đầu và một lần khi kết thúc (`download.phase`).
   Sự kiện mang `url.domain`, `file.size`, `download.outcome` (`completed`, `cancelled`, `interrupted` hoặc `not-saved`) và, khi kết thúc một lượt đã hoàn tất, mã SHA-256 của tệp dưới dạng `file.hash.sha256`.
   Công tắc thêm `url.full` và tên tệp dưới dạng `file.name`.
-- `infinitary.integration.call`: mỗi lần gọi tích hợp.
+- `mikocrew.integration.call`: mỗi lần gọi tích hợp.
   Sự kiện mang `integration.kind`, `integration.connection`, `integration.action`, `integration.effect` (`reads`, `changes` hoặc `sends`), `integration.caller`, sự đồng ý đã cho phép nó chạy dưới dạng `integration.approval`, và `integration.outcome` (`ran`, `refused`, `unknown` hoặc `asked`).
   Công tắc thêm dữ liệu đầu vào của lần gọi dưới dạng `integration.input`, cắt ở 2.000 ký tự.
 - `claude_code.tool_result` với `tool_name` `Bash`: mỗi lệnh shell mà thuyền phó hoặc một thủy thủ yêu cầu, giống cách Claude Code gửi lệnh của chính nó.
-  Sự kiện mang `tool_use_id`, `success`, `duration_ms`, `tool_parameters` với tên chương trình dưới dạng `bash_command`, và mã thoát dưới dạng `infinitary.shell.exit_code` khi biết được.
-  Công tắc thêm toàn bộ lệnh và mô tả của nó vào `tool_parameters` dưới dạng `full_command` và `description`, giống như `tool_input`, và thư mục tương đối so với dự án dưới dạng `infinitary.shell.folder`; lệnh được cắt ở 2.000 ký tự.
-- `infinitary.shell.job_end`: một lệnh tiếp tục chạy trong nền, khi nó thoát.
-  Sự kiện mang `tool_use_id`, `infinitary.shell.job_id`, `infinitary.shell.exit_code`, `success` và `duration_ms`.
+  Sự kiện mang `tool_use_id`, `success`, `duration_ms`, `tool_parameters` với tên chương trình dưới dạng `bash_command`, và mã thoát dưới dạng `mikocrew.shell.exit_code` khi biết được.
+  Công tắc thêm toàn bộ lệnh và mô tả của nó vào `tool_parameters` dưới dạng `full_command` và `description`, giống như `tool_input`, và thư mục tương đối so với dự án dưới dạng `mikocrew.shell.folder`; lệnh được cắt ở 2.000 ký tự.
+- `mikocrew.shell.job_end`: một lệnh tiếp tục chạy trong nền, khi nó thoát.
+  Sự kiện mang `tool_use_id`, `mikocrew.shell.job_id`, `mikocrew.shell.exit_code`, `success` và `duration_ms`.
 
-Các khóa, token và mật khẩu mà Infinitary nhận ra được ẩn trước khi cắt bất cứ gì, và tên người dùng cùng mật khẩu trong một địa chỉ bị bỏ đi.
-Một phiên trên Claude không gửi `claude_code.tool_result` nào của Infinitary: ứng dụng khách của chính Claude Code gửi một bản ghi cho mỗi lệnh của nó, theo cùng `OTEL_LOG_TOOL_DETAILS`.
+Các khóa, token và mật khẩu mà Miko Crew nhận ra được ẩn trước khi cắt bất cứ gì, và tên người dùng cùng mật khẩu trong một địa chỉ bị bỏ đi.
+Một phiên trên Claude không gửi `claude_code.tool_result` nào của Miko Crew: ứng dụng khách của chính Claude Code gửi một bản ghi cho mỗi lệnh của nó, theo cùng `OTEL_LOG_TOOL_DETAILS`.
 
 ### Chuyển tiếp sự kiện kiểm tra tới SIEM của bạn {#forward-audit-events-to-your-siem}
 
@@ -662,11 +662,11 @@ processors:
     logs:
       log_record:
         - >-
-          not (body == "infinitary.browser.page"
-          or body == "infinitary.browser.download"
-          or body == "infinitary.integration.call"
+          not (body == "mikocrew.browser.page"
+          or body == "mikocrew.browser.download"
+          or body == "mikocrew.integration.call"
           or body == "claude_code.tool_result"
-          or body == "infinitary.shell.job_end")
+          or body == "mikocrew.shell.job_end")
 
 service:
   pipelines:
@@ -682,11 +682,11 @@ Thay các địa chỉ trong ví dụ bằng địa chỉ của bạn, và đặ
 
 ### Nhận ra máy tính ngừng gửi báo cáo {#notice-a-computer-that-stops-reporting}
 
-Mỗi máy tính gửi `infinitary.heartbeat` khi Infinitary khởi động và sau đó mỗi 5 phút, kèm `host.name`, `user.name`, phiên bản dưới dạng `infinitary.version`, mã băm của chính sách mà nó đọc dưới dạng `infinitary.policy.digest` và các phần mà chính sách tắt dưới dạng `infinitary.policy.on`.
+Mỗi máy tính gửi `mikocrew.heartbeat` khi Miko Crew khởi động và sau đó mỗi 5 phút, kèm `host.name`, `user.name`, phiên bản dưới dạng `mikocrew.version`, mã băm của chính sách mà nó đọc dưới dạng `mikocrew.policy.digest` và các phần mà chính sách tắt dưới dạng `mikocrew.policy.on`.
 Hãy đặt cảnh báo cho máy tính có nhịp tim ngừng lâu hơn thời gian bạn dự kiến một máy tính ngủ hoặc tắt, và cho mã băm khác với phần còn lại trong nhóm của nó, dấu hiệu cho thấy ai đó đã thay đổi hoặc gỡ bỏ chính sách.
 
-Khi không liên lạc được với bộ thu thập, Infinitary giữ những gì nó định gửi trên máy tính trong tối đa 7 ngày hoặc 100 MB, gửi đi khi bộ thu thập phản hồi, rồi gửi một `infinitary.error` với `error.kind` `report_dropped` đếm những gì nó phải bỏ.
-`infinitary.report.waiting` đếm các lô đang chờ, nên một khoảng trống theo sau là một đợt dồn dập nghĩa là có sự cố gián đoạn, không phải một máy tính đã im lặng.
+Khi không liên lạc được với bộ thu thập, Miko Crew giữ những gì nó định gửi trên máy tính trong tối đa 7 ngày hoặc 100 MB, gửi đi khi bộ thu thập phản hồi, rồi gửi một `mikocrew.error` với `error.kind` `report_dropped` đếm những gì nó phải bỏ.
+`mikocrew.report.waiting` đếm các lô đang chờ, nên một khoảng trống theo sau là một đợt dồn dập nghĩa là có sự cố gián đoạn, không phải một máy tính đã im lặng.
 Sau một phút gửi thất bại, Cài đặt → **Sử dụng** cho người dùng biết rằng báo cáo không tới được bộ thu thập của bạn.
 
 ### Những gì nhật ký kiểm tra không bao gồm {#what-the-audit-log-leaves-out}
@@ -700,10 +700,10 @@ Sau một phút gửi thất bại, Cài đặt → **Sử dụng** cho người
 - Việc thoát của một lệnh nền bị dừng khi tác vụ của nó kết thúc.
 - Các lần dùng Bí mật và các lần gộp: Bí mật giữ lịch sử sử dụng của riêng nó.
 
-## Infinitary là môi trường chạy của riêng nó {#infinitary-is-its-own-harness}
+## Miko Crew là môi trường chạy của riêng nó {#miko-crew-is-its-own-harness}
 
-Infinitary là môi trường chạy mà thuyền phó và thủy thủ đoàn của nó hoạt động bên trong.
-Nó chạy mô hình qua các chương trình khác - Pi bên trong Infinitary, cùng các chương trình Claude Code và Antigravity mà người dùng đã cài - nhưng không giao thủy thủ đoàn cho chính sách riêng của từng chương trình.
+Miko Crew là môi trường chạy mà thuyền phó và thủy thủ đoàn của nó hoạt động bên trong.
+Nó chạy mô hình qua các chương trình khác - Pi bên trong Miko Crew, cùng các chương trình Claude Code và Antigravity mà người dùng đã cài - nhưng không giao thủy thủ đoàn cho chính sách riêng của từng chương trình.
 Bạn đặt quy tắc cho thủy thủ đoàn ở một nơi, là chính sách trên trang này, và cùng các quy tắc đó áp dụng dù tác vụ chạy trên mô hình hay nhà cung cấp nào.
 
 ### Chuyển một chính sách Claude Code hoặc Codex sang {#carry-over-a-claude-code-or-codex-policy}
@@ -711,69 +711,69 @@ Bạn đặt quy tắc cho thủy thủ đoàn ở một nơi, là chính sách 
 Mỗi mục kiểm soát dưới đây tương ứng với cài đặt Claude Code hoặc Codex bên cạnh nó, nên một chính sách có sẵn có thể được viết lại ở đây.
 
 - **Nơi bạn đặt quy tắc**
-  - Infinitary: chính sách trên trang này, dưới dạng hồ sơ cấu hình Mac, Chính sách Nhóm của Windows, tệp chính sách hoặc địa chỉ chính sách.
+  - Miko Crew: chính sách trên trang này, dưới dạng hồ sơ cấu hình Mac, Chính sách Nhóm của Windows, tệp chính sách hoặc địa chỉ chính sách.
   - Claude Code: cài đặt được quản lý, dưới dạng `managed-settings.json`, hồ sơ quản lý thiết bị, registry của Windows hoặc cài đặt do máy chủ quản lý.
   - Codex: `requirements.toml` và cấu hình được quản lý.
 - **Các nơi kết hợp thế nào**
-  - Infinitary: giá trị nghiêm ngặt nhất trong mọi nơi được áp dụng, và một nơi không đọc được được tính là nghiêm ngặt nhất.
+  - Miko Crew: giá trị nghiêm ngặt nhất trong mọi nơi được áp dụng, và một nơi không đọc được được tính là nghiêm ngặt nhất.
   - Claude Code: tầng được quản lý xếp trên mọi tầng cài đặt khác.
   - Codex: các yêu cầu giới hạn những gì cấu hình được phép chọn.
 - **Những chế độ phê duyệt nào được phép**
-  - Infinitary: `allowedApprovalModes`.
+  - Miko Crew: `allowedApprovalModes`.
   - Claude Code: `permissions.disableBypassPermissionsMode` và `permissions.disableAutoMode`.
   - Codex: `allowed_approval_policies` và `allowed_approvals_reviewers`.
 - **Khi nào thủy thủ đoàn hỏi một người**
-  - Infinitary: **Thao tác của thủy thủ đoàn**, một trong **Toàn quyền**, **Rà soát tự động** và **Hỏi trước**, một thẻ cho mọi thứ nhạy cảm hay tốn kém, và một lần nhấp của người dùng cho mỗi lần gộp.
+  - Miko Crew: **Thao tác của thủy thủ đoàn**, một trong **Toàn quyền**, **Rà soát tự động** và **Hỏi trước**, một thẻ cho mọi thứ nhạy cảm hay tốn kém, và một lần nhấp của người dùng cho mỗi lần gộp.
   - Claude Code: các chế độ quyền (`defaultMode`) và quy tắc `ask`.
   - Codex: `approval_policy`.
 - **Quy tắc của trình rà soát tự động**
-  - Infinitary: `autoReview`.
+  - Miko Crew: `autoReview`.
   - Claude Code: `autoMode`, với cùng bốn danh sách.
   - Codex: `guardian_policy_config` của Auto-review.
 - **Mỗi thao tác một thủy thủ thực hiện**
-  - Infinitary: một lần kiểm tra trước mọi thao tác trên mọi mô hình, trong đó việc đọc và chỉnh sửa bên trong bản sao riêng của thủy thủ được chạy và chế độ phê duyệt quyết định phần còn lại.
+  - Miko Crew: một lần kiểm tra trước mọi thao tác trên mọi mô hình, trong đó việc đọc và chỉnh sửa bên trong bản sao riêng của thủy thủ được chạy và chế độ phê duyệt quyết định phần còn lại.
   - Claude Code: hook `PreToolUse` và quy tắc quyền (`permissions.allow`, `ask` và `deny`).
   - Codex: chính sách phê duyệt và sandbox.
 - **Hook kiểm tra từng thao tác**
-  - Infinitary: `hooks`, theo dạng của Claude Code, và `allowManagedHooksOnly`, trên mọi mô hình.
+  - Miko Crew: `hooks`, theo dạng của Claude Code, và `allowManagedHooksOnly`, trên mọi mô hình.
   - Claude Code: `hooks` và `allowManagedHooksOnly` trong cài đặt được quản lý.
   - Codex: không có tương đương.
 - **Thủy thủ đoàn được chạm tới những gì**
-  - Infinitary: mỗi thủy thủ làm việc trong bản sao dự án riêng của mình, và Infinitary không có sandbox riêng.
+  - Miko Crew: mỗi thủy thủ làm việc trong bản sao dự án riêng của mình, và Miko Crew không có sandbox riêng.
   - Claude Code: `sandbox` và quy tắc quyền.
   - Codex: `allowed_permission_profiles` hoặc `allowed_sandbox_modes`.
 - **Những công cụ bên ngoài nào được dùng tới**
-  - Infinitary: các tích hợp, mỗi thao tác được cho phép luôn luôn, cho một tác vụ, một lần, hoặc phải hỏi mỗi lần.
+  - Miko Crew: các tích hợp, mỗi thao tác được cho phép luôn luôn, cho một tác vụ, một lần, hoặc phải hỏi mỗi lần.
   - Claude Code: `allowedMcpServers` và `deniedMcpServers`.
   - Codex: `mcp_servers`.
 - **Trình duyệt của thủy thủ đoàn và kết nối từ thiết bị khác**
-  - Infinitary: `disableBrowser` và `disableRemoteAccess`.
+  - Miko Crew: `disableBrowser` và `disableRemoteAccess`.
   - Claude Code và Codex: không có tương đương.
 - **Mô hình nào chạy**
-  - Infinitary: các tài khoản người dùng kết nối, và các mô hình Infinitary chọn trong số đó.
+  - Miko Crew: các tài khoản người dùng kết nối, và các mô hình Miko Crew chọn trong số đó.
   - Claude Code: `model` và `availableModels`.
   - Codex: `model`.
 - **Bản ghi mức sử dụng cho công ty của bạn**
-  - Infinitary: thiết lập báo cáo Claude Code trong cài đặt được quản lý vẫn tiếp tục báo cáo, và `disableUsageConnection` tắt báo cáo của riêng người dùng.
+  - Miko Crew: thiết lập báo cáo Claude Code trong cài đặt được quản lý vẫn tiếp tục báo cáo, và `disableUsageConnection` tắt báo cáo của riêng người dùng.
   - Claude Code: các khóa báo cáo trong `env` và `otelHeadersHelper`.
   - Codex: `otel`.
 
-Các yêu cầu của Codex không được đọc: mô hình Codex chạy bên trong Infinitary, qua Pi, nơi chính sách trên trang này là chính sách duy nhất.
+Các yêu cầu của Codex không được đọc: mô hình Codex chạy bên trong Miko Crew, qua Pi, nơi chính sách trên trang này là chính sách duy nhất.
 Hãy viết lại chính sách Codex có sẵn ở đây; cho đến khi bạn làm vậy, mô hình Codex chỉ tuân theo chính sách trên trang này.
 
 ### Những gì Claude Code và Antigravity vẫn thực thi {#what-claude-code-and-antigravity-still-enforce}
 
-Hai trong số các chương trình mà Infinitary chạy mô hình qua là những chương trình hoàn chỉnh có chính sách công ty riêng, được chúng thực thi bên trong mọi phiên bất kể Infinitary yêu cầu gì.
+Hai trong số các chương trình mà Miko Crew chạy mô hình qua là những chương trình hoàn chỉnh có chính sách công ty riêng, được chúng thực thi bên trong mọi phiên bất kể Miko Crew yêu cầu gì.
 Mô hình trên một trong hai chương trình đó chịu hai chính sách, của trang này và của chương trình; mô hình qua Pi chỉ chịu chính sách của trang này.
 
 - **Claude Code** đọc cài đặt được quản lý của nó trong mọi phiên: quy tắc `deny` và `ask`, hook, sandbox, danh sách máy chủ MCP, quy tắc `autoMode` của chế độ tự động và các chế độ quyền mà nó chấp nhận.
-  Infinitary chỉ yêu cầu nó một chế độ mà các cài đặt đó cho phép: bỏ qua quyền khi được phép, nếu không thì chế độ tự động, nếu không nữa thì chế độ hỏi trước, trong đó mọi thao tác trừ việc đọc hoặc chỉnh sửa bên trong bản sao riêng của thủy thủ đều chờ người dùng đồng ý trên một thẻ.
+  Miko Crew chỉ yêu cầu nó một chế độ mà các cài đặt đó cho phép: bỏ qua quyền khi được phép, nếu không thì chế độ tự động, nếu không nữa thì chế độ hỏi trước, trong đó mọi thao tác trừ việc đọc hoặc chỉnh sửa bên trong bản sao riêng của thủy thủ đều chờ người dùng đồng ý trên một thẻ.
   Cài đặt do máy chủ quản lý có thể chỉ đến Claude Code sau khi nó khởi động: khi các cài đặt đó tắt việc bỏ qua quyền, Claude Code của thủy thủ chuyển sang chế độ mà chúng cho phép và thủy thủ tiếp tục làm việc.
   Thao tác mà Claude Code giữ lại để chờ một người chỉ chạy sau khi người dùng đồng ý trên một thẻ.
-  Khi chính sách Claude Code của bạn buộc dùng chế độ tự động, trình rà soát riêng của Claude quyết định từng thao tác, với các quy tắc `autoReview` của bạn được chuyển cho nó làm cài đặt `autoMode`, và trình rà soát của Infinitary không được hỏi thêm, nên hai lượt rà soát không bao giờ chồng lên nhau.
+  Khi chính sách Claude Code của bạn buộc dùng chế độ tự động, trình rà soát riêng của Claude quyết định từng thao tác, với các quy tắc `autoReview` của bạn được chuyển cho nó làm cài đặt `autoMode`, và trình rà soát của Miko Crew không được hỏi thêm, nên hai lượt rà soát không bao giờ chồng lên nhau.
   Cài đặt → **Chung** nêu tên chính sách Claude Code tắt việc bỏ qua quyền, và cho biết các thủy thủ chạy Claude làm việc ở chế độ nào.
 - **Antigravity** chạy vòng lặp tác nhân riêng dưới tài khoản Google của người dùng và theo điều khoản của Google.
-  Nó hỏi Infinitary trước mọi thao tác, và Infinitary trả lời từng thao tác qua cùng lần kiểm tra như mọi mô hình khác, với trình rà soát riêng của mình khi ở **Rà soát tự động**.
+  Nó hỏi Miko Crew trước mọi thao tác, và Miko Crew trả lời từng thao tác qua cùng lần kiểm tra như mọi mô hình khác, với trình rà soát riêng của mình khi ở **Rà soát tự động**.
   Thao tác mà Antigravity tự từ chối vẫn bị từ chối.
 
-Infinitary không bao giờ nới lỏng chính sách của chương trình nào trong hai: nó không chuyển cài đặt nào làm yếu chính sách đó, và không bao giờ chạy một thao tác đã bị từ chối theo cách khác.
+Miko Crew không bao giờ nới lỏng chính sách của chương trình nào trong hai: nó không chuyển cài đặt nào làm yếu chính sách đó, và không bao giờ chạy một thao tác đã bị từ chối theo cách khác.

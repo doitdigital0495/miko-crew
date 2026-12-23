@@ -53,7 +53,7 @@ import { focusedRegion, regionAfter, runFromSearch } from "./windowKeys";
  */
 
 function seeded(): string {
-  const userDataDir = scratchDir("infinitary-now-collapse-");
+  const userDataDir = scratchDir("miko-crew-now-collapse-");
   const db = openDatabase(userDataDir);
   let clock = Date.now() - 60_000;
   const tasks = new TaskService({ db, strict: true, now: () => clock });

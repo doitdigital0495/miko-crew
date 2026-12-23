@@ -46,7 +46,7 @@ function keep(page: Page, path: string, name?: string) {
  * copies go when the panel is removed.
  */
 test("a panel shows the PDF and video its server kept in the app's viewer, only on the captain's press", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-panel-kept-files-");
+  const userDataDir = scratchDir("miko-crew-e2e-panel-kept-files-");
   seedPersonalWorkspace(userDataDir, FIXTURE, PANEL);
   const kept = join(appPathsFor(userDataDir).panelFilesDir, PANEL);
   const evidence =

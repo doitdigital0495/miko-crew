@@ -146,7 +146,7 @@ export class PanelKeptFiles {
 
   /**
    * One piece of a file `slice`'s panel kept, as a card file's piece is
-   * read (`inf:cards:file`): only a file in that panel's own index.
+   * read (`miko:cards:file`): only a file in that panel's own index.
    */
   async piece(slice: string, id: string, offset: number): Promise<CardFilePiece> {
     const entry = PANEL_KEPT_FILE_ID.test(id)

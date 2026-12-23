@@ -42,7 +42,7 @@ function general(page: Page) {
 
 test("Administrator policy: Diagnostics and the person's reporting connection, locked in place with their source", async () => {
   const endpoint = await startEndpoint();
-  const policyDir = scratchDir("infinitary-policy-switches-");
+  const policyDir = scratchDir("miko-crew-policy-switches-");
   const file = join(policyDir, "managed-policy.json");
   const app = await launchApp({
     env: {

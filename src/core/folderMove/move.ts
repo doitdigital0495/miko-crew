@@ -58,9 +58,9 @@ import {
 } from "./tree";
 
 /**
- * The one-time move of a data folder into an app's own (the Infinitary
+ * The one-time move of a data folder into an app's own (the Miko Crew
  * rename, FI3-1780 step 3; docs/saved-data-compatibility.md, "The one-time
- * move"). An app whose spelling has older spellings before it - Infinitary,
+ * move"). An app whose spelling has older spellings before it - Miko Crew,
  * after Firstmate 3000 - finds an older folder of its flavor holding saved
  * work and brings it over before anything opens it: it checks, locks both
  * folders, copies the older one into a staged folder beside its own, checks

@@ -260,7 +260,7 @@ test("a still the stage drew over shows in the opened picture", async () => {
     const still = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     const attributes: [string, string][] = [
       ["id", "still"],
-      ["data-inf-stage-still", ""],
+      ["data-miko-stage-still", ""],
       ["cx", "500"],
       ["cy", "60"],
       ["r", "30"],

@@ -14,7 +14,7 @@ afterEach(() => {
 
 function pairingAt() {
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-pairing-phone-tailscale-"), "devices"),
+    dir: join(scratchDir("miko-crew-pairing-phone-tailscale-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     ownUid: 501,

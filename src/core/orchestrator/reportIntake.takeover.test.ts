@@ -35,7 +35,7 @@ describe("a takeover recording proof at the reviewed commit", () => {
     seedProject(h.db, {
       id: "now-panel",
       name: "now-panel",
-      path: scratchDir("infinitary-now-panel-"),
+      path: scratchDir("miko-crew-now-panel-"),
       origin: "https://github.com/octo/now-panel.git",
       delivery: "queue-pr",
     });

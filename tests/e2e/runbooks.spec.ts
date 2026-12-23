@@ -120,7 +120,7 @@ test("runbook switches persist and the first mate uses the same named switch", a
 // Intent: INF-7751's approved plan - Formal verification is off after the update that brings it,
 // and the switches an earlier version saved, which never named it, keep their choices.
 test("an update that brings an experiment keeps earlier switches and leaves the experiment off", async () => {
-  const userDataDir = scratchDir("inf-runbooks-update-");
+  const userDataDir = scratchDir("miko-runbooks-update-");
   const db = openDatabase(userDataDir);
   new SettingsStore(db).setRunbookStates({ lessons: false });
   db.close();
@@ -147,7 +147,7 @@ test("an update that brings an experiment keeps earlier switches and leaves the 
 // temporary built-in, never the signed bundle. Real bundle and host IPC; system opening is
 // recorded instead of opening Finder. No accounts or shared files are used.
 test("open Runbooks and its folders by keyboard without exposing built-ins for editing", async () => {
-  const temp = scratchDir("inf-runbook-view-journey-");
+  const temp = scratchDir("miko-runbook-view-journey-");
   const at = await launchApp({ withMockProvider: true });
   const opened: string[] = [];
   try {

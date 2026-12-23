@@ -1,4 +1,4 @@
-import { WORKING_REST_TITLES, type WorkingRest } from "@infinitary/ui";
+import { WORKING_REST_TITLES, type WorkingRest } from "@mikocrew/ui";
 import type { NowRow } from "./rows";
 
 /** A rest's sub-line in Working, above the trees that rest that way. */

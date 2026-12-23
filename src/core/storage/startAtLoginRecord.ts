@@ -4,7 +4,7 @@ import { z } from "zod";
 
 /**
  * Whether the app starts at login, as the data folder remembers it (the
- * Infinitary rename, FI3-1780 step 3). The system keeps that setting per
+ * Miko Crew rename, FI3-1780 step 3). The system keeps that setting per
  * app, so an app with a new identity cannot read the old one's: the old app
  * writes it here each time it opens and each time the person changes it,
  * and the new app, once it has moved this folder in, turns its own on when

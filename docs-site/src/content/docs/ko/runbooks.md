@@ -26,7 +26,7 @@ description: 일등항해사와 선원들이 일의 종류마다 따르는 글�
 
 런북은 변경 계획하기, 수업 가르치기, 커밋 이름 짓기처럼 일의 종류마다 일등항해사와 선원들이 따르는 글로 된 안내예요.
 글, 예시, 그림을 담고 있으며, 컴퓨터에서 아무것도 실행하지 않아요.
-Infinitary에는 기본 런북이 있고, 더 만들거나 추가할 수 있어요.
+Miko Crew에는 기본 런북이 있고, 더 만들거나 추가할 수 있어요.
 
 <img class="picture-dark" src="/pictures/runbooks-dark.webp" alt="설정의 런북 항목: 기본 제공 목록에 Common workflows, Delivery judgment, Testing rules, Rigor levels, Commit and PR naming, Programs, Casual projects가 있고, 각각 짧은 설명, 보기 버튼, 켜진 스위치가 있어요." width="1168" height="618" />
 <img class="picture-light" src="/pictures/runbooks-light.webp" alt="설정의 런북 항목: 기본 제공 목록에 Common workflows, Delivery judgment, Testing rules, Rigor levels, Commit and PR naming, Programs, Casual projects가 있고, 각각 짧은 설명, 보기 버튼, 켜진 스위치가 있어요." width="1168" height="618" />
@@ -38,7 +38,7 @@ Infinitary에는 기본 런북이 있고, 더 만들거나 추가할 수 있어�
 
 이 항목에는 세 묶음이 있어요:
 
-- **기본 제공**은 Infinitary와 함께 오는 런북을 보여 줘요.
+- **기본 제공**은 Miko Crew와 함께 오는 런북을 보여 줘요.
 - **내 런북**은 직접 추가하거나 일등항해사와 함께 만든 런북을 보여 줘요.
 - **직접 만들기**에는 **내 런북 폴더**와 무엇을 부탁할지 보여 주는 예시가 있어요.
 
@@ -58,7 +58,7 @@ Infinitary에는 기본 런북이 있고, 더 만들거나 추가할 수 있어�
 
 대부분의 기본 제공 런북은 켜진 채로 시작해요.
 여섯 가지는 켜기 전까지 꺼져 있어요: **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Computer cleanup**, **Advanced architecture**, **Formal verification**이에요.
-**Computer cleanup**은 새로 설치했을 때만 꺼진 채로 시작하고, 전에 Infinitary를 쓰고 있었다면 쓰던 설정 그대로예요.
+**Computer cleanup**은 새로 설치했을 때만 꺼진 채로 시작하고, 전에 Miko Crew를 쓰고 있었다면 쓰던 설정 그대로예요.
 
 - **Common workflows**: 일등항해사가 계획, 만들기, 고치기, 조사에 접근하는 방식이에요.
 - **Delivery judgment**: 끌어오기 요청을 거치는 일에서, 선원이 검사와 수정을 판단하고 변경이 병합할 준비가 되었는지 판단하는 방식이에요.
@@ -78,7 +78,7 @@ Infinitary에는 기본 런북이 있고, 더 만들거나 추가할 수 있어�
   [프로젝트](/ko/projects/#how-changes-reach-your-project)를 보세요.
 - **Pull request comments**: 선원이 병합될 때까지 자기 끌어오기 요청의 댓글에 답해요.
   분명한 수정은 스스로 하고, 분명하지 않은 것은 선택지로 선장님께 가져와요.
-- **Outside work items**: Infinitary 밖에 있는 이슈, 티켓, 요청에 답하는 일이 있으면, 그 일만 맡은 작업이 일이 출시된 뒤 그 항목에 답하고 닫아요.
+- **Outside work items**: Miko Crew 밖에 있는 이슈, 티켓, 요청에 답하는 일이 있으면, 그 일만 맡은 작업이 일이 출시된 뒤 그 항목에 답하고 닫아요.
   답장과 닫기는 선장님이 허용하지 않았다면 선장님의 클릭을 기다려요.
   이슈를 읽는 선원이 무엇을 제안할 수 있는지와 그 카드가 주는 선택지도 정해요. 예를 들어 아이디어에는 **끌어오기 요청 환영**이 있어요: 아무것도 등록되지 않고, 선원이 프로젝트의 방식대로 끌어오기 요청을 환영한다고 답해도 되는지 물어요.
   [일을 기다리는 단계](/ko/tasks-and-crewmates/#a-step-that-waits-on-work)를 보세요.
@@ -86,14 +86,14 @@ Infinitary에는 기본 런북이 있고, 더 만들거나 추가할 수 있어�
   설정 → **자동화**에서 일시 중지할 수 있는 자동화를 가져오고, 런북을 끄면 그 자동화도 사라져요.
 - **Computer cleanup**: 동의한 뒤 읽기만 하는 살펴보기와, 남은 것 중 무엇을 멈출지 고르는 카드예요.
   [요청할 수 있는 일](/ko/what-you-can-ask-for/#a-look-at-a-computer-under-strain)을 보세요.
-  켜져 있는 동안에는 Infinitary가 각 Mac의 macOS 파일 변경 서비스도 지켜보고, 메모리를 너무 많이 쓰면 **재시작하고 자동으로 관리**를 제안하는 카드를 보여줘요. 꺼져 있는 동안에는 이 서비스를 전혀 확인하지 않아요.
+  켜져 있는 동안에는 Miko Crew가 각 Mac의 macOS 파일 변경 서비스도 지켜보고, 메모리를 너무 많이 쓰면 **재시작하고 자동으로 관리**를 제안하는 카드를 보여줘요. 꺼져 있는 동안에는 이 서비스를 전혀 확인하지 않아요.
   끄면 자동 재시작이 켜진 각 Mac에서 그것을 없애는 카드를 보여줘요.
 - **Moving secrets in**: 선원이 어떤 에이전트도 값을 보지 않게 하면서 다른 도구의 비밀 정보를 **비밀 정보**로 옮기는 방식이에요.
   선원은 그렇게 옮기는 동안에만 이 런북을 읽어요.
   [비밀 정보](/ko/secrets/)를 보세요.
-- **kunchenguid/firstmate에서 옮겨 오기**: 일등항해사와 선원이 `kunchenguid/firstmate` 폴더를 건드리지 않고 프로젝트, 대기 중인 작업, 상시 지침, 비밀 정보 파일을 Infinitary로 옮기는 방법.
+- **kunchenguid/firstmate에서 옮겨 오기**: 일등항해사와 선원이 `kunchenguid/firstmate` 폴더를 건드리지 않고 프로젝트, 대기 중인 작업, 상시 지침, 비밀 정보 파일을 Miko Crew로 옮기는 방법.
   [kunchenguid/firstmate에서 옮겨 오기](/ko/from-firstmate/)를 보세요.
-- **Feedback**: 아무 메시지 상자에나 `/feedback`과 몇 마디를 입력하면, 선원이 Infinitary 제작자를 위한 이슈 초안을 쓰고 직접 읽고 게시해요.
+- **Feedback**: 아무 메시지 상자에나 `/feedback`과 몇 마디를 입력하면, 선원이 Miko Crew 제작자를 위한 이슈 초안을 쓰고 직접 읽고 게시해요.
   앱과 시스템에 대한 사실만 담고, 이름이나 경로, 프로젝트는 담지 않아요.
 - **Advanced architecture**: 프로젝트의 부분들과 그 연결을 지도로 그리고, 변경이 그 지도에서 무엇을 움직이는지 보여 줘요.
   실험 기능이에요.
@@ -103,7 +103,7 @@ Infinitary에는 기본 런북이 있고, 더 만들거나 추가할 수 있어�
   그런 규칙이 없는 변경은 보고서에 한 줄만 더해요.
   실험 기능이에요.
 
-프로젝트가 일괄 끌어오기 요청을 쓰는 동안에는 Infinitary가 **Batched pull requests**를 끄지 못하게 하고, 그 프로젝트를 알려 줘요.
+프로젝트가 일괄 끌어오기 요청을 쓰는 동안에는 Miko Crew가 **Batched pull requests**를 끄지 못하게 하고, 그 프로젝트를 알려 줘요.
 
 ## 런북 읽기 {#read-a-runbook}
 
@@ -128,11 +128,11 @@ Infinitary에는 기본 런북이 있고, 더 만들거나 추가할 수 있어�
 런북은 병합 카드에 자기만의 섹션을 추가할 수도 있습니다.
 크루가 주는 내용의 스키마와, 카드용과 풀 리퀘스트용 템플릿을 자기 폴더에 둡니다.
 "소리 내어 읽은 각 페이지를 나열하는 화면 낭독기 섹션을 병합 카드에 추가하는 런북을 만들어 줘"처럼 일등 항해사에게 요청하세요.
-다음 병합 카드에 그 섹션이 나타나며, Infinitary를 업데이트할 필요가 없습니다.
+다음 병합 카드에 그 섹션이 나타나며, Miko Crew를 업데이트할 필요가 없습니다.
 런북은 같은 방식으로 병합 카드의 Live validation 표를 다시 그릴 수도 있습니다. "Live validation을 시나리오마다 한 줄로 보여 주는 런북을 만들어 줘"처럼 요청하세요.
-Infinitary가 실제로 확인한 내용에 대한 자체 기록으로 그 표를 채우므로, 크루가 그것을 쓰는 일은 없습니다.
+Miko Crew가 실제로 확인한 내용에 대한 자체 기록으로 그 표를 채우므로, 크루가 그것을 쓰는 일은 없습니다.
 Checked 아래의 확인 목록과 접힌 How it was checked도 다시 그릴 수 있습니다. "확인을 표로 보여 주는 런북을 만들어 줘"처럼 요청하세요.
-선원은 실행한 확인을 그대로 쓰고, Infinitary가 런북의 템플릿으로 그립니다.
+선원은 실행한 확인을 그대로 쓰고, Miko Crew가 런북의 템플릿으로 그립니다.
 
 ## 기본 제공 런북을 내 것으로 만들기 {#make-a-built-in-runbook-yours}
 
@@ -163,7 +163,7 @@ Checked 아래의 확인 목록과 접힌 How it was checked도 다시 그릴 �
 추가한 런북을 제거하려면 일등항해사에게 이름으로 제거해 달라고 하세요.
 그 런북이 껐던 기본 제공 런북은 다시 켤 때까지 꺼진 채로 있어요.
 
-Infinitary가 읽을 수 없는 **내 런북**의 런북은 스위치 없이 이유를 보여 주고, 고쳐질 때까지 아무도 안내하지 않아요.
+Miko Crew가 읽을 수 없는 **내 런북**의 런북은 스위치 없이 이유를 보여 주고, 고쳐질 때까지 아무도 안내하지 않아요.
 
 ## 다른 컴퓨터에서 {#from-another-computer}
 

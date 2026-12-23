@@ -67,7 +67,7 @@ export const TRANSLATIONS_DIR = "src/shared/i18n/translations";
 /** A translation's module, by its path from the shared module's folder. */
 export const translationFile = (tag: string): string => `translations/${tag}.generated.ts`;
 /** The design skill's glossaries, one per translation (docs/i18n.md, "Translating"). */
-export const GLOSSARY_DIR = ".claude/skills/infinitary-design/copy/glossary";
+export const GLOSSARY_DIR = ".claude/skills/miko-crew-design/copy/glossary";
 
 /** Names in order: by UTF-16 code unit, the same on every computer. */
 export const byName = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -84,12 +84,12 @@ export function areaOf(id: string): string {
 export const catalogFile = (tag: string, id: string): string =>
   `${CATALOG_DIR}/${tag}/${areaOf(id)}.json`;
 
-const PHONE_KIT = "ios/Infinitary/InfinitaryKit";
+const PHONE_KIT = "ios/MikoCrew/MikoCrewKit";
 /** The typed Swift functions that word the phone's Apple string files. */
-export const PHONE_MESSAGES_PATH = `${PHONE_KIT}/Sources/InfinitaryKit/PhoneMessages.generated.swift`;
+export const PHONE_MESSAGES_PATH = `${PHONE_KIT}/Sources/MikoCrewKit/PhoneMessages.generated.swift`;
 /** The fixture the phone's tests replay: saved facts and the desktop's English for each. */
-export const PHONE_WORDS_FIXTURE = `${PHONE_KIT}/Tests/InfinitaryKitTests/Fixtures/PhoneWords.generated.json`;
-const phoneStringsDir = (tag: string) => `${PHONE_KIT}/Sources/InfinitaryKit/Resources/${tag}.lproj`;
+export const PHONE_WORDS_FIXTURE = `${PHONE_KIT}/Tests/MikoCrewKitTests/Fixtures/PhoneWords.generated.json`;
+const phoneStringsDir = (tag: string) => `${PHONE_KIT}/Sources/MikoCrewKit/Resources/${tag}.lproj`;
 
 /**
  * A message named with this prefix is the phone's own: it compiles into the
@@ -100,7 +100,7 @@ export const PHONE_PREFIX = "phone";
 const isPhoneOwn = (id: string) => new RegExp(`^${PHONE_PREFIX}[A-Z0-9]`).test(id);
 
 /** The phone app's Info.plist, whose English permission prompts the catalog words in every language. */
-export const PHONE_INFO_PLIST = "ios/Infinitary/Info.plist";
+export const PHONE_INFO_PLIST = "ios/MikoCrew/Info.plist";
 export const PHONE_INFO_PLIST_MESSAGES: Readonly<Record<string, string>> = {
   NSCameraUsageDescription: "phonePromptCamera",
   NSFaceIDUsageDescription: "phonePromptFaceId",
@@ -108,12 +108,12 @@ export const PHONE_INFO_PLIST_MESSAGES: Readonly<Record<string, string>> = {
   // INF-7850 part 2: Share on an opened card file can save a picture or video to Photos, which asks with these words.
   NSPhotoLibraryAddUsageDescription: "phonePromptPhotosAdd",
 };
-const phoneInfoPlistStrings = (tag: string) => `ios/Infinitary/InfinitaryApp/${tag}.lproj/InfoPlist.strings`;
+const phoneInfoPlistStrings = (tag: string) => `ios/MikoCrew/MikoCrewApp/${tag}.lproj/InfoPlist.strings`;
 
 /**
  * The Shortcuts actions' fixed words (INF-7418, docs/ios.md "Shortcuts"): iOS reads an action's title, description,
  * parameter titles, its card type and its returned facts' names from the app's own `Localizable.strings` at the key the Swift names, which is
- * the message's name, so the compiler writes these into `InfinitaryApp/<tag>.lproj/Localizable.strings`.
+ * the message's name, so the compiler writes these into `MikoCrewApp/<tag>.lproj/Localizable.strings`.
  */
 export const PHONE_APP_INTENT_MESSAGES: readonly string[] = [
   "phoneShortcutCardType",
@@ -143,8 +143,8 @@ export const PHONE_SHORTCUT_PHRASES: readonly string[] = [
   "phoneShortcutPhraseOpen",
   "phoneShortcutPhraseWaiting",
 ];
-export const PHONE_SHORTCUTS_SWIFT = "ios/Infinitary/InfinitaryApp/PhoneShortcuts.swift";
-const phoneAppStrings = (tag: string, table: string) => `ios/Infinitary/InfinitaryApp/${tag}.lproj/${table}.strings`;
+export const PHONE_SHORTCUTS_SWIFT = "ios/MikoCrew/MikoCrewApp/PhoneShortcuts.swift";
+const phoneAppStrings = (tag: string, table: string) => `ios/MikoCrew/MikoCrewApp/${tag}.lproj/${table}.strings`;
 
 /**
  * Each app panel folder's message prefix: a message named with it belongs to

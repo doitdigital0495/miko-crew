@@ -4,13 +4,13 @@ import kotlinx.serialization.json.JsonElement
 import java.text.NumberFormat
 
 /**
- * The computer's own update as this phone reads and starts it (`inf:home-update:*`, the frozen shape in
+ * The computer's own update as this phone reads and starts it (`miko:home-update:*`, the frozen shape in
  * src/shared/homeUpdate.ts), the iPhone's `PhoneHomeUpdate`. The requests are answered on every major, past the
  * read-only gate, so a phone and a computer on opposite sides of a release can still bring the computer up to date
  * (docs/android.md, "Updating the computer").
  */
 data class PhoneHomeUpdate(
-    /** The Infinitary version the computer runs. */
+    /** The Miko Crew version the computer runs. */
     val version: String,
     val channel: String = "alpha",
     /** The newer version Update installs now; null when the computer offers nothing from afar. */

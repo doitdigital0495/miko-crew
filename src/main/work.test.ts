@@ -155,7 +155,7 @@ it.each([
 );
 
 /**
- * A Ubuntu computer's work service stopped at each start saying "Infinitary
+ * A Ubuntu computer's work service stopped at each start saying "Miko Crew
  * needs Xvfb", though its package had installed Xvfb, which would not start
  * there (INF-8200, from INF-8182's WSLg computer). Where Xvfb would not
  * start, the words now say so and give Xvfb's own reason; where there is no
@@ -171,7 +171,7 @@ it.each([
       said: "Failed to activate virtual core keyboard: 2",
     } as const,
     says: [
-      "Xvfb is installed on this computer, but it would not start, and Infinitary needs it to run with no screen.",
+      "Xvfb is installed on this computer, but it would not start, and Miko Crew needs it to run with no screen.",
       "Xvfb said: Failed to activate virtual core keyboard: 2",
       "Fix what keeps Xvfb from starting, then run this again.",
     ],
@@ -179,7 +179,7 @@ it.each([
   {
     start: { kind: "no-xvfb" } as const,
     says: [
-      "Infinitary needs Xvfb to run work on a computer with no screen.",
+      "Miko Crew needs Xvfb to run work on a computer with no screen.",
       "Install Xvfb with your system's software, then run this again.",
     ],
   },

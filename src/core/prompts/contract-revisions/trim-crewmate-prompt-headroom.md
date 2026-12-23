@@ -42,9 +42,9 @@ The 120 bridged command-help items that follow in `node scripts/served-sentences
 9. (prompt) Before: If neither works, show pictures and say why.
    After: no served sentence resembles it
    Mark: kept: merged into the GIF sentence ("; if neither works, show pictures and say why.").
-10. (prompt) Before: When what a card shows needs to be heard, such as narration, use <figure data-inf-sound="/Users/person/Library/Application Support/infinitary/work/tasks/12345678/evidence/narration.m4a"><figcaption>what the clip says</figcaption></figure> (M4A, MP3 or WAV, max 16 MB, any length).
+10. (prompt) Before: When what a card shows needs to be heard, such as narration, use <figure data-miko-sound="/Users/person/Library/Application Support/infinitary/work/tasks/12345678/evidence/narration.m4a"><figcaption>what the clip says</figcaption></figure> (M4A, MP3 or WAV, max 16 MB, any length).
    After: no served sentence resembles it
-   Mark: dropped: "such as narration" and "any length"; kept audio figure tag, M4A/MP3/WAV and max 16 MB in "For audio, use <figure data-inf-sound=...> (M4A/MP3/WAV, max 16 MB)."
+   Mark: dropped: "such as narration" and "any length"; kept audio figure tag, M4A/MP3/WAV and max 16 MB in "For audio, use <figure data-miko-sound=...> (M4A/MP3/WAV, max 16 MB)."
 11. (prompt) Before: Put bulk working material there when you choose where it goes: downloads and unpacked copies, throwaway test environments, and bulk output from test runs.
    After: Put bulk working material there when you choose where it goes: downloads, unpacked copies, throwaway test environments, bulk test output.
    Mark: kept: same rule, shortened wording.
@@ -96,7 +96,7 @@ The 120 bridged command-help items that follow in `node scripts/served-sentences
 27. (prompt) Before: Before you wait on the captain, stop what a likely rework will not need, run its stop yourself and drop it with `infinitary-stops-axi drop <id>`; the bare command lists this task's stops with their ids.
    After: Before waiting on the captain, stop what rework will not need, run its stop yourself and drop it with `infinitary-stops-axi drop <id>` (the bare command lists ids).
    Mark: dropped: "likely" and "this task's stops with their" (kept "stop what rework will not need, run its stop yourself and drop it with `infinitary-stops-axi drop <id>` (the bare command lists ids)").
-28. (prompt) Before: If your task has a browser, a server you save with `infinitary-browser-axi open <url> --start` needs no registered stop: Infinitary stops what it starts with the task's browser.
+28. (prompt) Before: If your task has a browser, a server you save with `infinitary-browser-axi open <url> --start` needs no registered stop: Miko Crew stops what it starts with the task's browser.
    After: no served sentence resembles it
    Mark: kept: condensed as "A browser server saved with `infinitary-browser-axi open <url> --start` needs no registered stop."
 29. (prompt) Before: For a job the captain's words ask to keep running after the task, register no stop for it and run `infinitary-stops-axi keep --help` before you set it up.
@@ -159,7 +159,7 @@ The 120 bridged command-help items that follow in `node scripts/served-sentences
 48. (tool emit_card · browser_button) Before: It needs this task's browser, opened with `infinitary-browser-axi open <url>`; if it has stopped, the press opens it again at its page.
    After: no served sentence resembles it
    Mark: kept: condensed into "Needs a browser opened with `infinitary-browser-axi open <url>` (reopens if stopped); ...".
-49. (tool emit_card · browser_button) Before: For a page this computer serves, open it with --start '<command>' --within <seconds> so Infinitary starts its server when nothing answers; if none or it fails, you are woken once.
+49. (tool emit_card · browser_button) Before: For a page this computer serves, open it with --start '<command>' --within <seconds> so Miko Crew starts its server when nothing answers; if none or it fails, you are woken once.
    After: no served sentence resembles it
    Mark: dropped: "when nothing answers; if none"; kept "--start '<command>' --within <seconds> (wakes you once on failure)".
 50. (tool emit_card · browser_page) Before: Optional, only beside browser_button: an .html or .htm file of your task's project that the button opens, by its working-copy-relative path, with no .. and no link on the way.

@@ -42,8 +42,8 @@ test.afterEach(async () => {
 
 test("a watch with an Only if offers the event screen, and Turn on switches it on", async () => {
   const testInfo = test.info();
-  const userDataDir = scratchDir("infinitary-event-screen-offer-");
-  const standIn = scratchDir("infinitary-stand-in-integration-");
+  const userDataDir = scratchDir("miko-crew-event-screen-offer-");
+  const standIn = scratchDir("miko-crew-stand-in-integration-");
   writeFileSync(join(standIn, "items.jsonl"), "");
   launched = await launchApp({
     userDataDir,

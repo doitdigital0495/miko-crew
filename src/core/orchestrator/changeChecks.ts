@@ -98,7 +98,7 @@ type Audience = "firstmate" | "crewmate" | "watch";
  * The checks as the project's host reads them, without any of the batch
  * check's name. The app adds that check to a batched change's reading
  * itself and writes it nowhere the project lives, so one the host carries
- * was left by the team queue an earlier Infinitary shipped and says nothing
+ * was left by the team queue an earlier Miko Crew shipped and says nothing
  * about the change.
  */
 export function hostChecks<T extends { items: ForgeCheck[] }>(reading: T): T {

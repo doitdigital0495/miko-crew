@@ -31,7 +31,7 @@ const OLDER_LABEL = workLabelOf("fm", "release");
 const HOSTNAME = "builder-mac";
 /** The stand-in older copy runs as Node, named as one of our programs here. */
 const PROGRAMS = [basename(process.execPath)];
-const NAMES = { from: "Firstmate 3000", to: "Infinitary" };
+const NAMES = { from: "Firstmate 3000", to: "Miko Crew" };
 
 const HOLDER = `
 const { mkdirSync, rmSync, symlinkSync, writeFileSync, appendFileSync } = require("node:fs");
@@ -65,7 +65,7 @@ async function started(
   words: string[],
   options: { stubborn?: boolean } = {},
 ): Promise<Holder> {
-  const dir = scratchDir("infinitary-run-hand-over-holder-");
+  const dir = scratchDir("miko-crew-run-hand-over-holder-");
   const script = join(dir, "holder.cjs");
   const log = join(dir, "holder.log");
   writeFileSync(script, HOLDER);
@@ -94,13 +94,13 @@ function stillRunning(holder: Holder): boolean {
 
 /**
  * Firstmate 3000's folder with saved work and its background agent
- * recorded, due to move into Infinitary's, and what a run hands over with:
+ * recorded, due to move into Miko Crew's, and what a run hands over with:
  * every line it prints, the answer it is given at a terminal, and a
  * launchctl stand-in.
  */
 function olderFolder(answer?: string) {
-  const appData = scratchDir("infinitary-run-hand-over-");
-  const homeDir = scratchDir("infinitary-run-hand-over-home-");
+  const appData = scratchDir("miko-crew-run-hand-over-");
+  const homeDir = scratchDir("miko-crew-run-hand-over-home-");
   const from = join(appData, "firstmate-3000");
   const work = join(from, "work");
   mkdirSync(work, { recursive: true });
@@ -148,7 +148,7 @@ function olderFolder(answer?: string) {
     names: NAMES,
     deps: {
       platform: process.platform,
-      claudeConfigDir: scratchDir("infinitary-run-hand-over-claude-"),
+      claudeConfigDir: scratchDir("miko-crew-run-hand-over-claude-"),
       hostname: HOSTNAME,
     },
     takeOver,

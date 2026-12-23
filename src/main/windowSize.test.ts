@@ -50,7 +50,7 @@ describe("the size keys, View menu and command search", () => {
     size["size.larger"]();
     await settled();
     expect(at.writes).toEqual([
-      ["inf:settings:appearance:set", { theme: "light", washStrength: 37, size: 110 }],
+      ["miko:settings:appearance:set", { theme: "light", washStrength: 37, size: 110 }],
     ]);
   });
 
@@ -84,7 +84,7 @@ describe("the size keys, View menu and command search", () => {
     size["size.reset"]();
     await settled();
     expect(at.dispatch).not.toHaveBeenCalled();
-    at.dispatch.mockRejectedValueOnce(new Error("Infinitary is still starting."));
+    at.dispatch.mockRejectedValueOnce(new Error("Miko Crew is still starting."));
     size["size.larger"]();
     size["size.larger"]();
     await settled();

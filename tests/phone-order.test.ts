@@ -71,9 +71,9 @@ describe("the release order between the phone and the desktop app", () => {
     conclusion: "success",
   });
   const runs = [
-    run(40500000000, 7, "a".repeat(40), "Infinitary 0.6.0 — check build 6.1"),
-    run(40423353350, 6, "8b6c1af32".padEnd(40, "0"), "Infinitary 0.5.0 — TestFlight"),
-    run(40222788969, 5, "02123128a".padEnd(40, "0"), "Infinitary 0.4.0 — TestFlight"),
+    run(40500000000, 7, "a".repeat(40), "Miko Crew 0.6.0 — check build 6.1"),
+    run(40423353350, 6, "8b6c1af32".padEnd(40, "0"), "Miko Crew 0.5.0 — TestFlight"),
+    run(40222788969, 5, "02123128a".padEnd(40, "0"), "Miko Crew 0.4.0 — TestFlight"),
   ];
 
   it("counts a build on TestFlight once Apple confirmed it, by its own run or a later check", async () => {
@@ -123,7 +123,7 @@ describe("the release order between the phone and the desktop app", () => {
   // for ten minutes or more while Apple prepares the build for outside testers.
   it("counts a build whose availability job passed while its run still adds it to external testing", async () => {
     const running = (id: number, run_number: number, head_sha: string) => ({
-      ...run(id, run_number, head_sha, "Infinitary 0.7.0 — TestFlight"),
+      ...run(id, run_number, head_sha, "Miko Crew 0.7.0 — TestFlight"),
       status: "in_progress",
       conclusion: null,
     });
@@ -156,7 +156,7 @@ describe("the release order between the phone and the desktop app", () => {
 
   it("reads every page of runs, so a check of a build whose run is on a later page still counts", async () => {
     // INF-1649 review R6: GitHub answers at most 100 runs a page.
-    const older = run(40000000000, 1, "c".repeat(40), "Infinitary 0.1.0 — TestFlight");
+    const older = run(40000000000, 1, "c".repeat(40), "Miko Crew 0.1.0 — TestFlight");
     const pages = [runs, [older]];
     const read: number[] = [];
     const all = await phoneRuns(async (page) => {
@@ -164,7 +164,7 @@ describe("the release order between the phone and the desktop app", () => {
       return { total_count: runs.length + 1, workflow_runs: pages[page - 1] ?? [] };
     });
     expect(read).toEqual([1, 2]);
-    const checkOfOlder = run(40600000000, 8, "d".repeat(40), "Infinitary 0.6.0 — check build 1.2");
+    const checkOfOlder = run(40600000000, 8, "d".repeat(40), "Miko Crew 0.6.0 — check build 1.2");
     const builds = await testFlightBuilds([checkOfOlder, ...all], async (one) => [
       {
         name: "availability",
@@ -308,11 +308,11 @@ describe("the release order between the phone and the desktop app", () => {
         42100000005,
         5,
         "c".repeat(40),
-        "Infinitary for Android 0.1.1 — move build 3 to production",
+        "Miko Crew for Android 0.1.1 — move build 3 to production",
       ),
-      run(42100000004, 4, "d".repeat(40), "Infinitary for Android 0.1.1 — internal track"),
-      run(42100000003, 3, "e".repeat(40), "Infinitary for Android 0.1.0 — internal track"),
-      run(42100000002, 2, "f".repeat(40), "Infinitary for Android 0.1.0 — build for a hand upload"),
+      run(42100000004, 4, "d".repeat(40), "Miko Crew for Android 0.1.1 — internal track"),
+      run(42100000003, 3, "e".repeat(40), "Miko Crew for Android 0.1.0 — internal track"),
+      run(42100000002, 2, "f".repeat(40), "Miko Crew for Android 0.1.0 — build for a hand upload"),
     ];
     // An upload run shows the internal job and a move run the move job; a hand upload's run shows neither.
     const jobs = (passedIds: number[]) => async (one: { id: number; display_title: string }) => {
@@ -361,7 +361,7 @@ describe("the release order between the phone and the desktop app", () => {
                 42200000000 + number,
                 number,
                 String(number).repeat(40),
-                `Infinitary for Android 0.1.0 — ${kinds[pick >> 1]}`,
+                `Miko Crew for Android 0.1.0 — ${kinds[pick >> 1]}`,
               ),
               passed: (pick & 1) === 1,
             };

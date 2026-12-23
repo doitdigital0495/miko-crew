@@ -92,7 +92,7 @@ export type SwitchLevel = z.infer<typeof switchLevelSchema>;
 
 /**
  * What the record's model menu lists for a started task
- * (`inf:task:switch-options`): the model it runs on (`running`, by
+ * (`miko:task:switch-options`): the model it runs on (`running`, by
  * `provider/id`), the choice it keeps or a waiting switch asked for
  * (`chosen`: a named model by its listed key, a level, or both; neither is
  * the app's pick at the level it runs at), and the four levels, strongest

@@ -230,8 +230,8 @@ export function reportOf(
   channel: WorkInvokeChannel,
   request: unknown,
 ): Pick<CallLine, "report"> | Record<string, never> {
-  if (channel !== "inf:work:report") return {};
-  const { text, summary, declared } = request as InvokeRequest<"inf:work:report">[0];
+  if (channel !== "miko:work:report") return {};
+  const { text, summary, declared } = request as InvokeRequest<"miko:work:report">[0];
   return {
     report: {
       text,

@@ -20,8 +20,8 @@ it("reads Global instructions and skills off under the policy and refuses turnin
     policy: { current: () => ({ sources: [], effective }) },
     placed: { bringPersonal },
   } as unknown as Parameters<typeof plainSettingsChannels>[0] & Partial<CoreServices>);
-  const get = channels["inf:settings:personal-resources:get"];
-  const set = channels["inf:settings:personal-resources:set"];
+  const get = channels["miko:settings:personal-resources:get"];
+  const set = channels["miko:settings:personal-resources:set"];
 
   expect(get()).toBe(false);
   let refusal: unknown;

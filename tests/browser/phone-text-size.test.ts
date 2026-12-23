@@ -3,7 +3,7 @@ import { frameCsp } from "@shared/plugins/containment";
 import { buildFrameDocument } from "@shared/plugins/frameDocument";
 import { expect, test } from "vitest";
 import { commands } from "vitest/browser";
-import { phoneTextRule, typeSizes } from "../../ios/Infinitary/CardRuntime/textSize";
+import { phoneTextRule, typeSizes } from "../../ios/MikoCrew/CardRuntime/textSize";
 import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 
 /**
@@ -16,13 +16,13 @@ import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 
 const BODY = `
   <p id="body">Cards and panels follow the device's Text Size.</p>
-  <p>Grounded in <span id="key" class="inf-mono">INF-4713</span>.</p>
+  <p>Grounded in <span id="key" class="miko-mono">INF-4713</span>.</p>
   <figure aria-label="Card sizes today">
     <svg viewBox="0 0 750 120" width="100%">
       <text id="label" x="20" y="40">A card's body</text>
       <text id="micro" x="20" y="80" style="font-family: var(--font-mono); font-size: var(--text-xs)">14 → 17</text>
     </svg>
-    <figcaption id="caption">Today only Infinitary's own words grow.</figcaption>
+    <figcaption id="caption">Today only Miko Crew's own words grow.</figcaption>
   </figure>`;
 
 const FRAME = "phone-text-size";

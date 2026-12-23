@@ -23,7 +23,7 @@ const LABEL = "Nightly backup of the notes folder";
 
 /** A kept folder with the job's file in it, and its record as a merged close leaves it. */
 function keptJob(options: { remove?: string; computer?: string | null; root?: string } = {}) {
-  const home = scratchDir("infinitary-kept-running-");
+  const home = scratchDir("miko-crew-kept-running-");
   const root = options.root ?? join(home, "kept");
   const folder = join(root, "task-1-s1");
   mkdirSync(folder, { recursive: true });
@@ -139,7 +139,7 @@ describe("kept running", () => {
   });
 
   it("runs a job kept on a computer that runs work there, which takes the folder with its remove", async () => {
-    const there = join(scratchDir("infinitary-kept-there-"), "kept");
+    const there = join(scratchDir("miko-crew-kept-there-"), "kept");
     const { jobs, folder } = keptJob({ computer: "mini", root: there });
     const running = here(jobs, workThere(there));
     expect(running.list().jobs[0]?.computerName).toBe("Mac mini");
@@ -150,7 +150,7 @@ describe("kept running", () => {
   });
 
   it("keeps a job whose computer is out of reach or lacks the change, and runs nothing", async () => {
-    const there = join(scratchDir("infinitary-kept-there-"), "kept");
+    const there = join(scratchDir("miko-crew-kept-there-"), "kept");
     const { jobs, marker } = keptJob({ computer: "mini", root: there });
     expect((await here(jobs).check("task-1-s1@mini")).checked?.outcome).toBe("unreachable");
     const older = here(jobs, workThere(there, []));
@@ -161,7 +161,7 @@ describe("kept running", () => {
 
   it("tells apart a job kept here and one kept there under the same folder name", async () => {
     // A task that moved computers counts its keeps from 1 again there.
-    const there = join(scratchDir("infinitary-kept-there-"), "kept");
+    const there = join(scratchDir("miko-crew-kept-there-"), "kept");
     const { jobs, marker } = keptJob();
     const away = join(there, "task-1-s1");
     mkdirSync(away, { recursive: true });
@@ -197,9 +197,9 @@ describe("kept running", () => {
   });
 
   it("refuses an order naming a folder outside that computer's kept folder", async () => {
-    const root = join(scratchDir("infinitary-kept-there-"), "kept");
+    const root = join(scratchDir("miko-crew-kept-there-"), "kept");
     mkdirSync(root, { recursive: true });
-    const outside = scratchDir("infinitary-not-kept-");
+    const outside = scratchDir("miko-crew-not-kept-");
     for (const folder of [outside, join(root, "..", "elsewhere"), join(root, "a", "b"), root])
       await expect(
         runKeptJobHere(root, [{ action: "remove", label: LABEL, command: "true", folder }]),

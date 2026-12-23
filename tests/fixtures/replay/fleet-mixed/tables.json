@@ -220,7 +220,7 @@
       "task_id": null,
       "author": "firstmate",
       "title": "Pressure reading for the west bed",
-      "body": "<p>The chart now shows the pressure beside the west bed label.</p><p>Public example: <a class=\"inf-mono\" href=\"https://github.com/nodejs/node/pull/1\">PR #1</a> in Node.js.</p><table><tr><th>Bed</th><th>Reading</th></tr><tr><td>West bed</td><td>Stable</td></tr></table>",
+      "body": "<p>The chart now shows the pressure beside the west bed label.</p><p>Public example: <a class=\"miko-mono\" href=\"https://github.com/nodejs/node/pull/1\">PR #1</a> in Node.js.</p><table><tr><th>Bed</th><th>Reading</th></tr><tr><td>West bed</td><td>Stable</td></tr></table>",
       "kind": "note",
       "actions_json": "[]",
       "created_at": 1741010584000,

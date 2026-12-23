@@ -66,7 +66,7 @@ type Computer = {
 
 /** A computer that runs work for the home, joined as another Mac and running. */
 async function computer(home: LaunchedApp, name: string): Promise<Computer> {
-  const dataDir = join(scratchDir("infinitary-standby-peer-"), "work");
+  const dataDir = join(scratchDir("miko-crew-standby-peer-"), "work");
   const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
@@ -102,7 +102,7 @@ async function computer(home: LaunchedApp, name: string): Promise<Computer> {
 test("computers that keep a copy reach each other, refuse a stranger, and still ask each other with the home gone", async () => {
   test.setTimeout(240_000);
   const pro = await launchApp({
-    userDataDir: scratchDir("infinitary-standby-peers-pro-"),
+    userDataDir: scratchDir("miko-crew-standby-peers-pro-"),
     env: { ...MACBOOK, INFINITARY_CONNECTION_LOOPBACK_PORT: String(await claimedPort()) },
   });
   apps.push(pro);

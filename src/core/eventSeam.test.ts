@@ -30,7 +30,7 @@ function seam() {
     sharing: { record: (event) => void recorded.push(event.name) },
     crewLive: { apply: (event) => void live.push(event) },
     emit: (channel, payload) => {
-      if (channel === "inf:event") emitted.push(payload as FmEvent);
+      if (channel === "miko:event") emitted.push(payload as FmEvent);
     },
   });
   const lines = () => activity.recent().map((line) => line.text);

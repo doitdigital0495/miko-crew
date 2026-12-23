@@ -15,7 +15,7 @@ import * as m from "./i18n/messages.generated.ts";
 export const CARD_MAX_ANSWERS = 256;
 /** The values one answer may carry (a checkbox group, a multiple select). */
 export const CARD_MAX_ANSWER_VALUES = 256;
-/** A question's name, as a control's `name` or `inf.stage` gives it. */
+/** A question's name, as a control's `name` or `miko.stage` gives it. */
 export const CARD_ANSWER_NAME_MAX = 200;
 /**
  * One value or one label of an answer. The frame's reading is the shell's
@@ -77,9 +77,9 @@ export const ANYTHING_ELSE_MAX_CHARS = CARD_REPLY_MAX_CHARS;
  * when at least one pick is an option, and absent on answers saved before
  * options were labelled by value), and
  * whether the pick differs from the state the author wrote. `json` marks a
- * snapshot staged with `inf.stage`, whose one value is JSON text. `written`
+ * snapshot staged with `miko.stage`, whose one value is JSON text. `written`
  * is what the captain wrote under the question's Something else row
- * (`data-inf-write-in`, FI3-1002): an answer of the captain's own, none of
+ * (`data-miko-write-in`, FI3-1002): an answer of the captain's own, none of
  * the options, so `values` never holds that row and an answer with words
  * is always `changed`. The answers reach the author with a footer click or
  * an author-directed reply.
@@ -210,7 +210,7 @@ export const cardQuestionSchema = z.strictObject({
   /** A visible question with its wording and every option read whole. */
   complete: z.boolean(),
   /**
-   * The question also offered a Something else row (`data-inf-write-in`,
+   * The question also offered a Something else row (`data-miko-write-in`,
    * FI3-1002), which `options` leaves out: the captain could write an
    * answer of their own. Absent when it offered none.
    */
@@ -233,7 +233,7 @@ export const cardQuestionsGapSchema = z.enum(["no-fresh-reading", "too-large", "
 export type CardQuestionsGap = z.infer<typeof cardQuestionsGapSchema>;
 
 /**
- * What the shell says about a click beside it (`inf:cards:act`, `close` and
+ * What the shell says about a click beside it (`miko:cards:act`, `close` and
  * `reply`): the gesture's own id, minted when the captain clicked, and the
  * lifecycle and offer of the card it had mounted at that moment - read then,
  * never looked up again after an await. The core normally only records it

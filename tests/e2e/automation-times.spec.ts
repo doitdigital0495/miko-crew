@@ -46,7 +46,7 @@ function nextThree(from: number): number[] {
 
 test("an automation saved by keys runs at each of its times a day", async () => {
   launched = await launchApp({
-    userDataDir: scratchDir("infinitary-automation-times-"),
+    userDataDir: scratchDir("miko-crew-automation-times-"),
     withMockProvider: true,
   });
   const { app, page } = launched;

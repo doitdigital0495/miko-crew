@@ -39,7 +39,7 @@ import type { TurnTimeLimit } from "./turnWakes";
 /**
  * Thinking level per wake kind (interaction P1 WI-13, captain ruling D5):
  * judgment where the captain is watching, speed where nobody is. A captain
- * turn (`inf:converse`) runs at medium; an `[fm-op]` drain stays at low, the
+ * turn (`miko:converse`) runs at medium; an `[fm-op]` drain stays at low, the
  * seat's own default. Each backend maps the level onto its own effort knob.
  */
 export const FIRSTMATE_CAPTAIN_THINKING_LEVEL = "medium" as const;
@@ -55,7 +55,7 @@ export type FirstmateThinkingLevel = ThinkingLevel;
  * Hard wall-clock abort of ONE uninterrupted Firstmate inference. A request
  * runs from the prompt / a model request's start / the last tool's end
  * until the next tool starts; a tool in flight stops the clock. This is not
- * a user-facing Firstmate abort (inf:firstmate:abort stays absent). The one
+ * a user-facing Firstmate abort (miko:firstmate:abort stays absent). The one
  * watcher checks it on the host's ticker for both backends
  * (`session/bounds.ts`), so it fires between 300 and 360 seconds in, and
  * cuts the turn with `abort(failure)`.

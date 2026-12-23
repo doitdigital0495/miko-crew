@@ -16,7 +16,7 @@ The first mate does not close someone else's card to relay the captain's words (
 `card_messages` (migration 38): card id, who (`captain | crewmate | firstmate | host`), text, at.
 `CardStore` owns it beside `card_revisions`, and a thread dies with its card - `deleteForTask` removes both in one transaction, so the D-13 purge and a task's own close need no new rule.
 
-`CardService.addMessage` is the single writer: the captain's reply, an author's prose answer and the host's own revision line all go through it, so nothing writes a thread row without the `inf:cards:thread` push that paints it.
+`CardService.addMessage` is the single writer: the captain's reply, an author's prose answer and the host's own revision line all go through it, so nothing writes a thread row without the `miko:cards:thread` push that paints it.
 
 A captain reply on a crewmate's card is a captain STEER to that crewmate - the same control-plane path a card click takes - stamped `via: "thread"` (`steerViaSchema`) with the card's id, carrying `THREAD_STEER_PREAMBLE` and then the captain's words verbatim.
 Delivery is not awaited, exactly as a card click's round-trip is not: the message is on the record the moment it is typed, and a delivery failure is a feed line rather than a lost reply.
@@ -84,7 +84,7 @@ Captain-approved on a board in two rounds on 2026-09-27 ("ship it", verdict "Shi
 **One rule for every crewmate card** (the captain's Q1 A and Q5 A): a crewmate's card - new, revised, or answered in its thread - reaches the stage at the crewmate's CLOSE-OUT after its last write.
 A new card's close-out is its next `report`, or its idle (its resumable turn ending), whichever comes first.
 A crewmate's card rules say so, and tell it to report right after a card it raises mid-turn that the captain needs now (INF-8284).
-Showing a card is its arrival too: `show-card` (`inf:cards:show`, `CardService.showOpenCard`) on a new card held off the stage for its close-out, or on a card already on the stage that the stage still draws at an earlier version while its crewmate's edit waits (the captain's choice on INF-8285's review), brings the newest write up at once with its revision lines, recorded as an idle close-out, unless it is a story note waiting for its merge; a card on the stage in a wait of its own, one the captain replied under or a reworked merge card, keeps its wait.
+Showing a card is its arrival too: `show-card` (`miko:cards:show`, `CardService.showOpenCard`) on a new card held off the stage for its close-out, or on a card already on the stage that the stage still draws at an earlier version while its crewmate's edit waits (the captain's choice on INF-8285's review), brings the newest write up at once with its revision lines, recorded as an idle close-out, unless it is a story note waiting for its merge; a card on the stage in a wait of its own, one the captain replied under or a reworked merge card, keeps its wait.
 Two exceptions wait for something other than their crewmate.
 The story note of a task that merges on its own stays in its close-out wait until the merge has a result, and shows once with its merged or close line (INF-2533; `docs/card-authoring.md`, "Work that closed without the captain's click").
 A merge card the captain replied under whose change moved to a newer version stays in its close-out wait until that version's checks end ("A reworked merge card" below).
@@ -100,7 +100,7 @@ A question card still comes down with the close, and a dropped or cancelled task
 The crewmate is gone, so a captain reply on its kept note goes to the first mate, as on its own cards: its closing words land in the note's thread (`recordFirstmateThreadAnswer`), its reply naming the captain's message answers it, its turn's end after that answer releases the wait (`closeOut`), and the WI-12 refusal does not send it to steer a crewmate that is gone, so a card of its own on that task shows.
 A captain reply keeps the card on the stage, in its place, until the answer and close-out.
 Every reply stamps `Card.sentBackAt`, retaining the shown version until close-out; the stamp survives reload and restart, and a later arrival does not dismiss the card.
-The optional fourth `inf:cards:reply` argument an older view sends, whether the card was leaving, is read no more.
+The optional fourth `miko:cards:reply` argument an older view sends, whether the card was leaving, is read no more.
 Every write in between lands on the record and paints the thread; the card does not redraw.
 A card already on the stage that its crewmate revises keeps showing what it showed and redraws in place at its crewmate's turn end.
 A card awaiting an answer never collapses into its task record while it waits.
@@ -164,13 +164,13 @@ The line paints in the thread at once, like any author line, but it is declared,
 An interim line records no answer either: one that names the captain's message keeps no `answers_message`, so the author's later line naming that message is the answer, never a comment kept behind it (INF-2730).
 Migration `clearInterimAnswers` cleared the message an older build kept on such a line, found by the line's own `message_ref` observation, and left every other line as it was.
 Under a card nobody waits on, `interim` is an ordinary reply.
-The mark crosses from a computer that runs work too: `inf:work:reply` carries `interim`, so a crewmate there keeps the reply waiting the same way (INF-1623).
+The mark crosses from a computer that runs work too: `miko:work:reply` carries `interim`, so a crewmate there keeps the reply waiting the same way (INF-1623).
 An interim line never brings back a card the captain put aside, and neither does a handoff, a revision whose `reply` is a progress note or a quiet revision: the card comes back with the final answer (`addMessage`, the revision's `aside`).
 The rule lives in the steer preamble and the tool's `interim` parameter, both crewmate-only, so the first mate's contract is unchanged.
 
 **A revision names the message it answers** (INF-2884, the captain's "refuse a revision whose answer neither names your message nor is marked as a progress note"): while the captain's reply waits, a crewmate's `emit_card` revision whose `reply` neither names that message in `answers_message` nor is marked `interim` is refused, and nothing is written (`CardEmits.upsertEmitted`).
 Without the refusal the unmarked answer showed in the thread while the stage kept the version the captain replied under, beside "has not answered yet", since only a named line ends the hold.
-The crewmate's `emit_card` has its own `interim` parameter, so a revision made while it works on is a progress note like an interim line, and `inf:work:card` carries it.
+The crewmate's `emit_card` has its own `interim` parameter, so a revision made while it works on is a progress note like an interim line, and `miko:work:card` carries it.
 The steer preamble's do-this sentence says the answer names the captain's message in `answers_message`, by the number its per-card line gives.
 Putting a card aside never asks to discard an unanswered reply; its hold and draft remain until its author answers.
 
@@ -182,7 +182,7 @@ When the captain had seen the card, it stays in front of them marked ended, with
 The crewmate judges the words; the rule's one home is the thread steer's preamble (`THREAD_STEER_PREAMBLE`), which reaches a Claude crewmate with the captain's line, and the tool's top-level `signs_off` parameter says only what the mark does.
 No code, test or instruction keeps a list of phrases.
 The host refuses the mark with its reason and writes nothing on a card with a merge, a write or a browser hand-off for the captain, on one still `asking` or `continues`, on an interim line, and anywhere but the crewmate's own answering card of an active answer task.
-The mark crosses from a computer that runs work in `inf:work:reply`'s `signsOff`, only to a home on the current work major.
+The mark crosses from a computer that runs work in `miko:work:reply`'s `signsOff`, only to a home on the current work major.
 
 The first mate signs off its own card the same way (INF-6317): `emit_card` as a reply alone, naming the message in `answers_message`, with `signs_off` true.
 Its judgment's one home is the `about:` line of the turn the captain wrote under its card, and the parameter says only what the mark does.
@@ -199,7 +199,7 @@ On a crewmate's answer task, a card without `continues` closes its task as answe
 The author judges the words; the rule's home is the thread steer's preamble for a crewmate and the about line of the first mate's turn, and the parameter says only what the mark does.
 The host refuses the mark with its reason and writes nothing (`crewmateSettleRefusal`, `firstmateSettleRefusal` in `cardSignOff.ts`): on anyone else's card, on a card with no choices, on an interim line, beside `signs_off`, without words or `answers_message`, when it names a message other than the one the card waits on, and on a card only the captain's click answers: a merge, settle, write or host action, a browser hand-off, or a marked yes (`allows`) or live validation question (`validation_request`) its task keeps on it.
 Where the mark is refused, the card's choices stay for the captain's click, and its author answers in the thread without the mark (the captain's plan on INF-11646: "Those choices stay.").
-The mark crosses from a computer that runs work in `inf:work:reply`'s `settles`; an older home drops it, and the line is written as a plain answer.
+The mark crosses from a computer that runs work in `miko:work:reply`'s `settles`; an older home drops it, and the line is written as a plain answer.
 
 ## Why a card is off the stack
 
@@ -354,7 +354,7 @@ Closing words written into a card's replies count as the action the answer-deliv
 A write that adds a line and leaves the card as it was counts as that line, a reply on the card, never as the card shown again (INF-5202).
 `CARD_REPLY` says the thread line is the answer and the card's body never repeats it.
 The `emit_card` receipt for a write that adds a line keeps "Card shown: title (id)" and says what the line did, in the words a shared card's receipt uses (`cardMutationText.ts`): it answers the captain's message, or it is a comment because someone already answered that message, or the captain's message is still open because the line named none.
-Contract v4.2 is unchanged; the wire bump is protocol 1.19.0 for images on `inf:cards:reply`.
+Contract v4.2 is unchanged; the wire bump is protocol 1.19.0 for images on `miko:cards:reply`.
 
 ### Who answers a card
 
@@ -405,7 +405,7 @@ The thread line names what rode along (`[attached 1 picture: name]`).
 Its line names the same kept copies, which a view reads back by that line (`docs/composer.md`, "Pictures you sent").
 The thread draws them small under the captain's words instead of that line, each opening in the picture viewer, and a long paste or a text file as a row with its name and size instead of its preview (`docs/composer.md`, "Files you sent").
 
-`inf:cards:reply` takes the same union converse does (words, or `{ text?, images? }`).
+`miko:cards:reply` takes the same union converse does (words, or `{ text?, images? }`).
 An image-only reply is stored as `"sent a picture"`.
 The reply row pastes pictures the way the main input does, and takes dropped and chosen files exactly as it does (`docs/composer.md`, "Files"): pictures, text, and other files up to 25 MB as chips, and non-picture files over 25 MB up to 1 GB as reference chips staying on their computer, always to this card's recorded author.
 Its field is the composer's own (`ComposerField`, `docs/composer.md` "The card reply row"): the same keys, growth to 5 lines, and the count and refusal against `CARD_REPLY_MAX_CHARS`.
@@ -475,7 +475,7 @@ It is branch 0, above the open-card branch, deliberately - the captain has spoke
 
 ## The shell
 
-The design skill owns every visual rule (`.claude/skills/infinitary-design/components/cards/CardThread.prompt.md`); `src/renderer/src/cards/CardThread.tsx` implements it and `threadGeometry.ts` holds the ladder's arithmetic.
+The design skill owns every visual rule (`.claude/skills/miko-crew-design/components/cards/CardThread.prompt.md`); `src/renderer/src/cards/CardThread.tsx` implements it and `threadGeometry.ts` holds the ladder's arithmetic.
 
 While a card has no thread open beside it, its one field, reading "anything to add?", sits above the button row under one hairline, and Chat sits at the right edge of that row (INF-924; `docs/card-authoring.md`, "The card's one field").
 A card marked as taking no reply - the welcome - has no field and no Chat at all; every other card has both ("Who answers a card", above).
@@ -581,7 +581,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Every card is the head of a thread between the captain and the card's AUTHOR: what the captain types under a card goes to that author, and the author always answers in the thread; a revision under the same id carries that answer as `reply`, after the host's one revision line.
   A reply resolves nothing but its author's signed-off or settling line; the buttons stay pinned and explicit choices, task endings or author withdrawals retire cards.
   A reply keeps the card shown while its author answers; a revision is released at its writer's close-out, held in the core as `Card.awaiting` ("When a card reaches the stage").
-  The record is `card_messages` (migration 38, owned by `CardStore` beside `card_revisions`, dying with its card in `deleteForTask`'s transaction) and `CardService.addMessage` is its ONE writer, so no row lands without the `inf:cards:thread` push that paints it; a captain reply on a crewmate's card is a captain STEER to that crewmate - the path a card click already takes - stamped `via: "thread"` with `THREAD_STEER_PREAMBLE` and the captain's words verbatim, delivered fire-and-forget the way a click's round-trip is.
+  The record is `card_messages` (migration 38, owned by `CardStore` beside `card_revisions`, dying with its card in `deleteForTask`'s transaction) and `CardService.addMessage` is its ONE writer, so no row lands without the `miko:cards:thread` push that paints it; a captain reply on a crewmate's card is a captain STEER to that crewmate - the path a card click already takes - stamped `via: "thread"` with `THREAD_STEER_PREAMBLE` and the captain's words verbatim, delivered fire-and-forget the way a click's round-trip is.
   `CARD_REPLY` (contract v4.2) is the shared contract, stated ONCE the way `CARD_AUTHORING` is and included by every persona (`piResources.test.ts` pins both directions); the crewmate's `reply(card_id, text)` is its prose half on Pi and Claude, and the first mate's tool count stays 24.
   The settle hand-off carries NO classifier: nothing in the host reads the captain's words - a crewmate asked to put a change in, discard it, try afresh after a rejected result or take on unrelated work closes its own card and reports those words verbatim, and the whose-turn rule routes that report to the first mate, which runs the settle.
   Words asking to continue the same work on another model are relayed the same way but leave the card up: the first mate switches the task in place (`update_task`'s `override_model_id`), which keeps its cards and their unsent picks (`src/core/orchestrator/taskMoves.cards.test.ts`).
@@ -589,7 +589,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Only a card's own author withdraws it, so `closeCard` refuses a first mate withdrawal of someone else's card; the captain puts cards away through minus and ends work through explicit controls.
   The shell is one CONTAINER for the pair (one surface, border, radius, shadow; a single hairline between columns; thread `clamp(0.4*stage,288,360)`, card `min(560, stage-32-thread)`), the card's one field sits above its buttons until the first message (INF-924), and below a 400px card the docked rails FOLD - `html[data-rails-folded]` zeroes their width while they keep their panels, which is why `--rail-docked-*` (what they ask for) is a different variable from `--occupied-rail-*` (what they take): reading the effective one would make the ladder circular.
   `threadGeometry.test.ts` reproduces the captain's R3.1 table at 960/1200/1440/1728; `tests/e2e/card-threads.spec.ts` is the binding flow.
-  Phase 2 (`PROTOCOL_VERSION` 1.19.0; contract stays 4.2): a captain reply on the first mate's own card is a captain TURN with the card as its about line (`converseAboutCard`, `TurnPayload.aboutCardId`) - the first mate answers through the same `CARD_REPLY` shape (revise same id, or leave its body out, with a `reply` naming the captain's message; its closing words via `recordFirstmateThreadAnswer` are a line that leaves the question open; no first mate `reply` tool, count stays 24); images ride `inf:cards:reply` / `steer(text, images)` where the transport can carry them (Pi native, Claude Agent SDK user-message image blocks) and degrade with `ATTACHMENTS_DROPPED_NOTE` where they cannot (the durable inbox); Observe's session detail lists open threads (`CardService.observeThreads`, `[data-observe-threads]`).
+  Phase 2 (`PROTOCOL_VERSION` 1.19.0; contract stays 4.2): a captain reply on the first mate's own card is a captain TURN with the card as its about line (`converseAboutCard`, `TurnPayload.aboutCardId`) - the first mate answers through the same `CARD_REPLY` shape (revise same id, or leave its body out, with a `reply` naming the captain's message; its closing words via `recordFirstmateThreadAnswer` are a line that leaves the question open; no first mate `reply` tool, count stays 24); images ride `miko:cards:reply` / `steer(text, images)` where the transport can carry them (Pi native, Claude Agent SDK user-message image blocks) and degrade with `ATTACHMENTS_DROPPED_NOTE` where they cannot (the durable inbox); Observe's session detail lists open threads (`CardService.observeThreads`, `[data-observe-threads]`).
 
 ## Current settings on replies
 
@@ -711,7 +711,7 @@ The choices row keeps the queued-note count visible while notes wait.
 Its default key is ⇧⌘A (Ctrl+Shift+A on Linux).
 Arrow keys move through the body parts, Enter opens an annotation popover, and Escape leaves Point at.
 With Point at off, selecting text shows two small buttons under the words, Copy and then Annotate, drawn by the host outside the frame, and opens no popover, so the native selection and usual Copy are untouched.
-Copy shows the copy key (⌘C, or Ctrl+C on Windows and Linux) and copies the selected words whole, through the window's own copy command on the card's frame, the one the key runs (`inf:window:copy`); a press on it leaves the frame's focus and selection in place, never writes the note's shortened excerpt, and reads Copied for a moment.
+Copy shows the copy key (⌘C, or Ctrl+C on Windows and Linux) and copies the selected words whole, through the window's own copy command on the card's frame, the one the key runs (`miko:window:copy`); a press on it leaves the frame's focus and selection in place, never writes the note's shortened excerpt, and reads Copied for a moment.
 Words in a choice's label can be selected and annotated like any other words, and the note is a text note on the choice's question: dragging across them leaves the choice as it was, while a click on them, a double-click's first click included, still picks it.
 Words in a link, a task key the body links among them, a button or a section's summary are annotated the same way, as a text note on the part around them, while a press on them keeps its own action; only words inside a field the person types in offer no Annotate.
 Annotate shows ⏎ as its key: a click on it, or Enter or Tab in the frame while the words are selected, opens the popover with the caret in its comment.
@@ -780,7 +780,7 @@ A note whose picture a revision replaced reads “This part is no longer in the 
 
 On send, the author reads the Pointed at line with the mark's number and place, as `mark 1, box 40,133 47×18 in the 1280×800 picture`, then one sentence saying each numbered mark is drawn on an attached picture, and to go by each line's place when none is attached.
 The reply carries one picture per marked picture, the picture at its own size with its numbered marks drawn in, on the reply's own picture path beside any the captain attached.
-The window draws that picture at the moment of sending, from the picture as it was marked: a card's own picture is asked of the core by its minted name (`inf:cards:picture`), since the frame's copy belongs to another origin.
+The window draws that picture at the moment of sending, from the picture as it was marked: a card's own picture is asked of the core by its minted name (`miko:cards:picture`), since the frame's copy belongs to another origin.
 A message takes pictures up to 25 MB together (`docs/composer.md`, "Paste and limits"), and a marked picture's size is known only once it is drawn: a reply whose attached and marked pictures pass it is refused in words at the send, and the field gets everything back.
 From a view whose home has not listed `message-picture-sets`, a message still carries at most `TURN_IMAGES_MAX`, so once the queued marks fill it, Point at on a picture not yet marked is off and says why.
 The card's frame still never receives the captain's comments, and no marked picture is made or kept before the send.

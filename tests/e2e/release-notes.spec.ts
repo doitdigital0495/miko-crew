@@ -352,7 +352,7 @@ test("the lead highlight shows its picture in your theme, opens it whole, and ke
       noteId = top?.id ?? "";
       expect(top?.pictures?.map((picture) => picture.alt)).toEqual([HERO_ALT, HERO_ALT]);
       const picture = await shownPicture(page, top?.title ?? "");
-      await expect(picture).toHaveAttribute("data-inf-theme", "dark");
+      await expect(picture).toHaveAttribute("data-miko-theme", "dark");
       await clickInBody(picture);
       const viewer = page.getByRole("dialog", { name: /^Pictures from / });
       await expect(viewer).toBeVisible();
@@ -370,7 +370,7 @@ test("the lead highlight shows its picture in your theme, opens it whole, and ke
 
       await setThemeViaSettings(page, "light");
       await expect(await shownPicture(page, top?.title ?? "")).toHaveAttribute(
-        "data-inf-theme",
+        "data-miko-theme",
         "light",
       );
       await page.screenshot({ path: test.info().outputPath("release-note-picture-light.png") });
@@ -387,7 +387,7 @@ test("the lead highlight shows its picture in your theme, opens it whole, and ke
       const [top] = await stack(page);
       expect(top?.id).toBe(noteId);
       await expect(await shownPicture(page, top?.title ?? "")).toHaveAttribute(
-        "data-inf-theme",
+        "data-miko-theme",
         "light",
       );
     } finally {

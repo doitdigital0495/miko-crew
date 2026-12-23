@@ -351,7 +351,7 @@ const CLAUDE_SHELL = "Bash";
  * The name a scripted call goes out under: the way the request serves the
  * tool. Claude's client serves an in-process tool under a prefix: the app's
  * tool server is named `infinitary`, so `emit_card` reaches the model as
- * `mcp__infinitary__emit_card` (docs/claude-client.md). The scripts name
+ * `mcp__mikocrew__emit_card` (docs/claude-client.md). The scripts name
  * tools as the app does; the Anthropic dialect adds the prefix where the
  * request declared it, so one marker drives a Pi turn and a Claude turn.
  */

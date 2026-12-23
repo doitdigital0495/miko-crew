@@ -242,7 +242,7 @@ export const automationRuleSchema = z.strictObject({
     .optional(),
   /**
    * A change to that file the captain did not merge, which runs only after
-   * their Apply (`inf:automation:apply` with its commit): the file's new
+   * their Apply (`miko:automation:apply` with its commit): the file's new
    * name, schedule and prompt, or `removed` when the change removed the files.
    */
   pending: z

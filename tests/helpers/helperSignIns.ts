@@ -403,7 +403,7 @@ export async function joined(
     codex?: ReturnType<typeof standInCodex>;
   } = {},
 ) {
-  const homeDir = scratchDir("infinitary-signins-home-");
+  const homeDir = scratchDir("miko-crew-signins-home-");
   // The home's slot record and pins, which its rail protects, as the app keeps them.
   const settings = new SettingsStore(openInMemoryDatabase());
   const slots = new ModelSlots({
@@ -431,7 +431,7 @@ export async function joined(
     work,
     emit: (channel, payload) => {
       emitted.push(payload);
-      if (channel === "inf:devices:sign-in") pushes.push(payload as DeviceSignInEvent);
+      if (channel === "miko:devices:sign-in") pushes.push(payload as DeviceSignInEvent);
     },
     broadcastEvent: (event) => events.push(event),
     protectedIds: (providerId) => slots.protectedIds(providerId),
@@ -451,11 +451,11 @@ export async function joined(
   });
   // The home's core as far as a computer's sign-ins and policy reach it.
   const dispatch = (async (channel, rawArgs, actor) => {
-    if (channel === "inf:work:policy") return policyDispatch(channel, rawArgs as never, actor);
+    if (channel === "miko:work:policy") return policyDispatch(channel, rawArgs as never, actor);
     if (actor?.kind !== "device") throw new Error(`Rejected ${channel}`);
     const [request] = parseInvokeRequest(channel, rawArgs) as [never];
-    if (channel === "inf:work:sign-in") return signIns.step(actor.deviceId, request);
-    if (channel === "inf:work:sign-ins") return signIns.changed(actor.deviceId, request);
+    if (channel === "miko:work:sign-in") return signIns.step(actor.deviceId, request);
+    if (channel === "miko:work:sign-ins") return signIns.changed(actor.deviceId, request);
     throw new Error(`Rejected ${channel}`);
   }) as CoreDispatch;
   const port = await claimedPort();
@@ -475,7 +475,7 @@ export async function joined(
   const { link } = pairing.invite({ kind: "work", at: `127.0.0.1:${port}` });
   await connection.settled();
 
-  const dataDir = scratchDir("infinitary-signins-computer-");
+  const dataDir = scratchDir("miko-crew-signins-computer-");
   const done = await joinHome({
     text: link,
     dataDir,
@@ -488,7 +488,7 @@ export async function joined(
   const allowance = standInAllowance(options.codexModels);
   // The terminal's folder, nested so each account's own folder beside it
   // stays in this scratch folder.
-  const claudeDir = join(scratchDir("infinitary-signins-claude-"), ".claude");
+  const claudeDir = join(scratchDir("miko-crew-signins-claude-"), ".claude");
   mkdirSync(claudeDir, { mode: 0o700 });
   const keychain = options.savedPasswords?.keychain ?? options.keychain;
   // Claude's client there, as a script: what it printed, what it was pasted,
@@ -539,7 +539,7 @@ export async function joined(
             }
           : { check: async () => ({ state: "missing" }) },
         tell: (channel, args) => {
-          if (channel === "inf:work:sign-in") {
+          if (channel === "miko:work:sign-in") {
             const [request] = parseInvokeRequest(channel, args);
             options.onStep?.(request.signInId, request.step);
           }

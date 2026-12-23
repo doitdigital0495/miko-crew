@@ -5,7 +5,7 @@ import { clientHookKey } from "./claudePermissionMode";
  * A Claude crewmate's hooks with each organization's hook the client's own
  * managed tier already runs left out (docs/hooks.md, "An organization's
  * hooks"): the same command never gates one call twice. One the policy
- * wrote in a way Infinitary refuses stays, since its refusal is the stop.
+ * wrote in a way Miko Crew refuses stays, since its refusal is the stop.
  */
 export function clientRunsOnce(
   runs: () => readonly HookRun[],

@@ -56,7 +56,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
    * at that two-digit id, set aside and holding; then the home stops, so the task has no runtime.
    */
   async function setAsideCold() {
-    initOverflowDir(scratchDir("infinitary-crew-delivery-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-crew-delivery-overflow-"));
     const h = await running({ folders: () => undefined });
     h.tasks.placement.setDevice(h.taskId, MINI);
     seedDelivery(h.tasks, h.taskId, { mergeAuthorization: standingApproval() });
@@ -343,7 +343,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
   // back, the computer takes it at exactly the frame, and the second stays set aside. The home's
   // count runs at two digits throughout and the reconnect keeps it, so only the spelling changes.
   it("weighs a relay no frame carries by the shortest spelling a link may speak", async () => {
-    initOverflowDir(scratchDir("infinitary-crew-delivery-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-crew-delivery-overflow-"));
     const h = await running({ folders: () => undefined });
     h.tasks.placement.setDevice(h.taskId, MINI);
     seedDelivery(h.tasks, h.taskId, { mergeAuthorization: standingApproval() });
@@ -402,7 +402,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
     await relay("Probe 2.");
     await vi.waitFor(() => expect(frames).toHaveLength(2));
     const steerProbe = frames[1] as Frame;
-    expect(steerProbe.channel).toBe("inf:session:steer");
+    expect(steerProbe.channel).toBe("miko:session:steer");
     await readFrame(h, h.taskId, h.crewmate, frames[0], writtenRow("Probe.").id, "id:u2");
     await readFrame(h, h.taskId, h.crewmate, steerProbe, writtenRow("Probe 2.").id, "id:u3");
     h.crewmate.finishPrompt();
@@ -480,7 +480,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
       ),
     );
     const back = frames.slice(before).find((frame) => frame.text.includes("Spelled message."));
-    expect(back?.channel).toBe("inf:session:steer");
+    expect(back?.channel).toBe("miko:session:steer");
     expect(back?.bytes).toBe(CONNECTION_MAX_FRAME_BYTES);
     expect(home.next).toBeLessThan(100);
     expect(tries("Longest message.")).toBe(INBOX_ATTEMPT_MAX);

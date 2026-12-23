@@ -277,7 +277,7 @@ describe("FirstmateAgent", () => {
           kind: "project-setup",
           outcome: "failed",
           name: "private",
-          reason: "GitHub needs your sign-in before Infinitary can clone octo/private.",
+          reason: "GitHub needs your sign-in before Miko Crew can clone octo/private.",
         },
       },
       "agent",
@@ -743,7 +743,7 @@ describe("FirstmateAgent", () => {
   });
 
   it("raises the auth decision card when no model is available", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-agent-"));
+    const paths = appPathsFor(scratchDir("miko-crew-agent-"));
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     const repos = new RepoRegistry(db, paths.fleetDir);
@@ -879,18 +879,18 @@ describe("FirstmateAgent", () => {
       agent.bindAppDispatch(async (channel, args, actor) => {
         calls.push([channel, args, actor]);
         const values: Record<string, unknown> = {
-          "inf:settings:sharing:get": DEFAULT_SHARING,
-          "inf:voice:status": { modelReady: false, firstUse: true },
-          "inf:presence:get": { startAtLogin: false, showInDock: true },
-          "inf:shell:preferences": { panels: { enabled: true } },
-          "inf:settings:dictation:get": { enabled: true, key: "AltRight" },
-          "inf:devices:list": [],
-          "inf:release-notes:list": { version: "0.1.28", name: "stable 0.1.28", notes: [] },
+          "miko:settings:sharing:get": DEFAULT_SHARING,
+          "miko:voice:status": { modelReady: false, firstUse: true },
+          "miko:presence:get": { startAtLogin: false, showInDock: true },
+          "miko:shell:preferences": { panels: { enabled: true } },
+          "miko:settings:dictation:get": { enabled: true, key: "AltRight" },
+          "miko:devices:list": [],
+          "miko:release-notes:list": { version: "0.1.28", name: "stable 0.1.28", notes: [] },
           // General's lines include ending a secret read and stopping a copy, which list theirs.
-          "inf:secrets:view": { reads: [] },
-          "inf:standby:list": { standbys: [] },
+          "miko:secrets:view": { reads: [] },
+          "miko:standby:list": { standbys: [] },
           // A home with Hooks off, as at first (docs/hooks.md).
-          "inf:settings:hooks:get": { enabled: false, rows: [], written: [] },
+          "miko:settings:hooks:get": { enabled: false, rows: [], written: [] },
         };
         return (values[channel] ?? true) as never;
       });
@@ -928,10 +928,10 @@ describe("FirstmateAgent", () => {
         evidence: "The captain's schedule: turn notifications off each morning.",
       });
       expect(
-        calls.filter((entry) => (entry as unknown[])[0] === "inf:settings:notifications:set"),
+        calls.filter((entry) => (entry as unknown[])[0] === "miko:settings:notifications:set"),
       ).toEqual([
         [
-          "inf:settings:notifications:set",
+          "miko:settings:notifications:set",
           [false],
           expect.objectContaining({ wake: captainRequested === true ? "scheduled" : "other" }),
         ],

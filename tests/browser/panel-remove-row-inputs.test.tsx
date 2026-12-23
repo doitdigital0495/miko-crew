@@ -51,7 +51,7 @@ async function settle(): Promise<void> {
 
 test("a Settings → Panels row removes its panel only after Remove in its question, for every sequence of up to three inputs", async () => {
   const bridge = notesWindow(() => ({ refused: "other-version" }));
-  bridge.answer("inf:plugins:remove", () => ({ removed: false, why: "unknown" }));
+  bridge.answer("miko:plugins:remove", () => ({ removed: false, why: "unknown" }));
   await openSize();
   await openWindow(bridge);
   // Escape on the list closes Settings, so each sequence starts from the list again.
@@ -94,7 +94,7 @@ test("a Settings → Panels row removes its panel only after Remove in its quest
     await settle();
   };
 
-  const sent = () => bridge.requests("inf:plugins:remove") as unknown[][];
+  const sent = () => bridge.requests("miko:plugins:remove") as unknown[][];
   let checked = 0;
   const run = async (sequence: readonly Input[]) => {
     await reset();

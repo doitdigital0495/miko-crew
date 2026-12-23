@@ -101,7 +101,7 @@ describe("every guide the first mate is told of, its read answers whole", () => 
   // The core names the sequences guide by the built-in's id; a person's copy that replaces it is
   // the guide that read must answer while it is on (INF-10098 review F2).
   it("answers a built-in's guide name with the on copy that replaces it, and says so on its line", async () => {
-    const personal = join(scratchDir("inf-guide-replacement-"), "runbooks");
+    const personal = join(scratchDir("miko-guide-replacement-"), "runbooks");
     const books = new Runbooks(root, new SettingsStore(openInMemoryDatabase()), () => [], personal);
     books.copy("sequences", "my-workflows", "My workflows");
     const guide = join(personal, "my-workflows", "guide.md");
@@ -119,7 +119,7 @@ describe("every guide the first mate is told of, its read answers whole", () => 
   // docs/runbooks.md lets a person turn the built-in back on beside its copy; the read of its id then
   // answers the built-in, so the copy's line must not claim it (INF-10098 review F7).
   it("names only the copy, and answers the built-in by its id, once the built-in is back on beside it", async () => {
-    const personal = join(scratchDir("inf-guide-both-on-"), "runbooks");
+    const personal = join(scratchDir("miko-guide-both-on-"), "runbooks");
     const books = new Runbooks(root, new SettingsStore(openInMemoryDatabase()), () => [], personal);
     books.copy("sequences", "my-workflows", "My workflows");
     books.set("my-workflows", true);

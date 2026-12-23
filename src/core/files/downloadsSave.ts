@@ -87,7 +87,7 @@ async function claimName(
 
 export async function saveIntoDownloads(options: {
   folder: string;
-  /** One piece of the file from an offset (`inf:cards:file`). */
+  /** One piece of the file from an offset (`miko:cards:file`). */
   read: (offset: number) => Promise<CardFilePiece>;
   mark?: (path: string) => Promise<void>;
 }): Promise<CardFileSaved> {

@@ -105,11 +105,11 @@ let binding: WindowsCustodyApi | undefined;
 function bindCredentialManager(): WindowsCustodyApi {
   const advapi = koffi.load("advapi32.dll");
   const kernel = koffi.load("kernel32.dll");
-  const FileTime = koffi.struct("InfinitarySecretsFILETIME", {
+  const FileTime = koffi.struct("MikoCrewSecretsFILETIME", {
     dwLowDateTime: "uint32",
     dwHighDateTime: "uint32",
   });
-  const Credential = koffi.struct("InfinitarySecretsCREDENTIALW", {
+  const Credential = koffi.struct("MikoCrewSecretsCREDENTIALW", {
     Flags: "uint32",
     Type: "uint32",
     TargetName: "str16",

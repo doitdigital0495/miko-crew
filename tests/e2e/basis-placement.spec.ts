@@ -47,7 +47,7 @@ test.afterEach(async () => {
 });
 
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-task-move-");
+  const root = scratchDir("miko-crew-e2e-task-move-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -91,7 +91,7 @@ function grokModels(port: number): string {
 
 async function homeAndComputer() {
   process.env.PI_OFFLINE = "1";
-  const userDataDir = scratchDir("infinitary-e2e-task-move-home-");
+  const userDataDir = scratchDir("miko-crew-e2e-task-move-home-");
   seedGrokKey(userDataDir);
   const quota = join(userDataDir, "quota");
 
@@ -123,7 +123,7 @@ async function homeAndComputer() {
     .toMatchObject({ status: "fresh", observation: { cpu: replayedCpu("available") } });
   restores.push(replayHelperCpuAvailable());
   const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-computer-");
+  const dataDir = scratchDir("miko-crew-e2e-computer-");
   const port = app.mockProvider?.port;
   if (!port) throw new Error("The stand-in provider did not start.");
   seedGrokKey(dataDir);

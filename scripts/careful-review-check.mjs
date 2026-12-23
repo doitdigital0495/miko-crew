@@ -4,14 +4,14 @@
  *
  * - a pull request from one of this project's own branches, the crew's and
  *   the merge batches', passes at once;
- * - an outside pull request passes when its description carries Infinitary's
+ * - an outside pull request passes when its description carries Miko Crew's
  *   Careful record for its newest version (`readRecord`), or for an earlier
  *   version the maintainer's crew brought up to date to the newest one
  *   (`crewUpdates`);
  * - otherwise it fails and keeps one comment, edited in place, saying how to
- *   raise the pull request with Infinitary at the Careful rigor level.
+ *   raise the pull request with Miko Crew at the Careful rigor level.
  *
- * The record is the one Infinitary writes at the end of a pull request's
+ * The record is the one Miko Crew writes at the end of a pull request's
  * story once an independent review passed and live validation the review
  * accepted cover that version (src/core/forge/pipelineAttestation.ts): no-mistakes'
  * signature line and v1 attestation, with `producer` "infinitary" and a
@@ -32,7 +32,7 @@
  * the description only as data.
  */
 
-export const STATUS = "PR raised with Infinitary's Careful review";
+export const STATUS = "PR raised with Miko Crew's Careful review";
 /** no-mistakes' own markers, byte for byte, as src/core/forge/pipelineAttestation.ts writes them. */
 export const SIGNATURE =
   "Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)";
@@ -59,11 +59,11 @@ const MOST_UPDATES = 20;
  */
 const PROBLEMS = {
   "no record": {
-    status: "No Careful record: raise this pull request with Infinitary at the Careful rigor level.",
+    status: "No Careful record: raise this pull request with Miko Crew at the Careful rigor level.",
     sentence: "the description carries no Careful record.",
   },
   unreadable: {
-    status: "The description's record cannot be read: raise it with Infinitary at the Careful rigor level.",
+    status: "The description's record cannot be read: raise it with Miko Crew at the Careful rigor level.",
     sentence: "the description's record cannot be read.",
   },
   "another version": {
@@ -75,20 +75,20 @@ const PROBLEMS = {
     sentence: "the record does not mark review, test and document all completed.",
   },
   "not careful": {
-    status: "The record is not Infinitary's Careful record with live validation.",
+    status: "The record is not Miko Crew's Careful record with live validation.",
     sentence:
-      "the record is not Infinitary's Careful record: this project takes only the record Infinitary writes with its live validation.",
+      "the record is not Miko Crew's Careful record: this project takes only the record Miko Crew writes with its live validation.",
   },
 };
 
 /**
  * The verdict on one description at one version, as no-mistakes' own check
- * reads its record, plus Infinitary's producer and live validation: the
- * signature line, then the first record, which must parse, be Infinitary's
+ * reads its record, plus Miko Crew's producer and live validation: the
+ * signature line, then the first record, which must parse, be Miko Crew's
  * with its live validation, name `head`, and mark review, test and document
  * completed, a later entry for a step replacing an earlier one. The producer
  * is read before the version, so a contributor holding another tool's record
- * hears first that only Infinitary's counts. Returns `{ok: true, live}` or
+ * hears first that only Miko Crew's counts. Returns `{ok: true, live}` or
  * `{ok: false, problem, named}`.
  */
 export function readRecord(body, head) {
@@ -200,7 +200,7 @@ export function statusLine(verdict) {
     ? PROBLEMS[verdict.problem].status
     : verdict.updatedFrom
       ? `The Careful record covers ${verdict.updatedFrom.slice(0, 12)}, brought up to date by the maintainer's crew: ${verdict.live.verdict}, ${verdict.live.live} of ${verdict.live.total} live.`
-      : `Infinitary's Careful record covers this version: live validation ${verdict.live.verdict}, ${verdict.live.live} of ${verdict.live.total} passed live.`;
+      : `Miko Crew's Careful record covers this version: live validation ${verdict.live.verdict}, ${verdict.live.live} of ${verdict.live.total} passed live.`;
   return line.length > 140 ? `${line.slice(0, 139)}…` : line;
 }
 
@@ -211,21 +211,21 @@ export function failureComment(verdict, head, guideUrl) {
     `the record names version ${version(verdict.named)}, but this pull request's newest version is ${version(head)}.`;
   return [
     MARK,
-    `This project merges an outside pull request only when it was raised with Infinitary at the Careful rigor level: an independent review, and live validation that the review accepted, of the pull request's newest version. Infinitary then writes a record at the end of the description, and the "${STATUS}" check reads it.`,
+    `This project merges an outside pull request only when it was raised with Miko Crew at the Careful rigor level: an independent review, and live validation that the review accepted, of the pull request's newest version. Miko Crew then writes a record at the end of the description, and the "${STATUS}" check reads it.`,
     "",
     `The check did not pass: ${why}`,
     "",
     "To pass it:",
     "",
-    "- open the pull request from your own copy of the project with Infinitary at the Careful rigor level, so Infinitary writes its story and record into the description;",
-    "- after each later push, let Infinitary review and validate that version too, so the record names it.",
+    "- open the pull request from your own copy of the project with Miko Crew at the Careful rigor level, so Miko Crew writes its story and record into the description;",
+    "- after each later push, let Miko Crew review and validate that version too, so the record names it.",
     "",
     `[How to contribute](${guideUrl}) says more.`,
   ].join("\n");
 }
 
 /** What the comment says once a later version passes. */
-export const PASSED_COMMENT = `${MARK}\nThe newest version carries Infinitary's Careful record, so the "${STATUS}" check passes.`;
+export const PASSED_COMMENT = `${MARK}\nThe newest version carries Miko Crew's Careful record, so the "${STATUS}" check passes.`;
 
 /**
  * Runs the check for one event, through actions/github-script's `github`
@@ -243,7 +243,7 @@ export async function check({ github, context, core, pullNumber }) {
   }
   const guideUrl = `${context.serverUrl ?? "https://github.com"}/${project}/blob/${
     context.payload.repository?.default_branch ?? "main"
-  }/CONTRIBUTING.md#infinitarys-careful-review`;
+  }/CONTRIBUTING.md#miko-crews-careful-review`;
   const pull = (await github.rest.pulls.get({ owner, repo, pull_number: number })).data;
   const head = pull.head.sha;
   const own = pull.head.repo?.full_name === project;

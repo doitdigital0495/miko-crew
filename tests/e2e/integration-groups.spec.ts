@@ -54,8 +54,8 @@ const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
 
 /** One profile and one stand-in folder, started again and again as the app is. */
 function profile() {
-  const userDataDir = scratchDir("infinitary-integration-groups-");
-  const folder = scratchDir("infinitary-integration-notes-");
+  const userDataDir = scratchDir("miko-crew-integration-groups-");
+  const folder = scratchDir("miko-crew-integration-notes-");
   return {
     folder,
     start: async (offered: "broad" | "split") => {

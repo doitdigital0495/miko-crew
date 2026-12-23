@@ -13,7 +13,7 @@ const CARD_ID = "card-wide-cards";
 const TASK_ID = "task-wide-cards";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 type Words = { title: string; risk: RiskAssessment; before: string; after: string };
 

@@ -1,16 +1,16 @@
 Command line invocation:
-    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /var/folders/p7/f_99nxmj7s16qrxbl0cbpz4r0000gn/T/infinitary-native-epNXdV/DerivedData/Build/Products/iphone-relaunch-first.xctestrun -parallel-testing-enabled NO -destination "platform=iOS Simulator,id=7153FCFC-D0EE-4773-945D-B6FA83908329" -resultBundlePath /Users/admin/actions-runner/_work/_temp/phone/iphone/relaunch-first/phone.xcresult "-only-testing:InfinitaryUITests/PhoneJourney/testRelaunchPairsFirstTen" -test-timeouts-enabled YES -collect-test-diagnostics never -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1200 test-without-building
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /var/folders/p7/f_99nxmj7s16qrxbl0cbpz4r0000gn/T/infinitary-native-epNXdV/DerivedData/Build/Products/iphone-relaunch-first.xctestrun -parallel-testing-enabled NO -destination "platform=iOS Simulator,id=7153FCFC-D0EE-4773-945D-B6FA83908329" -resultBundlePath /Users/admin/actions-runner/_work/_temp/phone/iphone/relaunch-first/phone.xcresult "-only-testing:MikoCrewUITests/PhoneJourney/testRelaunchPairsFirstTen" -test-timeouts-enabled YES -collect-test-diagnostics never -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1200 test-without-building
 
 Writing result bundle at path:
 	/Users/admin/actions-runner/_work/_temp/phone/iphone/relaunch-first/phone.xcresult
 
 2026-11-15 02:35:19.662 xcodebuild[12140:70663] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-11-15 02:35:20.868823+0000 InfinitaryUITests-Runner[12143:70770] [Default] Running tests...
+2026-11-15 02:35:20.868823+0000 MikoCrewUITests-Runner[12143:70770] [Default] Running tests...
     t =      nans Interface orientation changed to Portrait
 Test Suite 'Selected tests' started at 2026-11-15 02:35:23.306.
-Test Suite 'InfinitaryUITests.xctest' started at 2026-11-15 02:35:23.306.
+Test Suite 'MikoCrewUITests.xctest' started at 2026-11-15 02:35:23.306.
 Test Suite 'PhoneJourney' started at 2026-11-15 02:35:23.307.
-Test Case '-[InfinitaryUITests.PhoneJourney testRelaunchPairsFirstTen]' started.
+Test Case '-[MikoCrewUITests.PhoneJourney testRelaunchPairsFirstTen]' started.
     t =     0.00s Start Test at 2026-11-15 02:35:23.310
     t =     0.02s Set Up
 Phone animation wait skipped: -[XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:usingActivity:isPreEvent:]
@@ -155,8 +155,8 @@ Keyboard observer started before launch: 3
     t =    23.51s Find the "computer-details" Button
     t =    23.54s Checking existence of `"reach-line" Other`
     t =    23.57s Checking existence of `"last-turn-you" StaticText`
-2026-11-15 02:35:47.077387+0000 InfinitaryUITests-Runner[12143:70827] fopen failed for data file: errno = 2 (No such file or directory)
-2026-11-15 02:35:47.289394+0000 InfinitaryUITests-Runner[12143:70829] fopen failed for data file: errno = 2 (No such file or directory)
+2026-11-15 02:35:47.077387+0000 MikoCrewUITests-Runner[12143:70827] fopen failed for data file: errno = 2 (No such file or directory)
+2026-11-15 02:35:47.289394+0000 MikoCrewUITests-Runner[12143:70829] fopen failed for data file: errno = 2 (No such file or directory)
     t =    24.05s Open com.getinfinitary.app
     t =    24.05s     Activate com.getinfinitary.app
     t =    24.06s         Wait for com.getinfinitary.app to idle
@@ -195,10 +195,10 @@ Appearance picture talk-hero-light: expected light, quadrant brightness [0.94379
     t =    31.32s Find the "tab-tasks" Button
     t =    31.35s Checking existence of `"group-backlog" Button`
     t =    31.39s Tear Down
-Test Case '-[InfinitaryUITests.PhoneJourney testRelaunchPairsFirstTen]' passed (31.647 seconds).
+Test Case '-[MikoCrewUITests.PhoneJourney testRelaunchPairsFirstTen]' passed (31.647 seconds).
 Test Suite 'PhoneJourney' passed at 2026-11-15 02:35:54.958.
 	 Executed 1 test, with 0 failures (0 unexpected) in 31.647 (31.651) seconds
-Test Suite 'InfinitaryUITests.xctest' passed at 2026-11-15 02:35:54.958.
+Test Suite 'MikoCrewUITests.xctest' passed at 2026-11-15 02:35:54.958.
 	 Executed 1 test, with 0 failures (0 unexpected) in 31.647 (31.652) seconds
 Test Suite 'Selected tests' passed at 2026-11-15 02:35:54.958.
 	 Executed 1 test, with 0 failures (0 unexpected) in 31.647 (31.652) seconds

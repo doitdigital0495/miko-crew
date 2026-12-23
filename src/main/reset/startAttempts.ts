@@ -2,9 +2,9 @@ import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
 /**
- * Window starts that did not get as far as starting Infinitary (docs/reset.md,
- * "Infinitary could not start"), counted in a file beside the data folder,
- * never in it: a folder Infinitary refuses to open is never written. A start
+ * Window starts that did not get as far as starting Miko Crew (docs/reset.md,
+ * "Miko Crew could not start"), counted in a file beside the data folder,
+ * never in it: a folder Miko Crew refuses to open is never written. A start
  * notes itself once it holds the folder's lock, and the count goes once the
  * first mate or the view started, or a window showed. A start that finds
  * earlier ones left `START_ATTEMPTS_SHOWN` or more shows the could-not-start

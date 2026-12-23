@@ -113,7 +113,7 @@ it("gates managed home startup and checks the relay and dial signal guards", asy
     expect(core.services.devices.sshConnections()).toEqual([
       { deviceId: worker.deviceId, address: "builder@studio.local" },
     ]);
-    expect(await core.dispatch("inf:app:healthcheck", [])).toMatchObject({ ok: true });
+    expect(await core.dispatch("miko:app:healthcheck", [])).toMatchObject({ ok: true });
     expect(connection.listening()).toEqual([]);
     expect(await answersAt(port)).toBe(false);
     await expect(core.services.tailscale.setEnabled(true)).rejects.toThrow(REMOTE_ACCESS_DISABLED);

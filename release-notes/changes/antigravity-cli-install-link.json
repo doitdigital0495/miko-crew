@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "subscriptions",
       "title": "The greyed-out Antigravity chip names Antigravity CLI and links Google's install page",
-      "body": "Infinitary runs Google's Antigravity CLI (agy), which Google installs separately from its Antigravity app and IDE. When it is missing, the Antigravity chip under Add account now says to install Antigravity CLI, and a link beside it opens Google's install page. On a Mac with the Antigravity app or IDE but no Antigravity CLI, the chip's explanation says so.",
+      "body": "Miko Crew runs Google's Antigravity CLI (agy), which Google installs separately from its Antigravity app and IDE. When it is missing, the Antigravity chip under Add account now says to install Antigravity CLI, and a link beside it opens Google's install page. On a Mac with the Antigravity app or IDE but no Antigravity CLI, the chip's explanation says so.",
       "picture": {
         "dark": "antigravity-cli-install-link-dark.webp",
         "light": "antigravity-cli-install-link-light.webp",

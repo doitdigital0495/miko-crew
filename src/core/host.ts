@@ -725,7 +725,7 @@ export type HostCapabilities = {
    */
   openOwnWindow?: () => void;
   /**
-   * Resets this computer's Infinitary for a computer that controls it, whose
+   * Resets this computer's Miko Crew for a computer that controls it, whose
    * person confirmed it there (docs/reset.md, "From a computer that controls
    * the first mate"): the program that holds this first mate runs its own
    * reset on a later tick, so the answer reaches that computer first.

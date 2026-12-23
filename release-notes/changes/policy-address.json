@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "settings",
       "title": "An organization can serve its policy from a signed address",
-      "body": "An administrator can now name an HTTPS address and pin its signing keys in the policy on a computer. Infinitary reads the policy there when it starts and on the schedule the administrator sets, applies it only when a pinned key signed it, and keeps the last good copy for when the address cannot be reached. Settings, General names the address under Set by your organization, with its serial and when it last answered. A copy no pinned key signed, an older one or an expired one is refused, and the address then counts as turning everything off.",
+      "body": "An administrator can now name an HTTPS address and pin its signing keys in the policy on a computer. Miko Crew reads the policy there when it starts and on the schedule the administrator sets, applies it only when a pinned key signed it, and keeps the last good copy for when the address cannot be reached. Settings, General names the address under Set by your organization, with its serial and when it last answered. A copy no pinned key signed, an older one or an expired one is refused, and the address then counts as turning everything off.",
       "picture": {
         "dark": "policy-address-dark.webp",
         "light": "policy-address-light.webp",

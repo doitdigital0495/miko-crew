@@ -9,12 +9,12 @@ export const GOOGLE_AI_PLAN_PROVIDER_IDS = [
 ] as const;
 
 /**
- * Infinitary's own guards for Pi's Google AI plan providers (`google-ai-plan`
+ * Miko Crew's own guards for Pi's Google AI plan providers (`google-ai-plan`
  * and `google-ai-ultra`): no sign-in and no models.
  *
  * Pi's coding agent adds built-in Google AI plan providers to every
  * ModelRuntime it creates, signed in through Pi's own Google OAuth client.
- * Infinitary must never offer a Google sign-in under another app's client,
+ * Miko Crew must never offer a Google sign-in under another app's client,
  * so every runtime registers these in their place right after it is created.
  *
  * Removing Pi's provider does not work: unregisterProvider deletes only

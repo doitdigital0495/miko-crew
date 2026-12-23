@@ -17,14 +17,14 @@ describe("the first crewmate's note", () => {
 
   it("shows the still crewmate and no stage to a reader without the part", () => {
     const document = parseDocument(FIRST_CREWMATE_BODY);
-    const [stage, ...others] = DomUtils.findAll(marked("data-inf-stage"), document.children);
+    const [stage, ...others] = DomUtils.findAll(marked("data-miko-stage"), document.children);
     expect(stage?.name).toBe("figure");
-    expect(stage?.attribs["data-inf-stage"]).toBe("sendoff");
+    expect(stage?.attribs["data-miko-stage"]).toBe("sendoff");
     expect(stage?.attribs.hidden).toBeDefined();
     // The Now panel's live crewmate is an empty mark over the still one.
-    expect(others.map((node) => node.attribs["data-inf-stage"])).toEqual(["crewmate"]);
+    expect(others.map((node) => node.attribs["data-miko-stage"])).toEqual(["crewmate"]);
     expect(DomUtils.textContent(others[0] as Element)).toBe("");
-    const stills = DomUtils.findAll(marked("data-inf-stage-still"), document.children);
+    const stills = DomUtils.findAll(marked("data-miko-stage-still"), document.children);
     expect(stills.map((node) => node.name)).toEqual(["svg"]);
     expect(DomUtils.findAll((node) => node.name === "path", stills)).toHaveLength(2);
   });

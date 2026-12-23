@@ -34,7 +34,7 @@ const PLACES = 6;
 let template = "";
 
 beforeAll(() => {
-  template = join(scratchDir("infinitary-pinned-copy-template-"), "firstmate.db");
+  template = join(scratchDir("miko-crew-pinned-copy-template-"), "firstmate.db");
   const db = new Database(template);
   db.pragma("journal_mode = WAL");
   db.exec("CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT, status TEXT, body TEXT)");
@@ -69,7 +69,7 @@ async function copyWhileSaving(
   saves: ReadonlySet<number>,
   checkpoint: boolean,
 ): Promise<{ expected: Buffer; copied: Buffer; places: number }> {
-  const dir = scratchDir("infinitary-pinned-copy-");
+  const dir = scratchDir("miko-crew-pinned-copy-");
   const file = join(dir, "firstmate.db");
   copyFileSync(template, file, constants.COPYFILE_FICLONE);
   const writer = new Database(file);

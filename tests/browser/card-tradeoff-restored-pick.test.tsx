@@ -22,19 +22,19 @@ const TITLE = "What to do with a test check that cannot fail";
 const ACTIONS: CardAction[] = [{ id: "send", label: "Send my choice", default: true }];
 const NARROW = "Rename the case to what it proves, drop the no-fix check";
 const PLACE_CHART = `
-    <table data-inf-tradeoff>
+    <table data-miko-tradeoff>
       <tr><td></td><th>Maintainability</th><th>Ship fast</th></tr>
-      <tr data-inf-option="own-file"><td>Its own file</td>
-        <td data-inf-level="medium">one more file</td><td data-inf-level="high">no move</td></tr>
-      <tr data-inf-option="intake-file"><td>Beside the intake cases</td>
-        <td data-inf-level="high">one place to read</td><td data-inf-level="medium">a move</td></tr>
+      <tr data-miko-option="own-file"><td>Its own file</td>
+        <td data-miko-level="medium">one more file</td><td data-miko-level="high">no move</td></tr>
+      <tr data-miko-option="intake-file"><td>Beside the intake cases</td>
+        <td data-miko-level="high">one place to read</td><td data-miko-level="medium">a move</td></tr>
     </table>`;
 const PLACE = `
   <fieldset>
     <legend>Where should the renamed case live?</legend>
-    <label><input type="radio" name="place" value="own-file" data-inf-recommended> Keep it in its own file</label>
+    <label><input type="radio" name="place" value="own-file" data-miko-recommended> Keep it in its own file</label>
     <label><input type="radio" name="place" value="intake-file"> Move it beside the other intake cases</label>
-    <label><input type="radio" name="place" value="other" data-inf-write-in> Something else</label>
+    <label><input type="radio" name="place" value="other" data-miko-write-in> Something else</label>
     ${PLACE_CHART}
   </fieldset>`;
 const body = (asBuilt: string) => `
@@ -42,21 +42,21 @@ const body = (asBuilt: string) => `
   <fieldset>
     <legend>What should the builder do with a test check that can never fail?</legend>
     ${asBuilt}
-    <label><input type="radio" name="never-fails" value="narrow" required data-inf-recommended> ${NARROW}</label>
+    <label><input type="radio" name="never-fails" value="narrow" required data-miko-recommended> ${NARROW}</label>
     <label><input type="radio" name="never-fails" value="make-fail" required> Make the check catch a started fix with a new test helper</label>
-    <label><input type="radio" name="never-fails" value="other" required data-inf-write-in> Something else</label>
-    <table data-inf-tradeoff>
+    <label><input type="radio" name="never-fails" value="other" required data-miko-write-in> Something else</label>
+    <table data-miko-tradeoff>
       <tr><td></td><th>Maintainability</th><th>Ship fast</th></tr>
-      ${asBuilt ? '<tr data-inf-option="keep"><td>Leave as built</td><td data-inf-level="low">a check that proves nothing</td><td data-inf-level="high">nothing to do</td></tr>' : ""}
-      <tr data-inf-option="narrow"><td>Rename and drop</td>
-        <td data-inf-level="high">no check that proves nothing</td><td data-inf-level="high">small</td></tr>
-      <tr data-inf-option="make-fail"><td>Make it fail</td>
-        <td data-inf-level="low">a new helper to keep</td><td data-inf-level="medium">medium</td></tr>
+      ${asBuilt ? '<tr data-miko-option="keep"><td>Leave as built</td><td data-miko-level="low">a check that proves nothing</td><td data-miko-level="high">nothing to do</td></tr>' : ""}
+      <tr data-miko-option="narrow"><td>Rename and drop</td>
+        <td data-miko-level="high">no check that proves nothing</td><td data-miko-level="high">small</td></tr>
+      <tr data-miko-option="make-fail"><td>Make it fail</td>
+        <td data-miko-level="low">a new helper to keep</td><td data-miko-level="medium">medium</td></tr>
     </table>
   </fieldset>
   ${PLACE}`;
 const KEEP =
-  '<label><input type="radio" name="never-fails" value="keep" required data-inf-current> Leave as built</label>';
+  '<label><input type="radio" name="never-fails" value="keep" required data-miko-current> Leave as built</label>';
 // The picks the captain left: the recommended option of the question they
 // must answer, as proposed, and the other option of the one they may skip.
 const PICKS: FrameAnswer[] = [
@@ -79,11 +79,11 @@ const shown = (name: string, value: string) =>
       );
       const mark = control
         ?.closest("fieldset")
-        ?.querySelector(`[data-inf-tradeoff-pick="${option}"]`);
+        ?.querySelector(`[data-miko-tradeoff-pick="${option}"]`);
       return {
         picked: control?.checked ?? null,
-        markPicked: mark ? mark.hasAttribute("data-inf-tradeoff-picked") : null,
-        ring: control?.hasAttribute("data-inf-default-ring") ?? null,
+        markPicked: mark ? mark.hasAttribute("data-miko-tradeoff-picked") : null,
+        ring: control?.hasAttribute("data-miko-default-ring") ?? null,
       };
     },
     [name, value] as const,
@@ -94,7 +94,7 @@ const press = (value: string) =>
   inCardBody(
     TITLE,
     (option) =>
-      document.querySelector<HTMLElement>(`[data-inf-tradeoff-pick="${option}"]`)?.click(),
+      document.querySelector<HTMLElement>(`[data-miko-tradeoff-pick="${option}"]`)?.click(),
     value,
   );
 
@@ -108,14 +108,14 @@ test("a body born with picks a draft restores shows each pick on its tradeoff ma
       words: "",
     }),
   );
-  const saved = home["inf:cards:drafts"];
-  const listed = home["inf:cards:list"];
+  const saved = home["miko:cards:drafts"];
+  const listed = home["miko:cards:list"];
   if (!Array.isArray(saved) || !saved[0]) throw new Error("The seeded home read no draft");
   if (!Array.isArray(listed) || !listed[0]) throw new Error("The seeded home read no card");
   const drafts = draftStandIn(saved);
   const bridge = fakeBridge(home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  bridge.answer("inf:cards:draft", drafts.change);
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:draft", drafts.change);
   await openSize();
   await openWindow(bridge);
   await bodyDrawn(TITLE);
@@ -138,7 +138,7 @@ test("a body born with picks a draft restores shows each pick on its tradeoff ma
 
   // Section: the card's revision takes out an option, as in the captain's
   // card, and its new body shows the restored pick on its mark.
-  bridge.push("inf:cards", [{ ...listed[0], body: body("") }]);
+  bridge.push("miko:cards", [{ ...listed[0], body: body("") }]);
   await expect
     .poll(() => inCardBody(TITLE, () => document.querySelector('input[value="keep"]') === null))
     .toBe(true);

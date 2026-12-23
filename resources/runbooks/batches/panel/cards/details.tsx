@@ -1,5 +1,5 @@
-import type { PanelBatchRepo, PanelBatchTask, PanelProps, PanelTaskRow } from "@infinitary/contracts";
-import { Button, focusWithRing, StatusDot, useMinute } from "@infinitary/ui";
+import type { PanelBatchRepo, PanelBatchTask, PanelProps, PanelTaskRow } from "@mikocrew/contracts";
+import { Button, focusWithRing, StatusDot, useMinute } from "@mikocrew/ui";
 import { type KeyboardEvent as ReactKeyboardEvent, useEffect, useRef, useState } from "react";
 import * as m from "../messages.generated";
 import styles from "../panel.css";

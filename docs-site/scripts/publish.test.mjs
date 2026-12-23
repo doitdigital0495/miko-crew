@@ -21,7 +21,7 @@ const zone = {
   id: "9a8b7c6d5e4f30211203f4e5d6c7b8a9",
   name: "getinfinitary.com",
   status: "active",
-  account: { id: ACCOUNT, name: "Infinitary" },
+  account: { id: ACCOUNT, name: "Miko Crew" },
 };
 const docsDomain = (service) => ({
   id: "e7a1c0d4b3f2e1d0c9b8a7f6e5d4c3b2",

@@ -29,7 +29,7 @@ import type { McpSavedSignIn } from "./store";
  * The sign-in of an MCP server at an address that asks for one
  * (docs/integrations.md, "MCP servers that sign in"), the way the MCP
  * authorization rules describe it: the server's documents name where its
- * sign-in lives (RFC 9728, RFC 8414); Infinitary registers itself there as
+ * sign-in lives (RFC 9728, RFC 8414); Miko Crew registers itself there as
  * a new app for this sign-in alone (RFC 7591), opens the sign-in page in
  * the person's browser, and takes the code the browser brings back to this
  * computer's loopback address (`../../loopback`). PKCE (S256) ties the code
@@ -39,7 +39,7 @@ import type { McpSavedSignIn } from "./store";
  * Every request goes through the sign-in fetch (`guardedSignInFetch`), and
  * each address a document names is checked before the browser opens, so a
  * document cannot point the sign-in into a private network or over plain
- * http. A sign-in that does not let Infinitary register itself signs in with
+ * http. A sign-in that does not let Miko Crew register itself signs in with
  * an app the person registered there (`McpOwnApp`), which returns to one
  * fixed address on this computer, since such a sign-in names the addresses
  * it returns to in advance.
@@ -206,7 +206,7 @@ export async function signInToServer(options: {
         client = await registerClient(info.authorizationServerUrl, {
           metadata,
           clientMetadata: {
-            client_name: "Infinitary",
+            client_name: "Miko Crew",
             redirect_uris: [redirectUri],
             grant_types: ["authorization_code", "refresh_token"],
             response_types: ["code"],
@@ -305,7 +305,7 @@ function resourceOf(server: string, named: string | undefined, name: string): UR
     })
   )
     throw new McpSignInError(
-      `${name}'s documents say its sign-in is for another address (${clipAddress(named)}), so Infinitary does not sign in.`,
+      `${name}'s documents say its sign-in is for another address (${clipAddress(named)}), so Miko Crew does not sign in.`,
     );
   return new URL(named);
 }

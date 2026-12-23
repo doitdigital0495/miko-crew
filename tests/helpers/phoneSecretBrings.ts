@@ -23,7 +23,7 @@ const MARKERS = [TOKEN.value, DB.value, KEPT_BEFORE, READ.value, LOGIN.value].fl
 
 /**
  * INF-7282's approved plan, part 1 (the captain: "let's plan how to allow phone to approve this"): the computer's side
- * of the phone's bring part (ios/Infinitary/InfinitaryUITests/PhoneJourney+CardsSecretBring.swift). The home's task
+ * of the phone's bring part (ios/MikoCrew/MikoCrewUITests/PhoneJourney+CardsSecretBring.swift). The home's task
  * asks the real SecretBrings to bring two names from a stand-in tool that prints invented values as `/usr/bin/env -0`
  * does, the second already kept so its row arrives unticked, and to read a .env file that names nothing until Read it.
  * Every frame the home writes to a phone passes a tap that counts the ones holding an invented value, as text or
@@ -63,7 +63,7 @@ function phoneSecretBringControls(core: Core, task: string, root: string) {
   const folder = join(root, "bring-project");
   const brings = () => core.services.secretBrings.commandFor(task);
   const cards = async () =>
-    (await core.dispatch("inf:cards:list", [])).filter((card) =>
+    (await core.dispatch("miko:cards:list", [])).filter((card) =>
       card.id.startsWith(bringCardId(task, "")),
     );
   /** The ids of the buttons the phone names its choices by: Bring into Secrets or Read it, and Don't bring. */

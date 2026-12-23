@@ -128,7 +128,7 @@ export type BuildRowAsk = {
   outcome?: WriteAskOutcome;
 };
 
-export const BUILD_ROW_FIELD = "inf-build-";
+export const BUILD_ROW_FIELD = "miko-build-";
 export function buildRowFieldOf(askId: string): string {
   return `${BUILD_ROW_FIELD}${askId}`;
 }
@@ -152,7 +152,7 @@ export function buildRowChoiceOf(
  * choice as the rule's standing answer for the row's offer
  * (docs/automation.md, "Standing answers to offers to start work").
  */
-export const BUILD_ROW_ALWAYS_FIELD = "inf-build-always-";
+export const BUILD_ROW_ALWAYS_FIELD = "miko-build-always-";
 export const BUILD_ROW_ALWAYS_VALUE = "always";
 export function buildRowAlwaysFieldOf(askId: string): string {
   return `${BUILD_ROW_ALWAYS_FIELD}${askId}`;

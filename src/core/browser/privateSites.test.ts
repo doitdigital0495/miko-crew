@@ -61,7 +61,7 @@ describe("the private sites list", () => {
   });
 
   it("keeps each entry once, in one file only the person can read, until it is removed", () => {
-    const file = join(scratchDir("infinitary-private-sites-"), "private-sites.json");
+    const file = join(scratchDir("miko-crew-private-sites-"), "private-sites.json");
     const store = new PrivateSites(file);
     // INF-3129 review, the captain's ruling: each real change is heard, so a Remove reaches open browsers.
     const heard: string[][] = [];

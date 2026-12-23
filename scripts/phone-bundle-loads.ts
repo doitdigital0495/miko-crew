@@ -119,7 +119,7 @@ export async function checkPhoneBundleLoads(app: string): Promise<string[]> {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [app] = process.argv.slice(2);
-  if (!app) throw new Error("Pass the built Infinitary.app to read");
+  if (!app) throw new Error("Pass the built MikoCrew.app to read");
   const binaries = await checkPhoneBundleLoads(app);
   console.log(`Every required @rpath load of ${binaries.join(", ")} resolves to a file in the bundle.`);
 }

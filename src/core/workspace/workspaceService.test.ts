@@ -31,7 +31,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 function emptyService() {
-  const userData = scratchDir("infinitary-ws-");
+  const userData = scratchDir("miko-crew-ws-");
   const paths = appPathsFor(userData);
   return { paths, workspace: new WorkspaceService(paths) };
 }
@@ -84,7 +84,7 @@ exit ${onlineExit}
 
 describe("dependency install at commission (interaction P0, WI-7)", () => {
   async function worktreeWithLockfile(pnpm: string) {
-    const userData = scratchDir("infinitary-ws-");
+    const userData = scratchDir("miko-crew-ws-");
     const workspace = new WorkspaceService(appPathsFor(userData), { pnpm });
     const ws = await workspace.createTaskWorktree("abcd1234");
     writeFileSync(join(ws.cwd, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
@@ -92,7 +92,7 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
   }
 
   it("installs from the shared store offline with a frozen lockfile, in the worktree", async () => {
-    const stub = stubPnpm(scratchDir("infinitary-pnpm-"), 0, 0);
+    const stub = stubPnpm(scratchDir("miko-crew-pnpm-"), 0, 0);
     const { workspace, ws } = await worktreeWithLockfile(stub.bin);
     const result = await workspace.installDependencies(ws.cwd);
     expect(result.outcome).toBe("offline");
@@ -108,7 +108,7 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
   }
 
   it("falls back to an online frozen install when the store misses a package", async () => {
-    const stub = stubPnpm(scratchDir("infinitary-pnpm-"), 1, 0);
+    const stub = stubPnpm(scratchDir("miko-crew-pnpm-"), 1, 0);
     const { workspace, cwd } = directoryWithLockfile(stub.bin);
     const result = await workspace.installDependencies(cwd);
     expect(result.outcome).toBe("online");
@@ -119,7 +119,7 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
   });
 
   it("reports a failed install with the reason instead of throwing", async () => {
-    const stub = stubPnpm(scratchDir("infinitary-pnpm-"), 1, 1);
+    const stub = stubPnpm(scratchDir("miko-crew-pnpm-"), 1, 1);
     const { workspace, cwd } = directoryWithLockfile(stub.bin);
     const result = await workspace.installDependencies(cwd);
     expect(result).toMatchObject({ outcome: "failed", error: "ERR_PNPM_FETCH_404 not found" });
@@ -127,7 +127,7 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
 
   it("finds the pnpm the person's shell puts on the path, though the app's own path is the system folders", async () => {
     const saved = { PATH: process.env.PATH, SHELL: process.env.SHELL };
-    const dir = scratchDir("infinitary-pnpm-path-");
+    const dir = scratchDir("miko-crew-pnpm-path-");
     const nvm = join(dir, "nvm", "bin");
     const stub = stubPnpm(dir, 0, 0);
     // The planted program is named pnpm and lives only on the shell's path.
@@ -141,7 +141,7 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
       }).shell;
       resetLoginPathForTests();
       await captureLoginPath();
-      const userData = scratchDir("infinitary-ws-");
+      const userData = scratchDir("miko-crew-ws-");
       const workspace = new WorkspaceService(appPathsFor(userData));
       const cwd = scratchDir("infinitary-install-path-");
       writeFileSync(join(cwd, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
@@ -155,10 +155,10 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
   });
 
   it("skips a directory with no pnpm lockfile without running anything", async () => {
-    const stub = stubPnpm(scratchDir("infinitary-pnpm-"), 0, 0);
-    const userData = scratchDir("infinitary-ws-");
+    const stub = stubPnpm(scratchDir("miko-crew-pnpm-"), 0, 0);
+    const userData = scratchDir("miko-crew-ws-");
     const workspace = new WorkspaceService(appPathsFor(userData), { pnpm: stub.bin });
-    const cwd = scratchDir("infinitary-no-lockfile-");
+    const cwd = scratchDir("miko-crew-no-lockfile-");
     expect(await workspace.installDependencies(cwd)).toEqual({ outcome: "skipped" });
     expect(stub.calls()).toEqual([]);
   });
@@ -185,22 +185,22 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
       undefined,
       undefined,
       undefined,
-      "inf/tidy-docs",
+      "miko/tidy-docs",
     );
-    expect(made.branch).toBe("inf/tidy-docs");
-    expect(await git(made.cwd, ["symbolic-ref", "--short", "HEAD"])).toBe("inf/tidy-docs");
-    await git(repo, ["branch", "inf/someone-elses"]);
+    expect(made.branch).toBe("miko/tidy-docs");
+    expect(await git(made.cwd, ["symbolic-ref", "--short", "HEAD"])).toBe("miko/tidy-docs");
+    await git(repo, ["branch", "miko/someone-elses"]);
     expect(await workspace.listTaskBranches(repo)).toEqual([
-      { branch: "inf/tidy-docs", taskId: "cccc3333" },
+      { branch: "miko/tidy-docs", taskId: "cccc3333" },
     ]);
-    expect((await workspace.workspaceAt("cccc3333"))?.branch).toBe("inf/tidy-docs");
+    expect((await workspace.workspaceAt("cccc3333"))?.branch).toBe("miko/tidy-docs");
 
-    await git(made.cwd, ["branch", "-m", "inf/tidy-docs-renamed"]);
+    await git(made.cwd, ["branch", "-m", "miko/tidy-docs-renamed"]);
     expect(await workspace.listTaskBranches(repo)).toEqual([
-      { branch: "inf/tidy-docs-renamed", taskId: "cccc3333" },
+      { branch: "miko/tidy-docs-renamed", taskId: "cccc3333" },
     ]);
 
-    await workspace.removeTaskWorktree({ ...made, branch: "inf/tidy-docs-renamed" });
+    await workspace.removeTaskWorktree({ ...made, branch: "miko/tidy-docs-renamed" });
     expect(await workspace.listTaskBranches(repo)).toEqual([]);
     expect(await git(repo, ["config", "--get-regexp", "infinitarytask"]).catch(() => "")).toBe("");
   });
@@ -217,7 +217,7 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
       savedByAnother: (branch) => saved.includes(branch),
     });
 
-  it("takes the exact written name, or inf/ and the title's words with the task's code", async () => {
+  it("takes the exact written name, or miko/ and the title's words with the task's code", async () => {
     const { paths } = await service();
     const repo = paths.defaultWorkspaceDir;
     const task = {
@@ -235,14 +235,14 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
     ).toBe("work/APP-42");
     // The title's slug stops at a hyphen before it passes 48 characters.
     expect(await named(repo, taskBranchStem(task))).toBe(
-      "inf/build-branch-names-from-the-naming-runbooks-4ab0",
+      "miko/build-branch-names-from-the-naming-runbooks-4ab0",
     );
     expect(await named(repo, taskBranchStem({ ...task, title: "Réparer l'écran d'accueil" }))).toBe(
-      "inf/reparer-lecran-daccueil-4ab0",
+      "miko/reparer-lecran-daccueil-4ab0",
     );
     // A title with no Latin letters or digits takes the task's key.
     expect(await named(repo, taskBranchStem({ ...task, title: "修复登录超时" }))).toBe(
-      "inf/inf-4200-4ab0",
+      "miko/inf-4200-4ab0",
     );
   });
 
@@ -268,7 +268,7 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
   it("grows the code while the name is a branch, a remote-tracking branch or another task's saved branch", async () => {
     const { paths } = await service();
     const repo = paths.defaultWorkspaceDir;
-    const stem = "inf/branch-names-runbook";
+    const stem = "miko/branch-names-runbook";
     await git(repo, ["branch", `${stem}-4ab0`]);
     await git(repo, ["update-ref", `refs/remotes/origin/${stem}-4ab0c`, "HEAD"]);
     // A branch under a folder of the name holds it as well.
@@ -278,8 +278,8 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
     await expect(named(repo, stem, [`${stem}-4ab0c9d`])).rejects.toThrow(
       `Every branch name from ${stem} for this task is taken in this project.`,
     );
-    await expect(named(repo, "inf/branch-names-runbook-4ab0/deeper")).rejects.toThrow(
-      `The branch ${stem}-4ab0 blocks inf/branch-names-runbook-4ab0/deeper-4ab0`,
+    await expect(named(repo, "miko/branch-names-runbook-4ab0/deeper")).rejects.toThrow(
+      `The branch ${stem}-4ab0 blocks miko/branch-names-runbook-4ab0/deeper-4ab0`,
     );
   });
 
@@ -290,9 +290,9 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
       undefined,
       undefined,
       undefined,
-      "inf/first-try-4ab0",
+      "miko/first-try-4ab0",
     );
-    expect(await named(made.repoDir, "inf/second-try")).toBe("inf/first-try-4ab0");
+    expect(await named(made.repoDir, "miko/second-try")).toBe("miko/first-try-4ab0");
     // Sent a name worked out anew, as a computer that runs work is asked
     // again after a lost answer or a changed title, it answers that copy.
     const again = await workspace.createTaskWorktree(
@@ -300,16 +300,16 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
       undefined,
       undefined,
       undefined,
-      "inf/second-try-4ab0",
+      "miko/second-try-4ab0",
     );
-    expect(again).toMatchObject({ cwd: made.cwd, branch: "inf/first-try-4ab0" });
+    expect(again).toMatchObject({ cwd: made.cwd, branch: "miko/first-try-4ab0" });
   });
 
   it("refuses in words exactly the names git refuses, and the app's batch branches", async () => {
     const { paths } = await service();
     const repo = paths.defaultWorkspaceDir;
     const names = [
-      "inf/ok-name",
+      "miko/ok-name",
       "été",
       "a/@",
       "@",
@@ -418,7 +418,7 @@ describe("WorkspaceService", () => {
     const repo = paths.defaultWorkspaceDir;
     mkdirSync(repo, { recursive: true });
     await git(repo, ["init", "--initial-branch=main"]);
-    writeFileSync(join(repo, "README.md"), "# Infinitary workspace\n");
+    writeFileSync(join(repo, "README.md"), "# Miko Crew workspace\n");
     const ws = await workspace.createTaskWorktree("cccc3333");
     expect(await git(ws.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("fm/task-cccc3333");
     expect(await git(repo, ["log", "--oneline"])).toContain("initialize default workspace");
@@ -798,7 +798,7 @@ describe("worktree deletion off the settle path (character-jank scout)", () => {
   }
 
   it("returns before the tree is deleted, with the worktree and branch already gone", async () => {
-    const userData = scratchDir("infinitary-ws-");
+    const userData = scratchDir("miko-crew-ws-");
     const paths = appPathsFor(userData);
     const held = heldDeletion();
     const workspace = new WorkspaceService(paths, { deleteTree: held.deleteTree, pool: false });
@@ -823,7 +823,7 @@ describe("worktree deletion off the settle path (character-jank scout)", () => {
   });
 
   it("deletes the tree for real in the background and leaves the trash empty", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-ws-"));
+    const paths = appPathsFor(scratchDir("miko-crew-ws-"));
     const workspace = new WorkspaceService(paths, { pool: false });
     const ws = await workspace.createTaskWorktree("eeee5555");
     writeFileSync(join(ws.cwd, "big.txt"), "x".repeat(100_000));
@@ -835,7 +835,7 @@ describe("worktree deletion off the settle path (character-jank scout)", () => {
   });
 
   it("finishes at boot what a quit left half-deleted", async () => {
-    const userData = scratchDir("infinitary-ws-");
+    const userData = scratchDir("miko-crew-ws-");
     const paths = appPathsFor(userData);
     mkdirSync(join(paths.worktreeTrashDir, "ffff6666-left", "node_modules"), { recursive: true });
     writeFileSync(join(paths.worktreeTrashDir, "ffff6666-left", "node_modules", "a.js"), "1");
@@ -844,11 +844,11 @@ describe("worktree deletion off the settle path (character-jank scout)", () => {
     await workspace.deletionsSettled();
     expect(readdirSync(paths.worktreeTrashDir)).toEqual([]);
     // No trash dir at all is nothing to do.
-    new WorkspaceService(appPathsFor(scratchDir("infinitary-ws-"))).sweepTrash();
+    new WorkspaceService(appPathsFor(scratchDir("miko-crew-ws-"))).sweepTrash();
   });
 
   it("never moves aside a tree outside the app's worktrees area", async () => {
-    const userData = scratchDir("infinitary-ws-");
+    const userData = scratchDir("miko-crew-ws-");
     const paths = appPathsFor(userData);
     const held = heldDeletion();
     const workspace = new WorkspaceService(paths, { deleteTree: held.deleteTree, pool: false });
@@ -868,7 +868,7 @@ describe("worktree deletion off the settle path (character-jank scout)", () => {
   });
 
   it("removes a tree it cannot move aside in place, as before", async () => {
-    const userData = scratchDir("infinitary-ws-");
+    const userData = scratchDir("miko-crew-ws-");
     const paths = appPathsFor(userData);
     const held = heldDeletion();
     const workspace = new WorkspaceService(paths, { deleteTree: held.deleteTree, pool: false });
@@ -885,7 +885,7 @@ describe("taskWorkStatus (P1: what a discard would destroy)", () => {
   async function serviceWithRemote() {
     const result = await service();
     await result.workspace.ensureDefaultRepo();
-    const remote = scratchDir("infinitary-remote-");
+    const remote = scratchDir("miko-crew-remote-");
     await git(remote, ["init", "--bare", "--initial-branch=main"]);
     await git(result.paths.defaultWorkspaceDir, ["remote", "add", "origin", remote]);
     await git(result.paths.defaultWorkspaceDir, ["push", "--set-upstream", "origin", "main"]);
@@ -1103,20 +1103,20 @@ describe("retireTaskBranch (a leftover branch, work saved first)", () => {
 
   // INF-4195's plan: start-up cleanup finds a leftover branch named from a
   // task by its mark, as it finds an fm/task-* one by its name.
-  it("finds and retires a leftover inf/ branch by its mark, its work saved first", async () => {
+  it("finds and retires a leftover miko/ branch by its mark, its work saved first", async () => {
     const { workspace, paths } = await service();
     const repo = paths.defaultWorkspaceDir;
     const task = await workspace.createTaskWorktree("left3333", undefined, undefined, undefined, {
-      stem: "inf/draft-notes",
+      stem: "miko/draft-notes",
       savedByAnother: () => false,
     });
-    expect(task.branch).toBe("inf/draft-notes-left");
+    expect(task.branch).toBe("miko/draft-notes-left");
     writeFileSync(join(task.cwd, "draft.txt"), "draft\n");
     await git(task.cwd, ["add", "-A"]);
     await git(task.cwd, ["commit", "-m", "feat: draft"]);
     await git(repo, ["worktree", "remove", "--force", task.cwd]);
     expect(await workspace.listTaskBranches(repo)).toEqual([
-      { branch: "inf/draft-notes-left", taskId: "left3333" },
+      { branch: "miko/draft-notes-left", taskId: "left3333" },
     ]);
 
     expect(await workspace.retireTaskBranch(repo, task.branch, "left3333")).toEqual({
@@ -1140,7 +1140,7 @@ describe("retireTaskBranch (a leftover branch, work saved first)", () => {
 describe("refreshManagedCheckout", () => {
   it("fast-forwards a clean default checkout from origin", async () => {
     const { workspace } = await service();
-    const remoteDir = scratchDir("infinitary-refresh-remote-");
+    const remoteDir = scratchDir("miko-crew-refresh-remote-");
     const remote = join(remoteDir, "remote.git");
     await git(remoteDir, ["init", "--bare", remote]);
     const local = await workspace.ensureDefaultRepo();
@@ -1182,7 +1182,7 @@ describe("refreshManagedCheckout", () => {
   describe("names why a folder was not brought up to date", () => {
     async function behindOrigin() {
       const { workspace } = await service();
-      const remote = join(scratchDir("infinitary-refresh-remote-"), "remote.git");
+      const remote = join(scratchDir("miko-crew-refresh-remote-"), "remote.git");
       await git(dirname(remote), ["init", "--bare", remote]);
       const local = await workspace.ensureDefaultRepo();
       await git(local, ["remote", "add", "origin", remote]);
@@ -1219,11 +1219,11 @@ describe("refreshManagedCheckout", () => {
     });
 
     it("fast-forwards the working branch and does not treat a folder on it as another branch", async () => {
-      const userData = scratchDir("infinitary-ws-staging-");
+      const userData = scratchDir("miko-crew-ws-staging-");
       const workspace = new WorkspaceService(appPathsFor(userData), {
         workingBranch: () => "staging",
       });
-      const remote = join(scratchDir("infinitary-refresh-staging-"), "remote.git");
+      const remote = join(scratchDir("miko-crew-refresh-staging-"), "remote.git");
       await git(dirname(remote), ["init", "--bare", remote]);
       const local = await workspace.ensureDefaultRepo();
       await git(local, ["remote", "add", "origin", remote]);
@@ -1330,14 +1330,14 @@ describe("refreshManagedCheckout", () => {
   describe("reads a folder once at app start", () => {
     async function behind() {
       const { workspace } = await service();
-      const remote = join(scratchDir("infinitary-start-remote-"), "remote.git");
+      const remote = join(scratchDir("miko-crew-start-remote-"), "remote.git");
       // Named, so a clone checks out main whatever git's own default is.
       await git(dirname(remote), ["init", "--bare", "--initial-branch=main", remote]);
       const local = await workspace.ensureDefaultRepo();
       await git(local, ["remote", "add", "origin", remote]);
       await git(local, ["push", "-u", "origin", "main"]);
       await git(local, ["symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main"]);
-      const clone = join(scratchDir("infinitary-start-clone-"), "clone");
+      const clone = join(scratchDir("miko-crew-start-clone-"), "clone");
       await git(dirname(clone), ["clone", remote, clone]);
       const commit = (dir: string, message: string) =>
         git(dir, [

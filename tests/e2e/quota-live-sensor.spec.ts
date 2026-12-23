@@ -485,7 +485,7 @@ test.describe("the real quota sensor, end to end", () => {
   });
 
   test("resolves the account's own store, reads the vendor, and renders real meters", async () => {
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     stub = await startStubUsage(["live-token"]);
     seedAccounts(userDataDir);
     app = await launchApp({
@@ -521,7 +521,7 @@ test.describe("the real quota sensor, end to end", () => {
   // and an unreadable store is stale, never a sign-out. File-backed on both
   // platforms; a local usage server and isolated client/home are its only resources.
   test("a Claude account swap updates the next reading and an unreadable store stays stale", async () => {
-    const userDataDir = scratchDir("infinitary-e2e-claude-swap-");
+    const userDataDir = scratchDir("miko-crew-e2e-claude-swap-");
     stub = await startStubUsage(["first-token", "second-token"]);
     seedAccounts(userDataDir);
     app = await launchApp({
@@ -622,7 +622,7 @@ test.describe("the real quota sensor, end to end", () => {
   });
 
   test("an idle rejected token recovers through the account's own client, with no sign-in", async () => {
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     // Let startup finish under the saved sign-in, then reject it while idle.
     stub = await startStubUsage(["expired-token", "renewed-token"]);
     seedAccounts(userDataDir);
@@ -697,7 +697,7 @@ test.describe("the real quota sensor, end to end", () => {
 
   test("INF-2317: a passed refresh date still reads the allowance without a sign-in", async () => {
     // Captain's approved expiry fix: Anthropic, not the saved date, decides.
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     stub = await startStubUsage(["lapsed-token"]);
     seedAccounts(userDataDir);
     app = await launchApp({
@@ -737,7 +737,7 @@ test.describe("the real quota sensor, end to end", () => {
   // File-backed on both platforms; a local usage server and an isolated
   // client and home are its only resources.
   test("INF-2319: Sign in after Anthropic refuses runs Claude's own login, and the new sign-in reads", async () => {
-    const userDataDir = scratchDir("infinitary-e2e-claude-sign-in-");
+    const userDataDir = scratchDir("miko-crew-e2e-claude-sign-in-");
     stub = await startStubUsage(["refused-token", "fresh-token"]);
     seedAccounts(userDataDir);
     const binDir = join(userDataDir, "bin");
@@ -787,7 +787,7 @@ test.describe("the real quota sensor, end to end", () => {
   });
 
   test("a vendor that stays down never invents a reading and never claims a sign-out", async () => {
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     // Nothing is accepted, and the client renews nothing: every attempt fails.
     stub = await startStubUsage([]);
     seedAccounts(userDataDir);
@@ -835,7 +835,7 @@ test.describe("the real quota sensor, end to end", () => {
     // store, the sensor POSTs the gRPC-web request, the reader decodes the
     // framed config, and Settings renders the windows the way Codex and
     // Claude already do.
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     meter = await startStubMeter(["grok-live-token"]);
     seedGrokAccount(userDataDir, { accessToken: "grok-live-token" });
     app = await launchApp({ userDataDir, env: { INFINITARY_GROK_USAGE_URL: meter.url } });
@@ -867,7 +867,7 @@ test.describe("the real quota sensor, end to end", () => {
     // because only the OAuth meter's address could be redirected. The key
     // read now takes its own dev/e2e address (INFINITARY_GROK_KEY_URL),
     // which launch.ts points at a closed port for every other journey.
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     keyRead = await startStubKeyRead(["xai-live-key"]);
     seedGrokAccount(userDataDir, { key: "xai-live-key" });
     app = await launchApp({ userDataDir, env: { INFINITARY_GROK_KEY_URL: keyRead.url } });
@@ -888,7 +888,7 @@ test.describe("the real quota sensor, end to end", () => {
     // INF-560: Kimi Code is a subscription with an allowance meter. The
     // vault resolves the account's own Pi store, the sensor asks the usages
     // endpoint with that bearer, and the row shows its windows and plan.
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     kimi = await startStubKimi(["kimi-live-token"]);
     seedKimiAccount(userDataDir, "kimi-live-token", Date.now() + 30 * 24 * 3600 * 1000);
     app = await launchApp({ userDataDir, env: { INFINITARY_KIMI_USAGE_URL: kimi.url } });
@@ -909,7 +909,7 @@ test.describe("the real quota sensor, end to end", () => {
     // INF-560, the captain's answer: "Load them, and let the row say sign
     // in again when the token has lapsed". Pi's own refresh asks the sign-in
     // server, which refuses the lapsed refresh token; the meter is never asked.
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     kimi = await startStubKimi([]);
     seedKimiAccount(userDataDir, "kimi-old-token", Date.parse("2026-08-02T00:00:00Z"));
     app = await launchApp({
@@ -940,7 +940,7 @@ test.describe("the real quota sensor, end to end", () => {
     // INF-560, the captain's answers: Copilot comes back through Pi, and
     // accounts stored before load again, their row saying to sign in again
     // once the token has lapsed.
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     copilot = await startStubCopilot("gho_live");
     seedCopilotAccounts(userDataDir, {
       [COPILOT_LIVE]: "gho_live",

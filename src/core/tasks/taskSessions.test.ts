@@ -133,7 +133,7 @@ describe("task conversation associations (INF-1288)", () => {
 
   it("lists retained Pi and Claude files without inventing historical metadata or duplicating sidecars and recorded rows", () => {
     const { db, tasks, task } = setup();
-    const dir = scratchDir("infinitary-task-sessions-");
+    const dir = scratchDir("miko-crew-task-sessions-");
     const pi = join(dir, "2026-09-26_pi-1.jsonl");
     const claude = "5f0c2a4e-1111-4222-8333-944455556666";
     // Real on-disk dialects from sessionReader's provider fixtures.
@@ -207,7 +207,7 @@ describe("task conversation associations (INF-1288)", () => {
   });
 
   it("upgrades a populated earlier database without changing its resume pointer", () => {
-    const dir = scratchDir("infinitary-task-session-migration-");
+    const dir = scratchDir("miko-crew-task-session-migration-");
     const old = openDatabase(dir, DATABASE_VERSION - 1);
     const tasks = new TaskService({ db: old, repos: { get: () => undefined } });
     tasks.create({ id: "old", title: "Earlier work", prompt: "p", repoId: null });

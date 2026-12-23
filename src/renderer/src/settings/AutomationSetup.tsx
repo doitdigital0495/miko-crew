@@ -511,7 +511,7 @@ function DeleteForGood({
 /**
  * When, as one group: the kind and its parameters on one line with the time
  * zone, the weekdays, an event's filters and Only if, and one caption that
- * says what is missing, else the next runs, else how often Infinitary looks.
+ * says what is missing, else the next runs, else how often Miko Crew looks.
  */
 function When({
   form,

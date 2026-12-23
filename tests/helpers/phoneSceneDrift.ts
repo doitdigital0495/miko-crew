@@ -24,8 +24,8 @@ export function phoneSceneDrift(core: Core) {
     const crew = Array.from({ length: CREW }, (_, i) => `phone-drift-crew-${i + 1}`);
     if (raised === 0) {
       // Closed, never answered: an answer would be a round of its own, and the first close must add the only one.
-      for (const card of await core.dispatch("inf:cards:list", []))
-        await core.dispatch("inf:cards:close", [card.id]);
+      for (const card of await core.dispatch("miko:cards:list", []))
+        await core.dispatch("miko:cards:close", [card.id]);
       for (const [i, id] of crew.entries())
         seedTask(core.services.tasks, {
           id,

@@ -381,7 +381,7 @@ export type Busy = "link" | "remove" | "carry" | null;
  */
 export type CarryAsk = { row: string; from: string; to?: string };
 
-/** A line that updates a package by hand, kept with whether it guesses Infinitary's Ubuntu package. */
+/** A line that updates a package by hand, kept with whether it guesses Miko Crew's Ubuntu package. */
 export type PackageLineShown = { line: string; ubuntu?: true };
 
 export type DevicesTabViewProps = {
@@ -499,7 +499,7 @@ export type DevicesTabViewProps = {
    */
   onUpdateLater?: (deviceId: string) => void;
   /**
-   * Restart Infinitary on a computer that runs work (docs/devices.md,
+   * Restart Miko Crew on a computer that runs work (docs/devices.md,
    * "Restarting"); absent where it cannot be asked.
    */
   onRestart?: (deviceId: string) => void;

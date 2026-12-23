@@ -180,7 +180,7 @@ const keyOf = async (page: Page, id: string) => (await detail(page, id)).key;
 
 test("with 60 in the backlog and 300 done this week, the board pages every lane and the keys reach every task", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-task-board-pages-");
+  const userDataDir = scratchDir("miko-crew-task-board-pages-");
   seedBusyBoard(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   const { app, page } = launched;

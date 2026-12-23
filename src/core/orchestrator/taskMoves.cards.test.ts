@@ -22,7 +22,7 @@ import {
 fakeCrewTimersEachTest();
 
 const STORE_QUESTION = `<p>Two ways to store the meter readings.</p>
-<fieldset data-inf-options-only><legend>Where readings live</legend>
+<fieldset data-miko-options-only><legend>Where readings live</legend>
 <input type="radio" name="store" id="store-sqlite" value="sqlite" required><label for="store-sqlite">SQLite file</label>
 <input type="radio" name="store" id="store-json" value="json" required><label for="store-json">JSON files</label>
 </fieldset>`;

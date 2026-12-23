@@ -44,8 +44,8 @@ test.afterEach(async () => {
 });
 
 test("a rule saved by keys fires once for three items that arrive together", async () => {
-  const userDataDir = scratchDir("infinitary-automation-events-");
-  const standIn = scratchDir("infinitary-stand-in-integration-");
+  const userDataDir = scratchDir("miko-crew-automation-events-");
+  const standIn = scratchDir("miko-crew-stand-in-integration-");
   const items = join(standIn, "items.jsonl");
   writeFileSync(items, "");
   const seen: AutomationEventsSeen = { turns: [] };

@@ -371,7 +371,7 @@ describe("a fork on Data Center", () => {
             version: 0,
             title: "fix: notes",
             state: "OPEN",
-            fromRef: { id: "refs/heads/inf/fix-notes", latestCommit: MAIN, repository: fork },
+            fromRef: { id: "refs/heads/miko/fix-notes", latestCommit: MAIN, repository: fork },
             toRef: { id: "refs/heads/main", latestCommit: MAIN, repository: upstream },
             links: { self: [{ href: `${SERVER}/projects/PRJ/repos/app/pull-requests/8` }] },
           },
@@ -385,13 +385,13 @@ describe("a fork on Data Center", () => {
       source: { id: 77, fullName: "scm/~jane.doe/app" },
     });
     const opened = await forge.openChange({
-      branch: "inf/fix-notes",
+      branch: "miko/fix-notes",
       title: "fix: notes",
       body: "",
     });
     expect(calls.find((call) => call.method === "POST")?.body).toMatchObject({
       fromRef: {
-        id: "refs/heads/inf/fix-notes",
+        id: "refs/heads/miko/fix-notes",
         repository: { slug: "app", project: { key: "~jane.doe" } },
       },
       toRef: { id: "refs/heads/main", repository: { slug: "app", project: { key: "PRJ" } } },
@@ -400,7 +400,7 @@ describe("a fork on Data Center", () => {
       failure: "permission",
     });
     await expect(forge.putIn(opened, MAIN, "merge")).rejects.toBeInstanceOf(ForgeError);
-    expect(await forge.branchPage?.("inf/fix-notes")).toBeNull();
+    expect(await forge.branchPage?.("miko/fix-notes")).toBeNull();
     expect(calls.filter((call) => call.path.includes("/merge"))).toEqual([]);
   });
 });

@@ -1,7 +1,7 @@
 /**
  * Relative age of a feed timestamp, as the activity trail and the
  * collapsed Activity panel print it: now / 3m / 2h / 1d. Its own module,
- * so the panel library (`@infinitary/ui`) exports it without the feed's
+ * so the panel library (`@mikocrew/ui`) exports it without the feed's
  * authoring.
  */
 export function feedRelativeAge(at: number, now = Date.now()): string {

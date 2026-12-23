@@ -22,7 +22,7 @@ for (const initialized of [true, false]) {
       const launched = await launchApp({ scenarios: [projectSetup], withMockProvider: true });
       try {
         const { page, homeDir } = launched;
-        const dir = scratchDir("infinitary-project-safety-");
+        const dir = scratchDir("miko-crew-project-safety-");
         const git = (...args: string[]) =>
           execFileSync("git", ["-C", dir, ...args], {
             encoding: "utf8",

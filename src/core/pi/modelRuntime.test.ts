@@ -72,7 +72,7 @@ async function createWithRefresh(
 
 /** A store shaped like the vault's: one signed-in xAI account. */
 function signedInStore(): { authPath: string; modelsPath: string } {
-  const dir = scratchDir("infinitary-model-runtime-");
+  const dir = scratchDir("miko-crew-model-runtime-");
   mkdirSync(dir, { recursive: true });
   const authPath = join(dir, "auth.json");
   writeFileSync(authPath, JSON.stringify({ xai: { type: "api_key", key: "fake-key" } }), {
@@ -291,7 +291,7 @@ describe("OpenCode Go's key", () => {
   let saved: string | undefined;
 
   function storeWith(entries: Record<string, unknown>) {
-    const dir = scratchDir("infinitary-model-runtime-opencode-");
+    const dir = scratchDir("miko-crew-model-runtime-opencode-");
     mkdirSync(dir, { recursive: true });
     const authPath = join(dir, "auth.json");
     writeFileSync(authPath, JSON.stringify(entries), { mode: 0o600 });
@@ -357,7 +357,7 @@ describe("GitHub Copilot's own list", () => {
   // Pi narrows Copilot to the model ids it stored at sign-in
   // (docs/model-lists.md), and the account lists only those at every moment.
   function copilotStore(): { authPath: string; modelsPath: string } {
-    const dir = scratchDir("infinitary-model-runtime-copilot-");
+    const dir = scratchDir("miko-crew-model-runtime-copilot-");
     mkdirSync(dir, { recursive: true });
     const authPath = join(dir, "auth.json");
     writeFileSync(
@@ -443,7 +443,7 @@ describe("keys set on the computer", () => {
   });
 
   function storeHolding(entries: Record<string, unknown>) {
-    const dir = scratchDir("infinitary-model-runtime-computer-keys-");
+    const dir = scratchDir("miko-crew-model-runtime-computer-keys-");
     mkdirSync(dir, { recursive: true });
     const authPath = join(dir, "auth.json");
     writeFileSync(authPath, JSON.stringify(entries), { mode: 0o600 });
@@ -580,7 +580,7 @@ describe("catalog refresh teardown", () => {
 
 // INF-7139's approved plan, part 1 (extended to google-ai-ultra in Pi 1.9.0):
 // Pi's coding agent adds Google AI plan providers signed in through Pi's own
-// Google client to every runtime it creates, and no Infinitary runtime may
+// Google client to every runtime it creates, and no Miko Crew runtime may
 // offer those sign-ins.
 describe.each(["google-ai-plan", "google-ai-ultra"])("Pi's %s sign-in", (providerId) => {
   type Runtime = Awaited<ReturnType<typeof createModelRuntime>>;
@@ -610,7 +610,7 @@ describe.each(["google-ai-plan", "google-ai-ultra"])("Pi's %s sign-in", (provide
   }
 
   function emptyStore(): { authPath: string; modelsPath: string } {
-    const dir = scratchDir("infinitary-model-runtime-google-");
+    const dir = scratchDir("miko-crew-model-runtime-google-");
     mkdirSync(dir, { recursive: true });
     return { authPath: join(dir, "auth.json"), modelsPath: join(dir, "models.json") };
   }
@@ -628,7 +628,7 @@ describe.each(["google-ai-plan", "google-ai-ultra"])("Pi's %s sign-in", (provide
   });
 
   it("is not offered by the catalog runtime", async () => {
-    const dir = scratchDir("infinitary-model-runtime-google-catalog-");
+    const dir = scratchDir("miko-crew-model-runtime-google-catalog-");
     mkdirSync(dir, { recursive: true });
     const { runtime } = await createCatalogRuntime({
       modelsStorePath: join(dir, "models-store.json"),

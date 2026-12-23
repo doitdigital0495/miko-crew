@@ -51,17 +51,17 @@ export type DevicesReachHost = {
     DeviceView,
     "id" | "kind" | "name" | "ownName" | "user" | "onThisMac" | "system"
   >[];
-  /** A computer that runs work, connected now and listing the change, which `ask` reaches by `inf:home:dial`. */
+  /** A computer that runs work, connected now and listing the change, which `ask` reaches by `miko:home:dial`. */
   work: {
     speaks: (deviceId: string) => boolean;
     ask: (deviceId: string, ask: HomeDialAsk) => Promise<unknown>;
   };
-  /** A window, connected now and listing the change, which `ask` reaches by `inf:devices:reach`. */
+  /** A window, connected now and listing the change, which `ask` reaches by `miko:devices:reach`. */
   window: {
     speaks: (deviceId: string) => boolean;
     ask: (deviceId: string, name: string, ask: HomeDialAsk) => Promise<unknown>;
   };
-  /** A phone, connected now and listing `home-move-reach-phone`, which `ask` reaches by `inf:devices:reach`. */
+  /** A phone, connected now and listing `home-move-reach-phone`, which `ask` reaches by `miko:devices:reach`. */
   phone: {
     speaks: (deviceId: string) => boolean;
     ask: (deviceId: string, name: string, ask: HomeDialAsk) => Promise<unknown>;

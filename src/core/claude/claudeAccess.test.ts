@@ -13,7 +13,7 @@ import {
 } from "./claudeAccess";
 
 /**
- * What Infinitary reads of the Claude access an organization or the person
+ * What Miko Crew reads of the Claude access an organization or the person
  * set up for Claude Code (INF-3449, the captain's words: "accept the
  * company's setup first" and, of the person's own settings, "Yes. Take the
  * gateway address and token command from the person's own Claude settings
@@ -26,7 +26,7 @@ import {
 
 /** A scratch Claude folder whose user settings file holds `settings`. */
 function personalSettings(settings: Record<string, unknown>): void {
-  const dir = scratchDir("infinitary-claude-access-");
+  const dir = scratchDir("miko-crew-claude-access-");
   writeFileSync(join(dir, "settings.json"), `${JSON.stringify(settings, null, 2)}\n`);
   vi.stubEnv("CLAUDE_CONFIG_DIR", dir);
 }
@@ -100,7 +100,7 @@ describe("Claude access set up for Claude Code", () => {
   });
 
   it("accepts an organization's setup when the person has no Claude settings at all", async () => {
-    vi.stubEnv("CLAUDE_CONFIG_DIR", scratchDir("infinitary-claude-access-empty-"));
+    vi.stubEnv("CLAUDE_CONFIG_DIR", scratchDir("miko-crew-claude-access-empty-"));
     const read = await readClaudeAccess(
       withOrganization({ apiKeyHelper: "/opt/corp/bin/claude-token" }),
     );
@@ -169,7 +169,7 @@ it("blocks managed Bedrock and unreadable policy at the shared Claude work bound
 // unread, so the policy read before each start hands that copy over.
 it("reads the organization's policy from the account's own copy, and a copy the client cannot read as none", async () => {
   const copy = (text?: string) => {
-    const dir = scratchDir("infinitary-claude-remote-copy-");
+    const dir = scratchDir("miko-crew-claude-remote-copy-");
     if (text !== undefined) writeFileSync(join(dir, "remote-settings.json"), text);
     return dir;
   };

@@ -26,7 +26,7 @@ title: Der erste Offizier
 description: Wer dein erster Offizier ist, was er tut und was nicht, wie du mit ihm sprichst und wie du das Modell wählst, mit dem er antwortet.
 ---
 
-Dein erster Offizier ist der, mit dem du in Infinitary sprichst.
+Dein erster Offizier ist der, mit dem du in Miko Crew sprichst.
 Er ist in der Mitte des Fensters zu sehen und leitet deine Crew.
 
 ## Was dein erster Offizier tut {#what-your-first-mate-does}
@@ -90,7 +90,7 @@ Drück oder halt die Diktiertaste, um zu sprechen.
 Der Hinweis im Nachrichtenfeld nennt sie: „tippen oder rechte ⌥ drücken/halten zum Sprechen“.
 Unter Linux und Windows ist die Taste die rechte Ctrl-Taste.
 Was du sagst, wird auf deinem Computer in Text umgewandelt, und du kannst es vor dem Senden bearbeiten.
-Du kannst so lange sprechen, wie du brauchst: etwa alle zwei Minuten kommen die bisherigen Worte in die Nachricht, während Infinitary weiter zuhört. Nach 20 Minuten hört es auf zuzuhören, behält jedes Wort und sagt es unter dem Nachrichtenfeld; der Tastendruck, mit dem du aufhören wolltest, startet nichts Neues.
+Du kannst so lange sprechen, wie du brauchst: etwa alle zwei Minuten kommen die bisherigen Worte in die Nachricht, während Miko Crew weiter zuhört. Nach 20 Minuten hört es auf zuzuhören, behält jedes Wort und sagt es unter dem Nachrichtenfeld; der Tastendruck, mit dem du aufhören wolltest, startet nichts Neues.
 Um die Taste zu ändern oder das Diktat auszuschalten, nutz **Diktat** unter [Einstellungen → Allgemein](/de/settings/#general).
 
 ### Auf einer Karte antworten {#answer-it-on-a-card}
@@ -126,7 +126,7 @@ Sie zu öffnen und zu lesen sagt deinem ersten Offizier nichts.
 
 Dein erster Offizier antwortet über eines deiner Abos.
 Um das Modell zu wählen, öffne Einstellungen → Intelligenz und nutz **Modell des ersten Offiziers**.
-**Automatisch (aus den Abos)** lässt Infinitary aus dem wählen, was deine Abos bieten.
+**Automatisch (aus den Abos)** lässt Miko Crew aus dem wählen, was deine Abos bieten.
 Eine Änderung gilt, sobald dein erster Offizier das nächste Mal untätig ist.
 
 Hast du zwei Konten beim selben Anbieter, heißt die Zeile **Modell und Konto des ersten Offiziers**, und du kannst auch das Konto wählen.
@@ -142,7 +142,7 @@ Dein erster Offizier lebt auf einem Computer.
 Dein Telefon und deine anderen Computer erreichen ihn dort.
 Richte ihn auf einem Computer ein, der möglichst oft eingeschaltet bleibt.
 
-Wenn dieser Computer im Ruhezustand ist oder Infinitary dort geschlossen ist, kann dein erster Offizier nicht antworten.
-Damit Infinitary sich bei der Anmeldung öffnet, schalte **Bei Anmeldung starten** in Einstellungen → Allgemein ein.
+Wenn dieser Computer im Ruhezustand ist oder Miko Crew dort geschlossen ist, kann dein erster Offizier nicht antworten.
+Damit Miko Crew sich bei der Anmeldung öffnet, schalte **Bei Anmeldung starten** in Einstellungen → Allgemein ein.
 
 Wie du deinen ersten Offizier von anderswo erreichst, steht unter [Deine anderen Computer](/de/your-other-computers/) und [iPhone und iPad](/de/iphone-and-ipad/).

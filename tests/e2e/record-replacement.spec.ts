@@ -21,7 +21,7 @@ import { stageAtRest } from "./stack";
  */
 test("a working record draws before it replaces a shorter record from Tasks", async () => {
   const testInfo = test.info();
-  const userDataDir = scratchDir("infinitary-record-replacement-");
+  const userDataDir = scratchDir("miko-crew-record-replacement-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const closed = seedTask(tasks, {

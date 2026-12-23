@@ -70,7 +70,7 @@ export async function expectCardSeen(page: Page, title: string): Promise<void> {
 
 /**
  * Pushes a card list to the window as the host's card stack does when it
- * refreshes its cards (`CardService`'s broadcast on the core's `inf:cards`
+ * refreshes its cards (`CardService`'s broadcast on the core's `miko:cards`
  * push), so a journey can land a refresh at a moment it holds, such as
  * while a press is down. The channel and the list's shape are the push
  * contract's (`src/shared/ipc.ts`), so a renamed channel or a changed card
@@ -79,9 +79,9 @@ export async function expectCardSeen(page: Page, title: string): Promise<void> {
  */
 export async function pushCards(
   app: ElectronApplication,
-  cards: PushPayload<"inf:cards">,
+  cards: PushPayload<"miko:cards">,
 ): Promise<void> {
-  const channel: PushChannel = "inf:cards";
+  const channel: PushChannel = "miko:cards";
   await app.evaluate(
     ({ BrowserWindow }, { channel, cards }) => {
       BrowserWindow.getAllWindows()[0]?.webContents.send(channel, cards);
@@ -319,7 +319,7 @@ export const revisedLine = (page: Page) => page.locator(`${SHOWN_ENTRY} [data-ca
  * since the captain last saw the card, drawn by the frame stylesheet.
  */
 export function changeMarks(frame: FrameLocator): { parts: Locator; bars: Locator } {
-  return { parts: frame.locator("[data-inf-changed]"), bars: frame.locator("[data-inf-bar]") };
+  return { parts: frame.locator("[data-miko-changed]"), bars: frame.locator("[data-miko-bar]") };
 }
 
 /** The outer body scroll surface, shared by lone cards and the card column of a thread. */
@@ -447,11 +447,11 @@ export function factsStrip(frame: FrameLocator): FactsStrip {
 /**
  * A card body's first element its author wrote. A merge card's body starts
  * with the app's own spacer for the risk chart beside the headline
- * (`data-inf-inset`, docs/card-authoring.md "The risk chart"), which is not
+ * (`data-miko-inset`, docs/card-authoring.md "The risk chart"), which is not
  * the author's.
  */
 export const authoredFirst = (frame: FrameLocator) =>
-  frame.locator("body > :not([data-inf-inset])").first();
+  frame.locator("body > :not([data-miko-inset])").first();
 
 /** A merge card's risk chart, as the shown card's chrome draws it. */
 export type RiskChartReader = {

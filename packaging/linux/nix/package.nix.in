@@ -1,4 +1,4 @@
-# Infinitary for NixOS, from its Ubuntu package (docs/linux-packages.md).
+# Miko Crew for NixOS, from its Ubuntu package (docs/linux-packages.md).
 # scripts/linux-recipes.ts fills in the @ fields; never edit a rendered copy
 # by hand. Build it with
 #   nix-build -E 'with import <nixpkgs> {}; callPackage ./package.nix {}'

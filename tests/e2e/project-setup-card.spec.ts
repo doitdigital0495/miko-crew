@@ -67,7 +67,7 @@ test.afterEach(async () => {
 
 /** A project folder whose remote is a bare repository on this disk. */
 function folderWithRemote(name = "dotfiles-private"): string {
-  const root = scratchDir("infinitary-e2e-setup-card-");
+  const root = scratchDir("miko-crew-e2e-setup-card-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -92,7 +92,7 @@ test("Firstmate proposes a project with work, and opening Suggested settings cha
 
   const deviceId = await test.step("a Mac mini joins to run work", async () => {
     const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-    const dataDir = scratchDir("infinitary-e2e-mini-");
+    const dataDir = scratchDir("miko-crew-e2e-mini-");
     const joined = await joinHome({
       text: invite.link,
       dataDir,

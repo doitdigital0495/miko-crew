@@ -45,7 +45,7 @@ Nothing is sent.
 - **Once** runs at one date and time.
 - **When something happens** runs each time something new happens, such as **A task closes**, **Work reaches a tag**, or an event from something you connected in Settings.
 
-**Work reaches a tag** happens once one of your project's tags holds all the merged work of the tasks you name, and it says which tag. You can give a tag name pattern, such as `^v[0-9]`, so only tags whose names match count. Infinitary looks every 5 minutes, and a tag made while the app was closed counts at its next look.
+**Work reaches a tag** happens once one of your project's tags holds all the merged work of the tasks you name, and it says which tag. You can give a tag name pattern, such as `^v[0-9]`, so only tags whose names match count. Miko Crew looks every 5 minutes, and a tag made while the app was closed counts at its next look.
 
 A daily or weekly automation keeps the **Time zone** you pick, so it runs at the same time wherever your computer is.
 
@@ -86,19 +86,19 @@ A repeating automation your first mate makes on its own waits as a draft until y
 
 A project can keep automations beside its code, in a `.infinitary` folder at the top of its repository.
 Each automation is two files in `.infinitary/rules`: a `.json` file with its name and when it runs, and a `.md` file with its prompt.
-Infinitary reads them from the project's default branch and lists them in **Settings → Automation**, with the file and the version they came from.
+Miko Crew reads them from the project's default branch and lists them in **Settings → Automation**, with the file and the version they came from.
 
 - A new automation from a project's files starts as a draft and runs only once you turn it on.
 - To change its name, times or prompt, change its files on the default branch.
   **Setup** shows them but does not edit them.
 - A change you merged yourself takes effect at once.
   Any other change waits: the automation shows **Before**, **After** and **Apply**, and keeps running what you approved until you choose **Apply**.
-- A file Infinitary cannot use is named on the project's page in **Settings → Projects**, and the automation it declares keeps its last applied version.
+- A file Miko Crew cannot use is named on the project's page in **Settings → Projects**, and the automation it declares keeps its last applied version.
 
-## When Infinitary is closed
+## When Miko Crew is closed
 
-Automations run only while Infinitary is open and the computer is awake.
-If a time passes while it is closed, the automation runs once when Infinitary opens again, and the prompt says how many times it missed.
+Automations run only while Miko Crew is open and the computer is awake.
+If a time passes while it is closed, the automation runs once when Miko Crew opens again, and the prompt says how many times it missed.
 
 ## History
 

@@ -40,7 +40,7 @@ const TASK = "4e05f6a2";
 
 /** A first mate's data folder whose own `work/` folder holds a service paired to that first mate, with a task placed on it. */
 async function movedOnto(): Promise<{ home: string; deviceId: string; worktree: string }> {
-  const home = scratchDir("inf-moved-onto-");
+  const home = scratchDir("miko-moved-onto-");
   const workDir = join(home, "work");
   const port = await claimedPort();
   const tunnel = await forwardSocket(port);

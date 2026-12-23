@@ -15,7 +15,7 @@ import { endCommands, run, runEnv } from "./commandRun";
 import { readSavedData } from "./savedData";
 
 /**
- * Infinitary started by a command at the one-time move (docs/run.md,
+ * Miko Crew started by a command at the one-time move (docs/run.md,
  * "Before it starts"; INF-5468's plan, piece 3: a new version "stops that
  * copy cleanly and carries on", and "The run command does the same"): the
  * built app as `<app> run` finds Firstmate 3000's folder held by an older
@@ -62,7 +62,7 @@ test.afterEach(() => {
 
 /** Starts the older run under Firstmate 3000's Linux program name, and waits until it holds the folder. */
 async function olderRun(from: string) {
-  const dir = scratchDir("infinitary-run-hand-over-older-");
+  const dir = scratchDir("miko-crew-run-hand-over-older-");
   const script = join(dir, "older-run.cjs");
   const log = join(dir, "older-run.log");
   writeFileSync(script, OLDER_RUN);
@@ -82,7 +82,7 @@ async function olderRun(from: string) {
 }
 
 test("a run takes over from an older copy's run, brings the saved work over, and starts from its own folder", async () => {
-  const env = await runEnv(scratchDir("infinitary-run-hand-over-"));
+  const env = await runEnv(scratchDir("miko-crew-run-hand-over-"));
   delete env.INFINITARY_USER_DATA_DIR;
   // Electron's app data on Linux follows XDG_CONFIG_HOME, which runEnv points into its throwaway HOME.
   const appData = env.XDG_CONFIG_HOME;

@@ -15,4 +15,4 @@ export const KINDS = [
 export type Kind = (typeof KINDS)[number];
 
 /** The task branch each case's working copy starts on, as the app names a task's branch. */
-export const TASK_BRANCH = "inf/evaluation-task";
+export const TASK_BRANCH = "miko/evaluation-task";

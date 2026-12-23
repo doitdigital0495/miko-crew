@@ -1,6 +1,6 @@
 # The retrospective miss deriver (PoC-2 capture, C2)
 
-An offline, **tables-only** scan that turns ordinary Infinitary usage into **candidate under-escalation labels** without asking the captain anything.
+An offline, **tables-only** scan that turns ordinary Miko Crew usage into **candidate under-escalation labels** without asking the captain anything.
 No schema change, no product surface, no Settings, no card, no telemetry, nothing leaves the box.
 
 Design record: `fm3000-poc1-finetune-pivot-board-s1/report.md` §A.1.3 (C2) and Appendix C.2.

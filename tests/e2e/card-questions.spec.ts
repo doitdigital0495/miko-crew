@@ -174,7 +174,7 @@ function skippedLine(answer: CardAnswer): string {
 
 /** The question the mock's write-in card opts out of Something else, as its legend reads. */
 const OPTIONS_ONLY_QUESTION = (() => {
-  const legend = /<fieldset data-inf-options-only><legend>([^<]+)<\/legend>/.exec(
+  const legend = /<fieldset data-miko-options-only><legend>([^<]+)<\/legend>/.exec(
     writeInQuestionsBody(true),
   )?.[1];
   if (!legend) throw new Error("The mock's write-in card has no options-only question");
@@ -340,22 +340,22 @@ test("a required question written already answered is refused, and the card arri
     expect(refusal).toContain(
       JSON.stringify(`the required question "audience" ${UNPICKED_REFUSAL}`).slice(1, -1),
     );
-    expect(refusal).toContain("data-inf-recommended");
+    expect(refusal).toContain("data-miko-recommended");
 
     // Only the unpicked card reached the stage.
     const cards = (await page.evaluate(() => window.infinitary.cards.list())).filter(
       (card) => card.title === UNPICKED_TITLE,
     );
     expect(cards).toHaveLength(1);
-    expect(cards[0]?.body).toContain("data-inf-recommended");
+    expect(cards[0]?.body).toContain("data-miko-recommended");
     expect(cards[0]?.body).not.toMatch(/\b(checked|selected)\b/);
     const taskId = cards[0]?.taskId as string;
 
     const frame = cardBody(page, UNPICKED_TITLE);
     await expect(frame.locator("input:checked")).toHaveCount(0);
     await expect(frame.locator("select")).toHaveValue("");
-    await expect(frame.locator("[data-inf-recommended-label]")).toHaveCount(1);
-    await expect(frame.locator("[data-inf-recommendation]")).toHaveText("Recommended: Friday");
+    await expect(frame.locator("[data-miko-recommended-label]")).toHaveCount(1);
+    await expect(frame.locator("[data-miko-recommendation]")).toHaveText("Recommended: Friday");
     await expect(answersLine(page)).toHaveText(pickedLine(0, 2, 0, { unanswered: 2 }));
     const ship = page.getByRole("button", { name: UNPICKED_DEFAULT_LABEL, exact: true });
     await expect(ship).toHaveAttribute("aria-disabled", "true");
@@ -401,7 +401,7 @@ test("a required question written already answered is refused, and the card arri
 });
 
 test("a question's Something else row takes the captain's own words to the author as their answer", async () => {
-  const userDataDir = scratchDir("infinitary-write-in-");
+  const userDataDir = scratchDir("miko-crew-write-in-");
   const launched = await launchApp({
     userDataDir,
     withMockProvider: true,
@@ -454,7 +454,7 @@ test("a question's Something else row takes the captain's own words to the autho
     await expect(frame.locator('input[name="key_app"][value="retry"]')).toBeFocused();
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowDown");
-    await expect(frame.locator('input[name="key_app"][data-inf-write-in]')).toBeChecked();
+    await expect(frame.locator('input[name="key_app"][data-miko-write-in]')).toBeChecked();
     await expect(keyField).toBeVisible();
     await expect(keyField).toBeFocused();
     // Empty, it is no answer yet: the default still waits, and takes the
@@ -499,7 +499,7 @@ test("a question's Something else row takes the captain's own words to the autho
     await expect(page.locator('[data-screen-label="Settings"]')).toBeVisible();
     await page.keyboard.press("Escape");
     await showCard(page, WRITE_IN_TITLE);
-    await expect(frame.locator('input[name="key_app"][data-inf-write-in]')).toBeChecked();
+    await expect(frame.locator('input[name="key_app"][data-miko-write-in]')).toBeChecked();
     await expect(keyField).toBeVisible();
     await expect(keyField).toHaveValue("Try once after a minute, then tell me");
     await expect(everyField).toBeVisible();
@@ -590,7 +590,7 @@ const UNTOUCHED_TITLE = "Pick a wash";
 const LOOK_TITLE = "Tune the glass";
 
 test("a scripted body stages a snapshot beside its form, and the close confirms only a changed pick", async () => {
-  const userDataDir = scratchDir("infinitary-card-questions-");
+  const userDataDir = scratchDir("miko-crew-card-questions-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   const decision = (id: string, title: string, body: string) =>
@@ -622,7 +622,7 @@ test("a scripted body stages a snapshot beside its form, and the close confirms 
       '<label>Tilt <input id="tilt" type="range" min="0" max="90" value="16"></label>',
       // The body gives the bridge `apply`, so a setting restored when the
       // card comes back moves its own dial (INF-5446).
-      "<script>const tilt = document.getElementById('tilt'); const apply = (look) => { tilt.value = String(look.tiltDeg); stage(); }; function stage() { inf.stage('look', { tiltDeg: Number(tilt.value) }, apply); } tilt.oninput = stage; stage();</script>",
+      "<script>const tilt = document.getElementById('tilt'); const apply = (look) => { tilt.value = String(look.tiltDeg); stage(); }; function stage() { miko.stage('look', { tiltDeg: Number(tilt.value) }, apply); } tilt.oninput = stage; stage();</script>",
     ].join(""),
   );
   db.close();
@@ -680,7 +680,7 @@ const PICK_TITLE = "Share the weekly report";
 const DEFER_TITLE = "Defer the report";
 
 test("tagged recommendations need explicit picks, waiting approval focuses the question, and deferral sends no picks", async () => {
-  const userDataDir = scratchDir("infinitary-recommended-picks-");
+  const userDataDir = scratchDir("miko-crew-recommended-picks-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   for (const id of ["card-fm-pick", "card-fm-defer"]) {
@@ -695,12 +695,12 @@ test("tagged recommendations need explicit picks, waiting approval focuses the q
       body: `<p>Choose who can see the report and when to send it.</p>
         <fieldset><legend>Who can see it?</legend>
         <input id="me" type="radio" name="audience" value="me" required><label for="me">Only me</label>
-        <label><input type="radio" name="audience" value="project" data-inf-current data-inf-recommended> The whole project</label></fieldset>
+        <label><input type="radio" name="audience" value="project" data-miko-current data-miko-recommended> The whole project</label></fieldset>
         <fieldset><legend>What should it include?</legend>
-        <label><input type="checkbox" name="include" value="summary" data-inf-recommended required> Summary</label>
+        <label><input type="checkbox" name="include" value="summary" data-miko-recommended required> Summary</label>
         <label><input type="checkbox" name="include" value="none"> None</label></fieldset>
         <label for="frequency">How often?</label><select id="frequency" name="frequency" required>
-        <option value="">Choose</option><optgroup label="Schedules"><option value="weekly" data-inf-recommended>Weekly</option><option value="daily" data-inf-current>Daily</option></optgroup></select>`,
+        <option value="">Choose</option><optgroup label="Schedules"><option value="weekly" data-miko-recommended>Weekly</option><option value="daily" data-miko-current>Daily</option></optgroup></select>`,
       actions: [
         { id: "defer", label: "Not now", variant: "secondary" },
         { id: "approve", label: "Approve", default: true, variant: "primary" },
@@ -720,16 +720,16 @@ test("tagged recommendations need explicit picks, waiting approval focuses the q
     await expect(answersLine(page)).toHaveText(pickedLine(0, 3, 0, { unanswered: 3 }));
     await expect(frame.locator("input:checked")).toHaveCount(0);
     await expect(frame.locator("select")).toHaveValue("");
-    await expect(frame.locator("[data-inf-recommended-label]")).toHaveCount(2);
-    await expect(frame.locator("[data-inf-recommendation]")).toHaveText("Recommended: Weekly");
+    await expect(frame.locator("[data-miko-recommended-label]")).toHaveCount(2);
+    await expect(frame.locator("[data-miko-recommendation]")).toHaveText("Recommended: Weekly");
     // INF-3598, the captain: "clearly label which is the current
     // implementation, using a similar pill UI as the recommended". The As
     // built tag sits before Recommended on an option carrying both, and a
     // select's As built line comes first under it; neither picks anything.
-    await expect(frame.locator("[data-inf-current-label]")).toHaveCount(1);
-    await expect(frame.locator("[data-inf-as-built]")).toHaveText(`${AS_BUILT_WORDS}: Daily`);
-    await expect(frame.locator("[data-inf-as-built] + [data-inf-recommendation]")).toHaveCount(1);
-    const pills = await frame.locator("[data-inf-current-label]").evaluate((label) => {
+    await expect(frame.locator("[data-miko-current-label]")).toHaveCount(1);
+    await expect(frame.locator("[data-miko-as-built]")).toHaveText(`${AS_BUILT_WORDS}: Daily`);
+    await expect(frame.locator("[data-miko-as-built] + [data-miko-recommendation]")).toHaveCount(1);
+    const pills = await frame.locator("[data-miko-current-label]").evaluate((label) => {
       const before = getComputedStyle(label, "::before");
       const after = getComputedStyle(label, "::after");
       // Neither pill is reordered, so ::before draws first, ahead of the words.
@@ -870,7 +870,7 @@ const SKIP_DISMISSED_ID = "card-fm-skippable-dismissed";
  * Shared resources: none; the test owns its userData.
  */
 test("a question the captain may skip tags its Default, rings it until touched, a first tick keeps it, and a skip sends it", async () => {
-  const userDataDir = scratchDir("infinitary-skippable-questions-");
+  const userDataDir = scratchDir("miko-crew-skippable-questions-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   const card: Card = {
@@ -884,18 +884,18 @@ test("a question the captain may skip tags its Default, rings it until touched, 
     body: `<p>The weekly report can go out once these calls are made.</p>
       <fieldset><legend>Who reads the report?</legend>
       <label><input type="radio" name="audience" value="me" required> Only me</label>
-      <label><input type="radio" name="audience" value="project" required data-inf-recommended> The whole project</label>
-      <label><input type="radio" name="audience" value="other" required data-inf-write-in> Something else</label></fieldset>
+      <label><input type="radio" name="audience" value="project" required data-miko-recommended> The whole project</label>
+      <label><input type="radio" name="audience" value="other" required data-miko-write-in> Something else</label></fieldset>
       <fieldset><legend>How wide should it be?</legend>
-      <label><input type="radio" name="width" value="wide" data-inf-recommended> Wide</label>
+      <label><input type="radio" name="width" value="wide" data-miko-recommended> Wide</label>
       <label><input type="radio" name="width" value="narrow"> Narrow</label>
-      <label><input type="radio" name="width" value="other" data-inf-write-in> Something else</label></fieldset>
+      <label><input type="radio" name="width" value="other" data-miko-write-in> Something else</label></fieldset>
       <fieldset><legend>What should it include?</legend>
-      <label><input type="checkbox" name="include" value="summary" data-inf-recommended> Summary</label>
-      <label><input type="checkbox" name="include" value="charts" data-inf-recommended> Charts</label>
+      <label><input type="checkbox" name="include" value="summary" data-miko-recommended> Summary</label>
+      <label><input type="checkbox" name="include" value="charts" data-miko-recommended> Charts</label>
       <label><input type="checkbox" name="include" value="raw"> Raw numbers</label>
-      <label><input type="checkbox" name="include" value="other" data-inf-write-in> Something else</label></fieldset>
-      <label for="send">When should it go out?</label><select id="send" name="send"><option value="">Choose</option><option value="friday" data-inf-recommended>Friday</option><option value="monday">Monday</option><option value="other" data-inf-write-in>Something else</option></select>`,
+      <label><input type="checkbox" name="include" value="other" data-miko-write-in> Something else</label></fieldset>
+      <label for="send">When should it go out?</label><select id="send" name="send"><option value="">Choose</option><option value="friday" data-miko-recommended>Friday</option><option value="monday">Monday</option><option value="other" data-miko-write-in>Something else</option></select>`,
     actions: [
       { id: "defer", label: "Not now", variant: "secondary" },
       { id: "send", label: SKIP_SEND, default: true, variant: "primary" },
@@ -911,20 +911,20 @@ test("a question the captain may skip tags its Default, rings it until touched, 
     await showCard(page, SKIP_TITLE);
     const frame = cardBody(page, SKIP_TITLE);
     const option = (value: string) => frame.locator(`input[value="${value}"]`);
-    const ringed = frame.locator("input[data-inf-default-ring]");
+    const ringed = frame.locator("input[data-miko-default-ring]");
     // The required question keeps Recommended; each skippable one tags the
     // option a skip sends Default and rings it, picking nothing.
-    await expect(frame.locator("[data-inf-recommended-label]")).toHaveCount(1);
+    await expect(frame.locator("[data-miko-recommended-label]")).toHaveCount(1);
     await expect(frame.locator('label:has(input[value="project"])')).toHaveAttribute(
-      "data-inf-recommended-label",
+      "data-miko-recommended-label",
       "",
     );
-    await expect(frame.locator("[data-inf-default-label]")).toHaveCount(3);
-    await expect(frame.locator("[data-inf-recommendation]")).toHaveText(`${DEFAULT_WORDS}: Friday`);
+    await expect(frame.locator("[data-miko-default-label]")).toHaveCount(3);
+    await expect(frame.locator("[data-miko-recommendation]")).toHaveText(`${DEFAULT_WORDS}: Friday`);
     await expect(ringed).toHaveCount(3);
     await expect(frame.locator("input:checked")).toHaveCount(0);
     const pill = await frame
-      .locator("[data-inf-default-label]")
+      .locator("[data-miko-default-label]")
       .first()
       .evaluate((label) => getComputedStyle(label, "::after").content);
     expect(pill).toBe(JSON.stringify(DEFAULT_WORDS));
@@ -935,7 +935,7 @@ test("a question the captain may skip tags its Default, rings it until touched, 
     await expect(answersLine(page)).toHaveText(pickedLine(1, 4, 0, { defaults: 3 }));
     // Any pick in a question takes its ring away.
     await pick(frame, 'input[value="narrow"]');
-    await expect(option("wide")).not.toHaveAttribute("data-inf-default-ring");
+    await expect(option("wide")).not.toHaveAttribute("data-miko-default-ring");
     await expect(ringed).toHaveCount(2);
     await expect(answersLine(page)).toHaveText(pickedLine(2, 4, 1, { defaults: 2 }));
     // The first tick in a checkbox question keeps its Default rows ticked
@@ -975,11 +975,11 @@ test("a question the captain may skip tags its Default, rings it until touched, 
     await expect(pastFrame.locator("select")).toHaveValue("friday");
     await expect(pastFrame.locator('input[value="narrow"]')).toBeChecked();
     await expect(pastFrame.locator('input[name="include"]:checked')).toHaveCount(0);
-    await expect(pastFrame.locator("input[data-inf-default-ring]")).toHaveCount(0);
+    await expect(pastFrame.locator("input[data-miko-default-ring]")).toHaveCount(0);
     // Locked, it keeps its tags: Default on the skippable questions.
-    await expect(pastFrame.locator("[data-inf-default-label]")).toHaveCount(3);
-    await expect(pastFrame.locator("[data-inf-recommended-label]")).toHaveCount(1);
-    await expect(pastFrame.locator("[data-inf-recommendation]")).toHaveText(
+    await expect(pastFrame.locator("[data-miko-default-label]")).toHaveCount(3);
+    await expect(pastFrame.locator("[data-miko-recommended-label]")).toHaveCount(1);
+    await expect(pastFrame.locator("[data-miko-recommendation]")).toHaveText(
       `${DEFAULT_WORDS}: Friday`,
     );
 
@@ -988,7 +988,7 @@ test("a question the captain may skip tags its Default, rings it until touched, 
     const dismissed = page.locator(`[data-past-card="${SKIP_DISMISSED_ID}"]`);
     await expect(dismissed).toBeVisible();
     const dismissedFrame = bodyIn(dismissed);
-    await expect(dismissedFrame.locator("[data-inf-default-label]")).toHaveCount(3);
+    await expect(dismissedFrame.locator("[data-miko-default-label]")).toHaveCount(3);
     await expect(dismissedFrame.locator("input:checked")).toHaveCount(0);
     await expect(dismissedFrame.locator("select")).toHaveValue("");
   } finally {
@@ -1001,12 +1001,12 @@ const PLUGIN_PLAN_LEAD = `<div class="pf"><p>One change gives crewmates the skil
       <figure aria-label="Where skills come from"><svg viewBox="0 0 750 40" width="100%"><rect class="lit" width="200" height="30"/><text x="10" y="20">Plugins</text></svg></figure>`;
 const PLUGIN_FILES = `<fieldset><legend>1. What travels with a plugin's skills?</legend>
       <label><input type="radio" name="plugin_files" value="skill-folders"> Only its skill folders</label>
-      <label><input type="radio" name="plugin_files" value="own-files" data-inf-recommended> Its own files too</label>
-      <label><input type="radio" name="plugin_files" value="other" data-inf-write-in> Something else</label></fieldset>`;
+      <label><input type="radio" name="plugin_files" value="own-files" data-miko-recommended> Its own files too</label>
+      <label><input type="radio" name="plugin_files" value="other" data-miko-write-in> Something else</label></fieldset>`;
 const PLUGIN_SOURCES = `<fieldset><legend>2. Whose plugins?</legend>
-      <label><input type="radio" name="plugin_sources" value="claude-code" data-inf-recommended> Claude Code only</label>
+      <label><input type="radio" name="plugin_sources" value="claude-code" data-miko-recommended> Claude Code only</label>
       <label><input type="radio" name="plugin_sources" value="both"> Claude Code and Codex</label>
-      <label><input type="radio" name="plugin_sources" value="other" data-inf-write-in> Something else</label></fieldset>`;
+      <label><input type="radio" name="plugin_sources" value="other" data-miko-write-in> Something else</label></fieldset>`;
 const PLUGIN_PLAN_STYLE = `<style>.pf fieldset label{display:block;margin:6px 0}.pf .lit{fill:var(--accent-dim)}</style>`;
 const PREVIEW_DRAWING = `<figure aria-label="Preview the plugin list">
   <button type="button" id="zoom" aria-keyshortcuts="=">Increase preview size</button>
@@ -1068,7 +1068,7 @@ for (const { shape, decoration, folded } of [
   { shape: "closed details", decoration: "", folded: true },
 ]) {
   test(`reachable questions step on a plan with ${shape}`, async () => {
-    const userDataDir = scratchDir("infinitary-plugin-plan-questions-");
+    const userDataDir = scratchDir("miko-crew-plugin-plan-questions-");
     const first = folded
       ? PLUGIN_FILES.replace(
           "</legend>",
@@ -1090,7 +1090,7 @@ for (const { shape, decoration, folded } of [
       const approve = entry.getByRole("button", { name: "Approve and build", exact: true });
       await expect(entry.locator("[data-card-question-step]")).toHaveCount(2);
       await expect(frame.locator("input:checked")).toHaveCount(0);
-      await expect(frame.locator("[data-inf-default-label]")).toHaveCount(2);
+      await expect(frame.locator("[data-miko-default-label]")).toHaveCount(2);
       await expect(answersLine(page)).toHaveText(pickedLine(0, 2, 0, { defaults: 2 }));
       await focusOn(approve);
       await pressWindowKey(app, "J", ["meta"]);
@@ -1135,13 +1135,13 @@ for (const { shape, decoration, folded } of [
         await pressWindowKey(app, "J", ["meta", "shift"]);
         await untilFocused(recommended);
         await entry.getByRole("button", { name: m.uiCardNextQuestion() }).click();
-        await expect(frame.locator("[data-inf-revision-highlight]")).toContainText(
+        await expect(frame.locator("[data-miko-revision-highlight]")).toContainText(
           "Whose plugins?",
         );
       }
       await pick(frame, 'input[value="both"]');
       await expect(answersLine(page)).toHaveText(pickedLine(1, 2, 1, { defaults: 1 }));
-      await expect(frame.locator("input[data-inf-default-ring]")).toHaveCount(1);
+      await expect(frame.locator("input[data-miko-default-ring]")).toHaveCount(1);
     } finally {
       await close();
     }
@@ -1150,14 +1150,14 @@ for (const { shape, decoration, folded } of [
 
 // INF-8777: settings alone neither enable the navigation commands nor make a footer stepper.
 test("a preview's staged plugin settings do not become question steps", async () => {
-  const userDataDir = scratchDir("infinitary-plugin-plan-settings-");
+  const userDataDir = scratchDir("miko-crew-plugin-plan-settings-");
   const title = "Try the plugin list at another size";
   seedPluginPlan(
     userDataDir,
     title,
     `${PREVIEW_DRAWING}
     <input type="hidden" name="density" value="compact">
-    ${PREVIEW_SCRIPT.replace("const zoom", 'inf.stage("layout", { columns: 2 }); const zoom')}`,
+    ${PREVIEW_SCRIPT.replace("const zoom", 'miko.stage("layout", { columns: 2 }); const zoom')}`,
   );
   const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -1166,7 +1166,7 @@ test("a preview's staged plugin settings do not become question steps", async ()
     const entry = shownEntry(page);
     // Its settings count picked, in a decision's words, and none is tagged (INF-8777).
     await expect(answersLine(page)).toHaveText(pickedLine(2, 2, 1));
-    await expect(cardBody(page, title).locator("[data-inf-default-label]")).toHaveCount(0);
+    await expect(cardBody(page, title).locator("[data-miko-default-label]")).toHaveCount(0);
     await expect(entry.locator("[data-card-questions]")).toHaveCount(0);
     const approve = entry.getByRole("button", { name: "Approve and build", exact: true });
     await focusOn(approve);
@@ -1207,7 +1207,7 @@ const STEPS_TITLE = "Three calls settle the weekly report";
 const STEPS_ID = "card-fm-question-steps";
 
 test("a card's questions are stepped through and answered by keys alone", async () => {
-  const userDataDir = scratchDir("infinitary-question-steps-");
+  const userDataDir = scratchDir("miko-crew-question-steps-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: STEPS_ID,
@@ -1220,16 +1220,16 @@ test("a card's questions are stepped through and answered by keys alone", async 
     body: `<p>Choose who sees the weekly report, what it includes and when it goes out.</p>
       <fieldset><legend>Who can see it?</legend>
       <label><input type="radio" name="audience" value="me" required> Only me</label>
-      <label><input type="radio" name="audience" value="project" data-inf-recommended required> The whole project</label>
-      <label><input type="radio" name="audience" value="other" data-inf-write-in required> Something else</label></fieldset>
+      <label><input type="radio" name="audience" value="project" data-miko-recommended required> The whole project</label>
+      <label><input type="radio" name="audience" value="other" data-miko-write-in required> Something else</label></fieldset>
       <fieldset><legend>What should it include?</legend>
-      <label><input type="checkbox" name="include" value="summary" data-inf-recommended required> Summary</label>
+      <label><input type="checkbox" name="include" value="summary" data-miko-recommended required> Summary</label>
       <label><input type="checkbox" name="include" value="checks" required> Checks</label>
-      <label><input type="checkbox" name="include" value="other" data-inf-write-in required> Something else</label></fieldset>
+      <label><input type="checkbox" name="include" value="other" data-miko-write-in required> Something else</label></fieldset>
       <fieldset><legend>When should it go out?</legend>
       <label><input type="radio" name="when" value="monday" required> Monday</label>
       <label><input type="radio" name="when" value="friday" required> Friday</label>
-      <label><input type="radio" name="when" value="other" data-inf-write-in required> Something else</label></fieldset>`,
+      <label><input type="radio" name="when" value="other" data-miko-write-in required> Something else</label></fieldset>`,
     actions: [
       { id: "defer", label: "Not now", variant: "secondary" },
       { id: "approve", label: "Approve", default: true, variant: "primary" },
@@ -1341,7 +1341,7 @@ test("a 37-question card's footer sends its answers", async () => {
     readFileSync(new URL("./card-answers-37.questions.json", import.meta.url), "utf8"),
   ) as LongQuestion[];
   const changedCount = questions.filter((question) => question.changed).length;
-  const userDataDir = scratchDir("infinitary-long-answers-");
+  const userDataDir = scratchDir("miko-crew-long-answers-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: LONG_ANSWERS_ID,
@@ -1417,7 +1417,7 @@ const UNBOUND_ID = "card-fm-unbound-option";
 const UNBOUND_VALUE = "Merge pull request 50 now";
 
 test("a picked option with no words bound to it is sent with its value as its label", async () => {
-  const userDataDir = scratchDir("infinitary-unbound-option-");
+  const userDataDir = scratchDir("miko-crew-unbound-option-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: UNBOUND_ID,
@@ -1427,7 +1427,7 @@ test("a picked option with no words bound to it is sent with its value as its la
     meta: "firstmate",
     status: "ready",
     createdAt: Date.now(),
-    body: `<p>Pick the next step.</p><fieldset data-inf-options-only><legend>Next step</legend><input type="radio" name="step" value="${UNBOUND_VALUE}"> Merge it <input type="radio" name="step" value="wait"> Wait</fieldset>`,
+    body: `<p>Pick the next step.</p><fieldset data-miko-options-only><legend>Next step</legend><input type="radio" name="step" value="${UNBOUND_VALUE}"> Merge it <input type="radio" name="step" value="wait"> Wait</fieldset>`,
     actions: [
       { id: "later", label: "Not now", variant: "secondary" },
       { id: "go", label: "Go ahead", default: true, variant: "primary" },
@@ -1474,7 +1474,7 @@ const NOTE_TITLE = "The access plan is filed";
  * `anything_else`.
  */
 test("the card's one field replies on Chat and goes with whichever choice the captain clicks", async () => {
-  const userDataDir = scratchDir("infinitary-anything-else-");
+  const userDataDir = scratchDir("miko-crew-anything-else-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "card-fm-filed",
@@ -1640,7 +1640,7 @@ const ANSWER_NOTE_TITLE = "Recent changes and the next build";
  * the reply under the note (INF-5608).
  */
 test("a note's Done and Got it take the words left in the card's field with them", async () => {
-  const userDataDir = scratchDir("infinitary-note-words-");
+  const userDataDir = scratchDir("miko-crew-note-words-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);

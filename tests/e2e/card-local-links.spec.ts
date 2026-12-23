@@ -103,7 +103,7 @@ function linkForgingCard(): Card {
 }
 
 test("a card's script cannot open its own link; the captain's click and Enter on it do", async () => {
-  const userDataDir = scratchDir("infinitary-card-links-");
+  const userDataDir = scratchDir("miko-crew-card-links-");
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert(linkForgingCard());

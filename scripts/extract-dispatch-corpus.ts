@@ -624,7 +624,7 @@ export function parseArgs(argv: string[]): CliArgs {
   };
 }
 
-const USAGE = `Extract the Infinitary dispatch corpus (PoC-2 C5) from the Firstmate's sessions + firstmate.db.
+const USAGE = `Extract the Miko Crew dispatch corpus (PoC-2 C5) from the Firstmate's sessions + firstmate.db.
 
   pnpm extract:dispatch [options]      (or: node scripts/extract-dispatch-corpus.ts)
 

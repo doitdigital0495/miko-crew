@@ -268,12 +268,12 @@ for (const author of ["crewmate", "firstmate"] as const) {
         await pressKey(comment, "ControlOrMeta+v");
         await expect(comment).toHaveValue(ANNOTATION_RANGE);
       }
-      expect(await frame.locator("p").first().getAttribute("data-inf-point-lit")).toBeNull();
+      expect(await frame.locator("p").first().getAttribute("data-miko-point-lit")).toBeNull();
       expect(
         await frame
           .locator("body")
           .evaluate(() =>
-            Array.from(CSS.highlights.get("inf-point") ?? []).map((range) => range.toString()),
+            Array.from(CSS.highlights.get("miko-point") ?? []).map((range) => range.toString()),
           ),
       ).toEqual([ANNOTATION_RANGE]);
       await comment.click();
@@ -283,10 +283,10 @@ for (const author of ["crewmate", "firstmate"] as const) {
       await expect(comment).toHaveValue(ANNOTATION_COMMENT);
       await pressKey(comment, "Enter");
       await expect(a.page.getByText(queuedNotesWords(2), { exact: true })).toBeVisible();
-      expect(await frame.locator("p").first().getAttribute("data-inf-point-queued")).toBeNull();
+      expect(await frame.locator("p").first().getAttribute("data-miko-point-queued")).toBeNull();
       expect(
         await body.evaluate(() =>
-          Array.from(CSS.highlights.get("inf-point-queued") ?? []).map((range) => range.toString()),
+          Array.from(CSS.highlights.get("miko-point-queued") ?? []).map((range) => range.toString()),
         ),
       ).toEqual([ANNOTATION_RANGE]);
       await cardReply(a.page).field.fill(ANNOTATION_WORDS);
@@ -320,14 +320,14 @@ for (const author of ["crewmate", "firstmate"] as const) {
         await cardBody(a.page, ANNOTATION_TITLE)
           .locator("p")
           .first()
-          .getAttribute("data-inf-revision-highlight"),
+          .getAttribute("data-miko-revision-highlight"),
       ).toBeNull();
       await expect
         .poll(() =>
           cardBody(a.page, ANNOTATION_TITLE)
             .locator("body")
             .evaluate(() =>
-              Array.from(CSS.highlights.get("inf-point-reveal") ?? []).map((range) =>
+              Array.from(CSS.highlights.get("miko-point-reveal") ?? []).map((range) =>
                 range.toString(),
               ),
             ),
@@ -737,7 +737,7 @@ test("words picked by keys in visual mode reach the crewmate as an exact range",
     await expect(a.page.getByText(queuedNotesWords(1), { exact: true })).toBeVisible();
     // The captain's after-queue answer (INF-9440): cursor lands at the end of those words with focus on the card.
     await untilFocused(shownEntry(a.page));
-    await expect(frame.locator("[data-inf-cursor]")).toBeVisible();
+    await expect(frame.locator("[data-miko-cursor]")).toBeVisible();
 
     await cardReply(a.page).field.fill(ANNOTATION_WORDS);
     const send = a.page.getByRole("button", { name: new RegExp(`^${sendNotesLabel(1)}`) });

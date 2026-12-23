@@ -11,7 +11,7 @@ const CARD_ID = "card-seen-frame-focus";
 const TASK_ID = "seen-frame-focus";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /**
  * A crewmate's findings note on its idle task, put up through the card

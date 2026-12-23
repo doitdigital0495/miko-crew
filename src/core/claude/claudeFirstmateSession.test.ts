@@ -101,7 +101,7 @@ function seat(
     otherFolders?: string[];
   } = {},
 ): Seat {
-  const dir = scratchDir("infinitary-claude-seat-");
+  const dir = scratchDir("miko-crew-claude-seat-");
   const claudeDir = join(dir, "firstmate", "claude");
   const store = new SessionRecordStore(claudeDir);
   stores.push(store);
@@ -198,7 +198,7 @@ const say = {
     parent_tool_use_id: null,
   }),
   messageStart: { type: "stream_event", event: { type: "message_start" } },
-  toolUse: (id: string, name = "mcp__infinitary__crew_status") => ({
+  toolUse: (id: string, name = "mcp__mikocrew__crew_status") => ({
     type: "assistant",
     parent_tool_use_id: null,
     message: { content: [{ type: "tool_use", id, name, input: {} }] },
@@ -593,7 +593,7 @@ describe("the Claude seat's attachment", () => {
   });
 
   it("resumes a conversation that last ran on another Claude account, carrying its transcript here", async () => {
-    const other = scratchDir("infinitary-claude-other-account-");
+    const other = scratchDir("miko-crew-claude-other-account-");
     const s = seat({ onInput: answering(), otherFolders: [other] });
     const id = "11111111-2222-4333-8444-555555555555";
     clientWrites({ configDir: other }, id, [
@@ -623,8 +623,8 @@ describe("the Claude seat's attachment", () => {
   // Each folder a conversation left keeps a frozen copy, so the copy written
   // last is the conversation; resuming any other loses every turn since.
   it("carries the copy written last, wherever it is, over frozen copies of the folders it left", async () => {
-    const terminal = scratchDir("infinitary-claude-terminal-");
-    const first = scratchDir("infinitary-claude-first-account-");
+    const terminal = scratchDir("miko-crew-claude-terminal-");
+    const first = scratchDir("miko-crew-claude-first-account-");
     const s = seat({ onInput: answering(), otherFolders: [terminal, first] });
     const id = "11111111-2222-4333-8444-666666666666";
     const at = (folder: string) =>

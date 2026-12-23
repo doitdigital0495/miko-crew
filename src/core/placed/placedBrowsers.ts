@@ -506,13 +506,13 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     const revoked = { device: deviceId, token: randomUUID(), pageUnknown: true as const };
     this.keepRevocation(task, revoked);
     this.keepBrowserless(task);
-    browserOrders["inf:task-browser:close"].response.parse(
-      await this.options.devices.ask(deviceId, "inf:task-browser:close", [{ task }]),
+    browserOrders["miko:task-browser:close"].response.parse(
+      await this.options.devices.ask(deviceId, "miko:task-browser:close", [{ task }]),
     );
     this.reconciledLegacyPage(task, revoked);
     // A page the captain opened can outlive a normal task close.
-    browserOrders["inf:task-browser:stop"].response.parse(
-      await this.options.devices.ask(deviceId, "inf:task-browser:stop", [{ task }]),
+    browserOrders["miko:task-browser:stop"].response.parse(
+      await this.options.devices.ask(deviceId, "miko:task-browser:stop", [{ task }]),
     );
     if (fact?.state === "open" && this.facts.get(task)?.fact === fact)
       this.heard(deviceId, task, null);
@@ -546,8 +546,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   }
 
   private async readBrowserFacts(device: string) {
-    return browserOrders["inf:task-browser:facts"].response.parse(
-      await this.options.devices.ask(device, "inf:task-browser:facts", []),
+    return browserOrders["miko:task-browser:facts"].response.parse(
+      await this.options.devices.ask(device, "miko:task-browser:facts", []),
     ).facts;
   }
 
@@ -580,8 +580,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   private async sendPolicy(deviceId: string, disabled: boolean, lateTask?: string): Promise<void> {
     const modern = this.supportsPolicy(deviceId);
     if (modern) {
-      browserOrders["inf:task-browser:policy"].response.parse(
-        await this.options.devices.ask(deviceId, "inf:task-browser:policy", [{ disabled }]),
+      browserOrders["miko:task-browser:policy"].response.parse(
+        await this.options.devices.ask(deviceId, "miko:task-browser:policy", [{ disabled }]),
       );
     }
     if (lateTask) this.pendingLegacyTasks.set(lateTask, deviceId);
@@ -612,7 +612,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   }
 
   /** A retired copy's lending: that computer keeps its own sign-ins, so this Mac lends none. */
-  automaticSignIn(): InvokeResponse<"inf:work:browser-sign-in">["signIn"] {
+  automaticSignIn(): InvokeResponse<"miko:work:browser-sign-in">["signIn"] {
     return undefined;
   }
 
@@ -640,7 +640,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     return !this.options.taskDisabled?.(taskId) && this.facts.get(taskId)?.unstarted === true;
   }
 
-  heardFrame(task: string, frame: InvokeRequest<"inf:work:browser-frame">[0]["frame"]): void {
+  heardFrame(task: string, frame: InvokeRequest<"miko:work:browser-frame">[0]["frame"]): void {
     if (this.options.taskDisabled?.(task)) return;
     for (const sink of this.watchers.get(task) ?? []) sink(frame);
   }
@@ -648,7 +648,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   heardEvent(
     deviceId: string,
     task: string,
-    event: InvokeRequest<"inf:work:browser-event">[0]["event"],
+    event: InvokeRequest<"miko:work:browser-event">[0]["event"],
   ): void {
     switch (event.kind) {
       case "note":
@@ -720,7 +720,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     }
     const first = sinks.size === 0;
     sinks.add(sink);
-    if (first) this.tell(taskId, "inf:task-browser:watch", { watching: true });
+    if (first) this.tell(taskId, "miko:task-browser:watch", { watching: true });
     let watching = true;
     return () => {
       if (!watching) return;
@@ -730,11 +730,11 @@ export class PlacedBrowsers implements PlacedBrowserSink {
       // A maximized view that goes gives the page back its own size.
       if (this.sizes.get(taskId)?.sink === sink) {
         this.sizes.delete(taskId);
-        this.tell(taskId, "inf:task-browser:size", { size: null });
+        this.tell(taskId, "miko:task-browser:size", { size: null });
       }
       if (current && current.size > 0) return;
       this.watchers.delete(taskId);
-      this.tell(taskId, "inf:task-browser:watch", { watching: false });
+      this.tell(taskId, "miko:task-browser:watch", { watching: false });
     };
   }
 
@@ -747,15 +747,15 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     } else {
       return;
     }
-    this.tell(taskId, "inf:task-browser:size", { size });
+    this.tell(taskId, "miko:task-browser:size", { size });
   }
 
   stopByCaptain(taskId: string): Promise<TaskBrowserCommandResult> {
-    return this.command(taskId, "inf:task-browser:stop", {});
+    return this.command(taskId, "miko:task-browser:stop", {});
   }
 
   reopen(taskId: string): Promise<TaskBrowserCommandResult> {
-    return this.command(taskId, "inf:task-browser:reopen", {});
+    return this.command(taskId, "miko:task-browser:reopen", {});
   }
 
   /** A turn of the task's crewmate began or ended; a computer without saved starts is not told. */
@@ -767,14 +767,14 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     if (running && this.turning.has(taskId)) return;
     if (running) this.turning.add(taskId);
     else this.turning.delete(taskId);
-    this.tell(taskId, "inf:task-browser:turn", { running });
+    this.tell(taskId, "miko:task-browser:turn", { running });
   }
 
   takeControl(taskId: string, handle?: TaskBrowserHandle): Promise<TaskBrowserCommandResult> {
     // The worker can open a kept profile for a request newer than the fact shown here.
     return this.command(
       taskId,
-      "inf:task-browser:take",
+      "miko:task-browser:take",
       {
         ...(handle ? { handle } : {}),
         here: this.captainThere(taskId),
@@ -806,7 +806,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     }
     const answer = (await this.order(
       taskId,
-      "inf:task-browser:input",
+      "miko:task-browser:input",
       {
         input,
         here: this.captainThere(taskId),
@@ -830,7 +830,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     ) {
       return { ok: false };
     }
-    return this.order(taskId, "inf:task-browser:places", {});
+    return this.order(taskId, "miko:task-browser:places", {});
   }
 
   /** The captain's answer to what a page there asks; a computer not yet updated never asks. */
@@ -844,7 +844,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     if (!deviceId || !listsChange(this.options.devices.version(deviceId)?.changes, BROWSER_ASKS)) {
       return Promise.resolve({ ok: false, text: "The page no longer asks for that." });
     }
-    return this.command(taskId, "inf:task-browser:ask", {
+    return this.command(taskId, "miko:task-browser:ask", {
       handle,
       id,
       answer,
@@ -876,7 +876,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
       options.site ?? (shown?.state === "open" && shown.kept ? signInSite(shown.site) : undefined);
     const rule =
       site && this.keeps(taskId) ? { rule: { site, automatic: options.automatic === true } } : {};
-    const answer = await this.order(taskId, "inf:task-browser:return", { handle, ...rule }, true);
+    const answer = await this.order(taskId, "miko:task-browser:return", { handle, ...rule }, true);
     if (!answer.ok) return answer;
     return { ok: true, ...(answer.warning ? { warning: answer.warning } : {}) };
   }
@@ -885,7 +885,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     taskId: string,
     request: TaskBrowserRequest & { site: string },
   ): Promise<{ ok: true; handle: TaskBrowserHandle } | { ok: false; text: string }> {
-    return this.order(taskId, "inf:task-browser:request", { request });
+    return this.order(taskId, "miko:task-browser:request", { request });
   }
 
   savedSignInFor(taskId: string, site: string): OfferedSignIn | undefined {
@@ -905,7 +905,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     // pages they passed through, so that computer finds the entry the page's
     // site names (`SavedSignInGrants.markFailed`) and writes its own line.
     if (fact?.state !== "open" || !fact.saved?.length || !this.keeps(taskId)) return false;
-    this.tell(taskId, "inf:task-browser:sign-in-failed", { site: key });
+    this.tell(taskId, "miko:task-browser:sign-in-failed", { site: key });
     return true;
   }
 
@@ -914,10 +914,10 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     if (!this.keeps(taskId)) {
       return Promise.resolve({
         ok: false,
-        text: `${this.where(taskId)} keeps no sign-ins until Infinitary there is updated.`,
+        text: `${this.where(taskId)} keeps no sign-ins until Miko Crew there is updated.`,
       });
     }
-    return this.command(taskId, "inf:task-browser:use-sign-in", { handle });
+    return this.command(taskId, "miko:task-browser:use-sign-in", { handle });
   }
 
   /** Each computer's signed-in sites, for Settings: one out of reach or not yet updated says so. */
@@ -931,8 +931,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
         .map(async (deviceId): Promise<ComputerSignIns> => {
           const name = this.options.nameOf(deviceId);
           try {
-            const answer = browserOrders["inf:task-browser:sign-ins"].response.parse(
-              await this.options.devices.ask(deviceId, "inf:task-browser:sign-ins", []),
+            const answer = browserOrders["miko:task-browser:sign-ins"].response.parse(
+              await this.options.devices.ask(deviceId, "miko:task-browser:sign-ins", []),
             );
             return {
               deviceId,
@@ -962,17 +962,17 @@ export class PlacedBrowsers implements PlacedBrowserSink {
         ok: false,
         text: m.settingsDevicesMoveCouldNot({ device: this.options.nameOf(deviceId) }),
       });
-    return this.atComputer(deviceId, "inf:task-browser:sign-in-rule", [{ site, id, automatic }]);
+    return this.atComputer(deviceId, "miko:task-browser:sign-in-rule", [{ site, id, automatic }]);
   }
 
   /** The captain's Remove for a site on that computer: its kept profile signs the site out. */
   removeThere(deviceId: string, site: string): Promise<TaskBrowserCommandResult> {
-    return this.atComputer(deviceId, "inf:task-browser:sign-in-remove", [{ site }]);
+    return this.atComputer(deviceId, "miko:task-browser:sign-in-remove", [{ site }]);
   }
 
   /** The captain's Remove all on that computer: its kept profile signs out of every site. */
   removeAllThere(deviceId: string): Promise<TaskBrowserCommandResult> {
-    return this.atComputer(deviceId, "inf:task-browser:sign-in-remove-all", []);
+    return this.atComputer(deviceId, "miko:task-browser:sign-in-remove-all", []);
   }
 
   /** Whether the computer a task runs on keeps its own signed-in sites. */
@@ -987,9 +987,9 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   /** One Settings order to a computer, answered or refused in words. */
   private async atComputer<
     C extends
-      | "inf:task-browser:sign-in-rule"
-      | "inf:task-browser:sign-in-remove"
-      | "inf:task-browser:sign-in-remove-all",
+      | "miko:task-browser:sign-in-rule"
+      | "miko:task-browser:sign-in-remove"
+      | "miko:task-browser:sign-in-remove-all",
   >(
     deviceId: string,
     channel: C,
@@ -1013,7 +1013,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
 
   /**
    * The captain changed the private sites list: each computer with an open
-   * browser takes it at once (`inf:task-browser:private-sites`), and one
+   * browser takes it at once (`miko:task-browser:private-sites`), and one
    * out of reach takes it when it is heard from again (`reached`); one that
    * opens later reads it then.
    */
@@ -1043,7 +1043,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
 
   private lendSites(deviceId: string, sites: readonly string[]): void {
     void this.options.devices
-      .ask(deviceId, "inf:task-browser:private-sites", [{ sites: [...sites] }])
+      .ask(deviceId, "miko:task-browser:private-sites", [{ sites: [...sites] }])
       .catch((caught: unknown) =>
         this.log(
           `could not give ${deviceId}'s browsers the private sites list: ${messageOf(caught)}`,
@@ -1084,7 +1084,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
         this.options.onChange(taskId);
       }
     }
-    this.tell(taskId, "inf:task-browser:close", {});
+    this.tell(taskId, "miko:task-browser:close", {});
   }
 
   /**
@@ -1163,13 +1163,13 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     // A turn's begin or end said while it was out of reach, or before this Mac restarted, again.
     if (listsChange(this.options.devices.version(deviceId)?.changes, PAGE_START))
       for (const task of said.keys())
-        this.tell(task, "inf:task-browser:turn", { running: this.turning.has(task) });
+        this.tell(task, "miko:task-browser:turn", { running: this.turning.has(task) });
     this.lendCurrentSites(deviceId);
     for (const task of this.watchers.keys()) {
       if (this.options.deviceOf(task) !== deviceId) continue;
-      this.tell(task, "inf:task-browser:watch", { watching: true });
+      this.tell(task, "miko:task-browser:watch", { watching: true });
       const size = this.sizes.get(task);
-      if (size) this.tell(task, "inf:task-browser:size", { size: size.size });
+      if (size) this.tell(task, "miko:task-browser:size", { size: size.size });
     }
   }
 
@@ -1177,10 +1177,10 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     taskId: string,
     channel: C,
     fields: Omit<BrowserOrderRequest<C>[0], "task">,
-    opensPage = channel === "inf:task-browser:reopen" || channel === "inf:task-browser:use-sign-in",
+    opensPage = channel === "miko:task-browser:reopen" || channel === "miko:task-browser:use-sign-in",
   ): Promise<BrowserOrderResponse<C> | { ok: false; text: string }> {
     const deviceId = this.options.deviceOf(taskId);
-    const disabled = () => channel !== "inf:task-browser:stop" && this.disabledFor(taskId);
+    const disabled = () => channel !== "miko:task-browser:stop" && this.disabledFor(taskId);
     if (disabled()) return browserPolicyResult();
     if (!deviceId) return { ok: false, text: "This task's browser is not running." };
     try {

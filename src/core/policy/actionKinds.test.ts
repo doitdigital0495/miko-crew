@@ -24,7 +24,7 @@ describe("claudePass", () => {
     expect(claudePass(cwd, "Read", { file_path: "/etc/hosts" })).toBe("read");
     expect(claudePass(cwd, "Edit", { file_path: join(cwd, "src/a.ts") })).toBe("edit");
     expect(claudePass(cwd, "Write", { file_path: "src/new.ts" })).toBe("edit");
-    expect(claudePass(cwd, "mcp__infinitary__report", { text: "done" })).toBe("app");
+    expect(claudePass(cwd, "mcp__mikocrew__report", { text: "done" })).toBe("app");
     expect(claudePass(cwd, "Edit", { file_path: join(root, "elsewhere/a.ts") })).toBeUndefined();
     expect(claudePass(cwd, "Write", { file_path: join(cwd, "out/a.ts") })).toBeUndefined();
     expect(
@@ -64,7 +64,7 @@ describe("acpPass", () => {
       ),
     ).toBeUndefined();
     expect(acpPass(cwd, { kind: "edit", locations: [] }, false)).toBeUndefined();
-    expect(acpPass(cwd, { name: "mcp_infinitary_report", kind: "other" }, true)).toBe("app");
+    expect(acpPass(cwd, { name: "mcp_mikocrew_report", kind: "other" }, true)).toBe("app");
     expect(
       acpPass(cwd, { kind: "execute", rawInput: { CommandLine: "rm -rf /" } }, false),
     ).toBeUndefined();

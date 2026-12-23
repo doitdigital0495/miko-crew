@@ -523,7 +523,7 @@ describe("the installed app's checker", () => {
     });
   });
 
-  // The old-cask switch (FI3-1780's rename, step 10; FI3-1729: "Infinitary
+  // The old-cask switch (FI3-1780's rename, step 10; FI3-1729: "Miko Crew
   // must record that it came in through the old cask, so its own update
   // notice keeps showing the same command"): an installation whose marker
   // says so reads Firstmate 3000's tap and names that cask's command, so it
@@ -565,7 +565,7 @@ describe("the installed app's checker", () => {
       upgradeCommand: upgradeCommandFor("alpha", FIRSTMATE_TAP),
     });
     expect(requests).toEqual([targetsUrlOf(FIRSTMATE_TAP)]);
-    // The same file names nothing Infinitary's own tap would offer.
+    // The same file names nothing Miko Crew's own tap would offer.
     expect(requests).not.toContain(TARGETS_URL);
   });
 
@@ -850,14 +850,14 @@ describe("updates with no password on a deb", () => {
 describe("the update check's active mark", () => {
   type Sent = { url: string; mark: string | null };
   function linuxCopy(packaged: boolean, builds: () => Response | Error) {
-    const resourcesDir = scratchDir("inf-linux-resources-");
+    const resourcesDir = scratchDir("miko-linux-resources-");
     writeFileSync(join(resourcesDir, PACKAGE_TYPE_FILE), "deb");
     const sent: Sent[] = [];
     const updates = createInstalledUpdateChecker({
       app: {
         version: "0.6.2",
         packaged,
-        userDataDir: scratchDir("inf-linux-data-"),
+        userDataDir: scratchDir("miko-linux-data-"),
         platform: "linux",
         resourcesDir,
       },
@@ -930,7 +930,7 @@ describe("the update check's active mark", () => {
     };
     const sent: string[] = [];
     const updates = createInstalledUpdateChecker({
-      app: { version: "0.6.2", packaged, userDataDir: scratchDir("inf-mac-data-") },
+      app: { version: "0.6.2", packaged, userDataDir: scratchDir("miko-mac-data-") },
       openExternal: () => {},
       env: {},
       macDriver: driver,
@@ -1299,7 +1299,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
       },
     });
     await updates.getStatus();
-    const refusal = "The update is installing. Change channels after Infinitary restarts.";
+    const refusal = "The update is installing. Change channels after Miko Crew restarts.";
     const installing = updates.install();
     // Before the installer starts, while the install still reads the builds file.
     await expect(updates.setChannel?.("stable")).rejects.toThrow(refusal);
@@ -1362,7 +1362,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
     releaseSecondRead();
     await vi.waitFor(() => expect(finishSecond).toBeDefined());
     await expect(updates.setChannel?.("stable")).rejects.toThrow(
-      "The update is installing. Change channels after Infinitary restarts.",
+      "The update is installing. Change channels after Miko Crew restarts.",
     );
     finishSecond();
     expect(await second).toEqual({ ok: true });
@@ -1393,7 +1393,7 @@ describe("a copy whose organization locks the update channel", () => {
   describe("a Homebrew copy on the alpha cask, kept on Stable", () => {
     const homebrew = (stable: string) =>
       createInstalledUpdateChecker({
-        app: { version: "0.6.2-alpha.3", packaged: true, userDataDir: scratchDir("inf-mac-data-") },
+        app: { version: "0.6.2-alpha.3", packaged: true, userDataDir: scratchDir("miko-mac-data-") },
         openExternal: () => {},
         env: {},
         policy: lockedTo("stable"),
@@ -1549,7 +1549,7 @@ describe("a copy whose organization locks the update channel", () => {
 
   it("shows the lock on a copy whose installation is unknown", async () => {
     const updates = createInstalledUpdateChecker({
-      app: { version: "0.6.2-alpha.3", packaged: true, userDataDir: scratchDir("inf-mac-data-") },
+      app: { version: "0.6.2-alpha.3", packaged: true, userDataDir: scratchDir("miko-mac-data-") },
       openExternal: () => {},
       env: {},
       policy: lockedTo("stable"),

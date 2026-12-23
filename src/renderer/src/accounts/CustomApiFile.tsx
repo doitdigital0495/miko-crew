@@ -149,7 +149,7 @@ export function CustomApiFileRow({
   );
 }
 
-/** What the file sets that Infinitary does not use, said once per connection. */
+/** What the file sets that Miko Crew does not use, said once per connection. */
 export function FileWarnings({
   connection,
   approved = false,
@@ -183,7 +183,7 @@ export function FileWarnings({
 
 /**
  * A connection the file defines that this computer has not approved: what it
- * sets, what Infinitary leaves unused, and Approve, which opens the
+ * sets, what Miko Crew leaves unused, and Approve, which opens the
  * connection form with the file's settings locked.
  */
 export function FileConnectionRow({

@@ -327,7 +327,7 @@ function boardEntry(): string {
   const { version } = JSON.parse(readFileSync(join(appDir, "package.json"), "utf8")) as {
     version: string;
   };
-  const entry = join(scratchDir("infinitary-board-entry-"), "entry.mjs");
+  const entry = join(scratchDir("miko-crew-board-entry-"), "entry.mjs");
   writeFileSync(
     entry,
     `import { app } from "electron";
@@ -371,8 +371,8 @@ async function firstmateIdle(page: Page): Promise<void> {
 /** The launch times, and the processes at rest with the window in front, behind a card and covered. */
 async function launchAndRest() {
   const provider = await startMockProvider();
-  const userDataDir = scratchDir("infinitary-board-");
-  const homeDir = scratchDir("infinitary-board-home-");
+  const userDataDir = scratchDir("miko-crew-board-");
+  const homeDir = scratchDir("miko-crew-board-home-");
   const standIns: ServiceManagerStandIn[] = [];
   const entry = boardEntry();
   const open = () => {

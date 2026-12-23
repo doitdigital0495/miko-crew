@@ -53,7 +53,7 @@ async function closeRecord(page: Page): Promise<void> {
 }
 
 test("a task waiting on work underway stays waiting past every idle rung and resumes when that work closes", async () => {
-  const userDataDir = scratchDir("infinitary-dependency-wait-");
+  const userDataDir = scratchDir("miko-crew-dependency-wait-");
   const db = openDatabase(userDataDir);
   // TaskService performs boot recovery in its constructor, so construct it
   // only before launch. Reconstructing it in a poll writes over live turns.

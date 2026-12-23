@@ -1,4 +1,4 @@
-Infinitary.app/PlugIns/InfinitaryNotifications.appex/InfinitaryNotifications:
+MikoCrew.app/PlugIns/MikoCrewNotifications.appex/MikoCrewNotifications:
 Load command 15
           cmd LC_LOAD_DYLIB
       cmdsize 88

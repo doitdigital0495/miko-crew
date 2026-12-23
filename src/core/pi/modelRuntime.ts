@@ -11,12 +11,12 @@ import { atProviderStandIn } from "./providerAddress";
 import { storedKeyOnly } from "./storedKeyOnly";
 
 /**
- * The one place Infinitary creates a Pi ModelRuntime, so the live-catalog policy
+ * The one place Miko Crew creates a Pi ModelRuntime, so the live-catalog policy
  * is a single decision rather than one per call site.
  *
  * Pi serves models from two layers: the static catalog bundled in pi-ai, and
  * a pi.dev overlay merged over it. The overlay is fetched only when network
- * is allowed, so without it Infinitary's model lists are frozen to whatever
+ * is allowed, so without it Miko Crew's model lists are frozen to whatever
  * pi-ai shipped (that is how grok-4.6 went missing). It adds one
  * unauthenticated, ETag-revalidated GET per signed-in provider per 4h, and
  * one more per press of an account's Check for new models, which forces it

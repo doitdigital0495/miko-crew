@@ -46,11 +46,11 @@ Si el ordenador de trabajo está desconectado cuando el ordenador de casa desact
 
 El navegador se ejecuta en la computadora donde se ejecuta la tarea, y pertenece solo a esa tarea.
 Empieza vacío y sin sesión iniciada en nada, separado de tu propio navegador, así que nunca usa los inicios de sesión, el historial ni las contraseñas guardadas de tu propio navegador.
-Cuando Google Chrome o Microsoft Edge está instalado en esa computadora, el navegador de la tarea se ejecuta en él, separado de la misma forma; si no, usa el de Infinitary.
+Cuando Google Chrome o Microsoft Edge está instalado en esa computadora, el navegador de la tarea se ejecuta en él, separado de la misma forma; si no, usa el de Miko Crew.
 En una computadora que administra tu organización, su administrador puede exigir Chrome o Edge: entonces cada navegador empieza con un perfil nuevo bajo la política de navegador de la organización y, si ninguno se puede usar, el navegador no se abre, y el tripulante y la pestaña Navegador dicen por qué.
 Su ventana sigue minimizada, y las fotos que el tripulante toma de la página nunca la traen a tu pantalla.
 Puede aparecer un instante cuando un sitio abre una segunda página, y en Linux también cuando se abre el navegador.
-En Linux, un clic en la página también puede traerla al frente y darle el teclado, y entonces Infinitary le pide a Chrome que la vuelva a minimizar.
+En Linux, un clic en la página también puede traerla al frente y darle el teclado, y entonces Miko Crew le pide a Chrome que la vuelva a minimizar.
 Nada de lo que pide una página se abre en tu propio navegador ni en otra app.
 También se rechaza un inicio de sesión que intenta abrir una app de tu computadora, como un autenticador.
 Mientras tienes el control, la línea bajo la barra de direcciones lo dice: inicia sesión de otra forma, como con un código.
@@ -65,7 +65,7 @@ Mientras el tripulante lo maneja, el navegador rechaza una página que pide tu c
 A un sitio que pide una llave de acceso se le dice que no hay ninguna, así que ofrece otra forma, como una contraseña o un código.
 Cuando una página necesita un inicio de sesión, un código o un pago, el tripulante te pregunta ([más abajo](#when-a-page-needs-you)).
 
-El navegador se detiene cuando el tripulante lo cierra, cuando presionas **Detener el navegador**, cuando se cierra su tarea, tras 30 minutos sin uso mientras nadie lo mira, o cuando se cierra Infinitary.
+El navegador se detiene cuando el tripulante lo cierra, cuando presionas **Detener el navegador**, cuando se cierra su tarea, tras 30 minutos sin uso mientras nadie lo mira, o cuando se cierra Miko Crew.
 Cada computadora ejecuta a la vez tantos navegadores de tareas como permite su memoria: uno por cada 4 GB, como máximo uno por procesador y nunca más de 16.
 Una computadora de 16 GB ejecuta cuatro y una de 8 GB, dos.
 
@@ -116,7 +116,7 @@ Mientras tienes el control:
 - puedes escribir o pegar una dirección web en el campo de dirección, al que llegas con un clic o con ⌥⌘L (Ctrl+Alt+L en Linux y Windows), y presionar Enter para abrirla; nada registra lo que escribes ahí, así que un enlace de inicio de sesión de tu correo nunca tiene que pasar por una tarjeta;
 - un sitio web que no responde por https, o un enlace que lleva a http sin cifrar, ofrece **Abrir por http** en la línea bajo el campo de dirección; tu clic abre ese sitio por http hasta que devuelvas el control, el campo dice **No seguro** mientras estás ahí, y el tripulante sigue abriendo sitios web solo por https;
 - una página que pide tu cámara, tu micrófono, tu portapapeles o tus notificaciones te pregunta en una línea sobre la página, con **Permitir una vez** y **Ahora no**, y Devolver el control retira lo que permitiste;
-- una página que pide un archivo abre para ti el selector de archivos de Infinitary.
+- una página que pide un archivo abre para ti el selector de archivos de Miko Crew.
 
 Después de que se lo devuelves, el tripulante vuelve a mirar la página.
 No lee lo que escribiste en los campos de la página: aparecen como llenos, con sus palabras ocultas.
@@ -187,12 +187,12 @@ Si una sesión guardada no inició la sesión en la página, la siguiente tarjet
 
 Algunos sitios necesitan un acceso que la tripulación pueda usar por sí sola, como una cuenta aparte que creaste para un sitio de contabilidad.
 En Ajustes → **Secretos**, en **Sitios con sesión iniciada**, pulsa **Agregar un inicio de sesión**, escribe el sitio, un nombre de usuario y una contraseña, y elige la regla, **Usarla sin preguntar** o **Preguntarme cada vez**.
-Infinitary guarda ambos valores en Secretos, donde solo tú ves que existen.
+Miko Crew guarda ambos valores en Secretos, donde solo tú ves que existen.
 En un equipo que controla a tu primer oficial desde otro sitio, el mismo formulario está en Ajustes → **General**, en **Inicios de sesión en sitios web**.
 
-Cuando el navegador de una tarea está en una página de ese sitio, el tripulante pide a Infinitary que inicie sesión, y Infinitary escribe el usuario y la contraseña en el propio formulario de acceso de la página, también cuando el formulario está en un marco del mismo sitio.
+Cuando el navegador de una tarea está en una página de ese sitio, el tripulante pide a Miko Crew que inicie sesión, y Miko Crew escribe el usuario y la contraseña en el propio formulario de acceso de la página, también cuando el formulario está en un marco del mismo sitio.
 El tripulante nunca lee ninguno de los valores: los campos muestran «(value hidden)», no se toma ninguna imagen mientras un campo contiene uno, y la Actividad de la tarea dice cada vez que se usó tu acceso, sin los valores.
-Infinitary nunca pulsa el botón del formulario; lo hace el tripulante o tú.
+Miko Crew nunca pulsa el botón del formulario; lo hace el tripulante o tú.
 Escribe una contraseña solo en un campo de contraseña, solo en una página del sitio para el que la guardaste y nunca por http simple.
 Un código enviado a tu teléfono no está cubierto: inicia sesión tú para eso.
 Con **Preguntarme cada vez**, la tarea pregunta antes en su tarjeta, y **Usar mi sesión de example.com** le permite escribir.
@@ -243,5 +243,5 @@ Un archivo que no tiene te toca darlo a ti: te pregunta en una tarjeta que te en
 Una tarea que se ejecuta en otra de tus computadoras tiene su navegador ahí.
 Lo miras y tomas el control desde cualquier ventana, como harías con un navegador en esta computadora.
 Esa computadora conserva sus propios sitios con sesión iniciada, y la lista de [sitios privados](#private-sites) también se aplica ahí.
-Una página ahí que pide un archivo mientras tienes el control espera al tripulante, ya que el selector de archivos de Infinitary no puede alcanzar esa computadora.
+Una página ahí que pide un archivo mientras tienes el control espera al tripulante, ya que el selector de archivos de Miko Crew no puede alcanzar esa computadora.
 Consulta [Tus otras computadoras](/es/your-other-computers/).

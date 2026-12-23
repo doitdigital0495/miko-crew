@@ -126,7 +126,7 @@ const notices = async (page: Page) =>
 
 /** One journey's app, its read-only view of the task record, and its kept turn order. */
 async function launch(name: string) {
-  const userDataDir = scratchDir(`infinitary-asked-answer-${name}-`);
+  const userDataDir = scratchDir(`miko-crew-asked-answer-${name}-`);
   const db = openDatabase(userDataDir);
   // TaskService performs boot recovery in its constructor: build it only before launch.
   const tasks = new TaskService({ db });

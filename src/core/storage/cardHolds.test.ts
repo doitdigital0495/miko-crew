@@ -66,9 +66,9 @@ describe("taskCardRowsWithHolds: what each card holds for the Files tab", () => 
     const verified = await verifyCardImages(
       [
         '<p>The boiler is fixed.</p><img src="shots/gauge.png" alt="The gauge back at 1.5 bar">',
-        '<figure data-inf-demo="shots/start.mp4"><img src="shots/poster.png" alt="The boiler lighting">',
+        '<figure data-miko-demo="shots/start.mp4"><img src="shots/poster.png" alt="The boiler lighting">',
         "<figcaption>The boiler lights after the reset.</figcaption></figure>",
-        '<figure data-inf-sound="shots/knock.m4a"><figcaption>The knock before the fix</figcaption></figure>',
+        '<figure data-miko-sound="shots/knock.m4a"><figcaption>The knock before the fix</figcaption></figure>',
       ].join(""),
       { worktree, dir: join(base, "crewmates", "t1", "cards"), taskId: "t1", probe },
     );

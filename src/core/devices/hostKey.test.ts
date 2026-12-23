@@ -66,7 +66,7 @@ async function notSsh(): Promise<number> {
 
 /** An ssh-keyscan that reads no key and says nothing, so the read asks the port itself. */
 function keyscanReadingNoKey(): string {
-  const keyscan = join(scratchDir("infinitary-keyscan-"), "ssh-keyscan");
+  const keyscan = join(scratchDir("miko-crew-keyscan-"), "ssh-keyscan");
   writeFileSync(keyscan, "#!/bin/sh\nexit 1\n");
   chmodSync(keyscan, 0o755);
   return keyscan;
@@ -107,7 +107,7 @@ describe("reading a computer's SSH key", () => {
     "on a Mac, says Remote Login is off at a refused port even when ssh-keyscan says nothing",
     async () => {
       on.platform = "darwin";
-      on.keyscan = join(scratchDir("infinitary-keyscan-"), "ssh-keyscan");
+      on.keyscan = join(scratchDir("miko-crew-keyscan-"), "ssh-keyscan");
       writeFileSync(on.keyscan, "#!/bin/sh\nexit 1\n");
       chmodSync(on.keyscan, 0o755);
       expect(await readOwnHostKey("127.0.0.1", await claimedPort())).toEqual({
@@ -170,7 +170,7 @@ describe("reading a computer's SSH key", () => {
     { timeout: 30_000 },
     async () => {
       on.platform = "win32";
-      on.keyscan = join(scratchDir("infinitary-keyscan-"), "ssh-keyscan");
+      on.keyscan = join(scratchDir("miko-crew-keyscan-"), "ssh-keyscan");
       writeFileSync(
         on.keyscan,
         "#!/bin/sh\nsleep 16\necho 'choose_kex: unsupported KEX method sntrup761x25519-sha512@openssh.com' >&2\nexit 255\n",

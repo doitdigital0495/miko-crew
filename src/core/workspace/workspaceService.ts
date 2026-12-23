@@ -180,7 +180,7 @@ export { TASK_BRANCH_PREFIX } from "./taskBranches";
  * project there starts from.
  */
 export const SEEDED_REF = "refs/infinitary/home-main";
-/** Where Firstmate 3000 kept it, read beside `SEEDED_REF` (the Infinitary rename). */
+/** Where Firstmate 3000 kept it, read beside `SEEDED_REF` (the Miko Crew rename). */
 export const OLDER_SEEDED_REF = "refs/fm3000/home-main";
 
 /**
@@ -192,7 +192,7 @@ export const OLDER_SEEDED_REF = "refs/fm3000/home-main";
  */
 export const KEPT_REF_PREFIX = "refs/infinitary/kept/";
 /**
- * Where Firstmate 3000 kept that work before the Infinitary rename: still
+ * Where Firstmate 3000 kept that work before the Miko Crew rename: still
  * read, so work kept before an update is found after it, here and on a
  * computer that runs work.
  */
@@ -222,15 +222,15 @@ export function awayCopyRefFor(taskId: string, movedAt: number): string {
   return `refs/infinitary/away-copy/${taskId}/${movedAt}`;
 }
 
-/** Every name a task's kept work may be under, Infinitary's first. */
+/** Every name a task's kept work may be under, Miko Crew's first. */
 export function keptRefsFor(taskId: string): string[] {
   return [keptRefFor(taskId), `${OLDER_KEPT_REF_PREFIX}${taskId}`];
 }
 
 /**
  * The private ref a destination computer fetches a task's starting work
- * into (docs/helper.md, "Starting from a source task"): Infinitary's name
- * for a computer that takes it (`speaksInfinitaryNames`), Firstmate 3000's
+ * into (docs/helper.md, "Starting from a source task"): Miko Crew's name
+ * for a computer that takes it (`speaksMikoCrewNames`), Firstmate 3000's
  * for an older one, which takes no other.
  */
 export function sourceRefFor(taskId: string, sourceId: string, infinitary: boolean): string {
@@ -654,7 +654,7 @@ export class WorkspaceService {
     await git(dir, ["config", "user.email", APP_GIT_EMAIL]);
     await writeFile(
       join(dir, "README.md"),
-      "# Infinitary workspace\n\nThe app-managed default workspace. Tasks not tied to a registered repo run here, one git worktree per task.\n",
+      "# Miko Crew workspace\n\nThe app-managed default workspace. Tasks not tied to a registered repo run here, one git worktree per task.\n",
     );
     await git(dir, ["add", "-A"]);
     await git(dir, ["commit", "-m", "initialize default workspace"]);

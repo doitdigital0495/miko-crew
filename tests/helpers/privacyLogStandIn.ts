@@ -42,7 +42,7 @@ export function standInPrivacyLog(): {
   ask: (dir: string) => Promise<void>;
   answer: (value: "allowed" | "refused") => Promise<void>;
 } {
-  const dir = scratchDir("infinitary-privacy-log-");
+  const dir = scratchDir("miko-crew-privacy-log-");
   const program = join(dir, "log");
   const asked = join(dir, "ask");
   const answered = join(dir, "answer");

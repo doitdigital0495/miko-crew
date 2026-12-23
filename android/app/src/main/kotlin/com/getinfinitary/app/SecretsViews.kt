@@ -252,7 +252,7 @@ internal fun SecretAskFields(ask: PhoneSecretAsk, values: Map<String, String>, e
 }
 
 /**
- * Infinitary's own bring card: one tick row per secret the Bring into Secrets button offers, as the computer's
+ * Miko Crew's own bring card: one tick row per secret the Bring into Secrets button offers, as the computer's
  * SecretBringPicks draws them, between the body and the choices. No value is ever here: Bring sends the button's pass
  * and the ticked rows' ids.
  */

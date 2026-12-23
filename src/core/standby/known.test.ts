@@ -18,7 +18,7 @@ afterEach(() => {
 
 /** What `run` answers, and how many bytes its reads of any file asked for. */
 async function reading<T>(run: () => Promise<T>): Promise<{ answer: T; bytes: number }> {
-  const sample = join(scratchDir("infinitary-known-sample-"), "sample");
+  const sample = join(scratchDir("miko-crew-known-sample-"), "sample");
   writeFileSync(sample, "sample");
   const handle = await open(sample, "r");
   const prototype = Object.getPrototypeOf(handle) as { read: (...args: unknown[]) => unknown };
@@ -32,7 +32,7 @@ async function reading<T>(run: () => Promise<T>): Promise<{ answer: T; bytes: nu
 
 /** A transcript of `lines` lines, about 64 bytes each. */
 function transcript(lines: number, word = "turn"): { abs: string; known: Known } {
-  const abs = join(scratchDir("infinitary-known-"), "transcript.jsonl");
+  const abs = join(scratchDir("miko-crew-known-"), "transcript.jsonl");
   const data = Buffer.from(
     Array.from({ length: lines }, (_, line) => `{"type":"assistant","${word}":${line}}\n`).join(""),
   );

@@ -7,8 +7,8 @@ import type {
   PanelKnowledgeFindings,
   PanelKnowledgeGraph,
   PanelProps,
-} from "@infinitary/contracts";
-import { focusWithRing, usePanelTaskKeys } from "@infinitary/ui";
+} from "@mikocrew/contracts";
+import { focusWithRing, usePanelTaskKeys } from "@mikocrew/ui";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   useCallback,

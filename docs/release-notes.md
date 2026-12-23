@@ -41,7 +41,7 @@ An exclusion's `reason` and a `noPicture` reason never reach a screen, so the ru
   When a change to what the first mate or a crewmate is told does have a result a person notices, the note describes that result, not the instructions.
   The check refuses a `maintenance` entry from a change or a release review; `pi-1-0`, written and shipped before the rule, is the one it allows.
 - **Only products the app supports.**
-  A note may name a product Infinitary explicitly supports: a subscription on the Subscriptions tab (`src/shared/providers.ts`: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, Antigravity, OpenRouter, or a custom provider the person names), a host where projects live (`docs/forge.md`: GitHub, on github.com and as GitHub Enterprise, and GitLab, on gitlab.com and on the person's own server, and Bitbucket, at bitbucket.org and as Bitbucket Data Center on the person's own server), GitHub CLI, whose sign-in the app can use for GitHub (`docs/forge.md`, "GitHub CLI's sign-in"), the Mac the app runs on, a Linux system it publishes packages for (`docs/linux-packages.md`: Ubuntu, Fedora, Arch, Omarchy and NixOS, and any other Linux through the AppImage), and a model a supported subscription serves, named the way the app names it.
+  A note may name a product Miko Crew explicitly supports: a subscription on the Subscriptions tab (`src/shared/providers.ts`: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, Antigravity, OpenRouter, or a custom provider the person names), a host where projects live (`docs/forge.md`: GitHub, on github.com and as GitHub Enterprise, and GitLab, on gitlab.com and on the person's own server, and Bitbucket, at bitbucket.org and as Bitbucket Data Center on the person's own server), GitHub CLI, whose sign-in the app can use for GitHub (`docs/forge.md`, "GitHub CLI's sign-in"), the Mac the app runs on, a Linux system it publishes packages for (`docs/linux-packages.md`: Ubuntu, Fedora, Arch, Omarchy and NixOS, and any other Linux through the AppImage), and a model a supported subscription serves, named the way the app names it.
   It names nothing else from outside: no engine or library the app is built on (such as Pi or Electron), no developer tool (such as npm), no other service (such as Discord), and no provider the app no longer supports.
   A `removal` entry may name the product whose support it removes, since saying what is gone is its whole point.
 - **People judge, not a word list.**
@@ -76,7 +76,7 @@ The release crewmate pins each published manifest after publication, with `node 
 
 ### A fresh history
 
-The Infinitary rename (step 7 of FI3-1780's plan) starts a new repository from one parentless commit of the old one's tree, so the commits every published manifest names, and the tags the versions number from, stay with the archived history, `infinitary-labs/firstmate-3000-archive`.
+The Miko Crew rename (step 7 of FI3-1780's plan) starts a new repository from one parentless commit of the old one's tree, so the commits every published manifest names, and the tags the versions number from, stay with the archived history, `infinitary-labs/firstmate-3000-archive`.
 `archive.json` is the record that carries them across.
 
 - **What it pins.**
@@ -216,7 +216,7 @@ A run from source on the person's own data records nothing, since its package.js
   A note that says nothing is new, or that the notes could not be read, names no way back and no account, because What's new opens the newest note that listed changes ("Reading a note again").
   Catalog text is escaped into these templates; the catalog never supplies markup, and the body carries no script or stylesheet of its own.
 - **Its pictures.**
-  Both pictures of a highlight's pair ride the note, each `<img>` marked `data-inf-theme`; the frame stylesheet shows the one matching the frame's theme, so a theme switch swaps them live.
+  Both pictures of a highlight's pair ride the note, each `<img>` marked `data-miko-theme`; the frame stylesheet shows the one matching the frame's theme, so a theme switch swaps them live.
   Each sits on a mat, a `--line-1` hairline panel on `--bg-1` with 12 px of padding, by inline style like the rest of the note.
   At delivery the host copies each pair through the card-picture check into `crewmates/release-notes/cards` (`RELEASE_NOTES_PICTURE_OWNER`, a reserved owner that is no task), so the note keeps its pictures after the next upgrade replaces this build's files and they open in the picture viewer; a pair that is not both in the catalog and on disk leaves its highlight as text.
 - **Where it goes.**
@@ -263,7 +263,7 @@ It is never a card, toast or setting of its own, and it offers no reward.
 - **The star read** (`StarRead`, `src/core/forge/starRead.ts`).
   Each time the github.com sign-in's health turns ok, as it does at each start, the app asks GitHub `GET /user/starred/infinitary-labs/infinitary-apps` through that sign-in, at most once a day and only while the ask could still show.
   204 is starred and 404 is not; any other answer or a failure keeps the last one.
-  The answer waits on the record for the next note, which is built offline; nothing reaches Infinitary's makers.
+  The answer waits on the record for the next note, which is built offline; nothing reaches Miko Crew's makers.
 - **The record.**
   `starAsk` on the version tracking record keeps each show, the visit and the last answer (`src/shared/releaseTracking.ts`).
   A show is stamped in the same transaction as its note's delivery, so a failed write counts none.
@@ -274,17 +274,17 @@ It is never a card, toast or setting of its own, and it offers no reward.
 The captain's FI3-932 plan, direction B: a note the app showed can be read again after it is closed, from four ways in that take one door.
 
 - **The door.**
-  `inf:release-notes:show` (`src/core/dispatcher.ts`) finds a note in the version tracking record's deliveries and brings its card forward as it was shown, writing nothing.
+  `miko:release-notes:show` (`src/core/dispatcher.ts`) finds a note in the version tracking record's deliveries and brings its card forward as it was shown, writing nothing.
   With no version it takes the newest note that listed changes, past a newer one that said nothing was new, or else the newest (`releaseNoteToShow`, `src/shared/releaseTracking.ts`); with a version, that version's note.
   An open note comes to the front of the stack (`open_card_shown`, which the shell answers with `focusCard`); a closed one comes back read-only as a past card (`past_card_shown`, `docs/card-evidence.md` "The past card"), with its highlights, pictures and full list.
   Before any note was shown it refuses with "No release notes yet."
 - **The list.**
-  `inf:release-notes:list` reads the notes the app showed, newest first, each with its version, its name with its channel, whether it listed changes and when it was shown, beside the version running now (`releaseNotesView`, `src/core/releaseNotes/shown.ts`).
+  `miko:release-notes:list` reads the notes the app showed, newest first, each with its version, its name with its channel, whether it listed changes and when it was shown, beside the version running now (`releaseNotesView`, `src/core/releaseNotes/shown.ts`).
   A delivery recorded with no card is not on it.
-  A new note pushes the list whole (`inf:release-notes`), so the window and the Help menu know at once that there is one to open.
+  A new note pushes the list whole (`miko:release-notes`), so the window and the Help menu know at once that there is one to open.
   Both channels are the home's own: a Mac that controls another runs a version of its own, so it asks neither.
 - **The Help menu.**
-  The app menu gains a Help menu whose one item, What’s New in Infinitary, tells the page the window command `whats-new.show`; it is greyed out until a note was shown (`src/main/appMenu.ts`, `docs/keyboard.md` "The app menu").
+  The app menu gains a Help menu whose one item, What’s New in Miko Crew, tells the page the window command `whats-new.show`; it is greyed out until a note was shown (`src/main/appMenu.ts`, `docs/keyboard.md` "The app menu").
 - **Command search.**
   Show what's new (`whats-new.show`) has no default key and is chosen by name; release, notes, changes and version find it too (`searchWords`), and before any note its row says "No release notes yet" and runs nothing (`docs/keyboard.md`).
 - **Settings → General → Version.**

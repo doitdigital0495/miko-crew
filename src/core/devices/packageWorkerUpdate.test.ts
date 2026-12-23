@@ -417,7 +417,7 @@ describe("a computer brought to this Mac's version while its work is saved", () 
     await old.stop();
     const updated = at.start({ appVersion: HOME_APP, system: mac });
     await expect.poll(() => updated.state().contact).toBe("in-reach");
-    lookup.resolve({ url: "https://example.com/Infinitary.zip", sha256: "0".repeat(64) });
+    lookup.resolve({ url: "https://example.com/MikoCrew.zip", sha256: "0".repeat(64) });
 
     expect(await updating).toMatchObject({ id: at.deviceId, inReach: true });
     const device = at.view() ?? { name: "Mac mini" };

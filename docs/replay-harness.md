@@ -244,7 +244,7 @@ It runs as a step of the `mac` lane in `.github/workflows/verify.yml` - inside e
 - `src/renderer/src/cards/`
 - the harness, its fixtures, or the workflow
 
-On a computer in CI mode (`infinitary.checks = ci`, `docs/testing.md` "Where the heavy checks run") `pnpm replay:gate` refuses outside CI.
+On a computer in CI mode (`mikocrew.checks = ci`, `docs/testing.md` "Where the heavy checks run") `pnpm replay:gate` refuses outside CI.
 Its route there is `replay.yml` on request, which runs the gate alone on Linux (`LINUX_RUNNER`, hosted when unset) and keeps `replay-report.json` as the `replay-report` artifact: `POST /repos/{owner}/{repo}/actions/workflows/replay.yml/dispatches` with `{"ref":"<branch>"}`.
 
 **The baseline changes only in a PR that explains it.**
@@ -305,9 +305,9 @@ A labelled choice the recording never answered is unknown and out of the denomin
 
 ### Unpicked questions
 
-Authors leave a decision's radio, checkbox and select questions unpicked and mark the recommended option `data-inf-recommended`.
+Authors leave a decision's radio, checkbox and select questions unpicked and mark the recommended option `data-miko-recommended`.
 The card lint refuses a required question that arrives answered.
-`recordedQuestions` turns each `checked` or `selected` proposal the lint names into the `data-inf-recommended` mark, and opens a select on an empty Choose option.
+`recordedQuestions` turns each `checked` or `selected` proposal the lint names into the `data-miko-recommended` mark, and opens a select on an empty Choose option.
 A card the lint passes, a note and a preview replay as recorded.
 
 An effect-free closing choice on a first mate card is the captain's own words, not an operational wake.

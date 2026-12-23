@@ -250,7 +250,7 @@ describe("a task branch left on a computer that runs work with no folder", () =>
 describe("the resource sample's task folders on a computer that runs work", () => {
   // Goal (gap 13, INF-9989): the sample reads each task's real folder.
   it("names a task's working copy under worktrees while it has one, and no work folder without", () => {
-    const dataDir = scratchDir("infinitary-sampled-");
+    const dataDir = scratchDir("miko-crew-sampled-");
     const worktrees = join(dataDir, "worktrees");
     const tasks = new PlacedTasks(dataDir, worktrees);
     mkdirSync(join(worktrees, "t-copy"), { recursive: true });

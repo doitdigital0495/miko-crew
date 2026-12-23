@@ -57,7 +57,7 @@ afterEach(async () => {
 async function joined() {
   const port = await claimedPort();
   const pairing = new DevicePairing({
-    dir: `${scratchDir("infinitary-connect-home-")}/devices`,
+    dir: `${scratchDir("miko-crew-connect-home-")}/devices`,
     onProblem: () => {},
     interfaces: () => ({}),
     port,
@@ -83,7 +83,7 @@ async function joined() {
     { kind: "work", name: "Mac mini", user: { name: "sam", uid: 501 } },
     { target: { socket: joining } },
   );
-  const dataDir = scratchDir("infinitary-connect-work-");
+  const dataDir = scratchDir("miko-crew-connect-work-");
   new JoinedHome(dataDir).join(grant, 0);
   return {
     pairing,
@@ -253,7 +253,7 @@ describe("the controller of the home's SSH connection", () => {
 
   it("ends at the next beat once its folder moved into a newer app's, so the home connects to where the work is", async () => {
     const { port, grant, expected } = await joined();
-    const dataDir = join(scratchDir("infinitary-connect-moving-"), "work");
+    const dataDir = join(scratchDir("miko-crew-connect-moving-"), "work");
     new JoinedHome(dataDir).join(grant, 0);
     const moving = controller({ dataDir, expected });
     await forwardAt(await moving.socket(), port);
@@ -279,7 +279,7 @@ describe("the controller of the home's SSH connection", () => {
     }
     expect(existsSync(`${dataDir}/route.json`)).toBe(false);
 
-    const empty = controller({ dataDir: scratchDir("infinitary-connect-none-"), expected });
+    const empty = controller({ dataDir: scratchDir("miko-crew-connect-none-"), expected });
     expect(await empty.ended).toEqual({ refused: "not-joined" });
   });
 

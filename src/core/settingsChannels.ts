@@ -57,19 +57,19 @@ export function plainSettingsChannels(
   // off whatever the saved switch says (docs/managed-policy.md).
   const personalOff = () => services.policy?.current().effective.disablePersonalResources === true;
   return {
-    "inf:settings:runbooks:get": () => services.runbooks.list(),
-    "inf:settings:runbooks:copy": (id: string, copyId: string, name: string) =>
+    "miko:settings:runbooks:get": () => services.runbooks.list(),
+    "miko:settings:runbooks:copy": (id: string, copyId: string, name: string) =>
       services.runbooks.copy(id, copyId, name),
-    "inf:settings:runbooks:set": (id: string, enabled: boolean) =>
+    "miko:settings:runbooks:set": (id: string, enabled: boolean) =>
       services.runbooks.set(id, enabled),
     // The same removal as the first mate's, by the installer's queue (docs/runbooks.md, "Adding and removing").
-    "inf:settings:runbooks:remove": async (id: string) => {
+    "miko:settings:runbooks:remove": async (id: string) => {
       await services.removeRunbook(id);
       return services.runbooks.list();
     },
-    "inf:settings:personal-resources:get": () =>
+    "miko:settings:personal-resources:get": () =>
       !personalOff() && services.settings.getPersonalResourcesEnabled(),
-    "inf:settings:personal-resources:set": (enabled: boolean) => {
+    "miko:settings:personal-resources:set": (enabled: boolean) => {
       if (enabled && personalOff())
         throw new PolicyLocked(
           "disablePersonalResources",
@@ -80,16 +80,16 @@ export function plainSettingsChannels(
       if (enabled) void services.placed?.bringPersonal?.();
       return !personalOff() && services.settings.getPersonalResourcesEnabled();
     },
-    "inf:settings:cost-limit:get": () => services.costLimit.view(),
-    "inf:settings:cost-limit:set": (limit: Parameters<CoreServices["costLimit"]["set"]>[0]) =>
+    "miko:settings:cost-limit:get": () => services.costLimit.view(),
+    "miko:settings:cost-limit:set": (limit: Parameters<CoreServices["costLimit"]["set"]>[0]) =>
       services.costLimit.set(limit),
-    "inf:settings:usage-connection:get": () => services.usage.connection.view(),
-    "inf:settings:usage-connection:save": (
+    "miko:settings:usage-connection:get": () => services.usage.connection.view(),
+    "miko:settings:usage-connection:save": (
       input: Parameters<CoreServices["usage"]["connection"]["save"]>[0],
     ) => services.usage.connection.save(input),
-    "inf:settings:usage-connection:remove": () => services.usage.connection.remove(),
-    "inf:settings:crew-actions:get": () => crewActionsView(services),
-    "inf:settings:crew-actions:set": (pick: ApprovalMode) => {
+    "miko:settings:usage-connection:remove": () => services.usage.connection.remove(),
+    "miko:settings:crew-actions:get": () => crewActionsView(services),
+    "miko:settings:crew-actions:set": (pick: ApprovalMode) => {
       // A pick the home's policy forbids is refused with the organization's
       // reason; one it later forbids is kept and the crew runs the nearest
       // allowed mode (`crewApprovalMode`).
@@ -98,32 +98,32 @@ export function plainSettingsChannels(
       services.settings.setCrewApprovalMode(pick);
       return crewActionsView(services);
     },
-    "inf:settings:hooks:get": () => services.hooks.view(),
-    "inf:settings:hooks:change": (change: HooksChange) => services.hooks.change(change),
-    "inf:settings:hooks:file": (id: string, sha256: string) => services.hooks.file(id, sha256),
-    "inf:settings:summary-point:get": () => summaryPointView(services),
-    "inf:settings:summary-point:set": (point: SummaryPoint) => {
+    "miko:settings:hooks:get": () => services.hooks.view(),
+    "miko:settings:hooks:change": (change: HooksChange) => services.hooks.change(change),
+    "miko:settings:hooks:file": (id: string, sha256: string) => services.hooks.file(id, sha256),
+    "miko:settings:summary-point:get": () => summaryPointView(services),
+    "miko:settings:summary-point:set": (point: SummaryPoint) => {
       services.settings.setSummaryPoint(point);
       return summaryPointView(services);
     },
-    "inf:settings:web-search:get": () => webSearchSettingsView(services),
-    "inf:settings:web-search:set": (row: WebSearchRow, allowed: boolean) => {
+    "miko:settings:web-search:get": () => webSearchSettingsView(services),
+    "miko:settings:web-search:set": (row: WebSearchRow, allowed: boolean) => {
       services.settings.setWebSearchRow(row, allowed);
       return webSearchSettingsView(services);
     },
-    "inf:settings:image-generation:get": () => services.images.view(),
-    "inf:settings:image-generation:set": (row: ImageGenerationRow, allowed: boolean) => {
+    "miko:settings:image-generation:get": () => services.images.view(),
+    "miko:settings:image-generation:set": (row: ImageGenerationRow, allowed: boolean) => {
       services.settings.setImageGenerationRow(row, allowed);
       return services.images.view();
     },
-    "inf:settings:web-search:add": async (
+    "miko:settings:web-search:add": async (
       service: SearchService,
       key: string,
     ): Promise<WebSearchAdded> => {
       const added = await services.webSearchKeys.add(service, key);
       return added.added ? { added: true, view: webSearchSettingsView(services) } : added;
     },
-    "inf:settings:web-search:remove": async (service: SearchService) => {
+    "miko:settings:web-search:remove": async (service: SearchService) => {
       await services.webSearchKeys.remove(service);
       return webSearchSettingsView(services);
     },

@@ -33,14 +33,14 @@ test("a line still leaving holds the one send in the Crewmate tab and the browse
   const home = subscribed(await seededHome());
   const bridge = fakeBridge(home);
   const png = await screenshotPng();
-  bridge.answer("inf:files:choose", () => [
+  bridge.answer("miko:files:choose", () => [
     { kind: "image", name: "settings-dark.png", mimeType: "image/png", data: png },
     { kind: "text", name: "notes.md", data: new TextEncoder().encode(NOTES) },
   ]);
   // The task's browser shows a page someone else drives, so its crewmate's box docks beside it.
-  const detailOf = home["inf:tasks:detail"];
+  const detailOf = home["miko:tasks:detail"];
   if (typeof detailOf !== "function") throw new Error("The seeded home reads no task detail");
-  bridge.answer("inf:tasks:detail", async (id) => ({
+  bridge.answer("miko:tasks:detail", async (id) => ({
     ...(await detailOf(id)),
     browser: {
       state: "open",
@@ -51,7 +51,7 @@ test("a line still leaving holds the one send in the Crewmate tab and the browse
   }));
   let release: (answer: { ok: false; text: string }) => void = () => {};
   bridge.answer(
-    "inf:task:steer",
+    "miko:task:steer",
     () =>
       new Promise((resolve) => {
         release = resolve;
@@ -70,7 +70,7 @@ test("a line still leaving holds the one send in the Crewmate tab and the browse
     box?.querySelectorAll("[data-card-reply-picture]").length ?? 0;
   const fileChips = (box: HTMLElement | null) =>
     box?.querySelectorAll("[data-crew-files] > :not([data-card-reply-picture])").length ?? 0;
-  const steers = () => bridge.requests("inf:task:steer");
+  const steers = () => bridge.requests("miko:task:steer");
 
   await userEvent.click(page.getByRole("button", { name: m.cardCrewmateAddFiles() }));
   await expect.poll(() => fileChips(tab())).toBe(1);

@@ -1,5 +1,5 @@
-import type { PanelTaskRow } from "@infinitary/contracts";
-import { DROP_TASK_LABEL, dropConfirmLead } from "@infinitary/ui";
+import type { PanelTaskRow } from "@mikocrew/contracts";
+import { DROP_TASK_LABEL, dropConfirmLead } from "@mikocrew/ui";
 import { taskMovesOf } from "@shared/taskMoves";
 import { describe, expect, it } from "vitest";
 import {

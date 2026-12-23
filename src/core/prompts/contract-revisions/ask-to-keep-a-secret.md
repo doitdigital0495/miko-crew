@@ -1,8 +1,8 @@
 # The first mate asks the captain to keep a secret
 
-INF-4239, the captain's direction A on its plan: an agent asks for a secret by name, place and reason, and Infinitary draws its own masked field, so a value never reaches the agent, a card's page, its thread or the task record.
+INF-4239, the captain's direction A on its plan: an agent asks for a secret by name, place and reason, and Miko Crew draws its own masked field, so a value never reaches the agent, a card's page, its thread or the task record.
 The first mate gains the tool `ask_secret`: it names each secret, an optional place, or the reference of a kept secret to replace, with a reason, and never a value.
-It answers at once: waiting while Infinitary's own card asks, kept with each reference when every secret it names is already kept there, or unavailable with words.
+It answers at once: waiting while Miko Crew's own card asks, kept with each reference when every secret it names is already kept there, or unavailable with words.
 When the ask ends, the first mate hears once, through the wake `secrets-ask-ended`, the references, names, places and versions kept, that the captain did not keep them, or that the ask was withdrawn.
 `cancel` withdraws a waiting ask by its id.
 

@@ -95,7 +95,7 @@ async function places(page: Page, ids: readonly string[]): Promise<Record<string
 }
 
 test("Open Knowledge by name, then the keys walk the graph, orbit and zoom it, open a claim's evidence, and search the lists", async () => {
-  const userDataDir = scratchDir("infinitary-knowledge-browser-");
+  const userDataDir = scratchDir("miko-crew-knowledge-browser-");
   const k = await seedKnowledge(userDataDir);
   const rowsBefore = knowledgeRows(userDataDir);
   const { app, page } = await launchApp({
@@ -341,7 +341,7 @@ test("Open Knowledge by name, then the keys walk the graph, orbit and zoom it, o
 });
 
 test("the graph orbits like a game camera with either button, a drag never selects, and the wheel zooms only while the graph has focus", async () => {
-  const userDataDir = scratchDir("infinitary-knowledge-camera-");
+  const userDataDir = scratchDir("miko-crew-knowledge-camera-");
   const k = await seedKnowledge(userDataDir);
   const { app, page } = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -431,7 +431,7 @@ test("the graph orbits like a game camera with either button, a drag never selec
 });
 
 test("the panel’s Graph link opens the graph, the browser keeps its place while it pages, a narrow card shows detail with Back, and Hide starts it fresh", async () => {
-  const userDataDir = scratchDir("infinitary-knowledge-place-");
+  const userDataDir = scratchDir("miko-crew-knowledge-place-");
   const k = await seedKnowledge(userDataDir);
   const { app, page } = await launchApp({ userDataDir, withMockProvider: true });
   try {

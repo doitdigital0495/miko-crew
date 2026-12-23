@@ -49,11 +49,11 @@ test("a still click opens the row without dimming any crew, moving onto a pill l
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => messageBox()?.disabled).toBe(false);
-  const board = home["inf:tasks:board"];
+  const board = home["miko:tasks:board"];
   if (!board || typeof board === "function") throw new Error("The seeded home read no board");
   // The crew's work, and a task for each step that waits on the captain.
   expect(board.tasks).toHaveLength(WORK.length + WAITS_ON.length);
-  bridge.push("inf:tasks", board);
+  bridge.push("miko:tasks", board);
   for (const work of WORK) await expect.poll(() => crewLight(work.id)).toBeGreaterThan(0.6);
   const entered: string[] = [];
   const noteEntered = (event: PointerEvent) => {

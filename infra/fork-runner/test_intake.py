@@ -26,11 +26,11 @@ class TrustedIntakeTest(unittest.TestCase):
         self.git("add", "README.md")
         self.git("commit", "-qm", "Initial test repository")
         self.base = self.git("rev-parse", "HEAD")
-        self.git("checkout", "-qb", "inf/example")
+        self.git("checkout", "-qb", "miko/example")
         (self.repo / "README.md").write_text("Fork CI branch\n")
         self.git("commit", "-qam", "Change test repository")
         self.head = self.git("rev-parse", "HEAD")
-        self.request = {"repository": intake.FORK, "ref": "refs/heads/inf/example", "commit": self.head,
+        self.request = {"repository": intake.FORK, "ref": "refs/heads/miko/example", "commit": self.head,
                         "base": self.base, "checks": ["linux-branch"]}
         self.approval = self.root / "approval.json"
         self.approval.write_text(json.dumps(self.request))

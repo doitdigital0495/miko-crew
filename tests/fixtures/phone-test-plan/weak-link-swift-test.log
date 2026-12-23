@@ -28,8 +28,8 @@ Test Suite 'PhoneWeakLinkTests.xctest' passed at 2026-11-15 01:02:59.070.
 Test Suite 'Selected tests' passed at 2026-11-15 01:02:59.070.
 	 Executed 10 tests, with 0 failures (0 unexpected) in 387.369 (387.371) seconds
 Test Suite 'Selected tests' started at 2026-11-15 01:02:59.177.
-Test Suite 'InfinitaryKitTests.xctest' started at 2026-11-15 01:02:59.178.
-Test Suite 'InfinitaryKitTests.xctest' passed at 2026-11-15 01:02:59.178.
+Test Suite 'MikoCrewKitTests.xctest' started at 2026-11-15 01:02:59.178.
+Test Suite 'MikoCrewKitTests.xctest' passed at 2026-11-15 01:02:59.178.
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
 Test Suite 'Selected tests' passed at 2026-11-15 01:02:59.178.
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

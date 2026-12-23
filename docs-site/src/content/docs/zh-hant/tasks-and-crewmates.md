@@ -69,7 +69,7 @@ description: 任務是什麼、它如何從待辦清單走到完成、在哪裡�
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **待辦清單**：它在等你按 **開始**。
   船員在處理另一個任務時建立的任務，當你把指標停在它或它在任務看板上的卡片上時，會告訴你大副是否已經看過；看過之後，會說明它為什麼在等你。
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **排入佇列**：它能開始時就會自己開始。
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **啟動中**：Infinitary 正在幫它準備船員。
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **啟動中**：Miko Crew 正在幫它準備船員。
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **工作中**：現在有一位船員正在處理它。
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **工作中，背景工作進行中**：它的船員開始的某件事，例如一次長時間的建置或測試，仍在執行。
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **工作中，正在等待檢查**：它的船員正在等它的變更上的檢查完成。
@@ -288,9 +288,9 @@ description: 任務是什麼、它如何從待辦清單走到完成、在哪裡�
 - 只有這些任務都已合併各自的變更，或在沒有可合併內容的情況下完成，它才會開始。
 - 如果其中一個被放棄，這個步驟什麼也不做，大副會告訴你。
 - 如果你要求在工作進入某個版本後再做這個步驟，它會等到你專案的某個標籤包含這份工作；請見[自動化](/zh-hant/automation/#when-it-runs)。
-  Infinitary 每 5 分鐘自己讀取一次你專案的標籤，所以標籤包含這份工作後不久步驟就會開始；從不替版本打標籤的專案沒有可等待的東西。
+  Miko Crew 每 5 分鐘自己讀取一次你專案的標籤，所以標籤包含這份工作後不久步驟就會開始；從不替版本打標籤的專案沒有可等待的東西。
 
-Infinitary 不會在合併的變更裡加入關閉議題的字句，所以議題會透過這個步驟自己的任務來關閉。
+Miko Crew 不會在合併的變更裡加入關閉議題的字句，所以議題會透過這個步驟自己的任務來關閉。
 
 ## 結束任務 {#closing-a-task}
 

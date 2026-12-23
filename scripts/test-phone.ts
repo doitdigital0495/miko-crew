@@ -257,9 +257,9 @@ const phoneBundle = PHONE_APP;
 // The UI test runner Xcode installs beside the app, which a part's `xcodebuild` reinstalls.
 const runnerBundle = `${phoneBundle}.uitests.xctrunner`;
 // The processes behind a failed part's photo and card steps: the app, its card pages and Photos.
-const SIMULATOR_LOG = 'process == "Infinitary" OR process BEGINSWITH "com.apple.WebKit" OR process CONTAINS[c] "photo"'
+const SIMULATOR_LOG = 'process == "MikoCrew" OR process BEGINSWITH "com.apple.WebKit" OR process CONTAINS[c] "photo"'
   + ' OR process == "assetsd" OR process == "mediaanalysisd"'
-  + ' OR (process == "runningboardd" AND (eventMessage CONTAINS "WebKit" OR eventMessage CONTAINS "Infinitary"))';
+  + ' OR (process == "runningboardd" AND (eventMessage CONTAINS "WebKit" OR eventMessage CONTAINS "MikoCrew"))';
 // INF-819: the simulator's own system, keyboard and accessibility processes, which answer XCUITest's
 // "Check for interrupting elements"; on a few iPhone talk parts they stopped answering after a keyboard switch.
 // INF-1645: iOS 27.0's backboardd repeats one IOSurface line about 1.2 thousand times a second (346 MB in
@@ -646,7 +646,7 @@ const everyPartOn = async (starting: Map<string, Promise<Lane>>, xcode: string) 
   const plans = readdirSync(products).filter((name) => name.endsWith(".xctestrun"));
   const [plan] = plans;
   if (!plan || plans.length !== 1) throw new Error(`The build made ${plans.length} test plans, not one`);
-  await checkPhoneBundleLoads(join(products, "Debug-iphonesimulator", "Infinitary.app"));
+  await checkPhoneBundleLoads(join(products, "Debug-iphonesimulator", "MikoCrew.app"));
   // A run of several devices keeps a folder per device, as piece 1 did; each part writes its own folder in it, and a
   // later pass of it a folder beside it named for its round (INF-2582).
   const folder = ({ device, part, round }: PhoneJob) => {
@@ -921,7 +921,7 @@ const macPart = async () => {
   const { startPhoneHome } = await runner.import<typeof import("../tests/helpers/phoneHome")>(join(REPO_ROOT, "tests/helpers/phoneHome.ts"));
   fixture = await startPhoneHome(root);
   const part = values.part![0]!;
-  const output = await run("swift", ["test", "--package-path", "ios/Infinitary/InfinitaryKit", "--scratch-path", values["swift-build"]!,
+  const output = await run("swift", ["test", "--package-path", "ios/MikoCrew/MikoCrewKit", "--scratch-path", values["swift-build"]!,
     "--cache-path", packageCache, ...macTestFilter(part, values.test)], false, (line) => {
     if (/^Test Case .* (started|passed|failed|skipped)|error: /.test(line)) console.log(line);
   }, undefined, { PHONE_TEST_HOME: fixture.url }, phonePartBudget(part, recordedTimes) + PHONE_COMMAND_BUDGET_MS);
@@ -943,7 +943,7 @@ try {
     // generated files' checks are `pnpm check`'s, which every pull request runs on Linux.
     const testing = Date.now();
     failures = await runEveryCheck([
-      () => run("swift", ["test", "--package-path", "ios/Infinitary/InfinitaryKit", "--scratch-path", join(root, "swift-build"),
+      () => run("swift", ["test", "--package-path", "ios/MikoCrew/MikoCrewKit", "--scratch-path", join(root, "swift-build"),
         "--cache-path", packageCache]),
     ], () => interrupted);
     console.log(`Ran the Swift package tests in ${((Date.now() - testing) / 60_000).toFixed(1)} minutes`);

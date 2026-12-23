@@ -99,7 +99,7 @@ export type PlacementRejection = z.infer<typeof placementRejectionSchema>;
 
 export const AUTOMATIC_COMPUTER = "automatic";
 export const AUTOMATIC_WORD = "Automatic";
-export const PLACEMENT_FACTS_ORDER = "inf:computer:placement";
+export const PLACEMENT_FACTS_ORDER = "miko:computer:placement";
 export const PLACEMENT_FACTS_SINCE = "8.0.0";
 export const PLACEMENT_FACT_MAX_AGE_MS = 10_000;
 /**
@@ -469,7 +469,7 @@ export function placementFloorHold(
 const REJECTION_WORDS: Record<PlacementRejection, string> = {
   "requirements-invalid": "requirements could not be resolved",
   "out-of-reach": "out of reach",
-  "older-firstmate": "has an older Infinitary",
+  "older-firstmate": "has an older Miko Crew",
   "work-disabled": "not taking work",
   "bound-elsewhere": "the task stays on its chosen computer",
   "platform-unknown": "system or architecture unknown",

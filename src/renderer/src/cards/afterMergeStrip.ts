@@ -40,9 +40,9 @@ export function afterMergeStrip(
   const text = (words: string) => escapeHtml(words);
   const requiredLead = merges ? m.cardRequiredActionsLead() : m.cardCaptainStepsLead();
   const lead = (who: "captain" | "crew", words: string) =>
-    `<p data-inf-after-merge-lead="${who}">${text(words)}</p>`;
+    `<p data-miko-after-merge-lead="${who}">${text(words)}</p>`;
   const yours = actions.length
-    ? `<section aria-label="${text(requiredLead)}" data-inf-required-actions="">${lead("captain", requiredLead)}<ul>${actions
+    ? `<section aria-label="${text(requiredLead)}" data-miko-required-actions="">${lead("captain", requiredLead)}<ul>${actions
         .map(
           (action) =>
             `<li><span>${text(`${action.title} · ${action.target}`)}</span><p>${text(action.consequence)}</p>${action.whyOnlyYou ? `<p>${text(m.cardWhyOnlyYou({ reason: action.whyOnlyYou }))}</p>` : ""}</li>`,
@@ -50,23 +50,23 @@ export function afterMergeStrip(
         .join("")}</ul></section>`
     : "";
   const crews = steps.length
-    ? `<section aria-label="${text(m.cardAfterMergeLead())}" data-inf-after-merge-steps="">${lead("crew", m.cardAfterMergeLead())}<ul>${steps
+    ? `<section aria-label="${text(m.cardAfterMergeLead())}" data-miko-after-merge-steps="">${lead("crew", m.cardAfterMergeLead())}<ul>${steps
         .map((step) => {
           const doer = step.doer ?? "crewmate";
-          const key = step.key ? `<span class="inf-mono">${text(step.key)}</span> ` : "";
+          const key = step.key ? `<span class="miko-mono">${text(step.key)}</span> ` : "";
           const goal = step.goal ? `<p>${text(step.goal)}</p>` : "";
           const waits = step.waitsFor?.length
             ? `<p>${text(afterMergeWaitWords(step.waitsFor))}</p>`
             : "";
           // What the captain's own merge click allows this step (INF-4574).
           const uses = step.uses
-            ? `<p data-inf-after-merge-uses="">${text(m.cardAfterMergeUses({ uses: step.uses }))}</p>`
+            ? `<p data-miko-after-merge-uses="">${text(m.cardAfterMergeUses({ uses: step.uses }))}</p>`
             : "";
-          return `<li><span>${key}${text(step.title)}</span>${goal}${waits}${uses}<p data-inf-after-merge-doer="${doer}">${text(AFTER_MERGE_DOER_WORDS[doer])}</p></li>`;
+          return `<li><span>${key}${text(step.title)}</span>${goal}${waits}${uses}<p data-miko-after-merge-doer="${doer}">${text(AFTER_MERGE_DOER_WORDS[doer])}</p></li>`;
         })
         .join("")}</ul></section>`
     : "";
-  return `<div class="inf-panel" data-inf-after-merge="${place}">${yours}${crews}</div>`;
+  return `<div class="miko-panel" data-miko-after-merge="${place}">${yours}${crews}</div>`;
 }
 
 /**
@@ -113,5 +113,5 @@ export function stepsWaitForMerge(
  * planPartsStrip.ts). The phone's `PhoneCardPane` reads the same mark.
  */
 export function planStepsInBody(body: string): boolean {
-  return /<section\b[^>]*\sdata-inf-plan-steps[\s=>]/.test(body);
+  return /<section\b[^>]*\sdata-miko-plan-steps[\s=>]/.test(body);
 }

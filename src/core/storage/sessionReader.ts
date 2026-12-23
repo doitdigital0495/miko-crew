@@ -42,7 +42,7 @@ import { linesHolding, linesOf } from "./lineScan.ts";
  *   `commandMode` (`task-notification`) on that message, because nobody
  *   served it: the turn carried on by itself;
  * - an `assistant` line's `tool_use` blocks are `toolCall`s, their names
- *   without the app tool server's `mcp__infinitary__` prefix (or the older
+ *   without the app tool server's `mcp__mikocrew__` prefix (or the older
  *   `mcp__firstmate__`), and the client's
  *   several lines of one message are one message;
  * - a `tool_result` block inside a `user` line is a `toolResult` message;
@@ -85,8 +85,8 @@ export const CLAUDE_SEAT_TOOL_SERVER = "infinitary";
 export const CLAUDE_SEAT_TOOL_PREFIX = `mcp__${CLAUDE_SEAT_TOOL_SERVER}__`;
 
 /**
- * Every prefix a Claude transcript names the app's tools by: Infinitary's,
- * and `mcp__firstmate__`, the server's name before the Infinitary rename,
+ * Every prefix a Claude transcript names the app's tools by: Miko Crew's,
+ * and `mcp__firstmate__`, the server's name before the Miko Crew rename,
  * which a conversation recorded or resumed from then still carries.
  */
 const CLAUDE_SEAT_TOOL_PREFIXES = [CLAUDE_SEAT_TOOL_PREFIX, "mcp__firstmate__"] as const;

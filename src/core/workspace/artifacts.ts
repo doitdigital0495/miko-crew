@@ -5,7 +5,7 @@ import { join } from "node:path";
 /** The folder downloaded workflow artifacts go in, at the top of a task's working copy. */
 export const ARTIFACTS_FOLDER = ".infinitary-artifacts";
 /**
- * The folder a computer from before the Infinitary rename writes them in
+ * The folder a computer from before the Miko Crew rename writes them in
  * (`INFINITARY_NAMES_SINCE`), so the home names that path to its crewmate.
  */
 export const OLDER_ARTIFACTS_FOLDER = ".firstmate-artifacts";

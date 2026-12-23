@@ -26,17 +26,17 @@ Les flèches haut et bas passent de l’une à l’autre, et Escape ou **Retour*
 
 Vous pouvez aussi demander à votre second de changer un réglage pour vous, par exemple « passe au thème clair » ou « active la musique d’ambiance ».
 
-Quand une carte vous demande de changer un réglage, son bouton indique où se trouve ce réglage, par exemple **Réglages › Intégrations › Commande Infinitary**, quand vous le survolez ou l’atteignez avec Tab.
+Quand une carte vous demande de changer un réglage, son bouton indique où se trouve ce réglage, par exemple **Réglages › Intégrations › Commande Miko Crew**, quand vous le survolez ou l’atteignez avec Tab.
 Un appui ouvre cette section avec le réglage en vue et sa commande prête ; le changer reste votre choix.
 
 Pour trouver un réglage par ses mots, tapez dans **Trouver un réglage**, en haut de la liste des sections, ou appuyez sur ⌘K (Ctrl+K sous Linux et Windows) et tapez-y.
 Des mots comme boîte de réception, thème ou dépenses trouvent le réglage même si son nom ne les contient pas ; choisissez-en un avec les flèches et appuyez sur Entrée pour l'ouvrir comme le fait le bouton d'une carte.
 
-<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="La recherche de commandes après avoir tapé inbox : un groupe Réglages affiche Commande Infinitary, avec sa section, Intégrations, sur la ligne du dessous. Au-dessus figure une commande de la fenêtre dont les mots contiennent inbox." width="600" height="300" />
-<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="La recherche de commandes après avoir tapé inbox : un groupe Réglages affiche Commande Infinitary, avec sa section, Intégrations, sur la ligne du dessous. Au-dessus figure une commande de la fenêtre dont les mots contiennent inbox." width="600" height="300" />
+<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="La recherche de commandes après avoir tapé inbox : un groupe Réglages affiche Commande Miko Crew, avec sa section, Intégrations, sur la ligne du dessous. Au-dessus figure une commande de la fenêtre dont les mots contiennent inbox." width="600" height="300" />
+<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="La recherche de commandes après avoir tapé inbox : un groupe Réglages affiche Commande Miko Crew, avec sa section, Intégrations, sur la ligne du dessous. Au-dessus figure une commande de la fenêtre dont les mots contiennent inbox." width="600" height="300" />
 
-<img class="picture-dark" src="/pictures/settings-dark.webp" alt="Les Réglages ouverts sur Général : les sections sur la gauche, de Général à Appareils avec Observer en dessous, et les lignes Ouvrir à la connexion, Afficher dans le Dock, notification, Dictée, Vos panneaux, Garder les fichiers de travail d’une tâche close, Effacer les données des tâches et Réinitialiser Infinitary. Le champ Trouver un réglage se trouve au-dessus des sections, et la ligne des actions de l'équipage sous la ligne de notification." width="1280" height="866" />
-<img class="picture-light" src="/pictures/settings-light.webp" alt="Les Réglages ouverts sur Général : les sections sur la gauche, de Général à Appareils avec Observer en dessous, et les lignes Ouvrir à la connexion, Afficher dans le Dock, notification, Dictée, Vos panneaux, Garder les fichiers de travail d’une tâche close, Effacer les données des tâches et Réinitialiser Infinitary. Le champ Trouver un réglage se trouve au-dessus des sections, et la ligne des actions de l'équipage sous la ligne de notification." width="1280" height="866" />
+<img class="picture-dark" src="/pictures/settings-dark.webp" alt="Les Réglages ouverts sur Général : les sections sur la gauche, de Général à Appareils avec Observer en dessous, et les lignes Ouvrir à la connexion, Afficher dans le Dock, notification, Dictée, Vos panneaux, Garder les fichiers de travail d’une tâche close, Effacer les données des tâches et Réinitialiser Miko Crew. Le champ Trouver un réglage se trouve au-dessus des sections, et la ligne des actions de l'équipage sous la ligne de notification." width="1280" height="866" />
+<img class="picture-light" src="/pictures/settings-light.webp" alt="Les Réglages ouverts sur Général : les sections sur la gauche, de Général à Appareils avec Observer en dessous, et les lignes Ouvrir à la connexion, Afficher dans le Dock, notification, Dictée, Vos panneaux, Garder les fichiers de travail d’une tâche close, Effacer les données des tâches et Réinitialiser Miko Crew. Le champ Trouver un réglage se trouve au-dessus des sections, et la ligne des actions de l'équipage sous la ligne de notification." width="1280" height="866" />
 
 ## Les sections {#the-sections}
 
@@ -60,7 +60,7 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 
 ## Général {#general}
 
-- **Ouvrir à la connexion** ouvre Infinitary quand vous vous connectez à votre ordinateur.
+- **Ouvrir à la connexion** ouvre Miko Crew quand vous vous connectez à votre ordinateur.
 - **Afficher dans le Dock**, sur un Mac, masque l’icône du Dock quand il est désactivé, tandis que la fenêtre reste.
 - **M’avertir quand mon second a besoin de moi** envoie une notification discrète pour les décisions et les rapports pendant que la fenêtre est à l’arrière-plan.
 - **Hooks** exécute vos propres hooks Claude Code avant et après chaque appel d’un équipier, sur les modèles Claude, Pi et Antigravity sans distinction.
@@ -80,24 +80,24 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
   **Ouvrir le dossier** les montre, et **Retirer** les supprime tous après une question ; une durée plus courte dit de combien de tâches elle supprime les fichiers et demande d’abord.
   Sur un ordinateur qui exécute le travail, ils vont dans un dossier de fichiers de travail gardés sur cet ordinateur, et la ligne montre ce que garde chaque ordinateur.
   Un ordinateur qui exécute une version plus ancienne supprime toujours le dossier temporaire d’une tâche à sa clôture, et laisse ses autres fichiers en place jusqu’à la fin de la durée.
-  Certains fichiers partent selon leur propre règle, quoi que vous choisissiez : les fichiers venus de Google au bout de 30 jours, la copie de travail d’une tâche à sa clôture, et les fichiers qu’Infinitary construit pour lui-même.
-  D’autres sont hors de portée d’Infinitary : les fichiers propres aux programmes d’IA, les brouillons qu’ils laissent dans le dossier temporaire de votre ordinateur, ce que gardent les fournisseurs d’IA, les journaux chez l’hébergeur de votre projet et vos sauvegardes.
+  Certains fichiers partent selon leur propre règle, quoi que vous choisissiez : les fichiers venus de Google au bout de 30 jours, la copie de travail d’une tâche à sa clôture, et les fichiers que Miko Crew construit pour lui-même.
+  D’autres sont hors de portée de Miko Crew : les fichiers propres aux programmes d’IA, les brouillons qu’ils laissent dans le dossier temporaire de votre ordinateur, ce que gardent les fournisseurs d’IA, les journaux chez l’hébergeur de votre projet et vos sauvegardes.
 - **Effacer les données des tâches** supprime chaque tâche, avec sa copie de travail, ses notes, ses cartes et ses fichiers de travail gardés, ainsi que les connaissances enregistrées par votre équipage.
   Vos projets, connexions et réglages restent.
   Appuyez sur **Effacer**, puis sur **Confirmer l’effacement**.
-- **Réinitialiser Infinitary** remet Infinitary sur cet ordinateur dans l’état où il était juste après l’installation.
-  Il supprime tout ce qu’Infinitary garde ici, y compris les tâches, les connexions, les Secrets, les réglages et les appareils jumelés, tandis que les projets dans vos propres dossiers gardent tous leurs fichiers et commits.
-  Appuyez sur **Réinitialiser**, puis sur **Réinitialiser Infinitary**, et confirmez que c’est bien vous, comme votre ordinateur le demande.
-  Voir [Réinitialiser Infinitary](/fr/update-and-remove/#reset-infinitary).
+- **Réinitialiser Miko Crew** remet Miko Crew sur cet ordinateur dans l’état où il était juste après l’installation.
+  Il supprime tout ce que Miko Crew garde ici, y compris les tâches, les connexions, les Secrets, les réglages et les appareils jumelés, tandis que les projets dans vos propres dossiers gardent tous leurs fichiers et commits.
+  Appuyez sur **Réinitialiser**, puis sur **Réinitialiser Miko Crew**, et confirmez que c’est bien vous, comme votre ordinateur le demande.
+  Voir [Réinitialiser Miko Crew](/fr/update-and-remove/#reset-miko-crew).
 - **Partage** contient l’interrupteur **Diagnostics**, une ligne sur ce que nous apprend la recherche de mises à jour quel que soit cet interrupteur, et **Ce qui quitterait cet ordinateur**.
   **Politique de confidentialité** ouvre notre politique de confidentialité, rédigée en anglais, dans votre navigateur ; les Réglages du téléphone → **Général** l’ont aussi.
   Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Version** nomme la version que vous utilisez, et rouvre chaque note de version qui vous a été montrée.
-  En dessous, Infinitary indique si vous êtes à jour, avec un bouton comme **Rechercher les mises à jour**.
-  Voir [Mettre à jour et supprimer Infinitary](/fr/update-and-remove/).
+  En dessous, Miko Crew indique si vous êtes à jour, avec un bouton comme **Rechercher les mises à jour**.
+  Voir [Mettre à jour et supprimer Miko Crew](/fr/update-and-remove/).
 
 Sur un ordinateur que gère votre organisation, Général affiche aussi **Défini par votre organisation** : ce que sa stratégie désactive, et d’où vient chaque réglage.
-Rien n’y peut être modifié dans l’app ; voir [Gérer Infinitary dans votre organisation](/fr/manage-in-your-organization/).
+Rien n’y peut être modifié dans l’app ; voir [Gérer Miko Crew dans votre organisation](/fr/manage-in-your-organization/).
 
 Sur un ordinateur qui pilote votre second depuis ailleurs, Général liste aussi **Connexions aux sites web** : les sites auxquels vous vous êtes connecté dans le [navigateur d’une tâche](/fr/the-crews-browser/#signed-in-sites) sur cet ordinateur.
 Sur l’ordinateur où vit votre second, ils se trouvent sous **Sites connectés** dans **Secrets**.
@@ -121,27 +121,27 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
   40 % est la valeur par défaut, qui garde le texte lisible sur un bureau clair.
 - **Thème** est **Sombre**, **Clair** ou l’un de treize thèmes sous le nom que leur a donné leur auteur, comme **Dracula**, **Catppuccin Mocha** ou **Rosé Pine Dawn**.
   Votre choix recolore aussitôt la fenêtre, ses cartes et ses panneaux, et les touches fléchées passent d’un choix à l’autre.
-  Pour avoir votre propre thème, décrivez-le à votre second, par exemple « un vieux terminal vert » : il l’enregistre sous **Les vôtres** et l’applique aussitôt, et Infinitary garde chaque couleur facile à lire.
+  Pour avoir votre propre thème, décrivez-le à votre second, par exemple « un vieux terminal vert » : il l’enregistre sous **Les vôtres** et l’applique aussitôt, et Miko Crew garde chaque couleur facile à lire.
   **Décrire le vôtre** commence ce message, et **Supprimer** retire le thème à vous que vous portez.
   Vos thèmes sont sur tous vos ordinateurs : **Supprimer** en retire un de tous, et un ordinateur qui le portait revient à **Sombre** ou **Clair**.
 
 ### Polices {#fonts}
 
-Infinitary propose trois polices au choix :
+Miko Crew propose trois polices au choix :
 
 - **Police de l’app** : les mots de la fenêtre, de ses panneaux, de ses boutons et des Réglages.
 - **Police de lecture** : ce que l’équipage écrit sur les cartes.
   Elle reste **Comme la police de l’app** jusqu’à ce que vous en choisissiez une autre.
 - **Police du code** : le code, les touches et les clés de tâche.
 
-Chacune propose la police d’Infinitary, **Police de cet ordinateur**, ou l’une de vos **Polices installées**.
+Chacune propose la police de Miko Crew, **Police de cet ordinateur**, ou l’une de vos **Polices installées**.
 
 ### Langue {#language}
 
-**Langue** règle les mots qu’affiche Infinitary, et la langue dans laquelle votre second et votre équipage vous écrivent.
+**Langue** règle les mots qu’affiche Miko Crew, et la langue dans laquelle votre second et votre équipage vous écrivent.
 L’anglais est la langue par défaut.
 Les autres sont le chinois simplifié, le chinois traditionnel, le japonais, le coréen, l’espagnol, le français, l’allemand, le portugais tel qu’il s’écrit au Brésil, le vietnamien, l’arabe et le russe, chacune nommée dans sa propre langue.
-Certaines parties d’Infinitary s’affichent encore en anglais.
+Certaines parties de Miko Crew s’affichent encore en anglais.
 
 ### Son {#sound}
 
@@ -150,11 +150,11 @@ Elle suit l’équipage, et sonne quand quelque chose vous attend.
 Elle est désactivée jusqu’à ce que vous l’activiez.
 
 - **Style** choisit la musique, parmi dix styles de quatre genres : **Espace**, **Pirates**, **Marine** et **Île**.
-  Il commence sur **Infinitary**.
+  Il commence sur **Miko Crew**.
 - **Votre propre musique** comporte **Décrire la vôtre**, qui commence un message pour votre second.
   Décrivez la musique que vous voulez, et votre second l’écrit comme un style, listé sous **Les vôtres** dans **Style**.
   **Supprimer** s’affiche tant que l’un de vos propres styles est choisi, et le retire de la liste.
-  Vos styles sont aussi sur tous vos ordinateurs : **Supprimer** en retire un de tous, et un ordinateur qui le jouait joue **Infinitary**.
+  Vos styles sont aussi sur tous vos ordinateurs : **Supprimer** en retire un de tous, et un ordinateur qui le jouait joue **Miko Crew**.
 - **Volume** règle le niveau de la musique.
 - **Mettre en pause en votre absence**, sur un Mac ou un PC Windows, met la musique en pause tant que votre écran est éteint ou verrouillé, pour qu’elle ne garde pas votre ordinateur éveillé.
   Elle reprend à votre retour, et ce réglage est activé jusqu’à ce que vous le désactiviez.
@@ -168,7 +168,7 @@ La recherche de commandes propose aussi **Lire ou arrêter la musique d’ambian
 
 Une procédure est une consigne écrite que suivent votre second et votre équipage pour un type de travail.
 
-- **Intégrées** liste celles fournies avec Infinitary.
+- **Intégrées** liste celles fournies avec Miko Crew.
   **Voir** en lit une, et son interrupteur l’active ou la désactive.
 - **Les vôtres** liste les procédures que vous avez ajoutées ou créées avec votre second.
 - **Créer les vôtres** contient **Votre dossier de procédures**, où elles se trouvent, avec **Ouvrir le dossier**.

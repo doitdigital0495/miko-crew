@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
  * naming a missing file passes every check until the first value import.
  */
 const CONTRACTS = join(resolve(__dirname, ".."), "src/shared/personal/contracts.ts");
-const SPECIFIERS = ["@infinitary/contracts", "@firstmate/contracts"];
+const SPECIFIERS = ["@mikocrew/contracts", "@firstmate/contracts"];
 
 async function windowBuildModules(specifier: string): Promise<string[]> {
   const { renderer } = (await import("../electron.vite.config")).default as {
@@ -45,7 +45,7 @@ async function windowBuildModules(specifier: string): Promise<string[]> {
 describe("the contracts module a panel imports", () => {
   it("is the module a test imports under either name", async () => {
     const direct = await import("../src/shared/personal/contracts");
-    expect(await import("@infinitary/contracts")).toBe(direct);
+    expect(await import("@mikocrew/contracts")).toBe(direct);
     expect(await import("@firstmate/contracts")).toBe(direct);
   });
 

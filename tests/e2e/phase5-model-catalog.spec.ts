@@ -114,7 +114,7 @@ function seedAccounts(userDataDir: string): void {
 let launched: LaunchedApp;
 
 test.beforeAll(async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedAccounts(userDataDir);
   launched = await launchSignedInClaude(CLAUDE_PERSONAL, {
     withMockProvider: true,
@@ -122,7 +122,7 @@ test.beforeAll(async () => {
     env: {
       // Dummy credentials never reach the provider's allowance endpoint.
       INFINITARY_CLAUDE_USAGE_URL: "http://127.0.0.1:9/usage",
-      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")),
     },
   });
   await expectClaudeConnected(launched.page, CLAUDE_PERSONAL);

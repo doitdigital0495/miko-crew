@@ -41,7 +41,7 @@ export async function seededHome(input?: unknown): Promise<Answers> {
  * (docs/secrets.md), which a fresh home does not.
  */
 export function offeredSettingsSections(home: Answers) {
-  const secrets = home["inf:secrets:shown"];
+  const secrets = home["miko:secrets:shown"];
   const secretsShown = typeof secrets === "object" && secrets.shown;
   return builtinManifest.contributes.settingsSections.filter(
     (section) => section.id !== "secrets" || secretsShown,
@@ -53,9 +53,9 @@ export function offeredSettingsSections(home: Answers) {
  * closed and the message box is open.
  */
 export function subscribed(home: Answers): Answers {
-  const firstRun = home["inf:app:first-run"];
+  const firstRun = home["miko:app:first-run"];
   if (!firstRun || typeof firstRun === "function") throw new Error("The home answers no first run");
-  return { ...home, "inf:app:first-run": { ...firstRun, gateOpen: false } };
+  return { ...home, "miko:app:first-run": { ...firstRun, gateOpen: false } };
 }
 
 function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
@@ -67,7 +67,7 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
   });
   let mounts = 0;
   const drafts = draftStandIn(
-    ((plain as Answers)["inf:cards:drafts"] as CardDraft[] | undefined) ?? [],
+    ((plain as Answers)["miko:cards:drafts"] as CardDraft[] | undefined) ?? [],
   );
   const askedAnswers = Object.fromEntries(
     Object.entries(asked).map(([channel, byRequest]) => [
@@ -85,19 +85,19 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
   return {
     ...(plain as Answers),
     ...(askedAnswers as Answers),
-    "inf:keyboard:keymap": () => keymap.current(),
-    "inf:keyboard:panels": (panels) => keymap.setPanels(panels),
+    "miko:keyboard:keymap": () => keymap.current(),
+    "miko:keyboard:panels": (panels) => keymap.setPanels(panels),
     // A new profile's key reminders (src/main/keyReminders.ts reads its missing file as this).
-    "inf:keyboard:reminders": DEFAULT_KEY_REMINDERS,
+    "miko:keyboard:reminders": DEFAULT_KEY_REMINDERS,
     // A Mac that never turned the card overlay on (src/main/cardOverlay.ts): the switch off,
     // the default key, and nothing wrong with it.
-    "inf:overlay:settings": { ...DEFAULT_CARD_OVERLAY, problem: null },
+    "miko:overlay:settings": { ...DEFAULT_CARD_OVERLAY, problem: null },
     // No card overlay went with words no window took (src/main/overlayDraft.ts): none kept.
-    "inf:composer:take-kept": null,
-    "inf:devices:this-mac": { role: "home", left: null },
+    "miko:composer:take-kept": null,
+    "miko:devices:this-mac": { role: "home", left: null },
     // A Mac's first launch reads itself for Set up from your first mate's computer
     // (src/core/devices/setUpHere.ts): a Mac on a private network with Remote Login on.
-    "inf:devices:set-up-here": {
+    "miko:devices:set-up-here": {
       offered: true,
       user: "sam",
       privateAddress: "100.86.12.40",
@@ -109,7 +109,7 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
     },
     // Nobody added this computer meanwhile, so the first launch stays as it is; its own first
     // mate would follow along once added, and both other ways join from here.
-    "inf:devices:follow-added": {
+    "miko:devices:follow-added": {
       followed: false,
       follows: true,
       joins: true,
@@ -118,7 +118,7 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
     },
     // A home keeps only its own first mate (src/main/shell.ts, firstMatesView), so the
     // window draws no switcher; at a first launch a join replaces it, as joining always has.
-    "inf:devices:first-mates": {
+    "miko:devices:first-mates": {
       shown: "own",
       rows: [
         {
@@ -134,25 +134,25 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
       keeps: false,
     },
     // A Mac opens its Sharing settings (src/main/ipc/index.ts).
-    "inf:devices:open-sharing": { ok: true },
-    "inf:voice:recognizer": { where: "window" },
+    "miko:devices:open-sharing": { ok: true },
+    "miko:voice:recognizer": { where: "window" },
     // Someone is at this computer, which cannot tell, as main answers on a
     // Linux desktop (src/main/presence.ts).
-    "inf:window:presence": { away: false, watched: false },
+    "miko:window:presence": { away: false, watched: false },
     // The card a notification's click asked the window to open: none, as nothing was clicked.
-    "inf:cards:take-notified": { cardId: null },
+    "miko:cards:take-notified": { cardId: null },
     // A frame's document is served over the shell's own scheme, which a page
     // cannot load: the frame mounts and stays empty, as a frame that is still loading.
-    "inf:frames:mount": () => {
+    "miko:frames:mount": () => {
       mounts += 1;
       const mountId = `browser-${mounts}`;
       return { mountId, url: frameMountUrl(mountId) };
     },
-    "inf:frames:unmount": { ok: true },
+    "miko:frames:unmount": { ok: true },
     // What the window tells the core at startup, accepted as the core accepts it.
-    "inf:plugins:personal:mounts": { ok: true },
+    "miko:plugins:personal:mounts": { ok: true },
     // A card's unsent draft (docs/card-authoring.md, "Unsent picks follow
     // you"), kept as the core keeps it (`draftStandIn`).
-    "inf:cards:draft": drafts.change,
+    "miko:cards:draft": drafts.change,
   };
 }

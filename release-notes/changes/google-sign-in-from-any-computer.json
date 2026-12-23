@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "devices",
       "title": "Sign in to Google from any computer that controls your first mate",
-      "body": "Settings → Integrations on another computer you paired now finishes connecting Google there: Google's page opens in that computer's browser, and Infinitary passes Google's answer back to your first mate's computer, where the sign-in stays. If that computer cannot take the answer itself, Settings asks you to paste the address your browser ended on.",
+      "body": "Settings → Integrations on another computer you paired now finishes connecting Google there: Google's page opens in that computer's browser, and Miko Crew passes Google's answer back to your first mate's computer, where the sign-in stays. If that computer cannot take the answer itself, Settings asks you to paste the address your browser ended on.",
       "picture": {
         "dark": "google-sign-in-from-any-computer-dark.webp",
         "light": "google-sign-in-from-any-computer-light.webp",

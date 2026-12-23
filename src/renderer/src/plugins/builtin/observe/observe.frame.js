@@ -2,7 +2,7 @@
 /**
  * Observe's frame script: the first Tier-2 template in the app
  * (docs/ui-plugins.md, phase 1; docs/dev-observe.md for what it shows).
- * Runs inside the sandboxed frame with `window.inf` as its whole world: it
+ * Runs inside the sandboxed frame with `window.miko` as its whole world: it
  * subscribes to the three reads the built-in manifest declares and paints
  * what the host pushes. No IPC, no window.infinitary, no fetch - and no
  * innerHTML: every string the sessions carry lands through textContent.

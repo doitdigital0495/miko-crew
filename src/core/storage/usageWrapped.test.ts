@@ -50,7 +50,7 @@ function read(db: AppDatabase, query: UsageWrappedQuery, now: number): UsageWrap
  */
 const QUESTIONS = [
   "<p>Two options.</p>",
-  '<fieldset><legend>Look</legend><label><input type="radio" name="look" value="tiles" data-inf-recommended> Tiles</label>',
+  '<fieldset><legend>Look</legend><label><input type="radio" name="look" value="tiles" data-miko-recommended> Tiles</label>',
   '<label><input type="radio" name="look" value="ring"> Year ring</label></fieldset>',
   '<fieldset><legend>Size</legend><label><input type="radio" name="size" value="square" checked> Square</label>',
   '<label><input type="radio" name="size" value="tall"> Tall</label></fieldset>',

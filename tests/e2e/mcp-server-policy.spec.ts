@@ -52,7 +52,7 @@ async function addByKeys(tab: Locator, name: string, runs: string): Promise<Loca
 }
 
 test("an MCP allowlist blocks a saved server it leaves out, refuses one as it is added, marks a denied tool, and shows in Settings", async () => {
-  const policyDir = scratchDir("infinitary-mcp-server-policy-");
+  const policyDir = scratchDir("miko-crew-mcp-server-policy-");
   const policyFile = join(policyDir, "managed-policy.json");
   const notes = await serveNotesHttp("modern");
   const local = `http://127.0.0.1:${new URL(notes.url).port}/*`;
@@ -161,13 +161,13 @@ test("an MCP allowlist blocks a saved server it leaves out, refuses one as it is
  * (`tests/helpers/googleStandIn.ts`) is reached in Google's place.
  */
 test("an MCP allowlist that leaves out every Google service blocks the Google row, keeping its sign-in", async () => {
-  const policyDir = scratchDir("infinitary-mcp-google-policy-");
+  const policyDir = scratchDir("miko-crew-mcp-google-policy-");
   const policyFile = join(policyDir, "managed-policy.json");
   google = await startGoogleStandIn();
   const stand = google;
   // The sign-in's lasting key is kept in Secrets, here on disposable custody.
   launched = await launchSecrets({
-    userDataDir: scratchDir("infinitary-mcp-google-"),
+    userDataDir: scratchDir("miko-crew-mcp-google-"),
     env: {
       INFINITARY_MANAGED_POLICY_DIR: policyDir,
       INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,

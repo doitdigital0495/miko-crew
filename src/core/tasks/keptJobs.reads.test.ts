@@ -33,7 +33,7 @@ afterEach(() => {
 
 describe("kept jobs reads", () => {
   it("opens an absent record once for repeated reads", () => {
-    const tasksDir = join(scratchDir("infinitary-kept-reads-"), "crewmates");
+    const tasksDir = join(scratchDir("miko-crew-kept-reads-"), "crewmates");
     const file = join(keptRoot(tasksDir), KEPT_JOBS_FILE);
     const jobs = keptJobsAt(tasksDir);
     for (let read = 0; read < 5; read += 1) expect(jobs.list()).toEqual([]);
@@ -41,7 +41,7 @@ describe("kept jobs reads", () => {
   });
 
   it("answers its own writes from memory, and a restart reads them from the file", () => {
-    const tasksDir = join(scratchDir("infinitary-kept-reads-"), "crewmates");
+    const tasksDir = join(scratchDir("miko-crew-kept-reads-"), "crewmates");
     const file = join(keptRoot(tasksDir), KEPT_JOBS_FILE);
     const jobs = keptJobsAt(tasksDir, () => 1_700_000_000_000);
     jobs.record([JOB], { computer: null, task: "task-7", key: "INF-7" });

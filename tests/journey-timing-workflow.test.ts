@@ -58,7 +58,7 @@ it.each(["success", "failure", "missing"])(
   "exports %s observations from an older candidate without its own helper",
   (outcome) => {
     // Node resolves the CLI entry through macOS's /var -> /private/var link.
-    const root = realpathSync(scratchDir("infinitary-timing-workflow-"));
+    const root = realpathSync(scratchDir("miko-crew-timing-workflow-"));
     const repository = join(root, "repository");
     const workspace = join(root, "Application Support", "workspace");
     const temp = join(root, "runner temp");

@@ -93,7 +93,7 @@ const READ_FAILURE = { status: 502, message: "Server Error" };
 const RELEASE_HEAD = "4fc9140d92b3a9d25937dec0ff4f9754fdc8c8e4";
 
 async function arrange(shape: DeclaredCloseShape | Scenario, options: { autonomy?: boolean } = {}) {
-  const userDataDir = scratchDir("infinitary-declared-close-");
+  const userDataDir = scratchDir("miko-crew-declared-close-");
   const repo = seedRepo(userDataDir);
   const github = await startGitHubStub();
   github.serveNumbered({

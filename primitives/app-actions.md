@@ -36,7 +36,7 @@ The captain's click alone is no ground: a control with none of these is a catalo
 - Coverage and exceptions: `EXCEPTION_GROUNDS`, `ACTION_EXCEPTIONS`, `ACTION_FIELD_EXCEPTIONS`, `HOST_ACTION_EXCEPTIONS`, `unaccountedChanges`, `groundlessExcuses` and `uncoveredSettings` in [`src/shared/actionCoverage.ts`](../src/shared/actionCoverage.ts).
 - The one dispatcher: `createCoreDispatcher` in [`src/core/dispatcher.ts`](../src/core/dispatcher.ts), whose catalog change (`createCatalogDispatch` in [`src/core/dispatcher/catalogDispatch.ts`](../src/core/dispatcher/catalogDispatch.ts)) enforces actor permissions independently of any tool and writes the trail (`SETTLE_MS`).
 - The first mate's tools: `app_state` and `app_change` in `createAppTools` ([`src/core/pi/appTools.ts`](../src/core/pi/appTools.ts)), with `handoverOffer` for hand-over cards.
-- Presentation preferences: the schemas in [`src/shared/preferences.ts`](../src/shared/preferences.ts), and `ShellPreferencesService` ([`src/core/preferences/shellPreferences.ts`](../src/core/preferences/shellPreferences.ts)) as the one writer over appearance/layout/panels, pushing the whole value as `inf:shell:preferences`.
+- Presentation preferences: the schemas in [`src/shared/preferences.ts`](../src/shared/preferences.ts), and `ShellPreferencesService` ([`src/core/preferences/shellPreferences.ts`](../src/core/preferences/shellPreferences.ts)) as the one writer over appearance/layout/panels, pushing the whole value as `miko:shell:preferences`.
 - Project changes the first mate proposes: `ProjectChanges` ([`src/core/workspace/projectChanges.ts`](../src/core/workspace/projectChanges.ts)).
 
 ## Operations and lifecycle
@@ -56,11 +56,11 @@ The captain's click alone is no ground: a control with none of these is a catalo
 - A hand-over card opens the exact place: its open effect names the Settings `section` and the `item` that section shows on arrival, a project in Projects, a computer in Devices, a page in Secrets, `inbox` in Integrations, `mcp?name=…&runs=…` in Integrations (the MCP form filled in), `slack?name=…` in Integrations (the Slack setup), `outlook?name=…` in Integrations (the Outlook setup) or `kept:<id>` in Automation, the same `item` a panel's `point.openSettings` passes.
 - A row of its own: an `item` the shared list of places names (`src/shared/settingsPlaces.ts`, each row's `data-setting`, its section and title) lands on that row wherever it comes from, a host card, an agent's open effect, `show-settings` or `point.openSettings`: Settings scrolls it into view, focuses its control with the ring and marks it until focus or a press leaves it, beside what the section's own `item` does; a listed row this window does not draw opens its section with one line saying this computer has no such setting.
 - Only a card's own arrival carries an act the captain's click starts, such as `phone` (make a phone's link) or a computer's GitHub sign-in; an `item` only chooses and shows, so every control there stays the captain's.
-- The hand-over lines for acts that stay the captain's are `device-invite` (a computer or a phone), `device-change-address`, `home-move`, `standby-keep`, `device-forge-sign-in`, `keep-home`, `kept-job-forget`, `secrets-page` and `integration-add` (kind inbox opens the Infinitary command's switch).
+- The hand-over lines for acts that stay the captain's are `device-invite` (a computer or a phone), `device-change-address`, `home-move`, `standby-keep`, `device-forge-sign-in`, `keep-home`, `kept-job-forget`, `secrets-page` and `integration-add` (kind inbox opens the Miko Crew command's switch).
 - Point: `show-task` and `show-settings` are `asked` lines that open a task's record or a Settings section and item in the captain's desktop windows, as `point.openRecord` and `point.openSettings` do; they change nothing, and each leaves one feed line.
   `show-settings` and `point.openSettings` take one shape and meet one check where they open: a section this window offers now, registered, shown on this kind of window and with its own gate open, and one it does not offer opens nothing.
   Each moves a window once, as it arrives: the same ask sent again after a connection drop moves nobody.
-  Infinitary on iPhone and iPad does not follow either.
+  Miko Crew on iPhone and iPad does not follow either.
 - A hand-over card whose act Settings shows only on the first mate's own computer (moving it, keeping a copy, keeping one of two first mates, its Secrets) carries `fromHome`; on a computer that controls the first mate its button sends nothing, and the card stays up and names the computer to choose it on.
   The first mate refuses that click from any paired window, an older one or a phone included, so the card stays up wherever it was sent from.
   A computer card is offered only where its row shows the act, read by the row's own checks (`src/shared/deviceActs.ts`).
@@ -83,7 +83,7 @@ The captain's click alone is no ground: a control with none of these is a catalo
 ## Compositions
 
 - Settings → Projects and the first mate's `project-settings`, `project-runs-on`, `project-name` and `project-tags` share this path ([projects-and-working-copies.md](projects-and-working-copies.md); tags in `docs/task-tags.md`).
-- Settings → Automation's edits are catalog lines over `inf:automation:list` ([automation.md](automation.md)).
+- Settings → Automation's edits are catalog lines over `miko:automation:list` ([automation.md](automation.md)).
 - Settings → Intelligence (first mate model and account, crew slots, pins, routing, decision answerer) is catalog lines ([intelligence-buckets.md](intelligence-buckets.md)).
 - Proposal and hand-over cards are ordinary host cards under [cards-and-consent.md](cards-and-consent.md); `show-card` brings a card forward and runs no effect.
 - The trail is the task record's `operation` rows and Activity's feed lines ([tasks.md](tasks.md)).

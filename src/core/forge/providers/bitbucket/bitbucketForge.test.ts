@@ -15,7 +15,7 @@ const REPO = "/repositories/field-team/field-notes";
 const HEAD = "4f1c2a9be07d3c55a1e8b2f06d9c4a7e3b5d1f20";
 const NEWER = "9a8b7c6d5e4f30211203f4e5d6c7b8a9f0e1d2c3";
 const MERGED = "c0ffee00d15ea5e0b16b00b5ca5cade0ddba11ed";
-const BRANCH = "inf/add-field-notes-bb01";
+const BRANCH = "miko/add-field-notes-bb01";
 
 type Sent = { method: string; path: string; body?: unknown };
 

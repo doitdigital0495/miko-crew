@@ -32,7 +32,7 @@ describe("the core, driven with no Electron in the process", () => {
   let shell: ReturnType<typeof fakeHost>;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-");
+    userDataDir = scratchDir("miko-crew-core-");
     // The same isolation e2e uses: no pi.dev catalog fetch, quota off files.
     process.env.PI_OFFLINE = "1";
     quotaFixture("infinitary-core-quota-", [
@@ -60,7 +60,7 @@ describe("the core, driven with no Electron in the process", () => {
   });
 
   it("answers the handshake from the host's own build identity", async () => {
-    const health = await core.dispatch("inf:app:healthcheck", []);
+    const health = await core.dispatch("miko:app:healthcheck", []);
     expect(health.ok).toBe(true);
     expect(health.version).toBe("9.9.9");
     expect(health.platform).toBe("test-os");
@@ -71,14 +71,14 @@ describe("the core, driven with no Electron in the process", () => {
     const report = [{ task: "t1", callId: "call-1", text: "Done." }];
     const device = { kind: "device" as const, deviceId: "mini" };
     // The window, Firstmate's own tools and a paired view ask as the captain or Firstmate.
-    await expect(core.dispatch("inf:work:report", report)).rejects.toThrow(
+    await expect(core.dispatch("miko:work:report", report)).rejects.toThrow(
       "asked only by a computer that runs work",
     );
-    await expect(core.dispatch("inf:work:report", report, device)).rejects.toThrow(NO_PLACED_TASK);
-    await expect(core.dispatch("inf:work:report", [{ task: "t1" }], device)).rejects.toThrow(
-      "Rejected inf:work:report: malformed request",
+    await expect(core.dispatch("miko:work:report", report, device)).rejects.toThrow(NO_PLACED_TASK);
+    await expect(core.dispatch("miko:work:report", [{ task: "t1" }], device)).rejects.toThrow(
+      "Rejected miko:work:report: malformed request",
     );
-    await expect(core.dispatch("inf:app:healthcheck", [], device)).rejects.toThrow(
+    await expect(core.dispatch("miko:app:healthcheck", [], device)).rejects.toThrow(
       "not a request a computer that runs work asks",
     );
   });
@@ -86,53 +86,53 @@ describe("the core, driven with no Electron in the process", () => {
   it("persists dictation through validated dispatch and publishes the saved choice", async () => {
     const pushes: unknown[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:settings:dictation") pushes.push(payload);
+      if (channel === "miko:settings:dictation") pushes.push(payload);
     });
-    expect(await core.dispatch("inf:settings:dictation:get", [])).toEqual({
+    expect(await core.dispatch("miko:settings:dictation:get", [])).toEqual({
       enabled: true,
       key: "AltRight",
     });
     const off = { enabled: false, key: "MetaRight" };
     await expect(
-      core.dispatch("inf:settings:dictation:set", [off], {
+      core.dispatch("miko:settings:dictation:set", [off], {
         kind: "firstmate",
         wake: "captain",
         evidence: "not catalogued yet",
       }),
     ).rejects.toThrow("outside its action catalog");
-    expect(await core.dispatch("inf:settings:dictation:get", [])).toEqual({
+    expect(await core.dispatch("miko:settings:dictation:get", [])).toEqual({
       enabled: true,
       key: "AltRight",
     });
-    expect(await core.dispatch("inf:settings:dictation:set", [off])).toEqual(off);
-    expect(await core.dispatch("inf:settings:dictation:get", [])).toEqual(off);
+    expect(await core.dispatch("miko:settings:dictation:set", [off])).toEqual(off);
+    expect(await core.dispatch("miko:settings:dictation:get", [])).toEqual(off);
     expect(pushes).toEqual([off]);
     await expect(
-      core.dispatch("inf:settings:dictation:set", [{ enabled: true, key: "KeyA" }]),
+      core.dispatch("miko:settings:dictation:set", [{ enabled: true, key: "KeyA" }]),
     ).rejects.toThrow("malformed request");
-    await core.dispatch("inf:settings:dictation:set", [{ enabled: true, key: "AltRight" }]);
+    await core.dispatch("miko:settings:dictation:set", [{ enabled: true, key: "AltRight" }]);
     detach();
   });
 
   // INF-6693's plan: Settings saves where long conversations summarize, and
   // the core refuses a point Settings does not offer.
   it("saves the summary point through validated dispatch and refuses one Settings does not offer", async () => {
-    expect((await core.dispatch("inf:settings:summary-point:get", [])).point).toBe("automatic");
-    expect((await core.dispatch("inf:settings:summary-point:set", [200_000])).point).toBe(200_000);
-    expect((await core.dispatch("inf:settings:summary-point:get", [])).point).toBe(200_000);
-    await expect(core.dispatch("inf:settings:summary-point:set", [250_000])).rejects.toThrow(
+    expect((await core.dispatch("miko:settings:summary-point:get", [])).point).toBe("automatic");
+    expect((await core.dispatch("miko:settings:summary-point:set", [200_000])).point).toBe(200_000);
+    expect((await core.dispatch("miko:settings:summary-point:get", [])).point).toBe(200_000);
+    await expect(core.dispatch("miko:settings:summary-point:set", [250_000])).rejects.toThrow(
       "malformed request",
     );
-    expect((await core.dispatch("inf:settings:summary-point:set", ["model"])).point).toBe("model");
-    await core.dispatch("inf:settings:summary-point:set", ["automatic"]);
+    expect((await core.dispatch("miko:settings:summary-point:set", ["model"])).point).toBe("model");
+    await core.dispatch("miko:settings:summary-point:set", ["automatic"]);
   });
 
   // INF-5326's approved piece 4: a panel reads the settings the action
   // catalog gives a panel value, cut to that value, and no other line.
   it("answers a panel's settings read with each line's panel value, refusing a line without one", async () => {
-    const look = await core.dispatch("inf:settings:appearance:get", []);
-    const layout = await core.dispatch("inf:settings:layout:get", []);
-    await core.dispatch("inf:settings:appearance:set", [
+    const look = await core.dispatch("miko:settings:appearance:get", []);
+    const layout = await core.dispatch("miko:settings:layout:get", []);
+    await core.dispatch("miko:settings:appearance:set", [
       {
         ...look,
         theme: "light",
@@ -142,29 +142,29 @@ describe("the core, driven with no Electron in the process", () => {
       },
     ]);
     // A hidden panel rides the same preferences the panels switch reads.
-    await core.dispatch("inf:settings:layout:set", [
+    await core.dispatch("miko:settings:layout:set", [
       { ...layout, hiddenPanels: { ...layout.hiddenPanels, activity: true } },
     ]);
-    const read = await core.dispatch("inf:settings:current", [
+    const read = await core.dispatch("miko:settings:current", [
       ["ambient-music", "theme", "panels-switch"],
     ]);
     expect(read).toEqual({
       "ambient-music": { on: true, paused: false, style: "quiet-cove", volume: 25 },
       theme: { theme: "light" },
       "panels-switch": {
-        enabled: (await core.dispatch("inf:shell:preferences", [])).panels.enabled,
+        enabled: (await core.dispatch("miko:shell:preferences", [])).panels.enabled,
       },
     });
     // Every readable line at once is exactly its panel value: none of what sits
     // beside it in the answer it was read from (a hidden panel's id, the
     // language, the cost limit's recent tasks) reaches a panel.
-    const notifications = await core.dispatch("inf:settings:notifications:get", []);
-    const resources = await core.dispatch("inf:settings:personal-resources:get", []);
-    const limit = await core.dispatch("inf:settings:cost-limit:get", []);
-    const summary = await core.dispatch("inf:settings:summary-point:get", []);
-    await core.dispatch("inf:settings:appearance:set", [
+    const notifications = await core.dispatch("miko:settings:notifications:get", []);
+    const resources = await core.dispatch("miko:settings:personal-resources:get", []);
+    const limit = await core.dispatch("miko:settings:cost-limit:get", []);
+    const summary = await core.dispatch("miko:settings:summary-point:get", []);
+    await core.dispatch("miko:settings:appearance:set", [
       {
-        ...(await core.dispatch("inf:settings:appearance:get", [])),
+        ...(await core.dispatch("miko:settings:appearance:get", [])),
         language: "fr",
         fonts: { reading: "Iowan Old Style" },
         washStrength: 30,
@@ -172,11 +172,11 @@ describe("the core, driven with no Electron in the process", () => {
         showCrewModelNames: false,
       },
     ]);
-    await core.dispatch("inf:settings:notifications:set", [false]);
-    await core.dispatch("inf:settings:personal-resources:set", [true]);
-    await core.dispatch("inf:settings:cost-limit:set", [{ usd: 75 }]);
-    await core.dispatch("inf:settings:summary-point:set", [200_000]);
-    const all = await core.dispatch("inf:settings:current", [[...PANEL_SETTING_NAMES]]);
+    await core.dispatch("miko:settings:notifications:set", [false]);
+    await core.dispatch("miko:settings:personal-resources:set", [true]);
+    await core.dispatch("miko:settings:cost-limit:set", [{ usd: 75 }]);
+    await core.dispatch("miko:settings:summary-point:set", [200_000]);
+    const all = await core.dispatch("miko:settings:current", [[...PANEL_SETTING_NAMES]]);
     expect(all).toEqual({
       theme: { theme: "light" },
       font: { fonts: { reading: "Iowan Old Style" } },
@@ -191,26 +191,26 @@ describe("the core, driven with no Electron in the process", () => {
       "summary-point": { point: 200_000 },
       "personal-resources": { enabled: true },
       "panels-switch": {
-        enabled: (await core.dispatch("inf:shell:preferences", [])).panels.enabled,
+        enabled: (await core.dispatch("miko:shell:preferences", [])).panels.enabled,
       },
     });
-    await core.dispatch("inf:settings:notifications:set", [notifications]);
-    await core.dispatch("inf:settings:personal-resources:set", [resources]);
-    await core.dispatch("inf:settings:cost-limit:set", [limit.limit]);
-    await core.dispatch("inf:settings:summary-point:set", [summary.point]);
+    await core.dispatch("miko:settings:notifications:set", [notifications]);
+    await core.dispatch("miko:settings:personal-resources:set", [resources]);
+    await core.dispatch("miko:settings:cost-limit:set", [limit.limit]);
+    await core.dispatch("miko:settings:summary-point:set", [summary.point]);
     // A line with no panel value is refused, and so is one the catalog lacks.
     for (const name of ["project-settings", "firstmate-account", "dictation", "nothing-at-all"])
-      await expect(core.dispatch("inf:settings:current", [[name]])).rejects.toThrow(
+      await expect(core.dispatch("miko:settings:current", [[name]])).rejects.toThrow(
         "malformed request",
       );
-    await core.dispatch("inf:settings:appearance:set", [look]);
-    await core.dispatch("inf:settings:layout:set", [layout]);
+    await core.dispatch("miko:settings:appearance:set", [look]);
+    await core.dispatch("miko:settings:layout:set", [layout]);
   });
 
   // INF-3112's approved second piece: the captain can change the app and
   // project limits by talking, and each task record reads the winning limit.
   it("changes cost limits through the first mate action and reads them in task records", async () => {
-    const original = await core.dispatch("inf:settings:cost-limit:get", []);
+    const original = await core.dispatch("miko:settings:cost-limit:get", []);
     const change = createAppTools({
       dispatch: core.dispatch,
       actor: () => ({ kind: "firstmate", wake: "captain" }),
@@ -231,7 +231,7 @@ describe("the core, driven with no Electron in the process", () => {
         evidence: "Ask me after a task spends $75",
       });
       expect(JSON.parse(changed.text).current).toEqual({ limit: { usd: 75 } });
-      expect((await core.dispatch("inf:tasks:detail", [task.id])).cost).toEqual({
+      expect((await core.dispatch("miko:tasks:detail", [task.id])).cost).toEqual({
         usd: 0,
         unpriced: 0,
         limit: { usd: 75 },
@@ -242,7 +242,7 @@ describe("the core, driven with no Electron in the process", () => {
         value: { limit: { none: true } },
         evidence: "Do not ask about cost by default",
       });
-      expect((await core.dispatch("inf:tasks:detail", [task.id])).cost?.limit).toEqual({
+      expect((await core.dispatch("miko:tasks:detail", [task.id])).cost?.limit).toEqual({
         none: true,
       });
       const setProject = (costLimit: unknown) =>
@@ -258,23 +258,23 @@ describe("the core, driven with no Electron in the process", () => {
           (project: { id: string }) => project.id === created.repo.id,
         ).costLimit,
       ).toEqual({ usd: 25 });
-      expect((await core.dispatch("inf:tasks:detail", [task.id])).cost).toMatchObject({
+      expect((await core.dispatch("miko:tasks:detail", [task.id])).cost).toMatchObject({
         limit: { usd: 25 },
         source: "project",
       });
       await setProject({ none: true });
-      expect((await core.dispatch("inf:tasks:detail", [task.id])).cost).toMatchObject({
+      expect((await core.dispatch("miko:tasks:detail", [task.id])).cost).toMatchObject({
         limit: { none: true },
         source: "project",
       });
       core.services.supervisor.costLimits.setTaskLimit(task.id, { usd: 100 });
-      expect((await core.dispatch("inf:tasks:detail", [task.id])).cost).toMatchObject({
+      expect((await core.dispatch("miko:tasks:detail", [task.id])).cost).toMatchObject({
         limit: { usd: 100 },
         source: "task",
       });
       core.services.supervisor.costLimits.setTaskLimit(task.id, null);
       await setProject(null);
-      expect((await core.dispatch("inf:tasks:detail", [task.id])).cost).toMatchObject({
+      expect((await core.dispatch("miko:tasks:detail", [task.id])).cost).toMatchObject({
         limit: { none: true },
         source: "app",
       });
@@ -284,11 +284,11 @@ describe("the core, driven with no Electron in the process", () => {
         evidence: "Set a negative limit",
       });
       expect(malformed.text).toBe("value.limit.usd is -1, and more than 0 pass.");
-      expect((await core.dispatch("inf:settings:cost-limit:get", [])).limit).toEqual({
+      expect((await core.dispatch("miko:settings:cost-limit:get", [])).limit).toEqual({
         none: true,
       });
     } finally {
-      await core.dispatch("inf:settings:cost-limit:set", [original.limit]);
+      await core.dispatch("miko:settings:cost-limit:set", [original.limit]);
       core.services.tasks.close(task.id, { status: "dropped", reason: "cancelled", actor: "host" });
       core.services.repos.unregister(created.repo.id);
     }
@@ -420,7 +420,7 @@ describe("the core, driven with no Electron in the process", () => {
         head,
         changes: [{ taskId: member.taskId, reason: "its date test fails" }],
       };
-      await core.dispatch("inf:repos:batch-answer", [repoId, sendBack]);
+      await core.dispatch("miko:repos:batch-answer", [repoId, sendBack]);
       expect(titles()).toContain(
         ACTIONS["project-batch-answer"].done({ repoId, answer: sendBack }),
       );
@@ -462,7 +462,7 @@ describe("the core, driven with no Electron in the process", () => {
   it("shares catalog changes, refusals and one trail per actor through the real core", async () => {
     const events: FmEvent[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event") events.push(payload as FmEvent);
+      if (channel === "miko:event") events.push(payload as FmEvent);
     });
     let wake: "captain" | "scheduled" | "other" = "captain";
     const tools = createAppTools({
@@ -472,11 +472,11 @@ describe("the core, driven with no Electron in the process", () => {
     const change = tools.find((tool) => tool.name === "app_change");
     const state = tools.find((tool) => tool.name === "app_state");
     if (!change || !state) throw new Error("Missing catalog tools");
-    const initial = await core.dispatch("inf:settings:notifications:get", []);
+    const initial = await core.dispatch("miko:settings:notifications:get", []);
     const count = () =>
       core.services.tasks.list().filter((task) => task.kind === "operation").length;
     const before = count();
-    await core.dispatch("inf:settings:notifications:set", [!initial]);
+    await core.dispatch("miko:settings:notifications:set", [!initial]);
     expect(count()).toBe(before + 1);
     expect(events.filter((e) => e.type === "personalized")).toHaveLength(1);
     const result = await change.run({
@@ -490,7 +490,7 @@ describe("the core, driven with no Electron in the process", () => {
       "captain",
       "firstmate",
     ]);
-    const recent = await core.dispatch("inf:feed:recent", []);
+    const recent = await core.dispatch("miko:feed:recent", []);
     expect(
       recent.some((line) => line.text === `Captain · notifications ${initial ? "off" : "on"}`),
     ).toBe(true);
@@ -512,9 +512,9 @@ describe("the core, driven with no Electron in the process", () => {
       evidence: 'The captain chose "Turn notifications off" on SCR-1\'s card.',
     });
     expect(JSON.parse(relayed.text).current.enabled).toBe(!initial);
-    expect(await core.dispatch("inf:settings:notifications:get", [])).toBe(!initial);
+    expect(await core.dispatch("miko:settings:notifications:get", [])).toBe(!initial);
     expect(count()).toBe(before + 3);
-    await core.dispatch("inf:settings:notifications:set", [initial]);
+    await core.dispatch("miko:settings:notifications:set", [initial]);
     // His typed words in a schedule he set apply an own-words line.
     wake = "scheduled";
     const scheduledFolder = scratchDir("catalog-scheduled-");
@@ -523,10 +523,10 @@ describe("the core, driven with no Electron in the process", () => {
       value: { path: scheduledFolder },
       evidence: "Each Monday, keep new projects in the scratch folder.",
     });
-    expect((await core.dispatch("inf:repos:folder", [])).path).toBe(scheduledFolder);
+    expect((await core.dispatch("miko:repos:folder", [])).path).toBe(scheduledFolder);
     wake = "captain";
     const missing = join(scratchDir("catalog-folder-"), "missing");
-    await expect(core.dispatch("inf:repos:folder:set", [missing])).rejects.toThrow(
+    await expect(core.dispatch("miko:repos:folder:set", [missing])).rejects.toThrow(
       `No folder exists at ${missing}.`,
     );
     expect(
@@ -544,15 +544,15 @@ describe("the core, driven with no Electron in the process", () => {
       value: { path: folder },
       evidence: "keep new projects here",
     });
-    expect((await core.dispatch("inf:repos:folder", [])).path).toBe(folder);
+    expect((await core.dispatch("miko:repos:folder", [])).path).toBe(folder);
     await change.run({
       action: "projects-folder",
       value: { path: null },
       evidence: "restore default",
     });
-    const appearance = await core.dispatch("inf:settings:appearance:get", []);
+    const appearance = await core.dispatch("miko:settings:appearance:get", []);
     await change.run({ action: "window-wash", value: { strength: 42 }, evidence: "wash 42" });
-    expect(await core.dispatch("inf:settings:appearance:get", [])).toEqual({
+    expect(await core.dispatch("miko:settings:appearance:get", [])).toEqual({
       ...appearance,
       washStrength: 42,
     });
@@ -561,19 +561,19 @@ describe("the core, driven with no Electron in the process", () => {
       value: { visible: false },
       evidence: "hide names",
     });
-    expect((await core.dispatch("inf:settings:appearance:get", [])).showCrewModelNames).toBe(false);
+    expect((await core.dispatch("miko:settings:appearance:get", [])).showCrewModelNames).toBe(false);
     // The approved font plan (INF-3982): a person can ask the first mate for a font.
     const fontLines: string[] = [];
     const detachFonts = core.events.subscribe((channel, payload) => {
       const event = payload as FmEvent;
-      if (channel === "inf:event" && event.type === "personalized") fontLines.push(event.text);
+      if (channel === "miko:event" && event.type === "personalized") fontLines.push(event.text);
     });
     await change.run({
       action: "font",
       value: { slot: "code", font: "ui-monospace" },
       evidence: "use my computer's own mono font for code",
     });
-    expect((await core.dispatch("inf:settings:appearance:get", [])).fonts).toEqual({
+    expect((await core.dispatch("miko:settings:appearance:get", [])).fonts).toEqual({
       code: "ui-monospace",
     });
     await change.run({
@@ -581,22 +581,22 @@ describe("the core, driven with no Electron in the process", () => {
       value: { slot: "code", font: null },
       evidence: "put the code font back",
     });
-    expect((await core.dispatch("inf:settings:appearance:get", [])).fonts).toBeUndefined();
+    expect((await core.dispatch("miko:settings:appearance:get", [])).fonts).toBeUndefined();
     // The captain's own pick in Settings writes the whole look; its line names the place and font.
-    await core.dispatch("inf:settings:appearance:set", [
+    await core.dispatch("miko:settings:appearance:set", [
       {
-        ...(await core.dispatch("inf:settings:appearance:get", [])),
+        ...(await core.dispatch("miko:settings:appearance:get", [])),
         fonts: { app: "Avenir Next" },
       },
     ]);
-    await core.dispatch("inf:settings:appearance:set", [
-      { ...(await core.dispatch("inf:settings:appearance:get", [])), fonts: undefined },
+    await core.dispatch("miko:settings:appearance:set", [
+      { ...(await core.dispatch("miko:settings:appearance:get", [])), fonts: undefined },
     ]);
     detachFonts();
     expect(fontLines.slice(0, 3)).toEqual([
       expect.stringMatching(/code ui-monospace/),
-      expect.stringMatching(/Infinitary's own/),
-      expect.stringMatching(/app font Infinitary's own → Avenir Next/),
+      expect.stringMatching(/MikoCrew's own/),
+      expect.stringMatching(/app font Miko Crew's own → Avenir Next/),
     ]);
     for (const line of fontLines) expect(line).not.toMatch(/undefined/);
     await change.run({
@@ -604,11 +604,11 @@ describe("the core, driven with no Electron in the process", () => {
       value: { surface: "activity", collapsed: true },
       evidence: "collapse activity",
     });
-    expect((await core.dispatch("inf:settings:layout:get", [])).collapsedPanels.activity).toBe(
+    expect((await core.dispatch("miko:settings:layout:get", [])).collapsedPanels.activity).toBe(
       true,
     );
     await expect(
-      core.dispatch("inf:settings:sharing:set", ["diagnostics", false], {
+      core.dispatch("miko:settings:sharing:set", ["diagnostics", false], {
         kind: "firstmate",
         wake: "captain",
         evidence: "asked",
@@ -616,7 +616,7 @@ describe("the core, driven with no Electron in the process", () => {
     ).rejects.toThrow(/outside/);
     await expect(
       core.dispatch(
-        "inf:settings:appearance:set",
+        "miko:settings:appearance:set",
         [{ ...appearance, theme: appearance.theme === "dark" ? "light" : "dark" }],
         { kind: "firstmate", wake: "captain", action: "window-wash", evidence: "wash" },
       ),
@@ -660,12 +660,12 @@ describe("the core, driven with no Electron in the process", () => {
       expect.objectContaining({ id: "d:fix-merge", text: rule, revision: 1 }),
     );
     expect(
-      (await core.dispatch("inf:feed:recent", [])).filter(
+      (await core.dispatch("miko:feed:recent", [])).filter(
         (line) =>
           line.text === `First mate · saved the standing direction "${rule}" (not heard from you)`,
       ),
     ).toHaveLength(1);
-    expect(await core.dispatch("inf:knowledge:direction", [{ id: "fix-merge" }])).toMatchObject({
+    expect(await core.dispatch("miko:knowledge:direction", [{ id: "fix-merge" }])).toMatchObject({
       direction: {
         origin: "captain-turn",
         history: [{ evidence: "The captain chose Save the direction on the crewmate's card." }],
@@ -674,9 +674,9 @@ describe("the core, driven with no Electron in the process", () => {
     // INF-6987's approved plan, piece P: a change citing no words of the
     // captain's saves unheard, and the captain's own change in the window is
     // heard from the window, whatever mark the request claims.
-    const unheard = await core.dispatch("inf:knowledge:direction", [{ id: "fix-merge" }]);
+    const unheard = await core.dispatch("miko:knowledge:direction", [{ id: "fix-merge" }]);
     expect(unheard.state === "ready" && unheard.direction.heard).toBeUndefined();
-    await core.dispatch("inf:knowledge:direction:set", [
+    await core.dispatch("miko:knowledge:direction:set", [
       {
         op: "add",
         id: "window-rule",
@@ -685,10 +685,10 @@ describe("the core, driven with no Electron in the process", () => {
         heard: { from: "card", card: "card-claimed", title: "Claimed" },
       },
     ]);
-    expect(await core.dispatch("inf:knowledge:direction", [{ id: "window-rule" }])).toMatchObject({
+    expect(await core.dispatch("miko:knowledge:direction", [{ id: "window-rule" }])).toMatchObject({
       direction: { heard: { from: "window" }, history: [{ heard: { from: "window" } }] },
     });
-    await core.dispatch("inf:knowledge:direction:set", [
+    await core.dispatch("miko:knowledge:direction:set", [
       { op: "retire", id: "d:window-rule", expectedRevision: 1, reason: "Done with it." },
     ]);
     const listed = JSON.parse((await state.run({ area: "general" })).text).find(
@@ -702,7 +702,7 @@ describe("the core, driven with no Electron in the process", () => {
     // direction notes now heard, and uncited revise of a heard direction notes
     // no longer heard (INF-9679 f-activity-revise-wiring-untested).
     const ruleConfirmed = `${rule} Confirmed in Knowledge.`;
-    await core.dispatch("inf:knowledge:direction:set", [
+    await core.dispatch("miko:knowledge:direction:set", [
       {
         op: "revise",
         id: "d:fix-merge",
@@ -712,7 +712,7 @@ describe("the core, driven with no Electron in the process", () => {
       },
     ]);
     expect(
-      (await core.dispatch("inf:feed:recent", [])).filter(
+      (await core.dispatch("miko:feed:recent", [])).filter(
         (line) =>
           line.text ===
           `Captain · revised the standing direction "${ruleConfirmed}" (now heard from you)`,
@@ -725,7 +725,7 @@ describe("the core, driven with no Electron in the process", () => {
       evidence: "Reworded without citing.",
     });
     expect(
-      (await core.dispatch("inf:feed:recent", [])).filter(
+      (await core.dispatch("miko:feed:recent", [])).filter(
         (line) =>
           line.text ===
           `First mate · revised the standing direction "${ruleDropped}" (no longer heard from you)`,
@@ -743,14 +743,14 @@ describe("the core, driven with no Electron in the process", () => {
       expect.objectContaining({ id: "d:fix-merge" }),
     );
     wake = "captain";
-    const personalBefore = await core.dispatch("inf:settings:personal-resources:get", []);
+    const personalBefore = await core.dispatch("miko:settings:personal-resources:get", []);
     const personal = await change.run({
       action: "personal-resources",
       value: { enabled: !personalBefore },
       evidence: "use my instructions and skills",
     });
     expect(JSON.parse(personal.text).current.enabled).toBe(!personalBefore);
-    expect(await core.dispatch("inf:settings:personal-resources:get", [])).toBe(!personalBefore);
+    expect(await core.dispatch("miko:settings:personal-resources:get", [])).toBe(!personalBefore);
     // INF-751: on a report's wake, the choice it relays applies.
     wake = "other";
     const relayedPersonal = await change.run({
@@ -759,10 +759,10 @@ describe("the core, driven with no Electron in the process", () => {
       evidence: "The captain chose to stop using his instructions and skills on SCR-1's card.",
     });
     expect(JSON.parse(relayedPersonal.text).current.enabled).toBe(personalBefore);
-    expect(await core.dispatch("inf:settings:personal-resources:get", [])).toBe(personalBefore);
-    await core.dispatch("inf:settings:personal-resources:set", [personalBefore]);
-    await core.dispatch("inf:settings:appearance:set", [appearance]);
-    await core.dispatch("inf:settings:layout:set", [
+    expect(await core.dispatch("miko:settings:personal-resources:get", [])).toBe(personalBefore);
+    await core.dispatch("miko:settings:personal-resources:set", [personalBefore]);
+    await core.dispatch("miko:settings:appearance:set", [appearance]);
+    await core.dispatch("miko:settings:layout:set", [
       { collapsedPanels: {}, hiddenPanels: {}, placements: {} },
     ]);
     detach();
@@ -783,7 +783,7 @@ describe("the core, driven with no Electron in the process", () => {
     };
     const spec = { kind: "daily" as const, hour: 9, minute: 0, timeZone: "America/Los_Angeles" };
     const intake = await core.dispatch(
-      "inf:automation:save",
+      "miko:automation:save",
       [{ name: "Outside intake", spec, prompt: "Run an outside intake round.", enable: true }],
       older,
     );
@@ -794,13 +794,13 @@ describe("the core, driven with no Electron in the process", () => {
       { hour: 14, minute: 0 },
       { hour: 19, minute: 0 },
     ];
-    await core.dispatch("inf:automation:save", [{ ...stale, spec: { ...spec, alsoAt } }], current);
+    await core.dispatch("miko:automation:save", [{ ...stale, spec: { ...spec, alsoAt } }], current);
 
     for (const [channel, args] of [
-      ["inf:automation:save", [{ ...stale, prompt: "Run a quieter intake round." }]],
-      ["inf:automation:state", [intake.id, "pause"]],
-      ["inf:automation:notes-save", [intake.id, "Ask before every run."]],
-      ["inf:automation:delete", [intake.id]],
+      ["miko:automation:save", [{ ...stale, prompt: "Run a quieter intake round." }]],
+      ["miko:automation:state", [intake.id, "pause"]],
+      ["miko:automation:notes-save", [intake.id, "Ask before every run."]],
+      ["miko:automation:delete", [intake.id]],
     ] as const) {
       await expect(core.dispatch(channel, [...args] as never, older)).rejects.toThrow(
         "This automation runs at several times a day, which this version of the app cannot show. Update the app to change it.",
@@ -813,18 +813,18 @@ describe("the core, driven with no Electron in the process", () => {
 
     // A rule with one time still changes from the older view, and a current view changes either.
     const digest = await core.dispatch(
-      "inf:automation:save",
+      "miko:automation:save",
       [{ name: "Morning digest", spec, prompt: "Summarize the night.", enable: true }],
       older,
     );
-    expect((await core.dispatch("inf:automation:state", [digest.id, "pause"], older)).state).toBe(
+    expect((await core.dispatch("miko:automation:state", [digest.id, "pause"], older)).state).toBe(
       "paused",
     );
-    expect((await core.dispatch("inf:automation:state", [intake.id, "pause"], current)).state).toBe(
+    expect((await core.dispatch("miko:automation:state", [intake.id, "pause"], current)).state).toBe(
       "paused",
     );
-    await core.dispatch("inf:automation:delete", [digest.id], older);
-    await core.dispatch("inf:automation:delete", [intake.id], current);
+    await core.dispatch("miko:automation:delete", [digest.id], older);
+    await core.dispatch("miko:automation:delete", [intake.id], current);
     expect(scheduler.rules().map((rule) => rule.id)).not.toContain(intake.id);
   });
 
@@ -835,7 +835,7 @@ describe("the core, driven with no Electron in the process", () => {
   it("runs Automation's changes and the first mate's through one path, with one trail each", async () => {
     const events: FmEvent[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event") events.push(payload as FmEvent);
+      if (channel === "miko:event") events.push(payload as FmEvent);
     });
     const tools = createAppTools({
       dispatch: core.dispatch,
@@ -860,7 +860,7 @@ describe("the core, driven with no Electron in the process", () => {
     const operations = () => core.services.tasks.list().filter((task) => task.kind === "operation");
     const trailOf = async (actor: "captain" | "firstmate", text: string) => {
       const line = feedLineFrom({ type: "personalized", text, actor });
-      return (await core.dispatch("inf:feed:recent", [])).filter(
+      return (await core.dispatch("miko:feed:recent", [])).filter(
         (entry) => entry.text === line?.text,
       );
     };
@@ -869,7 +869,7 @@ describe("the core, driven with no Electron in the process", () => {
 
     // The captain's Pause in Settings: one operation and one line, the captain's.
     const before = operations().length;
-    await core.dispatch("inf:automation:state", [audit.id, "pause"]);
+    await core.dispatch("miko:automation:state", [audit.id, "pause"]);
     expect(operations()).toHaveLength(before + 1);
     expect(operations().at(-1)).toMatchObject({ title: automationWords.paused(audit) });
     expect(await trailOf("captain", automationWords.paused(audit))).toHaveLength(1);
@@ -948,7 +948,7 @@ describe("the core, driven with no Electron in the process", () => {
       evidence: "The audit moved to CI.",
     });
     expect(await trailOf("firstmate", automationWords.cancelled(audit.prompt))).toHaveLength(1);
-    await core.dispatch("inf:automation:delete", [digest.id]);
+    await core.dispatch("miko:automation:delete", [digest.id]);
     expect(await trailOf("captain", automationWords.cancelled(digest.prompt))).toHaveLength(1);
     expect(scheduler.rules().filter((rule) => [audit.id, digest.id].includes(rule.id))).toEqual([]);
     // Every change above said its words once, as its trail; the Scheduler
@@ -1004,7 +1004,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(existsSync(folder)).toBe(false);
     expect(jobs.list()).toEqual([]);
     const said = `Removed the kept job "${label}" on`;
-    const line = (await core.dispatch("inf:feed:recent", [])).find((entry) =>
+    const line = (await core.dispatch("miko:feed:recent", [])).find((entry) =>
       entry.text.includes(said),
     );
     expect(line?.text).toBeTruthy();
@@ -1022,13 +1022,13 @@ describe("the core, driven with no Electron in the process", () => {
       [{ id: "s1", label, check: "true", remove: "exit 3", folder, account: "captain" }],
       { computer: null, task: "task-8", key: "INF-8" },
     );
-    expect((await core.dispatch("inf:automation:kept-remove", ["task-8-s1"])).removed).toBe(false);
-    expect(await core.dispatch("inf:automation:kept-forget", ["task-8-s1"])).toEqual({
+    expect((await core.dispatch("miko:automation:kept-remove", ["task-8-s1"])).removed).toBe(false);
+    expect(await core.dispatch("miko:automation:kept-forget", ["task-8-s1"])).toEqual({
       id: "task-8-s1",
     });
     expect(jobs.list()).toEqual([]);
     expect(existsSync(folder)).toBe(true);
-    const line = (await core.dispatch("inf:feed:recent", [])).find((entry) =>
+    const line = (await core.dispatch("miko:feed:recent", [])).find((entry) =>
       entry.text.includes(`Forgot the kept job "${label}"`),
     );
     expect(line?.text).toContain("may still run on");
@@ -1064,7 +1064,7 @@ describe("the core, driven with no Electron in the process", () => {
       ],
       { computer: null, task: "task-7", key: "INF-7" },
     );
-    const rule = await core.dispatch("inf:automation:save", [
+    const rule = await core.dispatch("miko:automation:save", [
       {
         name: "Morning review",
         spec: { kind: "daily", hour: 8, minute: 30, timeZone: "America/Los_Angeles" },
@@ -1072,7 +1072,7 @@ describe("the core, driven with no Electron in the process", () => {
         enable: true,
       },
     ]);
-    const savedKeys = await core.dispatch("inf:settings:keys:get", []);
+    const savedKeys = await core.dispatch("miko:settings:keys:get", []);
     try {
       // Each read answers what the request Settings asks answers, and changes nothing.
       // Usage stamps when it was read, so the rest of the answer is compared.
@@ -1080,22 +1080,22 @@ describe("the core, driven with no Electron in the process", () => {
       const summary = await read("usage.summary");
       expect(summary.read).toBe("usage.summary");
       expect(withoutAt(summary.value)).toEqual(
-        withoutAt(await core.dispatch("inf:usage:summary", [{ period: "30d", scope: "all" }])),
+        withoutAt(await core.dispatch("miko:usage:summary", [{ period: "30d", scope: "all" }])),
       );
       expect((await read("usage.tasks", { period: "7d" })).value).toEqual(
-        await core.dispatch("inf:usage:tasks", [{ period: "7d", scope: "all", limit: 10 }]),
+        await core.dispatch("miko:usage:tasks", [{ period: "7d", scope: "all", limit: 10 }]),
       );
       expect((await read("automation.history", { id: rule.id })).value).toEqual(
-        await core.dispatch("inf:automation:history", [rule.id]),
+        await core.dispatch("miko:automation:history", [rule.id]),
       );
       // INF-6925 finding 1: asked whether a rule had run, the first mate
       // said none had, because its list carried no last run. It now reads
       // the run Settings shows, from the same record.
-      const due = await core.dispatch("inf:automation:list", []);
+      const due = await core.dispatch("miko:automation:list", []);
       const dueAt = due.rules.find((entry) => entry.id === rule.id)?.nextFire;
       if (typeof dueAt !== "number") throw new Error("The rule has no next run");
       core.services.scheduler.tick(dueAt);
-      const [ran] = await core.dispatch("inf:automation:history", [rule.id]);
+      const [ran] = await core.dispatch("miko:automation:history", [rule.id]);
       expect(ran?.firedAt).toBe(dueAt);
       const automationLines = JSON.parse((await state.run({ area: "automation" })).text);
       const editLine = automationLines.find(
@@ -1106,10 +1106,10 @@ describe("the core, driven with no Electron in the process", () => {
       ).toMatchObject({ lastFired: dueAt });
       expect(editLine.line).toContain("app_state read automation.history");
       const kept = (await read("automation.kept")).value;
-      expect(kept).toEqual(await core.dispatch("inf:automation:kept", []));
+      expect(kept).toEqual(await core.dispatch("miko:automation:kept", []));
       expect(kept.jobs.map((job: { label: string }) => job.label)).toContain("Daily notes backup");
       expect((await read("update.status")).value).toEqual(
-        await core.dispatch("inf:update:status", []),
+        await core.dispatch("miko:update:status", []),
       );
       // A reading carries live figures, so each computer's stable facts are
       // compared, after the feed's first sample has landed: a read starts
@@ -1125,15 +1125,15 @@ describe("the core, driven with no Electron in the process", () => {
         }));
       const resources = stable((await read("computers.resources")).value);
       expect(resources.length).toBeGreaterThan(0);
-      expect(resources).toEqual(stable(await core.dispatch("inf:computers:resources", [])));
+      expect(resources).toEqual(stable(await core.dispatch("miko:computers:resources", [])));
       const preview = await read("automation.preview", { spec: rule.spec });
-      expect(preview.value).toEqual(await core.dispatch("inf:automation:preview", [rule.spec]));
+      expect(preview.value).toEqual(await core.dispatch("miko:automation:preview", [rule.spec]));
       expect(preview.value.dates.length).toBeGreaterThan(0);
       expect((await read("devices.copies")).value).toEqual(
-        await core.dispatch("inf:standby:list", []),
+        await core.dispatch("miko:standby:list", []),
       );
       // The keys a person changed read as changed; the first mate reads them only.
-      await core.dispatch("inf:settings:keys:set", [
+      await core.dispatch("miko:settings:keys:set", [
         {
           ...savedKeys.saved,
           keys: {
@@ -1172,8 +1172,8 @@ describe("the core, driven with no Electron in the process", () => {
       const edit = lines.find((line: { action: string }) => line.action === "automation-edit");
       for (const detail of SCHEDULE_DETAILS) expect(edit.line).toContain(detail.token);
     } finally {
-      await core.dispatch("inf:settings:keys:set", [savedKeys.saved]);
-      await core.dispatch("inf:automation:delete", [rule.id]);
+      await core.dispatch("miko:settings:keys:set", [savedKeys.saved]);
+      await core.dispatch("miko:automation:delete", [rule.id]);
       jobs.forget(null, folder);
     }
   });
@@ -1182,7 +1182,7 @@ describe("the core, driven with no Electron in the process", () => {
   // map the window installed, as Keyboard settings shows it, so a panel's
   // command given a built-in key takes it from that built-in command.
   it("reads the window's installed keys, a panel's command included, when a window installed them", async () => {
-    const read = await core.dispatch("inf:settings:keys:get", []);
+    const read = await core.dispatch("miko:settings:keys:get", []);
     const panels = [
       { id: "panel:notes/open" as const, label: "Open notes", panel: "Notes", keys: [] },
     ];
@@ -1228,7 +1228,7 @@ describe("the core, driven with no Electron in the process", () => {
   // The device reads answer what Settings -> Devices asks, from a first mate
   // that can move and keep copies: a disposable core of its own.
   it("answers the first mate's device reads with what Settings -> Devices reads", async () => {
-    const movable = await startCore(fakeHost(scratchDir("infinitary-core-move-")).host, {
+    const movable = await startCore(fakeHost(scratchDir("miko-crew-core-move-")).host, {
       onHomeMoved: () => {},
     });
     try {
@@ -1240,18 +1240,18 @@ describe("the core, driven with no Electron in the process", () => {
       const read = async (name: string, id: string) =>
         JSON.parse((await state.run({ read: name, args: { id } })).text);
       const move = await read("devices.move-ready", "other-mac");
-      expect(move.value).toEqual(await movable.dispatch("inf:home-move:ready", ["other-mac"]));
+      expect(move.value).toEqual(await movable.dispatch("miko:home-move:ready", ["other-mac"]));
       expect(move.value.gaps.map((gap: { id: string }) => gap.id)).toEqual(["not-work"]);
       const copy = await read("devices.copy-ready", "other-mac");
       expect(copy.read).toBe("devices.copy-ready");
-      expect(copy.value).toEqual(await movable.dispatch("inf:standby:ready", ["other-mac"]));
+      expect(copy.value).toEqual(await movable.dispatch("miko:standby:ready", ["other-mac"]));
     } finally {
       await movable.dispose();
     }
   }, 60_000);
 
   it("runs presence through the core and refuses captain-owned actions without side effects", async () => {
-    const before = await core.dispatch("inf:presence:get", []);
+    const before = await core.dispatch("miko:presence:get", []);
     let wake: "captain" | "scheduled" | "other" = "captain";
     const handed: string[] = [];
     const tools = createAppTools({
@@ -1275,17 +1275,17 @@ describe("the core, driven with no Electron in the process", () => {
         .enabled,
     ).toBe(!before.startAtLogin);
     expect(shell.loginItem()).toBe(!before.startAtLogin);
-    expect((await core.dispatch("inf:presence:get", [])).showInDock).toBe(before.showInDock);
+    expect((await core.dispatch("miko:presence:get", [])).showInDock).toBe(before.showInDock);
     expect(operationCount()).toBe(count + 1);
     wake = "scheduled";
     await ask("show-in-dock", { enabled: !before.showInDock });
-    expect(await core.dispatch("inf:presence:get", [])).toEqual({
+    expect(await core.dispatch("miko:presence:get", [])).toEqual({
       startAtLogin: !before.startAtLogin,
       showInDock: !before.showInDock,
     });
     expect(operationCount()).toBe(count + 2);
     await expect(
-      core.dispatch("inf:presence:set", [before], {
+      core.dispatch("miko:presence:set", [before], {
         kind: "firstmate",
         wake: "captain",
         action: "start-at-login",
@@ -1301,7 +1301,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(shell.loginItem()).toBe(before.startAtLogin);
     expect(operationCount()).toBe(count + 3);
     wake = "captain";
-    const sharing = await core.dispatch("inf:settings:sharing:get", []);
+    const sharing = await core.dispatch("miko:settings:sharing:get", []);
     for (const action of [
       "diagnostics",
       "contribution",
@@ -1314,7 +1314,7 @@ describe("the core, driven with no Electron in the process", () => {
       "ask-first-merge",
     ])
       expect((await ask(action, {})).text).toContain("stays with the captain");
-    expect(await core.dispatch("inf:settings:sharing:get", [])).toEqual(sharing);
+    expect(await core.dispatch("miko:settings:sharing:get", [])).toEqual(sharing);
     expect(operationCount()).toBe(count + 3);
     for (const action of ["account-sign-in", "custom-connection", "decision-key", "device-address"])
       expect((await ask(action, {})).text).toBe("button offered");
@@ -1352,7 +1352,7 @@ describe("the core, driven with no Electron in the process", () => {
     await ask("forge-sign-out", { host: "gitlab.example.com" });
     expect(forgeStore.read("gitlab.example.com")).toBeUndefined();
     expect(
-      (await core.dispatch("inf:feed:recent", [])).some(
+      (await core.dispatch("miko:feed:recent", [])).some(
         (line) => line.text === "First mate · gitlab.example.com signed out",
       ),
     ).toBe(true);
@@ -1379,13 +1379,13 @@ describe("the core, driven with no Electron in the process", () => {
     console.log(
       "Piece 3 API evidence",
       JSON.stringify({
-        presence: await core.dispatch("inf:presence:get", []),
+        presence: await core.dispatch("miko:presence:get", []),
         sharingUnchanged: true,
         handed,
         records: records.map((r) => ({ title: r.title, id: r.id })),
       }),
     );
-    await core.dispatch("inf:presence:set", [before]);
+    await core.dispatch("miko:presence:set", [before]);
   });
 
   // INF-4280's audit, fixes 1 to 3: the first mate's account actions reach a computer that runs
@@ -1444,8 +1444,8 @@ describe("the core, driven with no Electron in the process", () => {
       return { ok: true };
     });
     const readAllowance = vi.spyOn(computer, "readAllowance").mockResolvedValue();
-    const home = await core.dispatch("inf:accounts:list", []);
-    const feed = async () => (await core.dispatch("inf:feed:recent", [])).map((line) => line.text);
+    const home = await core.dispatch("miko:accounts:list", []);
+    const feed = async () => (await core.dispatch("miko:feed:recent", [])).map((line) => line.text);
     try {
       await ask("account-pause", { accountId: account.id, paused: true, deviceId: "mini" });
       expect(setAccount).toHaveBeenCalledWith("mini", {
@@ -1462,9 +1462,9 @@ describe("the core, driven with no Electron in the process", () => {
       await ask("forge-sign-out", { host: "github.com", deviceId: "mini" });
       expect(signOutForge).toHaveBeenCalledWith("mini", "github.com");
       expect(await feed()).toContain("First mate · GitHub signed out on Mac mini");
-      expect(await core.dispatch("inf:accounts:list", [])).toEqual(home);
+      expect(await core.dispatch("miko:accounts:list", [])).toEqual(home);
 
-      await core.dispatch("inf:quota:refresh", []);
+      await core.dispatch("miko:quota:refresh", []);
       expect(readAllowance).toHaveBeenCalledTimes(1);
     } finally {
       for (const spy of [lastSaid, placeOf, setAccount, signOut, signOutForge, readAllowance])
@@ -1482,23 +1482,23 @@ describe("the core, driven with no Electron in the process", () => {
       recursive: true,
     });
     const granted = async () =>
-      (await core.dispatch("inf:plugins:personal:list", [])).extensions.find(
+      (await core.dispatch("miko:plugins:personal:list", [])).extensions.find(
         (extension) => extension.id === "look",
       )?.actions;
-    const before = await core.dispatch("inf:settings:appearance:get", []);
+    const before = await core.dispatch("miko:settings:appearance:get", []);
     const lines: FmEvent[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event" && (payload as FmEvent).type === "personalized")
+      if (channel === "miko:event" && (payload as FmEvent).type === "personalized")
         lines.push(payload as FmEvent);
     });
     try {
       await expect.poll(granted, { timeout: 30_000 }).toEqual(["theme", "window-size"]);
       const other = before.theme === "dark" ? "light" : "dark";
       expect(
-        await core.dispatch("inf:plugins:settings:change", ["look", "theme", { theme: other }]),
+        await core.dispatch("miko:plugins:settings:change", ["look", "theme", { theme: other }]),
       ).toEqual({ ok: true });
       // The same request the first mate's theme change builds: the rest of the look kept.
-      expect(await core.dispatch("inf:settings:appearance:get", [])).toEqual({
+      expect(await core.dispatch("miko:settings:appearance:get", [])).toEqual({
         ...before,
         theme: other,
       });
@@ -1514,7 +1514,7 @@ describe("the core, driven with no Electron in the process", () => {
       );
 
       // A setting the panel was not granted, and one no panel may have, change nothing.
-      const notGranted = await core.dispatch("inf:plugins:settings:change", [
+      const notGranted = await core.dispatch("miko:plugins:settings:change", [
         "look",
         "crew-model-names",
         { show: true },
@@ -1523,17 +1523,17 @@ describe("the core, driven with no Electron in the process", () => {
         ok: false,
         text: englishOf(said("panelChangeNotGranted", { setting: "crew-model-names" })),
       });
-      expect((await core.dispatch("inf:plugins:settings:change", ["look", "purge", {}])).ok).toBe(
+      expect((await core.dispatch("miko:plugins:settings:change", ["look", "purge", {}])).ok).toBe(
         false,
       );
       // A value its line refuses answers the line's own words.
-      const malformed = await core.dispatch("inf:plugins:settings:change", [
+      const malformed = await core.dispatch("miko:plugins:settings:change", [
         "look",
         "theme",
         { theme: "purple" },
       ]);
       expect(malformed.ok).toBe(false);
-      expect((await core.dispatch("inf:settings:appearance:get", [])).theme).toBe(other);
+      expect((await core.dispatch("miko:settings:appearance:get", [])).theme).toBe(other);
 
       // Granted project settings still never move where a project's code
       // lives or is pushed: its folder, its git address, or upstream or fork.
@@ -1542,7 +1542,7 @@ describe("the core, driven with no Electron in the process", () => {
       const project = ["theme", "window-size", "project-settings"];
       writeFileSync(at, JSON.stringify({ ...manifest, actions: project }));
       await expect.poll(granted, { timeout: 30_000 }).toEqual(project);
-      const repo = (await core.dispatch("inf:repos:list", []))[0];
+      const repo = (await core.dispatch("miko:repos:list", []))[0];
       const elsewhere = join(core.paths.personalWorkspaceDir, "elsewhere");
       for (const changes of [
         { origin: elsewhere },
@@ -1551,22 +1551,22 @@ describe("the core, driven with no Electron in the process", () => {
       ]) {
         const value = { repoId: repo?.id ?? "no-project", changes };
         expect(
-          await core.dispatch("inf:plugins:settings:change", ["look", "project-settings", value]),
+          await core.dispatch("miko:plugins:settings:change", ["look", "project-settings", value]),
         ).toEqual({ ok: false, text: englishOf(said("panelChangeOrigin")) });
       }
-      expect((await core.dispatch("inf:repos:list", []))[0]).toEqual(repo);
+      expect((await core.dispatch("miko:repos:list", []))[0]).toEqual(repo);
 
       // The grant taken out of the manifest: the next change is refused.
       writeFileSync(at, JSON.stringify({ ...manifest, actions: ["window-size"] }));
       await expect.poll(granted, { timeout: 30_000 }).toEqual(["window-size"]);
       expect(
-        (await core.dispatch("inf:plugins:settings:change", ["look", "theme", before])).ok,
+        (await core.dispatch("miko:plugins:settings:change", ["look", "theme", before])).ok,
       ).toBe(false);
-      expect((await core.dispatch("inf:settings:appearance:get", [])).theme).toBe(other);
+      expect((await core.dispatch("miko:settings:appearance:get", [])).theme).toBe(other);
     } finally {
       detach();
       rmSync(folder, { recursive: true, force: true });
-      await core.dispatch("inf:settings:appearance:set", [before]);
+      await core.dispatch("miko:settings:appearance:set", [before]);
     }
   });
 
@@ -1584,18 +1584,18 @@ describe("the core, driven with no Electron in the process", () => {
       signalStarted();
       await downloading;
     });
-    const download = core.dispatch("inf:voice:ensure-model", []);
+    const download = core.dispatch("miko:voice:ensure-model", []);
     await started;
-    const previous = await core.dispatch("inf:settings:notifications:get", []);
+    const previous = await core.dispatch("miko:settings:notifications:get", []);
     try {
-      await expect(core.dispatch("inf:settings:notifications:set", [!previous])).resolves.toBe(
+      await expect(core.dispatch("miko:settings:notifications:set", [!previous])).resolves.toBe(
         !previous,
       );
     } finally {
       finish();
       await download;
       mock.mockRestore();
-      await core.dispatch("inf:settings:notifications:set", [previous]);
+      await core.dispatch("miko:settings:notifications:set", [previous]);
     }
   });
 });

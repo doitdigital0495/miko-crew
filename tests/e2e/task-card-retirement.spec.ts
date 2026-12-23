@@ -116,7 +116,7 @@ async function closedWithoutChoices(
 
 for (const reason of ["cancelled", "failed"] as const) {
   test(`a ${reason} running crewmate retires its shown decision and keeps it retired after restart`, async () => {
-    const wrapper = recordedClient(scratchDir("infinitary-ended-client-"));
+    const wrapper = recordedClient(scratchDir("miko-crew-ended-client-"));
     let app = await launchClaudeCrew({ claudeTurns: { client: wrapper.client } });
     const title = `inspect hatches ${CLAUDE_CREW_PROMPT_MARKER} ${CLAUDE_CARD_RETIRE_MARKER}`;
     try {

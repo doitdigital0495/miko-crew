@@ -56,8 +56,8 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
   // home of its own, and the Firstmate this Mac sends, a stand-in that joins
   // at the wire as another user.
   const sshd = await startSshServer();
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("miko-crew-e2e-remote-record-"), "started");
+  const them = scratchDir("miko-crew-e2e-remote-user-");
   const ssh = sshd.ssh({
     remote: {
       HOME: them,
@@ -198,8 +198,8 @@ test("a Mac whose user runs another Firstmate's work: Add it asks once, Cancel c
   test.skip(!SSH_SERVER_AVAILABLE, "needs the Mac's own SSH server and client");
   // That user there runs work for another Firstmate already: its grant names that one's key.
   const sshd = await startSshServer();
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("miko-crew-e2e-remote-record-"), "started");
+  const them = scratchDir("miko-crew-e2e-remote-user-");
   const work = join(them, "work");
   mkdirSync(work, { recursive: true });
   writeFileSync(
@@ -282,8 +282,8 @@ test("the first reach shows the check line and sends nothing until this is the M
   process.env.PI_OFFLINE = "1";
   const sshd = await startSshServer();
   sshd.knownHosts("unknown");
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("miko-crew-e2e-remote-record-"), "started");
+  const them = scratchDir("miko-crew-e2e-remote-user-");
   const ssh = sshd.ssh({
     remote: {
       HOME: them,
@@ -348,8 +348,8 @@ test("adding a Mac by its address says how far the copy has gone: preparing it, 
   test.setTimeout(120_000);
   process.env.PI_OFFLINE = "1";
   const sshd = await startSshServer();
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("miko-crew-e2e-remote-record-"), "started");
+  const them = scratchDir("miko-crew-e2e-remote-user-");
   const ssh = sshd.ssh({
     remote: {
       HOME: them,
@@ -418,8 +418,8 @@ test("+ A computer’s address form lists Macs nearby but this one, and adds one
   process.env.PI_OFFLINE = "1";
   const sshd = await startSshServer();
   sshd.knownHosts("unknown");
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("miko-crew-e2e-remote-record-"), "started");
+  const them = scratchDir("miko-crew-e2e-remote-user-");
   const ssh = sshd.ssh({
     remote: {
       HOME: them,
@@ -534,8 +534,8 @@ test("a Mac that did not let your SSH key in asks for that user's password once,
   // Invented for this test: no person's password, and never kept anywhere.
   const PASSWORD = "invented-e2e-pw-71d3";
   const WRONG = "not-the-e2e-pw-0a9c";
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("miko-crew-e2e-remote-record-"), "started");
+  const them = scratchDir("miko-crew-e2e-remote-user-");
   const sshd = await startSshServer({ passwords: true, home: them });
   sshd.knownHosts("unknown");
   const ssh = sshd.ssh({

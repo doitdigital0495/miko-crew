@@ -84,14 +84,14 @@ export const ambientLines = {
     ],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     value: z.strictObject({
       on: z.boolean(),
       volume: ambientVolumeSchema.optional(),
       style: ambientStyleSchema.optional(),
     }),
-    line: `Play or stop the ambient music when asked, optionally at a volume of 0-100 percent and in one of its styles (${AMBIENT_STYLES.join(", ")}; ${DEFAULT_AMBIENT_STYLE} is the default; the app names cold-sleep Infinitary) or one of the person's own by its id (ambient-own-style): calm music made on the computer that follows the crew. on true plays it and on false stops it, as its sound button and its Settings switch do.`,
+    line: `Play or stop the ambient music when asked, optionally at a volume of 0-100 percent and in one of its styles (${AMBIENT_STYLES.join(", ")}; ${DEFAULT_AMBIENT_STYLE} is the default; the app names cold-sleep Miko Crew) or one of the person's own by its id (ambient-own-style): calm music made on the computer that follows the crew. on true plays it and on false stops it, as its sound button and its Settings switch do.`,
     toRequest: (v, current) => {
       const look = current as Appearance;
       const style = v.style as string | undefined;
@@ -125,8 +125,8 @@ export const ambientLines = {
     fields: ["styles"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:own-list:set",
-    current: "inf:settings:own-list:get",
+    change: "miko:settings:own-list:set",
+    current: "miko:settings:own-list:get",
     value: z.strictObject({
       save: ownStyleSchema
         .optional()

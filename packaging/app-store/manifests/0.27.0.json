@@ -12,7 +12,7 @@
     "reviewCycle": "0.27.0",
     "releaseType": "AFTER_APPROVAL"
   },
-  "whatsNew": "- Open the files a crewmate hands you on a card, including on cards you already answered.\n- Send a whole set of photos at once, and give a crewmate photos from a task's Crewmate tab.\n- The pictures you send show small under your words. Tap one to see it larger.\n- Pinch to see more of your crew.\n- A plan card shows when each part starts as a chart, after the plan's words.\n- Filter and the Home Screen widget count tasks your crew is working on now apart from idle ones.\n- Scrolling and panning stay smooth while your crew works, and the task list keeps its rows when tasks change.\n\nSome of these need the latest Infinitary on your computer.",
+  "whatsNew": "- Open the files a crewmate hands you on a card, including on cards you already answered.\n- Send a whole set of photos at once, and give a crewmate photos from a task's Crewmate tab.\n- The pictures you send show small under your words. Tap one to see it larger.\n- Pinch to see more of your crew.\n- A plan card shows when each part starts as a chart, after the plan's words.\n- Filter and the Home Screen widget count tasks your crew is working on now apart from idle ones.\n- Scrolling and panning stay smooth while your crew works, and the task list keeps its rows when tasks change.\n\nSome of these need the latest Miko Crew on your computer.",
   "content": {
     "metadataHashes": {
       "appName": "2bbc9e60b9d19f62988f24789ba0da72f5b8f109807ebb64ab3a5c8e51950bac",
@@ -255,7 +255,7 @@
     "approved": true,
     "approvedBy": "captain",
     "approvedUtc": "2026-12-06T02:56:22Z",
-    "statement": "I approve the App Store listing for Infinitary 0.27.0, build 55.1, to go live on Apple’s approval."
+    "statement": "I approve the App Store listing for Miko Crew 0.27.0, build 55.1, to go live on Apple’s approval."
   },
   "binding": {
     "algorithm": "infinitary-app-store-manifest-v1",

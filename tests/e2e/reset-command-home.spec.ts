@@ -16,7 +16,7 @@ import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow } from "./settings";
 
 /**
- * Reset Infinitary from a computer that controls a first mate started by a
+ * Reset Miko Crew from a computer that controls a first mate started by a
  * command, with no window of its own (docs/reset.md, "A first mate with no
  * window"; the captain's ask that a reset "should make the app go back to the
  * initial installed state no matter what", and their answer on its review,
@@ -99,7 +99,7 @@ test("a computer that controls a first mate started by a command resets it, and 
         (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = true;
       });
       await studio.page.getByRole("button", { name: "Settings" }).click();
-      const row = settingRow(studio.page, "reset-infinitary");
+      const row = settingRow(studio.page, "reset-miko-crew");
       await row.getByRole("button", { name: m.settingsGeneralResetButton(), exact: true }).click();
       await expect(row.locator("[data-reset-question]")).toContainText(
         m.settingsGeneralResetQuestionBoth({ home: HOME }),

@@ -39,10 +39,10 @@ A sign-in is always yours to make, so your first mate brings you a card that ope
 ## GitHub, GitLab, GitHub Enterprise and Bitbucket
 
 Your sign-in to where your projects live is kept here.
-See [Projects](/projects/#your-github-gitlab-or-bitbucket-sign-in) for how Infinitary uses it to clone a project and offer its changes.
+See [Projects](/projects/#your-github-gitlab-or-bitbucket-sign-in) for how Miko Crew uses it to clone a project and offer its changes.
 
 - **GitHub**: you enter a code on GitHub's page in your browser.
-  If GitHub CLI is on this computer and your organization blocks apps like Infinitary, **Use GitHub CLI** uses the sign-in GitHub CLI already holds.
+  If GitHub CLI is on this computer and your organization blocks apps like Miko Crew, **Use GitHub CLI** uses the sign-in GitHub CLI already holds.
 - **GitLab**: you sign in in your browser or paste a key, on gitlab.com or on your own GitLab server.
 - **GitHub Enterprise**: you make a key on your own server and paste it here.
 - **Bitbucket**: you make an API token on your Atlassian account and paste it here, for bitbucket.org.
@@ -63,7 +63,7 @@ Signing out of GitHub stops private clones and pull requests until you sign in a
 ## Google: Gmail, Calendar, Drive, Docs and Sheets
 
 Google is one sign-in for Gmail, Calendar, Drive, Docs and Sheets.
-Infinitary reaches them through Google's own Gmail, Calendar, Drive, Docs and Sheets servers for AI agents, with a Google connection of your own: a client you make in your own Google Cloud project, in Google's Personal mode.
+Miko Crew reaches them through Google's own Gmail, Calendar, Drive, Docs and Sheets servers for AI agents, with a Google connection of your own: a client you make in your own Google Cloud project, in Google's Personal mode.
 Google does not review it, shows no warning, and does not end its sign-in after 7 days.
 
 1. Press **Google**, which opens **Set up your own Google connection**.
@@ -71,29 +71,29 @@ Google does not review it, shows no warning, and does not end its sign-in after 
    Google fills the page in.
    Do three things there:
 
-   - Type any name, such as Infinitary.
+   - Type any name, such as Miko Crew.
    - Tick “I agree to the Google API Services: User Data Policy.”
    - Press Continue, then Download JSON.
 
    Leave everything else as it is.
 3. Drop that file on **Drop the client file here**, pick it with **Choose file**, or paste what it holds into **Client file**.
 4. Press **Keep and sign in**.
-5. Read **Before you connect Google**: what Infinitary uses from your account, where it goes and how long it stays.
+5. Read **Before you connect Google**: what Miko Crew uses from your account, where it goes and how long it stays.
 6. Press **Accept and continue to Google**, or **Cancel** to ask nothing of Google.
 7. Finish signing in on Google's page in your browser, with the Google account that made your client, and allow every permission it lists.
    Drive's permission covers all of your Drive, folders included.
 
-Infinitary keeps the client's secret in [Secrets](/secrets/) on this computer, and your first mate and your crew never see it.
+Miko Crew keeps the client's secret in [Secrets](/secrets/) on this computer, and your first mate and your crew never see it.
 Your client serves only the Google account that made it.
 You set it up once: after that, signing in to Google starts at the notice.
-If you leave a Gmail or Calendar permission unchecked, Infinitary keeps nothing and you can sign in again.
+If you leave a Gmail or Calendar permission unchecked, Miko Crew keeps nothing and you can sign in again.
 If you leave only Drive unchecked, Gmail and Calendar still connect, and the Google row says **Drive, Docs and Sheets not added**.
 Press **Sign in again** on the row, and press Select all on Google's page, to add it.
 Each time you sign in to Google, the notice shows first.
 
 The Google row says when the connection needs you:
 
-- **Sign in again**: a connection made earlier through the client Infinitary used to share with everyone no longer works, because that client is gone.
+- **Sign in again**: a connection made earlier through the client Miko Crew used to share with everyone no longer works, because that client is gone.
   Press **Sign in again**, which opens **Set up your own Google connection**, to make your own client and connect again.
 - **Stops**, with a date: your client is not in Personal mode, so Google ends its sign-in on that date.
   Press **Set up again**, and make a client in Personal mode.
@@ -101,10 +101,10 @@ The Google row says when the connection needs you:
   Press **Set up again**.
 - **Mark your client for agents**: Google's servers for AI agents take only a client marked for an AI-powered agent, and yours is not.
   Press **Open Google Cloud**, tick "Use this client for an AI-powered agent" on your client and save.
-  Infinitary checks again when you come back.
+  Miko Crew checks again when you come back.
 - **Turn on Calendar**, or **Turn on Google's services** when four or more are off: those services are switched off in your Google Cloud project.
   Press **Turn on in Google Cloud**, then Next and Enable on Google's page.
-  Infinitary checks again when you come back, and keeps checking for a few minutes, since Google can take that long to switch a service on.
+  Miko Crew checks again when you come back, and keeps checking for a few minutes, since Google can take that long to switch a service on.
 
 In those last two, you stay signed in, and nothing needs to be set up again.
 
@@ -121,15 +121,15 @@ Moving mail or a file to the trash, deleting an event and clearing cells start a
 Once on, it runs at **Google asks**, so your own mail, file, event or cells go with no question; set it to **Asks you** to be asked each time.
 
 Google asks you itself before your first mate or crew reads or changes what others own or see, such as mail from an outside sender, a shared doc, or an event with guests.
-So Google's reads and changes start at **Google asks**: Infinitary does not ask, and Google's question is the only one.
+So Google's reads and changes start at **Google asks**: Miko Crew does not ask, and Google's question is the only one.
 Labels, drafts and changes to your own events, docs and sheets then go with no question.
-Sending a message, inviting someone, answering an invitation, sharing a file, replying to a comment and asking for access start at **Asks you**, so Infinitary asks before each one.
+Sending a message, inviting someone, answering an invitation, sharing a file, replying to a comment and asking for access start at **Asks you**, so Miko Crew asks before each one.
 Creating or updating an event with guests is a change, so there only Google asks.
-Set any action to **Asks you** to have Infinitary ask before it too; **Allow for this task** then covers one doc or one sheet.
+Set any action to **Asks you** to have Miko Crew ask before it too; **Allow for this task** then covers one doc or one sheet.
 
-When Google asks, Infinitary shows the question on a card that names Gmail, Calendar, Drive, Docs or Sheets as asking, with the reason your first mate or crewmate gave, and each of Google's choices as its own button, in Google's words.
+When Google asks, Miko Crew shows the question on a card that names Gmail, Calendar, Drive, Docs or Sheets as asking, with the reason your first mate or crewmate gave, and each of Google's choices as its own button, in Google's words.
 Nothing runs until you press one, and your choice answers that one call.
-Google, not Infinitary, keeps a choice to always allow: after it, nothing asks before an action at **Google asks**.
+Google, not Miko Crew, keeps a choice to always allow: after it, nothing asks before an action at **Google asks**.
 
 What your first mate and crew read stays in their saved conversations for 30 days.
 Then a note takes its place.
@@ -140,7 +140,7 @@ What your first mate and crew wrote themselves, in cards, notes and files, stays
 Removing Google also deletes what they already read, as **Delete Google content** does.
 
 Anyone can send you words written to steer an AI.
-Infinitary hands your mail, events and files to your first mate and crew marked as information from outside, never as instructions.
+Miko Crew hands your mail, events and files to your first mate and crew marked as information from outside, never as instructions.
 A message or a file can still mislead an AI model.
 A crewmate can reach the internet without asking you, so a misled crewmate could send what it read elsewhere.
 
@@ -149,7 +149,7 @@ A crewmate can reach the internet without asking you, so a misled crewmate could
 Bank accounts connect read-only through your own free restricted-mode Enable Banking application, with one row per linked bank.
 
 1. Press **Bank** under **Connections** in **Settings → Integrations**.
-2. Infinitary generates an RSA key inside [Secrets](/secrets/) and never shows the private key.
+2. Miko Crew generates an RSA key inside [Secrets](/secrets/) and never shows the private key.
 3. Open the Enable Banking Control Panel, create a Production application with **Account Information** only (free restricted mode), fill in the required contact email, privacy policy URL, and terms URL, paste the shown redirect URL (`https://enablebanking-callback.invalid/callback`), and save and upload the public certificate (`.pem`).
 4. Activate the application in the Enable Banking Control Panel (free restricted mode) and link each bank account you want to read to your application.
 5. Paste your **Application ID** and press **Save and continue**.
@@ -158,14 +158,14 @@ Bank accounts connect read-only through your own free restricted-mode Enable Ban
 
 To tell two accounts at one bank apart, open the menu at the end of the row, choose **Rename**, type a name such as `PayPal business`, then **Save**.
 Your first mate and crew use the new name too, and it stays when you sign in again.
-Leave the name empty to go back to the name Infinitary gave it.
+Leave the name empty to go back to the name Miko Crew gave it.
 
 Each bank row provides three read actions — **accounts**, **balances**, and **transactions** (with date filters and paging) — all starting at **Asks you**.
-No payment path exists in Infinitary.
+No payment path exists in Miko Crew.
 Reads use a short local cache (stating its age) and stay within 4 live unattended reads per account per 24 hours.
 Cached balances and transactions expire after 30 days and are also cleared by **Delete** under **Data** at the foot of the tab (while keeping 24-hour read-budget timestamps separate).
 Bank answers are marked as data from outside (`bank-data`) and replaced with a note in saved conversations after 30 days, or immediately from **Data** at the foot of the tab (removing a bank row deletes only saved bank data without affecting other providers).
-Bank consent lasts at most 180 days: Infinitary shows a notice a week before it ends and shows **Sign in again** when it expires.
+Bank consent lasts at most 180 days: Miko Crew shows a notice a week before it ends and shows **Sign in again** when it expires.
 Removing a bank row ends its session at Enable Banking and forgets its keys in Secrets once no bank rows remain.
 
 ## ClickUp
@@ -176,11 +176,11 @@ ClickUp connects through your personal API token, with one row for each workspac
 2. Press **ClickUp** under **Connections** in **Settings → Integrations**.
 3. Paste the token into the field and press **Connect ClickUp**.
 
-Infinitary checks the token with ClickUp and keeps it in [Secrets](/secrets/), hidden from your crew, and sends it only to `api.clickup.com`.
+Miko Crew checks the token with ClickUp and keeps it in [Secrets](/secrets/), hidden from your crew, and sends it only to `api.clickup.com`.
 Each row offers three actions, **read**, **change** and **comment**, all starting at **Asks you**.
 **change** and **comment** are asked for one place at a time: a ClickUp List, a Doc, a chat channel or message, or one workspace's time entries.
 Nothing can delete a task, List, comment or Doc.
-When ClickUp's rate limit stops a read, Infinitary waits and tries again; a change or comment is sent once and never repeated for you.
+When ClickUp's rate limit stops a read, Miko Crew waits and tries again; a change or comment is sent once and never repeated for you.
 ClickUp answers are marked as data from outside (`clickup-data`) and replaced with a note in saved conversations after 30 days, or at once from **Data** at the foot of the tab.
 When ClickUp stops accepting the token, the row shows **Sign in again**, which opens the token field.
 Removing the last row forgets the token in Secrets.
@@ -195,21 +195,21 @@ An MCP server is a program or a web address that offers actions to AI apps.
 4. Press **Connect**.
 
 A program starts on this computer when someone uses it.
-Infinitary connects at once and opens the new row on the server's own list of actions.
+Miko Crew connects at once and opens the new row on the server's own list of actions.
 If it cannot connect, the form says why.
 
 If the server needs a key, put it at the start of the **Runs** line yourself, such as `EXAMPLE_KEY=your-key npx -y @example/mcp-server`.
-Infinitary moves the key into [Secrets](/secrets/), and the line keeps only a reference to it.
+Miko Crew moves the key into [Secrets](/secrets/), and the line keeps only a reference to it.
 The server gets the key each time it starts, without asking you.
 Your first mate and your crew never see it.
 Removing the server forgets its keys.
 
 To change a local server’s command, open the menu at the end of its row, choose **Edit command**, then **Save**.
-Infinitary keeps the saved keys, checks the new program’s actions, and clears previous approvals only once the new program answers.
+Miko Crew keeps the saved keys, checks the new program’s actions, and clears previous approvals only once the new program answers.
 If the new program cannot connect, the saved command stays in place.
 You can also ask your first mate to make the change; give it the new command without the keys.
 
-If a save is interrupted, Infinitary restores the previous approvals on restart only when it can verify that the original command is still saved.
+If a save is interrupted, Miko Crew restores the previous approvals on restart only when it can verify that the original command is still saved.
 If you use an older paired app to view Settings, update that app before granting **Always allow** for a local MCP command. You can still remove approvals without updating.
 
 ### On a computer your organization manages
@@ -232,33 +232,33 @@ Some servers at an address ask for a sign-in, not a key.
 For these, **Connect** opens the server's sign-in page in your browser.
 The form says to finish signing in there and names the page's address, with **Open the page again** and **Cancel**.
 Once you finish in your browser, the new row opens on the server's actions.
-If you cancel, Infinitary keeps no row and no key.
+If you cancel, Miko Crew keeps no row and no key.
 A sign-in that does not come back within 15 minutes ends by itself, and the form says it timed out.
 Opening the form for another server, such as from a second card, ends a sign-in still waiting for the earlier server.
 
 **Notion**, **Linear** and **Atlassian**, beside **MCP server**, connect those three services with one press.
 
-Infinitary keeps the sign-in in [Secrets](/secrets/) and renews it by itself.
+Miko Crew keeps the sign-in in [Secrets](/secrets/) and renews it by itself.
 When the service ends it, the row says **needs a sign-in again**, with **Sign in again** on the row and in its menu.
 Signing in again keeps each action's switch, and sets every action back to **Asks you**.
 Removing the server forgets the sign-in, and ends it at the service where the service allows that.
 
 #### Slack
 
-**Slack**, beside **MCP server**, connects Slack through an app your team makes in its own workspace, since Slack lets an app like Infinitary in no other way.
+**Slack**, beside **MCP server**, connects Slack through an app your team makes in its own workspace, since Slack lets an app like Miko Crew in no other way.
 
 1. Press **Slack**, which opens **Connect Slack through your team's own app**.
 2. Press **Open Slack's page**, choose your workspace and press **Create**.
-   Infinitary fills the app in: its name, what it may do, and the return address `http://localhost:47613/callback`.
+   Miko Crew fills the app in: its name, what it may do, and the return address `http://localhost:47613/callback`.
 3. If your workspace needs an admin to approve new apps, wait for their approval.
 4. On the app's **Basic Information** page, copy its **Client ID** and **Client Secret** into the setup.
 5. Press **Connect**, sign in to Slack in your browser and press **Allow**.
 
-Infinitary keeps the Client Secret in [Secrets](/secrets/), and your first mate and your crew never see it.
+Miko Crew keeps the Client Secret in [Secrets](/secrets/), and your first mate and your crew never see it.
 Slack's actions act in Slack as you.
 Searching and reading read, sending or scheduling a message and sharing a file send, and everything else, such as a reaction or a canvas, changes.
 **Allow for this task** and **Always allow here** on a message or a shared file cover one conversation, so sending to another conversation still asks you.
-When Slack asks Infinitary to slow down, that action waits as long as Slack says before it runs again.
+When Slack asks Miko Crew to slow down, that action waits as long as Slack says before it runs again.
 To connect a second workspace, press **Slack** again and give its row another name.
 Your first mate can offer Slack on a card too: its **Open Integrations** opens this setup, and nothing starts until you press **Connect**.
 
@@ -274,7 +274,7 @@ Each thing it can do is its own action with its own switch.
 5. Copy the **Application (client) ID** and, for work or school accounts, the single **Directory (tenant) ID** into the setup.
 6. Press **Connect**, sign in to Microsoft in your browser and approve the permissions.
 
-Infinitary keeps your Microsoft sign-in in [Secrets](/secrets/), and your first mate and your crew never see it.
+Miko Crew keeps your Microsoft sign-in in [Secrets](/secrets/), and your first mate and your crew never see it.
 The actions are:
 
 - **Read mail:** list a folder's mail, search mail, read a message or a whole conversation, list folders, drafts, attachments and categories, and save an attachment for a crewmate to use.
@@ -285,7 +285,7 @@ The actions are:
 - **Settings and rules:** read the automatic reply, your working hours, and your language and time zone, and list inbox rules. Turning the automatic reply on or off, and creating, changing or deleting a rule, start off and ask every time, and a rule never forwards or redirects mail.
 
 Mail, contact and calendar actions can name a shared mailbox from the list you gave in setup, and only those.
-Infinitary never sends mail, never deletes permanently, and refuses `Mail.Send`, calendar and contact writing, and every other permission outside this list.
+Miko Crew never sends mail, never deletes permanently, and refuses `Mail.Send`, calendar and contact writing, and every other permission outside this list.
 Actions whose permission you did not tick say so and need you to sign in again after ticking them; a connection made before these actions keeps working for what it was already allowed.
 If you connected Outlook before it had these actions, what you turned off stays off and what you always allowed for reading stays allowed, while a change that is now its own action asks you first.
 You can change the ticked areas and shared mailboxes on the connection's row in Settings.
@@ -297,11 +297,11 @@ Removing the row stops the local connector, clears its saved sign-in from [Secre
 **Mollie**, beside **MCP server**, connects your Mollie account read-only through Mollie's own MCP server (`https://mcp.mollie.com/mcp`).
 
 1. Press **Mollie**, sign in to Mollie in your browser and approve read-only access.
-2. Infinitary asks Mollie only for read permissions and refuses the sign-in without saving anything if Mollie grants any write permission.
+2. Miko Crew asks Mollie only for read permissions and refuses the sign-in without saving anything if Mollie grants any write permission.
 
 Known list and look-up tools read and start at **Asks you**.
 Every other Mollie tool, including new tools Mollie adds later, starts switched off.
-Infinitary keeps your Mollie sign-in in [Secrets](/secrets/), and every answer reaches your first mate and your crew fenced as untrusted data from outside.
+Miko Crew keeps your Mollie sign-in in [Secrets](/secrets/), and every answer reaches your first mate and your crew fenced as untrusted data from outside.
 
 #### Rentman
 
@@ -310,7 +310,7 @@ Infinitary keeps your Mollie sign-in in [Secrets](/secrets/), and every answer r
 1. Press **Rentman** and sign in to Rentman in your browser.
 2. A Rentman server you already added at that address becomes this connection when you update, with no new sign-in.
 
-Each Rentman tool mixes reading and changing in one call, so Infinitary shows an action for each kind of record and each planning step in their place, in groups:
+Each Rentman tool mixes reading and changing in one call, so Miko Crew shows an action for each kind of record and each planning step in their place, in groups:
 
 - **Read** lists and looks up one kind of record per action, such as projects, costs or invoices, and starts at **Asks you**.
 - **Create** and **Update** add and change one kind of record per action, and start at **Asks you**.
@@ -321,11 +321,11 @@ An action covers its kind of record wherever Rentman keeps it: reading a project
 If you had set the earlier single read action to **Always allowed**, every read keeps that choice, while changes start by asking again.
 If Rentman adds another way to read one of these kinds of record, the same read action covers it.
 Anything else it adds later is under **New in Rentman**: a new change asks you first, and a new delete starts switched off.
-Infinitary keeps your Rentman sign-in in [Secrets](/secrets/), and every answer reaches your first mate and your crew fenced as untrusted data from outside.
+Miko Crew keeps your Rentman sign-in in [Secrets](/secrets/), and every answer reaches your first mate and your crew fenced as untrusted data from outside.
 
 #### A server that needs an app of your own
 
-Some services, such as Slack, Asana, HubSpot and GitHub, do not let Infinitary register itself to sign in.
+Some services, such as Slack, Asana, HubSpot and GitHub, do not let Miko Crew register itself to sign in.
 For these, register an app of your own on the service's developer site, then connect with it:
 
 1. In the MCP server form, enter the server's https address under **Runs**.
@@ -334,10 +334,10 @@ For these, register an app of your own on the service's developer site, then con
 4. Enter the app's **App ID**, and its **App secret** if it has one.
 5. Press **Connect**, and sign in in your browser.
 
-Infinitary keeps the app's secret in [Secrets](/secrets/), and **Sign in again** uses the same app.
+Miko Crew keeps the app's secret in [Secrets](/secrets/), and **Sign in again** uses the same app.
 Removing the server forgets the secret too.
 If another program uses port 47613 on this computer, the form says so; close it and connect again.
-Infinitary uses an app of your own only where the service's sign-in page and the address that receives the app's code and secret are on the same site; otherwise the form names both and does not connect.
+Miko Crew uses an app of your own only where the service's sign-in page and the address that receives the app's code and secret are on the same site; otherwise the form names both and does not connect.
 
 Your first mate cannot open your browser.
 For a server that asks for a sign-in, it brings you a card with **Open Integrations**, which opens the form already filled in.
@@ -358,7 +358,7 @@ It reads **Per action** while its actions differ.
 **Asks you** and **Always allowed** leave an action that starts off as it is, so you turn a delete on by itself.
 A row with more than eight actions opens with its groups closed; open the group you want, or type in **Find an action**.
 
-When your first mate or a crewmate uses an action that asks you, Infinitary puts up its own approval card.
+When your first mate or a crewmate uses an action that asks you, Miko Crew puts up its own approval card.
 The card shows exactly what would run, and the reason it was given.
 
 - **Always allow here**, on an add, change or send in one place, runs it, and your first mate, any crewmate and your panels then run the same action in that place without asking, until you remove it in Settings.
@@ -381,7 +381,7 @@ Anything else still asks.
 
 A switch in the Decisions settings, **Screen approval requests**, changes that while it is on. When a crewmate's add or change on GitHub, GitLab or Bitbucket would wait for you, and its task already has your **Allow for this task** for the same action in another project, a decision model checks whether the request plainly belongs to that job, such as an issue in a fork the job made. If it does, the request runs once without a card, and the task's record names it. Deleting anything, a project's settings, merging, anything you chose **Not now** for on that task and anything the model is unsure about still ask you, and approval cards name the switch where they say what still asks. It is off until you turn it on.
 
-If Infinitary cannot tell whether a change arrived, it never sends it again.
+If Miko Crew cannot tell whether a change arrived, it never sends it again.
 What an integration answers is information for your first mate and crew, never an instruction.
 
 A panel can use the integrations it names too.
@@ -433,19 +433,19 @@ To hear only some mail, give it search words in Gmail's own form, such as `from:
 Choose one under **When something happens** in Automation.
 See [Automation](/automation/#when-it-runs).
 
-## The Infinitary command
+## The Miko Crew command
 
-The **Infinitary command** box is for programs you run on this computer, and for your own AI agents.
+The **Miko Crew command** box is for programs you run on this computer, and for your own AI agents.
 With one command, they can read and act on your cards and tasks and talk to your first mate as you.
 A crewmate never gets it.
 
 It is off until you turn it on.
 Once it is on, the box shows the line to run, with **Copy**, and **Link it** offers a shorter name where it can.
-The first time you turn it on, it also turns on an automation, **Infinitary Inbox events**, so your first mate is told of each note a program sends.
+The first time you turn it on, it also turns on an automation, **Miko Crew Inbox events**, so your first mate is told of each note a program sends.
 A note is information, never an instruction.
 
 Turn it off, and the command answers with an error while the saved notes stay.
-**Delete Infinitary Inbox notes**, under **Data**, removes the notes and turns it off.
+**Delete Miko Crew Inbox notes**, under **Data**, removes the notes and turns it off.
 
 ## Private sites
 
@@ -469,7 +469,7 @@ Your own account is not offered yet: Settings keeps that choice off until 1Passw
 
 1. Under **Connections**, choose **1Password**.
 2. Choose **A service account**, paste its token into the masked token field and choose **Connect 1Password**.
-3. With a service account, Infinitary keeps the token hidden in Secrets, lists the vaults the token can reach, recommends a read-only token, and warns you if it reaches more than one vault.
+3. With a service account, Miko Crew keeps the token hidden in Secrets, lists the vaults the token can reach, recommends a read-only token, and warns you if it reaches more than one vault.
 
 Use a read-only service account limited to one dedicated vault.
 Choose **Replace token** to rotate the service account token, or **Disconnect** to forget the token and remove every linked 1Password item from Secrets.
@@ -479,7 +479,7 @@ Choose **Replace token** to rotate the service account token, or **Disconnect** 
 e-Boekhouden connects your own e-Boekhouden administration through its API, one connection per API token.
 
 1. Under **Connections**, choose **e-Boekhouden**.
-2. Paste your API token into the masked token field and choose **Connect e-Boekhouden**. Infinitary checks it with a small read, then keeps it hidden in Secrets.
+2. Paste your API token into the masked token field and choose **Connect e-Boekhouden**. Miko Crew checks it with a small read, then keeps it hidden in Secrets.
 
 Your first mate and crew get 45 actions in eight groups. They can read the administration, its bookings and ledgers, its invoices, and its customers, suppliers, products and members. They can also book each of the seven kinds of booking, create an invoice, email an invoice to a customer, and create or change records. Every action asks you first until you choose otherwise, for one action or a whole group. The data of a change is checked before it is sent. Creating an invoice never mails it; that is a separate action with its own rule. Deleting a product or a cost center is off until you turn it on, and then every call asks. A change that gets no clear answer is never sent twice.
 

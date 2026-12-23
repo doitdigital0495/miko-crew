@@ -43,7 +43,7 @@ export function codingSpec(input: {
     shape: {
       turns: "rolling",
       record: {
-        dir: input.recordDir ?? scratchDir("infinitary-coding-record-"),
+        dir: input.recordDir ?? scratchDir("miko-crew-coding-record-"),
         ...(input.resume ? { resume: input.resume } : {}),
         ...(input.stamp ? { stamp: input.stamp } : {}),
       },

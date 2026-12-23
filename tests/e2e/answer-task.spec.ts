@@ -80,7 +80,7 @@ test.beforeAll(async () => {
   launched = await launchApp({
     withMockProvider: true,
     scenarios: [ownRentAnswer, answerTask],
-    userDataDir: scratchDir("infinitary-answer-task-"),
+    userDataDir: scratchDir("miko-crew-answer-task-"),
   });
 });
 
@@ -225,7 +225,7 @@ test("INF-1879: putting an answer plan away keeps its choices and task alive unt
   const own = await launchApp({
     withMockProvider: true,
     scenarios: [answerTask],
-    userDataDir: scratchDir("infinitary-answer-put-away-"),
+    userDataDir: scratchDir("miko-crew-answer-put-away-"),
   });
   const { page } = own;
   try {
@@ -287,7 +287,7 @@ test("a choice on an answer task's consent card resumes its crewmate, and the an
   const own = await launchApp({
     withMockProvider: true,
     scenarios: [answerConsent],
-    userDataDir: scratchDir("infinitary-answer-consent-"),
+    userDataDir: scratchDir("miko-crew-answer-consent-"),
   });
   try {
     const { page, mockProvider } = own;
@@ -438,7 +438,7 @@ test("a Firstmate note on an answer task stays up after settle_task answered", a
   const own = await launchApp({
     withMockProvider: true,
     scenarios: [ownRentAnswer, answerTask],
-    userDataDir: scratchDir("infinitary-answer-note-stays-"),
+    userDataDir: scratchDir("miko-crew-answer-note-stays-"),
   });
   try {
     const { page } = own;

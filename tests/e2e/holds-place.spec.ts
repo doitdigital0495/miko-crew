@@ -26,7 +26,7 @@ const OTHER = "Another question";
 const request = `${FM_THREAD_PROMPT_MARKER} holds-place-example`;
 
 test("a declared continuity card keeps replies, closes choices, returns forward and survives restart", async () => {
-  const userDataDir = scratchDir("infinitary-continuity-");
+  const userDataDir = scratchDir("miko-crew-continuity-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "another-card",
@@ -103,7 +103,7 @@ test("a declared continuity card keeps replies, closes choices, returns forward 
 // arrival that takes the stage, so it waits as new while the captain types.
 test("a declared continuity card waits as new while the captain types in the shown card", async () => {
   const typing = "Where should the crew meet";
-  const userDataDir = scratchDir("infinitary-continuity-typing-");
+  const userDataDir = scratchDir("miko-crew-continuity-typing-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "typing-card",

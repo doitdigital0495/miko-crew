@@ -8,11 +8,11 @@ source:
     "f3732e6db15a8581"
   "#next":
     "f5989e32022b6bee"
-title: Infinitary 是什么
-description: Infinitary 是你自己的 AI 工作室，一款桌面应用，由一位大副和一队 AI 船员在你自己的电脑上完成工作。
+title: Miko Crew 是什么
+description: Miko Crew 是你自己的 AI 工作室，一款桌面应用，由一位大副和一队 AI 船员在你自己的电脑上完成工作。
 ---
 
-Infinitary 是你自己的 AI 工作室。
+Miko Crew 是你自己的 AI 工作室。
 它是一款适用于 macOS、Linux 和 Windows 的桌面应用。
 你只与一位大副交谈，由一队 AI 船员完成工作。
 
@@ -29,20 +29,20 @@ Infinitary 是你自己的 AI 工作室。
 
 ## 属于你自己 {#your-own}
 
-Infinitary 在你的电脑上运行，使用你已有的 AI 订阅。
+Miko Crew 在你的电脑上运行，使用你已有的 AI 订阅。
 
 - **你的电脑。**
   大副、船员们和你的项目都在你的电脑上。
   工作在你自己项目的工作副本中进行。
 - **你的订阅。**
-  Infinitary 通过你已有的订阅工作。
+  Miko Crew 通过你已有的订阅工作。
   没有点数，也不计量：服务商的账单就是你的模型账单。
 - **你的记录。**
   每个任务都会留下一份记录：你要求了什么、改动了什么、证据，以及你的决定。
 
 ## 下一步 {#next}
 
-- [安装 Infinitary](/zh-hans/install/)
+- [安装 Miko Crew](/zh-hans/install/)
 - [首次启动](/zh-hans/first-launch/)
 - [你的第一个任务](/zh-hans/your-first-task/)
 - [你可以要求什么](/zh-hans/what-you-can-ask-for/)

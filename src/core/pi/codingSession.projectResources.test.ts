@@ -56,7 +56,7 @@ function plantSkill(root: string, name: string, description: string): string {
 
 /** A working copy inside a folder of its own, beside the app's agentDir. */
 async function world() {
-  const root = scratchDir("infinitary-pi-project-");
+  const root = scratchDir("miko-crew-pi-project-");
   const store = join(root, "store");
   mkdirSync(store, { recursive: true, mode: 0o700 });
   const modelsPath = join(store, "models.json");
@@ -263,7 +263,7 @@ it("INF-2054 keeps a session's runbook skills where its prompt names them while 
   // once (FIRS-5); the next one opens here after the runbooks were switched
   // off, so it serves none.
   const { open, system } = await world();
-  const recordDir = scratchDir("infinitary-pi-record-");
+  const recordDir = scratchDir("miko-crew-pi-record-");
   const runbookSkills = new Runbooks(
     join(process.cwd(), "resources/runbooks"),
     new SettingsStore(openInMemoryDatabase()),

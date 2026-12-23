@@ -80,7 +80,7 @@ export async function world(
     >;
     /** Added by its address over Remote Login, which `RemoteLogin` updates. */
     remoteLogin?: string;
-    /** The spelling of channel names the home writes: Infinitary's, standing in a home that moved to it. */
+    /** The spelling of channel names the home writes: Miko Crew's, standing in a home that moved to it. */
     speaks?: Spelling;
     /** Its work folder is in Firstmate 3000's data folder, as an installed app keeps it, not one a test named. */
     inDataFolder?: boolean;

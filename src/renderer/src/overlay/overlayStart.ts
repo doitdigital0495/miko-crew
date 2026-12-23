@@ -15,7 +15,7 @@ import { useShellStore } from "../app/store";
  * turn and the events that draw the newest round - and nothing else -
  * no board, crew, voice or first mate's pointing, which would change the
  * card being read. It never takes a notification's card
- * (`inf:cards:take-notified`): that is the click's.
+ * (`miko:cards:take-notified`): that is the click's.
  */
 let drafts: DraftSync | null = null;
 

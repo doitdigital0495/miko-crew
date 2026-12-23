@@ -74,7 +74,7 @@ function writeLoggingGh(dir: string): string {
 }
 
 test.beforeAll(async () => {
-  const userDataDir = scratchDir("infinitary-forge-seam-");
+  const userDataDir = scratchDir("miko-crew-forge-seam-");
   bare = join(userDataDir, "host.git");
   git("init", "--bare", "--initial-branch=main", bare);
   const plain = join(userDataDir, "plainhost");

@@ -83,7 +83,7 @@ test("at the smallest window a tall draft stays in view and clear of the card, a
   if (!layer) throw new Error("The window drew no card layer");
   await userEvent.click(cardLeave());
   await expect.element(title).not.toBeInTheDocument();
-  expect(bridge.requests("inf:cards:close").map(([id]) => id)).toEqual([CARD_ID]);
+  expect(bridge.requests("miko:cards:close").map(([id]) => id)).toEqual([CARD_ID]);
   expect(field.value).toBe(draft);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

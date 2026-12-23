@@ -200,7 +200,7 @@ test("Recent tasks sort by cost before paging, using the keyboard", async () => 
  * is, and a new period starts it over at ten.
  */
 test("Usage groups where it went by project and lists recent tasks ten at a time, from the keyboard", async () => {
-  const userDataDir = scratchDir("infinitary-usage-recent-");
+  const userDataDir = scratchDir("miko-crew-usage-recent-");
   seedUsageLedger(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -280,7 +280,7 @@ test("Usage groups where it went by project and lists recent tasks ten at a time
 });
 
 test("Usage preserves category coverage through the ledger, filters and model details", async () => {
-  const userDataDir = scratchDir("infinitary-token-coverage-");
+  const userDataDir = scratchDir("miko-crew-token-coverage-");
   seedTokenCoverageLedger(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -347,7 +347,7 @@ test("Usage preserves category coverage through the ledger, filters and model de
  * All when Usage opens again.
  */
 test("Cost per task draws the median finished task and filters by project and kind, from the keyboard", async () => {
-  const userDataDir = scratchDir("infinitary-usage-cost-");
+  const userDataDir = scratchDir("miko-crew-usage-cost-");
   seedCostPerTaskLedger(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -462,7 +462,7 @@ test("Cost per task draws the median finished task and filters by project and ki
  * approved plan: "The app remembers them").
  */
 test("Wrapped draws the crew's numbers, swaps them on the picture and saves the PNG, all from the keyboard", async () => {
-  const userDataDir = scratchDir("infinitary-usage-wrapped-");
+  const userDataDir = scratchDir("miko-crew-usage-wrapped-");
   seedCostPerTaskLedger(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -560,7 +560,7 @@ test("Wrapped draws the crew's numbers, swaps them on the picture and saves the 
 
     await test.step("Save picture opens the save sheet in Downloads and keeps a 1080 x 1350 PNG where it was pointed", async () => {
       const downloads = await app.evaluate(({ app: electron }) => electron.getPath("downloads"));
-      const chosen = join(scratchDir("infinitary-usage-wrapped-saved-"), "My Wrapped.png");
+      const chosen = join(scratchDir("miko-crew-usage-wrapped-saved-"), "My Wrapped.png");
       // The system sheet cannot be driven by keys here: it answers the path a person would choose.
       await app.evaluate(({ dialog }, filePath) => {
         const asked: unknown[] = [];
@@ -621,7 +621,7 @@ const WRAPPED_CARD_TITLE = "Your Wrapped is ready";
  * mate's Open Wrapped button opens the view too. In November the door is gone.
  */
 test("the top bar's Wrapped door opens Wrapped in December and quiets once used, by keys", async () => {
-  const userDataDir = scratchDir("infinitary-usage-wrapped-door-");
+  const userDataDir = scratchDir("miko-crew-usage-wrapped-door-");
   seedCostPerTaskLedger(userDataDir);
   const db = openDatabase(userDataDir);
   try {
@@ -734,7 +734,7 @@ test("the top bar's Wrapped door opens Wrapped in December and quiets once used,
 
 // A home where nothing has finished yet has no Wrapped to show, so December brings no door.
 test("a home with nothing finished shows no Wrapped door in December", async () => {
-  const userDataDir = scratchDir("infinitary-usage-wrapped-none-");
+  const userDataDir = scratchDir("miko-crew-usage-wrapped-none-");
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { page } = launched;

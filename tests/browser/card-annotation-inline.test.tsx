@@ -49,7 +49,7 @@ test("Point at leads the card's head, keeps its keyboard action and its visible 
   // input, placed towards the left end". Add files sits inside the pill, left of the words.
   const addFiles = page.getByRole("button", { name: m.cardThreadAddFiles(), exact: true });
   await expect.element(addFiles).toBeVisible();
-  const pill = field.closest(".inf-reply-pill");
+  const pill = field.closest(".miko-reply-pill");
   if (!pill) throw new Error("The reply field sits in no pill");
   expect(pill.contains(addFiles.element())).toBe(true);
   expect(addFiles.element().getBoundingClientRect().right).toBeLessThanOrEqual(

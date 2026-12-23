@@ -132,7 +132,7 @@ let github: GitHubStub;
 let jev: StubJev;
 
 test.beforeEach(async () => {
-  const userDataDir = scratchDir("infinitary-review-model-");
+  const userDataDir = scratchDir("miko-crew-review-model-");
   const repo = seedRepo(userDataDir);
   const repoDir = repo.repoDir;
   github = await startGitHubStub();

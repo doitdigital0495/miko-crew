@@ -455,7 +455,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
         },
       ],
     });
-    const picture = join(scratchDir("infinitary-takeover-"), "meter.png");
+    const picture = join(scratchDir("miko-crew-takeover-"), "meter.png");
     writeFileSync(picture, "the meter as it stood");
     await keepHandoverFiles([picture], crewmateHandoverDir(paths, "t-blocked"));
     await agent.converse("take over the meter fix");
@@ -509,13 +509,13 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });
 
-  // INF-8: INF-3, moved from firstmate-3000's project into Infinitary's,
+  // INF-8: INF-3, moved from firstmate-3000's project into Miko Crew's,
   // still worked in the old repository and would have opened its pull
   // request there.
   it("moves a planned task with update_task's project into that project's repository, where it starts", async () => {
     const { agent, specs, tasks, repos } = setup();
     const folder = (name: string, origin: string) => {
-      const dir = scratchDir(`infinitary-move-${name}-`);
+      const dir = scratchDir(`miko-crew-move-${name}-`);
       execFileSync("git", ["init", "--initial-branch=main", dir], { stdio: "pipe" });
       execFileSync("git", ["-C", dir, "remote", "add", "origin", origin], { stdio: "pipe" });
       return dir;
@@ -573,7 +573,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
   it("judges where a task runs in the project the same update_task moves it to", async () => {
     const { agent, specs, tasks, repos } = setup();
     const notes = await repos.setup({ kind: "init", name: "notes", key: "NOTE" });
-    const dir = scratchDir("infinitary-move-infinitary-");
+    const dir = scratchDir("miko-crew-move-infinitary-");
     execFileSync("git", ["init", "--initial-branch=main", dir], { stdio: "pipe" });
     execFileSync(
       "git",
@@ -1153,7 +1153,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     const refusal =
       "Nothing was filed. An unsafe data reader only answers in words: give it the read-only constraint, and neither operation, in_folder nor result_schema.";
     expect(await text("create_task", waiting)).toBe(refusal);
-    const personal = repos.ensurePersonal(scratchDir("infinitary-personal-"));
+    const personal = repos.ensurePersonal(scratchDir("miko-crew-personal-"));
     expect(
       await text("create_task", {
         ...waiting,
@@ -1213,7 +1213,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
           host: "github.com",
           owner: "example",
           name: "nimbus-api",
-          branch: "inf/feature-a1b2",
+          branch: "miko/feature-a1b2",
           delivery: "direct-pr",
           method: "squash",
         },

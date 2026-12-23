@@ -52,7 +52,7 @@ const RUNNING = [{ name: "unit-tests", status: "in_progress", conclusion: null }
  */
 test("a chain of parts starts each part at the approval of the part under it and merges in order", async () => {
   test.setTimeout(6 * 60_000);
-  const userDataDir = scratchDir("infinitary-part-at-approval-");
+  const userDataDir = scratchDir("miko-crew-part-at-approval-");
   const { repoDir } = seedRepo(userDataDir);
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" })

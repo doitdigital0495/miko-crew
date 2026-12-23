@@ -115,46 +115,46 @@ describe("markWordings", () => {
 
 // Intent: INF-11387's approved plan, part any-card-wording (outside request
 // #406): any card shows wording already in force beside the proposed wording
-// in <figure data-inf-wording>, plain-text quotes the author writes, and every
+// in <figure data-miko-wording>, plain-text quotes the author writes, and every
 // reader draws them labelled and marked through cardBodyMarkup.
 describe("withWordings", () => {
   it("labels both quotes and marks what changed, keeping each quote's own tag and escaping", () => {
     expect(
       withWordings(
-        "<p>Reword it?</p><figure data-inf-wording>" +
-          "<blockquote data-inf-before>\n  Merge &lt;only&gt; on green.\n</blockquote>" +
-          '<blockquote data-inf-after data-inf-target="40">Merge &lt;only&gt; on green &amp; reviewed.</blockquote>' +
+        "<p>Reword it?</p><figure data-miko-wording>" +
+          "<blockquote data-miko-before>\n  Merge &lt;only&gt; on green.\n</blockquote>" +
+          '<blockquote data-miko-after data-miko-target="40">Merge &lt;only&gt; on green &amp; reviewed.</blockquote>' +
           "</figure>",
       ),
     ).toBe(
-      "<p>Reword it?</p><figure data-inf-wording>" +
-        '<div data-inf-wording-side="before"><p class="inf-quote-k">Current wording</p>' +
-        "<blockquote data-inf-before>Merge &lt;only&gt; on green.</blockquote></div>" +
-        '<div data-inf-wording-side="after"><p class="inf-quote-k">Proposed wording</p>' +
-        '<blockquote data-inf-after data-inf-target="40">Merge &lt;only&gt; on green <ins>&amp; reviewed</ins>.</blockquote></div>' +
+      "<p>Reword it?</p><figure data-miko-wording>" +
+        '<div data-miko-wording-side="before"><p class="miko-quote-k">Current wording</p>' +
+        "<blockquote data-miko-before>Merge &lt;only&gt; on green.</blockquote></div>" +
+        '<div data-miko-wording-side="after"><p class="miko-quote-k">Proposed wording</p>' +
+        '<blockquote data-miko-after data-miko-target="40">Merge &lt;only&gt; on green <ins>&amp; reviewed</ins>.</blockquote></div>' +
         "</figure>",
     );
   });
 
   it("leaves a figure it cannot draw as written", () => {
     const written = [
-      "<figure data-inf-wording><blockquote data-inf-before>Run the <strong>full</strong> suite.</blockquote><blockquote data-inf-after>Run the reached tests.</blockquote></figure>",
-      "<figure data-inf-wording><blockquote data-inf-before>Run the full suite.</blockquote></figure>",
-      "<figure data-inf-wording><blockquote data-inf-before>One.</blockquote><blockquote data-inf-before>Two.</blockquote><blockquote data-inf-after>Three.</blockquote></figure>",
-      "<figure><blockquote data-inf-before>Run the full suite.</blockquote><blockquote data-inf-after>Run the reached tests.</blockquote></figure>",
-      "<figure data-inf-wording><blockquote data-inf-before>Run the full suite.</blockquote><blockquote data-inf-after>Run the reached tests.</figure><p>Keep it?</p>",
-      "<figure data-inf-wording><blockquote data-inf-before>Run the full suite.</blockquote><blockquote data-inf-after>Run the reached tests.</blockquote>",
+      "<figure data-miko-wording><blockquote data-miko-before>Run the <strong>full</strong> suite.</blockquote><blockquote data-miko-after>Run the reached tests.</blockquote></figure>",
+      "<figure data-miko-wording><blockquote data-miko-before>Run the full suite.</blockquote></figure>",
+      "<figure data-miko-wording><blockquote data-miko-before>One.</blockquote><blockquote data-miko-before>Two.</blockquote><blockquote data-miko-after>Three.</blockquote></figure>",
+      "<figure><blockquote data-miko-before>Run the full suite.</blockquote><blockquote data-miko-after>Run the reached tests.</blockquote></figure>",
+      "<figure data-miko-wording><blockquote data-miko-before>Run the full suite.</blockquote><blockquote data-miko-after>Run the reached tests.</figure><p>Keep it?</p>",
+      "<figure data-miko-wording><blockquote data-miko-before>Run the full suite.</blockquote><blockquote data-miko-after>Run the reached tests.</blockquote>",
     ];
     for (const body of written) expect(withWordings(body)).toBe(body);
   });
 
   it("is drawn by cardBodyMarkup, the function every reader builds a body with", () => {
     const { html } = cardBodyMarkup(
-      "<p>Reword it?</p><figure data-inf-wording><blockquote data-inf-before>Ask before merging.</blockquote><blockquote data-inf-after>Ask before merging docs.</blockquote></figure>",
+      "<p>Reword it?</p><figure data-miko-wording><blockquote data-miko-before>Ask before merging.</blockquote><blockquote data-miko-after>Ask before merging docs.</blockquote></figure>",
     );
     const drawn = parseDocument(html, { decodeEntities: true });
     expect(
-      DomUtils.findAll((e) => e.attribs["data-inf-wording-side"] !== undefined, drawn.children).map(
+      DomUtils.findAll((e) => e.attribs["data-miko-wording-side"] !== undefined, drawn.children).map(
         (side) => DomUtils.textContent(side),
       ),
     ).toEqual(["Current wordingAsk before merging.", "Proposed wordingAsk before merging docs."]);
@@ -252,10 +252,10 @@ const AROUND = [
 ] as const;
 /** Figures the app leaves as written: markup in a quote, a quote missing, doubled or unclosed. */
 const UNDRAWN = [
-  "<figure data-inf-wording><blockquote data-inf-before>Run the <strong>full</strong> suite.</blockquote><blockquote data-inf-after>Run the reached tests.</blockquote></figure>",
-  "<figure data-inf-wording><blockquote data-inf-after>Only the new wording.</blockquote></figure>",
-  "<figure data-inf-wording><blockquote data-inf-before>One.</blockquote><blockquote data-inf-before>Two.</blockquote><blockquote data-inf-after>Three.</blockquote></figure>",
-  "<figure data-inf-wording><blockquote data-inf-before>Run the full suite.</blockquote><blockquote data-inf-after>Run the reached tests.</figure>",
+  "<figure data-miko-wording><blockquote data-miko-before>Run the <strong>full</strong> suite.</blockquote><blockquote data-miko-after>Run the reached tests.</blockquote></figure>",
+  "<figure data-miko-wording><blockquote data-miko-after>Only the new wording.</blockquote></figure>",
+  "<figure data-miko-wording><blockquote data-miko-before>One.</blockquote><blockquote data-miko-before>Two.</blockquote><blockquote data-miko-after>Three.</blockquote></figure>",
+  "<figure data-miko-wording><blockquote data-miko-before>Run the full suite.</blockquote><blockquote data-miko-after>Run the reached tests.</figure>",
 ] as const;
 
 /** A quote's wording as an author writes it: escaped, sometimes with entities and edge lines. */
@@ -286,7 +286,7 @@ describe("withWordings over generated card bodies", () => {
           const edits = Math.floor(next() * 4);
           for (let edit = 0; edit < edits; edit += 1) proposed = reword(next, proposed);
           segments.push({
-            html: `<figure data-inf-wording><blockquote data-inf-before>${written(next, current)}</blockquote><blockquote data-inf-after>${written(next, proposed)}</blockquote></figure>`,
+            html: `<figure data-miko-wording><blockquote data-miko-before>${written(next, current)}</blockquote><blockquote data-miko-after>${written(next, proposed)}</blockquote></figure>`,
             wordings: [current.trim(), proposed.trim()],
           });
         }
@@ -307,10 +307,10 @@ describe("withWordings over generated card bodies", () => {
         const end = drawn.indexOf("</figure>", at) + "</figure>".length;
         const figure = parseDocument(drawn.slice(at, end), { decodeEntities: true });
         const sides = DomUtils.findAll(
-          (e) => e.attribs["data-inf-wording-side"] !== undefined,
+          (e) => e.attribs["data-miko-wording-side"] !== undefined,
           figure.children,
         ).map((side) => ({
-          key: side.attribs["data-inf-wording-side"],
+          key: side.attribs["data-miko-wording-side"],
           label: DomUtils.textContent(DomUtils.findAll((e) => e.name === "p", side.children)),
           words: DomUtils.textContent(
             DomUtils.findAll((e) => e.name === "blockquote", side.children),

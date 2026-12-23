@@ -23,7 +23,7 @@ vi.setConfig({ testTimeout: 10_000 });
 
 let dir: string;
 beforeAll(async () => {
-  dir = scratchDir("infinitary-freeze-memory-");
+  dir = scratchDir("miko-crew-freeze-memory-");
   const root = resolve(__dirname, "../../..");
   await build({
     configFile: false,

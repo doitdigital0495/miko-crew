@@ -99,9 +99,9 @@ test("a /feedback report shows its exact issue for review and publishes it once 
     await input.press("Enter");
     const card = shownCard(page, FEEDBACK_CARD_TITLE);
     await expect(card).toBeVisible({ timeout: 60_000 });
-    const strip = cardBody(page, FEEDBACK_CARD_TITLE).locator("[data-inf-call-feedback]");
-    await expect(strip.locator("[data-inf-call-title]")).toHaveText(FEEDBACK_ISSUE_TITLE);
-    const shown = (await strip.locator("[data-inf-call-body]").textContent()) ?? "";
+    const strip = cardBody(page, FEEDBACK_CARD_TITLE).locator("[data-miko-call-feedback]");
+    await expect(strip.locator("[data-miko-call-title]")).toHaveText(FEEDBACK_ISSUE_TITLE);
+    const shown = (await strip.locator("[data-miko-call-body]").textContent()) ?? "";
     // The crewmate's words lead; the host added the diagnostics and its mark beneath.
     expect(shown.startsWith(FEEDBACK_WORDS)).toBe(true);
     expect(shown).toContain("<!-- infinitary-feedback v1 kind=bug");
@@ -241,8 +241,8 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
     )
     .toContain(FEEDBACK_CARD_TITLE);
   await showCard(page, FEEDBACK_CARD_TITLE);
-  const strip = cardBody(page, FEEDBACK_CARD_TITLE).locator("[data-inf-call-feedback]");
-  await expect(strip.locator("[data-inf-call-title]")).toHaveText(FEEDBACK_ISSUE_TITLE);
+  const strip = cardBody(page, FEEDBACK_CARD_TITLE).locator("[data-miko-call-feedback]");
+  await expect(strip.locator("[data-miko-call-title]")).toHaveText(FEEDBACK_ISSUE_TITLE);
   expect(stub.openedIssues()).toEqual([]);
   if (evidence) await page.screenshot({ path: join(evidence, "feedback-stuck-review-card.png") });
 });

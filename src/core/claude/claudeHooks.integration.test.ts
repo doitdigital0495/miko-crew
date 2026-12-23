@@ -158,7 +158,7 @@ describe("a person's hooks on the boxed Claude client", () => {
 
 /** A script at an absolute path, as an administrator installs one, that counts its runs. */
 function counter(): { command: string; runs: () => number } {
-  const dir = scratchDir("infinitary-organization-hook-");
+  const dir = scratchDir("miko-crew-organization-hook-");
   const log = join(dir, "runs.log");
   const command = join(dir, "count.sh");
   writeFileSync(command, `#!/bin/sh\ncat >/dev/null\necho run >> '${log}'\nexit 0\n`);
@@ -187,7 +187,7 @@ const tier = (command: string) => ({
 describe("an organization's hook on the boxed Claude client", () => {
   /** The SDK's client running `settings` as its own, after the session's own settings. */
   function clientRunning(settings: object): string {
-    const path = join(scratchDir("infinitary-claude-hooks-client-"), "claude");
+    const path = join(scratchDir("miko-crew-claude-hooks-client-"), "claude");
     writeFileSync(
       path,
       `#!/bin/sh\nexec '${sdkBundledClaudeClient()}' "$@" --settings '${JSON.stringify(settings)}'\n`,
@@ -247,7 +247,7 @@ describe.runIf(TIER_FILE)("an organization's hook in the client's real managed t
   });
 
   it("stops a crewmate's command when the tier's hook denies it", async () => {
-    const deny = join(scratchDir("infinitary-tier-deny-"), "deny.sh");
+    const deny = join(scratchDir("miko-crew-tier-deny-"), "deny.sh");
     writeFileSync(
       deny,
       `#!/bin/sh\ncat >/dev/null\necho "the tier keeps the hull sealed" >&2\nexit 2\n`,

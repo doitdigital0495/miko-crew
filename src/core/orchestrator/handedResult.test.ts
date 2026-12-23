@@ -81,7 +81,7 @@ const ANSWERED_CLOSE = [
 describe("handed-on result completion", () => {
   it("delivers a real screenshot before closing the source as done, and keeps the successor's copy", async () => {
     const { tasks, done, cardCloses } = fixture("change");
-    const paths = { crewmatesDir: scratchDir("infinitary-handed-result-") } as AppPaths;
+    const paths = { crewmatesDir: scratchDir("miko-crew-handed-result-") } as AppPaths;
     const original = fileURLToPath(
       new URL("../../../release-notes/pictures/action-reply-line-dark.webp", import.meta.url),
     );
@@ -100,7 +100,7 @@ describe("handed-on result completion", () => {
 
   it("does not record a handoff when no files arrived", async () => {
     const { tasks } = fixture("change");
-    const paths = { crewmatesDir: scratchDir("infinitary-missing-result-") } as AppPaths;
+    const paths = { crewmatesDir: scratchDir("miko-crew-missing-result-") } as AppPaths;
     const sessions = new CrewSessions({ options: { tasks, paths } } as unknown as CrewCore);
     await expect(sessions.handFiles("finder", "builder")).rejects.toThrow("no reported files");
     expect(tasks.capture.resultHandoffOf("finder")).toBe(false);

@@ -35,8 +35,8 @@ function channels(values: ManagedPolicyValues | null) {
     Pick<CoreServices, "settings">;
   const all = plainSettingsChannels(services);
   return {
-    get: () => all["inf:settings:crew-actions:get"](),
-    set: (pick: ApprovalMode) => all["inf:settings:crew-actions:set"](pick),
+    get: () => all["miko:settings:crew-actions:get"](),
+    set: (pick: ApprovalMode) => all["miko:settings:crew-actions:set"](pick),
   };
 }
 

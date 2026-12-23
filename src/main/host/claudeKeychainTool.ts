@@ -4,9 +4,9 @@ import { KEYCHAIN_READ_TIMEOUT_MS } from "./keychainProcess";
 
 /**
  * Claude Code's macOS item is created by Apple's security tool. Its legacy
- * decrypt ACL can trust both Infinitary and /usr/bin/security, while its *separate*
+ * decrypt ACL can trust both Miko Crew and /usr/bin/security, while its *separate*
  * partition ACL allows only apple-tool:. In that case Security.framework
- * can reject Infinitary even after Always Allow. Read through the already trusted
+ * can reject Miko Crew even after Always Allow. Read through the already trusted
  * Apple tool first; NEVER use it for an item whose ACL has not been checked.
  *
  * The check is the one item's access rules, read in the disposable Keychain process

@@ -166,7 +166,7 @@ export async function quietMessagesStory(theme: Theme): Promise<void> {
   // Section: each reply opens the conversation with its whole words, by key
   // and by press, and Escape lets it go (INF-6337's plan, the captain's
   // Approve and build: "clicking would open up a full card").
-  const kept = home["inf:conversation:last-turn"];
+  const kept = home["miko:conversation:last-turn"];
   if (!kept || typeof kept === "function") throw new Error("The home kept no last turn");
   const words = {
     newest: kept.reply?.words ?? kept.reply?.text,

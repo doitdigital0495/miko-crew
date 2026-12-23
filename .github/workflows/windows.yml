@@ -531,7 +531,7 @@ jobs:
             -c.nsis.artifactName='Infinitary-${version}-windows-${arch}-setup.${ext}' \
             -c.win.artifactName='Infinitary-${version}-windows-${arch}.zip' \
             -c.electronDownload.cache="$electron_config_cache" -c.electronDownload.isVerifyChecksum=false
-          # A shown "Infinitary" left in the packed app fails the build.
+          # A shown "Miko Crew" left in the packed app fails the build.
           if [[ "$BRAND" == "true" ]]; then node scripts/brand.ts check --app dist/win-unpacked/resources; fi
           installer="dist/Infinitary-${VERSION}-windows-x64-setup.exe"
           zip="dist/Infinitary-${VERSION}-windows-x64.zip"
@@ -547,7 +547,7 @@ jobs:
           answered="${answered//$'\r'/}"
           answered="${answered#"${answered%%[![:space:]]*}"}"
           answered="${answered%%$'\n'*}"
-          [[ "$answered" == "Infinitary ${VERSION} "* ]] || { echo "work version answered [$answered], not $VERSION" >&2; exit 1; }
+          [[ "$answered" == "Miko Crew ${VERSION} "* ]] || { echo "work version answered [$answered], not $VERSION" >&2; exit 1; }
           mkdir -p windows-installer
           cp "$installer" "$zip" windows-installer/
           (
@@ -840,7 +840,7 @@ jobs:
       - name: Put Git for Windows in place for the card overlay check
         if: ${{ matrix.journey == 'card-overlay-windows' }}
         run: |
-          Get-Process -Name Infinitary -ErrorAction SilentlyContinue | Stop-Process -Force
+          Get-Process -Name Miko Crew -ErrorAction SilentlyContinue | Stop-Process -Force
           $archive = Join-Path $env:RUNNER_TEMP 'PortableGit.7z.exe'
           $dir = Join-Path $env:LOCALAPPDATA 'Programs\Git'
           $p = Start-Process $archive -ArgumentList '-y', "-o$dir" -PassThru -Wait

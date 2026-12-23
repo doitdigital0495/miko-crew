@@ -20,7 +20,7 @@ const titles = [
 for (const reload of [false, true]) {
   // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
   test(`closing a later card selects the unvisited card ${reload ? "after reload" : "at startup"}`, async ({}, testInfo) => {
-    const userDataDir = scratchDir("infinitary-unread-dismissal-");
+    const userDataDir = scratchDir("miko-crew-unread-dismissal-");
     const db = openDatabase(userDataDir);
     try {
       const cards = new CardStore(db);

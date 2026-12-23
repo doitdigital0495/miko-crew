@@ -61,7 +61,7 @@ function readAnswer(schema: z.ZodType, raw: unknown): unknown {
  * most of what a push costs the renderer's main thread.
  */
 const boardJson = new WeakMap<object, string>();
-function serializedBoard(board: PushPayload<"inf:tasks">): string {
+function serializedBoard(board: PushPayload<"miko:tasks">): string {
   let json = boardJson.get(board);
   if (json === undefined) {
     json = JSON.stringify(board);
@@ -136,370 +136,370 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         } catch {
           path = "";
         }
-        return path ? invoke("inf:files:inspect", path) : { kind: "no-path" as const };
+        return path ? invoke("miko:files:inspect", path) : { kind: "no-path" as const };
       },
-      choose: () => invoke("inf:files:choose"),
+      choose: () => invoke("miko:files:choose"),
     },
     app: {
-      healthcheck: () => invoke("inf:app:healthcheck"),
-      firstRun: () => invoke("inf:app:first-run"),
-      noteCrewWord: (word) => invoke("inf:app:first-run:crew-word", word),
-      openExternal: (url) => invoke("inf:app:open-external", url),
+      healthcheck: () => invoke("miko:app:healthcheck"),
+      firstRun: () => invoke("miko:app:first-run"),
+      noteCrewWord: (word) => invoke("miko:app:first-run:crew-word", word),
+      openExternal: (url) => invoke("miko:app:open-external", url),
       chooseFolder: (startAt) =>
         startAt === undefined
-          ? invoke("inf:app:choose-folder")
-          : invoke("inf:app:choose-folder", startAt),
+          ? invoke("miko:app:choose-folder")
+          : invoke("miko:app:choose-folder", startAt),
       chooseFile: (startAt) =>
         startAt === undefined
-          ? invoke("inf:app:choose-file")
-          : invoke("inf:app:choose-file", startAt),
-      savePicture: (name, png) => invoke("inf:app:save-picture", name, png),
-      startHere: () => invoke("inf:app:start-here"),
-      restartCommand: () => invoke("inf:app:restart-command"),
-      stopCommand: () => invoke("inf:app:stop-command"),
-      quit: () => invoke("inf:app:quit"),
-      resetScope: () => invoke("inf:app:reset-scope"),
-      reset: () => invoke("inf:app:reset"),
-      controlWindow: (control) => invoke("inf:window:control", control),
-      windowState: () => invoke("inf:window:state"),
-      browserMenu: () => invoke("inf:window:browser-menu"),
-      copy: () => invoke("inf:window:copy"),
-      onWindowState: (listener) => subscribe("inf:window:state", listener),
-      presence: () => invoke("inf:window:presence"),
-      onPresence: (listener) => subscribe("inf:window:presence", listener),
-      idle: () => invoke("inf:window:idle"),
+          ? invoke("miko:app:choose-file")
+          : invoke("miko:app:choose-file", startAt),
+      savePicture: (name, png) => invoke("miko:app:save-picture", name, png),
+      startHere: () => invoke("miko:app:start-here"),
+      restartCommand: () => invoke("miko:app:restart-command"),
+      stopCommand: () => invoke("miko:app:stop-command"),
+      quit: () => invoke("miko:app:quit"),
+      resetScope: () => invoke("miko:app:reset-scope"),
+      reset: () => invoke("miko:app:reset"),
+      controlWindow: (control) => invoke("miko:window:control", control),
+      windowState: () => invoke("miko:window:state"),
+      browserMenu: () => invoke("miko:window:browser-menu"),
+      copy: () => invoke("miko:window:copy"),
+      onWindowState: (listener) => subscribe("miko:window:state", listener),
+      presence: () => invoke("miko:window:presence"),
+      onPresence: (listener) => subscribe("miko:window:presence", listener),
+      idle: () => invoke("miko:window:idle"),
       // Main pushes the fence's token back behind every push it sent this
       // window before, so it resolves once they have all arrived. A fence that
       // cannot be asked holds nothing: what waits on it goes on as before.
       fence: () =>
         new Promise<void>((resolve) => {
           const token = ++fences;
-          const off = subscribe("inf:window:fence", (payload) => {
+          const off = subscribe("miko:window:fence", (payload) => {
             if (payload.token !== token) return;
             off();
             resolve();
           });
-          invoke("inf:window:fence", token).catch(() => {
+          invoke("miko:window:fence", token).catch(() => {
             off();
             resolve();
           });
         }),
     },
     conversation: {
-      send: (text) => invoke("inf:converse", text),
-      lastTurn: () => invoke("inf:conversation:last-turn"),
-      thread: (request) => invoke("inf:conversation:thread", request),
-      takeBack: (askId) => invoke("inf:conversation:take-back", { askId }),
-      sentPicture: (owner, number) => invoke("inf:pictures:sent", owner, number),
+      send: (text) => invoke("miko:converse", text),
+      lastTurn: () => invoke("miko:conversation:last-turn"),
+      thread: (request) => invoke("miko:conversation:thread", request),
+      takeBack: (askId) => invoke("miko:conversation:take-back", { askId }),
+      sentPicture: (owner, number) => invoke("miko:pictures:sent", owner, number),
     },
     task: {
-      abort: (taskId) => invoke("inf:task:abort", taskId),
-      delete: (taskId) => invoke("inf:task:delete", taskId),
+      abort: (taskId) => invoke("miko:task:abort", taskId),
+      delete: (taskId) => invoke("miko:task:delete", taskId),
       run: (taskId, op, review, from) =>
         from
-          ? invoke("inf:task:run", taskId, op, review, from)
+          ? invoke("miko:task:run", taskId, op, review, from)
           : review
-            ? invoke("inf:task:run", taskId, op, review)
-            : invoke("inf:task:run", taskId, op),
-      closeDone: (taskId) => invoke("inf:task:close-done", taskId),
+            ? invoke("miko:task:run", taskId, op, review)
+            : invoke("miko:task:run", taskId, op),
+      closeDone: (taskId) => invoke("miko:task:close-done", taskId),
       pin: (taskId, pinned, from) =>
         from
-          ? invoke("inf:task:pin", taskId, pinned, from)
-          : invoke("inf:task:pin", taskId, pinned),
-      tags: (taskId, tagIds) => invoke("inf:task:tags", taskId, tagIds),
-      moveOptions: (taskId) => invoke("inf:task:move-options", taskId),
+          ? invoke("miko:task:pin", taskId, pinned, from)
+          : invoke("miko:task:pin", taskId, pinned),
+      tags: (taskId, tagIds) => invoke("miko:task:tags", taskId, tagIds),
+      moveOptions: (taskId) => invoke("miko:task:move-options", taskId),
       move: (taskId, to, options) =>
         options
-          ? invoke("inf:task:move", taskId, to, options)
-          : invoke("inf:task:move", taskId, to),
+          ? invoke("miko:task:move", taskId, to, options)
+          : invoke("miko:task:move", taskId, to),
       steer: (taskId, text, more) =>
-        readableRequest("inf:task:steer", () =>
+        readableRequest("miko:task:steer", () =>
           more
-            ? invoke("inf:task:steer", taskId, text, more)
-            : invoke("inf:task:steer", taskId, text),
+            ? invoke("miko:task:steer", taskId, text, more)
+            : invoke("miko:task:steer", taskId, text),
         ),
-      interrupt: (taskId) => invoke("inf:task:interrupt", taskId),
-      switchModel: (taskId, to) => invoke("inf:task:switch-model", taskId, to),
-      switchOptions: (taskId) => invoke("inf:task:switch-options", taskId),
+      interrupt: (taskId) => invoke("miko:task:interrupt", taskId),
+      switchModel: (taskId, to) => invoke("miko:task:switch-model", taskId, to),
+      switchOptions: (taskId) => invoke("miko:task:switch-options", taskId),
     },
     automation: {
-      list: () => invoke("inf:automation:list"),
+      list: () => invoke("miko:automation:list"),
       preview: (spec, options) =>
         options
-          ? invoke("inf:automation:preview", spec, options)
-          : invoke("inf:automation:preview", spec),
+          ? invoke("miko:automation:preview", spec, options)
+          : invoke("miko:automation:preview", spec),
       save: (rule) =>
-        readableRequest("inf:automation:save", () => invoke("inf:automation:save", rule)),
+        readableRequest("miko:automation:save", () => invoke("miko:automation:save", rule)),
       setState: (id, change) =>
-        readableRequest("inf:automation:state", () => invoke("inf:automation:state", id, change)),
+        readableRequest("miko:automation:state", () => invoke("miko:automation:state", id, change)),
       apply: (id, commit) =>
-        readableRequest("inf:automation:apply", () => invoke("inf:automation:apply", id, commit)),
+        readableRequest("miko:automation:apply", () => invoke("miko:automation:apply", id, commit)),
       saveNotes: (id, text) =>
-        readableRequest("inf:automation:notes-save", () =>
-          invoke("inf:automation:notes-save", id, text),
+        readableRequest("miko:automation:notes-save", () =>
+          invoke("miko:automation:notes-save", id, text),
         ),
       setLabels: (id, labels) =>
-        readableRequest("inf:automation:labels", () => invoke("inf:automation:labels", id, labels)),
-      pauseAll: () => invoke("inf:automation:pause-all"),
-      delete: (id) => invoke("inf:automation:delete", id),
-      kept: () => invoke("inf:automation:kept"),
-      checkKept: (id) => invoke("inf:automation:kept-check", id),
-      removeKept: (id) => invoke("inf:automation:kept-remove", id),
-      forgetKept: (id) => invoke("inf:automation:kept-forget", id),
+        readableRequest("miko:automation:labels", () => invoke("miko:automation:labels", id, labels)),
+      pauseAll: () => invoke("miko:automation:pause-all"),
+      delete: (id) => invoke("miko:automation:delete", id),
+      kept: () => invoke("miko:automation:kept"),
+      checkKept: (id) => invoke("miko:automation:kept-check", id),
+      removeKept: (id) => invoke("miko:automation:kept-remove", id),
+      forgetKept: (id) => invoke("miko:automation:kept-forget", id),
     },
     repos: {
       setup: (spec, accounts) =>
-        readableRequest("inf:repos:setup", () =>
+        readableRequest("miko:repos:setup", () =>
           accounts?.length
-            ? invoke("inf:repos:setup", spec, accounts)
-            : invoke("inf:repos:setup", spec),
+            ? invoke("miko:repos:setup", spec, accounts)
+            : invoke("miko:repos:setup", spec),
         ),
-      offerFolder: (path) => invoke("inf:repos:offer-folder", path),
-      removal: (repoId) => invoke("inf:repos:removal", repoId),
+      offerFolder: (path) => invoke("miko:repos:offer-folder", path),
+      removal: (repoId) => invoke("miko:repos:removal", repoId),
       remove: (repoId) =>
-        readableRequest("inf:repos:remove", () => invoke("inf:repos:remove", repoId)),
+        readableRequest("miko:repos:remove", () => invoke("miko:repos:remove", repoId)),
       move: (repoIds, target) =>
-        readableRequest("inf:repos:move", () => invoke("inf:repos:move", repoIds, target)),
-      list: () => invoke("inf:repos:list"),
+        readableRequest("miko:repos:move", () => invoke("miko:repos:move", repoIds, target)),
+      list: () => invoke("miko:repos:list"),
       configure: (repoId, changes) =>
-        readableRequest("inf:repos:configure", () =>
-          invoke("inf:repos:configure", repoId, changes),
+        readableRequest("miko:repos:configure", () =>
+          invoke("miko:repos:configure", repoId, changes),
         ),
       applyFileSettings: (repoId, commit) =>
-        readableRequest("inf:repos:apply-file-settings", () =>
-          invoke("inf:repos:apply-file-settings", repoId, commit),
+        readableRequest("miko:repos:apply-file-settings", () =>
+          invoke("miko:repos:apply-file-settings", repoId, commit),
         ),
       batchAnswer: (repoId, answer) =>
-        readableRequest("inf:repos:batch-answer", () =>
-          invoke("inf:repos:batch-answer", repoId, answer),
+        readableRequest("miko:repos:batch-answer", () =>
+          invoke("miko:repos:batch-answer", repoId, answer),
         ),
-      folder: () => invoke("inf:repos:folder"),
+      folder: () => invoke("miko:repos:folder"),
       setFolder: (path) =>
-        readableRequest("inf:repos:folder:set", () => invoke("inf:repos:folder:set", path)),
+        readableRequest("miko:repos:folder:set", () => invoke("miko:repos:folder:set", path)),
     },
     keyboard: {
-      onCommand: (listener) => subscribe("inf:keyboard:command", listener),
-      onMove: (listener) => subscribe("inf:keyboard:move", listener),
-      onTaken: (listener) => subscribe("inf:keyboard:taken", () => listener()),
-      run: (command) => invoke("inf:keyboard:run", command),
-      keymap: () => invoke("inf:keyboard:keymap"),
-      onKeymap: (listener) => subscribe("inf:keyboard:keymap", listener),
+      onCommand: (listener) => subscribe("miko:keyboard:command", listener),
+      onMove: (listener) => subscribe("miko:keyboard:move", listener),
+      onTaken: (listener) => subscribe("miko:keyboard:taken", () => listener()),
+      run: (command) => invoke("miko:keyboard:run", command),
+      keymap: () => invoke("miko:keyboard:keymap"),
+      onKeymap: (listener) => subscribe("miko:keyboard:keymap", listener),
       save: (keymap) =>
-        readableRequest("inf:keyboard:save", () => invoke("inf:keyboard:save", keymap)),
+        readableRequest("miko:keyboard:save", () => invoke("miko:keyboard:save", keymap)),
       setPanels: (panels) =>
         invoke(
-          "inf:keyboard:panels",
+          "miko:keyboard:panels",
           panels.map(({ words, ...command }) => ({
             ...command,
             keys: [...command.keys],
             ...(words ? { words: [...words] } : {}),
           })),
         ),
-      offer: (press, frame) => invoke("inf:keyboard:offer", press, frame),
-      send: (press, frame, asked) => invoke("inf:keyboard:send", press, frame, asked),
-      letterCommandRan: () => invoke("inf:keyboard:letter-ran"),
-      record: (recording) => invoke("inf:keyboard:record", recording),
-      onRecorded: (listener) => subscribe("inf:keyboard:recorded", listener),
-      reminders: () => invoke("inf:keyboard:reminders"),
-      onReminders: (listener) => subscribe("inf:keyboard:reminders", listener),
-      setReminders: (on) => invoke("inf:keyboard:reminders:set", on),
-      onNext: (listener) => subscribe("inf:keyboard:next", ({ next }) => listener(next)),
+      offer: (press, frame) => invoke("miko:keyboard:offer", press, frame),
+      send: (press, frame, asked) => invoke("miko:keyboard:send", press, frame, asked),
+      letterCommandRan: () => invoke("miko:keyboard:letter-ran"),
+      record: (recording) => invoke("miko:keyboard:record", recording),
+      onRecorded: (listener) => subscribe("miko:keyboard:recorded", listener),
+      reminders: () => invoke("miko:keyboard:reminders"),
+      onReminders: (listener) => subscribe("miko:keyboard:reminders", listener),
+      setReminders: (on) => invoke("miko:keyboard:reminders:set", on),
+      onNext: (listener) => subscribe("miko:keyboard:next", ({ next }) => listener(next)),
     },
     cardOverlay: {
-      settings: () => invoke("inf:overlay:settings"),
-      onSettings: (listener) => subscribe("inf:overlay:settings", listener),
-      set: (next) => invoke("inf:overlay:settings:set", next),
-      start: () => invoke("inf:overlay:start"),
-      ready: (cards) => invoke("inf:overlay:ready", { cards }),
-      hide: () => invoke("inf:overlay:hide"),
-      pointer: (over) => invoke("inf:overlay:pointer", over),
-      shape: (boxes) => invoke("inf:overlay:shape", boxes),
-      wide: (wide) => invoke("inf:overlay:wide", wide),
-      onLeave: (listener) => subscribe("inf:overlay:leave", () => listener()),
-      handBack: (lent) => invoke("inf:overlay:hand-back", lent),
-      onLendAsk: (listener) => subscribe("inf:composer:lend-ask", ({ ask }) => listener(ask)),
-      lend: (lent) => invoke("inf:composer:lent", lent),
-      onHandBack: (listener) => subscribe("inf:composer:hand-back", listener),
-      onKept: (listener) => subscribe("inf:composer:kept", () => listener()),
-      takeKept: () => invoke("inf:composer:take-kept"),
+      settings: () => invoke("miko:overlay:settings"),
+      onSettings: (listener) => subscribe("miko:overlay:settings", listener),
+      set: (next) => invoke("miko:overlay:settings:set", next),
+      start: () => invoke("miko:overlay:start"),
+      ready: (cards) => invoke("miko:overlay:ready", { cards }),
+      hide: () => invoke("miko:overlay:hide"),
+      pointer: (over) => invoke("miko:overlay:pointer", over),
+      shape: (boxes) => invoke("miko:overlay:shape", boxes),
+      wide: (wide) => invoke("miko:overlay:wide", wide),
+      onLeave: (listener) => subscribe("miko:overlay:leave", () => listener()),
+      handBack: (lent) => invoke("miko:overlay:hand-back", lent),
+      onLendAsk: (listener) => subscribe("miko:composer:lend-ask", ({ ask }) => listener(ask)),
+      lend: (lent) => invoke("miko:composer:lent", lent),
+      onHandBack: (listener) => subscribe("miko:composer:hand-back", listener),
+      onKept: (listener) => subscribe("miko:composer:kept", () => listener()),
+      takeKept: () => invoke("miko:composer:take-kept"),
     },
     devices: {
-      shown: () => invoke("inf:devices:shown"),
-      list: () => invoke("inf:devices:list"),
+      shown: () => invoke("miko:devices:shown"),
+      list: () => invoke("miko:devices:list"),
       invite: (request) =>
-        readableRequest("inf:devices:invite", () => invoke("inf:devices:invite", request)),
-      stop: (linkId) => invoke("inf:devices:stop", linkId),
+        readableRequest("miko:devices:invite", () => invoke("miko:devices:invite", request)),
+      stop: (linkId) => invoke("miko:devices:stop", linkId),
       add: (address, options) =>
-        readableRequest("inf:devices:add", () => invoke("inf:devices:add", address, options)),
+        readableRequest("miko:devices:add", () => invoke("miko:devices:add", address, options)),
       update: (deviceId, options) =>
-        readableRequest("inf:devices:update", () =>
-          invoke("inf:devices:update", deviceId, options),
+        readableRequest("miko:devices:update", () =>
+          invoke("miko:devices:update", deviceId, options),
         ),
       remove: (deviceId, when) =>
-        readableRequest("inf:devices:remove", () => invoke("inf:devices:remove", deviceId, when)),
-      ownName: () => invoke("inf:devices:own-name"),
+        readableRequest("miko:devices:remove", () => invoke("miko:devices:remove", deviceId, when)),
+      ownName: () => invoke("miko:devices:own-name"),
       rename: (target, name) =>
-        readableRequest("inf:devices:rename", () => invoke("inf:devices:rename", target, name)),
+        readableRequest("miko:devices:rename", () => invoke("miko:devices:rename", target, name)),
       setAbility: (deviceId, ability, on) =>
-        invoke("inf:devices:set-ability", deviceId, ability, on),
-      keep: (deviceId) => invoke("inf:devices:keep", deviceId),
-      updateLater: (deviceId) => invoke("inf:devices:update-later", deviceId),
-      restart: (deviceId) => invoke("inf:devices:restart", deviceId),
-      carryOn: (from, to) => invoke("inf:devices:carry-on", from, to),
+        invoke("miko:devices:set-ability", deviceId, ability, on),
+      keep: (deviceId) => invoke("miko:devices:keep", deviceId),
+      updateLater: (deviceId) => invoke("miko:devices:update-later", deviceId),
+      restart: (deviceId) => invoke("miko:devices:restart", deviceId),
+      carryOn: (from, to) => invoke("miko:devices:carry-on", from, to),
       homeMove: {
         ready: (deviceId, leave, address) =>
           address
-            ? invoke("inf:home-move:ready", deviceId, leave ?? KEEP_BOTH, address)
+            ? invoke("miko:home-move:ready", deviceId, leave ?? KEEP_BOTH, address)
             : leave
-              ? invoke("inf:home-move:ready", deviceId, leave)
-              : invoke("inf:home-move:ready", deviceId),
+              ? invoke("miko:home-move:ready", deviceId, leave)
+              : invoke("miko:home-move:ready", deviceId),
         start: (deviceId, leave, address) =>
           address
-            ? invoke("inf:home-move:start", deviceId, leave ?? KEEP_BOTH, address)
+            ? invoke("miko:home-move:start", deviceId, leave ?? KEEP_BOTH, address)
             : leave
-              ? invoke("inf:home-move:start", deviceId, leave)
-              : invoke("inf:home-move:start", deviceId),
-        now: () => invoke("inf:home-move:now"),
-        cancel: () => invoke("inf:home-move:cancel"),
-        startHere: () => invoke("inf:home-move:start-here"),
-        lookForSpace: (deviceId, line) => invoke("inf:home-move:look-for-space", deviceId, line),
-        onProgress: (listener) => subscribe("inf:home-move:progress", listener),
+              ? invoke("miko:home-move:start", deviceId, leave)
+              : invoke("miko:home-move:start", deviceId),
+        now: () => invoke("miko:home-move:now"),
+        cancel: () => invoke("miko:home-move:cancel"),
+        startHere: () => invoke("miko:home-move:start-here"),
+        lookForSpace: (deviceId, line) => invoke("miko:home-move:look-for-space", deviceId, line),
+        onProgress: (listener) => subscribe("miko:home-move:progress", listener),
       },
       standby: {
-        list: () => invoke("inf:standby:list"),
-        savedAddresses: (deviceId) => invoke("inf:standby:saved-addresses", deviceId),
-        name: (deviceId, on) => invoke("inf:standby:name", deviceId, on),
-        keepSecrets: (deviceId) => invoke("inf:standby:keep-secrets", deviceId),
-        ready: (deviceId) => invoke("inf:standby:ready", deviceId),
-        keepHome: (choice) => invoke("inf:standby:keep-home", choice),
-        onViews: (listener) => subscribe("inf:standby:views", listener),
+        list: () => invoke("miko:standby:list"),
+        savedAddresses: (deviceId) => invoke("miko:standby:saved-addresses", deviceId),
+        name: (deviceId, on) => invoke("miko:standby:name", deviceId, on),
+        keepSecrets: (deviceId) => invoke("miko:standby:keep-secrets", deviceId),
+        ready: (deviceId) => invoke("miko:standby:ready", deviceId),
+        keepHome: (choice) => invoke("miko:standby:keep-home", choice),
+        onViews: (listener) => subscribe("miko:standby:views", listener),
       },
       tryAgain: (deviceId) =>
-        readableRequest("inf:devices:try-again", () => invoke("inf:devices:try-again", deviceId)),
+        readableRequest("miko:devices:try-again", () => invoke("miko:devices:try-again", deviceId)),
       changeAddress: (deviceId, address) =>
-        readableRequest("inf:devices:change-address", () =>
-          invoke("inf:devices:change-address", deviceId, address),
+        readableRequest("miko:devices:change-address", () =>
+          invoke("miko:devices:change-address", deviceId, address),
         ),
-      onDevices: (listener) => subscribe("inf:devices", listener),
-      onResources: (listener) => subscribe("inf:computers:resources", listener),
-      nearby: (watching) => invoke("inf:devices:nearby", watching),
-      onNearby: (listener) => subscribe("inf:devices:nearby", listener),
-      addresses: () => invoke("inf:devices:addresses"),
-      onAddresses: (listener) => subscribe("inf:devices:addresses", listener),
-      tailscale: () => invoke("inf:devices:tailscale:get"),
-      tailscaleDevices: () => invoke("inf:devices:tailscale:devices"),
+      onDevices: (listener) => subscribe("miko:devices", listener),
+      onResources: (listener) => subscribe("miko:computers:resources", listener),
+      nearby: (watching) => invoke("miko:devices:nearby", watching),
+      onNearby: (listener) => subscribe("miko:devices:nearby", listener),
+      addresses: () => invoke("miko:devices:addresses"),
+      onAddresses: (listener) => subscribe("miko:devices:addresses", listener),
+      tailscale: () => invoke("miko:devices:tailscale:get"),
+      tailscaleDevices: () => invoke("miko:devices:tailscale:devices"),
       setTailscale: (enabled: boolean, target?: string) =>
-        invoke("inf:devices:tailscale:set", target ? { enabled, deviceId: target } : { enabled }),
+        invoke("miko:devices:tailscale:set", target ? { enabled, deviceId: target } : { enabled }),
       logoutTailscale: (target?: string) =>
         target
-          ? invoke("inf:devices:tailscale:logout", { deviceId: target })
-          : invoke("inf:devices:tailscale:logout"),
-      onTailscale: (listener) => subscribe("inf:devices:tailscale", listener),
-      onTailscaleDevices: (listener) => subscribe("inf:devices:tailscale:devices", listener),
-      localTailscale: () => invoke("inf:devices:local-tailscale:get"),
-      setLocalTailscale: (enabled) => invoke("inf:devices:local-tailscale:set", { enabled }),
-      logoutLocalTailscale: () => invoke("inf:devices:local-tailscale:logout"),
-      onLocalTailscale: (listener) => subscribe("inf:devices:local-tailscale", listener),
+          ? invoke("miko:devices:tailscale:logout", { deviceId: target })
+          : invoke("miko:devices:tailscale:logout"),
+      onTailscale: (listener) => subscribe("miko:devices:tailscale", listener),
+      onTailscaleDevices: (listener) => subscribe("miko:devices:tailscale:devices", listener),
+      localTailscale: () => invoke("miko:devices:local-tailscale:get"),
+      setLocalTailscale: (enabled) => invoke("miko:devices:local-tailscale:set", { enabled }),
+      logoutLocalTailscale: () => invoke("miko:devices:local-tailscale:logout"),
+      onLocalTailscale: (listener) => subscribe("miko:devices:local-tailscale", listener),
       setAddress: (address) =>
-        readableRequest("inf:devices:address:set", () =>
-          invoke("inf:devices:address:set", address),
+        readableRequest("miko:devices:address:set", () =>
+          invoke("miko:devices:address:set", address),
         ),
       removeAddedAddress: (address) =>
-        readableRequest("inf:devices:added-address:remove", () =>
-          invoke("inf:devices:added-address:remove", address),
+        readableRequest("miko:devices:added-address:remove", () =>
+          invoke("miko:devices:added-address:remove", address),
         ),
       reachAt: (address) =>
-        readableRequest("inf:devices:reach-at", () => invoke("inf:devices:reach-at", address)),
+        readableRequest("miko:devices:reach-at", () => invoke("miko:devices:reach-at", address)),
       runsOn: (repoId, deviceId) =>
-        readableRequest("inf:devices:runs-on", () =>
-          invoke("inf:devices:runs-on", repoId, deviceId),
+        readableRequest("miko:devices:runs-on", () =>
+          invoke("miko:devices:runs-on", repoId, deviceId),
         ),
-      thisMac: () => invoke("inf:devices:this-mac"),
-      onThisMac: (listener) => subscribe("inf:devices:this-mac", listener),
-      join: (link) => invoke("inf:devices:join", link),
-      joinAt: (address, options) => invoke("inf:devices:join-at", address, options),
-      homeAt: (address, options) => invoke("inf:devices:home-at", address, options),
-      cancelHomeAt: (address) => invoke("inf:devices:home-at-cancel", address),
-      joinHeld: (choice) => invoke("inf:devices:join-held", choice),
+      thisMac: () => invoke("miko:devices:this-mac"),
+      onThisMac: (listener) => subscribe("miko:devices:this-mac", listener),
+      join: (link) => invoke("miko:devices:join", link),
+      joinAt: (address, options) => invoke("miko:devices:join-at", address, options),
+      homeAt: (address, options) => invoke("miko:devices:home-at", address, options),
+      cancelHomeAt: (address) => invoke("miko:devices:home-at-cancel", address),
+      joinHeld: (choice) => invoke("miko:devices:join-held", choice),
       leave: (id) =>
-        id === undefined ? invoke("inf:devices:leave") : invoke("inf:devices:leave", id),
-      firstMates: () => invoke("inf:devices:first-mates"),
-      onFirstMates: (listener) => subscribe("inf:devices:first-mates", listener),
-      showFirstMate: (id) => invoke("inf:devices:show-first-mate", id),
-      takeOver: (firstMate) => invoke("inf:devices:take-over", firstMate),
-      setUpWork: () => invoke("inf:devices:set-up-work"),
-      setUpHere: (reads) => invoke("inf:devices:set-up-here", reads),
-      openSharing: () => invoke("inf:devices:open-sharing"),
-      followAdded: () => invoke("inf:devices:follow-added"),
-      controlFromHere: () => invoke("inf:devices:control-from-here"),
-      fixWork: (deviceId) => invoke("inf:devices:fix-work", deviceId),
-      updateApp: (deviceId) => invoke("inf:devices:update-app", deviceId),
-      signIns: () => invoke("inf:devices:sign-ins"),
-      onSignIns: (listener) => subscribe("inf:devices:sign-ins", listener),
-      onSignIn: (listener) => subscribe("inf:devices:sign-in", listener),
+        id === undefined ? invoke("miko:devices:leave") : invoke("miko:devices:leave", id),
+      firstMates: () => invoke("miko:devices:first-mates"),
+      onFirstMates: (listener) => subscribe("miko:devices:first-mates", listener),
+      showFirstMate: (id) => invoke("miko:devices:show-first-mate", id),
+      takeOver: (firstMate) => invoke("miko:devices:take-over", firstMate),
+      setUpWork: () => invoke("miko:devices:set-up-work"),
+      setUpHere: (reads) => invoke("miko:devices:set-up-here", reads),
+      openSharing: () => invoke("miko:devices:open-sharing"),
+      followAdded: () => invoke("miko:devices:follow-added"),
+      controlFromHere: () => invoke("miko:devices:control-from-here"),
+      fixWork: (deviceId) => invoke("miko:devices:fix-work", deviceId),
+      updateApp: (deviceId) => invoke("miko:devices:update-app", deviceId),
+      signIns: () => invoke("miko:devices:sign-ins"),
+      onSignIns: (listener) => subscribe("miko:devices:sign-ins", listener),
+      onSignIn: (listener) => subscribe("miko:devices:sign-in", listener),
     },
     cards: {
-      list: () => invoke("inf:cards:list"),
-      sync: (version) => invoke("inf:cards:sync", version),
+      list: () => invoke("miko:cards:list"),
+      sync: (version) => invoke("miko:cards:sync", version),
       act: (cardId, actionId, source, value, submission) =>
-        readableRequest("inf:cards:act", () =>
-          invoke("inf:cards:act", cardId, actionId, source, value, submission),
+        readableRequest("miko:cards:act", () =>
+          invoke("miko:cards:act", cardId, actionId, source, value, submission),
         ),
       minimize: (cardId, minimized) =>
         minimized
-          ? invoke("inf:cards:minimize", cardId, true, windowId)
-          : invoke("inf:cards:minimize", cardId, false),
-      close: (cardId, submission) => invoke("inf:cards:close", cardId, submission, windowId),
+          ? invoke("miko:cards:minimize", cardId, true, windowId)
+          : invoke("miko:cards:minimize", cardId, false),
+      close: (cardId, submission) => invoke("miko:cards:close", cardId, submission, windowId),
       noteDone: (cardId, submission, value) =>
         value
-          ? invoke("inf:cards:note-done", cardId, submission, value)
-          : invoke("inf:cards:note-done", cardId, submission),
-      onCards: (listener) => subscribe("inf:cards", listener),
-      seen: (cardId, offerId) => invoke("inf:cards:seen", cardId, offerId),
+          ? invoke("miko:cards:note-done", cardId, submission, value)
+          : invoke("miko:cards:note-done", cardId, submission),
+      onCards: (listener) => subscribe("miko:cards", listener),
+      seen: (cardId, offerId) => invoke("miko:cards:seen", cardId, offerId),
       seenUpdate: (cardId, lifecycleId, updateId) =>
-        invoke("inf:cards:seen-update", cardId, lifecycleId, updateId),
-      thread: (cardId) => invoke("inf:cards:thread", cardId),
-      drafts: () => invoke("inf:cards:drafts"),
-      draft: (cardId, change) => invoke("inf:cards:draft", cardId, change),
-      past: (cardId) => invoke("inf:cards:past", cardId),
-      showPast: (cardId) => invoke("inf:cards:show-past", cardId),
-      openPage: (cardId) => invoke("inf:cards:open-page", cardId),
-      data: (name) => invoke("inf:cards:data", name),
-      log: (fileName) => invoke("inf:cards:log", fileName),
-      picture: (name) => invoke("inf:cards:picture", name),
+        invoke("miko:cards:seen-update", cardId, lifecycleId, updateId),
+      thread: (cardId) => invoke("miko:cards:thread", cardId),
+      drafts: () => invoke("miko:cards:drafts"),
+      draft: (cardId, change) => invoke("miko:cards:draft", cardId, change),
+      past: (cardId) => invoke("miko:cards:past", cardId),
+      showPast: (cardId) => invoke("miko:cards:show-past", cardId),
+      openPage: (cardId) => invoke("miko:cards:open-page", cardId),
+      data: (name) => invoke("miko:cards:data", name),
+      log: (fileName) => invoke("miko:cards:log", fileName),
+      picture: (name) => invoke("miko:cards:picture", name),
       saveFile: (cardId, fileId) =>
-        readableRequest("inf:cards:save-file", () => invoke("inf:cards:save-file", cardId, fileId)),
-      savePicture: (name, source) => invoke("inf:cards:save-picture", name, source),
-      viewFile: (cardId, fileId) => invoke("inf:cards:view-file", cardId, fileId),
-      viewPiece: (viewId, offset) => invoke("inf:cards:view-piece", viewId, offset),
-      closeView: (viewId) => invoke("inf:cards:view-close", viewId),
-      savedFiles: (cardId, fileIds) => invoke("inf:cards:saved-files", cardId, fileIds),
-      openSavedFile: (cardId, fileId) => invoke("inf:cards:open-saved-file", cardId, fileId),
+        readableRequest("miko:cards:save-file", () => invoke("miko:cards:save-file", cardId, fileId)),
+      savePicture: (name, source) => invoke("miko:cards:save-picture", name, source),
+      viewFile: (cardId, fileId) => invoke("miko:cards:view-file", cardId, fileId),
+      viewPiece: (viewId, offset) => invoke("miko:cards:view-piece", viewId, offset),
+      closeView: (viewId) => invoke("miko:cards:view-close", viewId),
+      savedFiles: (cardId, fileIds) => invoke("miko:cards:saved-files", cardId, fileIds),
+      openSavedFile: (cardId, fileId) => invoke("miko:cards:open-saved-file", cardId, fileId),
       saveTaskFiles: (taskId, files, name) =>
-        readableRequest("inf:cards:save-task-files", () =>
-          invoke("inf:cards:save-task-files", taskId, files, name),
+        readableRequest("miko:cards:save-task-files", () =>
+          invoke("miko:cards:save-task-files", taskId, files, name),
         ),
-      savedTaskFiles: (taskId, files) => invoke("inf:cards:saved-task-files", taskId, files),
-      openTaskFolder: (taskId) => invoke("inf:cards:open-task-folder", taskId),
+      savedTaskFiles: (taskId, files) => invoke("miko:cards:saved-task-files", taskId, files),
+      openTaskFolder: (taskId) => invoke("miko:cards:open-task-folder", taskId),
       saveFiles: (cardId, fileIds, name) =>
-        readableRequest("inf:cards:save-files", () =>
-          invoke("inf:cards:save-files", cardId, fileIds, name),
+        readableRequest("miko:cards:save-files", () =>
+          invoke("miko:cards:save-files", cardId, fileIds, name),
         ),
       reply: (cardId, payload, submission) =>
-        readableRequest("inf:cards:reply", () =>
-          invoke("inf:cards:reply", cardId, payload, submission),
+        readableRequest("miko:cards:reply", () =>
+          invoke("miko:cards:reply", cardId, payload, submission),
         ),
-      onThread: (listener) => subscribe("inf:cards:thread", listener),
-      onDraft: (listener) => subscribe("inf:cards:draft", listener),
-      takeNotified: () => invoke("inf:cards:take-notified"),
-      onNotified: (listener) => subscribe("inf:cards:notified", () => listener()),
+      onThread: (listener) => subscribe("miko:cards:thread", listener),
+      onDraft: (listener) => subscribe("miko:cards:draft", listener),
+      takeNotified: () => invoke("miko:cards:take-notified"),
+      onNotified: (listener) => subscribe("miko:cards:notified", () => listener()),
     },
     events: {
       on: (listener) => {
         // Keep the single-event carrier for a core/connection that sends it;
         // this desktop's transport sends a pass's events together.
-        const single = subscribe("inf:event", listener);
-        const batch = subscribe("inf:events", (events) => {
+        const single = subscribe("miko:event", listener);
+        const batch = subscribe("miko:events", (events) => {
           for (const event of events) {
             try {
               listener(event);
@@ -517,616 +517,616 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       },
     },
     feed: {
-      recent: () => invoke("inf:feed:recent"),
+      recent: () => invoke("miko:feed:recent"),
     },
     crew: {
-      counts: () => invoke("inf:crew:counts"),
+      counts: () => invoke("miko:crew:counts"),
     },
     tasks: {
-      board: (read) => (read ? invoke("inf:tasks:board", read) : invoke("inf:tasks:board")),
-      detail: (taskId) => invoke("inf:tasks:detail", taskId),
-      opened: (taskId) => invoke("inf:tasks:opened", taskId),
-      crewmateResult: (taskId, ref) => invoke("inf:tasks:crewmate:result", taskId, ref),
-      crewmatePicture: (taskId, ref) => invoke("inf:tasks:crewmate:picture", taskId, ref),
-      onBoard: (listener) => subscribe("inf:tasks", listener),
+      board: (read) => (read ? invoke("miko:tasks:board", read) : invoke("miko:tasks:board")),
+      detail: (taskId) => invoke("miko:tasks:detail", taskId),
+      opened: (taskId) => invoke("miko:tasks:opened", taskId),
+      crewmateResult: (taskId, ref) => invoke("miko:tasks:crewmate:result", taskId, ref),
+      crewmatePicture: (taskId, ref) => invoke("miko:tasks:crewmate:picture", taskId, ref),
+      onBoard: (listener) => subscribe("miko:tasks", listener),
       onBoardJson: (listener) =>
-        subscribe("inf:tasks", (board) => listener(serializedBoard(board))),
-      onBoardDelta: (listener) => subscribe("inf:tasks:delta", listener),
+        subscribe("miko:tasks", (board) => listener(serializedBoard(board))),
+      onBoardDelta: (listener) => subscribe("miko:tasks:delta", listener),
     },
     browser: {
-      watch: (taskId) => invoke("inf:browser:watch", taskId),
-      unwatch: (taskId) => invoke("inf:browser:unwatch", taskId),
-      onFrame: (listener) => subscribe("inf:browser:frame", listener),
-      stop: (taskId) => invoke("inf:browser:stop", taskId),
-      reopen: (taskId) => invoke("inf:browser:reopen", taskId),
-      places: (taskId) => invoke("inf:browser:places", taskId),
-      take: (taskId, handle) => invoke("inf:browser:take", taskId, handle),
-      ask: (taskId, handle, id, answer) => invoke("inf:browser:ask", taskId, handle, id, answer),
+      watch: (taskId) => invoke("miko:browser:watch", taskId),
+      unwatch: (taskId) => invoke("miko:browser:unwatch", taskId),
+      onFrame: (listener) => subscribe("miko:browser:frame", listener),
+      stop: (taskId) => invoke("miko:browser:stop", taskId),
+      reopen: (taskId) => invoke("miko:browser:reopen", taskId),
+      places: (taskId) => invoke("miko:browser:places", taskId),
+      take: (taskId, handle) => invoke("miko:browser:take", taskId, handle),
+      ask: (taskId, handle, id, answer) => invoke("miko:browser:ask", taskId, handle, id, answer),
       return: (taskId, handle, options) =>
         options
-          ? invoke("inf:browser:return", taskId, handle, options)
-          : invoke("inf:browser:return", taskId, handle),
-      signIns: () => invoke("inf:browser:sign-ins"),
+          ? invoke("miko:browser:return", taskId, handle, options)
+          : invoke("miko:browser:return", taskId, handle),
+      signIns: () => invoke("miko:browser:sign-ins"),
       allowAutomaticSignIn: (site, id, automatic, deviceId) =>
         deviceId
-          ? invoke("inf:browser:sign-ins:automatic", site, id, automatic, deviceId)
-          : invoke("inf:browser:sign-ins:automatic", site, id, automatic),
+          ? invoke("miko:browser:sign-ins:automatic", site, id, automatic, deviceId)
+          : invoke("miko:browser:sign-ins:automatic", site, id, automatic),
       addLogin: (site, username, password, automatic) =>
-        invoke("inf:browser:sign-ins:add-login", site, username, password, automatic),
+        invoke("miko:browser:sign-ins:add-login", site, username, password, automatic),
       removeSignIn: (site, deviceId) =>
         deviceId
-          ? invoke("inf:browser:sign-ins:remove", site, deviceId)
-          : invoke("inf:browser:sign-ins:remove", site),
+          ? invoke("miko:browser:sign-ins:remove", site, deviceId)
+          : invoke("miko:browser:sign-ins:remove", site),
       removeAllSignIns: (deviceId) =>
         deviceId
-          ? invoke("inf:browser:sign-ins:remove-all", deviceId)
-          : invoke("inf:browser:sign-ins:remove-all"),
-      privateSites: () => invoke("inf:browser:private-sites"),
-      addPrivateSite: (site) => invoke("inf:browser:private-sites:add", site),
-      removePrivateSite: (site) => invoke("inf:browser:private-sites:remove", site),
+          ? invoke("miko:browser:sign-ins:remove-all", deviceId)
+          : invoke("miko:browser:sign-ins:remove-all"),
+      privateSites: () => invoke("miko:browser:private-sites"),
+      addPrivateSite: (site) => invoke("miko:browser:private-sites:add", site),
+      removePrivateSite: (site) => invoke("miko:browser:private-sites:remove", site),
       input: (taskId, input) =>
-        readableRequest("inf:browser:input", () => invoke("inf:browser:input", taskId, input)),
-      size: (taskId, size) => invoke("inf:browser:size", taskId, size),
+        readableRequest("miko:browser:input", () => invoke("miko:browser:input", taskId, input)),
+      size: (taskId, size) => invoke("miko:browser:size", taskId, size),
     },
     projects: {
-      list: () => invoke("inf:projects:list"),
+      list: () => invoke("miko:projects:list"),
       rename: (projectId, name) =>
-        readableRequest("inf:projects:rename", () =>
-          invoke("inf:projects:rename", projectId, name),
+        readableRequest("miko:projects:rename", () =>
+          invoke("miko:projects:rename", projectId, name),
         ),
       tags: (change) =>
-        readableRequest("inf:projects:tags", () => invoke("inf:projects:tags", change)),
+        readableRequest("miko:projects:tags", () => invoke("miko:projects:tags", change)),
       tagChecks: (read) =>
-        read ? invoke("inf:projects:tag-checks", read) : invoke("inf:projects:tag-checks"),
-      tagCheck: (change) => invoke("inf:projects:tag-check", change),
-      suggestTags: (request) => invoke("inf:projects:suggest-tags", request),
+        read ? invoke("miko:projects:tag-checks", read) : invoke("miko:projects:tag-checks"),
+      tagCheck: (change) => invoke("miko:projects:tag-check", change),
+      suggestTags: (request) => invoke("miko:projects:suggest-tags", request),
     },
     quota: {
-      snapshot: () => invoke("inf:quota:snapshot"),
-      refresh: () => readableRequest("inf:quota:refresh", () => invoke("inf:quota:refresh")),
-      opened: () => invoke("inf:quota:opened"),
-      models: () => invoke("inf:quota:models"),
-      onSnapshot: (listener) => subscribe("inf:quota", listener),
+      snapshot: () => invoke("miko:quota:snapshot"),
+      refresh: () => readableRequest("miko:quota:refresh", () => invoke("miko:quota:refresh")),
+      opened: () => invoke("miko:quota:opened"),
+      models: () => invoke("miko:quota:models"),
+      onSnapshot: (listener) => subscribe("miko:quota", listener),
     },
     settings: {
-      getRouting: () => invoke("inf:settings:routing:get"),
+      getRouting: () => invoke("miko:settings:routing:get"),
       setRouting: (settings) =>
-        readableRequest("inf:settings:routing:set", () =>
-          invoke("inf:settings:routing:set", settings),
+        readableRequest("miko:settings:routing:set", () =>
+          invoke("miko:settings:routing:set", settings),
         ),
-      getFirstmateModel: () => invoke("inf:settings:firstmate-model:get"),
+      getFirstmateModel: () => invoke("miko:settings:firstmate-model:get"),
       setFirstmateModel: (model) =>
-        readableRequest("inf:settings:firstmate-model:set", () =>
-          invoke("inf:settings:firstmate-model:set", model),
+        readableRequest("miko:settings:firstmate-model:set", () =>
+          invoke("miko:settings:firstmate-model:set", model),
         ),
-      getFirstmateAccount: () => invoke("inf:settings:firstmate-account:get"),
+      getFirstmateAccount: () => invoke("miko:settings:firstmate-account:get"),
       setFirstmateAccount: (accountId) =>
-        readableRequest("inf:settings:firstmate-account:set", () =>
-          invoke("inf:settings:firstmate-account:set", accountId),
+        readableRequest("miko:settings:firstmate-account:set", () =>
+          invoke("miko:settings:firstmate-account:set", accountId),
         ),
-      getLocalOrchestrator: () => invoke("inf:settings:local-orchestrator:get"),
-      setLocalOrchestrator: (setting) => invoke("inf:settings:local-orchestrator:set", setting),
-      onDictation: (listener) => subscribe("inf:settings:dictation", listener),
-      getDictation: () => invoke("inf:settings:dictation:get"),
+      getLocalOrchestrator: () => invoke("miko:settings:local-orchestrator:get"),
+      setLocalOrchestrator: (setting) => invoke("miko:settings:local-orchestrator:set", setting),
+      onDictation: (listener) => subscribe("miko:settings:dictation", listener),
+      getDictation: () => invoke("miko:settings:dictation:get"),
       setDictation: (setting) =>
-        readableRequest("inf:settings:dictation:set", () =>
-          invoke("inf:settings:dictation:set", setting),
+        readableRequest("miko:settings:dictation:set", () =>
+          invoke("miko:settings:dictation:set", setting),
         ),
-      getRunbooks: () => invoke("inf:settings:runbooks:get"),
-      openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),
-      viewRunbook: (id) => invoke("inf:app:open-runbook-folder", { kind: "builtin", id }),
+      getRunbooks: () => invoke("miko:settings:runbooks:get"),
+      openRunbooksFolder: () => invoke("miko:app:open-runbook-folder", { kind: "personal" }),
+      viewRunbook: (id) => invoke("miko:app:open-runbook-folder", { kind: "builtin", id }),
       setRunbook: (id, enabled) =>
-        readableRequest("inf:settings:runbooks:set", () =>
-          invoke("inf:settings:runbooks:set", id, enabled),
+        readableRequest("miko:settings:runbooks:set", () =>
+          invoke("miko:settings:runbooks:set", id, enabled),
         ),
       removeRunbook: (id) =>
-        readableRequest("inf:settings:runbooks:remove", () =>
-          invoke("inf:settings:runbooks:remove", id),
+        readableRequest("miko:settings:runbooks:remove", () =>
+          invoke("miko:settings:runbooks:remove", id),
         ),
-      getPersonalResources: () => invoke("inf:settings:personal-resources:get"),
+      getPersonalResources: () => invoke("miko:settings:personal-resources:get"),
       setPersonalResources: (enabled) =>
-        readableRequest("inf:settings:personal-resources:set", () =>
-          invoke("inf:settings:personal-resources:set", enabled),
+        readableRequest("miko:settings:personal-resources:set", () =>
+          invoke("miko:settings:personal-resources:set", enabled),
         ),
-      getCrewActions: () => invoke("inf:settings:crew-actions:get"),
-      setCrewActions: (pick) => invoke("inf:settings:crew-actions:set", pick),
-      getHooks: () => invoke("inf:settings:hooks:get"),
-      changeHooks: (change) => invoke("inf:settings:hooks:change", change),
-      readHookFile: (id, sha256) => invoke("inf:settings:hooks:file", id, sha256),
-      getSummaryPoint: () => invoke("inf:settings:summary-point:get"),
-      setSummaryPoint: (point) => invoke("inf:settings:summary-point:set", point),
-      getImageGeneration: () => invoke("inf:settings:image-generation:get"),
+      getCrewActions: () => invoke("miko:settings:crew-actions:get"),
+      setCrewActions: (pick) => invoke("miko:settings:crew-actions:set", pick),
+      getHooks: () => invoke("miko:settings:hooks:get"),
+      changeHooks: (change) => invoke("miko:settings:hooks:change", change),
+      readHookFile: (id, sha256) => invoke("miko:settings:hooks:file", id, sha256),
+      getSummaryPoint: () => invoke("miko:settings:summary-point:get"),
+      setSummaryPoint: (point) => invoke("miko:settings:summary-point:set", point),
+      getImageGeneration: () => invoke("miko:settings:image-generation:get"),
       setImageGeneration: (row, allowed) =>
-        invoke("inf:settings:image-generation:set", row, allowed),
-      getWebSearch: () => invoke("inf:settings:web-search:get"),
-      setWebSearch: (row, allowed) => invoke("inf:settings:web-search:set", row, allowed),
-      addWebSearchService: (service, key) => invoke("inf:settings:web-search:add", service, key),
-      removeWebSearchService: (service) => invoke("inf:settings:web-search:remove", service),
-      getCostLimit: () => invoke("inf:settings:cost-limit:get"),
+        invoke("miko:settings:image-generation:set", row, allowed),
+      getWebSearch: () => invoke("miko:settings:web-search:get"),
+      setWebSearch: (row, allowed) => invoke("miko:settings:web-search:set", row, allowed),
+      addWebSearchService: (service, key) => invoke("miko:settings:web-search:add", service, key),
+      removeWebSearchService: (service) => invoke("miko:settings:web-search:remove", service),
+      getCostLimit: () => invoke("miko:settings:cost-limit:get"),
       setCostLimit: (limit) =>
-        readableRequest("inf:settings:cost-limit:set", () =>
-          invoke("inf:settings:cost-limit:set", limit),
+        readableRequest("miko:settings:cost-limit:set", () =>
+          invoke("miko:settings:cost-limit:set", limit),
         ),
-      getUsageConnection: () => invoke("inf:settings:usage-connection:get"),
-      saveUsageConnection: (input) => invoke("inf:settings:usage-connection:save", input),
-      removeUsageConnection: () => invoke("inf:settings:usage-connection:remove"),
-      getNotifications: () => invoke("inf:settings:notifications:get"),
+      getUsageConnection: () => invoke("miko:settings:usage-connection:get"),
+      saveUsageConnection: (input) => invoke("miko:settings:usage-connection:save", input),
+      removeUsageConnection: () => invoke("miko:settings:usage-connection:remove"),
+      getNotifications: () => invoke("miko:settings:notifications:get"),
       setNotifications: (enabled) =>
-        readableRequest("inf:settings:notifications:set", () =>
-          invoke("inf:settings:notifications:set", enabled),
+        readableRequest("miko:settings:notifications:set", () =>
+          invoke("miko:settings:notifications:set", enabled),
         ),
-      getAppearance: () => invoke("inf:settings:appearance:get"),
+      getAppearance: () => invoke("miko:settings:appearance:get"),
       setAppearance: (appearance) =>
-        readableRequest("inf:settings:appearance:set", () =>
-          invoke("inf:settings:appearance:set", appearance),
+        readableRequest("miko:settings:appearance:set", () =>
+          invoke("miko:settings:appearance:set", appearance),
         ),
       removeOwn: (removal) =>
-        readableRequest("inf:settings:own-list:remove", () =>
-          invoke("inf:settings:own-list:remove", removal),
+        readableRequest("miko:settings:own-list:remove", () =>
+          invoke("miko:settings:own-list:remove", removal),
         ),
-      getLayout: () => invoke("inf:settings:layout:get"),
-      setLayout: (layout, move) => invoke("inf:settings:layout:set", layout, move),
+      getLayout: () => invoke("miko:settings:layout:get"),
+      setLayout: (layout, move) => invoke("miko:settings:layout:set", layout, move),
       setPanels: (enabled) =>
-        readableRequest("inf:settings:panels:set", () =>
-          invoke("inf:settings:panels:set", enabled),
+        readableRequest("miko:settings:panels:set", () =>
+          invoke("miko:settings:panels:set", enabled),
         ),
-      getPreferences: () => invoke("inf:shell:preferences"),
-      onPreferences: (listener) => subscribe("inf:shell:preferences", listener),
-      getSharing: () => invoke("inf:settings:sharing:get"),
+      getPreferences: () => invoke("miko:shell:preferences"),
+      onPreferences: (listener) => subscribe("miko:shell:preferences", listener),
+      getSharing: () => invoke("miko:settings:sharing:get"),
       setSharing: (channel, enabled) =>
-        readableRequest("inf:settings:sharing:set", () =>
-          invoke("inf:settings:sharing:set", channel, enabled),
+        readableRequest("miko:settings:sharing:set", () =>
+          invoke("miko:settings:sharing:set", channel, enabled),
         ),
       markSharingViewed: (channel) =>
-        readableRequest("inf:settings:sharing:viewed", () =>
-          invoke("inf:settings:sharing:viewed", channel),
+        readableRequest("miko:settings:sharing:viewed", () =>
+          invoke("miko:settings:sharing:viewed", channel),
         ),
-      sharingPreview: () => invoke("inf:settings:sharing:preview"),
+      sharingPreview: () => invoke("miko:settings:sharing:preview"),
       answerSharingAsk: (answer) =>
-        readableRequest("inf:settings:sharing:ask", () =>
-          invoke("inf:settings:sharing:ask", answer),
+        readableRequest("miko:settings:sharing:ask", () =>
+          invoke("miko:settings:sharing:ask", answer),
         ),
-      onSharing: (listener) => subscribe("inf:sharing", listener),
+      onSharing: (listener) => subscribe("miko:sharing", listener),
     },
     models: {
-      onChanged: (listener) => subscribe("inf:models:changed", listener),
-      available: () => invoke("inf:models:available"),
+      onChanged: (listener) => subscribe("miko:models:changed", listener),
+      available: () => invoke("miko:models:available"),
       check: (accountId) =>
-        readableRequest("inf:models:check", () => invoke("inf:models:check", accountId)),
-      slots: () => readableRequest("inf:models:slots", () => invoke("inf:models:slots")),
+        readableRequest("miko:models:check", () => invoke("miko:models:check", accountId)),
+      slots: () => readableRequest("miko:models:slots", () => invoke("miko:models:slots")),
       setSlotMembership: (key, slot, on) =>
-        readableRequest("inf:models:slots:set", () =>
-          invoke("inf:models:slots:set", key, slot, on),
+        readableRequest("miko:models:slots:set", () =>
+          invoke("miko:models:slots:set", key, slot, on),
         ),
       setSpeed: (key, speed) =>
-        readableRequest("inf:models:speed:set", () => invoke("inf:models:speed:set", key, speed)),
+        readableRequest("miko:models:speed:set", () => invoke("miko:models:speed:set", key, speed)),
       setReasoning: (key, slot, level) =>
-        readableRequest("inf:models:reasoning:set", () =>
-          invoke("inf:models:reasoning:set", key, slot, level),
+        readableRequest("miko:models:reasoning:set", () =>
+          invoke("miko:models:reasoning:set", key, slot, level),
         ),
       resetSlots: (providerId) =>
-        readableRequest("inf:models:slots:reset", () =>
+        readableRequest("miko:models:slots:reset", () =>
           providerId === undefined
-            ? invoke("inf:models:slots:reset")
-            : invoke("inf:models:slots:reset", providerId),
+            ? invoke("miko:models:slots:reset")
+            : invoke("miko:models:slots:reset", providerId),
         ),
       // Decision models hang off the frozen `settings` namespace rather than
       // a new top-level key (S7b): the window.infinitary key set is pinned.
-      decisions: () => invoke("inf:settings:decisions"),
+      decisions: () => invoke("miko:settings:decisions"),
       setDecisions: (decisions) =>
-        readableRequest("inf:settings:decisions:set", () =>
-          invoke("inf:settings:decisions:set", decisions),
+        readableRequest("miko:settings:decisions:set", () =>
+          invoke("miko:settings:decisions:set", decisions),
         ),
       setDecisionKey: (id, key) =>
-        readableRequest("inf:decisions:key:set", () => invoke("inf:decisions:key:set", id, key)),
+        readableRequest("miko:decisions:key:set", () => invoke("miko:decisions:key:set", id, key)),
       removeDecisionKey: (id) =>
-        readableRequest("inf:decisions:key:remove", () => invoke("inf:decisions:key:remove", id)),
+        readableRequest("miko:decisions:key:remove", () => invoke("miko:decisions:key:remove", id)),
       setDecisionUse: (request) =>
-        readableRequest("inf:decisions:use:set", () => invoke("inf:decisions:use:set", request)),
+        readableRequest("miko:decisions:use:set", () => invoke("miko:decisions:use:set", request)),
     },
     update: {
-      status: () => invoke("inf:update:status"),
-      check: () => invoke("inf:update:check"),
+      status: () => invoke("miko:update:status"),
+      check: () => invoke("miko:update:check"),
       setChannel: (channel) =>
-        readableRequest("inf:update:channel", () => invoke("inf:update:channel", channel)),
-      openReleasePage: () => invoke("inf:update:open-release"),
-      install: (options) => invoke("inf:update:install", options),
-      later: () => invoke("inf:update:later"),
-      passwordFreeOff: () => invoke("inf:update:password-free-off"),
-      onAsked: (listener) => subscribe("inf:update:asked", listener),
-      unsent: (holds) => invoke("inf:update:unsent", holds),
+        readableRequest("miko:update:channel", () => invoke("miko:update:channel", channel)),
+      openReleasePage: () => invoke("miko:update:open-release"),
+      install: (options) => invoke("miko:update:install", options),
+      later: () => invoke("miko:update:later"),
+      passwordFreeOff: () => invoke("miko:update:password-free-off"),
+      onAsked: (listener) => subscribe("miko:update:asked", listener),
+      unsent: (holds) => invoke("miko:update:unsent", holds),
       home: {
-        status: () => invoke("inf:home-update:status"),
+        status: () => invoke("miko:home-update:status"),
         // Bare when not Update now, as every major's home reads it (`READ_ONLY_ASKS`).
         install: (options) =>
-          options ? invoke("inf:home-update:install", options) : invoke("inf:home-update:install"),
-        later: () => invoke("inf:home-update:later"),
+          options ? invoke("miko:home-update:install", options) : invoke("miko:home-update:install"),
+        later: () => invoke("miko:home-update:later"),
       },
     },
     releaseNotes: {
-      list: () => invoke("inf:release-notes:list"),
-      show: (version) => invoke("inf:release-notes:show", version),
-      onChange: (listener) => subscribe("inf:release-notes", listener),
+      list: () => invoke("miko:release-notes:list"),
+      show: (version) => invoke("miko:release-notes:show", version),
+      onChange: (listener) => subscribe("miko:release-notes", listener),
     },
     policy: {
-      get: () => invoke("inf:policy:get"),
-      onChange: (listener) => subscribe("inf:policy", listener),
-      onWorkerChange: (listener) => subscribe("inf:policy:worker", listener),
+      get: () => invoke("miko:policy:get"),
+      onChange: (listener) => subscribe("miko:policy", listener),
+      onWorkerChange: (listener) => subscribe("miko:policy:worker", listener),
     },
     localYes: {
-      get: () => invoke("inf:local-yes:get"),
-      answer: (ask, answer) => invoke("inf:local-yes:answer", ask, answer),
-      end: (device) => invoke("inf:local-yes:end", device),
-      onChange: (listener) => subscribe("inf:local-yes", listener),
+      get: () => invoke("miko:local-yes:get"),
+      answer: (ask, answer) => invoke("miko:local-yes:answer", ask, answer),
+      end: (device) => invoke("miko:local-yes:end", device),
+      onChange: (listener) => subscribe("miko:local-yes", listener),
       work: {
-        get: () => invoke("inf:local-yes:work-get"),
-        answer: (ask, answer) => invoke("inf:local-yes:work-answer", ask, answer),
-        end: (device) => invoke("inf:local-yes:work-end", device),
-        onChange: (listener) => subscribe("inf:local-yes:work", listener),
+        get: () => invoke("miko:local-yes:work-get"),
+        answer: (ask, answer) => invoke("miko:local-yes:work-answer", ask, answer),
+        end: (device) => invoke("miko:local-yes:work-end", device),
+        onChange: (listener) => subscribe("miko:local-yes:work", listener),
       },
     },
     claudePolicy: {
-      get: () => invoke("inf:claude-policy:get"),
+      get: () => invoke("miko:claude-policy:get"),
     },
     presence: {
-      get: () => invoke("inf:presence:get"),
+      get: () => invoke("miko:presence:get"),
       set: (settings) =>
-        readableRequest("inf:presence:set", () => invoke("inf:presence:set", settings)),
+        readableRequest("miko:presence:set", () => invoke("miko:presence:set", settings)),
     },
     retention: {
-      purge: () => readableRequest("inf:retention:purge", () => invoke("inf:retention:purge")),
-      scope: () => invoke("inf:retention:scope"),
+      purge: () => readableRequest("miko:retention:purge", () => invoke("miko:retention:purge")),
+      scope: () => invoke("miko:retention:scope"),
       deleteOutside: () =>
-        readableRequest("inf:retention:delete-outside", () =>
-          invoke("inf:retention:delete-outside"),
+        readableRequest("miko:retention:delete-outside", () =>
+          invoke("miko:retention:delete-outside"),
         ),
-      keptFiles: () => invoke("inf:retention:kept-files:get"),
-      keptFilesComputers: () => invoke("inf:retention:kept-files:computers"),
+      keptFiles: () => invoke("miko:retention:kept-files:get"),
+      keptFilesComputers: () => invoke("miko:retention:kept-files:computers"),
       setKeptFiles: (length) =>
-        readableRequest("inf:retention:kept-files:set", () =>
-          invoke("inf:retention:kept-files:set", length),
+        readableRequest("miko:retention:kept-files:set", () =>
+          invoke("miko:retention:kept-files:set", length),
         ),
       removeKeptFiles: () =>
-        readableRequest("inf:retention:kept-files:remove", () =>
-          invoke("inf:retention:kept-files:remove"),
+        readableRequest("miko:retention:kept-files:remove", () =>
+          invoke("miko:retention:kept-files:remove"),
         ),
       openKeptFiles: () =>
-        readableRequest("inf:app:open-kept-files", () => invoke("inf:app:open-kept-files")),
+        readableRequest("miko:app:open-kept-files", () => invoke("miko:app:open-kept-files")),
     },
     knowledge: {
-      enabled: () => invoke("inf:knowledge:enabled"),
+      enabled: () => invoke("miko:knowledge:enabled"),
     },
     voice: {
-      status: () => invoke("inf:voice:status"),
-      ensureModel: () => invoke("inf:voice:ensure-model"),
-      micAccess: () => invoke("inf:voice:mic-access"),
-      openMicSettings: () => invoke("inf:voice:open-mic-settings"),
-      recognizer: () => invoke("inf:voice:recognizer"),
-      warmUp: () => invoke("inf:voice:warm-up"),
+      status: () => invoke("miko:voice:status"),
+      ensureModel: () => invoke("miko:voice:ensure-model"),
+      micAccess: () => invoke("miko:voice:mic-access"),
+      openMicSettings: () => invoke("miko:voice:open-mic-settings"),
+      recognizer: () => invoke("miko:voice:recognizer"),
+      warmUp: () => invoke("miko:voice:warm-up"),
       // The window's clips are never backed by shared memory, which IPC cannot carry.
-      transcribe: (audio) => invoke("inf:voice:transcribe", audio as Float32Array<ArrayBuffer>),
-      onProgress: (listener) => subscribe("inf:voice:progress", listener),
+      transcribe: (audio) => invoke("miko:voice:transcribe", audio as Float32Array<ArrayBuffer>),
+      onProgress: (listener) => subscribe("miko:voice:progress", listener),
     },
     auth: {
-      providers: () => invoke("inf:auth:providers"),
+      providers: () => invoke("miko:auth:providers"),
       replyPrompt: (promptId, value, signInId) =>
         signInId
-          ? invoke("inf:auth:prompt-reply", promptId, value, signInId)
-          : invoke("inf:auth:prompt-reply", promptId, value),
+          ? invoke("miko:auth:prompt-reply", promptId, value, signInId)
+          : invoke("miko:auth:prompt-reply", promptId, value),
       cancel: (signInId) =>
-        signInId ? invoke("inf:auth:cancel", signInId) : invoke("inf:auth:cancel"),
-      onPrompt: (listener) => subscribe("inf:auth:prompt", listener),
-      onNotice: (listener) => subscribe("inf:auth:notice", listener),
+        signInId ? invoke("miko:auth:cancel", signInId) : invoke("miko:auth:cancel"),
+      onPrompt: (listener) => subscribe("miko:auth:prompt", listener),
+      onNotice: (listener) => subscribe("miko:auth:notice", listener),
     },
     accounts: {
       custom: {
         profiles: (deviceId) =>
           deviceId
-            ? invoke("inf:accounts:custom:profiles", deviceId)
-            : invoke("inf:accounts:custom:profiles"),
+            ? invoke("miko:accounts:custom:profiles", deviceId)
+            : invoke("miko:accounts:custom:profiles"),
         review: (baseUrl, mode, pem, deviceId) =>
-          readableRequest("inf:accounts:custom:review", () =>
+          readableRequest("miko:accounts:custom:review", () =>
             deviceId
-              ? invoke("inf:accounts:custom:review", baseUrl, mode, pem ?? null, deviceId)
+              ? invoke("miko:accounts:custom:review", baseUrl, mode, pem ?? null, deviceId)
               : pem !== undefined
-                ? invoke("inf:accounts:custom:review", baseUrl, mode, pem)
-                : invoke("inf:accounts:custom:review", baseUrl, mode),
+                ? invoke("miko:accounts:custom:review", baseUrl, mode, pem)
+                : invoke("miko:accounts:custom:review", baseUrl, mode),
           ),
         address: (baseUrl, deviceId) =>
           deviceId
-            ? invoke("inf:accounts:custom:address", baseUrl, deviceId)
-            : invoke("inf:accounts:custom:address", baseUrl),
+            ? invoke("miko:accounts:custom:address", baseUrl, deviceId)
+            : invoke("miko:accounts:custom:address", baseUrl),
         connect: (input, deviceId) =>
-          readableRequest("inf:accounts:custom:connect", () =>
+          readableRequest("miko:accounts:custom:connect", () =>
             deviceId
-              ? invoke("inf:accounts:custom:connect", input, deviceId)
-              : invoke("inf:accounts:custom:connect", input),
+              ? invoke("miko:accounts:custom:connect", input, deviceId)
+              : invoke("miko:accounts:custom:connect", input),
           ),
         prepare: (input) =>
-          readableRequest("inf:accounts:custom:prepare", () =>
-            invoke("inf:accounts:custom:prepare", input),
+          readableRequest("miko:accounts:custom:prepare", () =>
+            invoke("miko:accounts:custom:prepare", input),
           ),
         check: (draftId, modelId, deviceId) =>
-          readableRequest("inf:accounts:custom:check", () =>
+          readableRequest("miko:accounts:custom:check", () =>
             deviceId
-              ? invoke("inf:accounts:custom:check", draftId, modelId, deviceId)
-              : invoke("inf:accounts:custom:check", draftId, modelId),
+              ? invoke("miko:accounts:custom:check", draftId, modelId, deviceId)
+              : invoke("miko:accounts:custom:check", draftId, modelId),
           ),
         discover: (draftId, deviceId) =>
-          readableRequest("inf:accounts:custom:discover", () =>
+          readableRequest("miko:accounts:custom:discover", () =>
             deviceId
-              ? invoke("inf:accounts:custom:discover", draftId, deviceId)
-              : invoke("inf:accounts:custom:discover", draftId),
+              ? invoke("miko:accounts:custom:discover", draftId, deviceId)
+              : invoke("miko:accounts:custom:discover", draftId),
           ),
         cancel: (draftId, deviceId) =>
           deviceId
-            ? invoke("inf:accounts:custom:cancel", draftId, deviceId)
-            : invoke("inf:accounts:custom:cancel", draftId),
+            ? invoke("miko:accounts:custom:cancel", draftId, deviceId)
+            : invoke("miko:accounts:custom:cancel", draftId),
         save: (draftId, paused, deviceId) =>
-          readableRequest("inf:accounts:custom:save", () =>
+          readableRequest("miko:accounts:custom:save", () =>
             deviceId
-              ? invoke("inf:accounts:custom:save", draftId, paused, deviceId)
-              : invoke("inf:accounts:custom:save", draftId, paused),
+              ? invoke("miko:accounts:custom:save", draftId, paused, deviceId)
+              : invoke("miko:accounts:custom:save", draftId, paused),
           ),
         recheck: (accountId, deviceId) =>
-          readableRequest("inf:accounts:custom:recheck", () =>
+          readableRequest("miko:accounts:custom:recheck", () =>
             deviceId
-              ? invoke("inf:accounts:custom:recheck", accountId, deviceId)
-              : invoke("inf:accounts:custom:recheck", accountId),
+              ? invoke("miko:accounts:custom:recheck", accountId, deviceId)
+              : invoke("miko:accounts:custom:recheck", accountId),
           ),
-        list: () => invoke("inf:accounts:custom:list"),
-        file: () => invoke("inf:accounts:custom:file"),
-        setFile: (path) => invoke("inf:accounts:custom:file:set", path),
+        list: () => invoke("miko:accounts:custom:list"),
+        file: () => invoke("miko:accounts:custom:file"),
+        setFile: (path) => invoke("miko:accounts:custom:file:set", path),
       },
-      list: () => readableRequest("inf:accounts:list", () => invoke("inf:accounts:list")),
+      list: () => readableRequest("miko:accounts:list", () => invoke("miko:accounts:list")),
       add: ((
         providerId: string,
         type: "oauth" | "api_key",
         options?: { enterpriseHost?: string; deviceId?: string },
       ) =>
-        readableRequest("inf:accounts:add", () =>
+        readableRequest("miko:accounts:add", () =>
           options
-            ? invoke("inf:accounts:add", providerId, type, options)
-            : invoke("inf:accounts:add", providerId, type),
+            ? invoke("miko:accounts:add", providerId, type, options)
+            : invoke("miko:accounts:add", providerId, type),
         )) as FirstmateApi["accounts"]["add"],
       signIn: ((accountId: string, options?: { another?: true; deviceId?: string }) =>
-        readableRequest("inf:accounts:sign-in", () =>
+        readableRequest("miko:accounts:sign-in", () =>
           options
-            ? invoke("inf:accounts:sign-in", accountId, options)
-            : invoke("inf:accounts:sign-in", accountId),
+            ? invoke("miko:accounts:sign-in", accountId, options)
+            : invoke("miko:accounts:sign-in", accountId),
         )) as FirstmateApi["accounts"]["signIn"],
       remove: (accountId, deviceId) =>
-        readableRequest("inf:accounts:remove", () =>
+        readableRequest("miko:accounts:remove", () =>
           deviceId
-            ? invoke("inf:accounts:remove", accountId, deviceId)
-            : invoke("inf:accounts:remove", accountId),
+            ? invoke("miko:accounts:remove", accountId, deviceId)
+            : invoke("miko:accounts:remove", accountId),
         ),
       rename: (accountId, label, deviceId) =>
-        readableRequest("inf:accounts:rename", () =>
+        readableRequest("miko:accounts:rename", () =>
           deviceId
-            ? invoke("inf:accounts:rename", accountId, label, deviceId)
-            : invoke("inf:accounts:rename", accountId, label),
+            ? invoke("miko:accounts:rename", accountId, label, deviceId)
+            : invoke("miko:accounts:rename", accountId, label),
         ),
       setEnabled: (accountId, enabled, deviceId) =>
-        readableRequest("inf:accounts:set-enabled", () =>
+        readableRequest("miko:accounts:set-enabled", () =>
           deviceId
-            ? invoke("inf:accounts:set-enabled", accountId, enabled, deviceId)
-            : invoke("inf:accounts:set-enabled", accountId, enabled),
+            ? invoke("miko:accounts:set-enabled", accountId, enabled, deviceId)
+            : invoke("miko:accounts:set-enabled", accountId, enabled),
         ),
       pin: (providerId, accountId, deviceId) =>
-        readableRequest("inf:accounts:pin", () =>
+        readableRequest("miko:accounts:pin", () =>
           deviceId
-            ? invoke("inf:accounts:pin", providerId, accountId, deviceId)
-            : invoke("inf:accounts:pin", providerId, accountId),
+            ? invoke("miko:accounts:pin", providerId, accountId, deviceId)
+            : invoke("miko:accounts:pin", providerId, accountId),
         ),
       keepGoing: (accountId, on, deviceId) =>
-        readableRequest("inf:accounts:keep-going", () =>
+        readableRequest("miko:accounts:keep-going", () =>
           deviceId
-            ? invoke("inf:accounts:keep-going", accountId, on, deviceId)
-            : invoke("inf:accounts:keep-going", accountId, on),
+            ? invoke("miko:accounts:keep-going", accountId, on, deviceId)
+            : invoke("miko:accounts:keep-going", accountId, on),
         ),
       setAllowanceReader: (accountId, command, deviceId) =>
-        readableRequest("inf:accounts:allowance-reader", () =>
+        readableRequest("miko:accounts:allowance-reader", () =>
           deviceId
-            ? invoke("inf:accounts:allowance-reader", accountId, command, deviceId)
-            : invoke("inf:accounts:allowance-reader", accountId, command),
+            ? invoke("miko:accounts:allowance-reader", accountId, command, deviceId)
+            : invoke("miko:accounts:allowance-reader", accountId, command),
         ),
       setBudget: (accountId, budget) =>
-        readableRequest("inf:accounts:budget", () =>
-          invoke("inf:accounts:budget", accountId, budget),
+        readableRequest("miko:accounts:budget", () =>
+          invoke("miko:accounts:budget", accountId, budget),
         ),
       checkAllowanceReader: (command, deviceId) =>
-        readableRequest("inf:accounts:allowance-reader-check", () =>
+        readableRequest("miko:accounts:allowance-reader-check", () =>
           deviceId
-            ? invoke("inf:accounts:allowance-reader-check", command, deviceId)
-            : invoke("inf:accounts:allowance-reader-check", command),
+            ? invoke("miko:accounts:allowance-reader-check", command, deviceId)
+            : invoke("miko:accounts:allowance-reader-check", command),
         ),
       setUseOn: (accountId, projects, deviceId) =>
-        readableRequest("inf:accounts:use-on", () =>
+        readableRequest("miko:accounts:use-on", () =>
           deviceId
-            ? invoke("inf:accounts:use-on", accountId, projects, deviceId)
-            : invoke("inf:accounts:use-on", accountId, projects),
+            ? invoke("miko:accounts:use-on", accountId, projects, deviceId)
+            : invoke("miko:accounts:use-on", accountId, projects),
         ),
       setUseSavedResets: (accountId, on, options) =>
-        readableRequest("inf:accounts:use-saved-resets", () =>
+        readableRequest("miko:accounts:use-saved-resets", () =>
           options
-            ? invoke("inf:accounts:use-saved-resets", accountId, on, options)
-            : invoke("inf:accounts:use-saved-resets", accountId, on),
+            ? invoke("miko:accounts:use-saved-resets", accountId, on, options)
+            : invoke("miko:accounts:use-saved-resets", accountId, on),
         ),
       redeemSavedReset: (accountId, options) =>
-        readableRequest("inf:accounts:use-saved-reset", () =>
+        readableRequest("miko:accounts:use-saved-reset", () =>
           options
-            ? invoke("inf:accounts:use-saved-reset", accountId, options)
-            : invoke("inf:accounts:use-saved-reset", accountId),
+            ? invoke("miko:accounts:use-saved-reset", accountId, options)
+            : invoke("miko:accounts:use-saved-reset", accountId),
         ),
     },
     forges: {
       projects: (host) =>
         // A view of an older home lists through its older request (`src/main/view/projectsListed.ts`).
-        readableRequest("inf:forges:projects-listed", () =>
-          invoke("inf:forges:projects-listed", host),
+        readableRequest("miko:forges:projects-listed", () =>
+          invoke("miko:forges:projects-listed", host),
         ),
-      list: () => invoke("inf:forges:list"),
+      list: () => invoke("miko:forges:list"),
       signIn: ((host: string, deviceId?: string) =>
         deviceId
-          ? invoke("inf:forges:sign-in", host, deviceId)
-          : invoke("inf:forges:sign-in", host)) as FirstmateApi["forges"]["signIn"],
+          ? invoke("miko:forges:sign-in", host, deviceId)
+          : invoke("miko:forges:sign-in", host)) as FirstmateApi["forges"]["signIn"],
       signInWithBrowser: ((
-        input: InvokeRequest<"inf:forges:sign-in-browser">[0],
+        input: InvokeRequest<"miko:forges:sign-in-browser">[0],
         deviceId?: string,
       ) =>
         deviceId
-          ? invoke("inf:forges:sign-in-browser", input, deviceId)
+          ? invoke("miko:forges:sign-in-browser", input, deviceId)
           : invoke(
-              "inf:forges:sign-in-browser",
+              "miko:forges:sign-in-browser",
               input,
             )) as FirstmateApi["forges"]["signInWithBrowser"],
       signInWithKey: (input, deviceId) =>
         deviceId
-          ? invoke("inf:forges:sign-in-key", input, deviceId)
-          : invoke("inf:forges:sign-in-key", input),
+          ? invoke("miko:forges:sign-in-key", input, deviceId)
+          : invoke("miko:forges:sign-in-key", input),
       signInWithCli: (address, deviceId) =>
         deviceId
-          ? invoke("inf:forges:sign-in-cli", address, deviceId)
-          : invoke("inf:forges:sign-in-cli", address),
-      cancel: (deviceId) => invoke("inf:forges:cancel", ...optionalTail(deviceId)),
+          ? invoke("miko:forges:sign-in-cli", address, deviceId)
+          : invoke("miko:forges:sign-in-cli", address),
+      cancel: (deviceId) => invoke("miko:forges:cancel", ...optionalTail(deviceId)),
       setCommitIdentity: (host, identity, revision, deviceId) =>
         deviceId
-          ? invoke("inf:forges:commit-identity", host, identity, revision, deviceId)
-          : invoke("inf:forges:commit-identity", host, identity, revision),
+          ? invoke("miko:forges:commit-identity", host, identity, revision, deviceId)
+          : invoke("miko:forges:commit-identity", host, identity, revision),
       signOut: (host, deviceId) =>
         deviceId
-          ? invoke("inf:forges:sign-out", host, deviceId)
-          : invoke("inf:forges:sign-out", host),
-      changes: () => invoke("inf:forges:changes"),
-      onChange: (listener) => subscribe("inf:forges", listener),
+          ? invoke("miko:forges:sign-out", host, deviceId)
+          : invoke("miko:forges:sign-out", host),
+      changes: () => invoke("miko:forges:changes"),
+      onChange: (listener) => subscribe("miko:forges", listener),
     },
     secrets: {
-      shown: () => invoke("inf:secrets:shown"),
-      view: () => invoke("inf:secrets:view"),
-      entry: (input) => invoke("inf:secrets:entry", input),
-      link: (input) => invoke("inf:secrets:link", input),
-      action: (input) => invoke("inf:secrets:action", input),
-      rehearse: (input) => invoke("inf:secrets:rehearse", input),
-      keep: (input) => invoke("inf:secrets:keep", input),
-      bring: (input) => invoke("inf:secrets:bring", input),
-      exportHistory: () => invoke("inf:secrets:export"),
-      onChange: (listener) => subscribe("inf:secrets:changed", listener),
+      shown: () => invoke("miko:secrets:shown"),
+      view: () => invoke("miko:secrets:view"),
+      entry: (input) => invoke("miko:secrets:entry", input),
+      link: (input) => invoke("miko:secrets:link", input),
+      action: (input) => invoke("miko:secrets:action", input),
+      rehearse: (input) => invoke("miko:secrets:rehearse", input),
+      keep: (input) => invoke("miko:secrets:keep", input),
+      bring: (input) => invoke("miko:secrets:bring", input),
+      exportHistory: () => invoke("miko:secrets:export"),
+      onChange: (listener) => subscribe("miko:secrets:changed", listener),
     },
     integrations: {
-      list: () => invoke("inf:integrations:list"),
+      list: () => invoke("miko:integrations:list"),
       addMcp: (server, how) =>
-        readableRequest("inf:integrations:add", () =>
+        readableRequest("miko:integrations:add", () =>
           how
-            ? invoke("inf:integrations:add", server, how)
-            : invoke("inf:integrations:add", server),
+            ? invoke("miko:integrations:add", server, how)
+            : invoke("miko:integrations:add", server),
         ),
       signInAgain: (id) =>
-        readableRequest("inf:integrations:sign-in-again", () =>
-          invoke("inf:integrations:sign-in-again", id),
+        readableRequest("miko:integrations:sign-in-again", () =>
+          invoke("miko:integrations:sign-in-again", id),
         ),
       openSignInPage: (only) =>
         only
-          ? invoke("inf:integrations:sign-in-page", only)
-          : invoke("inf:integrations:sign-in-page"),
+          ? invoke("miko:integrations:sign-in-page", only)
+          : invoke("miko:integrations:sign-in-page"),
       signIn: (kind, consent) =>
-        readableRequest("inf:integrations:sign-in", () =>
-          invoke("inf:integrations:sign-in", kind, consent),
+        readableRequest("miko:integrations:sign-in", () =>
+          invoke("miko:integrations:sign-in", kind, consent),
         ),
       cancelSignIn: (only) =>
         only
-          ? invoke("inf:integrations:sign-in-cancel", only)
-          : invoke("inf:integrations:sign-in-cancel"),
-      signInReturn: (id, address) => invoke("inf:integrations:sign-in-return", { id, address }),
-      linkInbox: () => invoke("inf:integrations:inbox-link"),
+          ? invoke("miko:integrations:sign-in-cancel", only)
+          : invoke("miko:integrations:sign-in-cancel"),
+      signInReturn: (id, address) => invoke("miko:integrations:sign-in-return", { id, address }),
+      linkInbox: () => invoke("miko:integrations:inbox-link"),
       configure: (id, patch) =>
-        readableRequest("inf:integrations:configure", () =>
-          invoke("inf:integrations:configure", id, patch),
+        readableRequest("miko:integrations:configure", () =>
+          invoke("miko:integrations:configure", id, patch),
         ),
       rule: (id, action, allowed, expected) =>
         expected === undefined
-          ? invoke("inf:integrations:rule", id, action, allowed)
-          : invoke("inf:integrations:rule", id, action, allowed, expected),
-      rules: (id, choice) => invoke("inf:integrations:rules", id, choice),
-      places: () => invoke("inf:integrations:places"),
+          ? invoke("miko:integrations:rule", id, action, allowed)
+          : invoke("miko:integrations:rule", id, action, allowed, expected),
+      rules: (id, choice) => invoke("miko:integrations:rules", id, choice),
+      places: () => invoke("miko:integrations:places"),
       forgetPlace: (id, action, scope) =>
-        invoke("inf:integrations:forget-place", id, action, scope),
-      remove: (id) => invoke("inf:integrations:remove", id),
-      check: (id) => invoke("inf:integrations:check", id),
-      secret: (id, slot, value) => invoke("inf:integrations:secret", id, slot, value),
-      keepClient: (kind, file) => invoke("inf:integrations:client", kind, file),
+        invoke("miko:integrations:forget-place", id, action, scope),
+      remove: (id) => invoke("miko:integrations:remove", id),
+      check: (id) => invoke("miko:integrations:check", id),
+      secret: (id, slot, value) => invoke("miko:integrations:secret", id, slot, value),
+      keepClient: (kind, file) => invoke("miko:integrations:client", kind, file),
       eboekhouden: {
         connect: (input) =>
-          readableRequest("inf:integrations:eboekhouden:connect", () =>
-            invoke("inf:integrations:eboekhouden:connect", input),
+          readableRequest("miko:integrations:eboekhouden:connect", () =>
+            invoke("miko:integrations:eboekhouden:connect", input),
           ),
       },
       bank: {
-        prepare: () => invoke("inf:integrations:bank:prepare"),
-        saveApp: (input) => invoke("inf:integrations:bank:app", input),
-        aspsps: (country) => invoke("inf:integrations:bank:aspsps", country ?? "NL"),
-        linkStart: (input) => invoke("inf:integrations:bank:link-start", input),
-        linkFinish: (input) => invoke("inf:integrations:bank:link-finish", input),
+        prepare: () => invoke("miko:integrations:bank:prepare"),
+        saveApp: (input) => invoke("miko:integrations:bank:app", input),
+        aspsps: (country) => invoke("miko:integrations:bank:aspsps", country ?? "NL"),
+        linkStart: (input) => invoke("miko:integrations:bank:link-start", input),
+        linkFinish: (input) => invoke("miko:integrations:bank:link-finish", input),
         linkCancel: (input) =>
           input === undefined
-            ? invoke("inf:integrations:bank:link-cancel")
-            : invoke("inf:integrations:bank:link-cancel", input),
+            ? invoke("miko:integrations:bank:link-cancel")
+            : invoke("miko:integrations:bank:link-cancel", input),
       },
       clickup: {
-        connect: (input) => invoke("inf:integrations:clickup:connect", input),
+        connect: (input) => invoke("miko:integrations:clickup:connect", input),
       },
       onepassword: {
-        connect: (input) => invoke("inf:integrations:onepassword:connect", input),
-        desktop: () => invoke("inf:integrations:onepassword:desktop"),
-        vaults: () => invoke("inf:integrations:onepassword:vaults"),
-        items: (vaultId) => invoke("inf:integrations:onepassword:items", { vaultId }),
+        connect: (input) => invoke("miko:integrations:onepassword:connect", input),
+        desktop: () => invoke("miko:integrations:onepassword:desktop"),
+        vaults: () => invoke("miko:integrations:onepassword:vaults"),
+        items: (vaultId) => invoke("miko:integrations:onepassword:items", { vaultId }),
         fields: (vaultId, itemId) =>
-          invoke("inf:integrations:onepassword:fields", { vaultId, itemId }),
-        resolve: (reference) => invoke("inf:integrations:onepassword:resolve", { reference }),
+          invoke("miko:integrations:onepassword:fields", { vaultId, itemId }),
+        resolve: (reference) => invoke("miko:integrations:onepassword:resolve", { reference }),
       },
-      onChange: (listener) => subscribe("inf:integrations", listener),
+      onChange: (listener) => subscribe("miko:integrations", listener),
     },
     observe: {
-      enabled: () => invoke("inf:observe:enabled"),
-      sessions: () => invoke("inf:observe:sessions"),
-      detail: (sessionId) => invoke("inf:observe:detail", sessionId),
+      enabled: () => invoke("miko:observe:enabled"),
+      sessions: () => invoke("miko:observe:sessions"),
+      detail: (sessionId) => invoke("miko:observe:detail", sessionId),
     },
     plugins: {
-      mountFrame: (request) => invoke("inf:frames:mount", request),
-      unmountFrame: (mountId) => invoke("inf:frames:unmount", mountId),
-      mainAlive: () => invoke("inf:frames:alive"),
-      focusedFrame: () => invoke("inf:frames:focused"),
+      mountFrame: (request) => invoke("miko:frames:mount", request),
+      unmountFrame: (mountId) => invoke("miko:frames:unmount", mountId),
+      mainAlive: () => invoke("miko:frames:alive"),
+      focusedFrame: () => invoke("miko:frames:focused"),
       read: <N extends ReadName>(name: N, args: ReadArgs<N>, grant?: ReadGrant, held?: string) =>
         invokeRead(name, args, grant, held) as Promise<ReadResult<N>>,
-      fetch: (call) => invoke("inf:plugins:fetch", call),
+      fetch: (call) => invoke("miko:plugins:fetch", call),
       personal: {
-        list: () => invoke("inf:plugins:personal:list"),
-        onSnapshot: (listener) => subscribe("inf:plugins:personal", listener),
-        reportMounts: (mounts) => invoke("inf:plugins:personal:mounts", mounts),
-        retry: (extensionId, options) => invoke("inf:plugins:retry", extensionId, options),
-        update: (extensionId) => invoke("inf:plugins:update", extensionId),
-        askFirstmate: (extensionId) => invoke("inf:plugins:ask-firstmate", extensionId),
-        offPanels: () => invoke("inf:plugins:off-panels"),
+        list: () => invoke("miko:plugins:personal:list"),
+        onSnapshot: (listener) => subscribe("miko:plugins:personal", listener),
+        reportMounts: (mounts) => invoke("miko:plugins:personal:mounts", mounts),
+        retry: (extensionId, options) => invoke("miko:plugins:retry", extensionId, options),
+        update: (extensionId) => invoke("miko:plugins:update", extensionId),
+        askFirstmate: (extensionId) => invoke("miko:plugins:ask-firstmate", extensionId),
+        offPanels: () => invoke("miko:plugins:off-panels"),
         remove: (extensionId, source) =>
           source
-            ? invoke("inf:plugins:remove", extensionId, source)
-            : invoke("inf:plugins:remove", extensionId),
+            ? invoke("miko:plugins:remove", extensionId, source)
+            : invoke("miko:plugins:remove", extensionId),
         askAgain: (extensionId, integration, action) =>
-          invoke("inf:plugins:ask-again", extensionId, integration, action),
+          invoke("miko:plugins:ask-again", extensionId, integration, action),
       },
       integrations: (extensionId, request, options) =>
-        invoke("inf:plugins:integrations", extensionId, request, options),
+        invoke("miko:plugins:integrations", extensionId, request, options),
       changeSetting: (extensionId, action, value) =>
-        invoke("inf:plugins:settings:change", extensionId, action, value),
+        invoke("miko:plugins:settings:change", extensionId, action, value),
       viewKeptFile: (extensionId, fileId) =>
-        invoke("inf:plugins:view-kept-file", extensionId, fileId),
+        invoke("miko:plugins:view-kept-file", extensionId, fileId),
       saveKeptFile: (extensionId, fileId) =>
-        invoke("inf:plugins:save-kept-file", extensionId, fileId),
+        invoke("miko:plugins:save-kept-file", extensionId, fileId),
       invoke: (extensionId, action, input, options) =>
-        invoke("inf:plugins:invoke", extensionId, action, input, options),
+        invoke("miko:plugins:invoke", extensionId, action, input, options),
       db: {
-        request: (request) => invoke("inf:plugins:db", request),
-        onChange: (listener) => subscribe("inf:plugins:db", listener),
+        request: (request) => invoke("miko:plugins:db", request),
+        onChange: (listener) => subscribe("miko:plugins:db", listener),
       },
     },
   };

@@ -129,7 +129,7 @@ export type { TaskCardClick } from "./taskCardClicks";
  * transaction bumps the board sequence (`task_board.seq`, migration 20) in
  * the same commit and, only after that commit, hands the change - seq,
  * touched task ids, inserted events - to `onChange` listeners. The core
- * builds the `inf:tasks` snapshot and the `task_changed` / `task_event`
+ * builds the `miko:tasks` snapshot and the `task_changed` / `task_event`
  * FmEvents from that seam and from SQLite, never from memory (design
  * section 9: commit, then emit).
  *

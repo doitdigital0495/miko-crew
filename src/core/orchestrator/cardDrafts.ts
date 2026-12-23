@@ -17,7 +17,7 @@ import type { AppDatabase } from "../storage/db";
  * app writes Recommend defaults' picks as a card arrives, is revised or
  * comes back (`prefill`) and empties the field's words and notes with a
  * reply (`replied`); each
- * change goes to every window as a live frame (`inf:cards:draft`), never
+ * change goes to every window as a live frame (`miko:cards:draft`), never
  * through the journal. The table's triggers delete a card's draft in the
  * same write that resolves or removes the card, and a change for a card
  * that is no longer open is refused, so a deleted draft never comes back.

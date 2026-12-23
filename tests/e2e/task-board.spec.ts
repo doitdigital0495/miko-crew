@@ -175,7 +175,7 @@ function seedBoard(userDataDir: string): void {
 
 test("the task board opens from the Tasks header and ⌘B, and the keyboard drives it", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-task-board-");
+  const userDataDir = scratchDir("miko-crew-task-board-");
   seedBoard(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   const { app, page } = launched;

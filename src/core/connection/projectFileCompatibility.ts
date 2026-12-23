@@ -16,11 +16,11 @@ const REPO_ANSWERS: Record<
   string,
   (value: unknown, each: (repo: RepoView) => RepoView) => unknown
 > = {
-  "inf:repos:list": (value, each) => (Array.isArray(value) ? value.map(each) : value),
-  "inf:repos:configure": (value, each) => each(value as RepoView),
-  "inf:repos:apply-file-settings": (value, each) => each(value as RepoView),
-  "inf:devices:runs-on": (value, each) => each(value as RepoView),
-  "inf:repos:setup": (value, each) => {
+  "miko:repos:list": (value, each) => (Array.isArray(value) ? value.map(each) : value),
+  "miko:repos:configure": (value, each) => each(value as RepoView),
+  "miko:repos:apply-file-settings": (value, each) => each(value as RepoView),
+  "miko:devices:runs-on": (value, each) => each(value as RepoView),
+  "miko:repos:setup": (value, each) => {
     const result = value as { repo?: RepoView };
     return result?.repo ? { ...result, repo: each(result.repo) } : value;
   },

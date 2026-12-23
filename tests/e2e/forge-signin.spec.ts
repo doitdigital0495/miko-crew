@@ -455,7 +455,7 @@ test("a crewmate opens its change on GitHub with its own tools, and the captain'
  * every call, as the person's own GitHub CLI would answer the app.
  */
 function standInGitHubCli(): { path: string; calls: () => string[] } {
-  const dir = scratchDir("infinitary-github-cli-");
+  const dir = scratchDir("miko-crew-github-cli-");
   const log = join(dir, "gh-calls.log");
   const path = join(dir, "gh");
   writeFileSync(

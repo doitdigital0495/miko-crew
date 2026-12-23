@@ -17,7 +17,7 @@ import { stopChildTree } from "./helpers/stopChildTree";
 it.each(["detached-keeper", "exited-shell", "adopted-keeper"])(
   "ends a %s tree, not just the direct child",
   async (mode) => {
-    const folder = scratchDir("infinitary-child-tree-");
+    const folder = scratchDir("miko-crew-child-tree-");
     const keeper = join(folder, "keeper.cjs");
     writeFileSync(
       keeper,
@@ -92,7 +92,7 @@ it.each(["detached-keeper", "exited-shell", "adopted-keeper"])(
 // last read, for its next 30 readings after its kill: more than the
 // two-second window holds at its 100 ms poll.
 it("waits for a killed child the system still lists after the kill window", async () => {
-  const folder = scratchDir("infinitary-child-tree-");
+  const folder = scratchDir("miko-crew-child-tree-");
   const app = join(folder, "app.cjs");
   writeFileSync(
     app,
@@ -147,7 +147,7 @@ it("waits for a killed child the system still lists after the kill window", asyn
 // second sleep stands in for it: the first reading leaves it out, as one
 // that had not started yet.
 it("ends a program of the tree that only a later reading lists", async () => {
-  const folder = scratchDir("infinitary-child-tree-");
+  const folder = scratchDir("miko-crew-child-tree-");
   const sleep = "/bin/sleep 300 >/dev/null 2>&1 &";
   const child = spawn("/bin/sh", ["-c", `${sleep} echo $!; ${sleep} wait`], {
     cwd: folder,

@@ -3,7 +3,7 @@ import { openDatabase } from "../../../src/core/storage/db";
 import type { HomeRead } from "../browserFreshHome";
 
 const ID = "card-cursor-moves";
-export const asked: HomeRead[] = [["inf:cards:thread", [ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [ID]]];
 
 export const CURSOR_MOVES_TITLE = "Cursor movement and goal column";
 

@@ -11,7 +11,7 @@ import { expandDock, expectRecordBody, openGroup, pressRow, recordFrame } from "
 export const POINTER_TASK = "record-pointer";
 
 export function pointerRecordHome(options: { revisedBrief?: boolean } = {}): string {
-  const userDataDir = scratchDir("infinitary-record-pointer-");
+  const userDataDir = scratchDir("miko-crew-record-pointer-");
   const db = openDatabase(userDataDir);
   try {
     const tasks = new TaskService({ db, strict: true });

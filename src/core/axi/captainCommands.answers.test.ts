@@ -11,21 +11,21 @@ import { parseAxiArguments } from "./cli";
  */
 
 const BODY = [
-  "<fieldset data-inf-options-only><legend>Which checks?</legend>",
+  "<fieldset data-miko-options-only><legend>Which checks?</legend>",
   '<label><input type="checkbox" name="checks" value="unit"> Unit</label>',
   '<label><input type="checkbox" name="checks" value="e2e"> Journeys</label>',
   "</fieldset>",
   "<fieldset><legend>Which parts?</legend>",
   '<label><input type="checkbox" name="parts" value="docs"> Docs</label>',
   '<label><input type="checkbox" name="parts" value="code"> Code</label>',
-  '<label><input type="checkbox" name="parts" value="else" data-inf-write-in> Something else</label>',
+  '<label><input type="checkbox" name="parts" value="else" data-miko-write-in> Something else</label>',
   "</fieldset>",
 ].join("");
 
 function press(argv: string[]) {
   const pressed: unknown[][] = [];
   const values: Record<string, unknown> = {
-    "inf:cards:list": [
+    "miko:cards:list": [
       {
         id: "card-checks",
         title: "Which checks run?",
@@ -33,13 +33,13 @@ function press(argv: string[]) {
         actions: [{ id: "go", label: "Go", default: true }],
       },
     ],
-    "inf:tasks:board": { tasks: [], projects: [] },
-    "inf:cards:act": {},
+    "miko:tasks:board": { tasks: [], projects: [] },
+    "miko:cards:act": {},
   };
   const connection = {
     call: async (_command, _op, input) => {
       const { channel, args } = input as { channel: string; args: unknown[] };
-      if (channel === "inf:cards:act") pressed.push(args);
+      if (channel === "miko:cards:act") pressed.push(args);
       return { kind: "answer", answer: { data: { value: values[channel] } } };
     },
   } as CaptainConnection;

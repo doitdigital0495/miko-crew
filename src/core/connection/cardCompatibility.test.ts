@@ -194,8 +194,8 @@ describe("live reads compatibility", () => {
   it("does the same to a pushed card list", () => {
     const entry = {
       seq: 1,
-      channel: "inf:cards",
-      frame: JSON.stringify({ t: "push", seq: 1, channel: "inf:cards", payload: [card] }),
+      channel: "miko:cards",
+      frame: JSON.stringify({ t: "push", seq: 1, channel: "miko:cards", payload: [card] }),
     };
     const sent = (liveReads: boolean) =>
       JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, liveReads })).payload;
@@ -276,8 +276,8 @@ describe("crewmate answerer compatibility", () => {
   it("does the same to a pushed card list", () => {
     const entry = {
       seq: 1,
-      channel: "inf:cards",
-      frame: JSON.stringify({ t: "push", seq: 1, channel: "inf:cards", payload: [card] }),
+      channel: "miko:cards",
+      frame: JSON.stringify({ t: "push", seq: 1, channel: "miko:cards", payload: [card] }),
     };
     const sent = (answeredByCrewmate: boolean) =>
       JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, answeredByCrewmate })).payload;
@@ -365,11 +365,11 @@ describe("crewmate answerer compatibility", () => {
 
     const entry = {
       seq: 1,
-      channel: "inf:cards",
+      channel: "miko:cards",
       frame: JSON.stringify({
         t: "push",
         seq: 1,
-        channel: "inf:cards",
+        channel: "miko:cards",
         payload: [repliedCard, choseCard],
       }),
     };
@@ -424,15 +424,15 @@ describe("what a past card's closing choice carried", () => {
   });
 
   it("reaches a reader that lists the change whole", () => {
-    expect(pastCardFor("inf:cards:past", past, [CHOICE_ATTACHMENTS])).toEqual(past);
+    expect(pastCardFor("miko:cards:past", past, [CHOICE_ATTACHMENTS])).toEqual(past);
   });
 
   it("leaves the carried items out for an older reader, on each reply that holds a past card", () => {
     const { carried: _carried, ...older } = past;
-    for (const channel of ["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]) {
+    for (const channel of ["miko:cards:show", "miko:cards:past", "miko:cards:show-past"]) {
       expect(pastCardFor(channel, past, [])).toEqual(older);
     }
-    expect(pastCardFor("inf:cards:past", null, undefined)).toBeNull();
+    expect(pastCardFor("miko:cards:past", null, undefined)).toBeNull();
   });
 });
 
@@ -457,12 +457,12 @@ describe("a past card's task key", () => {
   });
 
   it("reaches a reader that lists the change", () => {
-    expect(pastCardFor("inf:cards:past", past, ["past-card-task-key"])).toEqual(past);
+    expect(pastCardFor("miko:cards:past", past, ["past-card-task-key"])).toEqual(past);
   });
 
   it("leaves the key out for an older reader, on each reply that holds a past card", () => {
     const { taskKey: _taskKey, ...older } = past;
-    for (const channel of ["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]) {
+    for (const channel of ["miko:cards:show", "miko:cards:past", "miko:cards:show-past"]) {
       expect(pastCardFor(channel, past, [CHOICE_ATTACHMENTS])).toEqual(older);
     }
   });
@@ -497,12 +497,12 @@ describe("a past card's files", () => {
   });
 
   it("reaches a reader that lists the change", () => {
-    expect(pastCardFor("inf:cards:past", past, ["past-card-files"])).toEqual(past);
+    expect(pastCardFor("miko:cards:past", past, ["past-card-files"])).toEqual(past);
   });
 
   it("leaves files out for an older reader, on each reply that holds a past card", () => {
     const { files: _files, ...older } = past;
-    for (const channel of ["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]) {
+    for (const channel of ["miko:cards:show", "miko:cards:past", "miko:cards:show-past"]) {
       expect(pastCardFor(channel, past, [CHOICE_ATTACHMENTS, "past-card-task-key"])).toEqual(older);
     }
   });
@@ -551,7 +551,7 @@ describe("sent pictures compatibility", () => {
   });
 
   it("does the same to a pushed thread, the answer to a reply included", () => {
-    for (const channel of ["inf:cards:thread", "inf:cards:reply"]) {
+    for (const channel of ["miko:cards:thread", "miko:cards:reply"]) {
       const entry = {
         seq: 1,
         channel,
@@ -583,10 +583,10 @@ describe("sent pictures compatibility", () => {
     const olderPast = pastCardSchema.extend({
       carried: pastCardSchema.shape.carried.unwrap().omit({ sent: true }).optional(),
     });
-    const older = pastCardFor("inf:cards:past", past, [CHOICE_ATTACHMENTS]);
+    const older = pastCardFor("miko:cards:past", past, [CHOICE_ATTACHMENTS]);
     expect(olderPast.parse(older)).toEqual({ ...past, carried: { pictures: ["IMG_2041.png"] } });
-    expect(pastCardFor("inf:cards:past", past, [CHOICE_ATTACHMENTS, SENT_PICTURES])).toEqual(past);
-    expect(pastCardFor("inf:cards:past", past, [])).not.toHaveProperty("carried");
+    expect(pastCardFor("miko:cards:past", past, [CHOICE_ATTACHMENTS, SENT_PICTURES])).toEqual(past);
+    expect(pastCardFor("miko:cards:past", past, [])).not.toHaveProperty("carried");
   });
 });
 
@@ -678,7 +678,7 @@ describe("sent files compatibility", () => {
   });
 
   it("does the same to a pushed thread", () => {
-    const channel = "inf:cards:thread";
+    const channel = "miko:cards:thread";
     const entry = {
       seq: 1,
       channel,
@@ -720,10 +720,10 @@ describe("sent files compatibility", () => {
     const olderPast = pastCardSchema.extend({
       carried: pastCardSchema.shape.carried.unwrap().omit({ files: true }).strict().optional(),
     });
-    const older = pastCardFor("inf:cards:past", past, [CHOICE_ATTACHMENTS, SENT_PICTURES]);
+    const older = pastCardFor("miko:cards:past", past, [CHOICE_ATTACHMENTS, SENT_PICTURES]);
     expect(olderPast.parse(older)).toEqual({ ...past, carried: {} });
     const reads = [CHOICE_ATTACHMENTS, SENT_PICTURES, SENT_FILES];
-    expect(pastCardFor("inf:cards:past", past, reads)).toEqual(past);
+    expect(pastCardFor("miko:cards:past", past, reads)).toEqual(past);
   });
 });
 
@@ -732,7 +732,7 @@ describe("sent files compatibility", () => {
 // still draws them above the body itself, so it must read them only once.
 describe("plan steps compatibility", () => {
   const panel =
-    '<section class="inf-plan-steps" data-inf-plan-steps><p class="inf-plan-steps-k">Steps only you can do</p><ul><li><strong>Make the GitHub release tag</strong></li></ul></section>';
+    '<section class="miko-plan-steps" data-miko-plan-steps><p class="miko-plan-steps-k">Steps only you can do</p><ul><li><strong>Make the GitHub release tag</strong></li></ul></section>';
   const card = cardSchema.parse({
     id: "card-t1-plan",
     taskId: "t1",
@@ -772,8 +772,8 @@ describe("plan steps compatibility", () => {
   };
   const entry = {
     seq: 1,
-    channel: "inf:cards",
-    frame: JSON.stringify({ t: "push", seq: 1, channel: "inf:cards", payload: [card] }),
+    channel: "miko:cards",
+    frame: JSON.stringify({ t: "push", seq: 1, channel: "miko:cards", payload: [card] }),
   };
   const sent = (planSteps: boolean) =>
     JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, planSteps })).payload;
@@ -792,7 +792,7 @@ describe("plan steps compatibility", () => {
 
   it("sends an older view a shown or past plan card without the host's steps", () => {
     const every = ["choice-attachments", "sent-pictures", "past-card-task-key"];
-    for (const channel of ["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]) {
+    for (const channel of ["miko:cards:show", "miko:cards:past", "miko:cards:show-past"]) {
       const older = pastCardFor(channel, card, every) as { body: string };
       expect(older.body).toBe(
         "<p>Two parts, then the release.</p><details><summary>Why</summary></details>",
@@ -810,7 +810,7 @@ describe("automatic fseventsd restart compatibility", () => {
     author: "host",
     priority: 30,
     title: "I found a memory problem on Work Mac",
-    meta: "Infinitary",
+    meta: "Miko Crew",
     body: "<p>75 GB</p>",
     actions: [
       {
@@ -910,8 +910,8 @@ describe("what a card file's bytes said it is", () => {
   it("leaves the kind out of a pushed card for a view without the change and keeps it for one with it", () => {
     const entry = {
       seq: 1,
-      channel: "inf:cards",
-      frame: JSON.stringify({ t: "push", seq: 1, channel: "inf:cards", payload: [card] }),
+      channel: "miko:cards",
+      frame: JSON.stringify({ t: "push", seq: 1, channel: "miko:cards", payload: [card] }),
     };
     const sent = (fileKinds: boolean) =>
       JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, fileKinds })).payload;
@@ -926,8 +926,8 @@ describe("what a card file's bytes said it is", () => {
     const detail = { task: { key: "INF-1" }, cards: [card], past: [{ ...card, files: [report] }] };
     const entry = {
       seq: 2,
-      channel: "inf:tasks:detail",
-      frame: JSON.stringify({ t: "push", seq: 2, channel: "inf:tasks:detail", payload: detail }),
+      channel: "miko:tasks:detail",
+      frame: JSON.stringify({ t: "push", seq: 2, channel: "miko:tasks:detail", payload: detail }),
     };
     const older = JSON.parse(
       cardPushFor(entry, OWN_SPELLING, { ...reads, fileKinds: false }),

@@ -68,10 +68,10 @@ describe("approved welcome document", () => {
       expect(WELCOME_STARTERS_LEAD).toBe("To begin, press one and finish the sentence:");
       // Each starter is a button whose press carries its words to the message box.
       const starters = DomUtils.findAll(
-        (node) => node.name === "button" && node.attribs["data-inf-draft"] !== undefined,
+        (node) => node.name === "button" && node.attribs["data-miko-draft"] !== undefined,
         document.children,
       );
-      expect(starters.map((button) => [words(button), button.attribs["data-inf-draft"]])).toEqual([
+      expect(starters.map((button) => [words(button), button.attribs["data-miko-draft"]])).toEqual([
         ["Clone a project", "Clone the project at "],
         ["Start a new project", "Start a new project called "],
         ["Work in a folder on my computer", "Work in the folder "],
@@ -146,7 +146,7 @@ describe("approved welcome document", () => {
     expect(steps.some(drawn)).toBe(false);
     // The starters are the frame bridge's, not the script's: they stay.
     const starters = DomUtils.findAll(
-      (node) => node.attribs["data-inf-draft"] !== undefined,
+      (node) => node.attribs["data-miko-draft"] !== undefined,
       document.children,
     );
     expect(starters.filter(drawn)).toHaveLength(4);
@@ -154,7 +154,7 @@ describe("approved welcome document", () => {
 
   it("keeps the legacy welcome note shape for saved welcome card tests, without a dead answer field", () => {
     expect(WELCOME_NOTE.title).toBe("How we work");
-    expect(WELCOME_NOTE.body).toContain('data-inf-app-body="welcome"');
+    expect(WELCOME_NOTE.body).toContain('data-miko-app-body="welcome"');
     expect("answer" in WELCOME_NOTE).toBe(false);
   });
 

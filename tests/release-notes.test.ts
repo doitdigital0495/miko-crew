@@ -951,7 +951,7 @@ describe("published manifests", () => {
 });
 
 /**
- * Step 7 of the Infinitary rename (FI3-1780's plan): the release tooling
+ * Step 7 of the Miko Crew rename (FI3-1780's plan): the release tooling
  * works in a repository that starts again from one parentless commit of the
  * archived tree, through a typed record of past releases, and every new
  * version numbers above the archived ones (docs/release-notes.md "A fresh

@@ -99,7 +99,7 @@ export async function planCutMacRetry({ github, context, core, attempt, trigger 
 
 /**
  * Record each replaced unplaced Mac check with its passing same-attempt retry
- * job in the generic `infinitary-recovered` notice read by Infinitary's check
+ * job in the generic `infinitary-recovered` notice read by Miko Crew's check
  * reader (docs/forge.md, "A held batch").
  */
 export async function recordMacRecovery({ github, context, core, attempt, replaced }) {

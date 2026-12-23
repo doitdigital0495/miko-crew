@@ -41,7 +41,7 @@ export function showsText(dump: string, text: string): boolean {
 
 /** The first screen that asks to join, under the source's name or the fork's, since a release may carry either. */
 export function showsJoinScreen(dump: string): boolean {
-  return [...new Set(["Infinitary", BRAND_NAME])].some((name) =>
+  return [...new Set(["Miko Crew", BRAND_NAME])].some((name) =>
     showsText(dump, `Welcome aboard ${name}`),
   );
 }

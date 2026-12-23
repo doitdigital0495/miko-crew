@@ -11,7 +11,7 @@ import {
 
 /**
  * One remove question's store: every step goes through `stepRemove`, and a
- * step that removes calls the core's one removal (`inf:plugins:remove`)
+ * step that removes calls the core's one removal (`miko:plugins:remove`)
  * and steps again with its answer. The main window keeps one
  * (`mainRemoveFlow`); each Settings → Panels list keeps its own.
  */

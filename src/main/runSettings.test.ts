@@ -22,7 +22,7 @@ const HOMEBREW_AND_NVM = [
 ];
 
 function settingsFile(text: string, name = "infinitary.json"): { dir: string; file: string } {
-  const dir = scratchDir("infinitary-run-settings-");
+  const dir = scratchDir("miko-crew-run-settings-");
   const file = join(dir, name);
   writeFileSync(file, text);
   return { dir, file };
@@ -66,7 +66,7 @@ describe("a run's settings file", () => {
     expect(reasons).toEqual({
       "not JSON": expect.stringMatching(/^it is not JSON \(.+\)$/),
       "a list": 'it must hold one object, such as { "path": ["/usr/bin", "/bin"] }',
-      "a misspelled setting": 'it holds a setting Infinitary does not know, "paths"',
+      "a misspelled setting": 'it holds a setting Miko Crew does not know, "paths"',
       "no path": 'it names no "path"',
       "one string": '"path" must be a list of folders',
       "a folder from home":
@@ -77,7 +77,7 @@ describe("a run's settings file", () => {
   });
 
   it("says a folder is not a file", () => {
-    const dir = scratchDir("infinitary-run-settings-");
+    const dir = scratchDir("miko-crew-run-settings-");
     mkdirSync(join(dir, "infinitary.json"));
     expect(readRunSettings(join(dir, "infinitary.json"))).toMatchObject({
       ok: false,

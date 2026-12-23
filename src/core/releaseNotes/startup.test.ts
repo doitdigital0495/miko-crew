@@ -557,8 +557,8 @@ describe("hero pictures", () => {
     const body = note?.body ?? "";
     const images = [...body.matchAll(/<img [^>]*>/g)].map((match) => match[0]);
     expect(images).toHaveLength(2);
-    expect(images[0]).toContain('data-inf-theme="dark"');
-    expect(images[1]).toContain('data-inf-theme="light"');
+    expect(images[0]).toContain('data-miko-theme="dark"');
+    expect(images[1]).toContain('data-miko-theme="light"');
     for (const image of images) {
       expect(image).toMatch(/src="app-frame:\/\/images\/release-notes-[0-9a-f]{32}\.webp"/);
       expect(image).toContain(`alt="${PAIR.alt}"`);

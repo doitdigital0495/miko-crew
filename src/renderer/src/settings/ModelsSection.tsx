@@ -42,7 +42,7 @@ import { SettingError } from "./settingRows";
  * already. Its rules are different from a level's in every way that
  * matters: it never runs work, routing cannot see it, and the one native
  * option reaches its own endpoint only after the captain pastes their own
- * key and turns it on. Its Uses list, one switch per way Infinitary asks a
+ * key and turns it on. Its Uses list, one switch per way Miko Crew asks a
  * decision model, and its consent dialog are `DecisionsGroup`.
  */
 

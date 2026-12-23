@@ -64,7 +64,7 @@ const DIRECTIONS_HEADER = (() => {
 
 /** A project folder named harbor: one commit with the file the finding cites. */
 function harborRepo(): string {
-  const dir = join(scratchDir("infinitary-knowledge-"), "harbor");
+  const dir = join(scratchDir("miko-crew-knowledge-"), "harbor");
   mkdirSync(join(dir, "src"), { recursive: true });
   writeFileSync(join(dir, "src", "inbox.ts"), SOURCE);
   const git = (...args: string[]) =>

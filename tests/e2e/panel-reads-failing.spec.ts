@@ -51,7 +51,7 @@ test.afterAll(async () => {
 
 test("a background job that keeps failing gets a mark, and Ask the first mate tells the first mate once", async () => {
   test.setTimeout(TURNS_FAILING_MS + NEXT_RUN_MS + 90_000);
-  const userDataDir = scratchDir("infinitary-e2e-panel-reads-failing-");
+  const userDataDir = scratchDir("miko-crew-e2e-panel-reads-failing-");
   const workspace = appPathsFor(userDataDir).personalWorkspaceDir;
   mkdirSync(workspace, { recursive: true });
   seedFailingReadPanel(workspace);

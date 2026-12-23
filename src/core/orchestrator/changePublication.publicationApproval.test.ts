@@ -149,7 +149,7 @@ describe("open_change under a branch's publication approval", () => {
 
   it("opens the draft from the branch open_change publishes when the approval names it and the record names another", async () => {
     // INF-10458's shape: its approvals name a narrower branch than its record's.
-    const narrow = "inf/managed-remote-access-narrow-d71d";
+    const narrow = "miko/managed-remote-access-narrow-d71d";
     const { tasks, service, forge, task, first } = await approvedAtFirstVersion(narrow);
     expect(task.branch).not.toBe(narrow);
     forge.opened = { ...forge.opened, headSha: first };

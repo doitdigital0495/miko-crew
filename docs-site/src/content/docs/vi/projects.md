@@ -27,7 +27,7 @@ source:
   "#next":
     "064e29330dd32907"
 title: Dự án
-description: Cách thêm một dự án vào Infinitary, đặt nhiều kho lưu trữ vào một dự án, gắn nhãn cho dự án, tập trung cửa sổ vào một dự án, chọn cách gộp các thay đổi của dự án và gỡ bỏ dự án.
+description: Cách thêm một dự án vào Miko Crew, đặt nhiều kho lưu trữ vào một dự án, gắn nhãn cho dự án, tập trung cửa sổ vào một dự án, chọn cách gộp các thay đổi của dự án và gỡ bỏ dự án.
 ---
 
 Dự án là thứ thủy thủ đoàn của bạn làm việc trên đó: một kho lưu trữ, hoặc nhiều kho lưu trữ đi cùng nhau, chẳng hạn một ứng dụng và dịch vụ của nó.
@@ -49,7 +49,7 @@ Bạn có thể thêm một dự án theo hai cách.
 Hàng **Thêm dự án** có bốn nút:
 
 1. **Thư mục trên máy tính này** thêm một thư mục bạn đã có.
-   Nếu thư mục chưa dùng git, Infinitary khởi tạo git ở đó với một commit đầu tiên trống.
+   Nếu thư mục chưa dùng git, Miko Crew khởi tạo git ở đó với một commit đầu tiên trống.
 2. **Dự án GitHub**, **Dự án GitLab** hoặc **Dự án Bitbucket** clone một dự án từ nơi lưu trữ dự án.
    Chọn nó từ **Các dự án GitHub của bạn**, dùng **Tìm dự án** để tìm kiếm, hoặc dán liên kết của nó.
    Khi có nhiều dự án, một số có thể chưa được kiểm tra, và danh sách sẽ cho biết điều đó; hãy dán liên kết để thêm một dự án còn thiếu.
@@ -62,7 +62,7 @@ Các dự án bạn đã thêm không bao giờ bị di chuyển khi bạn thay 
 
 **Mã tác vụ** là tùy chọn.
 Nhập tối đa bốn chữ cái hoặc chữ số, và các tác vụ của dự án tiếp theo sẽ được đánh số theo mã đó.
-Nếu để trống, Infinitary sẽ tạo mã từ tên dự án.
+Nếu để trống, Miko Crew sẽ tạo mã từ tên dự án.
 
 Với một dự án trên máy chủ dự án khác, hãy hỏi thuyền phó của bạn.
 
@@ -70,7 +70,7 @@ Nếu có tài khoản nào bị giới hạn cho các dự án đã chọn, **T
 
 ## Đăng nhập GitHub, GitLab hoặc Bitbucket của bạn {#your-github-gitlab-or-bitbucket-sign-in}
 
-Để clone một dự án và đề xuất các thay đổi của nó, Infinitary dùng tài khoản đăng nhập GitHub, GitLab hoặc Bitbucket của bạn.
+Để clone một dự án và đề xuất các thay đổi của nó, Miko Crew dùng tài khoản đăng nhập GitHub, GitLab hoặc Bitbucket của bạn.
 
 Nếu bạn chưa đăng nhập khi nhấn **Dự án GitHub**, **Dự án GitLab** hoặc **Dự án Bitbucket**, hàng sẽ hiển thị **Đăng nhập vào GitHub**, **Đăng nhập vào GitLab** hoặc **Đăng nhập vào Bitbucket** thay cho các dự án của bạn.
 Nút đó mở **Cài đặt → Tích hợp**, nơi giữ các lần đăng nhập của bạn; xem [Tích hợp](/vi/integrations/).
@@ -133,7 +133,7 @@ Một dự án không còn kho lưu trữ nào sẽ rời khỏi danh sách: cá
 
 Mỗi dự án giữ danh sách nhãn riêng, chẳng hạn bug, feature hoặc idea.
 Một nhãn có tên và phần mô tả cho biết những tác vụ nào phù hợp.
-Nhãn giúp bạn tìm và nhóm các tác vụ, và không có gì khác trong Infinitary hành động dựa trên nhãn.
+Nhãn giúp bạn tìm và nhóm các tác vụ, và không có gì khác trong Miko Crew hành động dựa trên nhãn.
 
 Trang của một dự án liệt kê các nhãn của nó dưới **Nhãn**, mỗi nhãn kèm số tác vụ mang nhãn đó.
 
@@ -178,7 +178,7 @@ Trong khi phần tóm tắt của thủy thủ đang mở, mọi thủy thủ c�
 Mỗi mã tác vụ ở dòng đầu của thẻ, nội dung, tiêu đề và chuỗi trao đổi của thẻ, trang của một tác vụ, bảng Hoạt động và Cài đặt đều có phần dự án, chẳng hạn `WEB` trong `WEB-12`: chỉ vào đó để xem số liệu và các kho lưu trữ của dự án ấy.
 
 Nhấn **×** bên cạnh nút (**Hiện tất cả dự án**), hoặc chọn **Tất cả dự án** trong hàng, để xem lại mọi thứ.
-Infinitary ghi nhớ tiêu điểm của bạn khi bạn khởi động lại.
+Miko Crew ghi nhớ tiêu điểm của bạn khi bạn khởi động lại.
 
 Trên iPhone hoặc iPad, chạm **Lọc** ở bên phải thanh trên cùng để tập trung điện thoại vào một dự án.
 Điện thoại giữ tiêu điểm riêng cho từng máy tính, tách biệt với tiêu điểm trên máy tính của bạn.
@@ -208,12 +208,12 @@ Một dự án chỉ nằm trên máy tính này chỉ có lựa chọn **Gộp 
 
 Khi một thay đổi đã sẵn sàng, thủy thủ của nó mang đến cho bạn một thẻ gộp.
 Nút của thẻ cho biết nó làm gì, chẳng hạn **Gộp pull request**, **Gộp nhánh** hoặc **Gộp trong lô tiếp theo**.
-Nếu các kiểm tra vẫn đang chạy, nút sẽ ghi **Gộp khi các kiểm tra đạt**, và Infinitary sẽ gộp khi chúng đạt.
+Nếu các kiểm tra vẫn đang chạy, nút sẽ ghi **Gộp khi các kiểm tra đạt**, và Miko Crew sẽ gộp khi chúng đạt.
 
 Trên một dự án dùng pull request theo lô, bảng **Lô** cho phép bạn tự điều khiển các lô của dự án, và thuyền phó của bạn cũng làm như vậy khi bạn yêu cầu.
 **Bắt đầu ngay** bắt đầu lô đang chờ trước khi hết thời gian chờ giữa các lô.
 **Tạm dừng** giữ lại các lô mới, kể cả khi đã quá thời gian chờ đó và sau khi khởi động lại, cho đến khi bạn nhấn **Tiếp tục**.
-Các nút này hoạt động như vậy trong cửa sổ Infinitary trên một máy tính khác đang điều khiển thuyền phó của bạn.
+Các nút này hoạt động như vậy trong cửa sổ Miko Crew trên một máy tính khác đang điều khiển thuyền phó của bạn.
 **Dừng** đóng lô đang được kiểm tra sau khi hỏi bạn: các thay đổi của lô quay về đầu hàng, giữ nguyên sự chấp thuận, và chờ ở trạng thái tạm dừng cho đến khi bạn bắt đầu chúng.
 Các kiểm tra của lô còn đang chạy tại nơi lưu trữ dự án sẽ bị hủy, trừ trên Bitbucket Data Center, nơi các kiểm tra do một dịch vụ khác chạy.
 **Thử lại** xuất hiện đầu tiên trên một lô đang tạm giữ khi một cài đặt chặn việc gộp, không có tác vụ sửa chữa nào đang xử lý lô, hoặc không có gì đang đẩy lô tiến lên (tác vụ sửa chữa đã dừng, không có kiểm tra nào đang chạy và không có bản sửa nào đang đến); nút này kết hợp lại lô và chạy lại mọi kiểm tra từ đầu.
@@ -249,7 +249,7 @@ Phần mô tả của một pull request chứa bản mô tả của thay đổi
 Trên GitHub, một thay đổi **Cẩn thận** kết thúc phần mô tả bằng một bản ghi rà soát, được ẩn khỏi trang, chỉ khi các kiểm tra của dự án có đọc bản ghi đó.
 
 **Công khai sự hỗ trợ của AI** được bật cho một dự án có các thay đổi đi qua pull request.
-Khi một thủy thủ rà soát pull request của người khác, bình luận nó đăng sẽ mở đầu bằng một dòng cho biết một thủy thủ của Infinitary đã viết bình luận đó.
+Khi một thủy thủ rà soát pull request của người khác, bình luận nó đăng sẽ mở đầu bằng một dòng cho biết một thủy thủ của Miko Crew đã viết bình luận đó.
 Hãy sửa dòng đó và nhấn **Lưu**, hoặc tắt công tắc để bỏ dòng đó đi.
 
 ## Cài đặt từ các tệp của dự án {#settings-from-a-projects-files}
@@ -291,8 +291,8 @@ Nếu không tài khoản nào được phép chạy dự án, công việc củ
 
 Việc gỡ bỏ sẽ đưa dự án ra khỏi danh sách.
 Thư mục và các tác vụ đã hoàn thành của dự án vẫn còn.
-Khi thêm lại, Infinitary dùng thư mục mà dự án để lại trong thư mục dự án của bạn thay vì clone thêm một bản thứ hai, và dự án bắt đầu lại với các cài đặt mặc định.
-Nếu dự án vẫn còn tác vụ, Infinitary sẽ nêu tên chúng, và bạn cần hoàn thành hoặc bỏ qua chúng trước.
+Khi thêm lại, Miko Crew dùng thư mục mà dự án để lại trong thư mục dự án của bạn thay vì clone thêm một bản thứ hai, và dự án bắt đầu lại với các cài đặt mặc định.
+Nếu dự án vẫn còn tác vụ, Miko Crew sẽ nêu tên chúng, và bạn cần hoàn thành hoặc bỏ qua chúng trước.
 
 Trong một dự án gồm nhiều kho lưu trữ, **Gỡ bỏ** sẽ gỡ kho lưu trữ có thẻ mục đang được chọn, và dự án giữ lại các kho còn lại.
 

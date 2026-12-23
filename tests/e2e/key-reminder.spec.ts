@@ -31,7 +31,7 @@ const vim = keymapSnapshot({ saved: presetKeymap("vim"), unreadable: false }, 1)
 
 test("a mouse click names its action's key until that key is pressed, and the switch turns it off", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-key-reminder-");
+  const userDataDir = scratchDir("miko-crew-key-reminder-");
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert({
@@ -163,7 +163,7 @@ async function boardDrawn(page: Page): Promise<void> {
 
 test("a mouse click on a task board control names the key the Tasks panel's command has, until that key is pressed", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-key-reminder-board-");
+  const userDataDir = scratchDir("miko-crew-key-reminder-board-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {

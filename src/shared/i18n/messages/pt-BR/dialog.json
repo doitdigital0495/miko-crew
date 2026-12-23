@@ -5,9 +5,9 @@
   "dialogChoose": "Escolher",
   "dialogExport": "Exportar",
   "dialogLeaveIt": "Deixar assim",
-  "dialogOnceClosedDetail": "Use a janela dele. Se nenhuma janela apareceu, ele ainda pode estar terminando o trabalho, e você pode abrir o Infinitary aqui quando ele fechar.",
-  "dialogOpenInDock": "O Infinitary já está aberto.",
-  "dialogOpenInDockDetail": "Clique no Infinitary no Dock para mostrar a janela dele.",
+  "dialogOnceClosedDetail": "Use a janela dele. Se nenhuma janela apareceu, ele ainda pode estar terminando o trabalho, e você pode abrir o Miko Crew aqui quando ele fechar.",
+  "dialogOpenInDock": "O Miko Crew já está aberto.",
+  "dialogOpenInDockDetail": "Clique no Miko Crew no Dock para mostrar a janela dele.",
   "dialogOpenOnceClosed": "Abrir aqui quando fechar",
-  "dialogSandboxOffPackageDetail": "O sandbox mantém as páginas da web e os cartões separados do resto do seu computador. Este sistema não deixa o Infinitary criá-lo, como acontece em um contêiner, então o Infinitary roda sem ele."
+  "dialogSandboxOffPackageDetail": "O sandbox mantém as páginas da web e os cartões separados do resto do seu computador. Este sistema não deixa o Miko Crew criá-lo, como acontece em um contêiner, então o Miko Crew roda sem ele."
 }

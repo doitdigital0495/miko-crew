@@ -2,7 +2,7 @@
   "runs": [
     {
       "id": 47124251918,
-      "head_branch": "inf/take-over-open-the-android-pr-from-the-fork-97ab",
+      "head_branch": "miko/take-over-open-the-android-pr-from-the-fork-97ab",
       "conclusion": "action_required",
       "run_attempt": 1,
       "head_repository": { "full_name": "contributor/infinitary-apps" }
@@ -297,7 +297,7 @@
         "tests/e2e/record-info-tab.spec.ts",
         "tests/e2e/record-replacement.spec.ts",
         "tests/e2e/repro-voice-press.spec.ts",
-        "tests/e2e/reset-infinitary.spec.ts",
+        "tests/e2e/reset-miko-crew.spec.ts",
         "tests/e2e/review-model-direction.spec.ts",
         "tests/e2e/runbook-panel.spec.ts",
         "tests/e2e/runbooks.spec.ts",
@@ -1993,7 +1993,7 @@
           "skipped": 0
         },
         {
-          "file": "tests/e2e/reset-infinitary.spec.ts",
+          "file": "tests/e2e/reset-miko-crew.spec.ts",
           "project": "desktop",
           "outcomes": { "expected": 1 },
           "tests": 1,

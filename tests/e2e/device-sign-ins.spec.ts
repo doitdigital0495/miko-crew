@@ -303,7 +303,7 @@ async function ask(page: Page, action: string, value: unknown) {
 function scriptedClaude(terminalSignedIn = false, organization?: string) {
   const seen = { browser: [] as unknown[], pasted: [] as unknown[], logouts: [] as string[] };
   // Nested, so each account's own folder beside it stays in this scratch folder.
-  const terminal = join(scratchDir("infinitary-e2e-computer-claude-"), "terminal");
+  const terminal = join(scratchDir("miko-crew-e2e-computer-claude-"), "terminal");
   mkdirSync(terminal, { mode: 0o700 });
   const signedIn = new Set<string>(terminalSignedIn ? [terminal] : []);
   const who = (folder: string) =>
@@ -409,7 +409,7 @@ async function homeAndComputer(
   restoreFetch = standInProviders();
   // The computer in this process asks the same GitHub stand-in the home does.
   if (options.github) Object.assign(process.env, options.github.env);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   if (options.github) seedGitHubSignIn(userDataDir);
   const app = await launchApp({
     withMockProvider: true,
@@ -419,7 +419,7 @@ async function homeAndComputer(
   apps.push(app);
   const { page } = app;
   const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-computer-");
+  const dataDir = scratchDir("miko-crew-e2e-computer-");
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -481,7 +481,7 @@ async function homeAndComputer(
 
 /** A project with an origin, for a task to run in on the computer. */
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-device-project-");
+  const root = scratchDir("miko-crew-e2e-device-project-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -1058,7 +1058,7 @@ test("a computer signs in to GitHub Enterprise with a key typed here, by keys, a
 
 /** GitHub CLI on the computer, signed in to github.com with a sign-in of its own; it logs every call. */
 function standInGitHubCli(): { path: string; calls: () => string[] } {
-  const dir = scratchDir("infinitary-e2e-computer-gh-");
+  const dir = scratchDir("miko-crew-e2e-computer-gh-");
   const log = join(dir, "gh-calls.log");
   const path = join(dir, "gh");
   writeFileSync(

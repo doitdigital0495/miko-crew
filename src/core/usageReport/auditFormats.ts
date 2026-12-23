@@ -4,7 +4,7 @@ import { redactDeep, redactObserveText } from "../observe/redact";
 import type { OrgComputer } from "./orgTelemetryFormats";
 import { type OtlpBodies, otlpAttributes, otlpNanos, otlpResource } from "./usageReportFormats";
 
-const SCOPE = { name: "infinitary.audit", version: "1" };
+const SCOPE = { name: "mikocrew.audit", version: "1" };
 
 /** OTLP's severity number for INFO. */
 const SEVERITY_INFO = 9;
@@ -42,14 +42,14 @@ export function orgAuditBodies(
       ...options.person,
       "event.name": eventName(event),
       "event.timestamp": new Date(event.at).toISOString(),
-      "infinitary.audit.id": event.id,
-      "infinitary.computer": computer.kind,
+      "mikocrew.audit.id": event.id,
+      "mikocrew.computer": computer.kind,
       "host.name": computer.name || undefined,
       "user.name": computer.account || undefined,
-      "infinitary.role": event.role,
-      "infinitary.task.id": event.task.id,
-      "infinitary.task.key": event.task.key,
-      "infinitary.harness": event.harness,
+      "mikocrew.role": event.role,
+      "mikocrew.task.id": event.task.id,
+      "mikocrew.task.key": event.task.key,
+      "mikocrew.harness": event.harness,
       ...eventAttributes(event, options.content),
     }),
   }));
@@ -68,7 +68,7 @@ export function orgAuditBodies(
 /**
  * A shell command goes under Claude Code's own name for a tool's result, as
  * Claude's client sends each of its own commands, so one SIEM rule covers
- * every harness; every other event under Infinitary's.
+ * every harness; every other event under Miko Crew's.
  */
 function bodyName(event: AuditEvent): string {
   return event.name === "shell.command" ? "claude_code.tool_result" : `infinitary.${event.name}`;
@@ -121,14 +121,14 @@ function eventAttributes(
         success: event.success ? "true" : "false",
         duration_ms: event.durationMs === undefined ? undefined : String(event.durationMs),
         ...shellParameters(event, content),
-        "infinitary.shell.exit_code": exitCodeOf(event.exitCode),
-        "infinitary.shell.job_id": event.jobId,
+        "mikocrew.shell.exit_code": exitCodeOf(event.exitCode),
+        "mikocrew.shell.job_id": event.jobId,
       };
     case "shell.job_end":
       return {
         tool_use_id: event.callId,
-        "infinitary.shell.job_id": event.jobId,
-        "infinitary.shell.exit_code": exitCodeOf(event.exitCode),
+        "mikocrew.shell.job_id": event.jobId,
+        "mikocrew.shell.exit_code": exitCodeOf(event.exitCode),
         success: event.exitCode === 0 ? "true" : "false",
         duration_ms: String(event.durationMs),
       };
@@ -161,7 +161,7 @@ function shellParameters(
       ...(description ? { description } : {}),
     }),
     tool_input: JSON.stringify({ command, ...(description ? { description } : {}) }),
-    "infinitary.shell.folder": redactObserveText(event.folder),
+    "mikocrew.shell.folder": redactObserveText(event.folder),
   };
 }
 

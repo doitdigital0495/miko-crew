@@ -163,7 +163,7 @@ function rowKind(account: AccountView, row: QuotaProviderView | undefined): RowK
     return "auth";
   if (!account.connected) return "disconnected";
   // A sensed provider with no snapshot row yet is waiting on its first
-  // read - not a provider Infinitary never reads. OpenRouter and other
+  // read - not a provider Miko Crew never reads. OpenRouter and other
   // unsensed providers stay `no_row` (the existing sentence), unless an
   // allowance reader the person saved reads them.
   if (!row)

@@ -109,7 +109,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
   ) => {
     const stages = summarize?.env?.STAGES ?? "";
     const git = { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" };
-    const workspace = scratchDir("infinitary-verify-summary-");
+    const workspace = scratchDir("miko-crew-verify-summary-");
     const identity = ["-c", "user.name=verify", "-c", "user.email=verify@localhost"];
     execFileSync("git", ["init", "-q", workspace], { env: git });
     execFileSync(
@@ -657,7 +657,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // background; the shell then waits for that job, so the stand-in has
     // written its arguments by the time the shell exits - an order, not a
     // guess at how long a loaded runner takes to start it.
-    const workspace = scratchDir("infinitary-runner-awake-");
+    const workspace = scratchDir("miko-crew-runner-awake-");
     const bin = join(workspace, "bin");
     const args = join(workspace, "assertion-args");
     mkdirSync(bin);

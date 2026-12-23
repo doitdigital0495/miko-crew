@@ -6,8 +6,8 @@ import { staleGeneratedFile } from "./github-errors.ts";
 import { ANDROID_APP_FIXTURES, ANDROID_KIT_FIXTURES, keepGenerated } from "./phone-android.ts";
 
 /**
- * INF-6366: the phone's strip and Conversation read the computer's conversation (`inf:conversation:thread`) and
- * its last turn (`inf:conversation:last-turn`). This records both as the core answers them, after the captain's
+ * INF-6366: the phone's strip and Conversation read the computer's conversation (`miko:conversation:thread`) and
+ * its last turn (`miko:conversation:last-turn`). This records both as the core answers them, after the captain's
  * acts are written by their real owners - the capture side for messages, the card service for presses and lines -
  * so the phone package's tests replay real readings (`PhoneConversationTests`). `takeBack` is a second conversation
  * where a message was replaced before any turn read it and the replacement was then taken back (INF-6763's plan,
@@ -19,7 +19,7 @@ import { ANDROID_APP_FIXTURES, ANDROID_KIT_FIXTURES, keepGenerated } from "./pho
  * fourth, which only the Android app's screen tests replay (`PhoneScreensTest`), so they are written to its test
  * resources alone.
  */
-const OUT = join(REPO_ROOT, "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneConversation.generated.json");
+const OUT = join(REPO_ROOT, "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneConversation.generated.json");
 const REPLY_READING = `${ANDROID_APP_FIXTURES}/PhoneReplyReading.generated.json`;
 
 const runner = await openModuleRunner();

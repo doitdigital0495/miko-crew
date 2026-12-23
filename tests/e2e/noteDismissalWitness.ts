@@ -5,7 +5,7 @@ export const NOTE_DISMISSAL_WITNESS = "first-crewmate-note-dismissal";
 
 export async function watchFirstCrewmateDismissal(app: ElectronApplication, page: Page) {
   const readDismissals = await app.evaluateHandle(({ ipcMain }) => {
-    const channel = "inf:cards:note-done";
+    const channel = "miko:cards:note-done";
     // Electron exposes registration but not lookup. Forward to the registered handler so the
     // witness sees validation and the real host result, not just the renderer's intent.
     const handler = (

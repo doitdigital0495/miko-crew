@@ -165,10 +165,10 @@ export class CardActions {
     return this.forgeSignIns.finish(host, name, options);
   }
 
-  /** A reply as a window or the phone sends it (`inf:cards:reply`), with the filter it came with. */
+  /** A reply as a window or the phone sends it (`miko:cards:reply`), with the filter it came with. */
   replyFromView(
     cardId: string,
-    payload: InvokeRequest<"inf:cards:reply">[1],
+    payload: InvokeRequest<"miko:cards:reply">[1],
     submission: unknown,
     projectFilter: ProjectFilter | null,
   ): CardThread {
@@ -517,12 +517,12 @@ export class CardActions {
     // A put-off (INF-3846 piece 3) is kept only on the captain's own click,
     // never a body's script; the frame is never offered it (`bridgeActionIds`).
     if (chosen.until && source !== "chrome") throw new CardChoiceUnavailableError("undeclared");
-    // Keep on an ask card goes with its typed values on `inf:secrets:keep`, never
+    // Keep on an ask card goes with its typed values on `miko:secrets:keep`, never
     // as a choice: a window or phone that draws no field, an older one, sends it
     // here, and the card stays up saying where to answer (docs/secrets.md).
     if (chosen.effect?.kind === "host" && chosen.effect.op === "secrets-keep")
       throw new Error(SECRET_ASK_CARD_WORDS.elsewhere);
-    // Bring into Secrets goes with its ticked rows on `inf:secrets:bring`, never as a choice.
+    // Bring into Secrets goes with its ticked rows on `miko:secrets:bring`, never as a choice.
     if (chosen.effect?.kind === "host" && chosen.effect.op === "secrets-bring")
       throw new Error(SECRET_BRING_CARD_WORDS.fine);
     // An act Settings shows only on the first mate's own computer (docs/view.md): a paired
@@ -1560,7 +1560,7 @@ export class CardActions {
   }
 
   // The browser's events reach the card stack here (`homeTaskBrowsers.ts`,
-  // `inf:browser:return`); their owner is `CardBrowserClicks`.
+  // `miko:browser:return`); their owner is `CardBrowserClicks`.
   browserReturned(taskId: string, returned: BrowserReturned): void {
     this.browsers.browserReturned(taskId, returned);
   }

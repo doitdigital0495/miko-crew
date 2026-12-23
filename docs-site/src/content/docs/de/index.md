@@ -8,11 +8,11 @@ source:
     "f3732e6db15a8581"
   "#next":
     "f5989e32022b6bee"
-title: Was Infinitary ist
-description: Infinitary ist dein eigenes KI-Studio, eine Desktop-App, in der ein erster Offizier und eine Crew aus KI-Crewmitgliedern die Arbeit auf deinem eigenen Computer erledigen.
+title: Was Miko Crew ist
+description: Miko Crew ist dein eigenes KI-Studio, eine Desktop-App, in der ein erster Offizier und eine Crew aus KI-Crewmitgliedern die Arbeit auf deinem eigenen Computer erledigen.
 ---
 
-Infinitary ist dein eigenes KI-Studio.
+Miko Crew ist dein eigenes KI-Studio.
 Es ist eine Desktop-App für macOS, Linux und Windows.
 Du sprichst mit einem ersten Offizier, und eine Crew aus KI-Crewmitgliedern erledigt die Arbeit.
 
@@ -29,13 +29,13 @@ Deine Crew bringt nur zurück, was du wissen musst, und die Entscheidung bleibt 
 
 ## Ganz deins {#your-own}
 
-Infinitary läuft auf deinem Computer, mit den KI-Abos, die du schon hast.
+Miko Crew läuft auf deinem Computer, mit den KI-Abos, die du schon hast.
 
 - **Dein Computer.**
   Der erste Offizier, die Crew und deine Projekte leben auf deinem Computer.
   Die Arbeit passiert in Arbeitskopien deiner eigenen Projekte.
 - **Deine Abos.**
-  Infinitary arbeitet mit den Abos, die du schon hast.
+  Miko Crew arbeitet mit den Abos, die du schon hast.
   Keine Credits und keine Abrechnung nach Verbrauch: Die Rechnung deines Anbieters ist deine Modellrechnung.
 - **Dein Protokoll.**
   Jede Aufgabe hinterlässt ein Protokoll: was du verlangt hast, was sich geändert hat, die Belege und was du entschieden hast.

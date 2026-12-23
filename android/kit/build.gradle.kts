@@ -35,8 +35,8 @@ dependencies {
 tasks.test {
     // The kit replays the fixtures the iPhone kit reads, from that kit's folder: hand-recorded ones such as home.json and
     // PhoneIntents.json live only there, and reading the generated ones there too means both kits test the same file.
-    systemProperty("infinitary.catalog", rootDir.resolve("../src/shared/i18n/messages/en").absolutePath)
-    systemProperty("infinitary.iosFixtures", rootDir.resolve("../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures").absolutePath)
+    systemProperty("mikocrew.catalog", rootDir.resolve("../src/shared/i18n/messages/en").absolutePath)
+    systemProperty("mikocrew.iosFixtures", rootDir.resolve("../ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures").absolutePath)
 }
 
 // The release build check (docs/android-build.md, "The release build check"): R8 shrinks and renames the kit with the
@@ -106,11 +106,11 @@ val releaseBuildCheck = tasks.register<JavaExec>("releaseBuildCheck") {
     group = "verification"
     description = "Reads recorded saved facts and a board through the kit as R8 shrinks and renames it for release."
     val board = file("src/releaseCheck/fixtures/board-with-saved-wait.json")
-    val words = rootDir.resolve("../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneWords.generated.json")
+    val words = rootDir.resolve("../ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneWords.generated.json")
     inputs.files(board, words)
     classpath = files(releaseCheckUnsigned)
     mainClass.set("com.getinfinitary.releasecheck.ReleaseBuildCheck")
-    systemProperty("infinitary.catalog", rootDir.resolve("../src/shared/i18n/messages/en").absolutePath)
+    systemProperty("mikocrew.catalog", rootDir.resolve("../src/shared/i18n/messages/en").absolutePath)
     args(board.path, words.path)
 }
 

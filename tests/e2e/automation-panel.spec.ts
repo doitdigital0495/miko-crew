@@ -52,7 +52,7 @@ async function expectFullList(page: Page, ids: readonly string[]): Promise<void>
 }
 
 test("Open Automation in the panel's header opens Settings at every automation, by click and by Enter", async () => {
-  const userDataDir = scratchDir("infinitary-automation-panel-");
+  const userDataDir = scratchDir("miko-crew-automation-panel-");
   const db = openDatabase(userDataDir);
   const scheduler = new Scheduler({
     store: new ScheduleStore(db),
@@ -115,7 +115,7 @@ test("Open Automation in the panel's header opens Settings at every automation, 
  * - Shared resources: none; its own userData and HOME, reopened once.
  */
 test("a label heading folded in the panel stays folded after the app restarts", async () => {
-  const userDataDir = scratchDir("infinitary-automation-labels-");
+  const userDataDir = scratchDir("miko-crew-automation-labels-");
   const db = openDatabase(userDataDir);
   const scheduler = new Scheduler({
     store: new ScheduleStore(db),

@@ -42,12 +42,12 @@ const FIRST_MATES: FirstMatesView = {
 
 test("a first mate that cut this computer's control reads Cannot control it, with no switch to it", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:first-mates", FIRST_MATES);
-  bridge.answer("inf:devices:show-first-mate", { shown: true });
-  bridge.answer("inf:devices:list", []);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:devices:first-mates", FIRST_MATES);
+  bridge.answer("miko:devices:show-first-mate", { shown: true });
+  bridge.answer("miko:devices:list", []);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
   await openSize();
   await openWindow(bridge);
 
@@ -57,7 +57,7 @@ test("a first mate that cut this computer's control reads Cannot control it, wit
   expect(item.textContent).toContain("MacBook Pro");
   expect(item.textContent).toContain(m.devicesFirstMatesCannotControl());
   item.click();
-  expect(bridge.requests("inf:devices:show-first-mate")).toEqual([]);
+  expect(bridge.requests("miko:devices:show-first-mate")).toEqual([]);
   document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
 
   // Settings -> Devices names it beside the work it runs here, with Leave and no Switch button.

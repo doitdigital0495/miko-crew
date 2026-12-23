@@ -96,7 +96,7 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
     const loaded = (family: string) =>
       [...document.fonts].some((face) => face.family.includes(family) && face.status === "loaded");
     const sessions = await new Promise<string[]>((resolve, reject) => {
-      const sub = inf.subscribe<{ id: string }[]>("observe.sessions", {}, (value) => {
+      const sub = miko.subscribe<{ id: string }[]>("observe.sessions", {}, (value) => {
         void sub.unsubscribe();
         resolve(value.map((session) => session.id));
       });
@@ -114,12 +114,12 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
       sessions,
       // A catalog read the built-in plugin does not declare (its frames read
       // Observe, the feed, and the crew; quota is nobody's yet).
-      undeclaredRead: await codeOf(() => inf.subscribe("quota.snapshot", {}, () => {}).ready),
-      unknownRead: await codeOf(() => inf.subscribe("cards.list", {}, () => {}).ready),
-      badArgs: await codeOf(() => inf.subscribe("observe.session", { id: 42 }, () => {}).ready),
-      undeclaredAction: await codeOf(() => inf.action("land")),
-      fetchRefusal: await codeOf(() => inf.fetch("jira", { path: "/rest/api/3/myself" })),
-      theme: inf.theme,
+      undeclaredRead: await codeOf(() => miko.subscribe("quota.snapshot", {}, () => {}).ready),
+      unknownRead: await codeOf(() => miko.subscribe("cards.list", {}, () => {}).ready),
+      badArgs: await codeOf(() => miko.subscribe("observe.session", { id: 42 }, () => {}).ready),
+      undeclaredAction: await codeOf(() => miko.action("land")),
+      fetchRefusal: await codeOf(() => miko.fetch("jira", { path: "/rest/api/3/myself" })),
+      theme: miko.theme,
     };
   });
 

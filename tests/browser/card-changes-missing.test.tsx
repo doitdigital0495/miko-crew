@@ -45,7 +45,7 @@ test("an older missing area keeps its link and does not move the current card", 
       }),
     ),
   );
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => revisionLinks()[0]?.checkVisibility()).toBe(true);

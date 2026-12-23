@@ -14,7 +14,7 @@ const BODY = [
   "",
   "<details><summary>Diagnostics from the app</summary>",
   "",
-  "- App (this computer): Infinitary 0.8.6-alpha.23 · alpha · app · en",
+  "- App (this computer): Miko Crew 0.8.6-alpha.23 · alpha · app · en",
   "",
   "</details>",
   "",
@@ -50,7 +50,7 @@ describe("a feedback write's strip", () => {
     expect(strip).toContain("<strong>Reply box loses focus while checks run</strong>");
     // The body as written, escaped once, never as JSON.
     expect(strip).toContain(
-      "<pre data-inf-call-body>The reply box lost focus after the first word while the checks ran.\n\n&lt;details&gt;",
+      "<pre data-miko-call-body>The reply box lost focus after the first word while the checks ran.\n\n&lt;details&gt;",
     );
     expect(strip).not.toContain('\\"body\\"');
     expect(strip).toContain(
@@ -69,7 +69,7 @@ describe("a feedback write's strip", () => {
       ),
     );
     expect(strip).toContain("A comment on issue #412");
-    expect(strip).not.toContain("data-inf-call-title");
+    expect(strip).not.toContain("data-miko-call-title");
     expect(strip).toContain("It goes under your GitHub account.");
   });
 });

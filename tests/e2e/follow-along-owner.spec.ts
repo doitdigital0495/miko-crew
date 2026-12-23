@@ -132,8 +132,8 @@ test("a window follows along beside the command its agent started, and never sto
   let enterprise: GitHubStub | undefined;
   try {
     await test.step("reopened beside a command started by hand with a grant waiting, the window stays and the command keeps running", async () => {
-      const userDataDir = scratchDir("infinitary-follow-hand-");
-      const homeDir = scratchDir("infinitary-follow-hand-home-");
+      const userDataDir = scratchDir("miko-crew-follow-hand-");
+      const homeDir = scratchDir("miko-crew-follow-hand-home-");
       standIn = serviceManagerStandIn(homeDir);
       const byHand = run(await runEnv(userDataDir));
       await byHand.started();
@@ -169,8 +169,8 @@ test("a window follows along beside the command its agent started, and never sto
     });
 
     await test.step("its window started the command, which ended, and one started by hand took its place: the window stays beside it", async () => {
-      const userDataDir = scratchDir("infinitary-follow-replaced-");
-      const homeDir = scratchDir("infinitary-follow-replaced-home-");
+      const userDataDir = scratchDir("miko-crew-follow-replaced-");
+      const homeDir = scratchDir("miko-crew-follow-replaced-home-");
       standIn = serviceManagerStandIn(homeDir);
       air = await launchApp({
         userDataDir,
@@ -214,8 +214,8 @@ test("a window follows along beside the command its agent started, and never sto
     });
 
     await test.step("reopened beside the command its agent started with a grant waiting, the window follows along and stops that command", async () => {
-      const userDataDir = scratchDir("infinitary-follow-agent-");
-      const homeDir = scratchDir("infinitary-follow-agent-home-");
+      const userDataDir = scratchDir("miko-crew-follow-agent-");
+      const homeDir = scratchDir("miko-crew-follow-agent-home-");
       standIn = serviceManagerStandIn(homeDir);
       const env = {
         ...standIn.env,
@@ -258,8 +258,8 @@ test("a window follows along beside the command its agent started, and never sto
     });
 
     await test.step("its agent's job starts the run again as the window lets it go: ending the job ends that run too, and nothing starts another", async () => {
-      const userDataDir = scratchDir("infinitary-follow-managed-");
-      const homeDir = scratchDir("infinitary-follow-managed-home-");
+      const userDataDir = scratchDir("miko-crew-follow-managed-");
+      const homeDir = scratchDir("miko-crew-follow-managed-home-");
       standIn = serviceManagerStandIn(homeDir);
       air = await launchApp({
         userDataDir,
@@ -304,8 +304,8 @@ test("a window follows along beside the command its agent started, and never sto
     });
 
     await test.step("a grant waiting before either starts: the window opens as the home's view at once, and nothing starts its command", async () => {
-      const userDataDir = scratchDir("infinitary-follow-cold-");
-      const homeDir = scratchDir("infinitary-follow-cold-home-");
+      const userDataDir = scratchDir("miko-crew-follow-cold-");
+      const homeDir = scratchDir("miko-crew-follow-cold-home-");
       standIn = serviceManagerStandIn(homeDir);
       const deviceId = await addedByAddress(join(userDataDir, "work"));
       air = await launchApp({
@@ -340,8 +340,8 @@ test("a window follows along beside the command its agent started, and never sto
     });
 
     await test.step("a grant waiting before either starts, beside a sign-in saved here: the window still opens as the home's view, and nothing starts its command", async () => {
-      const userDataDir = scratchDir("infinitary-follow-kept-");
-      const homeDir = scratchDir("infinitary-follow-kept-home-");
+      const userDataDir = scratchDir("miko-crew-follow-kept-");
+      const homeDir = scratchDir("miko-crew-follow-kept-home-");
       standIn = serviceManagerStandIn(homeDir);
       // A GitHub Enterprise sign-in saved here before any database: something was done here.
       seedGitHubSignIn(userDataDir, GITHUB_STUB_KEY, "git.example.com");

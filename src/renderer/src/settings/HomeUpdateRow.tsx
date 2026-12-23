@@ -24,7 +24,7 @@ export const HOME_UPDATE_ROW = "[data-home-update] button:not([disabled])";
 
 /**
  * Settings → General on a Mac that controls another (docs/view.md, "Updating
- * the first mate's computer"): Infinitary on that Mac, its version and where
+ * the first mate's computer"): Miko Crew on that Mac, its version and where
  * its update stands, with Update and Update later. Update asks first, naming
  * the running work that finishes before the restart and that nothing undoes
  * it from here. The home offers only what its own Version row offers and

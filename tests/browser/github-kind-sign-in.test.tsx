@@ -30,11 +30,11 @@ const SIGN_IN: Card = {
 test("a card's sign-in naming GitHub by its kind starts github.com's code sign-in", async () => {
   const home = freshHome();
   const bridge = fakeBridge(home);
-  bridge.answer("inf:cards:act", {
+  bridge.answer("miko:cards:act", {
     effect: { kind: "open", target: "projects", signIn: "github" },
   });
-  bridge.answer("inf:forges:cancel", home["inf:forges:list"] as never);
-  bridge.answer("inf:forges:sign-in", (host: string) => ({
+  bridge.answer("miko:forges:cancel", home["miko:forges:list"] as never);
+  bridge.answer("miko:forges:sign-in", (host: string) => ({
     host,
     userCode: "ABCD-1234",
     verificationUri: "https://github.com/login/device",
@@ -47,6 +47,6 @@ test("a card's sign-in naming GitHub by its kind starts github.com's code sign-i
   await useShellStore.getState().actOnCard(SIGN_IN.id, "sign-in");
 
   await expect.element(page.getByRole("tabpanel")).toHaveTextContent("Integrations");
-  await expect.poll(() => bridge.requests("inf:forges:sign-in")).toEqual([["github.com"]]);
+  await expect.poll(() => bridge.requests("miko:forges:sign-in")).toEqual([["github.com"]]);
   expect(document.querySelector("[data-forge-key-form]")).toBeNull();
 });

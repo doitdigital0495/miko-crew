@@ -111,7 +111,7 @@ function middayZone(at: number): string {
 }
 
 function fixture(): string {
-  const userDataDir = scratchDir("infinitary-wait-reason-");
+  const userDataDir = scratchDir("miko-crew-wait-reason-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const cards = new CardStore(db);
@@ -315,7 +315,7 @@ test("a queued premium ask held for premium allowance says in its record why it 
   // the premium reset instead of starting lower (P7 + R1). Its record named
   // no reason for that wait, since the work never started and so never
   // reported one (FI3-1749).
-  const userDataDir = scratchDir("infinitary-held-ask-");
+  const userDataDir = scratchDir("miko-crew-held-ask-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   // Held since yesterday, so the day its wait was recorded is off today on the app's minute clock
@@ -373,7 +373,7 @@ test("a queued premium ask held for premium allowance says in its record why it 
  * Uses only this isolated app, its keyboard and disposable saved tasks.
  */
 test("grouped waits reconcile into kanban and task card, the hover stays short, and lists add nothing", async () => {
-  const dir = scratchDir("infinitary-wait-views-");
+  const dir = scratchDir("miko-crew-wait-views-");
   const db = openDatabase(dir);
   // A wait's time names its day only when that day is not today, and the app reads today from a
   // minute clock (useMinute) that can trail this test's by up to a minute, so around midnight the

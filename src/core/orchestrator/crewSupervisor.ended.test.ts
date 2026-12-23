@@ -275,7 +275,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
   // The proof read of INF-3071: an ended merge card kept "Merging closes this
   // task" under its facts, though nothing on it merges any more.
   it("draws an ended merge card without the line saying what its merge would do", () => {
-    const facts = '<div class="inf-facts" data-facts><div data-fact="project">meterlab</div></div>';
+    const facts = '<div class="miko-facts" data-facts><div data-fact="project">meterlab</div></div>';
     const merges = [
       { id: "merge", label: "Merge", default: true, effect: { kind: "merge", after: "close" } },
     ] as Card["actions"];
@@ -315,7 +315,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
     const plan = "<p>Add the sign-in in two parts.</p>";
     const folds = "<details><summary>Spec</summary><p>Each part follows the pattern.</p></details>";
     const steps =
-      '<section class="inf-plan-steps" data-inf-plan-steps><p class="inf-plan-steps-k">Steps only you can do</p><ul><li><strong>Ask Google to verify the app</strong></li></ul></section>';
+      '<section class="miko-plan-steps" data-miko-plan-steps><p class="miko-plan-steps-k">Steps only you can do</p><ul><li><strong>Ask Google to verify the app</strong></li></ul></section>';
     const ended = new EndedCards(
       { markEnded: () => {}, listEnded: () => [] },
       { snapshot: () => [], scheduleBroadcast: () => {} },

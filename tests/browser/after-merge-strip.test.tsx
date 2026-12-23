@@ -35,7 +35,7 @@ const RISK: RiskAssessment = {
 
 test("a merge card's after-merge steps end its body and scroll with it, the captain's first", async () => {
   const bridge = fakeBridge(await seededHome({ title: TITLE, risk: RISK, paragraph: PARAGRAPH }));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   // The app's usual window, where the captain's photo showed the body squeezed.
   await page.viewport(1200, 800);
   await openWindow(bridge);
@@ -49,7 +49,7 @@ test("a merge card's after-merge steps end its body and scroll with it, the capt
   const strip = await inCardBody(
     TITLE,
     (paragraph) => {
-      const panel = document.querySelector("[data-inf-after-merge]");
+      const panel = document.querySelector("[data-miko-after-merge]");
       if (!panel) return null;
       const shown = [...document.body.children].filter(
         (part) => part instanceof HTMLElement && !part.hidden,
@@ -63,7 +63,7 @@ test("a merge card's after-merge steps end its body and scroll with it, the capt
       const warn = getComputedStyle(probe).color;
       probe.remove();
       const lead = (who: string) =>
-        getComputedStyle(panel.querySelector(`[data-inf-after-merge-lead="${who}"]`) as Element)
+        getComputedStyle(panel.querySelector(`[data-miko-after-merge-lead="${who}"]`) as Element)
           .color;
       const { x, y, width, height } = panel.getBoundingClientRect();
       return {

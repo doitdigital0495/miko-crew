@@ -97,7 +97,7 @@ function Shown({
  * A change to the repository's `settings.json` the captain did not merge:
  * each setting it changes, as it stands and as the change has it, and
  * Apply, which takes it at the commit shown
- * (`inf:repos:apply-file-settings`); a change that moved since is refused,
+ * (`miko:repos:apply-file-settings`); a change that moved since is refused,
  * so Apply never takes a value this view did not show.
  */
 export function FileSettingsWaiting({ repo }: { repo: RepoView }) {

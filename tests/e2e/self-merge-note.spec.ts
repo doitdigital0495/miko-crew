@@ -101,7 +101,7 @@ async function send(text: string): Promise<void> {
 
 test("a merge card the app merges on its own shows once, after the merge, with its radar, facts and merged line (INF-2744)", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-self-merge-note-");
+  const userDataDir = scratchDir("miko-crew-self-merge-note-");
   const bare = seedMeterlab(userDataDir);
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub();

@@ -5,7 +5,7 @@ import { hostEnv } from "../hostEnv";
 
 /**
  * The privacy watch (docs/macos-privacy.md, INF-1217 direction A): macOS
- * asks "Infinitary would like to access data from other apps" when a
+ * asks "Miko Crew would like to access data from other apps" when a
  * crewmate's search walks into another app's folder, and the crewmate's
  * command waits until a person answers. The crewmate never sees the
  * dialog, so the app reads macOS's own privacy log while it runs, finds

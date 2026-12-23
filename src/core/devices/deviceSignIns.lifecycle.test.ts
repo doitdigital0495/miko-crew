@@ -36,7 +36,7 @@ function home(changes: string[] = []) {
       version: () => ({ contract: PROTOCOL_VERSION, takesWork: true, changes }),
     },
     emit: (channel, payload) => {
-      if (channel === "inf:devices:sign-in") events.push(payload as DeviceSignInEvent);
+      if (channel === "miko:devices:sign-in") events.push(payload as DeviceSignInEvent);
     },
     broadcastEvent: feed,
     accountSignInEnded: (deviceId, accountId) => accountSignInsEnded.push([deviceId, accountId]),
@@ -123,7 +123,7 @@ describe("remote sign-in lifecycle guardrails", () => {
   it("records early prompts and notices, forwards an answer once and broadcasts one successful end", async () => {
     const h = home();
     h.ask.mockImplementation(async (_device, channel, args) => {
-      if (channel === "inf:sign-ins:start") {
+      if (channel === "miko:sign-ins:start") {
         const { signInId } = args[0] as { signInId: string };
         step(h.signIns, signInId, { kind: "notice", notice: NOTICE });
         step(h.signIns, signInId, { kind: "prompt", prompt: PROMPT });
@@ -154,7 +154,7 @@ describe("remote sign-in lifecycle guardrails", () => {
       );
       expect(h.ask.mock.calls.at(-1)).toEqual([
         DEVICE.id,
-        "inf:sign-ins:answer",
+        "miko:sign-ins:answer",
         [{ signInId, promptId: PROMPT.promptId, value: "sk-or-v1-pasted-key" }],
       ]);
       step(h.signIns, signInId, { kind: "ended", outcome: "signed-in", accountId: "account" });
@@ -252,7 +252,7 @@ describe("remote sign-in lifecycle guardrails", () => {
     try {
       const { signInId } = await h.signIns.start(DEVICE.id, "openrouter", "api_key");
       h.contact("in-reach");
-      expect(h.ask.mock.calls).toContainEqual([DEVICE.id, "inf:sign-ins:cancel", [{ signInId }]]);
+      expect(h.ask.mock.calls).toContainEqual([DEVICE.id, "miko:sign-ins:cancel", [{ signInId }]]);
       expect(
         h.events.filter((event) => event.signInId === signInId && event.step.kind === "ended"),
       ).toHaveLength(1);
@@ -373,10 +373,10 @@ describe("remote sign-in lifecycle guardrails", () => {
       const { signInId } = await h.signIns.start(DEVICE.id, "openrouter", "api_key");
       h.reach(false);
       h.contact("gone");
-      expect(h.ask.mock.calls.filter((call) => call[1] === "inf:sign-ins:cancel")).toEqual([]);
+      expect(h.ask.mock.calls.filter((call) => call[1] === "miko:sign-ins:cancel")).toEqual([]);
       h.reach(true);
       h.contact("in-reach");
-      expect(h.ask.mock.calls).toContainEqual([DEVICE.id, "inf:sign-ins:cancel", [{ signInId }]]);
+      expect(h.ask.mock.calls).toContainEqual([DEVICE.id, "miko:sign-ins:cancel", [{ signInId }]]);
       expect(h.signIns.view()[0]?.flows?.[0]).toMatchObject({
         signInId,
         phase: "ended",
@@ -407,7 +407,7 @@ describe("remote sign-in lifecycle guardrails", () => {
           target === "account"
             ? await h.signIns.startForge(DEVICE.id, "github.com")
             : await h.signIns.start(DEVICE.id, "openrouter", "api_key");
-        const channel = target === "account" ? "inf:sign-ins:start" : "inf:sign-ins:forge";
+        const channel = target === "account" ? "miko:sign-ins:start" : "miko:sign-ins:forge";
         let holdFirst = true;
         h.ask.mockImplementation(async (_device, asked) => {
           if (asked === channel && holdFirst) {
@@ -429,8 +429,8 @@ describe("remote sign-in lifecycle guardrails", () => {
         const replacement = await start();
         acknowledge();
         expect(await pending).toEqual({ signInId: predecessor.signInId });
-        expect(h.ask.mock.calls.filter((call) => call[1] === "inf:sign-ins:cancel")).toEqual([
-          [DEVICE.id, "inf:sign-ins:cancel", [{ signInId: predecessor.signInId }]],
+        expect(h.ask.mock.calls.filter((call) => call[1] === "miko:sign-ins:cancel")).toEqual([
+          [DEVICE.id, "miko:sign-ins:cancel", [{ signInId: predecessor.signInId }]],
         ]);
         expect(
           h.signIns

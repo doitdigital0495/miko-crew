@@ -169,7 +169,7 @@ test("a message answered by a card or a reaction is never retried", async () => 
 });
 
 test("a restart after the notice keeps the count: no second retry and no second notice", async () => {
-  const userDataDir = scratchDir("infinitary-answer-delivery-");
+  const userDataDir = scratchDir("miko-crew-answer-delivery-");
   const mockProvider = await startMockProvider();
   let launched: LaunchedApp | undefined;
   try {

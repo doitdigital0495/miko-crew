@@ -318,7 +318,7 @@ describe("corpus export - the hard gate", () => {
   let out: string;
 
   beforeEach(() => {
-    dir = scratchDir("infinitary-c4-gate-");
+    dir = scratchDir("miko-crew-c4-gate-");
     buildFixtureUserData(dir);
     out = join(dir, "corpus");
   });
@@ -407,7 +407,7 @@ describe("corpus export - over a fixture userData", () => {
   };
 
   beforeEach(() => {
-    dir = scratchDir("infinitary-c4-");
+    dir = scratchDir("miko-crew-c4-");
     buildFixtureUserData(dir);
     result = exported(
       exportCorpus({
@@ -650,7 +650,7 @@ describe("corpus export - over a fixture userData", () => {
   });
 
   it("reads a database with no supervision table as empty, not as a crash", () => {
-    const bare = scratchDir("infinitary-c4-bare-");
+    const bare = scratchDir("miko-crew-c4-bare-");
     try {
       openDatabase(bare, 12).close();
       expect(readSupervisionOutcomes(join(bare, "firstmate.db"))).toEqual([]);

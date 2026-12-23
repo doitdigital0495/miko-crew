@@ -43,7 +43,7 @@ import java.security.KeyStore
 /**
  * The first screen's sample (docs/android.md, "The sample"; the iPhone's `testSample`): made-up cards, tasks and
  * Activity drawn by the app's own views, with no computer joined. Data: the sample's own English words from the
- * catalog. Completion: the first screen says the app needs Infinitary on a computer and links the downloads page; a
+ * catalog. Completion: the first screen says the app needs Miko Crew on a computer and links the downloads page; a
  * hardware keyboard opens the sample; a message and a reply get the sample's fixed answer; an answered card leaves and
  * its task is done; a started task's Crewmate tab reads; pinning a task from its row's long press is refused in the
  * sample's words; Settings names the sample; Your computer and the line under the bar each leave to the first screen;
@@ -72,13 +72,13 @@ class SampleJourney {
 
     @Test
     fun testSample() {
-        // The first screen says the app needs Infinitary on a computer, and links where to get it.
-        compose.onNodeWithText("This app works with Infinitary on your computer.").assertExists()
+        // The first screen says the app needs Miko Crew on a computer, and links where to get it.
+        compose.onNodeWithText("This app works with Miko Crew on your computer.").assertExists()
         // Every control is a Tab stop: the link first, which Enter opens, then scan, paste and join by its address, then the
         // sample.
         val viewer = Viewing().also { viewing = it; instrumentation.addMonitor(it) }
         key(KeyEvent.KEYCODE_TAB)
-        compose.onNodeWithTag("get-infinitary").assertIsFocused()
+        compose.onNodeWithTag("get-miko-crew").assertIsFocused()
         key(KeyEvent.KEYCODE_ENTER)
         waitFor("the downloads link to open the browser") { viewer.address != null }
         // src/shared/sitePages.ts, DOWNLOADS_PAGE.

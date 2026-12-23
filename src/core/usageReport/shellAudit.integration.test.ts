@@ -130,7 +130,7 @@ async function telemetryOn(computer: "home" | "work", settings: string) {
   return telemetry;
 }
 
-const SHELL_NAMES = new Set(["claude_code.tool_result", "infinitary.shell.job_end"]);
+const SHELL_NAMES = new Set(["claude_code.tool_result", "mikocrew.shell.job_end"]);
 const shellIn = (arrived: readonly Arrived[]) =>
   records(arrived).filter((record) => SHELL_NAMES.has(String(record.name)));
 
@@ -228,13 +228,13 @@ describe("a Pi crewmate's commands on the audit stream", () => {
       "event.name": "tool_result",
       tool_name: "Bash",
       success: "true",
-      "infinitary.shell.exit_code": "0",
-      "infinitary.shell.folder": ".",
-      "infinitary.harness": "pi",
-      "infinitary.role": "crewmate",
-      "infinitary.task.id": "t1",
-      "infinitary.task.key": "ACME-12",
-      "infinitary.computer": "home",
+      "mikocrew.shell.exit_code": "0",
+      "mikocrew.shell.folder": ".",
+      "mikocrew.harness": "pi",
+      "mikocrew.role": "crewmate",
+      "mikocrew.task.id": "t1",
+      "mikocrew.task.key": "ACME-12",
+      "mikocrew.computer": "home",
     });
     expect(Number(first?.duration_ms)).toBeGreaterThanOrEqual(0);
     const parameters = JSON.parse(String(first?.tool_parameters));
@@ -243,7 +243,7 @@ describe("a Pi crewmate's commands on the audit stream", () => {
     expect(JSON.stringify(sent)).not.toContain(TOKEN);
     expect(second).toMatchObject({
       success: "false",
-      "infinitary.shell.exit_code": "4",
+      "mikocrew.shell.exit_code": "4",
       tool_parameters: JSON.stringify({ bash_command: "exit", full_command: "exit 4" }),
     });
 
@@ -261,10 +261,10 @@ describe("a Pi crewmate's commands on the audit stream", () => {
     const [only] = await shellRecords(telemetry, org.arrived, 1);
     expect(only).toMatchObject({
       tool_parameters: JSON.stringify({ bash_command: "echo" }),
-      "infinitary.shell.exit_code": "0",
+      "mikocrew.shell.exit_code": "0",
     });
     expect(only).not.toHaveProperty("tool_input");
-    expect(only).not.toHaveProperty("infinitary.shell.folder");
+    expect(only).not.toHaveProperty("mikocrew.shell.folder");
     expect(JSON.stringify(org.arrived)).not.toContain(MARK);
 
     const quiet = await collector();
@@ -288,33 +288,33 @@ describe("a Pi crewmate's commands on the audit stream", () => {
     await session.prompt("Run the slow checks.");
     const sent = await shellRecords(telemetry, org.arrived, 3);
     const [command, stopped] = sent.filter((record) => record.name === "claude_code.tool_result");
-    const end = sent.find((record) => record.name === "infinitary.shell.job_end");
+    const end = sent.find((record) => record.name === "mikocrew.shell.job_end");
     expect(command).toMatchObject({
       name: "claude_code.tool_result",
       success: "true",
       tool_parameters: JSON.stringify({ bash_command: "sleep" }),
     });
-    expect(command).not.toHaveProperty("infinitary.shell.exit_code");
-    const jobId = command?.["infinitary.shell.job_id"];
+    expect(command).not.toHaveProperty("mikocrew.shell.exit_code");
+    const jobId = command?.["mikocrew.shell.job_id"];
     expect(typeof jobId).toBe("string");
     expect(end).toMatchObject({
-      name: "infinitary.shell.job_end",
+      name: "mikocrew.shell.job_end",
       "event.name": "shell.job_end",
       tool_use_id: command?.tool_use_id,
-      "infinitary.shell.job_id": jobId,
-      "infinitary.shell.exit_code": "3",
+      "mikocrew.shell.job_id": jobId,
+      "mikocrew.shell.exit_code": "3",
       success: "false",
-      "infinitary.task.key": "ACME-12",
+      "mikocrew.task.key": "ACME-12",
     });
     expect(Number(end?.duration_ms)).toBeGreaterThanOrEqual(1_000);
 
     // The task ends while its second job still runs: the job dies quietly.
-    expect(stopped?.["infinitary.shell.job_id"]).toEqual(expect.any(String));
+    expect(stopped?.["mikocrew.shell.job_id"]).toEqual(expect.any(String));
     manager.killForOwner("t1");
     await until(() => manager.runningCount() === 0, "the stopped job's exit");
     await telemetry.flush();
     expect(
-      shellIn(org.arrived).filter((record) => record.name === "infinitary.shell.job_end"),
+      shellIn(org.arrived).filter((record) => record.name === "mikocrew.shell.job_end"),
     ).toHaveLength(1);
   });
 });
@@ -389,16 +389,16 @@ describe("an Antigravity crewmate's commands on the audit stream", () => {
     expect(sent[0]).toMatchObject({
       name: "claude_code.tool_result",
       success: "true",
-      "infinitary.harness": "antigravity",
-      "infinitary.task.key": "ACME-12",
-      "infinitary.shell.folder": "packages/inventory",
+      "mikocrew.harness": "antigravity",
+      "mikocrew.task.key": "ACME-12",
+      "mikocrew.shell.folder": "packages/inventory",
     });
     expect(JSON.parse(String(sent[0]?.tool_parameters))).toMatchObject({
       bash_command: "echo",
       description: "Sync the inventory",
     });
     expect(JSON.parse(String(sent[0]?.tool_parameters)).full_command).toContain(`echo ${MARK}`);
-    expect(sent[1]).toMatchObject({ "infinitary.shell.folder": "." });
+    expect(sent[1]).toMatchObject({ "mikocrew.shell.folder": "." });
     expect(JSON.parse(String(sent[1]?.tool_parameters))).toEqual({
       bash_command: "git",
       full_command: "git status --short",
@@ -488,7 +488,7 @@ describe("a Claude crewmate's commands on the audit stream", () => {
       (record) => record["event.name"] === "tool_result" && record.tool_name === "Bash",
     );
     expect(bash, "one record of the command, from Claude's own client").toHaveLength(1);
-    expect(bash[0]).not.toHaveProperty("infinitary.harness");
+    expect(bash[0]).not.toHaveProperty("mikocrew.harness");
     expect(String(bash[0]?.tool_parameters)).toContain(MARK);
     console.log(
       "Claude's own tool_result",
@@ -545,14 +545,14 @@ describe("a crewmate's commands on a computer that runs work", () => {
       taskFolder: (task) => join(folders, task),
       heldTasks: () => ["t1"],
       tell: async (channel, args) => {
-        if (channel !== "inf:work:browser") return;
+        if (channel !== "miko:work:browser") return;
         const [{ task, fact, unstarted }] = args as [
           { task: string; fact: TaskBrowserFact | null; unstarted?: true },
         ];
         home.heardFact("work", task, fact, unstarted);
       },
       ask: async (channel, args) => {
-        if (channel !== "inf:work:browser-event") return;
+        if (channel !== "miko:work:browser-event") return;
         const [{ task, event }] = args as [
           { task: string; event: Parameters<PlacedBrowsers["heardEvent"]>[2] },
         ];
@@ -582,18 +582,18 @@ describe("a crewmate's commands on a computer that runs work", () => {
     const [there] = await shellRecords(work, own.arrived, 1);
     expect(there).toMatchObject({
       tool_parameters: JSON.stringify({ bash_command: "echo" }),
-      "infinitary.computer": "work",
-      "infinitary.task.key": "ACME-12",
-      "infinitary.harness": "pi",
+      "mikocrew.computer": "work",
+      "mikocrew.task.key": "ACME-12",
+      "mikocrew.harness": "pi",
     });
     const [crossed] = await shellRecords(homeTelemetry, homeCollector.arrived, 1);
     expect(crossed).toMatchObject({
       name: "claude_code.tool_result",
-      "infinitary.computer": "work",
+      "mikocrew.computer": "work",
       "host.name": "build-pc-7",
-      "infinitary.harness": "pi",
-      "infinitary.task.key": "ACME-12",
-      "infinitary.audit.id": there?.["infinitary.audit.id"],
+      "mikocrew.harness": "pi",
+      "mikocrew.task.key": "ACME-12",
+      "mikocrew.audit.id": there?.["mikocrew.audit.id"],
     });
     expect(JSON.parse(String(crossed?.tool_parameters)).full_command).toContain(`echo ${MARK}`);
     expect(JSON.stringify(homeCollector.arrived)).not.toContain(TOKEN);

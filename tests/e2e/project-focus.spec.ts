@@ -171,7 +171,7 @@ function seed(
             target: "the Mac mini",
             title: "Install the new version on the Mac mini",
             consequence: "Until then the Mac mini keeps the old version.",
-            instructions: ["Open Infinitary on the Mac mini."],
+            instructions: ["Open Miko Crew on the Mac mini."],
             criterion: "The Mac mini reports the new version.",
             prerequisites: [],
             completion: { kind: "manual", label: "I installed it" },
@@ -247,7 +247,7 @@ const option = (page: Page, key: string): Locator =>
 
 test("the top bar's pill focuses the window on one project by keys, keeps it across a restart, and lets it go", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-project-focus-");
+  const userDataDir = scratchDir("miko-crew-project-focus-");
   seed(userDataDir);
   let launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -261,7 +261,7 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
         .map((task) => task.key)
         .sort();
     const everyKey = await keysOf(null);
-    const infKeys = await keysOf("INF");
+    const mikoKeys = await keysOf("INF");
     await expandDock(page, "now");
     await expect.poll(() => listedKeys(page)).toEqual(everyKey);
     await expect(pill(page)).toContainText("All projects");
@@ -298,7 +298,7 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       await expect(row(page)).toHaveCount(0);
       await expect(pill(page)).toContainText("infinitary");
       await expect(pill(page)).toHaveAttribute("data-pf-focused", "");
-      await expect.poll(() => listedKeys(page)).toEqual(infKeys);
+      await expect.poll(() => listedKeys(page)).toEqual(mikoKeys);
       await expect(page.locator("[data-project-focus-elsewhere]")).toHaveText(elsewhereWords(1));
       await expect.poll(() => crewLight(page, "lab-1")).toBeLessThan(0.4);
       await expect.poll(() => crewLight(page, "web-1")).toBeLessThan(0.4);
@@ -311,7 +311,7 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       ({ app, page } = launched);
       await expect(pill(page)).toContainText("infinitary");
       await expandDock(page, "now");
-      await expect.poll(() => listedKeys(page)).toEqual(infKeys);
+      await expect.poll(() => listedKeys(page)).toEqual(mikoKeys);
     });
 
     await test.step("a message from the main box names the focused project as the filter", async () => {
@@ -342,7 +342,7 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
 
 test("under focus the stack holds other projects' cards back and Activity hides their lines, and letting focus go brings both back", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-project-focus-hold-");
+  const userDataDir = scratchDir("miko-crew-project-focus-hold-");
   seed(userDataDir);
   seedCards(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
@@ -408,14 +408,14 @@ test("under focus the stack holds other projects' cards back and Activity hides 
         await claimLink(link, { kind: "mac", name: "A phone", system: "ios" }),
       );
       try {
-        const infId = (await page.evaluate(() => window.infinitary.tasks.board())).projects.find(
+        const mikoId = (await page.evaluate(() => window.infinitary.tasks.board())).projects.find(
           (project) => project.key === "INF",
         )?.id;
-        if (!infId) throw new Error("The board lists the infinitary project");
+        if (!mikoId) throw new Error("The board lists the infinitary project");
         const focused = "What waits on me today? focused";
         expect(
           await filterLineFor(launched, focused, () =>
-            phone.invoke("inf:converse", [{ text: focused, focusedProjectId: infId }]),
+            phone.invoke("miko:converse", [{ text: focused, focusedProjectId: mikoId }]),
           ),
         ).toEqual(
           expect.stringMatching(
@@ -424,7 +424,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
         );
         const all = "What waits on me today? all";
         expect(
-          await filterLineFor(launched, all, () => phone.invoke("inf:converse", [{ text: all }])),
+          await filterLineFor(launched, all, () => phone.invoke("miko:converse", [{ text: all }])),
         ).toEqual(
           expect.stringMatching(
             /^every project - the captain's latest message came from their phone, whose project filter is at All projects/,
@@ -475,7 +475,7 @@ test("under focus the Conversation card and the strip keep to the focused projec
   // history, pending decisions, answered cards ... Selecting All projects
   // should restore the global view."
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-project-focus-conversation-");
+  const userDataDir = scratchDir("miko-crew-project-focus-conversation-");
   seed(userDataDir);
   seedCards(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
@@ -485,7 +485,7 @@ test("under focus the Conversation card and the strip keep to the focused projec
       .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
       .toBe(WORK.length + WAITS_ON.length);
     await expect(pager(page, CARDS.length)).toBeVisible();
-    const [infCard, webCard, labCard, mateCard] = CARDS;
+    const [mikoCard, webCard, labCard, mateCard] = CARDS;
     const message = "How far along is the pricing page?";
     const openConversation = async () => {
       await runFromSearch(app, page, "firstmate.reply");
@@ -540,7 +540,7 @@ test("under focus the Conversation card and the strip keep to the focused projec
       await soft(conversation(page).locator("[data-conversation-you]")).toHaveText([message]);
       soft(await conversationCards(page)).toEqual([]);
       await conversationView(page, m.shellConversationCards()).click();
-      await soft.poll(() => conversationCards(page, "waiting")).toEqual([mateCard.id, infCard.id]);
+      await soft.poll(() => conversationCards(page, "waiting")).toEqual([mateCard.id, mikoCard.id]);
       soft(await conversationCards(page, "answered")).toEqual([]);
       await closeConversation();
       // The quota-lab press was the newest round; under focus the message is.
@@ -557,7 +557,7 @@ test("under focus the Conversation card and the strip keep to the focused projec
       await conversationView(page, m.shellConversationCards()).click();
       await expect
         .poll(() => conversationCards(page, "waiting"))
-        .toEqual([mateCard.id, webCard.id, infCard.id]);
+        .toEqual([mateCard.id, webCard.id, mikoCard.id]);
       expect(await conversationCards(page, "answered")).toEqual([labCard.id]);
       await closeConversation();
     });
@@ -571,7 +571,7 @@ test("with one project and an idle workspace the top bar shows no pill, and a wo
   // pill; the captain chose "while it has a task the Tasks panel lists, as
   // Scratch does".
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-project-focus-one-");
+  const userDataDir = scratchDir("miko-crew-project-focus-one-");
   seed(userDataDir, [PROJECTS[0]]);
   let launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -678,7 +678,7 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
   // crewmate; the checks wait, banked cyan, and the crewmate with nothing
   // continuing count idle; the decision counts waiting on you.
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-project-focus-split-");
+  const userDataDir = scratchDir("miko-crew-project-focus-split-");
   seedSplit(userDataDir);
   const launched = await launchApp({
     userDataDir,
@@ -776,7 +776,7 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
  */
 test("a panel set to one project leaves its rail under a focus on another, says so in Settings, and comes back in place", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-panel-projects-");
+  const userDataDir = scratchDir("miko-crew-panel-projects-");
   seed(userDataDir);
   let launched = await launchApp({ userDataDir, withMockProvider: true });
   const tasksRow = (page: Page) => page.locator('[data-panels-settings] [data-panels-row="now"]');

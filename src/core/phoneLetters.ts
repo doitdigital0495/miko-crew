@@ -75,7 +75,7 @@ export function openLetter(key: string, sealed: string): PhonePushLetter | null 
 export type PhoneLettersOptions = {
   remoteAccessSignal?: () => AbortSignal;
   phones: Pick<DevicePairing, "letterBoxes" | "noteLetterRead" | "takeLetter">;
-  /** Where card pushes go: Infinitary's relay, or a development run's stand-in. */
+  /** Where card pushes go: Miko Crew's relay, or a development run's stand-in. */
   relay: string;
   fetch?: typeof fetch;
   now?: () => number;

@@ -70,7 +70,7 @@ function spentReadings(now: number, held = HELD): string {
       },
     ],
   });
-  return seedQuotaFixture(scratchDir("infinitary-saved-reset-quota-"), {
+  return seedQuotaFixture(scratchDir("miko-crew-saved-reset-quota-"), {
     generatedAt: new Date(now).toISOString(),
     fetchedAt: now,
     providers: [
@@ -159,7 +159,7 @@ test("Use a saved reset on a spent Codex seat's card signs Codex in on the accou
   const now = Date.now();
   const second = Math.floor(now / 1000);
   // Two saved resets: the one granted later expires sooner, so it is the one used.
-  const codex = writeMockCodexClient(scratchDir("infinitary-saved-reset-codex-"), {
+  const codex = writeMockCodexClient(scratchDir("miko-crew-saved-reset-codex-"), {
     accountId: CODEX_SEAT_CHATGPT_ID,
     available: 2,
     credits: [
@@ -242,7 +242,7 @@ test("Use a saved reset on a spent Codex seat's card, with Codex already signed 
   test.setTimeout(3 * 60_000);
   const now = Date.now();
   const second = Math.floor(now / 1000);
-  const codex = writeMockCodexClient(scratchDir("infinitary-saved-reset-codex-"), {
+  const codex = writeMockCodexClient(scratchDir("miko-crew-saved-reset-codex-"), {
     accountId: CODEX_SEAT_CHATGPT_ID,
     available: 2,
     credits: [
@@ -312,7 +312,7 @@ test("Use saved resets on their own, turned on from a Codex row by keys, uses th
   test.setTimeout(3 * 60_000);
   const now = Date.now();
   const second = Math.floor(now / 1000);
-  const codex = writeMockCodexClient(scratchDir("infinitary-saved-reset-codex-"), {
+  const codex = writeMockCodexClient(scratchDir("miko-crew-saved-reset-codex-"), {
     accountId: CODEX_SEAT_CHATGPT_ID,
     available: 2,
     credits: [

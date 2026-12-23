@@ -48,7 +48,7 @@ describe("BankIntegration Revolut EUR/USD, PayPal XXX multi-currency, and duplic
   let standIn: StandInState;
 
   beforeEach(async () => {
-    root = mkdtempSync(join(tmpdir(), "inf-bank-rev-pp-"));
+    root = mkdtempSync(join(tmpdir(), "miko-bank-rev-pp-"));
     clock = Date.UTC(2026, 11, 17, 10, 0, 0);
     standIn = {
       nextSessionBank: "Revolut",

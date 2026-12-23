@@ -22,7 +22,7 @@ title: Panneaux
 description: Les panneaux se trouvent sur les côtés gauche et droit de la fenêtre et affichent vos tâches, l’activité de votre équipage et tout ce que vous demandez à votre second de construire.
 ---
 
-Un panneau est un cadre sur le côté de la fenêtre d’Infinitary.
+Un panneau est un cadre sur le côté de la fenêtre de Miko Crew.
 Les panneaux se placent sur deux colonnes, l’une à gauche et l’autre à droite, autour de votre conversation avec votre second.
 Une colonne qui n’a rien à afficher ne prend pas de place.
 
@@ -32,7 +32,7 @@ Un panneau replié peut encore dire en quelques mots ce qu’il contient, comme 
 
 ## Les panneaux de l’app {#the-apps-own-panels}
 
-Infinitary est fourni avec ces panneaux.
+Miko Crew est fourni avec ces panneaux.
 
 - **Activité**, en bas de la colonne de gauche.
   Il montre ce que font votre second et votre équipage, une ligne à la fois.
@@ -98,7 +98,7 @@ Vous pouvez retirer un panneau que vous avez demandé, ou un panneau que vous av
 - **Au clavier.**
   Appuyez sur ⌫ sur la flèche de l’en-tête du panneau, ou sur sa ligne dans **Réglages**, **Panneaux**.
 
-Infinitary demande d’abord : **Retirer** enlève le panneau avec ses données enregistrées, et **Annuler** le garde.
+Miko Crew demande d’abord : **Retirer** enlève le panneau avec ses données enregistrées, et **Annuler** le garde.
 Tant qu’un équipier construit le panneau, il reste ; retirez-le une fois le tour de cette tâche terminé.
 Les panneaux de l’app ne peuvent pas être retirés, seulement masqués, et un panneau venu avec une procédure s’en va quand vous désactivez cette procédure.
 
@@ -116,7 +116,7 @@ Voir [Clavier](/fr/keyboard/).
 
 Vous pouvez demander un panneau à vous.
 Dites à votre second ce qu’il doit afficher, par exemple « Fais-moi un panneau qui affiche la météo à Tokyo ».
-Un équipier le construit à partir des éléments de l’app elle-même, si bien qu’il ressemble au reste d’Infinitary.
+Un équipier le construit à partir des éléments de l’app elle-même, si bien qu’il ressemble au reste de Miko Crew.
 
 Une fois que votre équipage a terminé trois tâches, un cadre vide **Créez votre propre panneau** apparaît en haut de la colonne de gauche.
 Cliquez dessus pour commencer la demande dans la zone de message.
@@ -135,7 +135,7 @@ Si un panneau construit plus tôt n’envoie pas ainsi, demandez à votre second
 ## Les fichiers qu’un panneau affiche {#files-a-panel-shows}
 
 Un panneau que vous avez demandé peut vous montrer un PDF, une vidéo, une image ou un son, comme un rapport qu’il est allé chercher pour vous.
-Appuyez sur son bouton prévu pour cela, comme **Afficher**, et le fichier s’ouvre dans la visionneuse d’Infinitary, au-dessus de la fenêtre.
+Appuyez sur son bouton prévu pour cela, comme **Afficher**, et le fichier s’ouvre dans la visionneuse de Miko Crew, au-dessus de la fenêtre.
 Tournez les pages et zoomez dans un PDF avec les flèches et + ou -, lisez une vidéo avec Espace, et appuyez sur Esc pour revenir au panneau.
 **Enregistrer** copie le fichier dans votre dossier Téléchargements.
 Le panneau garde sa propre copie de chaque fichier, jusqu’à 2 Go, et laisse partir les plus anciennes en premier.
@@ -148,7 +148,7 @@ Sur votre iPhone ou iPad, le fichier s’ouvre plutôt dans le visualiseur de vo
 Les panneaux de l’app restent.
 Réactivez l’interrupteur pour ramener vos panneaux.
 
-Si Infinitary se ferme deux fois juste après son démarrage, il désactive de lui-même vos panneaux, au cas où l’un d’eux en serait la cause.
+Si Miko Crew se ferme deux fois juste après son démarrage, il désactive de lui-même vos panneaux, au cas où l’un d’eux en serait la cause.
 L’interrupteur le signale alors.
 Réactivez-les quand vous êtes prêt.
 
@@ -159,7 +159,7 @@ Le point apparaît quand le travail en arrière-plan du panneau s’est arrêté
 Laissez le pointeur sur le point, ou atteignez-le avec Tab, pour voir une ligne à son sujet.
 Appuyez sur le point, ou sur Entrée, pour ouvrir ses détails, puis utilisez le bouton qui s’y trouve : **Réessayer**, **Mettre à jour le panneau**, **Redemander** ou **Demander au second**.
 Appuyez sur Échap pour fermer les détails.
-L’app Infinitary sur votre iPhone ou votre iPad affiche le même point ; touchez-le pour lire les détails.
+L’app Miko Crew sur votre iPhone ou votre iPad affiche le même point ; touchez-le pour lire les détails.
 
 Vous pouvez retirer un panneau personnel ou ajouté depuis la liste sans réactiver les panneaux, même en mode sans échec.
 Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur dans **Réglages → Général**. Choisissez **Retirer** en regard du panneau, puis confirmez.

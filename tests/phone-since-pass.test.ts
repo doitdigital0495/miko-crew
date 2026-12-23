@@ -115,7 +115,7 @@ describe("a phone request after a pass whose change no longer edits a test file"
   const fixture = JSON.parse(
     readFileSync("tests/fixtures/phone-changes/inf-9365-since-pass.json", "utf8"),
   ) as { testDiff: string; passDiffs: Record<string, string>; testFiles: Record<string, string> };
-  const tests = "ios/Infinitary/InfinitaryUITests/";
+  const tests = "ios/MikoCrew/MikoCrewUITests/";
   const form = `${tests}PhoneJourney+CardsForm.swift`;
   const fold = `${tests}PhoneJourney+Fold.swift`;
   // The rows of scripts/phone-test-plan.ts's PHONE_PARTS at 3e85a1bc whose tests these files declare, the rest part last.

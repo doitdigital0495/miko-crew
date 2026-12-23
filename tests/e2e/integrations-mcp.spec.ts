@@ -426,7 +426,7 @@ test("a crewmate's change allowed for the rest of its task runs its next call wi
   // An MCP server's action is covered whole (src/core/integrations/scopes.ts).
   await expect(
     cardBody(page, title)
-      .locator("[data-inf-ask-reach] dt")
+      .locator("[data-miko-ask-reach] dt")
       .filter({ hasText: new RegExp(`^${INTEGRATION_APPROVAL_WORDS.task}$`) })
       .locator("xpath=following-sibling::dd[1]"),
   ).toHaveText(INTEGRATION_ASK_WORDS.taskWhole);
@@ -501,7 +501,7 @@ test("a crewmate's asks to one connection fold into one card, and a row unticked
   const title = integrationApprovalsTitle(MCP_NOTES_THREE.length, MCP_NOTES_NAME);
   const card = await approval(page, title);
   const frame = cardBody(page, title);
-  const rows = frame.locator("[data-inf-ask-row]");
+  const rows = frame.locator("[data-miko-ask-row]");
   await expect(rows).toHaveCount(MCP_NOTES_THREE.length);
   for (const [index, note] of MCP_NOTES_THREE.entries()) {
     await expect(rows.nth(index)).toContainText(note.text);
@@ -586,7 +586,7 @@ test("a crewmate's asks to one connection fold into one card, and a row unticked
  *   servers are this test's own.
  */
 test("an MCP server that asks for a sign-in signs in from Settings by keys", async () => {
-  const userDataDir = scratchDir("infinitary-mcp-sign-in-");
+  const userDataDir = scratchDir("miko-crew-mcp-sign-in-");
   const stand = await serveSignInNotes("modern");
   try {
     launched = await launchSecrets({ userDataDir });
@@ -690,7 +690,7 @@ test("an MCP server that asks for a sign-in signs in from Settings by keys", asy
  * - Shared resources: the fixed return port, for the sign-in's few seconds.
  */
 test("an MCP server that needs an app of your own signs in with its ID and secret by keys", async () => {
-  const userDataDir = scratchDir("infinitary-mcp-own-app-");
+  const userDataDir = scratchDir("miko-crew-mcp-own-app-");
   const appId = "1234567890.0987654321";
   const appSecret = "own-app-secret-5f1c9e";
   const stand = await serveSignInNotes("modern", {
@@ -809,7 +809,7 @@ test("an MCP server that needs an app of your own signs in with its ID and secre
  * - Shared resources: the fixed return port, for the sign-in's few seconds.
  */
 test("Slack connects through the team's own app from its setup by keys, and the first mate's card opens the setup", async () => {
-  const userDataDir = scratchDir("infinitary-slack-");
+  const userDataDir = scratchDir("miko-crew-slack-");
   const appId = "30783181203.12823211213939";
   const appSecret = "slack-app-secret-7d41c0";
   const slack = await serveSlack({ id: appId, redirect: mcpOwnAppReturn(), secret: appSecret });
@@ -949,7 +949,7 @@ test("Slack connects through the team's own app from its setup by keys, and the 
  *   and the stand-in's record of pinned read scopes.
  */
 test("Mollie connects read-only from its chip with pinned read scopes and non-read tools switched off", async () => {
-  const userDataDir = scratchDir("infinitary-mollie-");
+  const userDataDir = scratchDir("miko-crew-mollie-");
   const mollie = await serveMollie();
   const seen = { results: [] as string[] };
   try {
@@ -1074,7 +1074,7 @@ test("Mollie connects read-only from its chip with pinned read scopes and non-re
  *   stand-in's record of the one call that reached it.
  */
 test("Rentman connects from its chip with its named actions in groups, and a read under the old name arrives fenced", async () => {
-  const userDataDir = scratchDir("infinitary-rentman-");
+  const userDataDir = scratchDir("miko-crew-rentman-");
   const rentman = await serveRentman();
   const seen = { results: [] as string[] };
   try {

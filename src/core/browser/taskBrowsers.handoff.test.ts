@@ -236,7 +236,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     });
     expect(await browsers.captainInput("t1", { kind: "open", url: "10.0.0.2/admin" })).toEqual({
       ok: false,
-      text: "Infinitary did not open 10.0.0.2, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.",
+      text: "Miko Crew did not open 10.0.0.2, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.",
     });
     expect(page.effects).toHaveLength(loads);
     // Nothing of what the captain typed reaches the task's record.
@@ -295,7 +295,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     // A private network address is never allowed.
     expect(await browsers.captainInput("t1", { kind: "http", url: "192.168.1.1" })).toEqual({
       ok: false,
-      text: "Infinitary did not open 192.168.1.1, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.",
+      text: "Miko Crew did not open 192.168.1.1, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.",
     });
     expect(notes).toHaveLength(noted);
     const rechecks = guard?.rechecks ?? 0;
@@ -322,7 +322,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     const { browsers, page, handle, guards } = await opened();
     expect(await browsers.takeControl("t1", handle)).toEqual({ ok: true });
     const PRIVATE_WORDS =
-      "Infinitary did not open intranet.example, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.";
+      "Miko Crew did not open intranet.example, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.";
     const refusedWhileLoading = async (input: { kind: "open" | "http"; url: string }) => {
       const load = deferred<{ ok: false; code: string }>();
       page.pendingLoad = load.promise;
@@ -760,7 +760,7 @@ describe('a final submission is never sent twice (docs/task-browser.md, "A final
   });
 
   it("opens a waiting page that answers a form at its address in the kept profile when a kept sign-in is granted, never resending the form", async () => {
-    const signIns = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000);
+    const signIns = new WebSignIns(scratchDir("miko-crew-web-sign-ins-"), () => 1_000);
     signIns.record("localhost:5173", { automatic: false });
     const { browsers, pages } = harness({ signIns, now: () => 1_000 });
     const browser = browsers.forTask("t1");

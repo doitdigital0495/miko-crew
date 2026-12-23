@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "pin-workflow-actions",
-      "reason": "Internal: pin GitHub Actions to the same upstream commits without changing how Infinitary is built, checked, or published."
+      "reason": "Internal: pin GitHub Actions to the same upstream commits without changing how Miko Crew is built, checked, or published."
     }
   ]
 }

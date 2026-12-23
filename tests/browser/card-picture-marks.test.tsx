@@ -130,7 +130,7 @@ test("the viewer marks a drawing by keys, keeps the queued mark on it and opens 
   await expect.element(viewer).not.toBeInTheDocument();
   await expect.element(page.getByText(NOT_SENT, { exact: true })).toBeVisible();
   expect(document.querySelector('[data-marked-copy="1"]')).not.toBeNull();
-  expect(bridge.requests("inf:cards:reply")).toEqual([]);
+  expect(bridge.requests("miko:cards:reply")).toEqual([]);
 
   await userEvent.click(page.getByRole("button", { name: noteLabel(note, 1), exact: true }));
   await expect.element(viewer).toBeVisible();
@@ -139,7 +139,7 @@ test("the viewer marks a drawing by keys, keeps the queued mark on it and opens 
   await expect.element(viewer).not.toBeInTheDocument();
 
   // A revision that replaced the drawing: the note says its part is gone.
-  bridge.push("inf:cards", [{ ...card, body: ANNOTATION_BODY }]);
+  bridge.push("miko:cards", [{ ...card, body: ANNOTATION_BODY }]);
   await expect.element(page.getByText(STALE_NOTE, { exact: true })).toBeVisible();
 });
 

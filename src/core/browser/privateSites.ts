@@ -13,7 +13,7 @@ import { z } from "zod";
  * the names and suffixes task browsers on every computer may reach on a
  * private network. The home keeps it in one file and is its one writer; a
  * computer that runs work reads it from the home as a browser opens
- * (`inf:work:private-sites`) and keeps no copy. Only the captain adds an
+ * (`miko:work:private-sites`) and keeps no copy. Only the captain adds an
  * entry - in Settings, or by the captain's click on the app's Allow card.
  */
 
@@ -86,13 +86,13 @@ export function addedPrivateSite(before: unknown, after: unknown): string | unde
  */
 export function privateSiteChannels(store: () => PrivateSites | undefined, none: string) {
   return {
-    "inf:browser:private-sites": (): PrivateSitesView => {
+    "miko:browser:private-sites": (): PrivateSitesView => {
       const sites = store();
       return { available: Boolean(sites), sites: sites?.list() ?? [] };
     },
-    "inf:browser:private-sites:add": (site: string): PrivateSiteChange =>
+    "miko:browser:private-sites:add": (site: string): PrivateSiteChange =>
       store()?.add(site) ?? { ok: false, text: none },
-    "inf:browser:private-sites:remove": (site: string): PrivateSiteChange =>
+    "miko:browser:private-sites:remove": (site: string): PrivateSiteChange =>
       store()?.remove(site) ?? { ok: false, text: none },
   };
 }

@@ -62,7 +62,7 @@
 # UBUNTU_APT, and a case downloads only what an earlier one did not.
 # Environment: IMAGE, NIXPKGS, VERSION (the version the app must report),
 # DISPLAY, BRAND (true for a fork build: the shown name is packaging/brand.json's,
-# not "Infinitary"), RELEASE_SOURCE_UNREACHABLE (true when this run's machines cannot
+# not "Miko Crew"), RELEASE_SOURCE_UNREACHABLE (true when this run's machines cannot
 # reach the release source the packages name; a stand-in answers for it).
 set -euo pipefail
 
@@ -253,7 +253,7 @@ start_box() {
 # reads as an abort at start.
 # A fork release shows the name in packaging/brand.json (docs/fork-brand.md);
 # the words the app prints and its window's title follow it.
-SHOWN_NAME=Infinitary
+SHOWN_NAME=Miko Crew
 if [[ "${BRAND:-}" == "true" ]]; then SHOWN_NAME="$(node -p 'require("./packaging/brand.json").name')"; fi
 SANDBOX_OFF_WORDS="$SHOWN_NAME cannot turn its sandbox on here."
 RUNNING_WORDS="$SHOWN_NAME is running here with no window, started by a command."
@@ -424,7 +424,7 @@ stand_in_keys() {
 distinguished_name = name
 prompt = no
 [name]
-CN = Infinitary package check stand-in authority
+CN = Miko Crew package check stand-in authority
 [authority]
 basicConstraints = critical, CA:TRUE, pathlen:0
 keyUsage = critical, keyCertSign, cRLSign

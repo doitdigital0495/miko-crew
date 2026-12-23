@@ -18,7 +18,7 @@ import { z } from "zod";
 export const OUTLOOK_NAME = "Outlook";
 
 /** Pinned built-in command token saved in mcp.json for an Outlook row. */
-export const OUTLOOK_MCP_COMMAND = "infinitary-outlook-mcp";
+export const OUTLOOK_MCP_COMMAND = "miko-crew-outlook-mcp";
 
 /** Untrusted outside-data fence applied to every Outlook answer at IntegrationsService. */
 export const OUTLOOK_DATA_FENCE = "outlook-data";
@@ -156,7 +156,7 @@ export type OutlookRunsConfig = (
 
 /**
  * Format the pinned `runs` descriptor for an Outlook row saved in `mcp.json`:
- * `infinitary-outlook-mcp --tenant <id>|--personal [--areas a,b] [--mailboxes x,y]`.
+ * `miko-crew-outlook-mcp --tenant <id>|--personal [--areas a,b] [--mailboxes x,y]`.
  */
 export function outlookRunsFor(config: {
   mailboxType: OutlookMailboxType;
@@ -187,7 +187,7 @@ export function outlookRunsFor(config: {
 }
 
 const RUNS_RE =
-  /^infinitary-outlook-mcp\s+(?:(--personal)|--tenant\s+(\S+))(?:\s+--areas\s+(\S+))?(?:\s+--mailboxes\s+(\S+))?$/;
+  /^miko-crew-outlook-mcp\s+(?:(--personal)|--tenant\s+(\S+))(?:\s+--areas\s+(\S+))?(?:\s+--mailboxes\s+(\S+))?$/;
 
 /**
  * Parse a saved `runs` line if it names the built-in Outlook connector;

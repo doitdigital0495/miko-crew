@@ -28,7 +28,7 @@ test("the first mate's signed-off line under its own card ends it and answers th
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [firstmateSignOff],
-    userDataDir: scratchDir("infinitary-firstmate-sign-off-"),
+    userDataDir: scratchDir("miko-crew-firstmate-sign-off-"),
   });
   const { page } = launched;
   const say = async (text: string) => {

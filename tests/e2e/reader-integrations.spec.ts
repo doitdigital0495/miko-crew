@@ -107,7 +107,7 @@ async function send(page: Page, text: string) {
 
 for (const runtime of READER_RUNTIMES) {
   test(`an unsafe data reader on ${runtime.name} reads an allowed integration marked and its other calls wait on its one card`, async () => {
-    const userDataDir = scratchDir("infinitary-reader-integrations-");
+    const userDataDir = scratchDir("miko-crew-reader-integrations-");
     const origin = "https://github.com/octo/meterlab.git";
     const bare = join(userDataDir, "github-meterlab.git");
     git("init", "--bare", "--initial-branch=main", bare);
@@ -139,12 +139,12 @@ for (const runtime of READER_RUNTIMES) {
       { fullName: "octo/meterlab", private: true, updatedAt: "2026-09-22T10:00:00Z" },
     ]);
     github.headOf((branch) => git("-C", bare, "rev-parse", `refs/heads/${branch}`));
-    const items = scratchDir("infinitary-reader-items-");
+    const items = scratchDir("miko-crew-reader-items-");
     writeFileSync(
       join(items, "items.jsonl"),
       `${JSON.stringify({ id: "a", summary: "First" })}\n${JSON.stringify({ id: "b", summary: "Second" })}\n`,
     );
-    const notes = join(scratchDir("infinitary-reader-notes-"), "notes.json");
+    const notes = join(scratchDir("miko-crew-reader-notes-"), "notes.json");
     writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));
     const env = { ...github.env, INFINITARY_STAND_IN_INTEGRATION: items };
     const scenarios = [readerIntegrations];
@@ -188,7 +188,7 @@ for (const runtime of READER_RUNTIMES) {
     const title = cardReaderCallsTitle();
     const card = shownCard(page, title);
     await expect(card).toBeVisible({ timeout: 60_000 });
-    const rows = cardBody(page, title).locator("[data-inf-ask-row]");
+    const rows = cardBody(page, title).locator("[data-miko-ask-row]");
     // The allowed count ran with no row; the notes read, the note and the issue wait.
     await expect(rows).toHaveCount(3, { timeout: 45_000 });
     await expect(rows.nth(0)).toContainText(READER_LIST_REASON);

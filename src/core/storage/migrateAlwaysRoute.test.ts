@@ -17,7 +17,7 @@ const pins = [
 it.each([false, true])(
   "upgrades routing=%s without activating dormant pins or moving committed work",
   (enabled) => {
-    const folder = scratchDir("infinitary-model-choice-");
+    const folder = scratchDir("miko-crew-model-choice-");
     const before = openDatabase(folder, MIGRATIONS.indexOf(migrateAlwaysRoute));
     try {
       before
@@ -45,7 +45,7 @@ it.each([false, true])(
         id: "parent",
         title: "Started parent",
         status: "running",
-        branch: "inf/parent",
+        branch: "miko/parent",
         deviceId: "mini",
         shape: { kind: "unclear", runs_on_ask: AUTOMATIC_COMPUTER },
       });

@@ -22,15 +22,15 @@ export function unpickedQuestionsBody(preanswered: boolean): string {
     "<p>The release notes can go out once two calls are made.</p>",
     "<p>Both calls change who reads the notes and when they arrive.</p>",
     "<fieldset><legend>Who reads the notes?</legend>",
-    `<label><input type="radio" name="audience" value="project" required ${preanswered ? "checked" : "data-inf-recommended"}> The whole project</label>`,
+    `<label><input type="radio" name="audience" value="project" required ${preanswered ? "checked" : "data-miko-recommended"}> The whole project</label>`,
     '<label><input type="radio" name="audience" value="me"> Only me</label>',
-    '<label><input type="radio" name="audience" value="other" data-inf-write-in> Something else</label>',
+    '<label><input type="radio" name="audience" value="other" data-miko-write-in> Something else</label>',
     "</fieldset>",
     '<label for="ship-day">When should they arrive?</label><select id="ship-day" name="ship-day" required>',
     preanswered
       ? '<option value="friday" selected>Friday</option>'
-      : '<option value="">Choose</option><option value="friday" data-inf-recommended>Friday</option>',
-    '<option value="monday">Monday</option><option value="other" data-inf-write-in>Something else</option></select>',
+      : '<option value="">Choose</option><option value="friday" data-miko-recommended>Friday</option>',
+    '<option value="monday">Monday</option><option value="other" data-miko-write-in>Something else</option></select>',
   ].join("");
 }
 
@@ -39,7 +39,7 @@ export function unpickedQuestionsBody(preanswered: boolean): string {
  * that first asks its questions with no Something else row, reads the card
  * lint's refusal from the tool result, and emits the same card again with
  * the row on each question - one question opted out with
- * `data-inf-options-only` instead.
+ * `data-miko-options-only` instead.
  */
 export const WRITE_IN_PROMPT_MARKER = "ask the launch questions with a way out";
 
@@ -54,18 +54,18 @@ export function writeInQuestionsBody(rows: boolean): string {
     "<p>The launch check can run once you make two calls.</p>",
     "<p>Your key's app did not answer when this Mac woke.</p>",
     "<fieldset><legend>What should happen when your key's app does not answer?</legend>",
-    '<label><input type="radio" name="key_app" value="retry" required data-inf-recommended> Keep trying quietly, and say it once</label>',
+    '<label><input type="radio" name="key_app" value="retry" required data-miko-recommended> Keep trying quietly, and say it once</label>',
     '<label><input type="radio" name="key_app" value="keep" required> Keep it as built</label>',
     rows
-      ? '<label><input type="radio" name="key_app" value="other" required data-inf-write-in> Something else</label>'
+      ? '<label><input type="radio" name="key_app" value="other" required data-miko-write-in> Something else</label>'
       : "",
     "</fieldset>",
     '<label for="retry_every">How often should it try again?</label><select id="retry_every" name="retry_every">',
-    '<option value="">Choose</option><option value="5m" data-inf-recommended>Every 5 minutes</option><option value="wake">Only when this Mac wakes</option>',
-    rows ? '<option value="other" data-inf-write-in>Something else</option>' : "",
+    '<option value="">Choose</option><option value="5m" data-miko-recommended>Every 5 minutes</option><option value="wake">Only when this Mac wakes</option>',
+    rows ? '<option value="other" data-miko-write-in>Something else</option>' : "",
     "</select>",
-    "<fieldset data-inf-options-only><legend>Which account runs the check?</legend>",
-    '<label><input type="radio" name="account" value="work" data-inf-recommended> Work account</label>',
+    "<fieldset data-miko-options-only><legend>Which account runs the check?</legend>",
+    '<label><input type="radio" name="account" value="work" data-miko-recommended> Work account</label>',
     '<label><input type="radio" name="account" value="home"> Home account</label>',
     "</fieldset>",
   ].join("");

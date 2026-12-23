@@ -74,13 +74,13 @@ function lines(file: string): string[] {
 
 test("an organization's hook stops a Pi crewmate with Hooks off and runs before the person's, lists read-only, and allowManagedHooksOnly leaves only it", async () => {
   test.setTimeout(240_000);
-  const scratch = scratchDir("infinitary-organization-hooks-");
+  const scratch = scratchDir("miko-crew-organization-hooks-");
   const proof = join(scratch, "ran.txt");
   const order = join(scratch, "order.log");
   const installed = join(scratch, "company-guard.sh");
   writeFileSync(installed, `#!/bin/sh\n${guard("organization", order, "ORG-DENY", ORG_WORDS)}\n`);
   chmodSync(installed, 0o755);
-  const policyDir = scratchDir("infinitary-organization-hooks-policy-");
+  const policyDir = scratchDir("miko-crew-organization-hooks-policy-");
   const policyFile = join(policyDir, "managed-policy.json");
   const hooks = {
     PreToolUse: [{ matcher: "Bash", hooks: [{ type: "command", command: installed }] }],

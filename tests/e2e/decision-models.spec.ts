@@ -270,7 +270,7 @@ function seedCodexAccount(userDataDir: string): void {
 /** That account's allowance and its one model, the reading the Models board draws from. */
 function codexQuotaFixture(): string {
   return seedQuotaFixture(
-    scratchDir("infinitary-decisions-quota-"),
+    scratchDir("miko-crew-decisions-quota-"),
     {
       generatedAt: new Date().toISOString(),
       fetchedAt: Date.now(),
@@ -319,7 +319,7 @@ test.describe("the surface", () => {
 
   test.beforeAll(async () => {
     const fixtureDir = codexQuotaFixture();
-    const userDataDir = scratchDir("infinitary-e2e-decisions-ui-");
+    const userDataDir = scratchDir("miko-crew-e2e-decisions-ui-");
     seedCodexAccount(userDataDir);
     launched = await launchApp({
       userDataDir,
@@ -580,7 +580,7 @@ test.describe("the calls", () => {
  * key was the consent.
  */
 test("with Secrets, Jev's key moves in from its file, answers with no question, and is listed as kept for a decision model", async () => {
-  const userDataDir = scratchDir("infinitary-decisions-secrets-");
+  const userDataDir = scratchDir("miko-crew-decisions-secrets-");
   const keyDir = join(userDataDir, "decisions", "jev");
   // A run without Secrets keeps the key in its file, as every earlier version did.
   const earlier = await launchApp({ userDataDir, withMockProvider: true });
@@ -720,7 +720,7 @@ test("with Secrets, Jev's key moves in from its file, answers with no question, 
 function claudeQuotaFixture(withCatalog: boolean): string {
   const now = Date.now();
   return seedQuotaFixture(
-    scratchDir("infinitary-decisions-claude-quota-"),
+    scratchDir("miko-crew-decisions-claude-quota-"),
     {
       generatedAt: new Date(now).toISOString(),
       fetchedAt: now,
@@ -901,7 +901,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
   // the call, which is not Pi's catalog price for the same tokens.
   local.served = "typesafe/jev-1.13-20260917";
   local.cost = 0.0000317;
-  const userDataDir = scratchDir("infinitary-e2e-openrouter-decisions-");
+  const userDataDir = scratchDir("miko-crew-e2e-openrouter-decisions-");
   const accountId = "acct_openrouter_decisions";
 
   seedAccountStore(userDataDir, "openrouter", accountId, { recursive: true, mode: 0o700 });
@@ -928,7 +928,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
     { mode: 0o600 },
   );
   const fixtureDir = seedQuotaFixture(
-    scratchDir("infinitary-openrouter-decisions-quota-"),
+    scratchDir("miko-crew-openrouter-decisions-quota-"),
     {
       generatedAt: new Date().toISOString(),
       fetchedAt: Date.now(),
@@ -1159,7 +1159,7 @@ test("OpenCode Go's decision model is chosen from its own row, named with its co
   test.setTimeout(180_000);
   const local = await startStubJev();
   local.served = "jev-1.14.0";
-  const userDataDir = scratchDir("infinitary-e2e-opencode-go-decisions-");
+  const userDataDir = scratchDir("miko-crew-e2e-opencode-go-decisions-");
   const accountId = "acct_opencode_go_decisions";
   const goKey = "fake-opencode-go-decisions";
   seedAccountStore(userDataDir, OPENCODE_GO_PROVIDER_ID, accountId, {
@@ -1189,7 +1189,7 @@ test("OpenCode Go's decision model is chosen from its own row, named with its co
     { mode: 0o600 },
   );
   const fixtureDir = seedQuotaFixture(
-    scratchDir("infinitary-opencode-go-decisions-quota-"),
+    scratchDir("miko-crew-opencode-go-decisions-quota-"),
     {
       generatedAt: new Date().toISOString(),
       fetchedAt: Date.now(),

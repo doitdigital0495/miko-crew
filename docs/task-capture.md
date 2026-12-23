@@ -18,7 +18,7 @@ An answer given while the first mate handles a crewmate's report saves that repo
 
 ## Mechanics
 
-1. `inf:converse` opens a `captain_asks` row before the first mate turn runs (`TaskService.capture.openAsk`, policy in `src/core/orchestrator/askCapture.ts`).
+1. `miko:converse` opens a `captain_asks` row before the first mate turn runs (`TaskService.capture.openAsk`, policy in `src/core/orchestrator/askCapture.ts`).
    The hint is the task the open card points at: an explicit `taskId` on the turn (the P4 record card), else the visible card's `taskId`, else the decision row a visible first mate decision card carries.
 2. The first mate's attributing tools accept `ask_id`: a message this turn has read, a message the session accepted as a steer into the running turn, any open message a finished reply has read (INF-2664), or the empty string for operational work unrelated to a captain message.
    Which message work serves is the first mate's to declare: its description tells it to name the message on work that comes from a click on its card or a report on its work.
@@ -251,7 +251,7 @@ They never repeat the captain's words, which are in its conversation.
 ## Taking back a message
 
 The captain may take back their newest message to the first mate within one minute of sending it (`TAKE_BACK_WINDOW_MS`, `src/shared/takeBack.ts`, one constant and not a setting).
-A view asks with `inf:conversation:take-back`, or sends a replacement with `replaces` on `inf:converse`, which takes back the newest message and opens the new one as its correction in one write; a replacement keeps no window, since the view marked the draft while the message could still be taken back.
+A view asks with `miko:conversation:take-back`, or sends a replacement with `replaces` on `miko:converse`, which takes back the newest message and opens the new one as its correction in one write; a replacement keeps no window, since the view marked the draft while the message could still be taken back.
 `captain_asks.taken_back_at` holds when it was taken back and `correction_of` the message a replacement took back; `TaskService.capture` is their only writer (`takeBack`, `openAsk`).
 The answer names how far the message had got, and the first mate's agent runs each step (`TakeBacks`, `src/core/orchestrator/takeBack.ts`):
 
@@ -325,7 +325,7 @@ An open first mate decision card does not light the rail: the strip counts worki
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- Capture (task-system P1, design section 6, captain decision D1 - "attach first"; `docs/task-capture.md`): every `inf:converse` opens a `captain_asks` row BEFORE the turn runs (`src/core/orchestrator/askCapture.ts` over `TaskService.capture.openAsk`); the first mate's tools select the read message they address through `ask_id` (empty for unrelated operational work) and attach it to the task they act on (`attached_via = tool:<name>`), and `AskCapture.endTurn` files whatever is still loose - on the hinted task (the open card's task, or the turn's `taskId`), else as a standalone `question` task in Scratch (`host:fallback`; the share of these is the attribution metric).
+- Capture (task-system P1, design section 6, captain decision D1 - "attach first"; `docs/task-capture.md`): every `miko:converse` opens a `captain_asks` row BEFORE the turn runs (`src/core/orchestrator/askCapture.ts` over `TaskService.capture.openAsk`); the first mate's tools select the read message they address through `ask_id` (empty for unrelated operational work) and attach it to the task they act on (`attached_via = tool:<name>`), and `AskCapture.endTurn` files whatever is still loose - on the hinted task (the open card's task, or the turn's `taskId`), else as a standalone `question` task in Scratch (`host:fallback`; the share of these is the attribution metric).
   `emit_card` refuses `task_id` on a note unless it relays a review (INF-2714: an answer is the first mate's own and names its tasks in `related`), a task-less decision files an open `decision` task keyed by its card id (a choice, Decline included, or close_card closes it; putting it away does not), and the operate tools file `operation` tasks through one helper.
   `[fm-op]` wakes open no ask.
   Never add a second ask writer, and never let a first mate card with `task_id` count as the crewmate's card (`cardEmitter` in `crewSupervisor.ts` reads the emitter off the id: `card-fm-` vs `card-<taskId>-`).

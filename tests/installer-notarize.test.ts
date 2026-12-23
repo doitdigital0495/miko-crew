@@ -24,7 +24,7 @@ const status = (value: string) => ok({ id, status: value });
 type CommandResult = Awaited<ReturnType<Parameters<typeof notarizeArtifact>[1]["run"]>>;
 
 function fixture(results: CommandResult[], uploads?: number) {
-  const dir = scratchDir("inf-notary-recovery-");
+  const dir = scratchDir("miko-notary-recovery-");
   const upload = join(dir, "app.zip");
   // The archive's actual bytes are immaterial to the status protocol; hash a
   // real project file so the journal can detect replacement, not just its path.
@@ -323,7 +323,7 @@ describe("disposable installer environment", () => {
   // store opt-in on first launch and restart. Node accepts exactly "1";
   // this tests environment wiring, not macOS trust or a signed installation.
   it("uses the same isolated system-trust opt-in for launch and restart without inheriting TLS bypasses", () => {
-    const home = join(scratchDir("inf-installer-app-env-"), "home");
+    const home = join(scratchDir("miko-installer-app-env-"), "home");
     const parent = {
       LANG: "en_US.UTF-8",
       HOME: "/ci/runner",
@@ -364,7 +364,7 @@ describe("disposable installer environment", () => {
   it.each(["github-hosted", "self-hosted"])(
     "passes actual %s runner facts only to the guarded fixture server",
     (runner) => {
-      const home = join(scratchDir("inf-installer-server-env-"), "home");
+      const home = join(scratchDir("miko-installer-server-env-"), "home");
       const appEnv = {
         HOME: home,
         CFFIXED_USER_HOME: home,

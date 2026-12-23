@@ -36,7 +36,7 @@ let launched: LaunchedApp;
 let quit = false;
 
 test.beforeAll(async () => {
-  const userDataDir = scratchDir("infinitary-e2e-tokens-");
+  const userDataDir = scratchDir("miko-crew-e2e-tokens-");
   seedPersonalWorkspace(
     userDataDir,
     join(process.cwd(), "tests", "fixtures", "personal-skills", "token-watch"),

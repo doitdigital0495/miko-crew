@@ -66,8 +66,8 @@ async function cardTitles(page: { evaluate: (fn: () => Promise<string[]>) => Pro
 }
 
 test("a locked store says so, offers Retry, and never asks for Always Allow", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
-  const fixtureDir = scratchDir("infinitary-quota-fixture-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
+  const fixtureDir = scratchDir("miko-crew-quota-fixture-");
   seedClaudeAccount(userDataDir);
   writeQuotaFixture(fixtureDir, {
     status: "unavailable",

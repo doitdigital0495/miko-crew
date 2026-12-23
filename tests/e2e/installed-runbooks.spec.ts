@@ -34,7 +34,7 @@ import { pressKey } from "./windowKeys";
 // same click shows it on the rail under the replaced built-in's id until removal takes it away
 // (the captain's choice that an added runbook's panels are agreed on its own add card).
 test("add a runbook only on consent, keep its replacement and remove it by talking", async () => {
-  const source = join(scratchDir("inf-runbook-source-"), "studio-workflows");
+  const source = join(scratchDir("miko-runbook-source-"), "studio-workflows");
   mkdirSync(source, { recursive: true });
   const base = join(process.cwd(), "resources/runbooks");
   const workflows = runbookManifestSchema.parse(

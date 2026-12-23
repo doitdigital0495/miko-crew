@@ -26,19 +26,19 @@ test("a choice on one of two cards brings up the other with focus on it, and the
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   // The core takes an answered card off its list and tells every view.
-  let cards = home["inf:cards:list"] as Card[];
-  bridge.answer("inf:cards:act", (id) => {
+  let cards = home["miko:cards:list"] as Card[];
+  bridge.answer("miko:cards:act", (id) => {
     cards = cards.filter((card) => card.id !== id);
     const held = cards;
-    bridge.answer("inf:cards:list", held);
-    setTimeout(() => bridge.push("inf:cards", held));
+    bridge.answer("miko:cards:list", held);
+    setTimeout(() => bridge.push("miko:cards", held));
     return {};
   });
-  bridge.answer("inf:overlay:start", { cardId: null });
-  bridge.answer("inf:overlay:ready", { ok: true });
-  bridge.answer("inf:overlay:pointer", { ok: true });
-  bridge.answer("inf:overlay:wide", { ok: true });
-  bridge.answer("inf:overlay:hide", { ok: true });
+  bridge.answer("miko:overlay:start", { cardId: null });
+  bridge.answer("miko:overlay:ready", { ok: true });
+  bridge.answer("miko:overlay:pointer", { ok: true });
+  bridge.answer("miko:overlay:wide", { ok: true });
+  bridge.answer("miko:overlay:hide", { ok: true });
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL.width, PANEL.height);
   await openWindow(bridge);
@@ -55,14 +55,14 @@ test("a choice on one of two cards brings up the other with focus on it, and the
   await expect
     .poll(() => (document.activeElement as HTMLElement | null)?.dataset.stageEntryId)
     .toBe("stays-2");
-  expect(bridge.requests("inf:cards:act").map(([id]) => id)).toEqual(["stays-1"]);
-  expect(bridge.requests("inf:overlay:hide")).toEqual([]);
+  expect(bridge.requests("miko:cards:act").map(([id]) => id)).toEqual(["stays-1"]);
+  expect(bridge.requests("miko:overlay:hide")).toEqual([]);
 
   // Section: the choice on the last card sends the overlay away, once.
   await userEvent.click(approve());
-  await expect.poll(() => bridge.requests("inf:overlay:hide").length).toBe(1);
-  expect(bridge.requests("inf:cards:act").map(([id]) => id)).toEqual(["stays-1", "stays-2"]);
+  await expect.poll(() => bridge.requests("miko:overlay:hide").length).toBe(1);
+  expect(bridge.requests("miko:cards:act").map(([id]) => id)).toEqual(["stays-1", "stays-2"]);
   await stageAtRest();
-  expect(bridge.requests("inf:overlay:hide")).toHaveLength(1);
+  expect(bridge.requests("miko:overlay:hide")).toHaveLength(1);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

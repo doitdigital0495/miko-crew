@@ -93,7 +93,7 @@ async function join(home: LaunchedApp): Promise<LaunchedApp> {
 test("a card's unsent picks and words follow the captain between windows and across restarts", async () => {
   // Five launches: the first mate's computer twice and the Mac that controls it three times.
   test.setTimeout(240_000);
-  const homeDir = scratchDir("infinitary-card-drafts-");
+  const homeDir = scratchDir("miko-crew-card-drafts-");
   seedHome(homeDir);
   const provider = await startMockProvider();
   let pro = await launchApp({ userDataDir: homeDir, reuseMockProvider: provider, env: PRO_ENV });

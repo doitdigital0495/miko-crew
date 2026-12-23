@@ -61,7 +61,7 @@ const build = (state: DataCenterStatus["state"]): DataCenterStatus[] => [
  */
 test("approved changes of a Bitbucket Data Center project merge in batches of the captain's own: one rebased, two rebased as their own commits after Try again by keys", async () => {
   test.setTimeout(5 * 60_000);
-  const userDataDir = scratchDir("infinitary-data-center-batches-");
+  const userDataDir = scratchDir("miko-crew-data-center-batches-");
   const repoDir = join(userDataDir, "field-notes");
   const git = (args: string[], options: { input?: string; date?: string } = {}) =>
     execFileSync("git", ["-C", repoDir, ...args], {

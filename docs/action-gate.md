@@ -33,7 +33,7 @@ A call the gate cannot decide - no gate to ask, a failed or late ask, an answer 
 
 The first step and Full access read nothing the home holds alone, so a runtime decides them where the crewmate runs and records nothing, unless a hook stopped or held the call.
 The organization's hooks and the person's run where the crewmate runs, before the gate is asked, and their answer travels with the call (`GateAction.hook`); a computer holds a hook's stop whatever the home answers ([hooks](hooks.md), "Where it runs").
-Every other call asks the home's gate (`ActionGate`, `src/core/policy/actionGateService.ts`), which holds the task, the captain's yeses, the transcript and the reviewer: directly on the home, and over `inf:work:action-gate` from a computer that runs work (`homeActionGate`, `src/core/helper/homeActionGate.ts`).
+Every other call asks the home's gate (`ActionGate`, `src/core/policy/actionGateService.ts`), which holds the task, the captain's yeses, the transcript and the reviewer: directly on the home, and over `miko:work:action-gate` from a computer that runs work (`homeActionGate`, `src/core/helper/homeActionGate.ts`).
 A computer that runs work asks only a home that lists the `action-gate` contract change; with an older home, a call the gate would ask about does not run.
 The home reads the mode of the computer the task runs on, the strictest of its policy and the home's, and decides and records each ask under the stricter of that and the approval the ask carries, the one that computer holds the call under by its own policy ([managed policy](managed-policy.md), "A session's own computer").
 That computer runs a call only by a step its own mode allows (`runsUnder`, `src/core/policy/actionOrder.ts`).
@@ -50,7 +50,7 @@ A Claude crewmate's session adds two entry points (`claudeActionGate`, `src/core
   In ask-first mode, where the client runs only when a Claude Code policy turns off both bypass and auto mode, the client asks about every call no rule allows: a read or an inside edit runs, and any other call is held for the captain's yes.
 
 The crewmate asks for bypass whenever Claude Code's policy allows it, whatever Crew actions is, since the gate now decides ([claude client](claude-client.md), "A policy that turns bypass off").
-When the policy forces the client into auto mode, the client's own reviewer decides each call under the organization's `autoReview` rules, so Infinitary's reviewer is not asked as well and two reviews never stack: the hook marks such a call `runtimeReviews`, and the gate runs it under Automatic review without a record.
+When the policy forces the client into auto mode, the client's own reviewer decides each call under the organization's `autoReview` rules, so Miko Crew's reviewer is not asked as well and two reviews never stack: the hook marks such a call `runtimeReviews`, and the gate runs it under Automatic review without a record.
 Under Ask first the gate still stops each call that has no yes.
 
 ### Pi
@@ -63,8 +63,8 @@ An Antigravity crewmate's program asks over ACP's `session/request_permission` b
 To make it ask before every call, the crewmate's own `--gemini-dir` holds `config/hooks.json` with one `PreToolUse` hook that answers `{"decision":"force_ask"}` (`crewHooks`, `src/core/antigravity/crewHooks.ts`); the program then asks even for a call it was told to allow always.
 The session answers each request through the gate (`CrewGate`, in the same file) and picks only an allow-once option, never allow-always.
 ACP's reject carries no reason, so the gate's words for each stopped call lead the crewmate's next prompt.
-A call runs as an app tool when the tool name the program sets on it names one of the session's own tools, bare or after the app's server (`report`, `infinitary/report`, `mcp_infinitary_report`), and it is not one of the program's shell, edit, delete, move or fetch calls (`appToolCall`); its title and arguments are written from what the model sent, so they never count.
-Infinitary's reviewer stays on for Antigravity, since nothing tells the app that the program is forced to review calls on its own: the program runs on the crewmate's own settings folder, the app reads no review mode from it, and the hooks file makes it ask about every call rather than decide one alone.
+A call runs as an app tool when the tool name the program sets on it names one of the session's own tools, bare or after the app's server (`report`, `mikocrew/report`, `mcp_mikocrew_report`), and it is not one of the program's shell, edit, delete, move or fetch calls (`appToolCall`); its title and arguments are written from what the model sent, so they never count.
+Miko Crew's reviewer stays on for Antigravity, since nothing tells the app that the program is forced to review calls on its own: the program runs on the crewmate's own settings folder, the app reads no review mode from it, and the hooks file makes it ask about every call rather than decide one alone.
 A call the program refuses on its own still never runs.
 
 ## The reviewer

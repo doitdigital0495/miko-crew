@@ -15,11 +15,11 @@ How the pill looks and moves is the design skill's `components/core/ProjectFocus
 | Activity's lines | `src/panels/activity/feedRows.ts` (`linesInFocus`), read by the Activity panel from `view.focusedProjectId` |
 | The conversation's rounds | `readConversation` (`src/core/storage/conversationRead.ts`) reads a page for the request's `projectId`; `conversationFocus` (`src/renderer/src/app/projectFocus.ts`) names it for the Conversation card (`ConversationCard.tsx`) and the strip (`loadStripPage` in `store.ts`, `stripRounds` in `src/shared/conversation.ts`) |
 | The cards held back | `src/shared/projectFocus.ts` (`holdsBack`), read through `focusHoldsBack` by the window's stack in `src/renderer/src/app/stack.ts` (`reconcileStack`, `stackOf`, `shownEntry`) and `src/renderer/src/app/stackActions.ts` (`applyHold`) |
-| The filter a message says | `messageProjectFilter` (`src/renderer/src/app/projectFocus.ts`) fills `focusedProjectId` or `allProjects` on `inf:converse` and `inf:cards:reply`; `projectFilterOf` (`src/core/orchestrator/projectFilter.ts`) reads them, and `CaptainPlaces.fromPhone` says a phone sent it |
+| The filter a message says | `messageProjectFilter` (`src/renderer/src/app/projectFocus.ts`) fills `focusedProjectId` or `allProjects` on `miko:converse` and `miko:cards:reply`; `projectFilterOf` (`src/core/orchestrator/projectFilter.ts`) reads them, and `CaptainPlaces.fromPhone` says a phone sent it |
 | The first mate's line | `project_filter`, written by `projectFilterLine` in `src/core/orchestrator/firstmateContext.ts` |
 | The panels it takes off the rails | `src/shared/panelProjects.ts` (`panelShowsIn`, `offForFocus`), read by `PanelMount` in `src/renderer/src/plugins/Rail.tsx`, Settings → Panels (`PanelsTab.tsx`, `ProjectsPicker.tsx`), command search (`panelCommands.ts`) and the window's panel answer (`panelMounts.ts`) |
 | The keys | `project-focus.open` and `project-focus.clear` (`docs/keyboard.md`) |
-| The phone's own focus | `PhoneProjectFocus` in InfinitaryKit, drawn by `PhoneProjectFilter.swift` (below, "On the phone") |
+| The phone's own focus | `PhoneProjectFocus` in MikoCrewKit, drawn by `PhoneProjectFilter.swift` (below, "On the phone") |
 | The phone's cards held back | `PhoneProjectFocus.holdsBack`, `shown` and `LetThrough`, read by `ReadOnlySession.stack` and `pointAt` and by Home's row in `PhoneCards.swift` |
 | The phone's conversation | `ReadOnlySession.conversationFocus`, read by the strip (`readStrip`) and the Conversation sheet (`PhoneConversationModel`); `PhoneConversation.waiting` holds back what Home holds back |
 

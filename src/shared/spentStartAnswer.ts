@@ -43,8 +43,8 @@ export const spentStartLines = {
   "spent-start": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:spent-starts:answer",
-    current: "inf:spent-starts",
+    change: "miko:spent-starts:answer",
+    current: "miko:spent-starts",
     value: z.strictObject({
       computer: z.string().min(1).max(64),
       level: slotSchema,

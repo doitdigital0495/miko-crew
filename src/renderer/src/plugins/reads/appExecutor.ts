@@ -38,103 +38,103 @@ export const resourcePushes = sharedSubscription(
 
 /**
  * The app's one read executor, over the frozen `window.infinitary` API.
- * Every push other than `inf:event` is mapped here, so a catalog entry
+ * Every push other than `miko:event` is mapped here, so a catalog entry
  * naming a push channel the API does not expose is a type error, which
  * is the point.
  */
-const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> = {
-  "inf:voice:progress": (_channel, listener) => window.infinitary.voice.onProgress(listener),
+const PUSHES: Record<Exclude<CorePushChannel, "miko:event">, ReadApi["onPush"]> = {
+  "miko:voice:progress": (_channel, listener) => window.infinitary.voice.onProgress(listener),
   // Settings -> Devices subscribes directly while a move runs.
-  "inf:home-move:progress": (_channel, listener) =>
+  "miko:home-move:progress": (_channel, listener) =>
     window.infinitary.devices.homeMove.onProgress(listener),
   // Settings -> Devices subscribes directly to where each copy stands.
-  "inf:standby:views": (_channel, listener) => window.infinitary.devices.standby.onViews(listener),
-  "inf:quota": (_channel, listener) => window.infinitary.quota.onSnapshot(listener),
+  "miko:standby:views": (_channel, listener) => window.infinitary.devices.standby.onViews(listener),
+  "miko:quota": (_channel, listener) => window.infinitary.quota.onSnapshot(listener),
   // Settings -> General subscribes directly to the administrator policy.
-  "inf:policy": (_channel, listener) => window.infinitary.policy.onChange(listener),
-  "inf:policy:worker": (_channel, listener) => window.infinitary.policy.onWorkerChange(listener),
-  "inf:models:changed": (_channel, listener) =>
+  "miko:policy": (_channel, listener) => window.infinitary.policy.onChange(listener),
+  "miko:policy:worker": (_channel, listener) => window.infinitary.policy.onWorkerChange(listener),
+  "miko:models:changed": (_channel, listener) =>
     window.infinitary.models.onChanged(() => listener({ ok: true })),
-  "inf:cards": (_channel, listener) => window.infinitary.cards.onCards(listener),
+  "miko:cards": (_channel, listener) => window.infinitary.cards.onCards(listener),
   // One card's thread (cards-as-threads phase 1): no read names it - the
   // card layer subscribes directly, because a thread belongs to the card
   // on screen rather than to a panel.
-  "inf:cards:thread": (_channel, listener) => window.infinitary.cards.onThread(listener),
+  "miko:cards:thread": (_channel, listener) => window.infinitary.cards.onThread(listener),
   // Each open card's unsent draft (docs/card-authoring.md, "Unsent picks
   // follow you"): no read names it - the card drafts follower subscribes
   // directly; an older preload without it hears nothing.
-  "inf:cards:draft": (_channel, listener) =>
+  "miko:cards:draft": (_channel, listener) =>
     window.infinitary.cards.onDraft?.(listener) ?? (() => {}),
   // The payload rides along: `tasks.board` takes the pushed board as its
   // value (the preload validated it like any invoke response). Every task
   // change pushes it, so it crosses the bridge once as text and is parsed
   // once for every subscriber (./sharedPush.ts).
-  "inf:tasks": (_channel, listener) => boardPushes(listener),
-  "inf:tasks:delta": (_channel, listener) => boardDeltaPushes(listener),
+  "miko:tasks": (_channel, listener) => boardPushes(listener),
+  "miko:tasks:delta": (_channel, listener) => boardDeltaPushes(listener),
   // The first mate sends it to each computer that controls it, whose main
   // process opens the page (docs/view.md): no window hears it.
-  "inf:app:open-page": () => () => {},
+  "miko:app:open-page": () => () => {},
   // A task's browser pictures go to the one view that watches it
   // (docs/task-browser.md, "The view"): no read names it; the browser view
   // subscribes directly.
-  "inf:browser:frame": (_channel, listener) => window.infinitary.browser.onFrame(listener),
+  "miko:browser:frame": (_channel, listener) => window.infinitary.browser.onFrame(listener),
   // The app's own panels a phone draws (docs/view.md, "The app's own panels
   // on the phone"): a window draws them from its own build, so none hears it.
-  "inf:plugins:app-panels": () => () => {},
-  "inf:app:sign-in-page": () => () => {},
-  "inf:app:sign-in-ended": () => () => {},
+  "miko:plugins:app-panels": () => () => {},
+  "miko:app:sign-in-page": () => () => {},
+  "miko:app:sign-in-ended": () => () => {},
   // What a first mate a command started asks of this computer's window, and
   // Show in Dock as it keeps it: the window's main process answers and
   // applies them (docs/run.md, "The window opened beside it"); no page hears.
-  "inf:own-window:ask": () => () => {},
-  "inf:presence:dock": () => () => {},
+  "miko:own-window:ask": () => () => {},
+  "miko:presence:dock": () => () => {},
   // The captain acted on a phone: the window's main process reads whether
   // this computer was touched just before (src/main/attendance.ts); no page hears.
-  "inf:window:captain-on-phone": () => () => {},
+  "miko:window:captain-on-phone": () => () => {},
   // A paired view started this computer's update: the update notice subscribes directly.
-  "inf:update:asked": (_channel, listener) => window.infinitary.update.onAsked(listener),
+  "miko:update:asked": (_channel, listener) => window.infinitary.update.onAsked(listener),
   // The yes at this computer: its sheet subscribes directly.
-  "inf:local-yes": (_channel, listener) => window.infinitary.localYes.onChange(listener),
-  "inf:auth:prompt": (_channel, listener) => window.infinitary.auth.onPrompt(listener),
-  "inf:auth:notice": (_channel, listener) => window.infinitary.auth.onNotice(listener),
+  "miko:local-yes": (_channel, listener) => window.infinitary.localYes.onChange(listener),
+  "miko:auth:prompt": (_channel, listener) => window.infinitary.auth.onPrompt(listener),
+  "miko:auth:notice": (_channel, listener) => window.infinitary.auth.onNotice(listener),
   // Personal extensions (talk-to-personalize Step 2): no read names these
   // yet; the reconciler and a panel's bound store subscribe directly.
-  "inf:plugins:personal": (_channel, listener) =>
+  "miko:plugins:personal": (_channel, listener) =>
     window.infinitary.plugins.personal.onSnapshot(listener),
-  "inf:plugins:db": (_channel, listener) => window.infinitary.plugins.db.onChange(listener),
+  "miko:plugins:db": (_channel, listener) => window.infinitary.plugins.db.onChange(listener),
   // The captain's preferences ride along whole: `shell.preferences` takes
   // the pushed value as its own (talk-to-personalize Step 1).
-  "inf:shell:preferences": (_channel, listener) =>
+  "miko:shell:preferences": (_channel, listener) =>
     window.infinitary.settings.onPreferences(listener),
   // The two switches (roadmap 1.4): no read names this; the Settings
   // section subscribes directly.
-  "inf:settings:dictation": (_channel, listener) =>
+  "miko:settings:dictation": (_channel, listener) =>
     window.infinitary.settings.onDictation(listener),
-  "inf:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
+  "miko:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
   // The release notes the app showed: no read names it; the shell store subscribes directly.
-  "inf:release-notes": (_channel, listener) => window.infinitary.releaseNotes.onChange(listener),
+  "miko:release-notes": (_channel, listener) => window.infinitary.releaseNotes.onChange(listener),
   // The sign-ins where projects live (git integration PR 1.2): the Projects
   // section subscribes directly; `forge.changes` re-reads when one changes.
-  "inf:forges": (_channel, listener) => window.infinitary.forges.onChange(listener),
+  "miko:forges": (_channel, listener) => window.infinitary.forges.onChange(listener),
   // Integrations (docs/integrations.md): no read names it; Settings ->
   // Integrations subscribes directly.
-  "inf:integrations": (_channel, listener) => window.infinitary.integrations.onChange(listener),
-  "inf:secrets:changed": (_channel, listener) =>
+  "miko:integrations": (_channel, listener) => window.infinitary.integrations.onChange(listener),
+  "miko:secrets:changed": (_channel, listener) =>
     window.infinitary.secrets.onChange(() => listener({})),
   // A computer's own sign-ins (docs/helper.md, "Its own sign-ins"): no read
   // names these; Settings -> Intelligence subscribes directly.
-  "inf:devices:sign-ins": (_channel, listener) => window.infinitary.devices.onSignIns(listener),
+  "miko:devices:sign-ins": (_channel, listener) => window.infinitary.devices.onSignIns(listener),
   // Your devices (docs/devices.md): no read names it; Settings -> Devices subscribes directly.
-  "inf:devices": (_channel, listener) => window.infinitary.devices.onDevices(listener),
-  "inf:computers:resources": (_channel, listener) => resourcePushes(listener),
-  "inf:computers:presence": (_channel, listener) =>
+  "miko:devices": (_channel, listener) => window.infinitary.devices.onDevices(listener),
+  "miko:computers:resources": (_channel, listener) => resourcePushes(listener),
+  "miko:computers:presence": (_channel, listener) =>
     window.infinitary.devices.onDevices((list) => listener(computerPresenceOf(list))),
-  "inf:devices:addresses": (_channel, listener) => window.infinitary.devices.onAddresses(listener),
-  "inf:devices:tailscale": (_channel, listener) => window.infinitary.devices.onTailscale(listener),
-  "inf:devices:tailscale:devices": (_channel, listener) =>
+  "miko:devices:addresses": (_channel, listener) => window.infinitary.devices.onAddresses(listener),
+  "miko:devices:tailscale": (_channel, listener) => window.infinitary.devices.onTailscale(listener),
+  "miko:devices:tailscale:devices": (_channel, listener) =>
     window.infinitary.devices.onTailscaleDevices(listener),
-  "inf:devices:nearby": (_channel, listener) => window.infinitary.devices.onNearby(listener),
-  "inf:devices:sign-in": (_channel, listener) => window.infinitary.devices.onSignIn(listener),
+  "miko:devices:nearby": (_channel, listener) => window.infinitary.devices.onNearby(listener),
+  "miko:devices:sign-in": (_channel, listener) => window.infinitary.devices.onSignIn(listener),
 };
 
 /**

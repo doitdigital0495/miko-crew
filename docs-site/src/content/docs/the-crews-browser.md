@@ -19,11 +19,11 @@ If the work computer is disconnected when the home turns task browsing off, it k
 
 The browser runs on the computer where the task runs, and belongs to that one task.
 It starts empty and signed out of everything, kept apart from your own browser, so it never uses your own browser's sign-ins, history or saved passwords.
-When Google Chrome or Microsoft Edge is installed on that computer, the task's browser runs in it, kept apart the same way; otherwise it uses Infinitary's own.
+When Google Chrome or Microsoft Edge is installed on that computer, the task's browser runs in it, kept apart the same way; otherwise it uses Miko Crew's own.
 On a computer your organization manages, its administrator can require Chrome or Edge: then each browser starts with a fresh profile under the organization's browser policy, and with neither usable the browser does not open, and the crewmate and the Browser tab say why.
 Its window stays minimized, and the crewmate's pictures of the page never bring it onto your screen.
 It can appear for an instant when a site opens a second page, and on Linux also when the browser opens.
-On Linux, a click in the page can also bring it forward and give it the keyboard, and Infinitary then asks Chrome to minimize it again.
+On Linux, a click in the page can also bring it forward and give it the keyboard, and Miko Crew then asks Chrome to minimize it again.
 Nothing a page asks for opens in your own browser or in another app.
 A sign-in that tries to open an app on your computer, such as an authenticator, is refused too.
 While you have control, the line under the address field says so: sign in another way, such as with a code.
@@ -38,7 +38,7 @@ While the crewmate drives, the browser says no to a page that asks for your came
 A site that asks for a passkey is told there is none, so it offers another way, such as a password or a code.
 When a page needs a sign-in, a code or a payment, the crewmate asks you ([below](#when-a-page-needs-you)).
 
-The browser stops when the crewmate closes it, when you press **Stop browser**, when its task closes, after 30 minutes unused while nobody watches, or when Infinitary quits.
+The browser stops when the crewmate closes it, when you press **Stop browser**, when its task closes, after 30 minutes unused while nobody watches, or when Miko Crew quits.
 Each computer runs as many task browsers at once as its memory allows: one for every 4 GB, at most one per processor, and never more than 16.
 A 16 GB computer runs four and an 8 GB one runs two.
 
@@ -89,7 +89,7 @@ While you have control:
 - you can type or paste a web address in the address field, which a click or ⌥⌘L (Ctrl+Alt+L on Linux and Windows) puts you in, and press Enter to open it; nothing records what you type there, so a sign-in link from your email never needs to pass through a card;
 - a website that does not answer over https, or a link that leads to plain http, offers **Open over http** in the line under the address field; your click opens that site over http until you return control, the field says **Not secure** while you are there, and the crewmate still opens websites over https only;
 - a page that asks for your camera, microphone, clipboard or notifications asks you in a line above the page, with **Allow once** and **Not now**, and Return control takes back what you allowed;
-- a page that asks for a file opens Infinitary's own file picker for you.
+- a page that asks for a file opens Miko Crew's own file picker for you.
 
 After you hand it back, the crewmate takes a fresh look at the page.
 It does not read what you typed into the page's fields: they show as filled, with their words hidden.
@@ -160,12 +160,12 @@ If a kept sign-in did not sign the page in, the next card leads with **Sign in m
 
 Some sites need a login the crew can use on its own, such as a separate account you made for a bookkeeping site.
 In Settings → **Secrets**, under **Signed-in sites**, press **Add a login**, type the site, a username and a password, and pick the rule, **Use it without asking** or **Ask me each time**.
-Infinitary keeps both values in Secrets, where only you can see that they exist.
+Miko Crew keeps both values in Secrets, where only you can see that they exist.
 On a computer that controls your first mate from elsewhere, the same form is in Settings → **General**, under **Website sign-ins**.
 
-When a task's browser is on a page of that site, the crewmate asks Infinitary to sign in, and Infinitary types the username and password into the page's own sign-in form, also when the form sits in a frame of the same site.
-The crewmate never reads either value: the fields read "(value hidden)", no picture is taken while a field holds one, and the task's Activity says each time Infinitary used your login, without the values.
-Infinitary never presses the form's button, so the crewmate or you do that.
+When a task's browser is on a page of that site, the crewmate asks Miko Crew to sign in, and Miko Crew types the username and password into the page's own sign-in form, also when the form sits in a frame of the same site.
+The crewmate never reads either value: the fields read "(value hidden)", no picture is taken while a field holds one, and the task's Activity says each time Miko Crew used your login, without the values.
+Miko Crew never presses the form's button, so the crewmate or you do that.
 It types a password only into a password field, only on a page of the site you kept it for, and never over plain http.
 A code sent to your phone is not covered: sign in yourself for that.
 With **Ask me each time**, the task asks on its card first, and **Use my example.com sign-in** lets it type.
@@ -216,5 +216,5 @@ A file it does not have is yours to give: it asks you on a card that hands you t
 A task that runs on another of your computers has its browser there.
 You watch it and take control from any window, as you would a browser on this computer.
 That computer keeps its own signed-in sites, and the [private sites](#private-sites) list applies there too.
-A page there that asks for a file while you have control waits for the crewmate, since Infinitary's file picker cannot reach that computer.
+A page there that asks for a file while you have control waits for the crewmate, since Miko Crew's file picker cannot reach that computer.
 See [Your other computers](/your-other-computers/).

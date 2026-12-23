@@ -533,7 +533,7 @@ describe("PluginInstaller", () => {
         source: "path",
         spec: book,
         pinned: "sha256:fixture-batches",
-        name: "Infinitary",
+        name: "Miko Crew",
         title: "Batches",
         version: "1.0.0",
         capabilities: {},

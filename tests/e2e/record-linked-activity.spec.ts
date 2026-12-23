@@ -40,7 +40,7 @@ import { focusOn, pressKey, pressWindowKey, typeInto, untilFocused } from "./win
 const CHANGE = { number: 977, title: "fix: stop the work-posture hang", body: "The fix." };
 
 function seeded() {
-  const userDataDir = scratchDir("infinitary-linked-activity-");
+  const userDataDir = scratchDir("miko-crew-linked-activity-");
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString();
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");

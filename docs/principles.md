@@ -5,7 +5,7 @@ The captain's standing product principles and build principles, in full.
 
 ## Standing product principle (captain, 2026-08-17)
 
-Infinitary is the most advanced agent harness, but it aggressively hides that complexity from the end user.
+Miko Crew is the most advanced agent harness, but it aggressively hides that complexity from the end user.
 The user interacts with just the main first mate agent and a few settings - nothing else.
 The fewer concepts we expose, the better.
 Accounts, harnesses, crewmate transports, quota routing, and rebinding are machinery; the surfaces a person touches stay calm.
@@ -18,7 +18,7 @@ Settings → Projects may expose delivery, autonomy, standing rigor, and the pro
 Each project opens its own page from a one-line list, with its repositories as tabs joined to their settings; the captain asked for it when the settings inline in an open row had grown too many to read and use, replacing the accordion picked earlier.
 Setup and removal are shared by Settings and `app_change` (`project-setup`, `project-remove`); the first mate removes a project only on the captain's own words, and Remove asks once in place.
 The personal workspace's row is locked entirely - it is a workspace kind, not a posture, and reads "builds in place".
-Settings writes the same `repos` row `app_change project-settings` writes (`inf:repos:configure`), files an operation the same way talking does, and a refused configure is a feed line, not a silent revert.
+Settings writes the same `repos` row `app_change project-settings` writes (`miko:repos:configure`), files an operation the same way talking does, and a refused configure is a feed line, not a silent revert.
 
 ## Standing product principle (captain, 2026-09-24)
 
@@ -201,7 +201,7 @@ An approved exception is recorded here with its decision, and each holds on both
 
 ## Accessibility on the phone apps waits for the captain (captain)
 
-VoiceOver and accessibility work on the Infinitary iOS app is out of scope for now, and so is TalkBack and accessibility work on the Android app (INF-10335's approved plan).
+VoiceOver and accessibility work on the Miko Crew iOS app is out of scope for now, and so is TalkBack and accessibility work on the Android app (INF-10335's approved plan).
 Agents do not file, start or reopen this work until the captain asks for accessibility improvement.
 
 ## The center crew animation stays the same across platforms (captain)

@@ -61,7 +61,7 @@ describe("BankIntegration over PA-80 stand-in Enable Banking with real Secrets c
   let standIn: StandInState;
 
   beforeEach(async () => {
-    root = mkdtempSync(join(tmpdir(), "inf-bank-"));
+    root = mkdtempSync(join(tmpdir(), "miko-bank-"));
     clock = Date.UTC(2026, 11, 17, 10, 0, 0);
     standIn = {
       deletedSessions: [],
@@ -365,7 +365,7 @@ describe("BankIntegration over PA-80 stand-in Enable Banking with real Secrets c
     const prepared = await service.bank.prepare();
     expect(prepared.redirectUrl).toBe(BANK_DEFAULT_REDIRECT_URL);
     expect(new X509Certificate(prepared.certificate).subject).toContain(
-      "Infinitary Enable Banking",
+      "Miko Crew Enable Banking",
     );
 
     // Private key is inside real ProtectedSecrets as a hidden non-discoverable entry.

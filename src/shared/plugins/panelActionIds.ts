@@ -1,7 +1,7 @@
 /**
- * The action ids a panel's frame asks its host through (`inf.action`), shared by every host that answers one: the
+ * The action ids a panel's frame asks its host through (`miko.action`), shared by every host that answers one: the
  * desktop window (`framePanelActions`, src/renderer/src/plugins/panelActions.ts) and the phone's panel page
- * (ios/Infinitary/CardRuntime/panelHost.ts). Names and the checks of their values only, so a host imports them
+ * (ios/MikoCrew/CardRuntime/panelHost.ts). Names and the checks of their values only, so a host imports them
  * without the window's own code.
  */
 import { z } from "zod";

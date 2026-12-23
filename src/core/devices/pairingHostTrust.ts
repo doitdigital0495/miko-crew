@@ -13,11 +13,11 @@ import { writePrivate } from "./identity";
 import { makeOwnKey, type OwnKey, OwnKeyPlaced, ownKeySshOptions, readOwnKey } from "./ownKey";
 
 /**
- * How Infinitary's own SSH checks and signs in to a computer it reaches by
+ * How Miko Crew's own SSH checks and signs in to a computer it reaches by
  * its address (docs/devices.md, "Your yes on the check line" and "The
  * password, once"): the captain's yes for each address's host key, kept in
- * `host-trust.json` and the known-hosts file only Infinitary's SSH reads,
- * and Infinitary's own key with where it is let in. `DevicePairing` builds
+ * `host-trust.json` and the known-hosts file only Miko Crew's SSH reads,
+ * and Miko Crew's own key with where it is let in. `DevicePairing` builds
  * it and is still the one writer of the devices folder: it hands its own
  * write in, as it does for `PairingPushRecords`.
  */

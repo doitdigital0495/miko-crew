@@ -33,7 +33,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /**
  * The warm worktree pool (captain's board answer 2026-09-23: "Hybrid -
- * Infinitary code, treehouse design / fetch the default branch at dispatch /
+ * Miko Crew code, treehouse design / fetch the default branch at dispatch /
  * after the always-clean work"), exercised end to end through the public
  * WorkspaceService surface the supervisor uses - dispatch
  * (`createTaskWorktree`), close (`retireTaskWorktree`, #270's save first),

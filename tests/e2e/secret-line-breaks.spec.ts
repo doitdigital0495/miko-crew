@@ -33,7 +33,7 @@ const privateKey = () =>
 
 /**
  * Gives `task` the task channel, runs a recipient that writes the variable it
- * gets to a file, approves the run once on Infinitary's own card and answers
+ * gets to a file, approves the run once on Miko Crew's own card and answers
  * the bytes the recipient received. `reveal` brings the card forward where
  * another view covers it.
  */
@@ -193,7 +193,7 @@ test("a multi-line value pasted in Settings reaches the command with its line br
 
 // Intent: the captain's ask (INF-4830), on the other surface where a value is
 // entered: a crewmate's ask to keep a secret, answered in the masked field
-// Infinitary draws on its own card. The pasted value keeps every line break on
+// Miko Crew draws on its own card. The pasted value keeps every line break on
 // its way to an approved command.
 // Data: a freshly made, invented PEM private key and an invented token; the
 // real app, renderer, IPC, task command, sealed files and a /bin/sh recipient

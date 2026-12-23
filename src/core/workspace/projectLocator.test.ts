@@ -11,7 +11,7 @@ import { locateProject, renderLocated } from "./projectLocator";
  */
 
 function fakeHome(): string {
-  const home = scratchDir("infinitary-locate-");
+  const home = scratchDir("miko-crew-locate-");
   mkdirSync(join(home, "projects", "meter-scan"), { recursive: true });
   mkdirSync(join(home, "github", "kunchenguid", "meter-scan-tools"), { recursive: true });
   mkdirSync(join(home, "github", "kunchenguid", "other-repo"), { recursive: true });
@@ -57,7 +57,7 @@ describe("locateProject", () => {
 
   it("skips symlinked children so the scan cannot leave its roots", () => {
     const home = fakeHome();
-    const outside = scratchDir("infinitary-outside-");
+    const outside = scratchDir("miko-crew-outside-");
     mkdirSync(join(outside, "meter-scan-secret"));
     symlinkSync(outside, join(home, "code", "linked"));
     const results = locateProject("meter-scan", { home, managed: [] });

@@ -1,16 +1,16 @@
 # Harness policies
 
-Infinitary is the harness its first mate and crew run in.
+Miko Crew is the harness its first mate and crew run in.
 It runs models through third-party runtimes - Pi in process, and the Claude Code client and the Antigravity program the person installed - but it is not an orchestrator that calls other harnesses and follows each one's policy.
-An administrator sets the crew's rules in one place, Infinitary's own policy (`docs/managed-policy.md`), and the same rules hold whichever model routing picks.
+An administrator sets the crew's rules in one place, Miko Crew's own policy (`docs/managed-policy.md`), and the same rules hold whichever model routing picks.
 
-Two runtimes are whole programs with a company policy of their own, which they enforce inside every session whatever Infinitary asks: the Claude Code client and Antigravity.
-Infinitary adopts neither policy, but it reads what Claude Code's would refuse, so a Claude crewmate keeps working within it instead of stopping ("Claude Code's policy", below).
-A model on either of those runtimes answers to two policies, Infinitary's and its program's; a model through Pi answers to Infinitary's alone.
+Two runtimes are whole programs with a company policy of their own, which they enforce inside every session whatever Miko Crew asks: the Claude Code client and Antigravity.
+Miko Crew adopts neither policy, but it reads what Claude Code's would refuse, so a Claude crewmate keeps working within it instead of stopping ("Claude Code's policy", below).
+A model on either of those runtimes answers to two policies, Miko Crew's and its program's; a model through Pi answers to Miko Crew's alone.
 
 ## Each control beside its Claude Code and Codex equivalent
 
-| What it controls | Infinitary | Claude Code | Codex |
+| What it controls | Miko Crew | Claude Code | Codex |
 | --- | --- | --- | --- |
 | Where an administrator sets rules | The administrator policy: a Mac configuration profile, Windows policy keys, or a policy file and its drop-ins (`docs/managed-policy.md`) | Managed settings: `managed-settings.json`, a device-management profile, the Windows registry, server-managed settings | `requirements.toml` and managed configuration |
 | How a rule merges | The strictest value of every source wins, and an unreadable source counts as turning everything off | The managed tier ranks above every other settings tier | Requirements constrain what configuration may choose |
@@ -19,24 +19,24 @@ A model on either of those runtimes answers to two policies, Infinitary's and it
 | Which approval modes the crew may run in | `allowedApprovalModes` in the administrator policy, within which the person picks Crew actions (`docs/managed-policy.md`, "Approval modes") | `permissions.disableBypassPermissionsMode` and `disableAutoMode` | `allowed_approval_policies` and `allowed_approvals_reviewers` in `requirements.toml` |
 | Each tool call a crewmate makes | The action gate on every model: the first-step passes, administrator rules, the organization's hooks and then the person's own turned-on hooks (`docs/hooks.md`), then the approval mode (`docs/action-gate.md`) | `PreToolUse` hooks and permission rules | `approval_policy` and the sandbox |
 | An organization's hooks | `hooks`, in Claude Code's shape, run before the person's hooks on every model (on Claude, a hook the client's managed tier also holds is left to the client and its own rules), and `allowManagedHooksOnly` keeps only those (`docs/hooks.md`, "An organization's hooks") | `hooks` in managed settings, `allowManagedHooksOnly`, and `disableAllHooks` there to run none | No equivalent |
-| The rules an automatic reviewer decides by | `autoReview` in the administrator policy, which Infinitary's reviewer decides by, or Claude's own reviewer as `autoMode` where a Claude Code policy forces auto mode (`docs/action-gate.md`, "The reviewer") | `autoMode` (`environment`, `allow`, `soft_deny`, `hard_deny`) | Auto-review's `guardian_policy_config` |
+| The rules an automatic reviewer decides by | `autoReview` in the administrator policy, which Miko Crew's reviewer decides by, or Claude's own reviewer as `autoMode` where a Claude Code policy forces auto mode (`docs/action-gate.md`, "The reviewer") | `autoMode` (`environment`, `allow`, `soft_deny`, `hard_deny`) | Auto-review's `guardian_policy_config` |
 | Which outside tools are reached | Integrations, each action allowed always, for a task, once, or asked each time (`docs/integrations.md`) | `allowedMcpServers` and `deniedMcpServers` | `mcp_servers` |
 | The task browser and connections from other devices | `disableBrowser` and `disableRemoteAccess` in the administrator policy | No equivalent | No equivalent |
 | Which model runs | Routing over the accounts the person connected (`docs/routing-rules.md`) | `model` and `availableModels` | `model` |
 | Usage records for the company | The app's local receiver passes a company's Claude Code reporting setup on (`docs/usage.md`) | `env` reporting keys and `otelHeadersHelper` | `otel` |
 
-The docs site's administrator guide carries this table for administrators, in every docs site language ("Infinitary is its own harness", `docs-site/src/content/docs/manage-in-your-organization.md`), so a change to a row here changes it there too.
+The docs site's administrator guide carries this table for administrators, in every docs site language ("Miko Crew is its own harness", `docs-site/src/content/docs/manage-in-your-organization.md`), so a change to a row here changes it there too.
 
-Codex's requirements are not read: a Codex model runs through Pi, inside Infinitary, where Infinitary's policy is the only one.
-An existing Codex policy is written again in Infinitary's, and until it is, a Codex model follows only Infinitary's rules.
+Codex's requirements are not read: a Codex model runs through Pi, inside Miko Crew, where Miko Crew's policy is the only one.
+An existing Codex policy is written again in Miko Crew's, and until it is, a Codex model follows only Miko Crew's rules.
 
 ## What Claude Code and Antigravity still enforce
 
 - **The Claude Code client** reads its managed tier in every session, whatever `settingSources` says (`docs/claude-client.md`, "Access a company set up"): its `deny` and `ask` rules, its sandbox, its auto mode's own rules (`autoMode`) and the modes it accepts.
   `claudeBypassPolicy.integration.test.ts` holds on the real client that its `deny` rules, `ask` rules, its auto mode's reviewer and, on a Mac, its sandbox keep holding in each mode the app asks for (under bypass the app passes no permission prompt, so the client refuses an action its `ask` rule holds on its own), and that its MCP server lists leave the app's own tools, an in-process server neither list names, and a crewmate's commands running.
-- **Antigravity** runs its own agent loop and answers to the person's Google account and Google's terms (`docs/antigravity-client.md`); a crewmate's program asks before every call, and Infinitary answers each question through the action gate, with allow-once or a refusal (`docs/action-gate.md`, "Antigravity"); whatever the program refuses on its own stays refused.
+- **Antigravity** runs its own agent loop and answers to the person's Google account and Google's terms (`docs/antigravity-client.md`); a crewmate's program asks before every call, and Miko Crew answers each question through the action gate, with allow-once or a refusal (`docs/action-gate.md`, "Antigravity"); whatever the program refuses on its own stays refused.
 
-A program's policy that breaks the crew is named in Settings, never loosened: Infinitary passes no setting that weakens a company's managed tier, and never runs a refused action another way.
+A program's policy that breaks the crew is named in Settings, never loosened: Miko Crew passes no setting that weakens a company's managed tier, and never runs a refused action another way.
 
 ## Claude Code's policy
 
@@ -46,7 +46,7 @@ Before each client starts, the session reads the managed tier with the client li
 | --- | --- |
 | `permissions.disableBypassPermissionsMode: "disable"` | Permission bypass |
 | `permissions.disableAutoMode: "disable"`, or `disableAutoMode: "disable"` at the top level | Auto mode |
-| `allowManagedPermissionRulesOnly: true` | Every permission rule not in the managed tier, the app's own `mcp__infinitary` allow rule among them |
+| `allowManagedPermissionRulesOnly: true` | Every permission rule not in the managed tier, the app's own `mcp__mikocrew` allow rule among them |
 
 The session then asks for the mode its role takes under the policy (`claudeRequestedMode`): bypass when allowed, otherwise auto mode for a crewmate, and ask-first mode for the first mate and the question unless the policy accepts only its own rules.
 A crewmate asks for the same mode whatever Crew actions is, since the action gate decides each of its calls in every client mode (`docs/action-gate.md`, "Claude"):
@@ -73,17 +73,17 @@ Neither answer interrupts the turn, so the model reads why and goes on.
 
 The client runs its managed tier's command hooks in every session, the app's crewmates included, whatever the session's own settings say: the session's own `disableAllHooks` stops other hooks but not those, the tier's `allowManagedHooksOnly` runs only those, and the tier's own `disableAllHooks` runs none (read from the 0.3.234 SDK's client).
 Hooks given to the client with `--managed-settings` never run: that flag's tier keeps only keys that restrict, and `hooks` is not one, measured on the real client in a crewmate's session and with the plain command line.
-The client's `allowManagedHooksOnly` and `disableAllHooks` leave the app's own gate callbacks running, so neither turns off Infinitary's action gate or the hooks it runs.
+The client's `allowManagedHooksOnly` and `disableAllHooks` leave the app's own gate callbacks running, so neither turns off Miko Crew's action gate or the hooks it runs.
 
-So an organization's hooks reach a Claude crewmate through Infinitary's `hooks` key, run by the action gate as on every model, apart from the ones the client's managed tier also holds.
+So an organization's hooks reach a Claude crewmate through Miko Crew's `hooks` key, run by the action gate as on every model, apart from the ones the client's managed tier also holds.
 `readClaudeWorkSettings` also keeps the managed tier's command hooks (`clientHooks`, `claudeModePolicy`), and a Claude crewmate leaves out each organization's hook with the same event, matcher and command, which the client runs already, unless that tier sets `disableAllHooks` (`clientRunsOnce`); a tier hook marked `async`, `asyncRewake` or `once`, or limited by `if`, stops no call or only some, so it leaves nothing out.
 A hook left to the client follows Claude Code's own answers, not the gate's: a time limit or a program that cannot start (exit 126 or 127) lets the call run, its ask is not held for the captain's yes under Full access, it runs beside the person's hooks rather than before them, and its stop writes no action-gate line (`docs/hooks.md`, "An organization's hooks").
-A company that keeps its hooks in Claude Code's managed settings alone has them run on Claude crewmates by the client and on no other model; written again in Infinitary's policy, they run on every model, once on Claude.
+A company that keeps its hooks in Claude Code's managed settings alone has them run on Claude crewmates by the client and on no other model; written again in Miko Crew's policy, they run on every model, once on Claude.
 
 ## In Settings
 
 Settings, General shows a Claude Code policy section when a policy on the first mate's computer turns permission bypass off (`ClaudePolicySection.tsx`): one read-only row says whether Claude crewmates there work in auto mode or in ask-first mode, and a second appears when the first mate's own tools are refused.
-The window reads it over `inf:claude-policy:get` each time Settings opens; nothing in the app changes it.
+The window reads it over `miko:claude-policy:get` each time Settings opens; nothing in the app changes it.
 A computer that runs work reads its own Claude Code policy for the crew it runs, and a crewmate stopped there puts up that computer's own note (`docs/claude-client.md`, "A policy that turns bypass off").
 
 ## In a journey

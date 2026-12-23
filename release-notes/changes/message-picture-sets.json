@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "firstmate",
       "title": "Send a whole set of pictures in one message",
-      "body": "A message, a reply under a card, a card's choice and a line in a task's Crewmate tab now take pictures up to 25 MB together, 5 MB each, instead of four. The first mate sees the first four and knows how many more came, and a crewmate gets every picture. From another computer, the larger set waits until Infinitary is updated where your first mate lives.",
+      "body": "A message, a reply under a card, a card's choice and a line in a task's Crewmate tab now take pictures up to 25 MB together, 5 MB each, instead of four. The first mate sees the first four and knows how many more came, and a crewmate gets every picture. From another computer, the larger set waits until Miko Crew is updated where your first mate lives.",
       "picture": {
         "dark": "message-picture-sets-dark.webp",
         "light": "message-picture-sets-light.webp",

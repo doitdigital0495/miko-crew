@@ -12,7 +12,7 @@ import { startAppImageAfterExit } from "./appImageRestart";
 
 describe("the replaced file starts only after the installing process has ended", () => {
   it("starts at once when the waited process is already gone", async () => {
-    const dir = scratchDir("inf-appimage-restart-");
+    const dir = scratchDir("miko-appimage-restart-");
     const marker = join(dir, "started");
     const sleeper = spawn("/bin/sleep", ["30"]);
     const pid = requirePid(sleeper);
@@ -29,7 +29,7 @@ describe("the replaced file starts only after the installing process has ended",
   });
 
   it("does not start while the waited process is still running", async () => {
-    const dir = scratchDir("inf-appimage-restart-");
+    const dir = scratchDir("miko-appimage-restart-");
     const marker = join(dir, "started");
     const sleeper = spawn("/bin/sleep", ["30"]);
     const pid = requirePid(sleeper);
@@ -54,7 +54,7 @@ describe("the replaced file starts only after the installing process has ended",
 // the old mount lives as long as the new copy.
 describe("the replaced file starts without the closing copy's descriptors", () => {
   it("closes a descriptor the waiter inherited before it starts the file", async () => {
-    const dir = scratchDir("inf-appimage-restart-");
+    const dir = scratchDir("miko-appimage-restart-");
     const marker = join(dir, "started");
     const held = openSync(join(dir, "held"), "w");
     const sleeper = spawn("/bin/sleep", ["30"]);

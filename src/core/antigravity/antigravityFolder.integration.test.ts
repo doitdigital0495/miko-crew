@@ -50,7 +50,7 @@ const ACP_STAND_IN = join(import.meta.dirname, "../../../tests/helpers/agyStandI
 const CMD_STAND_IN = join(import.meta.dirname, "../../../tests/helpers/agyCommandStandIn.ts");
 
 function acpStandIn(scenario: AgyScenario) {
-  const dir = scratchDir("infinitary-agy-folder-acp-");
+  const dir = scratchDir("miko-crew-agy-folder-acp-");
   const scenarioPath = join(dir, "scenario.json");
   const logPath = join(dir, "log.jsonl");
   writeFileSync(scenarioPath, JSON.stringify(scenario));
@@ -68,7 +68,7 @@ function acpStandIn(scenario: AgyScenario) {
 }
 
 function seedAccountFolder() {
-  const accountDir = scratchDir("infinitary-agy-acct-folder-");
+  const accountDir = scratchDir("miko-crew-agy-acct-folder-");
   const geminiDir = writeAntigravityFolder(accountDir);
   const appData = antigravityAppDataDir(geminiDir);
   mkdirSync(appData, { recursive: true, mode: 0o700 });
@@ -86,8 +86,8 @@ describe("Antigravity per-account folder isolation", () => {
       currentModel: "gemini-4-neon",
       turns: [],
     });
-    const cwd = scratchDir("infinitary-agy-cwd-");
-    const recordDir = scratchDir("infinitary-agy-rec-");
+    const cwd = scratchDir("miko-crew-agy-cwd-");
+    const recordDir = scratchDir("miko-crew-agy-rec-");
     const crewHome = join(recordDir, "antigravity");
     const cutOffs: [string, CutOff][] = [];
 
@@ -140,7 +140,7 @@ describe("Antigravity per-account folder isolation", () => {
     writeFileSync(tokenFile, '{"token":"keep-me"}', { mode: 0o600 });
 
     // POSIX: pre-existing conversations stay in seatHome, not moved to account folder.
-    const seatRoot = scratchDir("infinitary-agy-prefolder-seat-");
+    const seatRoot = scratchDir("miko-crew-agy-prefolder-seat-");
     const paths = appPathsFor(seatRoot);
     const seatHome = paths.firstmateAntigravityDir;
     const seatAppData = join(seatHome, "antigravity-cli");
@@ -195,7 +195,7 @@ describe("Antigravity per-account folder isolation", () => {
     expect(readFileSync(tokenFile, "utf8")).toBe('{"token":"keep-me"}');
 
     // Leftover directory symlink is replaced with a real directory + token-file link.
-    const legacyLinkHost = scratchDir("infinitary-agy-dir-symlink-host-");
+    const legacyLinkHost = scratchDir("miko-crew-agy-dir-symlink-host-");
     symlinkSync(appData, join(legacyLinkHost, "antigravity-cli"), "dir");
     applyAntigravityLink({ from: antigravityTokenFile(legacyLinkHost), to: tokenFile }, "darwin");
     expect(lstatSync(join(legacyLinkHost, "antigravity-cli")).isSymbolicLink()).toBe(false);
@@ -203,7 +203,7 @@ describe("Antigravity per-account folder isolation", () => {
     expect(readFileSync(tokenFile, "utf8")).toBe('{"token":"keep-me"}');
 
     // Windows hard-link path shares the same bigint inode without admin symlinks.
-    const winHost = scratchDir("infinitary-agy-win-host-");
+    const winHost = scratchDir("miko-crew-agy-win-host-");
     const winAppData = join(winHost, "antigravity-cli");
     mkdirSync(join(winAppData, "conversations"), { recursive: true });
     writeFileSync(join(winAppData, "conversations", "w.pb"), "win-conv");
@@ -225,7 +225,7 @@ describe("Antigravity per-account folder isolation", () => {
 
     // Account removal wipes the shared token inode across any remaining Windows hard links
     // even when ACP logout cannot run, and also when ACP logout succeeds and unlinks the account's path.
-    const winRemovedHost = scratchDir("infinitary-agy-win-removed-");
+    const winRemovedHost = scratchDir("miko-crew-agy-win-removed-");
     applyAntigravityLink({ from: antigravityTokenFile(winRemovedHost), to: tokenFile }, "win32");
     expect(readFileSync(antigravityTokenFile(winRemovedHost), "utf8")).toBe('{"token":"keep-me"}');
     const backendNoProg = new AntigravityAuthBackend({ program: () => undefined });
@@ -242,7 +242,7 @@ describe("Antigravity per-account folder isolation", () => {
     // When ACP logout runs and unlinks the account's token file, the held wipe link still empties the Windows hard link.
     const acct2 = seedAccountFolder();
     writeFileSync(acct2.tokenFile, '{"token":"logout-unlinked"}', { mode: 0o600 });
-    const winLogoutHost = scratchDir("infinitary-agy-win-logout-");
+    const winLogoutHost = scratchDir("miko-crew-agy-win-logout-");
     applyAntigravityLink(
       { from: antigravityTokenFile(winLogoutHost), to: acct2.tokenFile },
       "win32",
@@ -282,7 +282,7 @@ describe("Antigravity per-account folder isolation", () => {
 
   it("runs the default allowance read with HOME and file-token storage for a folder account", async () => {
     const { accountDir, geminiDir } = seedAccountFolder();
-    const dir = scratchDir("infinitary-agy-usage-default-");
+    const dir = scratchDir("miko-crew-agy-usage-default-");
     const scenarioPath = join(dir, "scenario.json");
     const logPath = join(dir, "log.jsonl");
     const report = readFileSync("tests/fixtures/antigravity/usage-report.json", "utf8");
@@ -320,11 +320,11 @@ describe("Antigravity per-account folder isolation", () => {
       // INF-8119: a Terminal sign-in lives in the login keychain, which macOS
       // finds under the home folder, so the read in a home of the app's own
       // stays signed in only through this link.
-      const person = scratchDir("infinitary-agy-person-");
+      const person = scratchDir("miko-crew-agy-person-");
       const keychains = join(person, "Library", "Keychains");
       mkdirSync(keychains, { recursive: true });
       writeFileSync(join(keychains, "login.keychain-db"), "the person's keychain");
-      const readHome = join(scratchDir("infinitary-agy-account-"), ANTIGRAVITY_READ_HOME);
+      const readHome = join(scratchDir("miko-crew-agy-account-"), ANTIGRAVITY_READ_HOME);
 
       prepareAntigravityReadHome(readHome, person, "darwin");
       expect(
@@ -345,7 +345,7 @@ describe("Antigravity per-account folder isolation", () => {
 
   it("checks offers on a folder account with file-token storage and keeps the folder intact", async () => {
     const { accountDir, geminiDir, tokenFile } = seedAccountFolder();
-    const dir = scratchDir("infinitary-agy-offer-cmd-");
+    const dir = scratchDir("miko-crew-agy-offer-cmd-");
     const scenarioPath = join(dir, "scenario.json");
     const logPath = join(dir, "log.jsonl");
     writeFileSync(

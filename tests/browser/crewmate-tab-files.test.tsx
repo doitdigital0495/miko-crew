@@ -17,7 +17,7 @@ import { openSize, openWindow } from "./window";
  * The Crewmate tab's box takes pasted, dropped and chosen pictures and files the way a card's
  * reply does, and sends a line of pictures or files with no words; chosen pictures and Point at
  * marks share one message's pictures, as many as the home takes, and a refused line keeps
- * everything in it. What the window sends is read where the core would get it, `inf:task:steer`.
+ * everything in it. What the window sends is read where the core would get it, `miko:task:steer`.
  */
 
 /** A real PNG: a small window drawn on a canvas, as a screenshot the captain would hand over. */
@@ -53,10 +53,10 @@ test("pictures and files given to the Crewmate tab's box every way leave as a li
     { kind: "image", name: "settings-dark.png", mimeType: "image/png", data: png },
     { kind: "text", name: "notes.md", data: new TextEncoder().encode(NOTES) },
   ];
-  bridge.answer("inf:files:choose", () => chosen);
+  bridge.answer("miko:files:choose", () => chosen);
   let answer: { ok: true } | { ok: false; text: string } = { ok: true };
   let thrown: string | undefined;
-  bridge.answer("inf:task:steer", () => {
+  bridge.answer("miko:task:steer", () => {
     if (thrown) throw new Error(thrown);
     return answer;
   });
@@ -72,7 +72,7 @@ test("pictures and files given to the Crewmate tab's box every way leave as a li
   const fileChips = () =>
     box()?.querySelectorAll("[data-crew-files] > :not([data-card-reply-picture])").length ?? 0;
   const addFiles = page.getByRole("button", { name: m.cardCrewmateAddFiles() });
-  const steers = () => bridge.requests("inf:task:steer");
+  const steers = () => bridge.requests("miko:task:steer");
   const sendEmpty = async (count: number) => {
     await userEvent.click(field);
     await userEvent.keyboard("{Enter}");
@@ -153,7 +153,7 @@ test("pictures and files given to the Crewmate tab's box every way leave as a li
   expect(fileChips()).toBe(1);
   await expect.element(field).toHaveValue("Match this picture");
   // A reason the view or its home throws, such as an update it needs, is said as given.
-  thrown = "Update Infinitary on the other Mac before pictures or files go from the Crewmate tab.";
+  thrown = "Update Miko Crew on the other Mac before pictures or files go from the Crewmate tab.";
   await userEvent.click(field);
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => steers().length).toBe(5);

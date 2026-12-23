@@ -68,7 +68,7 @@ async function stallTitle(page: Page, taskId: string, taskTitle: string, idleSin
 }
 
 test("a crewmate stuck past every nudge and wake is the app's own card, which takes a reply the first mate answers", async () => {
-  const userDataDir = scratchDir("infinitary-idle-ladder-");
+  const userDataDir = scratchDir("miko-crew-idle-ladder-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
   const worktreeDir = join(userDataDir, "worktrees", "stuck-task");
@@ -169,7 +169,7 @@ test("a crewmate stuck past every nudge and wake is the app's own card, which ta
  * on you" (FI3-702), which task-wait-reason.spec.ts owns.
  */
 test("a crewmate's declared wait on the captain with no card up is put to him on the app's own card", async () => {
-  const userDataDir = scratchDir("infinitary-idle-ladder-wait-");
+  const userDataDir = scratchDir("miko-crew-idle-ladder-wait-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
   const worktreeDir = join(userDataDir, "worktrees", "waiting-task");
@@ -227,7 +227,7 @@ test("a crewmate's declared wait on the captain with no card up is put to him on
  * typed facts the ledger keeps, and that each served wake names the note.
  */
 test("a crewmate stopped behind its outcome note is nudged about that note, and Firstmate hears the note is up", async () => {
-  const userDataDir = scratchDir("infinitary-idle-ladder-note-");
+  const userDataDir = scratchDir("miko-crew-idle-ladder-note-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
   const cards = new CardStore(db);

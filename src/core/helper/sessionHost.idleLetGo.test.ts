@@ -19,11 +19,11 @@ describe("the idle detach order", () => {
     const spec: PlacedSpec = { ...at.spec, binding: { backend: "claude" }, model: claude.model };
     const tasks = new PlacedTasks(at.dataDir);
     const idleDetach = (round: number) =>
-      at.order("inf:session:detach", [{ orderId: `detach:${round}`, task: TASK, idle: true }]);
+      at.order("miko:session:detach", [{ orderId: `detach:${round}`, task: TASK, idle: true }]);
     try {
       claude.answer({ text: "The suite runs in the background." });
-      await at.order("inf:session:open", [{ orderId: "open:1", task: TASK, spec }]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:open", [{ orderId: "open:1", task: TASK, spec }]);
+      await at.order("miko:session:prompt", [
         { orderId: "prompt:1", task: TASK, text: "Run the suite in the background." },
       ]);
       await at.ended(1);
@@ -53,8 +53,8 @@ describe("the idle detach order", () => {
     const spec: PlacedSpec = { ...at.spec, binding: { backend: "claude" }, model: claude.model };
     try {
       claude.answer({ text: "The suite runs in the background." });
-      await at.order("inf:session:open", [{ orderId: "open:1", task: TASK, spec }]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:open", [{ orderId: "open:1", task: TASK, spec }]);
+      await at.order("miko:session:prompt", [
         { orderId: "prompt:1", task: TASK, text: "Run the suite in the background." },
       ]);
       await at.ended(1);
@@ -65,7 +65,7 @@ describe("the idle detach order", () => {
         .toBe(true);
 
       expect(
-        await at.order("inf:session:detach", [{ orderId: "detach:1", task: TASK, idle: true }]),
+        await at.order("miko:session:detach", [{ orderId: "detach:1", task: TASK, idle: true }]),
       ).toEqual({ ok: true, letGo: false });
       expect(claude.released()).toBe(false);
     } finally {

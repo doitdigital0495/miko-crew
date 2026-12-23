@@ -26,7 +26,7 @@ const OWN: PhoneBuildIdentity = {
 const PREVIOUS_COMMIT = "3bff13fba0b698741693f5a36b020c04aa8b4856";
 const shared = (over: Partial<PhoneBuildManifest> = {}): PhoneBuildManifest => ({
   ...OWN,
-  plan: "Infinitary_Infinitary_iphonesimulator27.0-arm64.xctestrun",
+  plan: "MikoCrew_MikoCrew_iphonesimulator27.0-arm64.xctestrun",
   sha256: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
   ...over,
 });
@@ -98,7 +98,7 @@ describe("a shared phone build", () => {
     const folder = scratchDir("phone-build-");
     const products = join(folder, "Products");
     mkdirSync(products);
-    const plan = "Infinitary_Infinitary_iphonesimulator26.4-arm64.xctestrun";
+    const plan = "MikoCrew_MikoCrew_iphonesimulator26.4-arm64.xctestrun";
     copyFileSync(
       join(import.meta.dirname, "fixtures", "phone-test-plan", "xcode-26.4.json"),
       join(products, plan),

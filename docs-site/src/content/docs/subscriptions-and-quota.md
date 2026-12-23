@@ -28,7 +28,7 @@ To change it later, open the account's menu and choose **Rename**.
 A Claude account is different.
 Each one signs in through Claude Code's own sign-in in your browser, into a Claude Code folder of its own in your home folder, beside Claude Code's own, so you can add more than one.
 Its row shows who is signed in and their plan, and it has no **Rename**.
-Its row also says which login it uses: one signed in for Infinitary only, or the Claude sign-in your terminal uses.
+Its row also says which login it uses: one signed in for Miko Crew only, or the Claude sign-in your terminal uses.
 A subscription's limits assume ordinary use by one person.
 Each must be your own Claude subscription, and the same Claude account cannot be added twice.
 A Claude account added before this keeps using your Terminal's Claude login until it signs in once more; a card asks for that sign-in, and your Terminal's login stays as it is.
@@ -65,26 +65,26 @@ Anthropic's terms don't allow sharing a sign-in, and its plan limits assume ordi
 ## Your Google AI plan through Antigravity
 
 Antigravity runs your crewmates only, never your first mate.
-Infinitary runs Antigravity CLI as Google ships it and hands each crewmate a whole task, the use Google's terms and [Google's reply on the Antigravity CLI issue tracker](https://github.com/google-antigravity/antigravity-cli/issues/2065) allow.
+Miko Crew runs Antigravity CLI as Google ships it and hands each crewmate a whole task, the use Google's terms and [Google's reply on the Antigravity CLI issue tracker](https://github.com/google-antigravity/antigravity-cli/issues/2065) allow.
 Its chip sits with the subscriptions marked **crew only**, and your first mate runs on another subscription.
-If your first mate was on an Antigravity model, Infinitary moves it to the automatic pick among your other subscriptions when it next starts, and a card names the new model; with no other subscription connected, the first screen asks you to connect one.
+If your first mate was on an Antigravity model, Miko Crew moves it to the automatic pick among your other subscriptions when it next starts, and a card names the new model; with no other subscription connected, the first screen asks you to connect one.
 
 If Google's Antigravity CLI (`agy`) is installed on your computer, **Add account** also offers **Antigravity**, so your crewmates can work on the Gemini models in your Google AI plan.
-Infinitary runs Antigravity CLI, which Google installs separately from its Antigravity app and IDE.
+Miko Crew runs Antigravity CLI, which Google installs separately from its Antigravity app and IDE.
 Without it, the **Antigravity** chip is greyed out with **install Antigravity CLI first**, and the **Install Antigravity CLI** link beside it opens [Google's install page](https://antigravity.google/docs/getting-started/?tab=cli).
 On a Mac with the Antigravity app or IDE but no Antigravity CLI, resting on the chip says so.
 
 A paired computer that runs work can also use its own Antigravity installation and Google sign-in.
 Choose **Antigravity** under that computer’s **Add account** controls after updating both computers.
-Before you sign in, Infinitary shows what Google's terms say: they let another app run Antigravity unchanged, only your crewmates run on it, and if Google decides a use breaks its terms, it can suspend your Antigravity access, which you can appeal.
+Before you sign in, Miko Crew shows what Google's terms say: they let another app run Antigravity unchanged, only your crewmates run on it, and if Google decides a use breaks its terms, it can suspend your Antigravity access, which you can appeal.
 When a crewmate's work comes back with a provider's refusal, such as that suspension, your first mate moves the task to another provider and holds that account, so no new crew work starts there and crew work already on it waits; a card quotes the provider's words, and **Resume crew work there** on it ends the hold. The account your first mate itself runs on is never held this way.
-Infinitary uses the Google account Antigravity CLI is signed in to on each computer and saves no sign-in of its own, so it never sees your password or tokens.
+Miko Crew uses the Google account Antigravity CLI is signed in to on each computer and saves no sign-in of its own, so it never sees your password or tokens.
 If Antigravity CLI is not signed in yet, **Sign in with Google** starts its own sign-in: open the Google link and paste the code back in Settings, at the home for a computer that runs work.
 Each computer connects one Antigravity account, which must be your own Google AI plan, and its row shows your plan tier and the name you give it, never your Google address.
-To use another Google account, sign Antigravity CLI in to that account on the computer; Infinitary follows it.
+To use another Google account, sign Antigravity CLI in to that account on the computer; Miko Crew follows it.
 Stop any Antigravity work on that computer first, since a running Antigravity CLI can write the earlier account back.
-If you had connected more than one Antigravity account on a computer, Infinitary keeps the active one, removes the others, deletes the Antigravity sign-ins it had saved, and a card says so.
-Infinitary asks Antigravity which Gemini models your plan offers right after you sign in, when it starts, every few hours and when you open **Intelligence** in Settings, without sending a message, so a model Google adds to your plan shows up on its own.
+If you had connected more than one Antigravity account on a computer, Miko Crew keeps the active one, removes the others, deletes the Antigravity sign-ins it had saved, and a card says so.
+Miko Crew asks Antigravity which Gemini models your plan offers right after you sign in, when it starts, every few hours and when you open **Intelligence** in Settings, without sending a message, so a model Google adds to your plan shows up on its own.
 Antigravity's Orchestrator models are left out because they work only inside Antigravity.
 Its allowance is read every five minutes while your crew works on it, and when you open **Intelligence** or press **Refresh**.
 
@@ -101,16 +101,16 @@ Rest the pointer on a meter to see when it resets.
 - The number turns amber below half, and red below a fifth.
 - Beside the meters, one word sums up the account: **on pace**, **empty in** a time, or **empty now**.
 - **as of 3h ago** means the last reading is old, so its numbers are dimmed.
-  A Claude reading stays old while Claude refuses the saved sign-in or asks Infinitary to wait, since Infinitary then stops reading it.
+  A Claude reading stays old while Claude refuses the saved sign-in or asks Miko Crew to wait, since Miko Crew then stops reading it.
   It is read again once the sign-in changes or work runs on that account, after Claude's wait, or when you press **Refresh**.
-  While Claude refuses the sign-in, Infinitary also asks Claude Code to renew it every 30 minutes, and reads it again once it does.
+  While Claude refuses the sign-in, Miko Crew also asks Claude Code to renew it every 30 minutes, and reads it again once it does.
 - A dash means that allowance was not read.
 - A Codex account that holds [saved resets](#saved-codex-resets) says how many under its meters.
 
 **Refresh**, at the top of the list, reads every allowance again.
-Infinitary does not read an allowance for OpenRouter, or for a custom API without an allowance reader, and the row says so.
+Miko Crew does not read an allowance for OpenRouter, or for a custom API without an allowance reader, and the row says so.
 Amazon Bedrock is billed by use on your AWS account.
-OpenRouter, Amazon Bedrock and each custom API without an allowance reader show what they spent this calendar month, as Infinitary estimates it from the work it recorded on any of your computers.
+OpenRouter, Amazon Bedrock and each custom API without an allowance reader show what they spent this calendar month, as Miko Crew estimates it from the work it recorded on any of your computers.
 The line counts replies that had no price or reported no tokens, and never reads them as free.
 When a custom API's model has no price, the line names it, and **Add prices** opens that model's **Name and price** in **Edit**.
 The estimate is a guide, not a bill: your provider's bill is final.
@@ -121,9 +121,9 @@ When your company's Claude Code settings give you access through its own hub, th
 Choose **Allowance reader** in the row's menu, or search for **Set an allowance reader**, and type a command that asks your hub how much is left.
 **Check now** runs it once and shows what it read.
 **Save** shows the whole command first, and only **Run it and save** sets it.
-Infinitary then runs it every five minutes and when you press **Refresh**, from your home folder on the computer that keeps the account, and stops it after a minute.
+Miko Crew then runs it every five minutes and when you press **Refresh**, from your home folder on the computer that keeps the account, and stops it after a minute.
 The row shows what it read, how old the reading is, and a **Reader** tag.
-When the hub refuses work, Infinitary runs the reader at once, and an allowance it reads at 0% pauses the account until that allowance resets.
+When the hub refuses work, Miko Crew runs the reader at once, and an allowance it reads at 0% pauses the account until that allowance resets.
 
 The command prints one reading as JSON:
 
@@ -137,8 +137,8 @@ When the command fails or prints anything else, the row keeps its last reading w
 
 ## Amazon Bedrock through your organization
 
-When you add Amazon Bedrock, Infinitary asks where its requests should go: **Straight to AWS** or **My organization's address**.
-Type your organization's address, and Infinitary shows its host and the network it is on: this computer, your organization's network or the public internet.
+When you add Amazon Bedrock, Miko Crew asks where its requests should go: **Straight to AWS** or **My organization's address**.
+Type your organization's address, and Miko Crew shows its host and the network it is on: this computer, your organization's network or the public internet.
 Press **Send requests there** to approve it.
 Requests then go only to that address, only while its name still points to that network, and only when its certificate is one your computer trusts.
 Amazon Bedrock requests, those sent straight to AWS included, no longer go through a proxy set in your computer's environment.
@@ -157,7 +157,7 @@ Its settings come first, each with a switch that shows whether it is on; picking
 - **Use on** sets which projects may use this account: **All projects**, the default, or **Selected projects**, ticked in a list that opens under the row.
   A limited account shows how many, such as **2 projects**.
   Search by a project's name or key, or use **Select all shown**.
-- **Disconnect** removes the account from Infinitary.
+- **Disconnect** removes the account from Miko Crew.
 
 A project's work uses only accounts set to **All projects** or that list it, on this computer and on your other computers.
 Work tied to no project, such as your first mate's own conversation, uses only accounts set to **All projects**, and your first mate stays on the account you pick for it.
@@ -169,7 +169,7 @@ A **firstmate** tag marks that account.
 ## New models
 
 When a provider starts offering one of your accounts a new model, it appears under **Not in use** in **Models**, and a line in your feed says so.
-Infinitary checks each account's models when it starts, about every four hours, soon after your plan changes, and when you open **Intelligence**.
+Miko Crew checks each account's models when it starts, about every four hours, soon after your plan changes, and when you open **Intelligence**.
 A check sends no prompt, so it uses none of your allowance.
 Amazon Bedrock and custom API connections are not checked this way.
 To check one account right away, open its **⋯** menu and choose **Check for new models**.
@@ -190,7 +190,7 @@ If a recheck finds nothing changed, the card also offers to try your provider ag
 Some providers can keep answering on credits you set up with them.
 For a Claude or Codex account, the menu holds **Keep going on credits**.
 Your crew then spends credits only after every included allowance.
-Infinitary never buys credits or sets their limit; the provider's own site does.
+Miko Crew never buys credits or sets their limit; the provider's own site does.
 
 ### Saved Codex resets
 
@@ -200,14 +200,14 @@ The account's row says how many it holds and where to use one, such as "1 saved 
 
 While one can be used now, the account's menu holds **Use a saved reset**.
 The card that says an allowance is used up says so too, with the same button and a link to the usage page on chatgpt.com.
-Infinitary then has Codex on your computer use the reset that expires first.
+Miko Crew then has Codex on your computer use the reset that expires first.
 This needs Codex 0.143 or later, and the first time Codex asks you to sign in to that ChatGPT account.
 A used reset cannot be given back.
 Activity says what happened, and how many are left.
 
-Infinitary can also use them without a click.
+Miko Crew can also use them without a click.
 Turn on **Use saved resets on their own** in the account's menu, or on that card; it is off until you do.
-Infinitary then uses one only when work waits and no account has room, and only when waiting for the allowance to refill would take long.
+Miko Crew then uses one only when work waits and no account has room, and only when waiting for the allowance to refill would take long.
 Accounts with allowance left always come first.
 Activity says each time it uses one.
 
@@ -224,7 +224,7 @@ Your first mate also asks on a card, which names the computer when the account i
 If your organization runs its own AI server, choose **Custom API** under **Add account**.
 Give it a name, the server's address, a key if it needs one, and the models to use.
 **Fetch from server** lists the server's models: type in **Filter models** to narrow the list, press a model to add it or press it again to take it away, or press **Add N shown** to add every chat model the list shows.
-Each model added from the list takes the context and output sizes the server states. When its model list states none, as a LiteLLM server's does, Infinitary also reads LiteLLM's model info once for the sizes; a size you type always stands.
+Each model added from the list takes the context and output sizes the server states. When its model list states none, as a LiteLLM server's does, Miko Crew also reads LiteLLM's model info once for the sizes; a size you type always stands.
 When the server states no sizes at all, a model whose reasoning profile lists them in the catalog offers **Use these sizes**, which fills in both for you to change; your server's own limits may be lower than the catalog's.
 **Save** checks each model before your crew can use it.
 You then choose on the **Models** board whether your crew uses these models.
@@ -233,7 +233,7 @@ You then choose on the **Models** board whether your crew uses these models.
 
 If your organization's server uses a certificate from its own certificate authority, **Save** says the server's certificate could not be verified and shows **Organization certificates**.
 Choose your organization's CA certificate file there: a `.pem`, `.crt` or `.cer` file, the binary form Windows exports included.
-Infinitary lists each CA certificate in the file, and names each certificate it leaves out: a server's own certificate, an expired one or a second copy.
+Miko Crew lists each CA certificate in the file, and names each certificate it leaves out: a server's own certificate, an expired one or a second copy.
 Tick **I approve these certificates only for this private connection** and press **Save**: only the listed CA certificates are saved, and only this connection trusts them.
 If the file is refused, the line under the field says why, such as a private key in the file or a PKCS #7 bundle.
 
@@ -244,7 +244,7 @@ Save keeps a setting after it observes a change in the model's reasoning and che
 When Save finds a setting, the model's line says **Follows your reasoning level**, or **Reasoning on at every level** when the server only has a switch.
 When your server's model list names a model's reasoning levels, its line says **Server lists** and those levels, and Save tries exactly those, **Extra high** and **Max** included, at two short requests each. The model then offers only the listed levels the server accepted; a level the server refused is named on the line after **Not offered: the server refused**.
 If no reply shows the setting change the model's reasoning, as on a server that hides it, the model still offers the listed levels the server accepted, and its line says **Level sent · reasoning not shown**.
-Choose **Model's own · nothing sent** to skip discovery. If you choose it or Save finds nothing, Infinitary sends no reasoning setting.
+Choose **Model's own · nothing sent** to skip discovery. If you choose it or Save finds nothing, Miko Crew sends no reasoning setting.
 The **Models** board then shows its reasoning as **Model's own**: the model reasons, or not, as its server decides.
 If **Save** sees the model reason anyway, its line shows **Reasons on its own**.
 If your server refuses the settings a model's **Reasoning profile** sends but answers without them, **Save** says so under that model's reasoning and keeps the profile you chose.
@@ -258,9 +258,9 @@ On Chat Completions or Responses, **Short** and **Long** need a profile that cac
 When a custom API connects with **Connect with → Token command**, it can also have an **Allowance reader**: a command that asks the server how much allowance is left and prints it as the same JSON as [a Claude Code access reader](#claude-code-access-through-a-hub).
 The field sits under the token command, and **See the JSON format** opens that JSON.
 **Save** shows the whole reader beside the token command and approves both; changing only the reader checks no model again.
-Infinitary then runs it every five minutes, and the connection shows what it read, how old the reading is, and a **Reader** tag.
+Miko Crew then runs it every five minutes, and the connection shows what it read, how old the reading is, and a **Reader** tag.
 Your crew then weighs that connection's models by the allowance left, as it does a subscription's.
-When the server refuses work as too many requests, Infinitary runs the reader at once, and an allowance it reads at 0% pauses the connection until that allowance resets.
+When the server refuses work as too many requests, Miko Crew runs the reader at once, and an allowance it reads at 0% pauses the connection until that allowance resets.
 Without a reader, the connection's allowance stays unknown.
 
 ### A spending budget
@@ -268,7 +268,7 @@ Without a reader, the connection's allowance stays unknown.
 OpenRouter, Amazon Bedrock and a custom API without an allowance reader can have a spending budget instead: an amount in US dollars per day, week or month.
 Set it from the account's menu with **Spending budget**, from a custom API's **Budget** button or **Edit**, or with **Set a spending budget** in command search.
 A day starts at midnight, a week on Monday and a month on the 1st, in this computer's time.
-Infinitary counts what the account spent in that period from each model's price, on any of your computers, and your crew weighs the account as it weighs a subscription's allowance.
+Miko Crew counts what the account spent in that period from each model's price, on any of your computers, and your crew weighs the account as it weighs a subscription's allowance.
 While spending is behind an even pace to the end of the period, the crew uses the account more; once it is ahead, the crew uses other accounts first.
 When the budget is spent, the account pauses until the next day, week or month starts.
 With two or more OpenRouter or Amazon Bedrock accounts, give each one a budget: until every one has one, they are all weighed as they are without a budget.
@@ -279,14 +279,14 @@ An allowance reader, when set, wins over a budget.
 
 ### Connections from a file
 
-If you already keep your connections in a file in Pi's `models.json` format, Infinitary can read them from it.
+If you already keep your connections in a file in Pi's `models.json` format, Miko Crew can read them from it.
 On the **Connection file** row under **AI subscriptions**, press **Choose file** and pick the file.
-Infinitary only reads the file: it never changes it, and it never uses a key written in it.
+Miko Crew only reads the file: it never changes it, and it never uses a key written in it.
 
 Each connection the file defines appears marked **From your file** and **Not approved yet**.
 Press **Approve**, type this computer's own key and any model size the file leaves out, then **Save**, which checks each model.
 
-Infinitary follows the file after that.
+Miko Crew follows the file after that.
 A new name or price applies at once, and a changed limit checks that model again.
 A changed address, protocol or header pauses the connection until you press **Approve again**.
 A connection that leaves the file is paused, never deleted.
@@ -345,10 +345,10 @@ Tab reaches each switch, and Space turns it on or off.
 
 Under the list, **Add search service** offers **Brave Search** and **Exa with your key**, for a search service you pay for with your own API key.
 Choose one, paste its API key and choose **Add**; the field never shows the key, and Escape cancels.
-Infinitary keeps the key in [Secrets](/secrets/) and sends it only to that service, with each search.
+Miko Crew keeps the key in [Secrets](/secrets/) and sends it only to that service, with each search.
 The service then shows in the list after your plans and before Exa Free, with its own switch.
 If the service refuses your key, its row says so: remove the service, then add it again with a working key.
-To remove a service, choose **Remove** on its row, then **Remove service**; Infinitary forgets its key.
+To remove a service, choose **Remove** on its row, then **Remove service**; Miko Crew forgets its key.
 
 ## Image generation
 

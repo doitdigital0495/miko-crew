@@ -6,7 +6,7 @@ import { launchApp } from "./launch";
 import { FAIL_PROVIDER_PROMPT_MARKER } from "./mockProvider";
 
 test("the stopped first mate's Retry line keeps the message below the card pager (SCR-379)", async () => {
-  const userDataDir = scratchDir("infinitary-retry-lane-");
+  const userDataDir = scratchDir("miko-crew-retry-lane-");
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert({

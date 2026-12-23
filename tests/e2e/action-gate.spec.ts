@@ -121,7 +121,7 @@ test("under Ask first a stopped command runs once on the captain's yes, on a car
     expect(record).toMatchObject({ run: false, step: "ask" });
     expect(stopped).toContain(stoppedWords(record));
     const body = await cardBody(page, GATE_CARD_TITLE);
-    expect(body).toContain('data-inf-call="gate"');
+    expect(body).toContain('data-miko-call="gate"');
     expect(body).toContain(proof);
     expect(body).toContain("I would like to delete the build folder.");
     await card.screenshot({ path: test.info().outputPath("gate-card.png") });
@@ -212,14 +212,14 @@ test("under Automatic review the picked decision model reviews each command, and
     expect(asked().some((input) => input.includes(LONG_END))).toBe(false);
     expect(ownModelReviews).toEqual([]);
     const body = await cardBody(page, LONG_CARD_TITLE);
-    expect(body).toContain('data-inf-call="gate"');
+    expect(body).toContain('data-miko-call="gate"');
     // Its end, past what the reviewer reads, is on the card.
     expect(body.lastIndexOf(LONG_END)).toBeGreaterThan(GATE_INPUT_MAX);
     const longCard = shownCard(page, LONG_CARD_TITLE);
     await longCard.screenshot({ path: test.info().outputPath("long-card.png") });
     // The command's end, scrolled to on the card the captain reads.
     await shownCardFrame(page)
-      .locator("[data-inf-call-body]")
+      .locator("[data-miko-call-body]")
       .evaluate((pre) => {
         pre.scrollTop = pre.scrollHeight;
       });

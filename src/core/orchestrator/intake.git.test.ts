@@ -118,7 +118,7 @@ describe("the task graph (task-system P2)", () => {
       emit();
       await tick();
       expect(body()).toContain('<a href="https://github.com/o/r/pull/55">#55</a>');
-      expect(body()).toContain('passed<span class="inf-foot-age"> · 6m ago</span>');
+      expect(body()).toContain('passed<span class="miko-foot-age"> · 6m ago</span>');
       expect(body()).toMatch(/title="Passed in 14m · started [^"]+ · read [^"]+"/);
       expect(body()).not.toContain("not read yet");
       expect(cards().filter((card) => card.title === "The smoke test is fixed")).toHaveLength(1);
@@ -130,7 +130,7 @@ describe("the task graph (task-system P2)", () => {
       });
       emit();
       await tick();
-      expect(body()).toContain('passed<span class="inf-foot-age"> · 6m ago</span>');
+      expect(body()).toContain('passed<span class="miko-foot-age"> · 6m ago</span>');
       expect(body()).toMatch(/title="Passed in 14m · started [^"]+ · read [^"]+"/);
       expect(body()).not.toContain('data-fact="check-rounds"');
       expect(body()).not.toContain('data-fact="look-rounds"');
@@ -142,7 +142,7 @@ describe("the task graph (task-system P2)", () => {
 
   it("crew_status names where each change goes in the person's word for the host, and nothing for work kept here (git integration PR 1.3)", async () => {
     const hosted = (name: string, origin?: string) => {
-      const dir = scratchDir(`infinitary-goes-in-${name}-`);
+      const dir = scratchDir(`miko-crew-goes-in-${name}-`);
       execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
       if (origin) execFileSync("git", ["-C", dir, "remote", "add", "origin", origin]);
       return dir;
@@ -752,7 +752,7 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
         text: "The host record refused further work; the committed meter change can continue in a fresh task.",
       });
       const original = h.tasks.get(h.first.id)!;
-      const artifact = join(scratchDir("infinitary-takeover-reading-"), "host-reading.txt");
+      const artifact = join(scratchDir("miko-crew-takeover-reading-"), "host-reading.txt");
       writeFileSync(
         artifact,
         "The host record refused further work; the committed meter change is retained.\n",
@@ -1079,12 +1079,12 @@ describe("a task's branch name", { timeout: 60_000 }, () => {
       const ask = (title: string) => ({
         title,
         goal: "Name each task's branch from the naming runbook's words.",
-        user_words: "name work branches inf/<semantic-desc-slug>",
+        user_words: "name work branches miko/<semantic-desc-slug>",
         constraints: [],
         repo_id: repo.id,
       });
 
-      for (const bad of ["inf/branch names", " work/APP-42", "work/APP-42 "]) {
+      for (const bad of ["miko/branch names", " work/APP-42", "work/APP-42 "]) {
         const refusal = branchNameRefusal(bad);
         if (!refusal) throw new Error("git takes a branch name with a space");
         const filed = await run("create_task", { ...ask("Plan the branch names"), branch: bad });
@@ -1104,15 +1104,15 @@ describe("a task's branch name", { timeout: 60_000 }, () => {
 
       await run("spawn_crewmate", {
         ...ask("Name branches from the naming runbook"),
-        branch: "inf/branch-names-runbook",
+        branch: "miko/branch-names-runbook",
       });
       const named = await started("Name branches from the naming runbook");
-      expect(named.branch).toBe("inf/branch-names-runbook");
+      expect(named.branch).toBe("miko/branch-names-runbook");
       expect(gitIn(named.worktreeDir, "symbolic-ref", "--short", "HEAD")).toBe(named.branch);
 
       await run("spawn_crewmate", ask("Count every press of the meter"));
       const unnamed = await started("Count every press of the meter");
-      expect(unnamed.branch).toBe(`inf/count-every-press-of-the-meter-${unnamed.id.slice(0, 4)}`);
+      expect(unnamed.branch).toBe(`miko/count-every-press-of-the-meter-${unnamed.id.slice(0, 4)}`);
       expect(gitIn(unnamed.worktreeDir, "symbolic-ref", "--short", "HEAD")).toBe(unnamed.branch);
     } finally {
       firstmate.dispose();

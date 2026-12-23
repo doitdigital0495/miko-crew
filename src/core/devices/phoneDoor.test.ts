@@ -226,7 +226,7 @@ describe("the phone's link command", () => {
     expect(await post(door.address, { [PHONE_DOOR_KEY_HEADER]: key })).toBe(200);
   });
 
-  it("says Infinitary is not open when no app holds the account's data folder", async () => {
+  it("says Miko Crew is not open when no app holds the account's data folder", async () => {
     const home = scratchDir("infinitary-phone-door-home-");
     const data = join(home, "data");
     mkdirSync(data, { recursive: true });
@@ -239,7 +239,7 @@ describe("the phone's link command", () => {
     ).toEqual(["1", "none", "not-open"]);
   });
 
-  it("says Infinitary is not open when its door stays from an app that stopped", async () => {
+  it("says Miko Crew is not open when its door stays from an app that stopped", async () => {
     const home = scratchDir("infinitary-phone-door-home-");
     const data = join(home, "data");
     const { door } = await openHome(data);
@@ -257,7 +257,7 @@ describe("the phone's link command", () => {
     ).toEqual(["1", "none", "not-open"]);
   });
 
-  it("says an open Infinitary with no door is too old", async () => {
+  it("says an open Miko Crew with no door is too old", async () => {
     const home = scratchDir("infinitary-phone-door-home-");
     const data = join(home, "Library", "Application Support", "infinitary");
     mkdirSync(data, { recursive: true });
@@ -293,7 +293,7 @@ describe("the phone's link command", () => {
 /**
  * INF-1827's accepted plan, "Join by its address" at a computer's first
  * launch: the one fixed command that computer runs over SSH, as each login
- * shell runs the line its ssh sends, asking the open Infinitary's door for a
+ * shell runs the line its ssh sends, asking the open Miko Crew's door for a
  * computer link, the request `infinitary link` makes.
  */
 describe("the computer link command", () => {
@@ -318,7 +318,7 @@ describe("the computer link command", () => {
     expect("link" in again && parsePairingLink(again.link).code).not.toBe(link.code);
   });
 
-  it("says Infinitary is not open, too old, or controlling another computer when no door answers", async () => {
+  it("says Miko Crew is not open, too old, or controlling another computer when no door answers", async () => {
     const home = scratchDir("infinitary-computer-door-home-");
     expect(readComputerLinkAnswer(await run("/bin/sh", LINE, { HOME: home }))).toEqual({
       none: "not-open",
@@ -339,7 +339,7 @@ describe("the computer link command", () => {
   });
 
   it("says a door with no computer link is too old, and one that made none refused", async () => {
-    // An Infinitary from before `infinitary link` answers its phone door only, and 404 elsewhere.
+    // A Miko Crew from before `infinitary link` answers its phone door only, and 404 elsewhere.
     const home = scratchDir("infinitary-computer-door-home-");
     const data = join(home, "data");
     const older = createServer((_request, response) => response.writeHead(404).end());
@@ -390,7 +390,7 @@ describe("the computer link command", () => {
  */
 describe("the door's answer to infinitary link", () => {
   it("answers a computer's link and a phone's, as pairing made them, with when each expires", async () => {
-    const data = scratchDir("infinitary-link-door-data-");
+    const data = scratchDir("miko-crew-link-door-data-");
     const pairing = new DevicePairing({ dir: join(data, "devices"), interfaces: () => ({}) });
     const asked: boolean[] = [];
     const door = await PhoneDoor.open({
@@ -423,7 +423,7 @@ describe("the door's answer to infinitary link", () => {
 
   // INF-1390: the computer or phone the link is for may use it at once, as the phone's own does.
   it("answers a link only once the connection listens for it", async () => {
-    const data = scratchDir("infinitary-link-door-data-");
+    const data = scratchDir("miko-crew-link-door-data-");
     const order: string[] = [];
     const connection = heldConnection(order);
     const { door } = await openHome(data, connection.listening);
@@ -444,7 +444,7 @@ describe("the door's answer to infinitary link", () => {
   });
 
   it("refuses the command's request without the key, from a web page, or for another kind", async () => {
-    const data = scratchDir("infinitary-link-door-data-");
+    const data = scratchDir("miko-crew-link-door-data-");
     const { door } = await openHome(data);
     const key = doorKey(data);
     const path = `${LINK_COMMAND_PATH}?for=computer`;
@@ -463,7 +463,7 @@ describe("the door's answer to infinitary link", () => {
   });
 
   it("says why pairing made no link, in pairing's own words", async () => {
-    const data = scratchDir("infinitary-link-door-data-");
+    const data = scratchDir("miko-crew-link-door-data-");
     doors.push(
       await PhoneDoor.open({
         dir: join(data, PHONE_DOOR_FOLDER),

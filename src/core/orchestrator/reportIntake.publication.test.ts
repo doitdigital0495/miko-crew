@@ -36,7 +36,7 @@ fakeCrewTimersEachTest();
 
 const FIRST = "4365027177a119085e76c23eafed3da2dc70430f";
 const SECOND = "14bad1988fae5a2f2a78b7cb3d0fdd12cde9b7e8";
-const NARROW = "inf/meter-count-narrow";
+const NARROW = "miko/meter-count-narrow";
 
 async function approvedOnNarrowBranch() {
   const crewmate = fakeCrewmate();
@@ -44,7 +44,7 @@ async function approvedOnNarrowBranch() {
   seedProject(h.db, {
     id: "meter",
     name: "meter",
-    path: scratchDir("infinitary-meter-"),
+    path: scratchDir("miko-crew-meter-"),
     origin: "https://github.com/octo/meter.git",
     delivery: "queue-pr",
   });

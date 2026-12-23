@@ -5,11 +5,11 @@ import { Button } from "../design";
 import { SettingRow } from "./settingRows";
 
 /**
- * Reset Infinitary, in Settings → General (docs/reset.md): the row asks on
+ * Reset Miko Crew, in Settings → General (docs/reset.md): the row asks on
  * itself, as Secrets' Forget does, with Keep everything focused so Enter
  * never resets. Then the system's own confirmation (Touch ID, a password,
  * Windows Hello) follows; once given, the app quits, and its next start
- * wipes this computer's Infinitary and opens on the welcome screen.
+ * wipes this computer's Miko Crew and opens on the welcome screen.
  *
  * On a computer that controls another's first mate, `home` names that
  * computer: the row resets it first, then this one (docs/reset.md, "From a
@@ -26,7 +26,7 @@ export function ResetRow({ home }: { home?: string } = {}) {
   const returnFocus = useRef(false);
   const confirmButton = useRef<HTMLButtonElement>(null);
   // A pending button is disabled, which drops focus; a reset that comes back
-  // unreached gives it back to Reset Infinitary, still on the question.
+  // unreached gives it back to Reset Miko Crew, still on the question.
   const refocus = useRef(false);
 
   useLayoutEffect(() => {
@@ -50,7 +50,7 @@ export function ResetRow({ home }: { home?: string } = {}) {
       .resetScope()
       .then(({ tasks }) => setOpenTasks(tasks))
       .catch(() => setOpenTasks(0));
-    // Kept working files live in Infinitary's own data, so a reset deletes them too.
+    // Kept working files live in Miko Crew's own data, so a reset deletes them too.
     void window.infinitary.retention
       .keptFiles()
       .then(({ bytes, tasks }) => setKeptBytes(tasks > 0 ? bytes : 0))
@@ -85,7 +85,7 @@ export function ResetRow({ home }: { home?: string } = {}) {
 
   return (
     <SettingRow
-      id="reset-infinitary"
+      id="reset-miko-crew"
       error={error}
       title={m.settingsGeneralReset()}
       description={

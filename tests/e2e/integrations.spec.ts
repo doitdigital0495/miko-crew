@@ -43,7 +43,7 @@ test.afterEach(async () => {
 });
 
 test("Open Integrations reaches the GitHub row, its actions and its menu by keys alone", async () => {
-  const userDataDir = scratchDir("infinitary-integrations-");
+  const userDataDir = scratchDir("miko-crew-integrations-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub();
   launched = await launchApp({ withMockProvider: true, userDataDir, env: github.env });
@@ -140,7 +140,7 @@ test("Open Integrations reaches the GitHub row, its actions and its menu by keys
  *   test's own.
  */
 test("Open Integrations leaves focus a person moved into the tab before a late frame", async () => {
-  const userDataDir = scratchDir("infinitary-integrations-");
+  const userDataDir = scratchDir("miko-crew-integrations-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub();
   launched = await launchApp({ withMockProvider: true, userDataDir, env: github.env });

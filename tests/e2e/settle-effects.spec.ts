@@ -190,7 +190,7 @@ const PASSING: { checks: string; runs?: Parameters<GitHubStub["setChecks"]>[0] }
 
 for (const passing of PASSING) {
   test(`a settle merge effect on a direct-pr task whose checks ${passing.checks} merges the PR on GitHub, never landing locally`, async () => {
-    const userDataDir = scratchDir("infinitary-settle-pr-");
+    const userDataDir = scratchDir("miko-crew-settle-pr-");
     const taskId = "prtask";
     const repo = seedRepo(userDataDir, taskId);
     const github = await startGitHubStub();
@@ -273,7 +273,7 @@ for (const passing of PASSING) {
  * again, as it does on its timed look, which a journey never waits out.
  */
 test("a merge click on a branch with GitHub's merge queue turns on auto-merge for the approved version, and the task closes once GitHub merges it", async () => {
-  const userDataDir = scratchDir("infinitary-settle-host-queue-");
+  const userDataDir = scratchDir("miko-crew-settle-host-queue-");
   const taskId = "queuedtask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -495,7 +495,7 @@ const REFUSAL_LEADS = new RegExp(
 
 for (const refusal of REFUSALS) {
   test(`a settle merge on a change with ${refusal.change} puts nothing in and leaves the task open`, async () => {
-    const userDataDir = scratchDir("infinitary-settle-refused-");
+    const userDataDir = scratchDir("miko-crew-settle-refused-");
     const taskId = "refusedtask";
     const repo = seedRepo(userDataDir, taskId);
     const github = await startGitHubStub();
@@ -560,7 +560,7 @@ for (const refusal of REFUSALS) {
 }
 
 test("the same settle merge effect on a local-only task lands the branch into the checkout", async () => {
-  const userDataDir = scratchDir("infinitary-settle-land-");
+  const userDataDir = scratchDir("miko-crew-settle-land-");
   const taskId = "localtask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -603,7 +603,7 @@ test("the same settle merge effect on a local-only task lands the branch into th
 });
 
 test("closing a settle card is the keep: nothing lands, nothing goes, the crewmate stays idle", async () => {
-  const userDataDir = scratchDir("infinitary-settle-keep-");
+  const userDataDir = scratchDir("miko-crew-settle-keep-");
   const taskId = "keeptask";
   const repo = seedRepo(userDataDir, taskId);
   const db = openDatabase(userDataDir);
@@ -698,7 +698,7 @@ const CREW_BACKENDS: {
 
 for (const backend of CREW_BACKENDS) {
   test(`one merge click survives GitHub's conflict refusal and merges the brought-up-to-date change once, on ${backend.crew}`, async () => {
-    const userDataDir = scratchDir("infinitary-kept-merge-");
+    const userDataDir = scratchDir("miko-crew-kept-merge-");
     const { repoDir } = seedHostedRepo(userDataDir);
     const git = (...args: string[]) =>
       execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" })
@@ -837,7 +837,7 @@ for (const backend of CREW_BACKENDS) {
 
 for (const backend of CREW_BACKENDS) {
   test(`the captain's guidance holds his kept merge until its crewmate declares its impact, on ${backend.crew}`, async () => {
-    const userDataDir = scratchDir("infinitary-guided-merge-");
+    const userDataDir = scratchDir("miko-crew-guided-merge-");
     const { repoDir } = seedHostedRepo(userDataDir);
     const git = (...args: string[]) =>
       execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" })

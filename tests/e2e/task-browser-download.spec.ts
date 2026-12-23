@@ -29,7 +29,7 @@ test("a file the task's browser downloads lands in the task's evidence folder, a
 }, info) => {
   void browserName;
   test.setTimeout(120_000);
-  const dir = scratchDir("infinitary-browser-download-");
+  const dir = scratchDir("miko-crew-browser-download-");
   const evidence = join(dir, "evidence");
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));

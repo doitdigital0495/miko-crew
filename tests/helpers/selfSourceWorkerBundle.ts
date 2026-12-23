@@ -11,7 +11,7 @@ import { scratchDir } from "./scratchDirs";
  */
 export async function bundleSelfSourceWorker(): Promise<string> {
   const root = resolve(__dirname, "../..");
-  const outDir = scratchDir("infinitary-self-source-worker-");
+  const outDir = scratchDir("miko-crew-self-source-worker-");
   await build({
     configFile: false,
     logLevel: "silent",

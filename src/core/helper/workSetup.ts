@@ -59,7 +59,7 @@ const RUN_LOOK_MS = 250;
  * also controls"), written when the folder keeps none: `kept` once it keeps
  * this device's grant; `other-device` when it keeps another's, which stays;
  * `removal-unfinished` when a removal there has not finished; `newer` when
- * a newer Infinitary saved the grant there, which this version cannot read
+ * a newer Miko Crew saved the grant there, which this version cannot read
  * and never writes over; `busy` when a run holds the folder, which is then
  * left as it is. Both a check of the
  * work and the hand-over of a moved first mate take this one step.
@@ -83,7 +83,7 @@ export function keepWindowGrant(options: {
   try {
     const already = joinedHome.read();
     if (already && already.grant.deviceId !== options.grant.deviceId) return "other-device";
-    // A grant a newer Infinitary saved here is that version's, never written over.
+    // A grant a newer Miko Crew saved here is that version's, never written over.
     if (!already && joinedHome.savedByNewer()) return "newer";
     // A removal that has not finished here is the run's to finish first.
     if (!already && joinedHome.unfinished()) return "removal-unfinished";

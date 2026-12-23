@@ -389,7 +389,7 @@ export function harness(
   const unanswered: { taskId: string; unanswered: PageUnanswered }[] = [];
   const slotFree: { taskId: string; free: BrowserSlotFree }[] = [];
   const pending: { ms: number; fn: () => void; cancelled: boolean }[] = [];
-  const evidence = scratchDir("infinitary-browser-");
+  const evidence = scratchDir("miko-crew-browser-");
   /** Each browser's connection guard, as the stand-in for the real one on loopback. */
   const guards: (ConnectionGuardOptions & {
     closed: boolean;

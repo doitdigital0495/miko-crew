@@ -63,7 +63,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
 
 test("a new task is tagged in the background, and Check existing tasks tags older ones by keys", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-task-tag-check-");
+  const userDataDir = scratchDir("miko-crew-task-tag-check-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, { id: "repo-harbour", path: repoDir, name: "harbour", key: "HAR", runsOn: null });

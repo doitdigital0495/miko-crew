@@ -11,7 +11,7 @@ import { TaskEventStore } from "./taskEventStore";
 // without decoding unrelated historical bodies. Exercise the migrated file,
 // actual store results and SQLite's chosen access paths, not source strings.
 it("upgrades existing saved data with card/feed seeks and keeps their results", () => {
-  const dir = scratchDir("infinitary-housekeeping-reads-");
+  const dir = scratchDir("miko-crew-housekeeping-reads-");
   const before = openDatabase(dir, HOUSEKEEPING_INDEXES_MIGRATION_VERSION - 1);
   const tasks = new TaskService({ db: before, now: () => 1000 });
   const task = seedTask(tasks, {

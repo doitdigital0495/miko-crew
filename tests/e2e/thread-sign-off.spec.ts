@@ -65,7 +65,7 @@ test("a crewmate's signed-off line under its answer ends the card in front of th
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [threadSignOff],
-    userDataDir: scratchDir("infinitary-thread-sign-off-"),
+    userDataDir: scratchDir("miko-crew-thread-sign-off-"),
   });
   const { page } = launched;
   try {
@@ -114,7 +114,7 @@ test("a decision the captain's reply settled loses its choices, stays ended with
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [threadSettled],
-    userDataDir: scratchDir("infinitary-thread-settled-"),
+    userDataDir: scratchDir("miko-crew-thread-settled-"),
   });
   const { page } = launched;
   try {

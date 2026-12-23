@@ -20,7 +20,7 @@ import {
 const ADDRESS = "https://policy.example.test/infinitary.json";
 
 async function readFolder(files: Record<string, unknown>) {
-  const folder = scratchDir("infinitary-policy-address-config-");
+  const folder = scratchDir("miko-crew-policy-address-config-");
   for (const [name, value] of Object.entries(files))
     writeFileSync(join(folder, name), JSON.stringify(value));
   return readLocalPolicy({ folders: [folder] }, systemPolicyIo());
@@ -29,7 +29,7 @@ async function readFolder(files: Record<string, unknown>) {
 describe("a policy address named on the computer", () => {
   it("names the address with its keys and the hour's refresh when left out", async () => {
     const key = signingKey();
-    const folder = scratchDir("infinitary-policy-address-config-");
+    const folder = scratchDir("miko-crew-policy-address-config-");
     namePolicyAddress(folder, `${ADDRESS}#ignored`, [key.publicKey], { disableBrowser: true });
     const { sources, addresses } = await readLocalPolicy({ folders: [folder] }, systemPolicyIo());
     expect(sources).toHaveLength(1);
@@ -90,7 +90,7 @@ describe("a policy address named on the computer", () => {
 
   it("reads one address two sources name with only the keys both pin, as often as either asks", async () => {
     const [shared, onlyFile, onlyDropIn] = [signingKey(), signingKey(), signingKey()];
-    const folder = scratchDir("infinitary-policy-address-config-");
+    const folder = scratchDir("miko-crew-policy-address-config-");
     namePolicyAddress(folder, ADDRESS, [shared.publicKey, onlyFile.publicKey], {
       policyRefreshMinutes: 120,
     });

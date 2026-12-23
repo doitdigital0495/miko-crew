@@ -18,7 +18,7 @@ it("offers a Secrets removal handoff only while the paired Mac can answer it", a
   expect(supportsRemoval()).toBe(true);
   const refreshed: (boolean | undefined)[] = [];
   const stop = at.events.subscribe((channel) => {
-    if (channel === "inf:secrets:changed") refreshed.push(supportsRemoval());
+    if (channel === "miko:secrets:changed") refreshed.push(supportsRemoval());
   });
   await newer.close();
   await expect.poll(() => refreshed).toEqual([false]);

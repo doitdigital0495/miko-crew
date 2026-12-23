@@ -57,7 +57,7 @@ let github: GitHubStub;
 let repoDir: string;
 
 test.beforeEach(async () => {
-  const userDataDir = scratchDir("infinitary-review-carefully-");
+  const userDataDir = scratchDir("miko-crew-review-carefully-");
   const repo = seedRepo(userDataDir);
   repoDir = repo.repoDir;
   github = await startGitHubStub();

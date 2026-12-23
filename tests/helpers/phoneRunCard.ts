@@ -66,7 +66,7 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
   let rows: { task: string; card: string; issue: number }[] = [];
   const runCard = () => cards.snapshot().find((card) => card.id === RUN_CARD);
   const drawn = (cardId: string) =>
-    (runCard()?.body ?? "").includes(`data-inf-run-row="${cardId}"`);
+    (runCard()?.body ?? "").includes(`data-miko-run-row="${cardId}"`);
   const cardOf = (task: string) =>
     cards.snapshot().find((card) => card.taskId === task && card.title.startsWith("Close issue"))
       ?.id;
@@ -108,7 +108,7 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
       }
       rows = started.map((row) => ({ ...row, card: cardOf(row.task) ?? "" }));
       const order = rows.map((row) =>
-        (runCard()?.body ?? "").indexOf(`data-inf-run-row="${row.card}"`),
+        (runCard()?.body ?? "").indexOf(`data-miko-run-row="${row.card}"`),
       );
       if (order.some((at, index) => at < 0 || (index > 0 && at < (order[index - 1] ?? 0))))
         throw new Error(
@@ -157,7 +157,7 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
         actor: "host",
       });
       // A list brings the run cards in step with the stack, as any view's read of the cards does.
-      await core.dispatch("inf:cards:list", []);
+      await core.dispatch("miko:cards:list", []);
       await until(() => !drawn(first.card) && rows.slice(1).every((row) => drawn(row.card)));
       cards.flushBroadcast();
       return { left: question(first.issue) };
@@ -209,7 +209,7 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
         rows: await Promise.all(
           rows.map(async (row) => ({
             issue: row.issue,
-            chosen: (await core.dispatch("inf:cards:past", [row.card]))?.ending.actionId ?? null,
+            chosen: (await core.dispatch("miko:cards:past", [row.card]))?.ending.actionId ?? null,
             heard: heard(row.task),
             input: input(row.issue),
           })),

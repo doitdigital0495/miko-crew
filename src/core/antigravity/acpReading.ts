@@ -22,14 +22,14 @@ export function contentText(content: unknown): string {
 /**
  * The tool a call names, as the session's own tools name it when it is
  * one of them: the program may name an MCP tool with its server before it
- * (`infinitary/report`, `mcp_infinitary_report`). Any other call is named
+ * (`mikocrew/report`, `mcp_mikocrew_report`). Any other call is named
  * by its kind, in the Pi dialect's words where one matches (`bash`,
  * `read`, `edit`), so a crewmate's Activity reads it as it reads Pi's.
  */
 export function toolNameOf(update: Record<string, unknown>, own: ReadonlySet<string>): string {
   const title = typeof update.title === "string" ? update.title.trim() : "";
   const raw = isRecord(update.rawInput) ? update.rawInput : undefined;
-  // Longest first, so `mcp_infinitary_emit_card` is emit_card, never a shorter name it ends in.
+  // Longest first, so `mcp_mikocrew_emit_card` is emit_card, never a shorter name it ends in.
   const names = [...own].sort((a, b) => b.length - a.length);
   for (const candidate of [title, raw?.name, raw?.tool, raw?.toolName]) {
     if (typeof candidate !== "string") continue;
@@ -124,7 +124,7 @@ export function modelChoiceOf(response: unknown): ModelChoice {
 
 /**
  * Orchestrator models pair a planner and executor inside Antigravity's own
- * `/model` picker, which Infinitary cannot reach, and work only inside
+ * `/model` picker, which Miko Crew cannot reach, and work only inside
  * Antigravity.
  */
 export function isOrchestratorModel(model: OfferedModel): boolean {
@@ -132,7 +132,7 @@ export function isOrchestratorModel(model: OfferedModel): boolean {
 }
 
 /**
- * Infinitary offers Gemini models only (INF-3776, kept by INF-7957), leaving
+ * Miko Crew offers Gemini models only (INF-3776, kept by INF-7957), leaving
  * out Antigravity's Orchestrator pairings (INF-9508): Google's ACP page
  * offers its other models only to the editors it lists, and Orchestrator
  * models work only inside Antigravity.

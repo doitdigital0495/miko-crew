@@ -83,15 +83,15 @@ Quên sẽ xóa bí mật khỏi máy tính nơi thuyền phó của bạn đang
 ### Khi một thủy thủ cần một bí mật bạn chưa giữ {#when-a-crewmate-needs-one-you-have-not-kept}
 
 Một thủy thủ cần một bí mật bạn chưa giữ sẽ hỏi nó theo tên, không bao giờ hỏi giá trị.
-Khi đó Infinitary tự đưa ra một thẻ, chẳng hạn “Thêm Triển khai trang web vào Bí mật?”, kèm lý do của thủy thủ bằng lời của chính nó.
+Khi đó Miko Crew tự đưa ra một thẻ, chẳng hạn “Thêm Triển khai trang web vào Bí mật?”, kèm lý do của thủy thủ bằng lời của chính nó.
 Khi bạn phải tự tạo hoặc tự tìm bí mật, thẻ còn hiển thị **Cách lấy**: các bước, tên hoặc nơi mà thủy thủ đã nêu cho trường hợp này, cùng một dòng cho biết ai đã viết chúng.
 Hãy kiểm tra từng địa chỉ thẻ hiển thị trước khi đăng nhập ở đó.
 
-Nhập hoặc dán từng giá trị vào ô ẩn mà Infinitary vẽ trên thẻ, rồi chọn **Lưu bí mật**.
+Nhập hoặc dán từng giá trị vào ô ẩn mà Miko Crew vẽ trên thẻ, rồi chọn **Lưu bí mật**.
 **Không lưu** sẽ không lưu gì cả.
 Thủy thủ nhận được tên của bí mật, không bao giờ nhận được giá trị, và mỗi lần dùng vẫn sẽ hỏi bạn.
 
-Chỉ nhập bí mật vào ô do Infinitary vẽ, không bao giờ nhập vào ô trả lời của một thẻ hay ô tin nhắn của bạn.
+Chỉ nhập bí mật vào ô do Miko Crew vẽ, không bao giờ nhập vào ô trả lời của một thẻ hay ô tin nhắn của bạn.
 
 ## Sao chép một giá trị {#copy-a-value}
 
@@ -104,8 +104,8 @@ Trên Mac và trên Windows, giá trị không được chuyển sang các thi�
 Trên Linux, một công cụ lưu lịch sử bộ nhớ tạm vẫn có thể giữ nó, và hàng của bí mật sẽ cho biết điều đó.
 
 Sau đó hàng ghi “Đã sao chép. Giá trị sẽ rời khỏi bộ nhớ tạm lúc” kèm một thời điểm, 90 giây sau khi sao chép.
-Infinitary xóa giá trị vào lúc đó, hoặc khi bạn chọn **Xóa ngay**, hoặc khi bạn thoát Infinitary.
-Nếu từ đó bạn đã sao chép thứ khác, Infinitary để yên bộ nhớ tạm của bạn.
+Miko Crew xóa giá trị vào lúc đó, hoặc khi bạn chọn **Xóa ngay**, hoặc khi bạn thoát Miko Crew.
+Nếu từ đó bạn đã sao chép thứ khác, Miko Crew để yên bộ nhớ tạm của bạn.
 
 Tại máy tính của thuyền phó, hàng của bí mật và [Lịch sử dùng](#use-history-and-backups) ghi **Bạn đã sao chép**. Với một máy Mac đã liên kết, hàng ghi lại thời điểm bạn cho phép sao chép, còn Lịch sử dùng nêu tên máy Mac đã cho phép, chứ không cho biết giá trị có đến được bộ nhớ tạm của máy đó hay không.
 Nơi máy tính của bạn không thể xác nhận đó là bạn, nút này bị tắt và hàng cho biết lý do.
@@ -115,19 +115,19 @@ Nếu bạn nhờ nó lấy một giá trị, nó sẽ mang đến cho bạn m�
 
 ## Cho phép một lần dùng {#allow-a-use}
 
-Khi một thủy thủ muốn dùng một bí mật, Infinitary đưa ra một thẻ, chẳng hạn “Cấp khóa App Store Connect cho python3?”, với tác vụ đã yêu cầu ở phía trên tiêu đề.
+Khi một thủy thủ muốn dùng một bí mật, Miko Crew đưa ra một thẻ, chẳng hạn “Cấp khóa App Store Connect cho python3?”, với tác vụ đã yêu cầu ở phía trên tiêu đề.
 Thẻ cho biết chính xác cái gì sẽ nhận được bí mật:
 
 - **Bí mật**: từng bí mật, và tên mà chương trình nhận nó.
 - **Chạy**: lệnh chính xác.
 - **Lý do của thủy thủ**: lý do của thủy thủ, bằng lời của chính nó.
 
-**Mọi thứ đã được kiểm tra** liệt kê những gì Infinitary đã kiểm tra về chương trình, và những gì nó không thể kiểm tra.
+**Mọi thứ đã được kiểm tra** liệt kê những gì Miko Crew đã kiểm tra về chương trình, và những gì nó không thể kiểm tra.
 Sau đó hãy chọn:
 
 - **Chỉ lần này** chỉ cấp bí mật cho lần chạy này.
 - **Cho phép trong tác vụ này** cấp bí mật cho lần chạy này, và cho phép cùng chương trình đó, chẳng hạn python3, dùng lại cùng bí mật cho tác vụ đó với bất kỳ đối số hay tập lệnh nào.
-  Quyền này kéo dài cho đến khi tác vụ đóng, Infinitary khởi động lại, bạn thay thế bí mật, hoặc bạn nhấn **Kết thúc quyền truy cập** trên hàng của bí mật trong Cài đặt → Bí mật.
+  Quyền này kéo dài cho đến khi tác vụ đóng, Miko Crew khởi động lại, bạn thay thế bí mật, hoặc bạn nhấn **Kết thúc quyền truy cập** trên hàng của bí mật trong Cài đặt → Bí mật.
   Lựa chọn này chỉ có cho tác vụ của một thủy thủ, và không bao giờ có với một bí mật được đặt để hỏi mỗi lần.
   Bạn cũng có thể chọn nó trên một điện thoại, máy Mac hoặc PC Windows duyệt việc dùng bí mật, để một loạt lần chạy của cùng một tập lệnh trong một tác vụ chỉ hỏi bạn một lần.
   Khi chương trình chạy trên một máy tính khác đang chạy công việc, quyền này chỉ áp dụng cho các lần chạy chương trình đó từ tác vụ đó trên máy tính đó, và dòng bên cạnh nút ghi tên máy tính.
@@ -147,9 +147,9 @@ Thứ nhận được một bí mật có thể giữ lại nó.
 Việc cho phép không bao giờ duyệt một hành động riêng biệt, như triển khai hay gửi đi một thứ gì đó.
 Thủy thủ được báo khi chương trình của nó bắt đầu, để nó tiếp tục công việc, và được báo lần chạy có hoàn tất hay không, không bao giờ được biết chương trình đã in ra gì.
 Một yêu cầu chờ bạn chừng nào tác vụ của nó còn mở, nên bạn có thể trả lời sau nhiều giờ.
-Nếu trong lúc đó có bất cứ thứ gì nó sẽ dùng đã thay đổi, chẳng hạn chương trình hay bí mật, Infinitary không chạy gì cả và thủy thủ sẽ hỏi lại.
+Nếu trong lúc đó có bất cứ thứ gì nó sẽ dùng đã thay đổi, chẳng hạn chương trình hay bí mật, Miko Crew không chạy gì cả và thủy thủ sẽ hỏi lại.
 Một thủy thủ hỏi lại cùng một chương trình với cùng các bí mật sẽ cập nhật lần chạy đang chờ của nó thay vì thêm lần chạy mới.
-Nếu Infinitary đóng trong khi một yêu cầu đang chờ hoặc chương trình của nó đang chạy, thủy thủ sẽ được báo kết quả khi Infinitary mở lại.
+Nếu Miko Crew đóng trong khi một yêu cầu đang chờ hoặc chương trình của nó đang chạy, thủy thủ sẽ được báo kết quả khi Miko Crew mở lại.
 
 Trong khi một yêu cầu đang chờ, Cài đặt → Bí mật hiển thị nó ở trên cùng, với **Xem yêu cầu** để mở thẻ của nó.
 
@@ -160,9 +160,9 @@ Mọi hàng đều được đánh dấu sẵn, và con số phía trên các n�
 Một lần xác nhận cho phép mọi lần chạy được đánh dấu, mỗi lần đúng như hàng của nó hiển thị, còn lần chạy bị bỏ dấu sẽ bị từ chối, và thủy thủ của nó được báo.
 **Cho phép trong từng tác vụ** và **Luôn cho phép** chỉ xuất hiện khi mọi lần chạy trên thẻ đều có thể nhận chúng, và mỗi lần chạy giữ quyền của riêng nó.
 Một lần chạy xin trong lúc thẻ đang hiện sẽ được thêm vào thẻ, và bấm vào thẻ như nó trước đó sẽ không làm gì cả, nên hãy đọc lại rồi chọn.
-Một yêu cầu Infinitary tự đưa ra cho chính nó, không phải cho một thủy thủ, vẫn có thẻ riêng.
+Một yêu cầu Miko Crew tự đưa ra cho chính nó, không phải cho một thủy thủ, vẫn có thẻ riêng.
 Một điện thoại, máy Mac hoặc PC Windows duyệt thay cho máy tính này cho phép mọi lần chạy được đánh dấu chỉ với một lần bấm và một lần xác nhận ở đó, chẳng hạn Face ID, Touch ID hoặc Windows Hello, cho lần này hoặc cho từng tác vụ.
-Thiết bị có Infinitary cũ hơn cho phép một lần chạy được đánh dấu mỗi lần bấm.
+Thiết bị có Miko Crew cũ hơn cho phép một lần chạy được đánh dấu mỗi lần bấm.
 
 ## Quyết định đã lưu {#saved-decisions}
 
@@ -193,7 +193,7 @@ Quay lại **Hỏi bạn** chỉ xóa quy tắc này; một quyết định đã
 Bạn có thể cho phép một lần dùng từ iPhone hoặc iPad khi bạn không ở cạnh máy tính.
 
 1. Trong Cài đặt → **Thiết bị**, bật **Duyệt việc dùng bí mật** trên hàng của điện thoại.
-2. Mở Infinitary trên điện thoại, điện thoại sẽ hiển thị mã của nó.
+2. Mở Miko Crew trên điện thoại, điện thoại sẽ hiển thị mã của nó.
 3. Chọn **So sánh mã**, và kiểm tra rằng mã trên thẻ ở máy tính của bạn khớp với mã trong Cài đặt của điện thoại.
 4. Chọn **Xác nhận và cho phép** trên máy tính của bạn, máy tính sẽ yêu cầu bạn xác nhận.
 
@@ -215,25 +215,25 @@ Nếu bạn giữ bí mật trong một công cụ khác, chẳng hạn Automic 
 3. Thủy thủ đưa ra một thẻ, chẳng hạn “Đưa 3 bí mật từ Automic Vault vào?”, nêu lệnh nó chạy hoặc tệp nó đọc, và lý do.
 4. Đánh dấu từng bí mật muốn giữ, rồi chọn **Đưa vào Bí mật**, hoặc **Không đưa vào**.
 
-Infinitary tự chạy lệnh hoặc tự đọc tệp, và chỉ giữ những gì bạn đánh dấu.
+Miko Crew tự chạy lệnh hoặc tự đọc tệp, và chỉ giữ những gì bạn đánh dấu.
 Với một tệp như tệp .env, **Đọc tệp** trước hết liệt kê các tên mà tệp chứa.
 Thủy thủ nhận được các tên, không bao giờ nhận được giá trị, và bản trong công cụ kia vẫn giữ nguyên.
-Bạn có thể chọn chúng trong cửa sổ Infinitary trên máy tính nơi thuyền phó của bạn đang ở, hoặc trên thẻ ở iPhone hay iPad của bạn.
+Bạn có thể chọn chúng trong cửa sổ Miko Crew trên máy tính nơi thuyền phó của bạn đang ở, hoặc trên thẻ ở iPhone hay iPad của bạn.
 Khi lệnh cần một khóa mà Bí mật đang giữ, chẳng hạn khóa mở kho của bạn, **Đưa vào Bí mật** sẽ yêu cầu bạn xác nhận tại nơi bạn chọn nó, như một lần Cho phép: điện thoại, máy Mac hoặc PC Windows cần bật **Duyệt việc dùng bí mật** trước.
 
 Khi công cụ nằm trên một máy tính khác của bạn có chạy công việc, hãy nêu tên máy tính đó trong yêu cầu, và một thủy thủ làm việc ở đó sẽ lấy bí mật từ máy đó.
 Thẻ vẫn xuất hiện trên máy tính nơi thuyền phó của bạn đang ở, với một dòng **Trên máy tính** nêu tên máy tính chạy lệnh.
 Khi bạn chọn **Đưa vào Bí mật**, máy tính đó chạy lệnh và chỉ gửi những bí mật bạn đã đánh dấu, một lần, qua kết nối giữa các máy tính của bạn.
 **Đọc tệp** gửi mọi giá trị trong tệp một lần, để thẻ có thể liệt kê tên của chúng, và Bí mật vẫn chỉ giữ những gì bạn đánh dấu.
-Khi lệnh đó cần một khóa mà Bí mật đang giữ, bạn xác nhận theo cùng cách đó, và Infinitary gửi khóa đến máy tính đó chỉ cho đúng một lần chạy ấy.
+Khi lệnh đó cần một khóa mà Bí mật đang giữ, bạn xác nhận theo cùng cách đó, và Miko Crew gửi khóa đến máy tính đó chỉ cho đúng một lần chạy ấy.
 
 ## Khóa cho các tích hợp của bạn {#keys-for-your-integrations}
 
-Khi bạn đăng nhập vào Google hoặc vào một máy chủ MCP, hoặc thêm một máy chủ MCP kèm khóa, trong Cài đặt → **Tích hợp**, Infinitary giữ các khóa đó trong Bí mật.
+Khi bạn đăng nhập vào Google hoặc vào một máy chủ MCP, hoặc thêm một máy chủ MCP kèm khóa, trong Cài đặt → **Tích hợp**, Miko Crew giữ các khóa đó trong Bí mật.
 Nó cũng giữ bí mật của ứng dụng khách Google mà bạn thiết lập ở đó.
 Bí mật liệt kê chúng với **Quản lý trong Tích hợp** thay cho Thay thế và Quên.
 Khóa của một máy chủ còn có **Sao chép giá trị**; mục của một lần đăng nhập thì không.
-Infinitary dùng chúng mà không hỏi, vì việc đăng nhập, hoặc việc thêm máy chủ kèm khóa của nó, chính là sự đồng ý của bạn.
+Miko Crew dùng chúng mà không hỏi, vì việc đăng nhập, hoặc việc thêm máy chủ kèm khóa của nó, chính là sự đồng ý của bạn.
 Thủy thủ đoàn của bạn không thể nhìn thấy hay xin dùng chúng.
 Hãy đăng xuất, hoặc gỡ bỏ máy chủ, trong Tích hợp để quên chúng.
 Xem [Tích hợp](/vi/integrations/).
@@ -282,7 +282,7 @@ Nếu kho đó là GNOME Keyring, hãy mở **Cài đặt**, rồi **Bí mật**
 Mật khẩu được gửi đến máy tính không có màn hình một lần và không được lưu ở đâu cả.
 Với một kho bí mật khác, Bí mật cho biết chỉ màn hình của chính máy tính đó mới mở được nó.
 
-Nếu Infinitary không còn đọc được những gì nó đã giữ, Bí mật hiển thị **Cần khôi phục** và không cho phép lần dùng nào.
+Nếu Miko Crew không còn đọc được những gì nó đã giữ, Bí mật hiển thị **Cần khôi phục** và không cho phép lần dùng nào.
 **Tùy chọn khôi phục** mở **Sao lưu và khôi phục**, để khôi phục từ một bản sao lưu.
 **Bắt đầu lại** xóa các bí mật bạn đã lưu, các quyết định đã lưu, việc duyệt bằng điện thoại và quyền truy cập tạm thời, và không thể hoàn tác.
 Trên máy tính không thể xác nhận đó là bạn, **Khôi phục từ bản sao lưu** và **Bắt đầu lại** bị tắt, và thông báo cho biết cần thay đổi gì để máy tính đó xác nhận được bạn.
@@ -314,14 +314,14 @@ Xem thêm [Các máy tính khác của bạn](/vi/your-other-computers/#move-you
 
 ## Liên kết từ 1Password {#link-from-1password}
 
-Sau khi bạn kết nối 1Password trong **Cài đặt**, rồi **Tích hợp**, bằng tài khoản dịch vụ, bạn có thể liên kết các mục trực tiếp từ 1Password mà không sao chép giá trị của chúng vào Infinitary.
+Sau khi bạn kết nối 1Password trong **Cài đặt**, rồi **Tích hợp**, bằng tài khoản dịch vụ, bạn có thể liên kết các mục trực tiếp từ 1Password mà không sao chép giá trị của chúng vào Miko Crew.
 
 1. Chọn **Liên kết từ 1Password** trong **Cài đặt** → **Bí mật**, hoặc chọn **Chọn từ 1Password** trên thẻ yêu cầu của thành viên đội.
 2. Chọn kho, mục và trường theo tên, hoặc dán tham chiếu bí mật 1Password (`op://Vault/Item/field`).
 3. Đặt **Tên** và **Nơi dùng** (tùy chọn), rồi chọn **Liên kết thông tin xác thực**.
 
 Liên kết mới luôn bắt đầu ở mức **Hỏi bạn**.
-Mỗi lần bạn cho phép chạy, Infinitary đọc trực tiếp giá trị hiện tại từ 1Password, chỉ đưa cho chương trình được duyệt và xóa sạch khỏi bộ nhớ mà không lưu đệm.
+Mỗi lần bạn cho phép chạy, Miko Crew đọc trực tiếp giá trị hiện tại từ 1Password, chỉ đưa cho chương trình được duyệt và xóa sạch khỏi bộ nhớ mà không lưu đệm.
 **Lịch sử sử dụng** ghi lại tên và ID của kho và mục cùng thời điểm chỉnh sửa gần nhất của mục.
 Mở hàng đã liên kết và chọn **Ngừng chia sẻ** để gỡ liên kết; mục gốc vẫn ở nguyên trong 1Password.
 Các liên kết của bạn nằm trong bản sao lưu đã mã hóa, và đi cùng khi thuyền phó của bạn chuyển đi hoặc khởi động từ một bản sao có giữ bí mật của bạn; các giá trị được liên kết vẫn ở trong 1Password.

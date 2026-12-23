@@ -1630,7 +1630,7 @@ function round(value: number): number {
 
 /**
  * The line of a computer that runs work, which keeps the overrides, moving
- * tasks and task priorities its home sent in the last `inf:computer:load` order and answers that
+ * tasks and task priorities its home sent in the last `miko:computer:load` order and answers that
  * order with its line facts (src/core/helper/run.ts).
  */
 export function workLoadLine(

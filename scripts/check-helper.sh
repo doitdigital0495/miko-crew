@@ -47,11 +47,11 @@ for ARCH in arm64 x86_64; do
   fi
   ANSWER="$(run version)" \
     || fail "the app did not start to run work on $ARCH: $ANSWER $(tail -5 "$ERRORS")"
-  [[ "$ANSWER" == "Infinitary "*" · contract "* ]] \
+  [[ "$ANSWER" == "Miko Crew "*" · contract "* ]] \
     || fail "the app answered '$ANSWER' on $ARCH, not its version"
   STATUS="$(run status)" \
     || fail "the app could not say what it runs work for on $ARCH: $STATUS $(tail -5 "$ERRORS")"
-  [[ "$STATUS" == "This user has not joined Infinitary yet." ]] \
+  [[ "$STATUS" == "This user has not joined Miko Crew yet." ]] \
     || fail "the app said '$STATUS' on $ARCH with nothing joined"
   VERSION="$ANSWER"
   STARTED+=("$ARCH")

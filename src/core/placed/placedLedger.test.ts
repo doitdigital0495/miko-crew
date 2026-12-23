@@ -12,7 +12,7 @@ import { type CallLine, PlacedLedger } from "./placedLedger";
 
 const answered: CallLine = {
   callId: "progress-kept",
-  channel: "inf:work:progress",
+  channel: "miko:work:progress",
   after: 3,
   answer: { ok: true },
 };
@@ -25,7 +25,7 @@ const refused: CallLine = {
 
 const reported: CallLine = {
   callId: "report-kept",
-  channel: "inf:work:report",
+  channel: "miko:work:report",
   after: 3,
   answer: null,
   report: { text: "The footer holds." },
@@ -72,14 +72,14 @@ describe("a placed task's kept answers", () => {
     const calls = join(dir, "calls.jsonl");
     const read: CallLine = {
       callId: 'read "footer"\n',
-      channel: "inf:work:tasks",
+      channel: "miko:work:tasks",
       after: 5,
       // It names another call the way its own line does, and is longer than one read of the file.
       answer: { callId: answered.callId, text: "Naïve résumé — ✓ ".repeat(80_000) },
     };
     const report: CallLine = {
       callId: "report-1",
-      channel: "inf:work:report",
+      channel: "miko:work:report",
       after: 6,
       answer: null,
       report: { text: "The footer holds.", summary: "Held." },

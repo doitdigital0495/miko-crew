@@ -17,8 +17,8 @@ export const RESOURCE_MAX_SAMPLE_MS = 5_000;
 export const RESOURCE_MAX_AGE_MS = 10_000;
 export const RESOURCE_READ_TIMEOUT_MS = 5_000;
 export const RESOURCE_OBSERVATIONS_SINCE = "6.3.0";
-export const DISK_ORDER = "inf:computer:disk";
-export const RESOURCE_ORDER = "inf:computer:resources";
+export const DISK_ORDER = "miko:computer:disk";
+export const RESOURCE_ORDER = "miko:computer:resources";
 
 const bytes = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
 /** macOS `kern.memorystatus_vm_pressure_level`. The one memory figure counts inactive memory only while this is normal. */
@@ -95,13 +95,13 @@ export const fseventsdReadingSchema = z.object({
   automatic: fseventsdAutomaticSchema.optional(),
 });
 export type FseventsdReading = z.infer<typeof fseventsdReadingSchema>;
-export const FSEVENTSD_RESTART_ORDER = "inf:computer:fseventsd-restart";
+export const FSEVENTSD_RESTART_ORDER = "miko:computer:fseventsd-restart";
 export const fseventsdRestartResultSchema = z.union([
   z.object({ status: z.literal("requested"), footprintBytes: bytes }),
   z.enum(["changed", "cancelled", "failed", "unknown"]),
 ]);
 export type FseventsdRestartResult = z.infer<typeof fseventsdRestartResultSchema>;
-export const FSEVENTSD_AUTO_OFF_ORDER = "inf:computer:fseventsd-auto-off";
+export const FSEVENTSD_AUTO_OFF_ORDER = "miko:computer:fseventsd-auto-off";
 export const fseventsdAutoOffResultSchema = z.enum(["off", "cancelled", "failed"]);
 export type FseventsdAutoOffResult = z.infer<typeof fseventsdAutoOffResultSchema>;
 

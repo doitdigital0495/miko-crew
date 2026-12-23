@@ -820,7 +820,7 @@ test("once the older round has dissolved, the whole newest row lights and a pres
 // Hidden desktop and private data only; no account or device prerequisite.
 for (const theme of ["dark", "light"] as const) {
   test(`the conversation keeps picture problems and shows a long question whole in ${theme}`, async () => {
-    const userDataDir = scratchDir("infinitary-reply-reading-");
+    const userDataDir = scratchDir("miko-crew-reply-reading-");
     const db = openDatabase(userDataDir);
     const fixture = seedReplyReading(new TaskService({ db, strict: true }));
     db.close();

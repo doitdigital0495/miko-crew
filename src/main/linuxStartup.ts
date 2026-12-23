@@ -20,17 +20,17 @@ export const STARTUP_ASK_BUTTONS = { quit: "Quit", open: "Open anyway" } as cons
 
 export const GIT_ASK: StartupAsk = {
   id: "git",
-  message: "Infinitary needs git. Install it, then open Infinitary again.",
+  message: "Miko Crew needs git. Install it, then open Miko Crew again.",
   detail:
-    "Infinitary keeps each task's work apart with git, and this computer does not have it. Your system's software app can install git.",
+    "Miko Crew keeps each task's work apart with git, and this computer does not have it. Your system's software app can install git.",
 };
 
 /** An AppImage's launcher turns the sandbox off wherever it cannot make a user namespace, where the package would keep it on. */
 export const SANDBOX_ASK: StartupAsk = {
   id: "sandbox",
-  message: "Infinitary cannot turn its sandbox on here.",
+  message: "Miko Crew cannot turn its sandbox on here.",
   detail:
-    "The sandbox keeps web pages and cards apart from the rest of your computer. The Infinitary package for your system keeps it on: install that one instead.",
+    "The sandbox keeps web pages and cards apart from the rest of your computer. The Miko Crew package for your system keeps it on: install that one instead.",
 };
 
 /**

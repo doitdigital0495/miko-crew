@@ -1,6 +1,6 @@
 # The card overlay
 
-On a Mac and on Windows, one system-wide key shows the card stack in a small panel over whatever app is in front, a full-screen game included, so a person answers a card without switching to Infinitary's window.
+On a Mac and on Windows, one system-wide key shows the card stack in a small panel over whatever app is in front, a full-screen game included, so a person answers a card without switching to Miko Crew's window.
 It is this computer's own, off until a person turns it on in Settings → Keyboard, and it gives the keys back to the app behind it as soon as it goes.
 
 | Part | Where |
@@ -56,7 +56,7 @@ A card that closes in the panel - a choice, putting it aside, its author closing
 
 `startCardOverlay` makes one `type: "panel"` window on each press and destroys it on each leave.
 While the switch is on and its key held, a notification about a card on this computer also makes it, hidden (`CardOverlayController.noticed`), so the key that follows opens the card without loading the page.
-That page reads the stack but picks no card until the key: `inf:overlay:start` answers only then, so the card is the newest notification's at the press, and the panel takes its place on the pointer's display then too.
+That page reads the stack but picks no card until the key: `miko:overlay:start` answers only then, so the card is the newest notification's at the press, and the panel takes its place on the pointer's display then too.
 A page whose first reads fail before the key says so then; the controller keeps that word and, at the key, says that no card waits, as an open with no notification does.
 Unpressed, it is destroyed five minutes after the newest notification (`WARM_LIMIT_MS`), and a lock, sleep or lost display destroys it at once.
 With no notification waiting, no overlay page, timer or poll runs while it is hidden.
@@ -66,10 +66,10 @@ Inside it every width rule of the window holds unchanged - the width the host de
 The card hugs the panel's trailing edge, 24 points from the display's edge, centred in the display's height and no taller than it, and the panel's spare width on its leading side is clear area (`overlay.css`).
 The panel's page follows the Size setting as the window does (`followWindowSize`), and the panel grows with it, so a card keeps its own pixel width at every Size.
 In a right-to-left language it sits at the left edge.
-A card made large takes the display's whole work area while it stays large, and the panel returns to its place when it shrinks: the page tells the main process (`inf:overlay:wide`), which resizes the panel, and the clear area around the large card still lets the pointer through.
+A card made large takes the display's whole work area while it stays large, and the panel returns to its place when it shrinks: the page tells the main process (`miko:overlay:wide`), which resizes the panel, and the clear area around the large card still lets the pointer through.
 There is no glass, dimmer, sound or badge; the card moves in once from the edge, and under Reduce Motion it is there at once.
 
-The page is marked as the overlay's by a preload argument (`--inf-card-overlay`), which sets `html[data-card-overlay]` before its first paint.
+The page is marked as the overlay's by a preload argument (`--miko-card-overlay`), which sets `html[data-card-overlay]` before its first paint.
 It starts only the stack's reads (`startOverlayStore`): the cards, their threads and drafts, and the project focus, and what the message box needs - the first-launch gate, the last turn, and the events that draw the newest round - never the board, crew, voice or a notification's card.
 It draws `CardLayer` itself, so every card's peeks, pager, replies, fields, thread and host choices work as in the window, and so does card admission: a choice runs once through the same action path, and a refusal stays on the card.
 
@@ -80,7 +80,7 @@ The panel always shows the stack, one card alone: it draws no view switch beside
 The hide button sits just above the card's top corner, clear of the peeks, and follows the card as its height eases; a card made large leaves it in the panel's corner.
 So the tallest card gives up a lane above it for the hide button and lanes under it for the pager and the message box.
 
-A choice that opens Infinitary's window - Settings, a browser, a sign-in - is refused on the card with the words that it opens the window, so it is made there and never runs out of sight.
+A choice that opens Miko Crew's window - Settings, a browser, a sign-in - is refused on the card with the words that it opens the window, so it is made there and never runs out of sight.
 The system's file and folder pickers are refused the same way (`pickFiles`, `pickProjectFolder`): a picker would take the keys and send the panel away under it.
 Files dropped on the thread still attach.
 Where the panel has no room for the thread beside the card - a narrow display or a large Size - the card holds its thread in place, behind the `card` · `thread · N` control in the card's head (`docs/card-threads.md`); a line that arrives after the thread's first read, the person's own reply or its author's answer, turns the card to its thread.
@@ -115,10 +115,10 @@ Each way out sends the panel away without answering, keeping what was typed:
 
 The panel hides at once, the page sends its unsent drafts (`DraftSync.settle`) and hands the main message back to the window that lent it, or to the main process to keep when none did, and the window is destroyed once it has, or after one second.
 Nothing brings the main window forward, and the game stays the front app; a game that quit meanwhile stays gone.
-A click on the card can still make Infinitary the active app, although the panel is nonactivating (seen on macOS 26), and the game would then get no keys once the panel went.
+A click on the card can still make Miko Crew the active app, although the panel is nonactivating (seen on macOS 26), and the game would then get no keys once the panel went.
 So the panel notes which app was in front when the key was pressed (`lsappinfo`), and when the card was clicked and the panel still has the keys as it goes, it makes that app active again through Launch Services (`open -b`), only while that same instance still runs.
-Hiding Infinitary instead would activate whichever app the system orders next, which after a Command-Tab is not the game.
-A panel that lost the keys first went because the person moved to another app, Infinitary's own window included, and that app keeps them.
+Hiding Miko Crew instead would activate whichever app the system orders next, which after a Command-Tab is not the game.
+A panel that lost the keys first went because the person moved to another app, Miko Crew's own window included, and that app keeps them.
 
 A press while the page is still starting, or while it is letting go, does nothing.
 
@@ -130,11 +130,11 @@ With no card it stands alone, centred in the panel, and the hide button sits abo
 It is the window's own main message, typed only - no dictation - with its chips, Up to recall the last message and its replacing mark, and its hint is the window's (`inputPlaceholder`, `src/renderer/src/app/HomePrompt.tsx`), such as "message your first mate", or "press i to write a message" under Vim's keys while the box does not hold focus.
 
 One message lives in two places, in memory only, as the window's composer does.
-As the panel opens, `inf:overlay:start` asks the main window for its unsent message (`inf:composer:lend-ask`, answered on `inf:composer:lent`) and waits at most `LEND_LIMIT_MS` for it, so the box opens with the window's words.
-As the panel goes, the page hands the message back once, to the window that lent it (`inf:overlay:hand-back`, then `inf:composer:hand-back`); the window takes it only while its own box still holds what it lent, so words typed in the window meanwhile are never replaced.
+As the panel opens, `miko:overlay:start` asks the main window for its unsent message (`miko:composer:lend-ask`, answered on `miko:composer:lent`) and waits at most `LEND_LIMIT_MS` for it, so the box opens with the window's words.
+As the panel goes, the page hands the message back once, to the window that lent it (`miko:overlay:hand-back`, then `miko:composer:hand-back`); the window takes it only while its own box still holds what it lent, so words typed in the window meanwhile are never replaced.
 A message sent from the box becomes the one Up recalls in the window, unless the window sent one since.
 When no window lends - none is open, or it answers after `LEND_LIMIT_MS` - the box opens with the words an earlier overlay kept, or empty, and as it goes the main process keeps the words it holds, in memory only (the captain's choice on the change's review: "Keep them for the next overlay opening or window").
-Kept words go once: to the next overlay opening, when no window lends or the window lends an empty box (keeping that window's last sent message for Up when the kept words have none), or to a window whose box holds nothing, which takes them as it opens or when the main process says words are kept (`inf:composer:kept`, then `inf:composer:take-kept`).
+Kept words go once: to the next overlay opening, when no window lends or the window lends an empty box (keeping that window's last sent message for Up when the kept words have none), or to a window whose box holds nothing, which takes them as it opens or when the main process says words are kept (`miko:composer:kept`, then `miko:composer:take-kept`).
 A window whose box holds words of its own leaves them kept.
 Words an opening took stay kept until that opening hands back, so a page whose first reads fail, or that goes while starting, loses nothing: the next opening gets them again, and no window takes them meanwhile.
 
@@ -151,7 +151,7 @@ The overlay works on Windows 11 as on a Mac, with these differences.
   Its topmost level is `screen-saver`, not `floating`: Electron places a window at `floating` just behind the taskbar each time it turns active, and over a full-screen game the taskbar is not topmost, so the panel would lose its topmost place as it took the keys.
 - It shows over a game in borderless full screen.
   Over a game in exclusive full screen - Windows' notification state says a Direct3D program holds the screen (`SHQueryUserNotificationState`, `QUNS_RUNNING_D3D_FULL_SCREEN`) - the key opens nothing, since a window there would take the game out of full screen; the row says to set the game to borderless or windowed.
-- A click beside the card reaches the game through the window's shape, not pointer forwarding: the page tells the main process the boxes it draws (`inf:overlay:shape`), each element directly in the clear area with 12 pixels of air for its shadow and focus ring, every time they change and every frame while a card moves, and the main process sets the panel's shape to them (`setShape`), so Windows neither draws nor takes clicks outside them.
+- A click beside the card reaches the game through the window's shape, not pointer forwarding: the page tells the main process the boxes it draws (`miko:overlay:shape`), each element directly in the clear area with 12 pixels of air for its shadow and focus ring, every time they change and every frame while a card moves, and the main process sets the panel's shape to them (`setShape`), so Windows neither draws nor takes clicks outside them.
   The page tells its boxes as it says it is ready, so the panel shows with its shape; before then the shape is empty.
 - Ctrl+Q and Ctrl+W send the overlay away, and so does Alt+F4, which would otherwise close the panel's window: the panel's close is held and the overlay leaves as from any way out, except while the app quits.
 - As the key is pressed the panel notes the window in front and its process (`GetForegroundWindow`), and as it goes while it still has the keys, it puts that window in front again (`SetForegroundWindow`), only while the same window still runs under the same process (`GetWindowThreadProcessId`).

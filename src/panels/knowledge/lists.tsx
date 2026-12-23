@@ -2,8 +2,8 @@ import type {
   PanelKnowledgeConcepts,
   PanelKnowledgeDirections,
   PanelKnowledgeFindings,
-} from "@infinitary/contracts";
-import { Button, focusWithRing } from "@infinitary/ui";
+} from "@mikocrew/contracts";
+import { Button, focusWithRing } from "@mikocrew/ui";
 import { type KeyboardEvent as ReactKeyboardEvent, type ReactNode, useRef } from "react";
 import * as m from "./messages.generated";
 import type { Filter, Selection } from "./place";

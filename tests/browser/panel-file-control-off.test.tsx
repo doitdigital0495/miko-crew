@@ -26,7 +26,7 @@ const VIEW = {
 
 test("a panel's shown file closes when this window's control goes off and stays closed when it comes back", async () => {
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:plugins:view-kept-file", () => ({
+  bridge.answer("miko:plugins:view-kept-file", () => ({
     id: "0123456789abcdef0123456789abcdef",
     url: "app-frame://view-0123456789abcdef0123456789abcdef/",
     kind: "picture",
@@ -34,19 +34,19 @@ test("a panel's shown file closes when this window's control goes off and stays 
     name: "Boiler service.png",
     bytes: 2048,
   }));
-  bridge.answer("inf:cards:view-close", () => ({ ok: true }));
+  bridge.answer("miko:cards:view-close", () => ({ ok: true }));
   await openSize();
   await openWindow(bridge);
-  bridge.push("inf:devices:this-mac", VIEW);
+  bridge.push("miko:devices:this-mac", VIEW);
 
   const { showPanelFile } = await import("../../src/renderer/src/personal/PanelFileViewer");
   expect(await showPanelFile("reports", "fedcba9876543210fedcba9876543210", null)).toBe(true);
   await expect.poll(viewer).toBe(1);
 
-  bridge.push("inf:devices:this-mac", { ...VIEW, contact: "lost", controlOff: true });
+  bridge.push("miko:devices:this-mac", { ...VIEW, contact: "lost", controlOff: true });
   await expect.poll(viewer).toBe(0);
 
-  bridge.push("inf:devices:this-mac", VIEW);
+  bridge.push("miko:devices:this-mac", VIEW);
   await expect
     .poll(() => document.querySelector("[data-prompt-dock], [data-screen-label]") !== null)
     .toBe(true);

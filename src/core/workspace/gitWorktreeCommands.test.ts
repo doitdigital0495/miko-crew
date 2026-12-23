@@ -35,7 +35,7 @@ vi.mock("../utilityQos", () => ({
 afterEach(() => execute.mockReset());
 
 function repository() {
-  const root = scratchDir("infinitary-worktree-command-");
+  const root = scratchDir("miko-crew-worktree-command-");
   mkdirSync(join(root, ".git"));
   return { root, common: realpathSync(join(root, ".git")) };
 }
@@ -54,7 +54,7 @@ function runner(repos: Map<string, string>, command: (args: string[]) => Promise
 // concurrent starts hit another add's empty commondir. No retries may hide it.
 it("orders worktree commands across checkout aliases until the first process exits", async () => {
   const repo = repository();
-  const alias = join(scratchDir("infinitary-worktree-alias-"), "linked-common");
+  const alias = join(scratchDir("miko-crew-worktree-alias-"), "linked-common");
   symlinkSync(repo.root, alias, "dir");
   const entered = deferred<void>();
   const release = deferred<string>();

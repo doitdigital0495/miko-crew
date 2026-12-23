@@ -53,10 +53,10 @@ const REFUSED = "Bootstrap failed: 122: Path had bad ownership/permissions";
  */
 function context(answers: { bootstrap?: boolean; session?: boolean } = {}) {
   const asked: string[][] = [];
-  const homeDir = scratchDir("infinitary-background-home-");
+  const homeDir = scratchDir("miko-crew-background-home-");
   const ctx: BackgroundContext = {
     flavor: "dev",
-    dataDir: join(scratchDir("infinitary-background-"), "work"),
+    dataDir: join(scratchDir("miko-crew-background-"), "work"),
     homeDir,
     uid: 502,
     launchctl: async (args) => {
@@ -228,9 +228,9 @@ describe("running in the background", () => {
     expect(asked).toEqual([["bootout", `gui/502/${service.label}`]]);
   });
 
-  // Work a newer Infinitary saved (INF-5468's plan, piece 2): its run pauses
+  // Work a newer Miko Crew saved (INF-5468's plan, piece 2): its run pauses
   // the agent, so launchd does not start this version on it again and again.
-  it("pauses the agent on work a newer Infinitary saved, keeping its file, unless a live run holds the folder or an update's trial is open", async () => {
+  it("pauses the agent on work a newer Miko Crew saved, keeping its file, unless a live run holds the folder or an update's trial is open", async () => {
     const { ctx, asked } = context();
     await startInBackground(ctx, { launcher: LAUNCHER, env: {}, app: null });
     const { service } = readInstalled(ctx.dataDir);
@@ -270,7 +270,7 @@ describe("running in the background", () => {
 });
 
 /**
- * The Infinitary rename (FI3-1780 step 2): an agent kept under the other
+ * The Miko Crew rename (FI3-1780 step 2): an agent kept under the other
  * app's label moves to this app's own in one step. The new one is set up and
  * started before the old one goes, and one the service manager refuses
  * leaves the old one as it was.
@@ -290,8 +290,8 @@ describe("running in the background on Windows", () => {
     const asked: string[][] = [];
     const ctx: BackgroundContext = {
       flavor: "dev",
-      dataDir: join(scratchDir("infinitary-background-"), "work"),
-      homeDir: scratchDir("infinitary-background-home-"),
+      dataDir: join(scratchDir("miko-crew-background-"), "work"),
+      homeDir: scratchDir("miko-crew-background-home-"),
       uid: -1,
       account: "DESKTOP-7Q2\\ada",
       schtasks: async (args) => {
@@ -419,7 +419,7 @@ describe("moving the background between the app's two names", () => {
 
   it("takes away an agent a move left that names the folder this one moved from", async () => {
     const { ctx, asked } = context();
-    const older = scratchDir("infinitary-background-older-");
+    const older = scratchDir("miko-crew-background-older-");
     writeMoveRecord(dirname(ctx.dataDir), {
       schemaVersion: 1,
       state: "done",

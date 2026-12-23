@@ -13,7 +13,7 @@ import tsParser from "@typescript-eslint/parser";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const skillConfig = JSON.parse(
-  readFileSync(`${here}/.claude/skills/infinitary-design/_adherence.oxlintrc.json`, "utf8"),
+  readFileSync(`${here}/.claude/skills/miko-crew-design/_adherence.oxlintrc.json`, "utf8"),
 );
 delete skillConfig["x-omelette"];
 

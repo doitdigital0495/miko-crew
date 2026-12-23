@@ -45,7 +45,7 @@ This is a transport lifetime, not the account Pause policy.
   The class read is stored with the connection and held on every request as an explicit choice was.
   A same-address edit keeps the class the connection was saved with, including one chosen explicitly before FI3-1312, and a changed address reads its own.
   A name that later resolves into another class fails closed, as before.
-- A refused name says what DNS answered (`answers` on `inf:accounts:custom:address`, each with its kind: this Mac, the organization's network, the public internet or reserved), and the form names them in its sentence.
+- A refused name says what DNS answered (`answers` on `miko:accounts:custom:address`, each with its kind: this Mac, the organization's network, the public internet or reserved), and the form names them in its sentence.
   A proxy app's stand-in answers (198.18.0.0/15 in fake-IP mode) or a DNS filter are the usual cause of a reserved answer for a public name.
 - The person may make an exception for that one address (INF-3100's follow-up, captain's choice): a checkbox under the address, off by default, offered only for a name whose every answer stays clear of this computer, the unspecified address, link-local, multicast and the known metadata services, directly, IPv4-mapped or through NAT64.
   Save then sends `addressException`, the canonical address shown, and the owner refuses an exception for any other address or for a literal address.
@@ -106,7 +106,7 @@ This is a transport lifetime, not the account Pause policy.
 
 1. The form asks for a name, the full base address, **Connect with** (an optional masked key or a token command), the protocol, optional **Extra request headers** and the models.
    There is no network question and no no-key checkbox.
-   A live line under the address reads "Sends to (canonical address) · (network)" (`inf:accounts:custom:address`, DNS only, nothing sent to the server).
+   A live line under the address reads "Sends to (canonical address) · (network)" (`miko:accounts:custom:address`, DNS only, nothing sent to the server).
    Before the first answer its place is held blank and one line tall, so a one-line answer does not move the plain HTTP approval under it; after that, a changed address keeps the earlier answer's words until its own answer comes.
    On Edit at the same address the key field reads "Saved key kept · type to replace", beside **Remove saved key**; an empty key there keeps the saved one.
    Each model row has its check status, ID, context and output tokens, Reasoning profile, Cache retention and a remove button.
@@ -121,7 +121,7 @@ This is a transport lifetime, not the account Pause policy.
    Plain HTTP keeps one checkbox under the address, remembered for that address; organization certificates appear when Save fails on an untrusted certificate in the organization class, with their own approval; Responses storage keeps one checkbox.
    An approval holds for the address it was given for: a changed address asks again, and the form's one-press /v1 correction keeps it.
    Key input stays in the form until the dialog closes.
-3. Save runs four stages and stops at the first problem (`inf:accounts:custom:connect`, then `check` per model, then `save`).
+3. Save runs four stages and stops at the first problem (`miko:accounts:custom:connect`, then `check` per model, then `save`).
    It checks the form, sending nothing; it reaches the server, reading the network, preparing a draft and reading the model list; it tests the models several at once ("Checking several models at once" below), with progress on each line and a count of finished models beside Save, such as "Checking 14 of 40"; and it saves checked and returns to the list, where first setup then asks which model the first mate answers with.
    Save tests only the models whose check no longer counts (INF-8364's plan, part 1).
    On an edit at the same address, or a retry after a failed Save, the owner keeps the credential revision while the key, the no-key choice, the token command and every secret header value stay as they were, keeps the storage revision while the storage choice does, and carries each saved check from the saved connection or the failed Save's draft whose model line still sends what it checked.
@@ -188,7 +188,7 @@ This is a transport lifetime, not the account Pause policy.
    Crew use is set only on the Models board, which shows whenever any model can be placed, a custom API's alone included.
    Paused/unchecked/unplaced custom models never enter fallback/background pools.
    Crew-only placement does not open first setup.
-   The existing first mate selector/readiness refresh through the typed `inf:models:changed` push (protocol 1.41), which also refreshes the custom list.
+   The existing first mate selector/readiness refresh through the typed `miko:models:changed` push (protocol 1.41), which also refreshes the custom list.
 
 HTTP's checkbox names exposure of the key, prompts, project code and replies, and reply tampering that can direct work on this Mac.
 Public mode additionally warns about the public internet; private mode warns that a company name can resolve to someone else's private server on shared Wi-Fi.
@@ -241,7 +241,7 @@ Commands should obtain credentials rather than contain literal tokens themselves
 `customApiToken.ts` owns each transport’s in-memory token, expiry and shared in-flight renewal.
 Before a request, an absent or expired token runs the command; **Refresh after (seconds)** defaults to Claude Code’s five-minute interval and accepts the lifetime the token issuer specifies.
 The command may run for ten minutes, as Claude Code’s helper does; stdout is bounded by the existing 8 KiB bearer contract plus a line ending, validated as one token, and stderr and raw child errors are discarded.
-It receives no input, so an expired corporate sign-in must be renewed outside Infinitary.
+It receives no input, so an expired corporate sign-in must be renewed outside Miko Crew.
 A 401 before a successful response runs it again and retries that identical request once; a second 401 fails safely, and a 403 never triggers renewal.
 The optional `model/info` request is the exception: its 401 neither runs the command again nor retries, since the model list just took the same token ("Setup, models and selection", item 4).
 Simultaneous requests share renewal and do not renew a token another request already replaced after a refusal.
@@ -411,14 +411,14 @@ A reply that stopped at its output limit and reported no count stays unknown, so
 Chat's checked profile is `pi-capabilities-v4` and Responses' is `pi-capabilities-v3`, so saved models need one fresh check before use; a server rejecting the usage field fails that check without a fallback.
 A saved check never counts for another profile.
 When the first mate was chosen on a connection whose saved checks no longer count, the first-launch gate names that connection and runs its fresh check in place (`docs/first-launch.md`).
-That check, `CustomApiAccountOwner.recheck` over `inf:accounts:custom:recheck`, sends Check model's text and optional picture requests for each unchecked model to the saved address, key and settings, which the person already approved, and changes only the proofs.
+That check, `CustomApiAccountOwner.recheck` over `miko:accounts:custom:recheck`, sends Check model's text and optional picture requests for each unchecked model to the saved address, key and settings, which the person already approved, and changes only the proofs.
 It checks the models several at once, as Save does ("Checking several models at once" above), saves each passing model at once, starts no further check after the first failure and returns that model's reason, and gives the connection its runtime once every model passes, as a checked replacement does.
 The background checks after a connection file or home change (`applyDefinition`, then `customRecheck` with the changed models) run the same way.
 Disconnect or an applied replacement meanwhile ends it.
 A crewmate or the first mate that cannot reach its custom connection raises the usual sign-in card, which names the connection and says to press Edit and then Save in Settings → Intelligence to check it again (`CrewServing.signInCardBody`, `FirstmateSeat.signInCardBody`).
 Like every sign-in card, it never quotes the failure: Pi's own text names its terminal sign-in and paths into the app's files, so the raw text stays on the task's timeline or the first mate turn's records.
 Every consumer (turns, compaction and decision/background sessions) uses this same guarded stream; custom sessions disable automatic provider retries.
-Infinitary does not estimate each request's tokens or refuse it for the documented window before it is sent.
+Miko Crew does not estimate each request's tokens or refuse it for the documented window before it is sent.
 A first mate's or crewmate's prompt is the exception: it is measured with Pi's character estimate before it is sent, shortened first, and never sent past the window less the smaller of Pi's 16,384 and the session's compaction reserve (`docs/inbox.md`, "The honest retry").
 Pi sizes each request and compacts a rolling session from the server's reported count when it sends one.
 When it sends none, the token counts stay zero rather than an invalid number, and Pi compacts from its own character estimate.
@@ -464,7 +464,7 @@ Neither policy prevents implicit server logging/caching.
 
 A team can define its custom connections once, in a file in Pi's `models.json` format that each computer reads (`src/core/pi/customApiFile.ts`).
 Each entry under `providers` is one connection: `name`, `baseUrl`, `api` (`openai-completions`, `openai-responses` or `anthropic-messages`), visible `headers`, `compat`, and `models[]` with `id`, `name`, `contextWindow`, `maxTokens`, `input`, `cost`, `reasoning`, `thinkingLevelMap`, `samplingParams` and `samplingParamsByThinkingLevel`.
-Infinitary's own keys sit in an `infinitary` object: on the provider, `secretHeaders` (header names each computer types a value for) and `compaction`; on a model, `cacheRetention`, `reasoningProfile` and `compaction`.
+Miko Crew's own keys sit in an `infinitary` object: on the provider, `secretHeaders` (header names each computer types a value for) and `compaction`; on a model, `cacheRetention`, `reasoningProfile` and `compaction`.
 Pi's own reader ignores that object, so one file serves both.
 Comments and trailing commas are read as Pi reads them.
 A limit the file leaves out is unknown (0), for the server's model list or this computer's own typed number to fill, never Pi's defaults.
@@ -513,7 +513,7 @@ A paused connection keeps its key and its checks and offers no model to the crew
 Approving at a new address saves a separate connection, as an edit does ("Lifecycle" below).
 
 The file never supplies a credential.
-Each of these is listed as not used on the connection: `apiKey`, a header value Pi would fill from an environment variable or a command (a `$NAME` or `${NAME}` anywhere, or a leading `!`; `$$` and `$!` are a plain `$` and `!`), `oauth`, `authHeader`, `modelOverrides`, a model's own `baseUrl`, `api` or `headers`, cost tiers and any key Infinitary does not read.
+Each of these is listed as not used on the connection: `apiKey`, a header value Pi would fill from an environment variable or a command (a `$NAME` or `${NAME}` anywhere, or a leading `!`; `$$` and `$!` are a plain `$` and `!`), `oauth`, `authHeader`, `modelOverrides`, a model's own `baseUrl`, `api` or `headers`, cost tiers and any key Miko Crew does not read.
 A provider named like one of Pi's built-in providers is refused.
 Stated compaction values replace Pi's own (20,000 tokens kept, 16,384 reserved), bounded by the model's window, with kept turns bounded by what the reserve the session gives Pi leaves of it; a model whose window cannot hold them is warned of.
 
@@ -521,10 +521,10 @@ Stated compaction values replace Pi's own (20,000 tokens kept, 16,384 reserved),
 
 A connection on the first mate's computer, typed or from the connection file, can be used on each computer that runs work and lists the `custom-connection-from-home` change (`docs/contract.md`).
 Its row offers **Use** for each such computer in reach that does not already follow it; an older computer is not offered, and one that is asked anyway is refused with words that ask to update it there.
-Use opens the connection form for that computer with the name, address, protocol, headers and models fixed, as Approve does for the connection file; the person types that computer's key, secret header values and any size left out, and that computer keeps the key, sent once in `inf:sign-ins:custom-connect` with the home connection's account id as `home`.
+Use opens the connection form for that computer with the name, address, protocol, headers and models fixed, as Approve does for the connection file; the person types that computer's key, secret header values and any size left out, and that computer keeps the key, sent once in `miko:sign-ins:custom-connect` with the home connection's account id as `home`.
 The first mate's computer keeps no copy.
 
-Each definition the home sends, in that order's `homeChecks` and in `inf:sign-ins:custom-definitions` below, says for each model line whether the home's own check counts for it, and whether that check found it reads pictures and reasons on its own (`homeCheck`, built by `customHomeDefinition`); never a key, a secret value or a fingerprint (`src/shared/contract-changes/custom-home-checks.md`).
+Each definition the home sends, in that order's `homeChecks` and in `miko:sign-ins:custom-definitions` below, says for each model line whether the home's own check counts for it, and whether that check found it reads pictures and reasons on its own (`homeCheck`, built by `customHomeDefinition`); never a key, a secret value or a fingerprint (`src/shared/contract-changes/custom-home-checks.md`).
 On Save there, from Use or from **Approve again**, that computer reads its model list with its own key, then checks the first model whose home check counts first, in full (`CustomApiAccountOwner.connect` and `check`).
 Once that check passes, each other model takes a proof bound to that computer's own fingerprint and marked as checked on the home (`customHomeProof`), when the home's check counts for it, its line there is the home's (no size typed differently there; the reasoning choice aside, since a connection from the home never looks for reasoning there) and that computer's list names it.
 A model the list does not name, a server with no model list, a differing line or a failed first check leaves that model to its own check there, as before.
@@ -536,7 +536,7 @@ A later change from the home checks a model there with that computer's own key, 
 An older computer drops `homeChecks` and checks each model itself.
 
 The connection saved there follows the home's by that account id.
-`DeviceSignIns.sendCustomDefinitions` (`src/core/devices/deviceSignIns.ts`) sends each computer in reach that takes the change the definitions of the home connections it follows, with secret headers by name only and never a key, in `inf:sign-ins:custom-definitions`: after any change to the home's models, whenever that computer's sign-ins change, and again after each contact, since it may have restarted.
+`DeviceSignIns.sendCustomDefinitions` (`src/core/devices/deviceSignIns.ts`) sends each computer in reach that takes the change the definitions of the home connections it follows, with secret headers by name only and never a key, in `miko:sign-ins:custom-definitions`: after any change to the home's models, whenever that computer's sign-ins change, and again after each contact, since it may have restarted.
 A definition is built from the home connection as saved; for one from the connection file that the file has since changed, the file's new definition, so that computer pauses with it, and a file connection the file no longer defines is left out.
 That computer applies them as it applies a connection file (`AccountVault.applyCustomHome`, `CustomApiAccountOwner.applyDefinition`, above): a new name, price or compaction at once, a changed limit or setting checks that model again with its own key, and a new address, protocol or headers pause it there until it is approved again there with **Approve again**.
 A home connection that is gone pauses it, never deleted, until it is disconnected there.

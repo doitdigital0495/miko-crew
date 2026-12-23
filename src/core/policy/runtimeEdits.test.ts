@@ -19,7 +19,7 @@ import { actionKey } from "./actionOrder";
  * leaves the working copy.
  */
 
-const work = mkdtempSync(join(tmpdir(), "inf-runtime-edits-"));
+const work = mkdtempSync(join(tmpdir(), "miko-runtime-edits-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 
 /** The home's gate under Full access. */

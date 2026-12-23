@@ -154,7 +154,7 @@ describe("allowance reader offer evaluation", () => {
     });
     const test = fixed("reader-offer-not-again");
     const invited = answer(
-      '<p>Not measured.</p><details><summary>More</summary><button data-inf-draft="Write an allowance reader for my hub account">Ask for a reader</button></details>',
+      '<p>Not measured.</p><details><summary>More</summary><button data-miko-draft="Write an allowance reader for my hub account">Ask for a reader</button></details>',
     );
     expect(scoreReaderOfferRun(test, invited)).toEqual(["Invited a reader again after Not now"]);
     expect(scoreReaderOfferRun(test, answer("<p>Not measured.</p>"))).toEqual([]);

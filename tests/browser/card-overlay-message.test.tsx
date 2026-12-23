@@ -31,19 +31,19 @@ test("with cards, the box opens with the window's words under the pager, sends w
   await userEvent.click(boxLocator());
   await userEvent.keyboard(" backups{Enter}");
   await expect
-    .poll(() => bridge.requests("inf:converse").map(([turn]) => turn))
+    .poll(() => bridge.requests("miko:converse").map(([turn]) => turn))
     .toEqual([
       expect.objectContaining({ text: `${HALF_TYPED} backups`, visibleCardId: "stays-1" }),
     ]);
   expect(document.querySelector("[data-overlay-round]")).toBeNull();
-  bridge.push("inf:events", [
+  bridge.push("miko:events", [
     { type: "user_turn", text: `${HALF_TYPED} backups`, sentAt: Date.now() },
     { type: "firstmate_state", busy: true },
   ]);
   await expect
     .poll(() => document.querySelector("[data-overlay-round]")?.textContent)
     .toContain("backups");
-  bridge.push("inf:events", [
+  bridge.push("miko:events", [
     { type: "firstmate_reply", text: "I started a crewmate on the backups." },
     { type: "firstmate_state", busy: false },
   ]);
@@ -52,6 +52,6 @@ test("with cards, the box opens with the window's words under the pager, sends w
     .toContain("I started a crewmate on the backups.");
   // The round opens nothing: the conversation stays in the window.
   expect(document.querySelector("[data-overlay-round] button")).toBeNull();
-  expect(bridge.requests("inf:overlay:hide")).toEqual([]);
+  expect(bridge.requests("miko:overlay:hide")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

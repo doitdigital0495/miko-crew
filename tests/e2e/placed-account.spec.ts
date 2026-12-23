@@ -56,7 +56,7 @@ test.afterEach(async () => {
 
 /** A project where it lives, a bare repository on this disk, and the home's clone of it. */
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-placed-account-");
+  const root = scratchDir("miko-crew-e2e-placed-account-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -105,7 +105,7 @@ function grokModels(port: number): string {
 
 async function homeAndComputer() {
   process.env.PI_OFFLINE = "1";
-  const userDataDir = scratchDir("infinitary-e2e-placed-account-home-");
+  const userDataDir = scratchDir("miko-crew-e2e-placed-account-home-");
   seedGrokKeys(userDataDir, [{ id: "acct_home", label: "Home", key: HOME_KEY }]);
   const quota = join(userDataDir, "quota");
   const generatedAt = new Date().toISOString();
@@ -128,7 +128,7 @@ async function homeAndComputer() {
   if (!port) throw new Error("The stand-in provider did not start.");
 
   const invite = await app.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-placed-account-computer-");
+  const dataDir = scratchDir("miko-crew-e2e-placed-account-computer-");
   seedGrokKeys(dataDir, THERE, PREFERRED.id);
   mkdirSync(join(dataDir, "pi-base"), { recursive: true });
   writeFileSync(join(dataDir, "pi-base", "models.json"), grokModels(port));

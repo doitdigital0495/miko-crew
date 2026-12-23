@@ -9,7 +9,7 @@
 // - The slow breath: the rings' light rises to breathMax and back once every
 //   breathS seconds, counted from when listening began.
 //
-// The phone draws the same rules (ios/Infinitary/InfinitaryApp/CharacterCalm.swift),
+// The phone draws the same rules (ios/MikoCrew/MikoCrewApp/CharacterCalm.swift),
 // from the same numbers.
 
 export const CALM = {

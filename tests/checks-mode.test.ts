@@ -15,8 +15,8 @@ import { scratchDir } from "./helpers/scratchDirs";
 
 /**
  * INF-800, the captain's approval: "Only the heavy checks: journeys, the
- * phone check and the replay gate". Anyone building Infinitary runs them on
- * their own computer; the git setting infinitary.checks = ci sends them
+ * phone check and the replay gate". Anyone building Miko Crew runs them on
+ * their own computer; the git setting mikocrew.checks = ci sends them
  * through CI, and inside CI they always run (docs/testing.md, "Where the
  * heavy checks run"). INF-2074 added typecheck and lint; INF-2273 leaves
  * every edited unit file's three total rounds local, outside this setting. Each case runs the real command a person types,
@@ -25,7 +25,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 const scripts = JSON.parse(readFileSync("package.json", "utf8")).scripts as Record<string, string>;
 
 function computer(setting?: string) {
-  const home = scratchDir("infinitary-checks-mode-");
+  const home = scratchDir("miko-crew-checks-mode-");
   const global = join(home, ".gitconfig");
   writeFileSync(global, setting ? `[infinitary]\n\tchecks = ${setting}\n` : "");
   const env: NodeJS.ProcessEnv = {
@@ -218,7 +218,7 @@ describe("where the heavy checks run", () => {
   it("refuses a setting it cannot read rather than guess", () => {
     const result = computer("CI").run("node scripts/checks-mode.ts phone");
     expect(result.status).not.toBe(0);
-    expect(result.stderr).toContain('infinitary.checks reads "CI"; it takes ci or local.');
+    expect(result.stderr).toContain('mikocrew.checks reads "CI"; it takes ci or local.');
   });
 });
 

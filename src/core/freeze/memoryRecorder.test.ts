@@ -13,7 +13,7 @@ import { MemoryRecorder, memorySplit, readMemoryRecord } from "./memoryRecorder"
 
 describe("the freeze recorder's memory reading", () => {
   it("records the process's own memory, split between the JavaScript heap and native memory", async () => {
-    const recordPath = join(scratchDir("infinitary-memory-reading-"), "memory.jsonl");
+    const recordPath = join(scratchDir("miko-crew-memory-reading-"), "memory.jsonl");
     // A buffer JavaScript still holds is native memory it references.
     const held = Buffer.alloc(32 * 1024 * 1024, 1);
     const recorder = new MemoryRecorder({
@@ -51,7 +51,7 @@ describe("the freeze recorder's memory reading", () => {
   });
 
   it("says the footprint is unknown, never zero, when the host cannot read it", async () => {
-    const recordPath = join(scratchDir("infinitary-memory-unknown-"), "memory.jsonl");
+    const recordPath = join(scratchDir("miko-crew-memory-unknown-"), "memory.jsonl");
     await new MemoryRecorder({ recordPath, footprint: async () => null }).read();
     await new MemoryRecorder({
       recordPath,
@@ -67,7 +67,7 @@ describe("the freeze recorder's memory reading", () => {
   });
 
   it("keeps only the newest readings, so the record never grows past its bound", async () => {
-    const recordPath = join(scratchDir("infinitary-memory-bound-"), "memory.jsonl");
+    const recordPath = join(scratchDir("miko-crew-memory-bound-"), "memory.jsonl");
     let minute = 0;
     const recorder = new MemoryRecorder({
       recordPath,
@@ -85,7 +85,7 @@ describe("the freeze recorder's memory reading", () => {
 
   // INA-450: the reading says how large each of the app's large caches is.
   it("records each held cache's count and size, and the board's rows", async () => {
-    const recordPath = join(scratchDir("infinitary-memory-caches-"), "memory.jsonl");
+    const recordPath = join(scratchDir("miko-crew-memory-caches-"), "memory.jsonl");
     const entry = { type: "user", message: { role: "user", content: "Goal: plan the summary." } };
     await new MemoryRecorder({
       recordPath,
@@ -102,7 +102,7 @@ describe("the freeze recorder's memory reading", () => {
 
   // INA-450: a cache that fails to read must not cost the reading its figures.
   it("keeps the reading's figures when a cache cannot be read", async () => {
-    const recordPath = join(scratchDir("infinitary-memory-unread-"), "memory.jsonl");
+    const recordPath = join(scratchDir("miko-crew-memory-unread-"), "memory.jsonl");
     await new MemoryRecorder({
       recordPath,
       held: () => {
@@ -116,7 +116,7 @@ describe("the freeze recorder's memory reading", () => {
 
   // INA-450: a line written before these fields still reads.
   it("still reads a line written without the new fields", () => {
-    const recordPath = join(scratchDir("infinitary-memory-older-"), "memory.jsonl");
+    const recordPath = join(scratchDir("miko-crew-memory-older-"), "memory.jsonl");
     const older = {
       at: "2026-12-22T16:35:00.000Z",
       pid: 4211,
@@ -141,7 +141,7 @@ describe("the freeze recorder's memory reading", () => {
       collect();
       await new Promise((resolve) => setTimeout(resolve, 20));
     };
-    const recordPath = join(scratchDir("infinitary-memory-collections-"), "memory.jsonl");
+    const recordPath = join(scratchDir("miko-crew-memory-collections-"), "memory.jsonl");
     const recorder = new MemoryRecorder({ recordPath });
     recorder.start();
     try {

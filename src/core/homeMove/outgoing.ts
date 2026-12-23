@@ -316,7 +316,7 @@ export class OutgoingHomeMove {
   /**
    * The Ready list for `deviceId`: each gap the captain should know before
    * moving there. `devices` asks your other devices to check that computer
-   * too, which only the move's own Ready list shows (`inf:home-move:ready`).
+   * too, which only the move's own Ready list shows (`miko:home-move:ready`).
    */
   async ready(
     deviceId: string,

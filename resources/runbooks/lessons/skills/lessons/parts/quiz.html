@@ -8,7 +8,7 @@
   .lesson-row { display: flex; gap: 8px; margin-top: 8px; }
 </style>
 <div id="lesson">
-  <div class="lesson-top"><div id="dots"></div><span id="count" class="inf-muted"></span></div>
+  <div class="lesson-top"><div id="dots"></div><span id="count" class="miko-muted"></span></div>
   <p id="prompt"></p>
   <div id="main" class="lesson-main">
     <div id="draw"></div>
@@ -46,7 +46,7 @@
     var firstTry = results.filter(function (r) { return r.firstTry; }).length;
     var summary = { n: items.length, done: results.length, firstTry: firstTry,
       items: results.map(function (r) { return [r.id, r.firstTry ? 1 : 0, r.misses, r.hints]; }) };
-    if (window.inf && inf.stage) inf.stage("round", JSON.stringify(summary));
+    if (window.miko && miko.stage) miko.stage("round", JSON.stringify(summary));
     return summary;
   }
   function show() {

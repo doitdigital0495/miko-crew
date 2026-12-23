@@ -91,7 +91,7 @@ test.describe("a panel of the captain's own changes the settings it names", () =
   let launched: LaunchedApp;
 
   test.beforeEach(async () => {
-    const userDataDir = scratchDir("infinitary-e2e-panel-settings-");
+    const userDataDir = scratchDir("miko-crew-e2e-panel-settings-");
     seedPersonalWorkspace(userDataDir, FIXTURE, PANEL);
     launched = await launchApp({ userDataDir, withMockProvider: true });
     await resizeWindow(launched.app, launched.page, { width: 1400, height: 900 });
@@ -112,8 +112,8 @@ test.describe("a panel from elsewhere changes settings only after the captain ag
   let source: string;
 
   test.beforeEach(async () => {
-    const userDataDir = scratchDir("infinitary-e2e-panel-settings-added-");
-    source = join(scratchDir("infinitary-e2e-panel-settings-source-"), PANEL);
+    const userDataDir = scratchDir("miko-crew-e2e-panel-settings-added-");
+    source = join(scratchDir("miko-crew-e2e-panel-settings-source-"), PANEL);
     cpSync(FIXTURE, source, { recursive: true });
     const manifest = JSON.parse(readFileSync(join(source, "manifest.json"), "utf8"));
     writeFileSync(

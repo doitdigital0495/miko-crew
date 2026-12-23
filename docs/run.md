@@ -1,14 +1,14 @@
-# Infinitary started by a command
+# Miko Crew started by a command
 
-How Infinitary runs with no window, started by a command: `<app> run` starts the whole app - its record, first mate, crew and scheduler - and keeps it running until it is stopped (INF-1228's approved plan, piece 1).
-It is for a computer or an account where nobody sits at Infinitary's window, such as a second macOS account that runs the crew while the everyday account only controls it.
+How Miko Crew runs with no window, started by a command: `<app> run` starts the whole app - its record, first mate, crew and scheduler - and keeps it running until it is stopped (INF-1228's approved plan, piece 1).
+It is for a computer or an account where nobody sits at Miko Crew's window, such as a second macOS account that runs the crew while the everyday account only controls it.
 
 ## Who owns what
 
 The app owns what no starter can do: running with no window, a clean stop, and an exit with its reason.
 Whatever runs the command owns everything about how it runs: when it starts (at boot, at login or by hand), as which account, whether it starts again after a crash or an update, its priority, its log and its settings file.
 So the app adds no option per setup: a macOS boot entry, a Linux service, a login item and a terminal all run the same command.
-Infinitary's own window is one more such starter: opened with no command running, it sets the command up with this account's service manager and opens beside it ("The window starts it" below).
+Miko Crew's own window is one more such starter: opened with no command running, it sets the command up with this account's service manager and opens beside it ("The window starts it" below).
 On screen the mode is called "started by a command", beside Settings' "Start at login"; the words server, service, daemon and headless stay off the app's screens (`docs/vocabulary.md`).
 
 ## The command
@@ -20,21 +20,21 @@ Chromium's own switches may stand before `run`, as they may before `work` (`comm
 The main entry (`src/main/index.ts`) reads the words before anything of the app loads (`runCommand`, `src/main/runCommand.ts`) and starts the app itself (`startApp`, `src/main/app.ts`) with no window:
 
 - **The same app.**
-  It opens the same data folder the app with its window opens in that account, holds the same single-instance lock, and starts the same core, connection and scheduler, so a device paired with that account's Infinitary reaches it as it reaches the window.
+  It opens the same data folder the app with its window opens in that account, holds the same single-instance lock, and starts the same core, connection and scheduler, so a device paired with that account's Miko Crew reaches it as it reaches the window.
 - **No window.**
   It opens no window, menu or icon in the top bar, and on a Mac its activation policy is `prohibited`, so macOS lists it as background-only with no Dock icon.
-  On a Mac it runs from a file of its own inside the app, so clicking Infinitary in the Dock, Spotlight or Finder, or `open -a`, starts the window beside it however busy the command is ("Opened while it runs" below).
+  On a Mac it runs from a file of its own inside the app, so clicking Miko Crew in the Dock, Spotlight or Finder, or `open -a`, starts the window beside it however busy the command is ("Opened while it runs" below).
   The only windows it draws are hidden pages: a task's browser and the checks of a card's demo recording or a preview's font.
   The last of them closing is no reason to quit.
 - **A display of its own on Linux.**
   Before Chromium opens a display, it starts Xvfb with a key of its own in the data folder, as the work mode does (`startOwnDisplay`, `src/main/ownDisplay.ts`; `docs/helper.md`, "No screen needed"), so its hidden pages draw with nobody logged in.
   Its graphics then run as a thread of the run (`--in-process-gpu`) and off the hardware, as the work mode's do, so they composite on that display too: a GPU process of its own would keep the desktop's `DISPLAY` the run started with, as the Linux user service starts it inside a desktop session, ask it for a window only the run's display has, and crash (#610).
-  With no Xvfb and no display, it says "Infinitary needs Xvfb to run on a computer with no screen." and "Install Xvfb with your system's software, then run this again." and exits 1.
+  With no Xvfb and no display, it says "Miko Crew needs Xvfb to run on a computer with no screen." and "Install Xvfb with your system's software, then run this again." and exits 1.
   With Xvfb that would not start and no display, it says so and why, in the work mode's words, and exits 1 (`docs/helper.md`, "No screen needed", "Xvfb that would not start").
 - **Nobody to ask.**
   Voice is not prepared, and an installed Linux app's checks at start (`docs/linux-packages.md`, "What the app checks at start") are said instead of asked: with no git it exits 1, and with Chromium's sandbox off it says so and runs, since its starter chose to start it that way.
 
-Once its core runs, it says "Infinitary is running here with no window, started by a command." on its output; the notes the app's parts leave go to the same output, each starting with `[`.
+Once its core runs, it says "Miko Crew is running here with no window, started by a command." on its output; the notes the app's parts leave go to the same output, each starting with `[`.
 While it holds the folder it keeps `run.json` there, with its process number, start time and an environment reading, and takes it away as it ends.
 On a Mac the environment's Keychain reading needs the app ready, and the app is ready only once the run's start has returned, so `run.json` is written first and takes the reading when it arrives, a moment later; until then `status` says no environment reading was recorded, and a reading that arrives after the run ended is not written (INF-1659's check on a disposable Mac found a run that waited for it never started).
 On Linux, and on an isolated or switched data folder, the reading is written with the note at once, so a run that ends right away, as with a settings file it cannot use, keeps it in its last stop.
@@ -43,32 +43,32 @@ A refused second start owns neither file, so it cannot replace the running comma
 
 ## Before it starts
 
-When the one-time move from Firstmate 3000 is due (`docs/saved-data-compatibility.md`, "The one-time move"), the run makes it in its terminal before Chromium opens either folder, then goes on from Infinitary's own folder (`runHandOverInTerminal`, `src/main/runHandOver.ts`).
+When the one-time move from Firstmate 3000 is due (`docs/saved-data-compatibility.md`, "The one-time move"), the run makes it in its terminal before Chromium opens either folder, then goes on from Miko Crew's own folder (`runHandOverInTerminal`, `src/main/runHandOver.ts`).
 The entry awaits the app's start before Electron is ready, so the move runs while no browser profile is open, and the run needs no second start.
 Its lines go to its output and are the window's hand-over in words a terminal shows:
 
 - **An older copy with no window.**
   When an older copy's background work or a run a command started holds the older folder, the run takes over from it as the window's hand-over does (`docs/saved-data-compatibility.md`, "An older copy still running"): it says "Stopping Firstmate 3000's background work" with the window's words, lets go of its background agent, asks it to save and stop, and waits up to fifteen seconds.
 - **Asking before forcing.**
-  A copy that has not let go by then is ended only when the person types yes at the run's terminal: Infinitary says "Firstmate 3000 has not stopped", that stopping it now ends it without waiting for it to save, and asks "Type yes to stop it now:".
+  A copy that has not let go by then is ended only when the person types yes at the run's terminal: Miko Crew says "Firstmate 3000 has not stopped", that stopping it now ends it without waiting for it to save, and asks "Type yes to stop it now:".
   Any other answer leaves it running and ends the run.
   A run with no terminal to answer, as a service manager starts one, never ends it: it says to run this again in a terminal to stop it now, and ends.
   Either way nothing is changed, and the agents the take-over let go start again.
 - **The move, step by step.**
   It says where the move starts and that Firstmate 3000's folder stays as a recovery copy, how much it copies, when it checks the copy, how far it is at most every fifteen seconds, and when the work is in.
-  Once the work is in, it turns start at login on as the older app had it and hands the older background to Infinitary's label, as the window's move does.
+  Once the work is in, it turns start at login on as the older app had it and hands the older background to Miko Crew's label, as the window's move does.
 - **A stop meanwhile.**
-  Ctrl-C, SIGTERM or SIGHUP while it hands over stops the move before its copy is checked, with nothing changed, starts again the agents the take-over let go, says "Infinitary stopped." and exits 0; the move starts again the next time Infinitary runs.
+  Ctrl-C, SIGTERM or SIGHUP while it hands over stops the move before its copy is checked, with nothing changed, starts again the agents the take-over let go, says "Miko Crew stopped." and exits 0; the move starts again the next time Miko Crew runs.
   At the question, Ctrl-C answers it the same way.
 - **What only the window asks.**
-  When both folders hold work, the run says to open Infinitary with its window once to choose the work it opens, then run this again.
+  When both folders hold work, the run says to open Miko Crew with its window once to choose the work it opens, then run this again.
   An older copy with its window open keeps the person's own Quit: the run says to quit it, then run this again.
 
 Any other reason the move cannot go on now - another launch moving the same folders, newer saved work, too little room, or a failed copy - ends the run with 1, saying what happened and what to do on its error output.
 
 ## Opened while it runs
 
-On a Mac, a click on Infinitary in the Dock, Spotlight or Finder, or `open -a`, starts the app's window while a command runs, even one too busy or stuck to answer anything.
+On a Mac, a click on Miko Crew in the Dock, Spotlight or Finder, or `open -a`, starts the app's window while a command runs, even one too busy or stuck to answer anything.
 Such a click goes to a running copy that lives at the app's folder or runs the app's main executable, and a command whose main thread is stuck never answers it.
 So the packaged app has two executables of its own, both compiled from `scripts/mac-app-launcher.m` and put in place by `scripts/place-mac-app-launcher.mjs` in electron-builder's `afterPack` (`scripts/after-pack.mjs`): the main executable, `Contents/MacOS/<name>`, in place of Electron's, and beside it the background file, `Contents/MacOS/<name> Background`.
 Each starts Electron as Electron's own executable does, after one choice.
@@ -91,7 +91,7 @@ A command an earlier version started runs from the main executable until it ends
 
 ## Stopping and its reasons
 
-Ctrl-C, SIGTERM or SIGHUP stops it the way quitting the app does: the core stops its crew, scheduler and connection (`deferCoreDisposal`, `src/main/lifecycle.ts`), it says "Infinitary stopped.", and it exits 0.
+Ctrl-C, SIGTERM or SIGHUP stops it the way quitting the app does: the core stops its crew, scheduler and connection (`deferCoreDisposal`, `src/main/lifecycle.ts`), it says "Miko Crew stopped.", and it exits 0.
 On Windows, where one program cannot ask another to stop cleanly, Stop writes `run-stop.json` in the data folder instead, and the run stops the same way once it reads one written after its own start ("On Windows" below).
 On every system, a stop for one run alone - a window that lets the command go, or Start it here over a run started by hand - writes `run-stop-for.json` naming that run by its process and start, never a signal to its process number, which another program may have taken by the time it arrives; only that run honours it.
 A run reads these files, and a force stop asked of it, only once its folder and saved data are accepted, so a run that refuses its folder ends with them as they were, and one still starting reads a stop asked meanwhile once it has started.
@@ -102,12 +102,12 @@ When it cannot start, it says why on its error output and exits 1, where the app
 
 | Why | What it says |
 | --- | --- |
-| The app is already open in this account, or another command runs it | "Infinitary is already open here, as this user." and "Quit it, then run this again." |
-| Infinitary's one-time move from Firstmate 3000 cannot go on now ("Before it starts" above) | what stopped it and what to do, such as "Firstmate 3000 is still open here, and it holds your saved work. Quit Firstmate 3000, then run this again." |
+| The app is already open in this account, or another command runs it | "Miko Crew is already open here, as this user." and "Quit it, then run this again." |
+| Miko Crew's one-time move from Firstmate 3000 cannot go on now ("Before it starts" above) | what stopped it and what to do, such as "Firstmate 3000 is still open here, and it holds your saved work. Quit Firstmate 3000, then run this again." |
 | A move holds the folder | the refusal page's title and reason, as two lines |
 | The folder moved, or newer saved work is in it | the refusal page's title and reason, as two lines, and it exits 65 (`EX_DATAERR`) instead of 1 |
-| This account's Infinitary controls a first mate on another computer (`docs/view.md`) | "Infinitary here controls your first mate on another computer, so there is nothing for a command to run here." and "Leave it from Infinitary's window here first, then run this again." |
-| Anything else stopped its start | "Infinitary could not start: " and the reason |
+| This account's Miko Crew controls a first mate on another computer (`docs/view.md`) | "Miko Crew here controls your first mate on another computer, so there is nothing for a command to run here." and "Leave it from Miko Crew's window here first, then run this again." |
+| Anything else stopped its start | "Miko Crew could not start: " and the reason |
 
 A run its own agent started (`startedByAgent`) on a folder that controls a first mate on another computer says the same words but ends with 0, and on a Mac or Linux takes that agent's files away first, as a run whose first mate moved does (`RunLife.endControls`, `forgetRunAgentFiles`): such a folder stays a view until a person leaves it, so the agent would only start the same end again, ten seconds after each under launchd's KeepAlive and the Linux unit's restart, and at each login.
 On Windows the run leaves its Task Scheduler task, which starts it once per login and never again after a clean end; the window that opens as the view takes that task away (`letViewAgentGo`, `docs/view.md`).
@@ -115,7 +115,7 @@ On Windows the run leaves its Task Scheduler task, which starts it once per logi
 The folder moved and newer saved work stay until a person acts, so starting the same version again only meets the same refusal; their 65 lets a starter that starts a failed run again spare them (`RUN_REFUSED_EXIT`, `src/main/runCommand.ts`), as the Linux service does ("Starting at boot" below), while a move's hold goes by itself.
 
 A run whose first mate moved to another computer ends for good (`docs/devices.md`, "Moving the first mate"): it says "Your first mate moved to another computer, so this run ends for good.", forgets its background so nothing starts it again, and exits 0.
-A run reset from a computer that controls it ends for good the same way (`docs/reset.md`, "A first mate with no window"): it says "Infinitary here was reset, so this run ends for good, and Infinitary opens on the welcome screen next time.", and a window beside it starts again, which finishes the reset.
+A run reset from a computer that controls it ends for good the same way (`docs/reset.md`, "A first mate with no window"): it says "Miko Crew here was reset, so this run ends for good, and Miko Crew opens on the welcome screen next time.", and a window beside it starts again, which finishes the reset.
 A move that failed after the first mate stopped, or that the captain answered with Start my first mate here again, ends the run with 75 as an update does, so its background starts it again here with nothing lost.
 It says "Your first mate starts again here, so this run ends." and "Start it again if nothing starts it for you.", and records the stop as `restart`, so a window beside it shows its ordinary stop words, never an update's.
 
@@ -136,7 +136,7 @@ The file is one JSON object, read once as the run starts, relative to where the 
   The run's output notes `[host-env] children search the settings path, <n> entries`.
 
 `path` is the only setting; any other name refuses rather than being ignored, so a misspelled `paths` never starts a run that searches none of the folders it meant.
-A file it cannot use ends the run before its core starts: it says "Infinitary could not use the settings file <file>: <reason>." and "Fix the file, then run this again." on its error output, keeps both lines as its last stop for `status`, and exits 78 (`EX_CONFIG`), so a starter can tell a file to fix from another failed start (`RUN_SETTINGS_EXIT`, `src/main/runCommand.ts`).
+A file it cannot use ends the run before its core starts: it says "Miko Crew could not use the settings file <file>: <reason>." and "Fix the file, then run this again." on its error output, keeps both lines as its last stop for `status`, and exits 78 (`EX_CONFIG`), so a starter can tell a file to fix from another failed start (`RUN_SETTINGS_EXIT`, `src/main/runCommand.ts`).
 The reasons are a missing or unreadable file, a folder, text that is not JSON, anything but one object, a setting it does not know, no `path`, a `path` that is not a list of folders, and a folder that is not a full path or holds the separator (`readRunSettings`, `src/main/runSettings.ts`).
 `--settings` with no file prints the usage and exits 2.
 The file is the starter's, as the account and the start are: the app never writes it, and it holds no sign-in, since Claude signs in only where someone is logged in ("Not yet").
@@ -179,11 +179,11 @@ The status command itself never queries the Keychain or creates a display, so an
 
 ## A link by command
 
-`<app> link` prints a one-use link another computer's Infinitary joins with at its first launch, and `<app> link --phone` prints a code the phone app scans, with the same link under it (INF-1228's approved plan, piece 3).
-It asks the Infinitary running in this account, started by a command or with its window, so the link joins that app's first mate; it starts nothing, opens no window, takes no lock and works on Linux without a display.
+`<app> link` prints a one-use link another computer's Miko Crew joins with at its first launch, and `<app> link --phone` prints a code the phone app scans, with the same link under it (INF-1228's approved plan, piece 3).
+It asks the Miko Crew running in this account, started by a command or with its window, so the link joins that app's first mate; it starts nothing, opens no window, takes no lock and works on Linux without a display.
 It finds the data folder as `status` does, and asks at that folder's phone door with the door's key (`docs/devices.md`, "A phone that joins by its address"), so `DevicePairing` makes the link exactly as Settings -> Devices does: one use, ten minutes, and for a phone the addresses a phone reaches first.
 The words above the link are the ones Settings -> Devices shows (`LINK_SAY`, `src/shared/devices.ts`), and the line under it says how long it works.
-For a phone, after those words and just above the code, it prints where the phone gets Infinitary: the App Store sentence with the listing's address (`settingsDevicesPanelPhoneAppStore`, `APP_STORE_PAGE` in `src/shared/sitePages.ts`), and under it, once Infinitary is listed on Google Play, the Google Play sentence with that listing's address (`settingsDevicesPanelPhoneGooglePlay`, `GOOGLE_PLAY_PAGE`), which Settings -> Devices shows as codes instead of words (`phoneAppStores`).
+For a phone, after those words and just above the code, it prints where the phone gets Miko Crew: the App Store sentence with the listing's address (`settingsDevicesPanelPhoneAppStore`, `APP_STORE_PAGE` in `src/shared/sitePages.ts`), and under it, once Miko Crew is listed on Google Play, the Google Play sentence with that listing's address (`settingsDevicesPanelPhoneGooglePlay`, `GOOGLE_PLAY_PAGE`), which Settings -> Devices shows as codes instead of words (`phoneAppStores`).
 On Linux and Windows, when this computer's own firewall may keep the other computer out, it then prints what Settings -> Devices says of it, two lines and the one line to run, such as `sudo ufw allow 47623/tcp` (`firewallWords`; `docs/devices.md`, "A home's firewall"); a server started by a command has no window to show it.
 The phone's code is drawn from the same modules as the one in Settings -> Devices (`phoneCodeModules`, `src/shared/phoneCode.ts`), in half blocks, black on white whatever the terminal's own colors, with the margin a camera needs.
 `--json` prints one object instead, `schemaVersion` 1, `for` (`computer` or `phone`), `link` and `expiresAt`; it draws no code and reads no firewall.
@@ -192,10 +192,10 @@ With no link it exits 1 and says why on its error output:
 
 | What it read | What it says |
 | --- | --- |
-| No door answers and no app holds the data folder | "Infinitary is not running here, as this user." and "Start it with infinitary run, or open it, then run this again." |
-| An app holds the folder but no door answers, as an older app or one that has not opened its door yet | "Infinitary is open here, but it did not answer this command." and "Quit it and start it again, then run this again." |
-| This account's Infinitary controls a first mate on another computer (`docs/view.md`) | "Infinitary here controls your first mate on another computer." and "Make the link on that computer instead." |
-| Pairing made no link, as when the saved device list is unreadable | "Infinitary here could not make a link: " and pairing's reason |
+| No door answers and no app holds the data folder | "Miko Crew is not running here, as this user." and "Start it with infinitary run, or open it, then run this again." |
+| An app holds the folder but no door answers, as an older app or one that has not opened its door yet | "Miko Crew is open here, but it did not answer this command." and "Quit it and start it again, then run this again." |
+| This account's Miko Crew controls a first mate on another computer (`docs/view.md`) | "Miko Crew here controls your first mate on another computer." and "Make the link on that computer instead." |
+| Pairing made no link, as when the saved device list is unreadable | "Miko Crew here could not make a link: " and pairing's reason |
 
 An app holds the folder when Chromium's lock there is held: on a Mac or Linux the lock names its process, which must be alive, and on Windows it is a file that names none, read as held while the app keeps it open (`lockHolder`, `src/main/runCommand.ts`).
 The link reaches this command's output alone: the door writes it to no log, and the command is this account's, as the door's key is.
@@ -203,12 +203,12 @@ The link reaches this command's output alone: the door writes it to no log, and 
 
 ## Control from another computer
 
-Another computer's Infinitary that joins a first mate a command started controls it as it controls any first mate (`docs/view.md`, "What the window asks"), and the same rule answers a view of a first mate with its window.
+Another computer's Miko Crew that joins a first mate a command started controls it as it controls any first mate (`docs/view.md`, "What the window asks"), and the same rule answers a view of a first mate with its window.
 What is left to a command's own first mate is its window's absence:
 
 - **Pages it would open.**
-  Every page such a first mate would open in a browser goes to each computer that controls it as the push `inf:app:open-page` (`startCore`'s `startedByCommand`, `src/core/index.ts`), since nobody sits at its computer; `docs/view.md`, "Pages it would open", says what the view does with it.
-  Google's sign-in page goes as `inf:app:sign-in-page` instead, so that computer can pass the browser's return back (`docs/view.md`, "A sign-in that returns to the first mate's computer").
+  Every page such a first mate would open in a browser goes to each computer that controls it as the push `miko:app:open-page` (`startCore`'s `startedByCommand`, `src/core/index.ts`), since nobody sits at its computer; `docs/view.md`, "Pages it would open", says what the view does with it.
+  Google's sign-in page goes as `miko:app:sign-in-page` instead, so that computer can pass the browser's return back (`docs/view.md`, "A sign-in that returns to the first mate's computer").
 - **General.**
   General leaves out that computer's Start at login, Dock, dictation and panels switch, which are set at its own window ("The window opened beside it" below), as on any view.
 - **First launch.**
@@ -218,7 +218,7 @@ What is left to a command's own first mate is its window's absence:
 ## After an update
 
 Every account on a computer runs the one installed app, so updating it in one account replaces the program a command runs in another.
-Once a minute the run reads which file the installed program is - its device, inode and time, so a replaced file reads as another whatever its version says - and once it is another, it says "Infinitary here was updated, so this run ends." and "Start it again to run the new version.", stops as it does on a signal, and exits 75 (`EX_TEMPFAIL`), so a starter that starts it again only after a failure starts the new version too (`followInstalledProgram`, `src/main/runCommand.ts`).
+Once a minute the run reads which file the installed program is - its device, inode and time, so a replaced file reads as another whatever its version says - and once it is another, it says "Miko Crew here was updated, so this run ends." and "Start it again to run the new version.", stops as it does on a signal, and exits 75 (`EX_TEMPFAIL`), so a starter that starts it again only after a failure starts the new version too (`followInstalledProgram`, `src/main/runCommand.ts`).
 The program is the app's executable, or the AppImage file its runtime names (`APPIMAGE`).
 A program that cannot be read, as while an update moves the app into place, is read again a minute later.
 A development run may stand in the program with `INFINITARY_RUN_PROGRAM` and how often it is read with `INFINITARY_RUN_PROGRAM_EVERY_MS`; an installed app reads neither.
@@ -233,7 +233,7 @@ A deb or an rpm asks the system for a password to install, which a command with 
 
 ## The window starts it
 
-Opening Infinitary's window with no command running starts `<app> run` in the background and opens the window beside it, so the first mate never runs in the window's program (INF-1352's plan, piece 7, the captain's answer starter=login-agent: "The window sets it up in the background through the seam a work computer uses, so a crash restarts it and Start at login keeps it").
+Opening Miko Crew's window with no command running starts `<app> run` in the background and opens the window beside it, so the first mate never runs in the window's program (INF-1352's plan, piece 7, the captain's answer starter=login-agent: "The window sets it up in the background through the seam a work computer uses, so a crash restarts it and Start at login keeps it").
 The window asks this account's own service manager, as a computer that runs work sets up `<app> work run` (`docs/helper.md`, "In the background"; `startRunAgent`, `src/core/helper/runAgent.ts`):
 
 - **On a Mac** it loads an agent into this user's session, labelled `<bundle id>.run` (`.dev.run` for the local dev bundle and an isolated run from source, `runLabelOf`; `pnpm dev` on the person's own data takes the installed app's label).
@@ -263,7 +263,7 @@ A login item the window had before moves to the command the first time the windo
 **Joining another computer** from beside the command: the command's first mate is this computer's own, so joining stops it and lets the agent go, its files and the Linux service with it, and the window becomes a view of the other computer (`ShellJoins.join`, `src/main/shellJoin.ts`).
 It is offered only while the command running is the one the window's agent started, and stops that run, and on a Mac or Linux the agent's job with any run it started again meanwhile, never a run started by hand; beside a command started by hand it is not offered (`docs/view.md`, "Following along").
 While no command runs, and none the window started or restarted is still waiting to welcome it, the shell accepts a pasted link's join as well, though the window shows its stopped notice then rather than the first-launch group: it starts no command, lets the agent go with no stop file or signal, so only a run its own Mac or Linux job started meanwhile ends with that job, and a command started by hand meanwhile keeps going; joining by its address and following along wait for the command the window starts (`joinTarget`'s `owned: null`, `followsAdded`'s `pastes`).
-Joining by its address works there too, as an installed app's first launch offers it (INF-1827, INF-4935): the command's first mate keeps this computer's SSH trust and Infinitary's own key, so the window asks it each step with `inf:devices:link-at`, and it signs in to the other computer and answers the link to the window's program alone, never its page (`BesideWindow.linkAt`, `PROGRAM_ONLY_CHANNELS`).
+Joining by its address works there too, as an installed app's first launch offers it (INF-1827, INF-4935): the command's first mate keeps this computer's SSH trust and Miko Crew's own key, so the window asks it each step with `miko:devices:link-at`, and it signs in to the other computer and answers the link to the window's program alone, never its page (`BesideWindow.linkAt`, `PROGRAM_ONLY_CHANNELS`).
 The window then joins with the held link as a pasted one joins, stopping the command as above.
 A command from before that request does not list the `join-by-address-beside` change, and the window says it could not ask that computer for a link.
 Beside a boot entry the window did not set up, which would start the command again at the next boot, joining is refused, by its link or its address.
@@ -271,14 +271,14 @@ Beside a boot entry the window did not set up, which would start the command aga
 ## Quit and Stop
 
 Quitting the window closes only the window: the command's first mate and crew keep working (the captain's answer quit=window-only).
-Settings -> General says so beside the window, as its first row, and offers Stop, which the person presses twice, as Purge (`StopCommandRow`, `src/renderer/src/settings/GeneralTab.tsx`; `inf:app:stop-command`).
+Settings -> General says so beside the window, as its first row, and offers Stop, which the person presses twice, as Purge (`StopCommandRow`, `src/renderer/src/settings/GeneralTab.tsx`; `miko:app:stop-command`).
 Stop signals the command as a terminal's stop does, so it stops its crew cleanly and exits 0, and neither the agent nor the service starts it again (`stopRunningCommand`, `src/main/runCommand.ts`).
-The window then shows its notice, and Start it here starts the command again through the service manager; opening Infinitary again starts it too.
-The window says it stands beside a command as `byCommand` on what this app is (`inf:devices:this-mac`).
+The window then shows its notice, and Start it here starts the command again through the service manager; opening Miko Crew again starts it too.
+The window says it stands beside a command as `byCommand` on what this app is (`miko:devices:this-mac`).
 
 ## The window opened beside it
 
-Opening Infinitary's window in the same account while the command runs opens the window as a view of the command's first mate, over its local door (INF-1352's plan, piece 6, the captain's answer window_joins=join, which reverses INF-1228's "It says a command started Infinitary here, and quits").
+Opening Miko Crew's window in the same account while the command runs opens the window as a view of the command's first mate, over its local door (INF-1352's plan, piece 6, the captain's answer window_joins=join, which reverses INF-1228's "It says a command started Miko Crew here, and quits").
 The window asks before it asks for the single-instance lock, since a process the lock refused never becomes ready: `run.json` names a live process that holds Chromium's lock, which on a Mac and on Linux is a link naming its holder (`SingletonLock`, `<host>-<pid>`), and on Windows a file, `lockfile`, its holder keeps open for writing, so it says only that some program holds it (`runningByCommand`, `lockHolder`).
 A note a crashed run left names a process that is gone or holds no lock, so the window starts the command as above, or, where it cannot, opens with its own first mate unless a start entry is about to start the command again ("When the command stops" below).
 
@@ -296,13 +296,13 @@ The first mate stores each setting once and tells the window, the window applies
 - **A browser profile of its own.**
   Two programs cannot share one browser profile, so the window keeps its own in `window-profile` inside the data folder and holds its single-instance lock there, so a second launch brings the same window forward and only one window opens beside a command (`windowProfileDir`, `src/main/runCommand.ts`).
 - **The look and the keys follow the first mate's** (look_here=follow).
-  The window draws with the first mate's theme, size, wash and panel layout and installs its keys, on this computer only: it reads them at each welcome and follows every `inf:shell:preferences` after, so a change the first mate makes itself reaches the window (`ViewLook.follow`, `src/main/view/viewLook.ts`).
-  A change made in this window's Settings goes to the first mate, which keeps it; changed keys go with `inf:settings:keys:set` and are read with `inf:settings:keys:get`.
+  The window draws with the first mate's theme, size, wash and panel layout and installs its keys, on this computer only: it reads them at each welcome and follows every `miko:shell:preferences` after, so a change the first mate makes itself reaches the window (`ViewLook.follow`, `src/main/view/viewLook.ts`).
+  A change made in this window's Settings goes to the first mate, which keeps it; changed keys go with `miko:settings:keys:set` and are read with `miko:settings:keys:get`.
   The window keeps a copy in its profile's `look` folder, which it draws with before the first mate answers and while the command is down.
   A view on another computer keeps its own look and keys, as before.
 - **Show in Dock and Start at login** (dock=split).
-  Show in Dock is the first mate's setting: the window applies it to its own program at each welcome and whenever the first mate says it changed (`inf:presence:dock`), and the command's own Dock call does nothing.
-  Start at login is the system's setting for what starts at login, so the window reads and changes it - the command's agent or service where the window can start the command, otherwise its own login item: the first mate asks the window (`inf:own-window:ask`, answered with `inf:own-window:answer`; `OwnWindow`, `src/core/ownWindow.ts`), whether Settings here asked or the first mate did on the captain's words.
+  Show in Dock is the first mate's setting: the window applies it to its own program at each welcome and whenever the first mate says it changed (`miko:presence:dock`), and the command's own Dock call does nothing.
+  Start at login is the system's setting for what starts at login, so the window reads and changes it - the command's agent or service where the window can start the command, otherwise its own login item: the first mate asks the window (`miko:own-window:ask`, answered with `miko:own-window:answer`; `OwnWindow`, `src/core/ownWindow.ts`), whether Settings here asked or the first mate did on the captain's words.
   With no window open the first mate answers what the data folder last remembered (`start-at-login.json`) and refuses a change in plain words (`OWN_WINDOW_WORDS`, `src/shared/ownWindow.ts`).
 - **Notifications** (notifications=window).
   The window posts the first mate's card-worthy moments to this computer's Notification Center, as a view on another computer posts them (`ViewNotices`, `src/main/view/viewNotices.ts`; `docs/view.md`, "Notifications").
@@ -310,13 +310,13 @@ The first mate stores each setting once and tells the window, the window applies
 - **What only a window can do** (extras=same-piece).
   A page of a task's browser that asks for a file gets this window's file picker, and with no window open it gets no file, as when the captain chooses none.
   A crewmate's `capture_panel` is photographed by this window's program, which draws the panels, and with no window open the capture says no window was found (`docs/personal-panels.md`, "Placed on the rail").
-  The window tells the first mate when it comes to the front, which refreshes a stale reading of the plan's allowance (`inf:own-window:focused`), and when dictation's first-use microphone step is done (`inf:voice:primed`).
-  It also says when it comes to the front and when it leaves it (`inf:window:front`), and whether someone is at this computer (`inf:window:someone-here`), at each change and again at each welcome: the first mate's program has no window of its own, so this is how its phone sender knows the captain is here and holds a card's push until they leave (`docs/phone-push.md`, "When the computer sends").
-  The first mate forgets both when the window's connection drops, and tells the window when the captain acted on a phone (`inf:window:captain-on-phone`).
-  A runbook's folder opens here: the window asks the first mate which folder (`inf:runbooks:folder`) and opens it itself.
+  The window tells the first mate when it comes to the front, which refreshes a stale reading of the plan's allowance (`miko:own-window:focused`), and when dictation's first-use microphone step is done (`miko:voice:primed`).
+  It also says when it comes to the front and when it leaves it (`miko:window:front`), and whether someone is at this computer (`miko:window:someone-here`), at each change and again at each welcome: the first mate's program has no window of its own, so this is how its phone sender knows the captain is here and holds a card's push until they leave (`docs/phone-push.md`, "When the computer sends").
+  The first mate forgets both when the window's connection drops, and tells the window when the captain acted on a phone (`miko:window:captain-on-phone`).
+  A runbook's folder opens here: the window asks the first mate which folder (`miko:runbooks:folder`) and opens it itself.
   The first mate makes a built-in's read-only copy in its own program's temporary folder (`HostCapabilities.temporaryDir`).
 - **Who may ask.**
-  The window says it is open on its own connection (`inf:own-window:here`) at each welcome, and the first mate forgets it when that connection drops.
+  The window says it is open on its own connection (`miko:own-window:here`) at each welcome, and the first mate forgets it when that connection drops.
   These requests are `reach: "home"`, so no paired computer asks them (`src/shared/channels/ownWindow.ts`).
 - **Panels.**
   The captain's panels draw in this window as in every window (`docs/view.md`, "Panels in every window").
@@ -348,19 +348,19 @@ While the first mate is out of reach the window reads the command's own records 
   That start notes which ended command the person answered (`run-started-here.json` in the data folder), so no later launch waits for that same end again.
 - **The notice.**
   It covers the whole window; Escape does not close it, Tab moves between its buttons, and Quit is always there (`CommandStopped`, `src/renderer/src/devices/CommandStopped.tsx`; the design skill's `components/devices/CommandStopped.prompt.md`).
-  Its words say "started by a command" and how it ended (`COMMAND_NOTICE_WORDS`, `src/shared/commandNotice.ts`), and the window hears it as `command` on what this app is (`inf:devices:this-mac`).
+  Its words say "started by a command" and how it ended (`COMMAND_NOTICE_WORDS`, `src/shared/commandNotice.ts`), and the window hears it as `command` on what this app is (`miko:devices:this-mac`).
   Beside the program the window started itself, where the person never ran a command, the notice carries `byWindow` and its line speaks of their first mate instead, from the message catalog; a command the person set up keeps the words above.
   On a Mac, if that start never produces a run, the window reads launchd's log for this account's job since that start and shows launchd's own line when macOS supplies one it knows: a start failure, or a start held in on-demand-only mode (`macStartReason`, `src/main/macStartReason.ts`).
   A standard account may not be allowed to read the log; the notice says so instead of presenting that refusal as the start's cause.
   Before the stopped notice for a run its agent owes a start - a crash, an update's or a restart's exit 75, or a start that never welcomed the window - a window on a Mac asks launchd once, until a run welcomes it again, to start that run directly (`kickRunAgent`); a run that comes is waited for as any start, and where launchd ran nothing the notice says macOS never ran the first mate.
 - **A command that runs and does not answer** (INF-4622).
   A command that is alive but never opens its door, or welcomes the window and never answers its first asks, would otherwise leave the window waiting with no end and no word why; after an update a person saw no window at all, back when the window drew only after its first answers.
-  Once a running command has stayed out of reach for thirty seconds past the window's own wait to join, or has not answered the asks of a welcome for thirty seconds, the window stops waiting for it, draws from the copy of the look it keeps, and the notice says Infinitary is not answering, with Start it here beside Quit (`not-answering`, `BesideWindow.firstAnswers`).
+  Once a running command has stayed out of reach for thirty seconds past the window's own wait to join, or has not answered the asks of a welcome for thirty seconds, the window stops waiting for it, draws from the copy of the look it keeps, and the notice says Miko Crew is not answering, with Start it here beside Quit (`not-answering`, `BesideWindow.firstAnswers`).
   The wait for a welcome's answers belongs to the connection it came on, so the notice still comes when the command's records could not be read at the welcome and come back during the wait.
   The notice is about the run behind that connection, as its local door named it, so its buttons never end a run that took the folder since.
   A door from an earlier version names no run, so its notice names none: it offers no Restart it, and its Start it here stops nothing, so the app starting again finds the folder held and joins whichever run holds it again; its words say so, that Start it here connects to it again (`retries`).
   A notice that went up while the records could not be read cannot say whose run it is; the window reads them again once a second, and once they read, the notice for that same run offers Restart it where the window's own agent started it.
-  Where the silent run is the one the window's own agent started, as the same reading of the records says (`ownedRunOf`), and its note says a force stop can end it (`recovers`, written once its reading thread has said it read the folder `run-force/`, which the run makes on every platform, not merely that it started, and taken back while its readings of it fail, and on a Mac or Linux taken back too once the pipe its helper holds is no longer the one at its path, looked at whenever the folder changes and every ten seconds besides, and given again only while it is, so a folder made again since, or the pipe alone taken away, never gives it back, and, on a Mac or Linux, its helper below has said it is ready, holding the pipe in a group the run leads; on Windows only where the run wrote its birth; and taken back should either of them fail later), the notice is the window's own (`byWindow`) and offers Restart it first (`inf:app:restart-command`, `BesideWindow.restartCommand`): the starter has the run end itself by force, since one that does not answer may never act on a polite stop, and once no program runs under its number asks its service manager to start the job as at a login (`restartRunAgent`: launchd's `kickstart` without `-k`, systemd's `start`, or Task Scheduler's `/Run`), each of which starts nothing where the job already runs, so a run the job started again meanwhile is never ended.
+  Where the silent run is the one the window's own agent started, as the same reading of the records says (`ownedRunOf`), and its note says a force stop can end it (`recovers`, written once its reading thread has said it read the folder `run-force/`, which the run makes on every platform, not merely that it started, and taken back while its readings of it fail, and on a Mac or Linux taken back too once the pipe its helper holds is no longer the one at its path, looked at whenever the folder changes and every ten seconds besides, and given again only while it is, so a folder made again since, or the pipe alone taken away, never gives it back, and, on a Mac or Linux, its helper below has said it is ready, holding the pipe in a group the run leads; on Windows only where the run wrote its birth; and taken back should either of them fail later), the notice is the window's own (`byWindow`) and offers Restart it first (`miko:app:restart-command`, `BesideWindow.restartCommand`): the starter has the run end itself by force, since one that does not answer may never act on a polite stop, and once no program runs under its number asks its service manager to start the job as at a login (`restartRunAgent`: launchd's `kickstart` without `-k`, systemd's `start`, or Task Scheduler's `/Run`), each of which starts nothing where the job already runs, so a run the job started again meanwhile is never ended.
   The window waits under the notice that its first mate is starting again, joins the command that comes back, and offers Restart it again should that one not answer either.
   Until the owned run's note says so, the window reads the records again once a second and the notice offers Start it here alone; while the notice is up it keeps reading them once a second, so a note that stops saying it takes Restart it away from a notice already shown.
   The starter reads the note again as it acts, and asks no force stop of a run whose note no longer says one can end it.
@@ -381,7 +381,7 @@ While the first mate is out of reach the window reads the command's own records 
   On a Mac they come from `ps`, only where they start with this program's own path, joined with spaces, so a word of a switch's value may look like `run`; a real `run` always stays a word of its own, so words with no `run` among them are a window's and any others are not known.
   On a Windows PC, whose lock names no holder, a command holds a pipe of its own, named from the folder, from once it holds the lock until it ends, so a command refused the lock never holds it, never during a folder move or on a folder it refuses, so a holder with that pipe is a command (`commandPipe`); a pipe is no file in the folder and goes with its program, so a command that ended leaves nothing behind.
   A holder with no such pipe is not known, since a command from before that pipe, or one that could not hold it, holds none either: it is waited for until it answers, notes itself or lets the lock go.
-  A holder that still shows nothing when it is read again, as a window from before windows answered, or one never shown to be a command that lets the lock go, read once or not yet, as such a window on a Windows PC quit before its pipe was read, or one that took the lock after the launch's read and refused its ask unseen, has the launch ask the person once whether to open Infinitary here once it closes, or leave it (the default); Leave it quits the launch at once.
+  A holder that still shows nothing when it is read again, as a window from before windows answered, or one never shown to be a command that lets the lock go, read once or not yet, as such a window on a Windows PC quit before its pipe was read, or one that took the lock after the launch's read and refused its ask unseen, has the launch ask the person once whether to open Miko Crew here once it closes, or leave it (the default); Leave it quits the launch at once.
   A holder shown to be a command that lets the lock go asks the person nothing, and the launch starts again; another holder seen in its place, by another process number or, on Windows, its pipe gone while the lock stays held, was never read, so one that lets the lock go before the launch reads it has the person asked too.
   Electron never becomes ready in a launch refused the lock before it was ready, as every window launch asks for it, so the launch shows no box itself: a copy of the program started for that one word shows it and says which button was pressed, asking for no lock on the data folder and using a profile of its own kept in it (`askPersonWord`, `src/main/personWord.ts`).
   That profile is a folder the launch made in the data folder under a name no one else chose (`word-profile-` and six random letters, `wordProfileIn`), with the copy's temporary folder inside it (`TEMP`, `TMP` and `TMPDIR`, which a Mac and Linux read first), apart from the private temporary folder a window or run clears at its start, so the copy's temporary files have a place from its start and keep it.
@@ -397,7 +397,7 @@ While the first mate is out of reach the window reads the command's own records 
   So that one launch's next word never meets its previous word's copy, a launch asks its words in turn (`oneWordAtATime`): a word taken away answers only once its copy has ended and let the profile go, and the next word is asked only then, and only if it is still wanted; two separate launches asking at once use a profile each, as above.
   A folder move carries the profile, its record and anything the copy left in them into the moved folder as it is, never counts them as saved work and never copies an older folder's into it (`isWordState`, `docs/saved-data-compatibility.md`); a copy that runs while the folder is set aside may then show nothing.
   On Windows the launch keeps that profile only where its data folder was kept private (`docs/windows-private-files.md`); a folder refused, or never judged, makes none, and the word counts as not shown.
-  The copy starts as the launch did, on Linux from its AppImage file only where the launch runs from that file's mount (`readLinuxInstallation`), never from an `APPIMAGE` it only inherited, and on a Mac keeps out of the Dock, so the Infinitary the word names there is the only one to click.
+  The copy starts as the launch did, on Linux from its AppImage file only where the launch runs from that file's mount (`readLinuxInstallation`), never from an `APPIMAGE` it only inherited, and on a Mac keeps out of the Dock, so the Miko Crew the word names there is the only one to click.
   The launch holds the copy's input open while it lives, so the copy and its box end when the launch takes the word away, ends or dies, even where the launch could not end the copy itself.
   On Windows, where Electron gives a program no input to read, the copy instead looks every half second for the launch by the process number it was started with (`endWithRequesterGone`) and ends once that launch is gone.
   Only a press the copy said in full, of a button its box has, and ended on cleanly counts, past the empty lines Electron on Windows writes to a program's output of its own; a copy that could not be made, started or show its box, that crashed, or that said anything else counts as a word not shown, and the launch says the word in its own output.
@@ -406,7 +406,7 @@ While the first mate is out of reach the window reads the command's own records 
   While the question is up the launch keeps watching the folder without taking its lock: a window that answers or a run that notes itself takes the question away and ends the launch as it would have, and a holder it sees take the lock is watched as the first one was, asked once and told apart by what it shows, its pipe and its words included, so a window that takes over answers or is told by its words; where the lock names no holder (Windows), one holder that follows another with no free moment between them is not seen.
   Open here acts on the folder as it is then: free, the launch starts again; held, it watches that holder first.
   A holder that shows it is a window quits the launch at once: its ask brought that window forward, as every version's second launch does.
-  A Mac app from before windows answered that outlived its last window opens nothing at the ask, so a launch that told it by its words says that Infinitary is already open and to click it in the Dock before it quits, unless a window's answer by then confirms it (`endRefusedLaunch`, `src/main/runReopen.ts`).
+  A Mac app from before windows answered that outlived its last window opens nothing at the ask, so a launch that told it by its words says that Miko Crew is already open and to click it in the Dock before it quits, unless a window's answer by then confirms it (`endRefusedLaunch`, `src/main/runReopen.ts`).
   The launch sends that window nothing: macOS reaches one process of several only with the person's consent to control the app, and its open of the app's bundle may reach another running copy, or start one where none runs, so it could reopen a copy the person quit.
   That word is made only when it is shown, and taken away once a window answers or the holder lets the folder go, so it never stays up after the window it names answered or quit.
   How the word ended is read when it closes, as before it is made: a window's answer ends the launch; that holder gone, as a window the person quit, with the folder left free starts nothing, so a window quit stays quit; gone with the folder taken by another program, the launch watches that holder as the first one, asked once and told apart by what it shows.
@@ -466,7 +466,7 @@ Its command names Chromium's X11 platform (`--ozone-platform=x11` before `run`),
 To start it at boot with nobody logged in, the user must linger: it asks `loginctl enable-linger --no-ask-password <user>`, which systemd allows some accounts, and otherwise prints "To start it whenever this computer starts, before anyone logs in, an administrator runs this once:" and `sudo loginctl enable-linger <user>`, the line the Linux join prints (`afterLogout`, `docs/devices.md`).
 The service starts the run again ten seconds after a failure, so an update's exit 75 runs the new version, but not after a clean stop (0), a settings file to fix (78) or a data folder this version refuses (65, both `RestartPreventExitStatus`, `BOOT_UNIT_KEEPS_STOPPED`); what the run says goes to the user's journal (`journalctl --user -u <label>.service`), which the command names.
 After every end of its run, a clean stop, a refused start and a crash alike, the service lets go of this user's AppImage mounts nothing serves any more (`ExecStopPost`, `LEFT_MOUNTS`, `src/core/helper/serviceLifecycle.ts`): systemd ends what is left in the run's group as soon as the run has ended, the AppImage's own FUSE server among them, nearly always before that server took its mount down, and each mount it left would count against FUSE's limit (`mount_max`, 1000 by default) until no AppImage could start there.
-It starts the service now, unless another Infinitary holds the data folder (the window, or a run started by hand): then it says the service starts the next time instead, so it never fails beside it; a run of the service itself restarts with the new file.
+It starts the service now, unless another Miko Crew holds the data folder (the window, or a run started by hand): then it says the service starts the next time instead, so it never fails beside it; a run of the service itself restarts with the new file.
 `--settings <file>` names a settings file ("A settings file" above) for the service's run, by its full path; a file it cannot use is said now with the run's own words and exit 78, and nothing is written.
 `--off` takes the service and its link away and stops it; when the user lingers it also prints how an administrator turns that off (`lingerStays`), since the app never turns linger off itself.
 When systemd refuses the stop and the service may still run, `--off` says so with systemd's words and exits 1, with the service and its link already gone; it asks for the stop every time, so running it again stops the run once systemd lets it (`systemdLifecycle`'s checked stop, `src/core/helper/serviceLifecycle.ts`).
@@ -487,7 +487,7 @@ So the agent loads only in the logged-in session (`LimitLoadToSessionType` `Aqua
 It runs at the priority of an app the person started, as the home's own work runs (INF-247).
 It starts the run again after a failure, so an update's exit 75 runs the new version, but not after a clean stop (0); launchd cannot spare one exit code, so a settings file to fix (78) and a data folder this version refuses (65) are started again every ten seconds, launchd's own wait, and said in the log each time.
 What the run says goes to `~/Library/Logs/<label>.log`, which the command names.
-When the account is logged in it starts the agent now (`launchctl bootstrap gui/<uid>`), unless another Infinitary holds the data folder, as on Linux; a run of the agent itself starts again with the new file.
+When the account is logged in it starts the agent now (`launchctl bootstrap gui/<uid>`), unless another Miko Crew holds the data folder, as on Linux; a run of the agent itself starts again with the new file.
 Otherwise it says the agent starts the next time the account logs in.
 An earlier version wrote a system job for an administrator to copy into `/Library/LaunchDaemons` (INF-1362).
 The command takes that version's own copy in `~/Library/LaunchDaemons` away; one still in place starts first at boot and holds the data folder, so the command prints the line that takes it away, `sudo launchctl bootout system/<label> 2>/dev/null; sudo rm -f /Library/LaunchDaemons/<label>.plist`.
@@ -502,7 +502,7 @@ On Windows the start entry is a task in this user's own Task Scheduler, under th
 `<app> start-at-boot` registers it with a trigger at this user's sign-in, with `schtasks /Create /XML`, which needs no administrator for a task that runs as the user who registers it and only while they are signed in.
 The task as registered is kept in the data folder as `run-task.xml`, the file `schtasks` reads, so whether it is in place and whether it starts at sign-in are read from that file without asking Task Scheduler, whose answers are in the computer's own language.
 It runs only while the user is signed in: it stops when they sign out, and nothing runs while the computer waits at its sign-in screen, which the command says.
-It starts the run now unless another Infinitary holds the data folder, and otherwise says it starts at the next sign-in.
+It starts the run now unless another Miko Crew holds the data folder, and otherwise says it starts at the next sign-in.
 Task Scheduler never starts a run again after it ends, so a crash, or an update's 75 from a package installed by hand, waits for the next sign-in or the window, which offers Start it here at once (`entryRestarts`); after the app's own update the installer opens that window.
 `--settings <file>` and its refusal are as on Linux.
 `--off` deletes the task and leaves a run going alone, since Task Scheduler's own end of a task ends its program at once, with no clean stop.
@@ -558,7 +558,7 @@ Its last test starts a crewmate whose step stays open, quits the window and open
 `src/main/linkCommand.test.ts` holds the words after `link`, the readings with no answering door, the printed code read back module by module, and the output; `src/core/devices/phoneDoor.test.ts` holds the door's answer and refusals.
 `tests/e2e/run-control.spec.ts` starts the built app as `<app> run` with the mock provider and Google's stand-in, joins a second app at its first launch with the link `link --json` prints, and from it opens Intelligence with a card's Open settings button, Usage, Automation and Integrations by command, saves a projects folder typed as its path there after a missing one is refused, and signs in to Google, whose page that app's browser opens; once the run stops its own data holds both.
 Its second test, against a first mate with its window, also opens that computer's Knowledge from the second app and adds a stand-in computer to it from that app's Devices, then removes it.
-`src/main/startAtBoot.test.ts` holds `start-at-boot` against a stand-in systemd and logind: the service it writes, linger allowed, refused or already on, an Infinitary already open, a settings file, `--off`, no systemd, and `help run`; and on a Mac against a stand-in launchd: the login agent it writes, read back as launchd reads it, started now in a logged-in session or left for the next log in, an Infinitary already open, the window's own agent it takes the place of, a login agent saved by hand, an earlier version's system job and the administrator's line that takes it away, quoted where its folder has a space, a settings file and `--off` with and without that system job.
+`src/main/startAtBoot.test.ts` holds `start-at-boot` against a stand-in systemd and logind: the service it writes, linger allowed, refused or already on, a Miko Crew already open, a settings file, `--off`, no systemd, and `help run`; and on a Mac against a stand-in launchd: the login agent it writes, read back as launchd reads it, started now in a logged-in session or left for the next log in, a Miko Crew already open, the window's own agent it takes the place of, a login agent saved by hand, an earlier version's system job and the administrator's line that takes it away, quoted where its folder has a space, a settings file and `--off` with and without that system job.
 `src/main/runStatus.test.ts` holds the account path a run hands to its host and the status it returns without guessing.
 `src/main/host/claudeKeychainAccess.integration.test.ts` checks real unlocked, locked and missing disposable stores through the child process; `keychainProcess.integration.test.ts` proves a blocked status call leaves its parent responsive.
 `src/core/connection/connection.reach.test.ts`, `src/shared/ipc.test.ts`, `src/core/devices/homeLink.test.ts`, `src/main/shell.test.ts` and `src/core/core.connection.test.ts` hold what such a view may ask and is refused, the welcome's field, a replayed page left unopened, and the page the real core sends instead of opening it; `src/renderer/src/devices/viewWords.test.tsx`, `src/renderer/src/settings/SettingsScreen.test.tsx` and `src/renderer/src/app/commandRefusals.test.ts` hold the sections, words and commands.

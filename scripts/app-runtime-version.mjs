@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// app-runtime-version.mjs - the version a RUNNING Infinitary reports
+// app-runtime-version.mjs - the version a RUNNING Miko Crew reports
 // about itself (docs/alpha.md "The signed channel workflow"). An alpha
 // carries its logical version X.Y.Z-alpha.N in its packaged package.json and
 // only the numeric core X.Y.Z in its two bundle-version fields, so the
@@ -12,7 +12,7 @@
 // on a throwaway profile). Chromium names the port it chose in the profile's
 // DevToolsActivePort file; the probe finds the app's window there and calls
 // the app's own healthcheck in it - `window.infinitary.app.healthcheck()`, or
-// `window.firstmate`'s for an app from before the Infinitary rename -
+// `window.firstmate`'s for an app from before the Miko Crew rename -
 // answered in the main process by Electron's `app.getVersion()` - then
 // prints the version. Plain Node: the release gates run it on the signing
 // runner, against the signed app, with nothing installed for it.

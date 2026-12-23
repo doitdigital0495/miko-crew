@@ -20,11 +20,11 @@ describe("bridge v2", () => {
       expect(FRAME_BRIDGE_SCRIPT).toContain(`${verb}: function`);
     }
     // The v1 affordances agent-authored card bodies rely on stay, under
-    // Infinitary's names and Firstmate 3000's (a data-fm- hook is read as
+    // Miko Crew's names and Firstmate 3000's (a data-fm- hook is read as
     // its data-inf- twin).
-    expect(FRAME_BRIDGE_SCRIPT).toContain("window.infAction");
+    expect(FRAME_BRIDGE_SCRIPT).toContain("window.mikoAction");
     expect(FRAME_BRIDGE_SCRIPT).toContain("window.fmAction");
-    expect(FRAME_BRIDGE_SCRIPT).toContain("[data-inf-action]");
+    expect(FRAME_BRIDGE_SCRIPT).toContain("[data-miko-action]");
     expect(FRAME_BRIDGE_SCRIPT).toContain('var OTHERS = ["fm"]');
     expect(FRAME_BRIDGE_SCRIPT).toContain("Object.freeze(fm)");
     expect(FRAME_BRIDGE_SCRIPT).not.toContain("</script");
@@ -146,7 +146,7 @@ describe("bridge v2", () => {
     ).toBe(false);
     expect(frameRequestSchema.safeParse({ verb: "unsubscribe" }).success).toBe(false);
     expect(
-      frameRequestSchema.safeParse({ verb: "invoke", channel: "inf:cards:list" }).success,
+      frameRequestSchema.safeParse({ verb: "invoke", channel: "miko:cards:list" }).success,
     ).toBe(false);
   });
 

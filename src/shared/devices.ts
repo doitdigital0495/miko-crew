@@ -68,7 +68,7 @@ export function deviceTakesWork(device: {
 }
 
 /**
- * Whether a computer can build Infinitary from its home's source
+ * Whether a computer can build Miko Crew from its home's source
  * (docs/devices.md, "Matching the home's build"): a Mac, or one that never
  * said its system; never a Linux computer or a Windows PC.
  */
@@ -129,10 +129,10 @@ export function systemRunsWork(system: DeviceSystem | undefined): boolean {
 }
 
 /**
- * Whether a computer that runs work gets a newer Infinitary only by an
+ * Whether a computer that runs work gets a newer Miko Crew only by an
  * install there (docs/devices.md, "Updating"): a Windows PC, which no home
  * sends a build and which has no updater of its own yet. Its home says to
- * install the newer Infinitary on that PC rather than offer Update.
+ * install the newer Miko Crew on that PC rather than offer Update.
  */
 export function installedThere(device: { system?: DeviceSystem | undefined }): boolean {
   return device.system === "windows";
@@ -140,7 +140,7 @@ export function installedThere(device: { system?: DeviceSystem | undefined }): b
 
 /** What a home says of a computer it cannot update, on another version. */
 export function installItThereWords(label: string): string {
-  return `Infinitary cannot update ${label} from here yet. Install the newer Infinitary on ${label}, and it carries on with the new version.`;
+  return `Miko Crew cannot update ${label} from here yet. Install the newer Miko Crew on ${label}, and it carries on with the new version.`;
 }
 
 /**
@@ -179,7 +179,7 @@ export const PAIRING_LINK_TTL_MS = 10 * 60 * 1000;
  * about 14.4 minutes. Thirty minutes leaves the person about 15 minutes to
  * carry the command to that Mac and type yes, more than the 2.3 a ten-minute
  * link left them at that rate, and keeps both fitting, with five minutes to
- * run it, until the app passes about 700 MB. A command that gets Infinitary from here alone keeps
+ * run it, until the app passes about 700 MB. A command that gets Miko Crew from here alone keeps
  * `PAIRING_LINK_TTL_MS`.
  */
 export const DOWNLOAD_COMMAND_LINK_TTL_MS = 30 * 60 * 1000;
@@ -188,8 +188,8 @@ export const DOWNLOAD_COMMAND_LINK_TTL_MS = 30 * 60 * 1000;
 export const PAIRING_LINK_PREFIX = "infinitary://join?";
 
 /**
- * Every scheme a pasted link may carry: Infinitary's, which this build
- * writes, and Firstmate 3000's, which a computer from before the Infinitary
+ * Every scheme a pasted link may carry: Miko Crew's, which this build
+ * writes, and Firstmate 3000's, which a computer from before the Miko Crew
  * rename wrote and still shows. Both read the same link.
  */
 export const PAIRING_LINK_PREFIXES = [PAIRING_LINK_PREFIX, "firstmate3000://join?"] as const;
@@ -331,13 +331,13 @@ export function buildPairingLink(link: PairingLink): string {
 export function parsePairingLink(text: string): PairingLink {
   const trimmed = text.trim();
   const prefix = PAIRING_LINK_PREFIXES.find((known) => trimmed.startsWith(known));
-  if (!prefix) throw new Error(`This is not a link to join Infinitary on another ${COMPUTER.one}.`);
+  if (!prefix) throw new Error(`This is not a link to join Miko Crew on another ${COMPUTER.one}.`);
   const query = new URLSearchParams(trimmed.slice(prefix.length));
   const parts: Record<string, string> = {};
   for (const [name, value] of query) {
     const part = LINK_PARTS[name as keyof typeof LINK_PARTS];
     if (!part || part in parts)
-      throw new Error(`This link to join Infinitary on another ${COMPUTER.one} is damaged.`);
+      throw new Error(`This link to join Miko Crew on another ${COMPUTER.one} is damaged.`);
     parts[part] = value;
   }
   const parsed = pairingLinkSchema.safeParse({
@@ -345,7 +345,7 @@ export function parsePairingLink(text: string): PairingLink {
     ...(parts.also ? { also: parts.also.split(",").filter((at) => at.length > 0) } : {}),
   });
   if (!parsed.success)
-    throw new Error(`This link to join Infinitary on another ${COMPUTER.one} is damaged.`);
+    throw new Error(`This link to join Miko Crew on another ${COMPUTER.one} is damaged.`);
   return parsed.data;
 }
 
@@ -383,7 +383,7 @@ export const deviceFoldSchema = z.strictObject({
 });
 export type DeviceFold = z.infer<typeof deviceFoldSchema>;
 
-/** The feed's one line once a Mac's two entries are one (`inf:devices:fold`). */
+/** The feed's one line once a Mac's two entries are one (`miko:devices:fold`). */
 export function deviceFoldedLine(device: {
   name: string;
   user?: string;
@@ -452,7 +452,7 @@ export const deviceOtherVersionSchema = z.strictObject({
 export type DeviceOtherVersion = z.infer<typeof deviceOtherVersionSchema>;
 
 /**
- * The Infinitary app open on a device now, as its connection's hello said it
+ * The Miko Crew app open on a device now, as its connection's hello said it
  * (docs/devices.md, "Each copy's version"): the version it runs, absent when
  * the app is too old to say one; for a computer, `than` when that version is
  * older or newer than this computer's and `same` when it is this computer's.
@@ -642,7 +642,7 @@ export function servedAwayWord(
 }
 
 /**
- * How long after Infinitary starts on the home a computer that runs work,
+ * How long after Miko Crew starts on the home a computer that runs work,
  * not heard from since, reads connecting rather than out of reach: each one
  * dials the home again every few seconds (docs/devices.md, "Updating").
  */
@@ -740,12 +740,12 @@ export const deviceViewSchema = z.strictObject({
    */
   otherVersion: deviceOtherVersionSchema.optional(),
   /**
-   * The version of Infinitary its work runs, while connected on this
+   * The version of Miko Crew its work runs, while connected on this
    * computer's version; one on another version says it in `otherVersion`.
    */
   workVersion: z.string().min(1).max(64).optional(),
   /**
-   * The Infinitary app open on it now, while it controls this computer:
+   * The Miko Crew app open on it now, while it controls this computer:
    * its version, and how it compares with this computer's. Absent while no
    * app is open there, when this computer cannot tell.
    */
@@ -819,7 +819,7 @@ export const deviceViewSchema = z.strictObject({
   packageLine: z.string().min(1).max(2048).optional(),
   /**
    * `packageLine` is a guess: its hello is older than the package kind's
-   * and names none, so the line updates Infinitary's Ubuntu package, which
+   * and names none, so the line updates Miko Crew's Ubuntu package, which
    * it may not run. Sent beside `packageLine` alone.
    */
   packageLineUbuntu: z.literal(true).optional(),
@@ -881,7 +881,7 @@ export const deviceViewSchema = z.strictObject({
   earlier: z.array(z.string().min(1).max(64)).max(16).optional(),
   /**
    * Out of reach with started tasks that can move: how many the home can
-   * carry on to another computer (`inf:devices:carry-on`). An independent
+   * carry on to another computer (`miko:devices:carry-on`). An independent
    * review follows its builder, so it is not counted; Remove now stops it.
    * Absent from a home without that change.
    */
@@ -1197,11 +1197,11 @@ export function deviceNamed(
 function appVersionLine(device: { system?: DeviceSystem | undefined }, version: DeviceAppVersion) {
   if (isPhone(device))
     return version.app ? `Its app has version ${version.app}.` : "Its app did not say its version.";
-  if (!version.app) return "Its app has an older Infinitary, too old to say its version.";
-  if (version.same) return `Its app has Infinitary ${version.app}, as ${HERE.this} does.`;
+  if (!version.app) return "Its app has an older Miko Crew, too old to say its version.";
+  if (version.same) return `Its app has Miko Crew ${version.app}, as ${HERE.this} does.`;
   if (version.than)
-    return `Its app has Infinitary ${version.app}, ${version.than} than ${HERE.this}'s.`;
-  return `Its app has Infinitary ${version.app}.`;
+    return `Its app has Miko Crew ${version.app}, ${version.than} than ${HERE.this}'s.`;
+  return `Its app has Miko Crew ${version.app}.`;
 }
 
 /**
@@ -1244,15 +1244,15 @@ export const deviceWords = {
     }
     const has =
       other.app && other.than
-        ? `Has Infinitary ${other.app}, ${other.than} than ${HERE.this}'s.`
+        ? `Has Miko Crew ${other.app}, ${other.than} than ${HERE.this}'s.`
         : other.app
-          ? `Has Infinitary ${other.app}, another version than ${HERE.this}'s.`
+          ? `Has Miko Crew ${other.app}, another version than ${HERE.this}'s.`
           : other.than
-            ? `Has ${other.than === "older" ? "an older" : "a newer"} Infinitary than ${HERE.this}.`
-            : `Has another version of Infinitary than ${HERE.this}.`;
+            ? `Has ${other.than === "older" ? "an older" : "a newer"} Miko Crew than ${HERE.this}.`
+            : `Has another version of Miko Crew than ${HERE.this}.`;
     const said = other.takesWork ? has : `${has} It takes no new work until it is updated.`;
     // One no home can update is updated by an install there.
-    if (itself) return `${said} Install the newer Infinitary on that computer.`;
+    if (itself) return `${said} Install the newer Miko Crew on that computer.`;
     // Match on one too old for the update order makes the command to run
     // there instead, whatever installed it: the routes below are the order's.
     if (other.updateBy !== "connection") return said;
@@ -1275,7 +1275,7 @@ export const deviceWords = {
     const work = device.workVersion;
     const lines: string[] = [];
     if (app) lines.push(appVersionLine(device, app));
-    if (work) lines.push(`Its work runs Infinitary ${work}, as ${HERE.this} does.`);
+    if (work) lines.push(`Its work runs Miko Crew ${work}, as ${HERE.this} does.`);
     return lines.length > 0 ? lines.join(" ") : null;
   },
 
@@ -1307,17 +1307,17 @@ export const deviceWords = {
 /**
  * What a new link says to the person who will use it, in Settings ->
  * Devices' panel and from `infinitary link` (docs/run.md, "A link by
- * command"): a computer's, pasted into Infinitary there at its first launch,
+ * command"): a computer's, pasted into Miko Crew there at its first launch,
  * and a phone's, scanned as its code or pasted there.
  */
 export const LINK_SAY = {
   computer: [
     `Your first mate stays on ${HERE.this}. Your other ${COMPUTER.one} will show it and can run work for it.`,
-    `Paste this link into Infinitary on your other ${COMPUTER.one}, at its first launch.`,
+    `Paste this link into Miko Crew on your other ${COMPUTER.one}, at its first launch.`,
   ],
   phone: [
     `Your first mate stays on ${HERE.this}. Your phone shows its cards and Activity.`,
-    "Scan the code inside Infinitary on your phone, or paste this link there.",
+    "Scan the code inside Miko Crew on your phone, or paste this link there.",
   ],
 } as const;
 
@@ -1345,5 +1345,5 @@ export const automaticStartupWords = {
   unavailable: "automatic startup not set up",
   unknown: "automatic startup not checked",
   guidance: "This setup does not start work at login.",
-  unchecked: "Infinitary could not check automatic startup here.",
+  unchecked: "Miko Crew could not check automatic startup here.",
 };

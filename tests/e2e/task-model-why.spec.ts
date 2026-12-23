@@ -245,8 +245,8 @@ async function readWhy(why: Locator) {
 
 test("the task record explains why its crewmate got its model, and the hover summary does not", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-model-why-");
-  const fixtureDir = scratchDir("infinitary-model-why-quota-");
+  const userDataDir = scratchDir("miko-crew-model-why-");
+  const fixtureDir = scratchDir("miko-crew-model-why-quota-");
   seedAccounts(userDataDir, fixtureDir, Date.now());
   const taskId = startCrewTask(userDataDir);
   const options = {
@@ -254,7 +254,7 @@ test("the task record explains why its crewmate got its model, and the hover sum
     userDataDir,
     env: {
       INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir,
-      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-model-why-claude-")),
+      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-model-why-claude-")),
     },
   };
   let launched = await launchSignedInClaude(CLAUDE_ACCOUNT, {

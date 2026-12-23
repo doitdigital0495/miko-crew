@@ -38,7 +38,7 @@ export type ActionLine = {
     | "integrations";
   tier: ActionTier;
   /** A core request, or a window's own that only a window answers (`WINDOW_ONLY_CHANNELS`). */
-  change: CoreInvokeChannel | "inf:keyboard:reminders:set" | null;
+  change: CoreInvokeChannel | "miko:keyboard:reminders:set" | null;
   channels?: CoreInvokeChannel[];
   handover?: "settings" | "subscriptions" | "projects" | "devices";
   /**
@@ -72,7 +72,7 @@ export type ActionLine = {
   ) => HandoverOffer;
   /** A second read an offer needs beside `current`, as the Settings row it opens reads it. */
   offerReads?: CoreInvokeChannel;
-  current: CoreInvokeChannel | "inf:keyboard:reminders" | null;
+  current: CoreInvokeChannel | "miko:keyboard:reminders" | null;
   value: z.ZodType;
   line: string;
   /** The line as served on a home of this system, where its words differ by system; `line` elsewhere. */

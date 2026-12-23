@@ -35,7 +35,7 @@ async function restOnWords(page: Page, row: Locator) {
 }
 
 test("every Activity line reads in full beside the panel; keys and collapsed header keep their own focus", async () => {
-  const userDataDir = scratchDir("infinitary-line-preview-");
+  const userDataDir = scratchDir("miko-crew-line-preview-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const task = seedTask(tasks, {

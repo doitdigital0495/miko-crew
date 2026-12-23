@@ -27,7 +27,7 @@ source:
   "#next":
     "064e29330dd32907"
 title: Projets
-description: Comment ajouter un projet à Infinitary, y réunir plusieurs dépôts, lui donner des étiquettes, concentrer la fenêtre sur un seul projet, choisir comment ses changements sont fusionnés et le retirer.
+description: Comment ajouter un projet à Miko Crew, y réunir plusieurs dépôts, lui donner des étiquettes, concentrer la fenêtre sur un seul projet, choisir comment ses changements sont fusionnés et le retirer.
 ---
 
 Un projet est ce sur quoi travaille votre équipage : un dépôt, ou plusieurs qui vont ensemble, comme une app et son service.
@@ -49,7 +49,7 @@ Vous pouvez ajouter un projet de deux façons.
 La ligne **Ajouter un projet** a quatre boutons :
 
 1. **Dossier sur cet ordinateur** ajoute un dossier que vous avez déjà.
-   Si le dossier n’utilise pas encore git, Infinitary y initialise git avec un premier commit vide.
+   Si le dossier n’utilise pas encore git, Miko Crew y initialise git avec un premier commit vide.
 2. **Dépôt GitHub**, **Dépôt GitLab** ou **Dépôt Bitbucket** clone un projet depuis l’endroit où il est hébergé.
    Choisissez-le dans **Vos dépôts GitHub**, utilisez **Trouver un dépôt** pour chercher, ou collez son lien.
    Avec beaucoup de dépôts, certains peuvent ne pas avoir été vérifiés, et la liste le signale ; collez un lien pour en ajouter un qui manque.
@@ -62,7 +62,7 @@ Les projets déjà ajoutés ne bougent jamais quand vous le changez.
 
 **Clé des tâches** est facultative.
 Tapez jusqu’à quatre lettres ou chiffres, et les tâches du prochain projet sont numérotées avec.
-Laissez-la vide, et Infinitary fabrique une clé à partir du nom du projet.
+Laissez-la vide, et Miko Crew fabrique une clé à partir du nom du projet.
 
 Pour un projet chez un autre hébergeur, demandez à votre second.
 
@@ -70,7 +70,7 @@ Si des comptes sont limités à certains projets, **Ajouter un projet** les affi
 
 ## Votre connexion GitHub, GitLab ou Bitbucket {#your-github-gitlab-or-bitbucket-sign-in}
 
-Pour cloner un projet et proposer ses changements, Infinitary utilise votre connexion à GitHub, GitLab ou Bitbucket.
+Pour cloner un projet et proposer ses changements, Miko Crew utilise votre connexion à GitHub, GitLab ou Bitbucket.
 
 Si vous n’êtes pas connecté quand vous appuyez sur **Dépôt GitHub**, **Dépôt GitLab** ou **Dépôt Bitbucket**, la ligne affiche **Se connecter à GitHub**, **Se connecter à GitLab** ou **Se connecter à Bitbucket** au lieu de vos projets.
 Ce bouton ouvre **Réglages → Intégrations**, où se trouvent vos connexions ; voir [Intégrations](/fr/integrations/).
@@ -133,7 +133,7 @@ Pour réunir deux projets, déplacez les dépôts de l’un dans l’autre.
 
 Chaque projet garde sa propre liste d’étiquettes, comme bogue, fonctionnalité ou idée.
 Une étiquette a un nom et une description qui dit quelles tâches y entrent.
-Les étiquettes vous aident à retrouver et à grouper des tâches, et rien d’autre dans Infinitary n’en tient compte.
+Les étiquettes vous aident à retrouver et à grouper des tâches, et rien d’autre dans Miko Crew n’en tient compte.
 
 La page d’un projet liste ses étiquettes sous **Étiquettes**, chacune avec le nombre de tâches qui la portent.
 
@@ -178,7 +178,7 @@ Fermez le résumé et la lumière revient.
 Chaque clé de tâche dans l’en-tête d’une carte, son texte, son titre et son fil, la page d’une tâche, le panneau Activité et les Réglages a une partie projet, comme `WEB` dans `WEB-12` : pointez-la pour voir les nombres et les dépôts de ce projet.
 
 Appuyez sur le **×** à côté de la pastille (**Afficher tous les projets**), ou choisissez **Tous les projets** dans la rangée, pour tout revoir.
-Infinitary se souvient de votre focus quand vous le redémarrez.
+Miko Crew se souvient de votre focus quand vous le redémarrez.
 
 Sur votre iPhone ou iPad, touchez **Filtre** à droite de la barre du haut pour concentrer le téléphone sur un projet.
 Le téléphone garde son propre focus pour chaque ordinateur, à part de celui de votre ordinateur.
@@ -208,12 +208,12 @@ Un projet qui n’existe que sur cet ordinateur ne propose que **fusion locale**
 
 Quand un changement est prêt, son équipier vous apporte une carte de fusion.
 Le bouton de la carte dit ce qu’il fait, comme **Fusionner la demande de tirage**, **Fusionner la branche** ou **Fusionner dans le prochain lot**.
-Si les vérifications sont encore en cours, le bouton indique **Fusionner une fois les vérifications réussies**, et Infinitary fusionne dès qu’elles réussissent.
+Si les vérifications sont encore en cours, le bouton indique **Fusionner une fois les vérifications réussies**, et Miko Crew fusionne dès qu’elles réussissent.
 
 Sur un projet en demandes de tirage groupées, le panneau **Lots** vous laisse gérer ses lots à la main, et votre second fait de même quand vous le lui demandez.
 **Démarrer maintenant** lance le lot en attente avant la fin de l’attente entre les lots.
 **Mettre en pause** retient les nouveaux lots, même au-delà de cette attente et après un redémarrage, jusqu’à ce que vous appuyiez sur **Reprendre**.
-Ces boutons fonctionnent de la même façon dans la fenêtre d’Infinitary sur un autre ordinateur qui contrôle votre second.
+Ces boutons fonctionnent de la même façon dans la fenêtre de Miko Crew sur un autre ordinateur qui contrôle votre second.
 **Arrêter** ferme le lot en cours de vérification après vous l’avoir demandé : ses modifications reviennent en tête de file, gardent leur approbation et attendent en pause jusqu’à ce que vous les lanciez.
 Ses vérifications encore en cours là où se trouve le projet sont annulées, sauf sur Bitbucket Data Center, dont les vérifications sont lancées par un autre service.
 **Réessayer** apparaît en premier sur un lot retenu lorsqu’un réglage bloque la fusion, qu’aucune réparation n’y travaille ou que rien ne le fait avancer (sa réparation s’est arrêtée, aucune vérification ne tourne et aucune correction n’est en route) ; il recombine le lot et relance toutes les vérifications.
@@ -249,7 +249,7 @@ La description d’une demande de tirage contient l’histoire du changement, sa
 Sur GitHub, un changement **Minutieux** la termine par une fiche de revue, masquée sur la page, seulement quand les vérifications du projet en lisent une.
 
 **Signaler l’aide de l’IA** est activé pour un projet dont les changements passent par des demandes de tirage.
-Quand un équipier relit la demande de tirage d’une autre personne, le commentaire qu’il publie commence par une ligne qui dit qu’un équipier d’Infinitary l’a écrit.
+Quand un équipier relit la demande de tirage d’une autre personne, le commentaire qu’il publie commence par une ligne qui dit qu’un équipier de Miko Crew l’a écrit.
 Modifiez la ligne et appuyez sur **Enregistrer**, ou désactivez l’interrupteur pour ne pas l’ajouter.
 
 ## Réglages depuis les fichiers d’un projet {#settings-from-a-projects-files}
@@ -291,8 +291,8 @@ Si aucun compte ne peut faire tourner le projet, son travail attend qu’un comp
 
 Retirer un projet l’enlève de la liste.
 Son dossier et ses tâches terminées restent.
-Si vous l’ajoutez de nouveau, Infinitary utilise le dossier qu’il a laissé dans votre dossier de projets au lieu de cloner une deuxième copie, et le projet repart avec les réglages par défaut.
-Si le projet a encore des tâches, Infinitary les nomme, et vous les terminez ou les écartez d’abord.
+Si vous l’ajoutez de nouveau, Miko Crew utilise le dossier qu’il a laissé dans votre dossier de projets au lieu de cloner une deuxième copie, et le projet repart avec les réglages par défaut.
+Si le projet a encore des tâches, Miko Crew les nomme, et vous les terminez ou les écartez d’abord.
 
 Dans un projet à plusieurs dépôts, **Retirer** enlève le dépôt dont l’onglet est choisi, et le projet garde les autres.
 

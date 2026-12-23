@@ -25,7 +25,7 @@ export const DEV_USER_DATA_FOLDER = "infinitary-dev";
 
 /**
  * Each spelling's folders (`@shared/codeNames`): Firstmate 3000's, and
- * Infinitary's (the Infinitary rename, FI3-1780). An app whose spelling has
+ * Miko Crew's (the Miko Crew rename, FI3-1780). An app whose spelling has
  * older spellings before it moves an older spelling's folder of its flavor
  * into its own once (src/core/folderMove/); release and development move
  * apart, each into its own.
@@ -41,13 +41,13 @@ const NAMED_IN_ORDER: readonly Spelling[] = ["fm", "inf"];
 
 /**
  * The package.json key a packaged build is stamped with when it is not the
- * release: `electron-builder.dev.yml` adds `"infinitaryBuildFlavor": "dev"`
+ * release: `electron-builder.dev.yml` adds `"mikoCrewBuildFlavor": "dev"`
  * through `extraMetadata`, so the bundle carries its own flavor whatever
  * built it. A packaged build without the key is the release.
  */
-export const BUILD_FLAVOR_KEY = "infinitaryBuildFlavor";
+export const BUILD_FLAVOR_KEY = "mikoCrewBuildFlavor";
 /**
- * The same stamp as Firstmate 3000 named it before the Infinitary rename,
+ * The same stamp as Firstmate 3000 named it before the Miko Crew rename,
  * still read, so a development package never opens the release folder
  * whichever name stamped it.
  */

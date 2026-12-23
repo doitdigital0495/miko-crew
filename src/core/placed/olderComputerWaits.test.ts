@@ -22,7 +22,7 @@ import { git } from "../workspace/git";
  * it refuses does (docs/helper.md, "Waiting for its update"): a start's
  * working copy, a start's conversation, an underway task's reopen and a
  * move's reopen each keep the task open, say once in the feed that it waits
- * for Infinitary on that computer to be updated, bring back that computer's
+ * for Miko Crew on that computer to be updated, bring back that computer's
  * one Update card, and carry on by themselves once it lists the change.
  */
 
@@ -35,7 +35,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 placedWorldHooks({ now: () => Date.now(), reset: () => {} });
 
 const WAITS =
-  "website waits for Infinitary on Mac mini to be updated. It carries on once Mac mini is.";
+  "website waits for Miko Crew on Mac mini to be updated. It carries on once Mac mini is.";
 
 /**
  * The browser layer's word that a task's next conversation there must open

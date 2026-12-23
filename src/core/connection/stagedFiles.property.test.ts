@@ -51,7 +51,7 @@ describe("formal verification: staged message attached files (INF-8893 part 2)",
       ];
 
       const id = 100 + n;
-      const packed = packInvokeFrames(id, "inf:converse", args, true);
+      const packed = packInvokeFrames(id, "miko:converse", args, true);
       expect(packed !== null, `staged count ${n}`).toBe(n <= STAGED_MAX);
 
       if (packed) {
@@ -64,7 +64,7 @@ describe("formal verification: staged message attached files (INF-8893 part 2)",
         expect(totalStagedBytes).toBeLessThanOrEqual(STAGED_MAX_BYTES);
         const restored = readStaged(
           { args: packed.compact, ...(packed.wasStaged ? { staged: true as const } : {}) },
-          "inf:converse",
+          "miko:converse",
           store.take(id),
         );
         expect(restored).toEqual(args);
@@ -95,7 +95,7 @@ describe("formal verification: staged message attached files (INF-8893 part 2)",
       ];
 
       const id = 200 + k;
-      const packed = packInvokeFrames(id, "inf:converse", args, true);
+      const packed = packInvokeFrames(id, "miko:converse", args, true);
       expect(packed !== null, `unstaged count ${k}`).toBe(k <= 68);
       if (packed) {
         expect(packed.staged).toHaveLength(0);
@@ -118,13 +118,13 @@ describe("formal verification: staged message attached files (INF-8893 part 2)",
         })),
       },
     ];
-    const full = packInvokeFrames(300, "inf:converse", fullArgs, true);
+    const full = packInvokeFrames(300, "miko:converse", fullArgs, true);
     expect(full).not.toBeNull();
     if (full) {
       const fullStore = new StagedTexts();
       for (const frame of full.staged) fullStore.hold(frame);
       expect(
-        readStaged({ args: full.compact, staged: true }, "inf:converse", fullStore.take(300)),
+        readStaged({ args: full.compact, staged: true }, "miko:converse", fullStore.take(300)),
       ).toEqual(fullArgs);
     }
   });

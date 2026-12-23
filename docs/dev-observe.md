@@ -1,6 +1,6 @@
 # Dev observe
 
-Development observability for Infinitary, in development and alpha builds.
+Development observability for Miko Crew, in development and alpha builds.
 The captain uses this to watch every agent session live: transcript, token usage, and enough structure to see how the orchestrator loop is working, what went wrong, and where to optimize.
 
 This document is the information architecture.
@@ -34,7 +34,7 @@ A user who never sets the env var and runs a notarized stable build must not see
 The offline transcript tools (`docs/corpus-export.md`, `docs/replay-harness.md`, `docs/supervision-extractor.md`, `docs/kind-classifier.md`) reuse only the gate's development half, `isDevObserveEnabled`: an unpackaged build, or `INFINITARY_DEV_OBSERVE=1`.
 They have no running build's version to read, so an alpha does not open them.
 
-The renderer asks main `inf:observe:enabled` and only then paints the tab.
+The renderer asks main `miko:observe:enabled` and only then paints the tab.
 Main handlers for list/detail/live throw if the gate is off.
 The preload still exposes the methods (the frozen API is one shape); the gate is the handler.
 
@@ -57,7 +57,7 @@ Observe adds no extra window.
 | Claude crewmate transcript | The app's copy of the client's transcript, `userData/crewmates/<taskId>/sessions/<task_execution.session_file>.jsonl` (the session contract's step 6); before the first copy lands, and while it holds a turn's tail the copy has not caught up with, the JSONL Claude's own client writes: `<account store>/projects/<encoded cwd>/<task_execution.session_file>.jsonl` (`src/core/observe/transcriptSource.ts` picks; `src/core/claude/claudeTranscript.ts` locates the client's; `src/core/observe/claudeTranscript.ts` reads either) |
 | Task / repo / status / start | `tasks` row (already the crew registry) |
 | Token usage (input / output / cache / cost) | `usage_events` aggregated by `task_id` |
-| Live stream | Existing `inf:event` union, with first mate Pi events fanned out under `taskId: "firstmate"` |
+| Live stream | Existing `miko:event` union, with first mate Pi events fanned out under `taskId: "firstmate"` |
 | Card threads (cards-as-threads phase 2) | `card_messages` via `CardService.observeThreads`: open cards on this session that already have a message. Detail only, never the list. The first mate session = firstmate-authored cards; a crewmate session = that task's |
 
 `usage_events.task_id` is `"firstmate"` for the orchestrator's own burn and `"supervision"` for the retired supervision session's (both already recorded that way).

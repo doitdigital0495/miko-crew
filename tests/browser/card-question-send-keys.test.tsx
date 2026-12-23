@@ -25,7 +25,7 @@ const ACTIONS: CardAction[] = [
 const BODY = `
   <fieldset><legend>Which harbour?</legend>
     <label><input type="radio" name="harbour" value="north"> North Basin</label>
-    <label><input type="radio" name="harbour" value="south" data-inf-recommended> <span id="south-words">South Basin</span></label>
+    <label><input type="radio" name="harbour" value="south" data-miko-recommended> <span id="south-words">South Basin</span></label>
   </fieldset>
   <label><span id="notes-words">Notes for the crew</span> <textarea id="notes" name="crew_notes"></textarea></label>
   <label><span id="line-words">One line for the log</span> <input id="line" type="text" name="log_line"></label>
@@ -37,12 +37,12 @@ test("the send key in a card's question sends a reply and never chooses", async 
   );
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  const saved = home["inf:cards:drafts"];
-  bridge.answer("inf:cards:draft", draftStandIn(Array.isArray(saved) ? saved : []).change);
-  bridge.answer("inf:keyboard:send", (_press, _frame, asks) => ({ sent: asks }));
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  const saved = home["miko:cards:drafts"];
+  bridge.answer("miko:cards:draft", draftStandIn(Array.isArray(saved) ? saved : []).change);
+  bridge.answer("miko:keyboard:send", (_press, _frame, asks) => ({ sent: asks }));
   const messages: CardMessage[] = [];
-  bridge.answer("inf:cards:reply", (cardId, reply): CardThread => {
+  bridge.answer("miko:cards:reply", (cardId, reply): CardThread => {
     const text = typeof reply === "string" ? reply : (reply.text ?? "");
     messages.push({ id: messages.length + 1, cardId, who: "captain", text, at: Date.now() });
     return { cardId, messages: [...messages] };
@@ -53,8 +53,8 @@ test("the send key in a card's question sends a reply and never chooses", async 
   await stageAtRest();
   const mac = navigator.platform.toLowerCase().includes("mac");
   const sendKey = mac ? "{Meta>}{Enter}{/Meta}" : "{Control>}{Enter}{/Control}";
-  const offers = () => bridge.requests("inf:keyboard:send");
-  const replies = () => bridge.requests("inf:cards:reply");
+  const offers = () => bridge.requests("miko:keyboard:send");
+  const replies = () => bridge.requests("miko:cards:reply");
   const chat = () => inShown(`[data-card-chat="${CARD_ID}"]`);
   const field = () => inShown(`[data-card-reply="${CARD_ID}"] textarea`) as HTMLTextAreaElement;
   const answer = (name: string) => (reply: unknown) =>
@@ -114,5 +114,5 @@ test("the send key in a card's question sends a reply and never chooses", async 
   await expect.poll(() => document.activeElement).toBe(field());
 
   // The send key never chooses: no footer press left the card.
-  expect(bridge.requests("inf:cards:act")).toEqual([]);
+  expect(bridge.requests("miko:cards:act")).toEqual([]);
 });

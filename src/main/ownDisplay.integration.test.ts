@@ -100,7 +100,7 @@ describe.runIf(process.platform === "linux")("the work mode's own display on Lin
   async function start(socketDir?: string) {
     expect(xvfb, "Xvfb on this Linux computer's search path").toBeDefined();
     const env: NodeJS.ProcessEnv = {};
-    const dataDir = join(scratchDir("inf-own-display-"), "work");
+    const dataDir = join(scratchDir("miko-own-display-"), "work");
     started = await startOwnDisplay({
       platform: "linux",
       env,
@@ -131,7 +131,7 @@ describe.runIf(process.platform === "linux")("the work mode's own display on Lin
   it.skipIf(process.getuid?.() === 0)(
     "starts on the abstract socket alone where its socket folder is one this user may not write, as WSLg's read-only mount is",
     async () => {
-      const dir = join(scratchDir("inf-x-socket-"), ".X11-unix");
+      const dir = join(scratchDir("miko-x-socket-"), ".X11-unix");
       mkdirSync(dir);
       chmodSync(dir, 0o555);
       await reachedOnAbstractSocketAlone(dir);
@@ -139,7 +139,7 @@ describe.runIf(process.platform === "linux")("the work mode's own display on Lin
   );
 
   it("starts on the abstract socket alone where its socket folder is a link, as WSLg's was before its mount", async () => {
-    const dir = join(scratchDir("inf-x-socket-"), ".X11-unix");
+    const dir = join(scratchDir("miko-x-socket-"), ".X11-unix");
     mkdirSync(dir);
     symlinkSync(dir, `${dir}-link`);
     await reachedOnAbstractSocketAlone(`${dir}-link`);
@@ -164,7 +164,7 @@ describe.runIf(process.platform === "linux")("the work mode's own display on Lin
   it("says what an installed Xvfb that would not start said, as soon as it stops", async () => {
     expect(xvfb, "Xvfb on this Linux computer's search path").toBeDefined();
     // Xvfb itself, given a keymap folder that does not exist: it fails as it does with no xkbcomp.
-    const dir = scratchDir("inf-own-display-");
+    const dir = scratchDir("miko-own-display-");
     const failing = join(dir, "Xvfb");
     writeFileSync(failing, `#!/bin/sh\nexec '${xvfb}' "$@" -xkbdir '${dir}/nowhere'\n`, {
       mode: 0o755,

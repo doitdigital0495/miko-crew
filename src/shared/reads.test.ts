@@ -164,12 +164,12 @@ describe("the read catalog", () => {
     expect(
       readCatalog["feed.recent"].invalidate.events?.({ type: "firstmate_note", text: "x" }, {}),
     ).toBe(true);
-    expect(readCatalog["quota.snapshot"].invalidate.pushes).toEqual(["inf:quota"]);
+    expect(readCatalog["quota.snapshot"].invalidate.pushes).toEqual(["miko:quota"]);
     // The sql read is live on any event and on a quota reading (B3), and an
     // answer that says the same thing is not delivered again.
     const sql = readCatalog.sql.invalidate;
     expect(sql.events?.({ type: "firstmate_note", text: "x" }, { sql: "SELECT 1" })).toBe(true);
-    expect(sql.pushes).toEqual(["inf:quota"]);
+    expect(sql.pushes).toEqual(["miko:quota"]);
     const answer = { columns: ["n"], rows: [{ n: 1 }], truncated: false, elapsedMs: 1 };
     expect(sql.sameValue?.(answer, { ...answer, elapsedMs: 9 })).toBe(true);
     expect(sql.sameValue?.(answer, { ...answer, rows: [{ n: 2 }] })).toBe(false);
@@ -206,24 +206,24 @@ describe("the read catalog", () => {
   });
 
   it("pins the task reads to their channels and scopes a detail to its own task (P3)", () => {
-    expect(readCatalog["tasks.board"].channel).toBe("inf:tasks:board");
-    expect(readCatalog["tasks.detail"].channel).toBe("inf:tasks:detail");
-    expect(readCatalog["projects.list"].channel).toBe("inf:projects:list");
+    expect(readCatalog["tasks.board"].channel).toBe("miko:tasks:board");
+    expect(readCatalog["tasks.detail"].channel).toBe("miko:tasks:detail");
+    expect(readCatalog["projects.list"].channel).toBe("miko:projects:list");
     // The board rides its own push, never one read per task event - and the
     // push IS the board (P4), so the subscriber takes it without a re-read.
-    expect(readCatalog["tasks.board"].invalidate).toMatchObject({ valueFromPush: "inf:tasks" });
+    expect(readCatalog["tasks.board"].invalidate).toMatchObject({ valueFromPush: "miko:tasks" });
     // The preferences take the push as their value too: what the core wrote
     // is what the window applies, with no second read (Step 1).
-    expect(readCatalog["shell.preferences"].channel).toBe("inf:shell:preferences");
+    expect(readCatalog["shell.preferences"].channel).toBe("miko:shell:preferences");
     expect(readCatalog["shell.preferences"].invalidate).toEqual({
-      valueFromPush: "inf:shell:preferences",
+      valueFromPush: "miko:shell:preferences",
     });
     // The delta carrier (P5): the board folds a pushed delta onto itself,
     // and the project index re-reads on either push.
-    expect(readCatalog["tasks.board"].invalidate.deltaFromPush?.channel).toBe("inf:tasks:delta");
+    expect(readCatalog["tasks.board"].invalidate.deltaFromPush?.channel).toBe("miko:tasks:delta");
     expect(readCatalog["projects.list"].invalidate.pushes).toEqual([
-      "inf:tasks",
-      "inf:tasks:delta",
+      "miko:tasks",
+      "miko:tasks:delta",
     ]);
     const detail = readCatalog["tasks.detail"].invalidate.events;
     const changed = {

@@ -348,7 +348,7 @@ class PhoneCardFilesTest {
         }
 
         /**
-         * The computer's answer to `inf:cards:file` (`CardFileReads.piece`, src/core/files/cardFileReads.ts): the card's
+         * The computer's answer to `miko:cards:file` (`CardFileReads.piece`, src/core/files/cardFileReads.ts): the card's
          * name, size and sha256, the offset asked and at most 1 MB from it, base64.
          */
         fun piece(file: PhoneCardFile, data: ByteArray, offset: Int): JsonElement {

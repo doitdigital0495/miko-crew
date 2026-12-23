@@ -15,7 +15,7 @@ test("the crew-off notice on a package install names the way out its desktop all
   await openSize();
   const home = freshHome();
   const crewOff = (desktop?: SecretsDesktop): SecretsView => ({
-    ...(home["inf:secrets:view"] as SecretsView),
+    ...(home["miko:secrets:view"] as SecretsView),
     availability: "available",
     allows: "nowhere",
     install: "package",
@@ -23,8 +23,8 @@ test("the crew-off notice on a package install names the way out its desktop all
   });
   const bridge = fakeBridge({
     ...home,
-    "inf:secrets:shown": { shown: true },
-    "inf:secrets:view": crewOff("none"),
+    "miko:secrets:shown": { shown: true },
+    "miko:secrets:view": crewOff("none"),
   });
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
@@ -35,13 +35,13 @@ test("the crew-off notice on a package install names the way out its desktop all
   expect(notice()).toContain(m.settingsSecretsCrewOffBody());
   expect(notice()).not.toContain(m.settingsSecretsCrewOffPackage());
 
-  bridge.answer("inf:secrets:view", crewOff("remote"));
-  bridge.push("inf:secrets:changed", {});
+  bridge.answer("miko:secrets:view", crewOff("remote"));
+  bridge.push("miko:secrets:changed", {});
   await expect.poll(notice).toContain(m.settingsSecretsCrewOffRemote());
   expect(notice()).not.toContain(m.settingsSecretsCrewOffPackage());
 
-  bridge.answer("inf:secrets:view", crewOff());
-  bridge.push("inf:secrets:changed", {});
+  bridge.answer("miko:secrets:view", crewOff());
+  bridge.push("miko:secrets:changed", {});
   await expect.poll(notice).toContain(m.settingsSecretsCrewOffPackage());
   expect(notice()).not.toContain(m.settingsSecretsCrewOffRemote());
 });

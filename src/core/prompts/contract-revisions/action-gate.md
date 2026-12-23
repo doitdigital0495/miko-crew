@@ -1,7 +1,7 @@
 # One action gate for every model
 
 Every crewmate call now passes one action gate on every model - Claude's client, Pi and Antigravity - so Crew actions no longer keeps the crew on Claude alone (docs/action-gate.md).
-This came from the enterprise controls plan's part action-gate, under the captain's answer that the reviewer is a decision model use case, measured by evals, and that Infinitary's reviewer steps aside when Claude Code's own auto mode reviews each call.
+This came from the enterprise controls plan's part action-gate, under the captain's answer that the reviewer is a decision model use case, measured by evals, and that Miko Crew's reviewer steps aside when Claude Code's own auto mode reviews each call.
 
 What changed for the first mate:
 

@@ -5,8 +5,8 @@ export const CARD_PRESS_INPUT = contractChange("card-press-input");
 
 /** Each request whose submission may carry `input`, by the place of that argument. */
 const SUBMISSION_AT: Readonly<Record<string, number>> = {
-  "inf:cards:act": 4,
-  "inf:cards:note-done": 1,
+  "miko:cards:act": 4,
+  "miko:cards:note-done": 1,
 };
 
 /**
@@ -42,7 +42,7 @@ export function noteWordsUnheard(
   homeChanges: readonly string[] | null,
 ): boolean {
   return (
-    channel === "inf:cards:note-done" &&
+    channel === "miko:cards:note-done" &&
     rawArgs[2] !== undefined &&
     !listsChange(homeChanges, NOTE_DONE_WORDS)
   );

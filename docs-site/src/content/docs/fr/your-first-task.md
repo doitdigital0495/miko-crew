@@ -85,9 +85,9 @@ Lisez la carte, puis choisissez :
 - **Abandonner** écarte le travail.
 
 Si les vérifications sont encore en cours, le bouton indique **Fusionner une fois les vérifications réussies**.
-Cliquez dessus, et Infinitary fusionne dès qu’elles réussissent.
+Cliquez dessus, et Miko Crew fusionne dès qu’elles réussissent.
 Si les vérifications ont échoué, le bouton indique **Fusionner après correction des erreurs**.
-Cliquez dessus, et Infinitary fusionne une fois les erreurs corrigées et les vérifications réussies.
+Cliquez dessus, et Miko Crew fusionne une fois les erreurs corrigées et les vérifications réussies.
 
 Pour demander plutôt un changement, tapez dans le champ de la carte, qui indique « quelque chose à ajouter ? », et appuyez sur **Discuter**.
 L’équipier répond dans un fil à côté de la carte, et met la carte à jour quand il a terminé.

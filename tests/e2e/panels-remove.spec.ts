@@ -91,7 +91,7 @@ async function carryToZone(page: Page, id: string): Promise<Locator> {
  * hermetic hidden Electron at the default size; nothing Mac-only.
  */
 test("a panel of the captain's own is removed from the remove zone, its chevron and its Settings row, each after its question", async () => {
-  const userDataDir = scratchDir("infinitary-panels-remove-");
+  const userDataDir = scratchDir("miko-crew-panels-remove-");
   seedClockPanels(userDataDir, cities);
   seedRunbookPanel(userDataDir);
   const workspace = appPathsFor(userDataDir).personalWorkspaceDir;

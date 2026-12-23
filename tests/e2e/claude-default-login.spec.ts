@@ -40,7 +40,7 @@ function seedDisconnectedClaude(userDataDir: string) {
 }
 
 test("a missing Claude login keeps the gate up and offers Sign in, never a sign-in-again", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedDisconnectedClaude(userDataDir);
   const app = await launchApp({
     userDataDir,
@@ -80,7 +80,7 @@ test("a missing Claude login keeps the gate up and offers Sign in, never a sign-
 });
 
 test("Connect Claude on a machine with no account is the first-run chip", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   const app = await launchApp({
     userDataDir,
     env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(join(userDataDir, "bin")) },

@@ -336,7 +336,7 @@ function startHome(options: {
     toolsNow: (taskId) => supervisor.toolsNow(taskId),
   });
   const dispatch = (async (channel, rawArgs, actor) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "miko:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -393,7 +393,7 @@ async function world(options: {
   accounts?: AccountAttachment;
   bind?: (accountId: string | undefined, providerId?: string) => Promise<SessionBinding>;
 }) {
-  const userData = scratchDir("infinitary-placed-accounts-home-");
+  const userData = scratchDir("miko-crew-placed-accounts-home-");
   let pairing: DevicePairing | undefined;
   const pairingNow = () => {
     pairing ??= new DevicePairing({
@@ -423,7 +423,7 @@ async function world(options: {
   await home.listen();
   const { link } = pairingNow().invite({ kind: "work", at: `127.0.0.1:${port}` });
   await home.settled();
-  const dataDir = scratchDir("infinitary-placed-accounts-computer-");
+  const dataDir = scratchDir("miko-crew-placed-accounts-computer-");
   const joined = await joinHome({
     text: link,
     dataDir,

@@ -37,11 +37,11 @@ let launched: LaunchedApp;
 let files: string;
 
 test.beforeAll(async () => {
-  files = scratchDir("infinitary-file-drop-files-");
+  files = scratchDir("miko-crew-file-drop-files-");
   launched = await launchApp({
     scenarios: [firstmateThread],
     withMockProvider: true,
-    userDataDir: scratchDir("infinitary-file-drop-"),
+    userDataDir: scratchDir("miko-crew-file-drop-"),
   });
 });
 

@@ -59,7 +59,7 @@ describe("Linux automatic startup facts", () => {
     ).toBe("unknown");
   });
   it("reads the runtime marker and keeps unreadable facts unknown", () => {
-    const dir = scratchDir("infinitary-systemd-runtime-");
+    const dir = scratchDir("miko-crew-systemd-runtime-");
     expect(systemdRuntime(join(dir, "absent"))).toBe("unavailable");
     mkdirSync(join(dir, "system"));
     expect(systemdRuntime(join(dir, "system"))).toBe("systemd");
@@ -76,7 +76,7 @@ describe("Linux worker setup and reconnect classification", () => {
     user: boolean;
     restart?: boolean;
   }) {
-    const homeDir = scratchDir("infinitary-linux-background-");
+    const homeDir = scratchDir("miko-crew-linux-background-");
     const calls: string[][] = [];
     const context: BackgroundContext = {
       homeDir,

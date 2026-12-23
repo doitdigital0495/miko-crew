@@ -1,4 +1,4 @@
-import type { PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
+import type { PanelTaskBoard, PanelTaskRow } from "@mikocrew/contracts";
 import {
   closedPastWeek,
   foldForSearch,
@@ -6,7 +6,7 @@ import {
   type NowGroup,
   nowGroupOf,
   pinnedPastWeek,
-} from "@infinitary/ui";
+} from "@mikocrew/ui";
 import * as m from "./messages.generated";
 import {
   backlogOrder,

@@ -91,7 +91,7 @@ const LOOK_PANEL = "look-glance";
 /** The lines LOOK_PANEL_CODE draws before and after the joined window changes its own look. */
 const LOOK_AT_START = "dark theme, music off, notifications off";
 const LOOK_CHANGED = "light theme, music on, notifications off";
-const LOOK_PANEL_CODE = `import type { PanelProps, PanelSettings } from "@infinitary/contracts";
+const LOOK_PANEL_CODE = `import type { PanelProps, PanelSettings } from "@mikocrew/contracts";
 import { useEffect, useState } from "react";
 
 type Read = PanelSettings<"theme" | "ambient-music" | "notifications">;
@@ -155,7 +155,7 @@ async function readsItsOwnLook(home: Page, page: Page, workspace: string): Promi
 }
 
 /**
- * Promised result: the window opened beside Infinitary started by a
+ * Promised result: the window opened beside Miko Crew started by a
  * command, which has no first mate of its own, shows the captain's panels
  * from that first mate. Completion: the panel's own line in its frame, an
  * action's answer and data, and the rebuilt line.
@@ -164,7 +164,7 @@ test("the window opened beside a command draws the first mate's panels, runs the
   test.setTimeout(180_000);
   const provider = await startMockProvider();
   try {
-    const userDataDir = scratchDir("infinitary-panels-beside-");
+    const userDataDir = scratchDir("miko-crew-panels-beside-");
     seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
     const workspace = seedPanels(userDataDir);
     const ran = run(await runEnv(userDataDir));
@@ -191,7 +191,7 @@ test("the window opened beside a command draws the first mate's panels, runs the
  */
 test("a window on another computer draws the panels of the first mate it controls, runs their actions there and follows a rebuild", async () => {
   test.setTimeout(240_000);
-  const homeDir = scratchDir("infinitary-panels-view-home-");
+  const homeDir = scratchDir("miko-crew-panels-view-home-");
   const workspace = seedPanels(homeDir);
   const provider = await startMockProvider();
   const pro: LaunchedApp = await launchApp({

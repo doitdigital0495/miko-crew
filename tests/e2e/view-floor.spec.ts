@@ -29,7 +29,7 @@ const TASK = "harbour-task";
 
 /** The Mac where Firstmate lives, on a stand-in contract, with one choice to answer. */
 async function homeOn(major: number, floor: number): Promise<LaunchedApp> {
-  const dir = scratchDir("infinitary-view-floor-home-");
+  const dir = scratchDir("miko-crew-view-floor-home-");
   const db = openDatabase(dir);
   new CardStore(db).upsert({
     id: "flaky",
@@ -128,7 +128,7 @@ test("a Mac controlling another changes things across majors the view floor cove
       for (const [n, pushed] of pushes.entries())
         await air.app.evaluate(
           ({ BrowserWindow }, payload) => {
-            BrowserWindow.getAllWindows()[0]?.webContents.send("inf:tasks", payload);
+            BrowserWindow.getAllWindows()[0]?.webContents.send("miko:tasks", payload);
           },
           { ...pushed, seq: first + n },
         );

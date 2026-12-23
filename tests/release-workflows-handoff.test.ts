@@ -423,7 +423,7 @@ describe("the signed channel workflow", () => {
       record?: ReturnType<typeof standInGh>;
     }) => {
       const { dryRun = false, direct = true, adopted = false, attempt = "1", record } = options;
-      const temp = scratchDir("infinitary-handoff-signing-");
+      const temp = scratchDir("miko-crew-handoff-signing-");
       const resolve = resolveOutputs({ dry_run: String(dryRun) });
       const env = jobEnv("release", resolve);
       mkdirSync(join(temp, "dist"));
@@ -509,7 +509,7 @@ describe("the signed channel workflow", () => {
         update?: { result: string; outputs?: Record<string, string> };
       } = {},
     ) => {
-      const temp = scratchDir("infinitary-handoff-publication-");
+      const temp = scratchDir("miko-crew-handoff-publication-");
       const download = join(temp, "handoff-download");
       // Both artifacts by id into one folder, as merge-multiple lays them out.
       cpSync(produced.handoffZip.path ?? "", download, { recursive: true });
@@ -587,7 +587,7 @@ describe("the signed channel workflow", () => {
       const resolve = resolveOutputs();
       const env = jobEnv("release", resolve);
       const background = (verifyStatus: number) => {
-        const temp = scratchDir("infinitary-handoff-dmg-");
+        const temp = scratchDir("miko-crew-handoff-dmg-");
         const work = join(temp, "source");
         const bin = join(temp, "bin");
         mkdirSync(join(work, "scripts"), { recursive: true });
@@ -678,7 +678,7 @@ describe("the signed channel workflow", () => {
         "an altered zip",
         (dir: string) =>
           writeFileSync(join(dir, "zip", `Infinitary-${version}-universal.zip`), "altered"),
-        /zip\/Infinitary-.* is not the file the signing job checked/,
+        /zip\/Miko Crew-.* is not the file the signing job checked/,
       ],
       [
         "an altered image",
@@ -689,7 +689,7 @@ describe("the signed channel workflow", () => {
       [
         "a missing image",
         (dir: string) => rmSync(join(dir, "dmg", `Infinitary-${version}-mac-universal.dmg`)),
-        /missing \["dmg\/Infinitary-.*-mac-universal\.dmg"\]/,
+        /missing \["dmg\/Miko Crew-.*-mac-universal\.dmg"\]/,
       ],
       [
         "an extra file",
@@ -985,7 +985,7 @@ describe("the signed channel workflow", () => {
       const consumed = consume(produced);
       const listed = succeeded(uploadAfterChecks(produced, consumed, places)).files?.files ?? "";
       const files = JSON.parse(listed) as Record<string, string>;
-      const temp = scratchDir("infinitary-handoff-checks-");
+      const temp = scratchDir("miko-crew-handoff-checks-");
       const check = (id: string, upload: string, script = step(id).run ?? "") => {
         const contexts = {
           needs: {
@@ -1194,7 +1194,7 @@ describe("the signed channel workflow", () => {
       expect(uploaded.results["windows-file"]?.status).toBe(0);
       expect(uploaded.results.adopt?.status).not.toBe(0);
       expect(uploaded.results.adopt?.stderr).toMatch(
-        /cloudflare holds Infinitary-.*-windows-x64-setup\.exe with sha256 [0-9a-f]{64}, not the [0-9a-f]{64} this run's Windows check built and checked/,
+        /cloudflare holds Miko Crew-.*-windows-x64-setup\.exe with sha256 [0-9a-f]{64}, not the [0-9a-f]{64} this run's Windows check built and checked/,
       );
       expect(uploaded.results.private).toBeUndefined();
       expect(uploaded.results.upload).toBeUndefined();
@@ -1212,7 +1212,7 @@ describe("the signed channel workflow", () => {
       expect(uploaded.results["windows-file"]?.status).toBe(0);
       expect(uploaded.results.adopt?.status).not.toBe(0);
       expect(uploaded.results.adopt?.stderr).toMatch(
-        /cloudflare holds Infinitary-.*-windows-x64\.zip with sha256 [0-9a-f]{64}, not the [0-9a-f]{64} this run's Windows check built and checked/,
+        /cloudflare holds Miko Crew-.*-windows-x64\.zip with sha256 [0-9a-f]{64}, not the [0-9a-f]{64} this run's Windows check built and checked/,
       );
       expect(uploaded.results.private).toBeUndefined();
       expect(places.published(recordRepository, tag)).toBeNull();
@@ -1261,7 +1261,7 @@ describe("the signed channel workflow", () => {
       const uploaded = uploadAfterChecks(produced, consumed, places, { windows: "altered" });
       expect(uploaded.results["windows-file"]?.status).not.toBe(0);
       expect(uploaded.results["windows-file"]?.stderr).toMatch(
-        /Infinitary-.*-windows-x64-setup\.exe has sha256 [0-9a-f]{64}, not the [0-9a-f]{64} the windows job built and checked/,
+        /Miko Crew-.*-windows-x64-setup\.exe has sha256 [0-9a-f]{64}, not the [0-9a-f]{64} the windows job built and checked/,
       );
       expect(uploaded.results.private).toBeUndefined();
       expect(places.published(recordRepository, tag)).toBeNull();
@@ -1275,7 +1275,7 @@ describe("the signed channel workflow", () => {
       const uploaded = uploadAfterChecks(produced, consumed, places, { windowsZip: "altered zip" });
       expect(uploaded.results["windows-file"]?.status).not.toBe(0);
       expect(uploaded.results["windows-file"]?.stderr).toMatch(
-        /Infinitary-.*-windows-x64\.zip has sha256 [0-9a-f]{64}, not the [0-9a-f]{64} the windows job built and checked/,
+        /Miko Crew-.*-windows-x64\.zip has sha256 [0-9a-f]{64}, not the [0-9a-f]{64} the windows job built and checked/,
       );
       expect(uploaded.results.private).toBeUndefined();
       expect(places.published(recordRepository, tag)).toBeNull();
@@ -1310,7 +1310,7 @@ describe("the signed channel workflow", () => {
     it("refuses to read a record whose tag names another commit", () => {
       const record = standInGh(source);
       record.seed(recordRepository, tag, "f".repeat(40), { [zipName]: "elsewhere" });
-      const temp = scratchDir("infinitary-handoff-signing-");
+      const temp = scratchDir("miko-crew-handoff-signing-");
       const resolve = resolveOutputs();
       const result = run(step("recorded").run ?? "", {
         ...jobEnv("release", resolve),
@@ -1450,7 +1450,7 @@ describe("the publication job's fetch-back", () => {
    */
   async function fetchBack(pauses: Record<string, string>) {
     const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-    const folder = scratchDir("infinitary-fetch-back-");
+    const folder = scratchDir("miko-crew-fetch-back-");
     const { checkout, bin, log, gated } = publicationCheckout(folder);
     const temp = join(folder, "temp");
     mkdirSync(join(temp, "expected"), { recursive: true });

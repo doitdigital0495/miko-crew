@@ -72,7 +72,7 @@ const build = (state: BitbucketStubStatus["state"]): BitbucketStubStatus[] => [
  */
 test("approved changes of a Bitbucket project merge in batches of the captain's own: one rebased, two rebased as their own commits through the merge queue after Try again by keys on a hold and on a merge still running", async () => {
   test.setTimeout(5 * 60_000);
-  const userDataDir = scratchDir("infinitary-bitbucket-own-batches-");
+  const userDataDir = scratchDir("miko-crew-bitbucket-own-batches-");
   const repoDir = join(userDataDir, "field-notes");
   const git = (args: string[], options: { input?: string; date?: string } = {}) =>
     execFileSync("git", ["-C", repoDir, ...args], {

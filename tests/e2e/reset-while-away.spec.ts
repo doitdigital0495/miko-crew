@@ -69,7 +69,7 @@ test("a computer closed during a reset hears it was removed once it opens again"
       });
       const exited = new Promise<void>((done) => home.app.process().once("exit", () => done()));
       await home.page.getByRole("button", { name: "Settings" }).click();
-      const row = settingRow(home.page, "reset-infinitary");
+      const row = settingRow(home.page, "reset-miko-crew");
       await row.getByRole("button", { name: m.settingsGeneralResetButton(), exact: true }).click();
       await row.getByRole("button", { name: m.settingsGeneralReset(), exact: true }).click();
       await exited;

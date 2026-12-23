@@ -84,17 +84,17 @@ import "./forges.css";
  *
  * GitHub is the first kind, and its sign-in is the forge's device flow
  * (`docs/forge.md`): this tab starts it, shows the code, and follows the
- * `inf:forges` push for how it ends, as Settings -> Projects did before the
+ * `miko:forges` push for how it ends, as Settings -> Projects did before the
  * sign-in moved here (INF-775, the captain's q2). Under the connections, each
  * other computer that runs work has its own GitHub row, for its own clones
  * and pushes, with its Sign in, its code and its Sign out
  * (`DeviceForgeRows.tsx`); Settings -> Projects holds no sign-in. Google signs in in the
  * person's browser (`integrations.signIn`), after its notice: what
- * Infinitary uses from Google and where it goes, which the
+ * Miko Crew uses from Google and where it goes, which the
  * person accepts before anything is asked of Google (INF-949). While the
  * app waits for the browser to come back, an aside says so, opens the page
- * again or cancels, and the new row opens once it is back. The Infinitary
- * Inbox, Infinitary's own integration, has its own box under the
+ * again or cancels, and the new row opens once it is back. The Miko Crew
+ * Inbox, Miko Crew's own integration, has its own box under the
  * connections (the captain's reply on INF-1214, moved by INF-1474): what
  * it is and a switch, off until the person turns it on
  * (docs/integrations.md, "The inbox"); on, it shows the line a program
@@ -940,7 +940,7 @@ export function IntegrationsTab(
           integration.runs &&
           editing?.id !== integration.id && (
             // The whole command, which the row's line never draws: it can hold a key's name or a path.
-            <p className="fm-integrations-runs inf-mono" data-integration-runs={integration.id}>
+            <p className="fm-integrations-runs miko-mono" data-integration-runs={integration.id}>
               {integration.runs}
             </p>
           )}

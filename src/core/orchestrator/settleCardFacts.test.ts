@@ -145,7 +145,7 @@ describe("a merge card's requested runs (INF-3220)", () => {
     const cells = () =>
       [
         ...(facts.strip("t1") ?? "").matchAll(
-          /<span class="inf-foot-state" data-fact="run"[^>]*>.*?<span class="inf-foot-k">(.*?)<\/span> <span class="[^"]*">(.*?)<\/span><\/span>/g,
+          /<span class="miko-foot-state" data-fact="run"[^>]*>.*?<span class="miko-foot-k">(.*?)<\/span> <span class="[^"]*">(.*?)<\/span><\/span>/g,
         ),
       ].map(([, label, value]) => ({ label, words: value?.replace(/<[^>]*>/g, "") }));
 
@@ -247,7 +247,7 @@ describe("a merge card's status line (INF-3709)", () => {
   const states = (html: string) =>
     [
       ...html.matchAll(
-        /(<span class="inf-foot-state[^"]*" data-fact="(\w+)" data-level="(\w+)"[^>]*>)<svg.*?<\/svg>(.*?)<\/span><\/span>/g,
+        /(<span class="miko-foot-state[^"]*" data-fact="(\w+)" data-level="(\w+)"[^>]*>)<svg.*?<\/svg>(.*?)<\/span><\/span>/g,
       ),
     ].map(([, tag, fact, level, words]) => ({
       fact,
@@ -271,10 +271,10 @@ describe("a merge card's status line (INF-3709)", () => {
     ]);
     // The reference follows the states, on the same line.
     const html = strip();
-    expect(html.indexOf('class="inf-foot-ref"')).toBeGreaterThan(
-      html.lastIndexOf('class="inf-foot-state'),
+    expect(html.indexOf('class="miko-foot-ref"')).toBeGreaterThan(
+      html.lastIndexOf('class="miko-foot-state'),
     );
-    expect(html.match(/<p class="inf-foot-line">/g)).toHaveLength(1);
+    expect(html.match(/<p class="miko-foot-line">/g)).toHaveLength(1);
   });
 
   it("keeps the counts, how long the checks took and when they were read for rest", () => {
@@ -299,7 +299,7 @@ describe("a merge card's status line (INF-3709)", () => {
     expect(state?.words).not.toContain("skipped");
     // The same words stand on the line a keyboard's focus shows under the states.
     expect(html).toContain(
-      `<span class="inf-foot-rest" data-rest="checks" aria-hidden="true">${rest}</span>`,
+      `<span class="miko-foot-rest" data-rest="checks" aria-hidden="true">${rest}</span>`,
     );
   });
 
@@ -358,7 +358,7 @@ describe("a merge card's Approval state (INF-8759)", () => {
     const html = facts.strip("t1") ?? "";
     // The state's own markup runs to the next state, its rest line or the line's end.
     const state = html
-      .split(/(?=<span class="inf-foot-(?:state|rest)|<\/p>)/)
+      .split(/(?=<span class="miko-foot-(?:state|rest)|<\/p>)/)
       .find((part) => part.includes('data-fact="approval"'));
     if (!state) return undefined;
     return {
@@ -457,7 +457,7 @@ describe("a merge card's review draft (INF-8759 piece 2)", () => {
     const html = facts.strip("t1") ?? "";
     const words = (fact: string) =>
       html
-        .split(/(?=<span class="inf-foot-(?:state|rest)|<span data-fact=|<\/p>)/)
+        .split(/(?=<span class="miko-foot-(?:state|rest)|<span data-fact=|<\/p>)/)
         .find((part) => part.includes(`data-fact="${fact}"`))
         ?.replace(/<svg.*?<\/svg>/, "")
         .replace(/<[^>]*>/g, "")
@@ -594,7 +594,7 @@ describe("a merge card's batch check for a change sent back before (INF-5097)", 
       new RegExp(`data-fact="batch" data-level="warn"[^>]*>.*?${BATCH_CHECK_WORDS.sentBack(3)}`),
     );
     expect(html).toContain(
-      `<details class="inf-foot-why" data-history="batch"><summary>${BATCH_CHECK_WORDS.sentBackSummary(3)}</summary><ul>` +
+      `<details class="miko-foot-why" data-history="batch"><summary>${BATCH_CHECK_WORDS.sentBackSummary(3)}</summary><ul>` +
         `<li><a href="https://github.com/acme/meter/pull/31">#31</a>: Its date test fails on the batch's version. ${BATCH_CHECK_WORDS.neverRan(["journeys", "browser-tests"])}</li>` +
         "<li>#33: Its repair still fails the leap-year &lt;date&gt; test.</li>" +
         `<li>#35: Its repair breaks the export of dates. ${BATCH_CHECK_WORDS.neverRanUnknown}</li></ul></details>`,
@@ -626,7 +626,7 @@ describe("a Review finding card's strip", () => {
     });
     seedDelivery(tasks, "builder", {
       mode: "queue-pr",
-      changeLabel: "inf/ssh-address-default-add-computer",
+      changeLabel: "miko/ssh-address-default-add-computer",
       headSha: HEAD,
       ci: "red",
       ciAt: failedAt,
@@ -679,7 +679,7 @@ describe("a Review finding card's strip", () => {
     const read = reading();
     const card = emittedSettleFacts(finding, read).body;
     expect(factsOf(card)).toEqual(["project", "change", "lines"]);
-    expect(card).not.toContain("inf-foot-needs");
+    expect(card).not.toContain("miko-foot-needs");
     for (const verdict of Object.values(CHECK_VERDICT_WORDS)) expect(card).not.toContain(verdict);
 
     const merge = emittedSettleFacts(
@@ -803,7 +803,7 @@ describe("a merge card's section state", () => {
   };
   const section = (body: string) =>
     body.match(
-      /<span class="inf-foot-state[^"]*" data-fact="section".*?class="inf-foot-v">.*?<\/span><\/span>/,
+      /<span class="miko-foot-state[^"]*" data-fact="section".*?class="miko-foot-v">.*?<\/span><\/span>/,
     )?.[0];
 
   it("counts the list its runbook names, worded in the window's language", () => {
@@ -929,7 +929,7 @@ describe("a merge card's project files line", () => {
       { now: () => now, taskDelivery: () => "queue-pr", reviewOpen: () => false },
     );
     const html = facts.strip("t1") ?? "";
-    const line = html.match(/<div class="inf-foot-files" data-project-files>(.*?)<\/div>/)?.[1];
+    const line = html.match(/<div class="miko-foot-files" data-project-files>(.*?)<\/div>/)?.[1];
     return line === undefined
       ? undefined
       : [...line.matchAll(/<p [^>]*>([^<]*)<\/p>/g)].map((each) => each[1]);
@@ -1026,7 +1026,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
       title: "Fix meter and label",
       status: "idle",
       repoId: "repo-pr",
-      branch: "inf/meter-7",
+      branch: "miko/meter-7",
     });
     // Record PR #7 while current so ChangeStore keeps its ChangeRecord.
     seedDelivery(tasks, "t1", {
@@ -1052,7 +1052,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
       number: 8,
       headSha: HEAD_8,
       base: "main",
-      branch: "inf/label-8",
+      branch: "miko/label-8",
       method: "squash" as const,
       title: "fix: label",
       at: NOW,
@@ -1077,7 +1077,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
       facts.strip("t1", "whole", {
         prNumber: 7,
         repoId: "repo-pr",
-        branch: "inf/meter-7",
+        branch: "miko/meter-7",
         headSha: HEAD_7,
       }) ?? "";
     expect(strip7).toContain('href="https://github.com/o/r/pull/7"');
@@ -1103,7 +1103,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
     );
     expect(reviewTarget).toEqual({
       prNumber: 8,
-      branch: "inf/label-8",
+      branch: "miko/label-8",
       headSha: HEAD_8,
       reviewId: "rev-8",
       prUrl: "https://github.com/o/r/pull/8",
@@ -1163,7 +1163,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
                   number: 8,
                   headSha: HEAD_8,
                   base: "main",
-                  branch: "inf/label-8",
+                  branch: "miko/label-8",
                   method: "squash" as const,
                   title: "fix: label",
                   at: NOW,
@@ -1173,7 +1173,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
                   title: "Bounded check",
                   status: "idle",
                   repoId: "repo-pr",
-                  branch: "inf/meter-7",
+                  branch: "miko/meter-7",
                 });
                 const seed7 = () =>
                   seedDelivery(tasks, taskId, {
@@ -1272,7 +1272,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
                       destination: {
                         repoId: "repo-pr",
                         origin: "https://github.com/o/r.git",
-                        branch: "inf/meter-7",
+                        branch: "miko/meter-7",
                       },
                     },
                     {
@@ -1285,7 +1285,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
                       destination: {
                         repoId: "repo-pr",
                         origin: "https://github.com/o/r.git",
-                        branch: "inf/label-8",
+                        branch: "miko/label-8",
                       },
                     },
                   ],

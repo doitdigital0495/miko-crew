@@ -21,7 +21,7 @@ afterEach(() => {
 function pairingAt(remoteAllows: (kind: string) => boolean) {
   let now = 5_000_000;
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-pairing-kinds-"), "devices"),
+    dir: join(scratchDir("miko-crew-pairing-kinds-"), "devices"),
     now: () => now++,
     schedule: () => () => {},
     onProblem: () => {},

@@ -20,13 +20,13 @@ it("holds each open session for the memory reading and lets it go once closed", 
   const runtime = await piStubRuntime(api.url, model);
   const openSessions = new Set<{ heldEntries(): readonly unknown[] }>();
   const factory = createPiSessionFactory({
-    agentDir: scratchDir("infinitary-pi-open-"),
+    agentDir: scratchDir("miko-crew-pi-open-"),
     openSessions,
   });
   const session = await factory.open(
     codingSpec({
       binding: { backend: "pi", runtime },
-      cwd: scratchDir("infinitary-pi-open-cwd-"),
+      cwd: scratchDir("miko-crew-pi-open-cwd-"),
       model,
     }),
   );

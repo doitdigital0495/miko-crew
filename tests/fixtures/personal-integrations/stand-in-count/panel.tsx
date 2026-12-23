@@ -1,4 +1,4 @@
-import type { PanelIntegrationAnswer, PanelProps } from "@infinitary/contracts";
+import type { PanelIntegrationAnswer, PanelProps } from "@mikocrew/contracts";
 import { useState } from "react";
 
 /**

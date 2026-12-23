@@ -52,7 +52,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
  * open Settings", for a first mate started by a command (docs/run.md,
  * "Control from another computer"), and INF-1352's plan, pieces 1 and 2, the
  * captain's answer one_rule=every-view: the same from a first mate with its
- * window. Promised result: from another computer's Infinitary, a card's Open
+ * window. Promised result: from another computer's Miko Crew, a card's Open
  * settings button opens Settings there; its Projects, Intelligence, Usage,
  * Automation and Integrations open by keys; a projects folder typed there is
  * checked and saved where the first mate lives; a Google sign-in started there

@@ -146,7 +146,7 @@ const GATE_EVENTS = new Set([
 ]);
 
 /**
- * Pushes `inf:plugins:app-panels` each time the set of app panels shown
+ * Pushes `miko:plugins:app-panels` each time the set of app panels shown
  * changes, read again after each event that may move a gate and each change
  * to the kept jobs. Returns the stop function.
  */
@@ -162,10 +162,10 @@ export function watchAppPanels(options: {
     const said = JSON.stringify(next);
     if (said === last) return;
     last = said;
-    options.emit("inf:plugins:app-panels", next);
+    options.emit("miko:plugins:app-panels", next);
   };
   const stopEvents = options.subscribe((channel, payload) => {
-    if (channel !== "inf:event") return;
+    if (channel !== "miko:event") return;
     const type = (payload as { type?: unknown } | null)?.type;
     if (typeof type === "string" && (GATE_EVENTS.has(type) || type.startsWith("repo_")))
       readAgain();

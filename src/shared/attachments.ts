@@ -313,14 +313,14 @@ export const sentPictureSchema = z.object({
 });
 export type SentPicture = z.infer<typeof sentPictureSchema>;
 
-/** The pictures one record sent, in order; picture `n` is read as `inf:pictures:sent` (owner, n). */
+/** The pictures one record sent, in order; picture `n` is read as `miko:pictures:sent` (owner, n). */
 export const sentPicturesSchema = z.object({
   owner: sentPictureOwnerSchema,
   pictures: z.array(sentPictureSchema).min(1),
 });
 export type SentPictures = z.infer<typeof sentPicturesSchema>;
 
-/** What `inf:pictures:sent` answers: the picture, or that its kept copy is gone or changed. */
+/** What `miko:pictures:sent` answers: the picture, or that its kept copy is gone or changed. */
 export const sentPictureReadSchema = z.discriminatedUnion("state", [
   z.object({
     state: z.literal("ready"),

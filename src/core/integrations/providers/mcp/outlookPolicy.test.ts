@@ -55,7 +55,7 @@ async function world() {
   closing.push(() => standIn.close());
   const secrets = integrationKeys();
   const runs = outlookRunsFor({ mailboxType: "work", tenantId: standIn.workTenantId });
-  const command = ["infinitary-outlook-mcp", "--tenant", standIn.workTenantId];
+  const command = ["miko-crew-outlook-mcp", "--tenant", standIn.workTenantId];
   let home: McpPolicy = NO_MCP_POLICY;
   let forTask: McpPolicy | undefined;
   const policy = (caller?: IntegrationCaller) =>

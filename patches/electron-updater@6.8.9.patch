@@ -8,7 +8,7 @@ index d6d5debc7943011135e97124b755a41268199313..f3483cf7bf2301db42764b800da97544
          const client = await this.clientPromise;
 -        const stagingUserId = await this.stagingUserIdPromise.value;
 -        client.setRequestHeaders(this.computeFinalHeaders({ "x-user-staging-id": stagingUserId }));
-+        // Infinitary: a feed read carries no per-install identifier (docs/sharing.md).
++        // Miko Crew: a feed read carries no per-install identifier (docs/sharing.md).
 +        client.setRequestHeaders(this.computeFinalHeaders({}));
          return {
              info: await client.getLatestVersion(),

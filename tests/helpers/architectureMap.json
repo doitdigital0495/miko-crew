@@ -1,7 +1,7 @@
 {
   "maps": {
     "": {
-      "name": "Infinitary",
+      "name": "Miko Crew",
       "about": "A desktop AI studio: a first mate and a crew of agents working on the person's own computer.",
       "groups": [
         {
@@ -1209,7 +1209,7 @@
         ["docs/live-prototype-security.md", "~", 8, 1],
         ["docs/personal-panels.md", "~", 8, 6],
         ["docs/ui-plugins.md", "~", 34, 33],
-        ["ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js", "~", 6, 6],
+        ["ios/MikoCrew/MikoCrewApp/CardAssets/CardHost.generated.js", "~", 6, 6],
         ["primitives/panels.md", "~", 4, 4],
         ["release-notes/changes/your-panels-in-frames.json", "+", 13, 0],
         ["scripts/frame-lib.ts", "~", 0, 1],

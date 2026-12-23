@@ -36,7 +36,7 @@ async function firstRunRead(page: Page): Promise<number | null> {
 }
 
 function withFinishedCrewmates(count: number): string {
-  const userDataDir = scratchDir("infinitary-create-panel-slot-");
+  const userDataDir = scratchDir("miko-crew-create-panel-slot-");
   const db = openDatabase(userDataDir);
   try {
     const tasks = new TaskService({ db, strict: true });

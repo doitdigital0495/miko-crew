@@ -17,7 +17,7 @@ export function completionCardBody(
     before,
     after.includes("<img")
       ? after
-      : `${after}<p data-inf-no-picture hidden>This fixture shows no picture.</p>`,
+      : `${after}<p data-miko-no-picture hidden>This fixture shows no picture.</p>`,
   ];
   return COMPLETION_CARD_HEADINGS.map(
     (heading, index) => `<h3>${heading}</h3>${sections[index]}`,

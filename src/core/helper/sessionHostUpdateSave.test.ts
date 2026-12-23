@@ -27,21 +27,21 @@ describe("a computer that runs work saving its crew's work before its update", (
   it("answers once the running call finished and the home has the turn's end, holds a turn asked meanwhile as unstarted, and lets the save go by itself when its home says nothing", async () => {
     const at = await placed({ updateReturnMs: 100 });
     await at.open();
-    const report = at.home.hold("inf:work:report");
+    const report = at.home.hold("miko:work:report");
     model([
       { tools: [{ name: "report", args: { text: "Checked the footer." } }] },
       { text: "Fixed the footer." },
     ]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
     await report.reached;
 
     let answered = false;
-    const saving = at.order("inf:session:save-for-update", []).then((answer) => {
+    const saving = at.order("miko:session:save-for-update", []).then((answer) => {
       answered = true;
       return answer;
     });
     // Asked again, as after the home dropped and came back: the same save.
-    const again = at.order("inf:session:save-for-update", []);
+    const again = at.order("miko:session:save-for-update", []);
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(answered).toBe(false);
 
@@ -49,14 +49,14 @@ describe("a computer that runs work saving its crew's work before its update", (
     expect(await saving).toEqual({ stopped: [TASK] });
     expect(await again).toEqual({ stopped: [TASK] });
     // The home had the call's answer and the turn's end before the save answered.
-    expect(at.home.effects.map((effect) => effect.channel)).toContain("inf:work:report");
+    expect(at.home.effects.map((effect) => effect.channel)).toContain("miko:work:report");
     expect(
       at.home.events.find((record) => record.event.type === "turn_ended")?.event,
     ).toMatchObject({ turn: 1 });
     const asked = api.requests.length;
 
     // A turn asked while the save holds never reaches its model.
-    await at.order("inf:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Next." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Next." }]);
     await at.ended(2);
     expect(at.home.events.at(-1)?.event).toMatchObject({
       type: "turn_ended",
@@ -69,14 +69,14 @@ describe("a computer that runs work saving its crew's work before its update", (
     // The home said nothing for the computer's whole wait after the save: it
     // lets the save go, and turns run again.
     await new Promise((resolve) => setTimeout(resolve, 200));
-    const { turn } = await at.order("inf:session:prompt", [
+    const { turn } = await at.order("miko:session:prompt", [
       { orderId: "rows:3", task: TASK, text: "Carry on." },
     ]);
     await at.ended(turn);
     expect(at.home.events.at(-1)?.event).toMatchObject({ type: "turn_ended", outcome: "done" });
     expect(api.requests.length).toBeGreaterThan(asked);
     // Let go already, and a turn reached its model since: the release names nothing.
-    expect(await at.order("inf:session:release-update", [])).toEqual({
+    expect(await at.order("miko:session:release-update", [])).toEqual({
       stopped: [],
       withdrawn: [],
     });
@@ -91,12 +91,12 @@ describe("a computer that runs work saving its crew's work before its update", (
     const spec: PlacedSpec = { ...at.spec, binding: { backend: "claude" }, model: claude.model };
     claude.answer({ text: "The background check started." });
     try {
-      await at.order("inf:session:open", [{ orderId: "open:carry-on", task: TASK, spec }]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:open", [{ orderId: "open:carry-on", task: TASK, spec }]);
+      await at.order("miko:session:prompt", [
         { orderId: "rows:carry-on", task: TASK, text: "Start the background check." },
       ]);
       await at.ended(1);
-      expect(await at.order("inf:session:save-for-update", [])).toEqual({ stopped: [] });
+      expect(await at.order("miko:session:save-for-update", [])).toEqual({ stopped: [] });
 
       claude.answer({
         tool: "note_progress",
@@ -116,21 +116,21 @@ describe("a computer that runs work saving its crew's work before its update", (
       claude.continueTurn();
       await expect.poll(carriedOn).toBe(2);
       // Each call was refused before it ran: the home never heard of either.
-      expect(at.home.effects.map((effect) => effect.channel)).not.toContain("inf:work:progress");
+      expect(at.home.effects.map((effect) => effect.channel)).not.toContain("miko:work:progress");
 
       // The home asks something more often than the computer's wait, for
       // longer than it: the save holds, and a turn asked now never starts.
       const until = Date.now() + 2_500;
       while (Date.now() < until) {
-        await at.order("inf:session:roster", []);
+        await at.order("miko:session:roster", []);
         await new Promise((resolve) => setTimeout(resolve, 100));
       }
-      await at.order("inf:session:prompt", [{ orderId: "rows:held", task: TASK, text: "Next." }]);
+      await at.order("miko:session:prompt", [{ orderId: "rows:held", task: TASK, text: "Next." }]);
       await at.ended(2);
       expect(at.home.events.at(-1)?.event).toMatchObject({ type: "turn_ended", unstarted: true });
 
       // Let go, the save names the turn it stopped, which its home carries on.
-      expect(await at.order("inf:session:release-update", [])).toEqual({
+      expect(await at.order("miko:session:release-update", [])).toEqual({
         stopped: [TASK],
         withdrawn: [],
       });
@@ -140,7 +140,7 @@ describe("a computer that runs work saving its crew's work before its update", (
       claude.answer({ text: "Picked the background check up again." });
       claude.continueTurn();
       await expect.poll(carriedOn).toBe(3);
-      expect(await at.order("inf:session:release-update", [])).toEqual({
+      expect(await at.order("miko:session:release-update", [])).toEqual({
         stopped: [],
         withdrawn: [],
       });
@@ -154,16 +154,16 @@ describe("a computer that runs work saving its crew's work before its update", (
   it("names the task whose stop it withdrew when let go while its call still runs, and that turn goes on", async () => {
     const at = await placed();
     await at.open();
-    const report = at.home.hold("inf:work:report");
+    const report = at.home.hold("miko:work:report");
     model([
       { tools: [{ name: "report", args: { text: "Checked the footer." } }] },
       { text: "Fixed the footer." },
     ]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
     await report.reached;
-    const saving = at.order("inf:session:save-for-update", []);
+    const saving = at.order("miko:session:save-for-update", []);
 
-    expect(await at.order("inf:session:release-update", [])).toEqual({
+    expect(await at.order("miko:session:release-update", [])).toEqual({
       stopped: [],
       withdrawn: [TASK],
     });
@@ -183,31 +183,31 @@ describe("a computer that runs work saving its crew's work before its update", (
   it("still names the turn its save stopped after it restarts, until a turn reaches its model there", async () => {
     const at = await placed();
     await at.open();
-    const report = at.home.hold("inf:work:report");
+    const report = at.home.hold("miko:work:report");
     model([
       { tools: [{ name: "report", args: { text: "Checked the footer." } }] },
       { text: "Fixed the footer." },
     ]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
     await report.reached;
-    const saving = at.order("inf:session:save-for-update", []);
+    const saving = at.order("miko:session:save-for-update", []);
     report.open();
     expect(await saving).toEqual({ stopped: [TASK] });
 
     await at.restartComputer();
-    expect(await at.order("inf:session:release-update", [])).toEqual({
+    expect(await at.order("miko:session:release-update", [])).toEqual({
       stopped: [TASK],
       withdrawn: [],
     });
 
-    await at.order("inf:session:open", [{ orderId: "open:again", task: TASK, spec: at.spec }]);
+    await at.order("miko:session:open", [{ orderId: "open:again", task: TASK, spec: at.spec }]);
     model([{ text: "Picked the footer up again." }]);
-    const { turn } = await at.order("inf:session:prompt", [
+    const { turn } = await at.order("miko:session:prompt", [
       { orderId: "rows:2", task: TASK, text: "Carry on." },
     ]);
     await at.ended(turn);
     expect(at.home.events.at(-1)?.event).toMatchObject({ type: "turn_ended", outcome: "done" });
-    expect(await at.order("inf:session:release-update", [])).toEqual({
+    expect(await at.order("miko:session:release-update", [])).toEqual({
       stopped: [],
       withdrawn: [],
     });
@@ -218,24 +218,24 @@ describe("a computer that runs work saving its crew's work before its update", (
   it("names to a later save only its own stops, once the home has the earlier stopped turn's end", async () => {
     const at = await placed();
     await at.open();
-    const report = at.home.hold("inf:work:report");
+    const report = at.home.hold("miko:work:report");
     model([
       { tools: [{ name: "report", args: { text: "Checked the footer." } }] },
       { text: "Fixed the footer." },
     ]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
     await report.reached;
-    const saving = at.order("inf:session:save-for-update", []);
+    const saving = at.order("miko:session:save-for-update", []);
     report.open();
     expect(await saving).toEqual({ stopped: [TASK] });
-    expect(await at.order("inf:session:release-update", [])).toEqual({
+    expect(await at.order("miko:session:release-update", [])).toEqual({
       stopped: [TASK],
       withdrawn: [],
     });
 
     // No turn started there since, as for a turn that had already reported.
-    expect(await at.order("inf:session:save-for-update", [])).toEqual({ stopped: [] });
-    expect(await at.order("inf:session:release-update", [])).toEqual({
+    expect(await at.order("miko:session:save-for-update", [])).toEqual({ stopped: [] });
+    expect(await at.order("miko:session:release-update", [])).toEqual({
       stopped: [],
       withdrawn: [],
     });
@@ -246,14 +246,14 @@ describe("a computer that runs work saving its crew's work before its update", (
   it("names a turn the quit cut while its save was stopping it as one the save stopped", async () => {
     const at = await placed();
     await at.open();
-    const report = at.home.hold("inf:work:report");
+    const report = at.home.hold("miko:work:report");
     model([
       { tools: [{ name: "report", args: { text: "Checked the footer." } }] },
       { text: "Fixed the footer." },
     ]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
     await report.reached;
-    void at.order("inf:session:save-for-update", []).catch(() => undefined);
+    void at.order("miko:session:save-for-update", []).catch(() => undefined);
     const state = () => new PlacedTasks(at.dataDir).state(TASK);
     await expect.poll(() => state().updateStop).toBe("stopping");
 
@@ -267,7 +267,7 @@ describe("a computer that runs work saving its crew's work before its update", (
     expect(
       at.home.events.find((record) => record.event.type === "turn_ended")?.event,
     ).toMatchObject({ turn: 1, outcome: "interrupted" });
-    expect(await at.order("inf:session:release-update", [])).toEqual({
+    expect(await at.order("miko:session:release-update", [])).toEqual({
       stopped: [TASK],
       withdrawn: [],
     });
@@ -283,10 +283,10 @@ describe("a computer that runs work saving its crew's work before its update", (
     writeFileSync(join(tasks.folders("closed-let-go").root, "outbox.jsonl"), "");
     await at.restartComputer();
     let answer: unknown;
-    void at.order("inf:session:save-for-update", []).then((answered) => {
+    void at.order("miko:session:save-for-update", []).then((answered) => {
       answer = answered;
     });
     await expect.poll(() => answer, { timeout: 5_000 }).toEqual({ stopped: [] });
-    await at.order("inf:session:release-update", []);
+    await at.order("miko:session:release-update", []);
   }, 20_000);
 });

@@ -41,7 +41,7 @@ describe("ClickUp integration over a stand-in ClickUp with real Secrets custody"
   };
 
   beforeEach(async () => {
-    root = mkdtempSync(join(tmpdir(), "inf-clickup-"));
+    root = mkdtempSync(join(tmpdir(), "miko-clickup-"));
     clock = Date.UTC(2026, 11, 18, 9, 0, 0);
     seen = [];
     limitNext = undefined;

@@ -35,7 +35,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   async function addedTo(dir: string) {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const bundle = standInBundle(record);
     const ssh = sshd.ssh({ remote: them.env });
     const first = await home({ ssh, bundle, dir });
@@ -46,7 +46,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   }
 
   it("finds a Mac that runs this Firstmate's work again where this Mac is now, as the same computer", async () => {
-    const dir = join(scratchDir("infinitary-remote-home-"), "devices");
+    const dir = join(scratchDir("miko-crew-remote-home-"), "devices");
     const { sshd, ssh, bundle, record, first, device, grant } = await addedTo(dir);
 
     // This Mac's address changed: Add it tells that Mac where this Mac is now.
@@ -79,7 +79,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("finds a Mac whose window joined this Firstmate, and whose work kept no grant, as that same entry", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     // Another Mac: the token is not where the look reads, so it joins as a Mac.
     const first = await home({
       ssh: sshd.ssh({ remote: them.env }),
@@ -117,7 +117,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   });
 
   it("leaves a Mac that runs this Firstmate's work as it is while it is in reach, and sends nothing", async () => {
-    const dir = join(scratchDir("infinitary-remote-home-"), "devices");
+    const dir = join(scratchDir("miko-crew-remote-home-"), "devices");
     const { sshd, ssh, bundle, record, device } = await addedTo(dir);
     const started = () => readFileSync(record, "utf8").match(/^started: /gm)?.length ?? 0;
     const sent = started();
@@ -136,7 +136,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   });
 
   it("sets up anew a Mac this Firstmate removed, and asks once about another Firstmate's before sending anything", async () => {
-    const dir = join(scratchDir("infinitary-remote-home-"), "devices");
+    const dir = join(scratchDir("miko-crew-remote-home-"), "devices");
     const { sshd, ssh, bundle, record, first, device, grant } = await addedTo(dir);
 
     // Removed while out of reach: that Mac lets this one go, then joins anew.
@@ -173,7 +173,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   });
 
   it("on the captain's yes, tells the join there to leave another Firstmate, and says so once it joined", async () => {
-    const dir = join(scratchDir("infinitary-remote-home-"), "devices");
+    const dir = join(scratchDir("miko-crew-remote-home-"), "devices");
     const { sshd, ssh, bundle, record } = await addedTo(dir);
     const other = await home({ ssh, bundle });
 
@@ -199,7 +199,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("leaves another Firstmate that still answers there as it is, even after the captain's yes", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     const bundle = standInFirstmate(record, THEIR_UID, {
       joined: "at-login",
       updated: "running",
@@ -228,7 +228,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("says when the join there could not reach this Mac through its SSH, or is the user Firstmate runs as, and closes the link", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
 
     // Nothing answers here: the join there dials only the socket this Mac
     // forwards, and nothing else.
@@ -262,7 +262,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   it("tells another Mac whose user has Firstmate's own user number from Firstmate's own user on this Mac, by what the look read there", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const record = join(scratchDir("miko-crew-remote-record-"), "started");
     // The token is not where the look reads, as on another Mac: that Mac is
     // somewhere else, whatever address its connection reaches this Mac from.
     const elsewhere = await home({

@@ -15,7 +15,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /**
  * INF-6779's approved plan, part 1: a crew commit carries the name the
- * computer's saved git settings give, or Infinitary when they give none, and
+ * computer's saved git settings give, or Miko Crew when they give none, and
  * a command that passes a stand-in name with `-c` cannot replace it.
  */
 describe("a crewmate session's commit name", () => {
@@ -23,7 +23,7 @@ describe("a crewmate session's commit name", () => {
   let repo: string;
 
   beforeEach(() => {
-    home = scratchDir("infinitary-commit-home-");
+    home = scratchDir("miko-crew-commit-home-");
     vi.stubEnv("HOME", home);
     vi.stubEnv("GIT_CONFIG_GLOBAL", join(home, ".gitconfig"));
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
@@ -31,7 +31,7 @@ describe("a crewmate session's commit name", () => {
       vi.stubEnv(`GIT_${name}_NAME`, undefined);
       vi.stubEnv(`GIT_${name}_EMAIL`, undefined);
     }
-    repo = scratchDir("infinitary-commit-repo-");
+    repo = scratchDir("miko-crew-commit-repo-");
     execFileSync("git", ["-C", repo, "init", "-q", "-b", "main"]);
   });
 
@@ -141,9 +141,9 @@ describe("a crewmate session's commit name", () => {
     });
   });
 
-  it("commits as Infinitary on a computer with no saved name", async () => {
+  it("commits as Miko Crew on a computer with no saved name", async () => {
     expect(await commitWithStandIn()).toBe(
-      "Infinitary <infinitary@localhost> | Infinitary <infinitary@localhost>",
+      "Miko Crew <infinitary@localhost> | Miko Crew <infinitary@localhost>",
     );
   });
 });

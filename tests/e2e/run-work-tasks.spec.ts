@@ -50,7 +50,7 @@ test("a crewmate's turn runs on the app as a computer that runs work: the home h
   const model = await startMockProvider({ scenarios: [gitStatus] });
   providers.push(model);
   const me = user(model);
-  const userData = scratchDir("infinitary-run-work-home-");
+  const userData = scratchDir("miko-crew-run-work-home-");
   const port = await claimedPort();
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),
@@ -132,7 +132,7 @@ test("a crewmate's turn runs on the app as a computer that runs work: the home h
       .split("\n")
       .map((line) => JSON.parse(line) as { callId: string; channel: string });
     expect(new Set(calls.map((call) => call.callId)).size).toBe(calls.length);
-    expect(calls.filter((call) => call.channel === "inf:work:progress")).toHaveLength(progress());
+    expect(calls.filter((call) => call.channel === "miko:work:progress")).toHaveLength(progress());
     await expect
       .poll(() =>
         readdirSync(crewmateSessionsDir(home.paths, "t-rivets")).some((name) =>
@@ -162,7 +162,7 @@ test("a crewmate's turn runs on the app as a computer that runs work: the home h
 test("a closed task with unreadable work history stays present and brings its work home after repair", async () => {
   // Where the project lives is a repository on this disk, and the home's
   // own clone of it is the project the home registered.
-  const root = scratchDir("infinitary-run-work-project-");
+  const root = scratchDir("miko-crew-run-work-project-");
   const origin = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const website = join(root, "website");
@@ -177,7 +177,7 @@ test("a closed task with unreadable work history stays present and brings its wo
   const model = await startMockProvider({ scenarios: [gitStatus] });
   providers.push(model);
   const me = user(model);
-  const userData = scratchDir("infinitary-run-work-home-");
+  const userData = scratchDir("miko-crew-run-work-home-");
   const port = await claimedPort();
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),
@@ -255,7 +255,7 @@ test("a closed task with unreadable work history stays present and brings its wo
 test("a task in a project works in a working copy the app that runs work cloned, and its unmerged work comes home before that copy is deleted", async () => {
   // Where the project lives is a repository on this disk, and the home's
   // own clone of it is the project the home registered.
-  const root = scratchDir("infinitary-run-work-project-");
+  const root = scratchDir("miko-crew-run-work-project-");
   const origin = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const website = join(root, "website");
@@ -270,7 +270,7 @@ test("a task in a project works in a working copy the app that runs work cloned,
   const model = await startMockProvider({ scenarios: [gitStatus] });
   providers.push(model);
   const me = user(model);
-  const userData = scratchDir("infinitary-run-work-home-");
+  const userData = scratchDir("miko-crew-run-work-home-");
   const port = await claimedPort();
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),
@@ -352,7 +352,7 @@ test("a Mac with no git of its own runs a project's work with the app's own git,
     ["--version"],
     { encoding: "utf8" },
   ).trim();
-  const root = scratchDir("infinitary-run-work-project-");
+  const root = scratchDir("miko-crew-run-work-project-");
   const origin = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const website = join(root, "website");
@@ -367,9 +367,9 @@ test("a Mac with no git of its own runs a project's work with the app's own git,
   const model = await startMockProvider({ scenarios: [gitStatus] });
   providers.push(model);
   const me = user(model);
-  const { shell } = writeLoginShellStub(scratchDir("infinitary-login-shell-"), {});
+  const { shell } = writeLoginShellStub(scratchDir("miko-crew-login-shell-"), {});
   const env = { ...me.env, PATH: NO_GIT_PATH, SHELL: shell };
-  const userData = scratchDir("infinitary-run-work-home-");
+  const userData = scratchDir("miko-crew-run-work-home-");
   const port = await claimedPort();
   const found: (FoundTools | undefined)[] = [];
   const pairing = new DevicePairing({

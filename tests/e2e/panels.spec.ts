@@ -76,7 +76,7 @@ async function dragHeader(
  * Mac-only. Shared resources: none beyond the default serial desktop lane.
  */
 test("panels arrange from Settings → Panels by keys and from their headers on the rails", async () => {
-  const userDataDir = scratchDir("infinitary-panels-");
+  const userDataDir = scratchDir("miko-crew-panels-");
   seedClockPanels(userDataDir, cities);
   const launched: LaunchedApp = await launchApp({ userDataDir, withMockProvider: true });
   try {

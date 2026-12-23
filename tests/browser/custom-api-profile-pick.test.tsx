@@ -72,7 +72,7 @@ function modelIds(within: Element): HTMLInputElement[] {
 }
 
 test("a new line takes its exact profile, and keeps the one a person or a saved line chose", async () => {
-  const bridge = fakeBridge({ "inf:accounts:custom:profiles": PROFILES });
+  const bridge = fakeBridge({ "miko:accounts:custom:profiles": PROFILES });
   Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
@@ -80,7 +80,7 @@ test("a new line takes its exact profile, and keeps the one a person or a saved 
   root.render(<CustomApiForm original={SAVED} onClose={() => root.render(null)} />);
   try {
     await shown(".fm-custom-body");
-    await expect.poll(() => bridge.requests("inf:accounts:custom:profiles").length).toBe(1);
+    await expect.poll(() => bridge.requests("miko:accounts:custom:profiles").length).toBe(1);
 
     // The saved line keeps its own setting, Model's own, with Fable 5.2 now listed.
     const saved = reasoningFor(mount, "claude-fable-5-2");

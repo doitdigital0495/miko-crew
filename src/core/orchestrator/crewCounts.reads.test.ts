@@ -22,7 +22,7 @@ it("reads a finished blocker's edge once and never its record when it counts the
   const db = freshDatabase();
   let clock = Date.UTC(2026, 10, 3, 17, 0, 0);
   const now = () => clock;
-  const paths = appPathsFor(scratchDir("infinitary-crew-counts-"));
+  const paths = appPathsFor(scratchDir("miko-crew-crew-counts-"));
   const repos = new RepoRegistry(db, paths.fleetDir);
   const tasks = new TaskService({ db, repos, strict: true, now });
   const supervisor = new CrewSupervisor({

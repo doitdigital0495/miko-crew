@@ -3,7 +3,7 @@ title: The first mate
 description: Who your first mate is, what it does and does not do, how to talk to it, and how to choose the model it answers with.
 ---
 
-Your first mate is the one you talk to in Infinitary.
+Your first mate is the one you talk to in Miko Crew.
 It is drawn in the middle of the window, and it runs your crew.
 
 ## What your first mate does
@@ -67,7 +67,7 @@ Press or hold the dictation key to talk.
 The hint in the message box names it: "type, or press/hold right ⌥ to talk".
 On Linux and Windows the key is right Ctrl.
 What you say is turned into text on your computer, and you can edit it before sending.
-You can talk for as long as you need: every two minutes or so, the words so far go into the message while Infinitary keeps listening. After 20 minutes it stops listening, keeps every word and says so under the message box; the press you meant as stop starts nothing new.
+You can talk for as long as you need: every two minutes or so, the words so far go into the message while Miko Crew keeps listening. After 20 minutes it stops listening, keeps every word and says so under the message box; the press you meant as stop starts nothing new.
 To change the key, or turn dictation off, use **Dictation** in [Settings → General](/settings/#general).
 
 ### Answer it on a card
@@ -103,7 +103,7 @@ Opening and reading it tells your first mate nothing.
 
 Your first mate answers through one of your subscriptions.
 To choose which model, open Settings → Intelligence and use **First mate model**.
-**Auto (from subscriptions)** lets Infinitary pick from what your subscriptions offer.
+**Auto (from subscriptions)** lets Miko Crew pick from what your subscriptions offer.
 A change applies the next time your first mate is idle.
 
 If you have two accounts with the same provider, the row reads **First mate model and account**, and you can pick the account too.
@@ -119,7 +119,7 @@ Your first mate lives on one computer.
 Your phone and your other computers reach it there.
 Set it up on a computer that stays on as much as possible.
 
-When that computer is asleep or Infinitary is closed there, your first mate cannot answer.
-To open Infinitary when you sign in, turn on **Start at login** in Settings → General.
+When that computer is asleep or Miko Crew is closed there, your first mate cannot answer.
+To open Miko Crew when you sign in, turn on **Start at login** in Settings → General.
 
 To reach your first mate from elsewhere, see [Your other computers](/your-other-computers/) and [iPhone and iPad](/iphone-and-ipad/).

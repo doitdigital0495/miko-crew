@@ -14,7 +14,7 @@ const booking = "Crane booking moved";
 const fees = "Harbour fees paid";
 
 function harbour() {
-  const userDataDir = scratchDir("infinitary-pending-pager-");
+  const userDataDir = scratchDir("miko-crew-pending-pager-");
   const db = openDatabase(userDataDir);
   try {
     const task = seedTask(new TaskService({ db, strict: true }), {
@@ -49,7 +49,7 @@ function harbour() {
 // Delay only the real IPC reads that release a drawing, never the renderer clock.
 async function holdRead(app: ElectronApplication, gate: { titles: string[] } | { taskId: string }) {
   await app.evaluate(({ ipcMain }, gate) => {
-    const channel = "titles" in gate ? "inf:frames:mount" : "inf:tasks:detail";
+    const channel = "titles" in gate ? "miko:frames:mount" : "miko:tasks:detail";
     const handlers = (
       ipcMain as typeof ipcMain & {
         _invokeHandlers: Map<string, Parameters<typeof ipcMain.handle>[1]>;
@@ -263,8 +263,8 @@ test("open command search follows the visible note before arrival completes", as
     const release = await holdRead(app, { titles: [fees] });
     // Leave the booking unread without suppressing the renderer's drawn-note report.
     await app.evaluate(({ ipcMain }) => {
-      ipcMain.removeHandler("inf:app:healthcheck");
-      ipcMain.handle("inf:app:healthcheck", () => new Promise(() => {}));
+      ipcMain.removeHandler("miko:app:healthcheck");
+      ipcMain.handle("miko:app:healthcheck", () => new Promise(() => {}));
     });
     await page.reload();
     await untilWindowCommands(page);

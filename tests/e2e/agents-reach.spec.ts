@@ -217,9 +217,9 @@ function servedTexts(): string[] {
 }
 
 test.beforeAll(async () => {
-  userDataDir = scratchDir("infinitary-agents-reach-");
+  userDataDir = scratchDir("miko-crew-agents-reach-");
   repoDir = seedRepo(userDataDir).repoDir;
-  // The audit's project: the Infinitary project the weekly rule names.
+  // The audit's project: the Miko Crew project the weekly rule names.
   const auditDir = join(userDataDir, REACH_AUDIT_PROJECT);
   execFileSync("git", ["init", "--initial-branch=main", auditDir], { stdio: "pipe" });
   git(auditDir, "config", "user.name", "Test");
@@ -511,7 +511,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     const project = (await page.evaluate(() => window.infinitary.tasks.board())).projects.find(
       (entry) => entry.repo?.name === REACH_AUDIT_PROJECT,
     );
-    if (!project) throw new Error("the board lists the Infinitary project");
+    if (!project) throw new Error("the board lists the Miko Crew project");
     // Saved as a draft first, so it waits in Settings for its picture; only
     // turning it on afterwards lets it run, so the order decides, not a clock.
     const rule = {
@@ -576,7 +576,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     // A refusal that names its hold ends with that hold's own sentence.
     const unnamed = refusals.filter((text) => withoutHoldWords(text) === text);
     await launched.close();
-    const corpus = scratchDir("infinitary-agents-reach-corpus-");
+    const corpus = scratchDir("miko-crew-agents-reach-corpus-");
     execFileSync(
       process.execPath,
       ["scripts/export-corpus.ts", "--user-data", userDataDir, "--out", corpus],

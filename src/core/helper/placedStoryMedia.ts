@@ -27,7 +27,7 @@ export async function sendPictures(
   for (const picture of pictures) {
     const { extension, data } = media.tasks.picture(media.task, picture.id);
     await media.call(
-      "inf:work:picture",
+      "miko:work:picture",
       { id: picture.id, extension, data: data.toString("base64") },
       signal,
     );
@@ -36,7 +36,7 @@ export async function sendPictures(
     const recording = media.tasks.recording(media.task, id, kind);
     for (let offset = 0; offset < recording.length; offset += CARD_MEDIA_PIECE_BYTES) {
       await media.call(
-        "inf:work:media",
+        "miko:work:media",
         {
           id,
           extension: kind,
@@ -68,7 +68,7 @@ export async function sendCardSounds(
     const bytes = media.tasks.recording(media.task, id, clip.kind);
     for (let offset = 0; offset < bytes.length; offset += CARD_MEDIA_PIECE_BYTES) {
       await media.call(
-        "inf:work:media",
+        "miko:work:media",
         {
           id,
           extension: clip.kind,
@@ -102,7 +102,7 @@ export async function sendCardData(
     const bytes = media.tasks.data(media.task, fileName);
     for (let offset = 0; offset < bytes.length; offset += CARD_MEDIA_PIECE_BYTES) {
       await media.call(
-        "inf:work:media",
+        "miko:work:media",
         {
           id,
           extension: "json",

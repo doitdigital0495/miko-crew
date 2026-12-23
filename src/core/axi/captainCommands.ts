@@ -24,8 +24,8 @@ import type { AxiArguments, AxiCommand, TaskAxiCli } from "./cli";
 import type { CaptainOp, CaptainOpInput, CaptainReply, InboxOp, InboxOpInput } from "./protocol";
 
 /**
- * `infinitary-axi`, Infinitary from your terminal (docs/axi-commands.md,
- * "Infinitary from your terminal"; INF-1894 from INF-1893's agreed design,
+ * `infinitary-axi`, Miko Crew from your terminal (docs/axi-commands.md,
+ * "Miko Crew from your terminal"; INF-1894 from INF-1893's agreed design,
  * the captain's picks: nouns with verbs as gh-axi, the raw verb `api`, the
  * six daily nouns with automation and knowledge, and setup as a thin skill
  * that points an agent at the command). Every verb asks the app as the
@@ -56,7 +56,7 @@ export type CaptainConnection = {
 
 const C = INFINITARY_COMMAND;
 
-const DESCRIPTION = "Infinitary from your terminal, as you: your cards, your tasks and your crew.";
+const DESCRIPTION = "Miko Crew from your terminal, as you: your cards, your tasks and your crew.";
 
 /** Rows a list prints unless `--limit` asks for others. */
 const ROWS = 50;
@@ -69,7 +69,7 @@ function invalid(message: string, help: string[] = []): never {
 
 function answerOf(reply: CaptainReply): Record<string, unknown> {
   if (reply.kind !== "answer")
-    throw new AxiError("Infinitary is still answering an earlier command; run this again", "BUSY");
+    throw new AxiError("Miko Crew is still answering an earlier command; run this again", "BUSY");
   const { answer } = reply;
   if (answer.refused)
     throw new AxiError(
@@ -133,7 +133,7 @@ function questionFormsOf(html: string): Question[] {
     const entry = found.get(name) ?? { name, kind, options: [], writeIn: false };
     const value = /\bvalue="([^"]*)"/i.exec(attributes)?.[1];
     if ((kind === "radio" || kind === "checkbox") && value !== undefined) entry.options.push(value);
-    if (/\bdata-inf-write-in\b/i.test(attributes)) entry.writeIn = true;
+    if (/\bdata-miko-write-in\b/i.test(attributes)) entry.writeIn = true;
     found.set(name, entry);
   }
   for (const match of html.matchAll(/<select\b[^>]*\bname="([^"]*)"[^>]*>([\s\S]*?)<\/select>/gi)) {
@@ -254,7 +254,7 @@ async function taskIdOf(connection: CaptainConnection, key: string): Promise<str
   const wanted = key.toUpperCase();
   const found =
     board.tasks.find((one) => one.key.toUpperCase() === wanted) ??
-    (await read<TaskRow[]>(connection, "task", "inf:tasks:search", [key])).find(
+    (await read<TaskRow[]>(connection, "task", "miko:tasks:search", [key])).find(
       (one) => one.key.toUpperCase() === wanted,
     );
   if (!found) throw new AxiError(`No task ${key}`, "REFUSED", [`${C} task search <words>`]);
@@ -289,7 +289,7 @@ function cardFrom(card: CardRow, keys: Map<string, string>): string {
 }
 
 async function boardOf(connection: CaptainConnection, command: string): Promise<Board> {
-  return read<Board>(connection, command, "inf:tasks:board");
+  return read<Board>(connection, command, "miko:tasks:board");
 }
 
 function keysOf(board: Board): Map<string, string> {
@@ -386,16 +386,16 @@ function checkboxAnswer(card: string, question: Question, values: string[]): Car
   return { name, values: ticks, changed: true };
 }
 
-/** What a card's button did that only Infinitary's window shows, in words. */
+/** What a card's button did that only Miko Crew's window shows, in words. */
 function effectWords(effect: { target?: string } | undefined): Record<string, unknown> {
   return effect?.target
-    ? { window: `This button opens ${effect.target} in Infinitary's window; open it there.` }
+    ? { window: `This button opens ${effect.target} in Miko Crew's window; open it there.` }
     : {};
 }
 
 async function card(args: AxiArguments, connection: CaptainConnection): Promise<string> {
   const verb = verbOf(args, ["list", "show", "thread", "act", "reply", "close"], "card");
-  const cards = await read<CardRow[]>(connection, "card", "inf:cards:list");
+  const cards = await read<CardRow[]>(connection, "card", "miko:cards:list");
   const keys = keysOf(await boardOf(connection, "card"));
   if (verb === "act" || verb === "reply" || verb === "close")
     return cardChange(verb, args, connection, cards);
@@ -425,7 +425,7 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
     const thread = await read<{ messages: { who: string; text: string; at: number }[] }>(
       connection,
       "card",
-      "inf:cards:thread",
+      "miko:cards:thread",
       [id],
     );
     const rows = thread.messages.map((message) => ({
@@ -440,7 +440,7 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
   const full = args.flags["--full"] === true;
   const shown: (CardRow & { ending?: { how: string } }) | null =
     open ??
-    (await read<CardRow & { ending?: { how: string } }>(connection, "card", "inf:cards:past", [
+    (await read<CardRow & { ending?: { how: string } }>(connection, "card", "miko:cards:past", [
       id,
     ]));
   if (!shown) throw new AxiError(`No card ${id}`, "REFUSED", [`${C} card list`]);
@@ -453,7 +453,7 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
     recommended: action.default === true,
   }));
   const thread = open
-    ? await read<{ messages: unknown[] }>(connection, "card", "inf:cards:thread", [id])
+    ? await read<{ messages: unknown[] }>(connection, "card", "miko:cards:thread", [id])
     : { messages: [] };
   return printed(
     args,
@@ -550,7 +550,7 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
     const onBoard = board.tasks.filter((one) =>
       [one.key, one.title, one.goal ?? ""].some((field) => foldForSearch(field).includes(needle)),
     );
-    const older = await read<TaskRow[]>(connection, "task", "inf:tasks:search", [query]);
+    const older = await read<TaskRow[]>(connection, "task", "miko:tasks:search", [query]);
     const seen = new Set(onBoard.map((one) => one.id));
     const rows = [...onBoard, ...older.filter((one) => !seen.has(one.id))].map((one) => ({
       key: one.key,
@@ -566,12 +566,12 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
   }
   const key = one(args, "task key", TASK_USAGE);
   const id = await taskIdOf(connection, key);
-  const detail = await read<TaskRow>(connection, "task", "inf:tasks:detail", [id]);
+  const detail = await read<TaskRow>(connection, "task", "miko:tasks:detail", [id]);
   if (verb === "crewmate") {
     const record = await read<{ lines: CrewLine[]; earlier: number }>(
       connection,
       "task",
-      "inf:tasks:crewmate",
+      "miko:tasks:crewmate",
       [id],
     );
     const rows = record.lines.map((line) => {
@@ -641,11 +641,11 @@ async function cardChange(
     if (args.positional.length > 2) invalid("card close takes one card id");
     if (!open) {
       // Closed already is nothing to do; a card the app never had is no card.
-      if (!(await read<CardRow | null>(connection, "card", "inf:cards:past", [id])))
+      if (!(await read<CardRow | null>(connection, "card", "miko:cards:past", [id])))
         throw new AxiError(`No card ${id}`, "REFUSED", [`${C} card list`]);
       return printed(args, { card: id, closed: "already" }, []);
     }
-    await read(connection, "card", "inf:cards:close", [id]);
+    await read(connection, "card", "miko:cards:close", [id]);
     return printed(args, { card: id, closed: "yes" }, [`${C} card list`]);
   }
   if (!open) throw new AxiError(`No open card ${id}`, "REFUSED", [`${C} card list`]);
@@ -665,7 +665,7 @@ async function cardChange(
     const result = await read<{ effect?: { target?: string }; refusal?: string }>(
       connection,
       "card",
-      "inf:cards:act",
+      "miko:cards:act",
       // The version card show printed is the press's offer and lifecycle, so
       // the host's offer checks (docs/card-evidence.md) judge the card as it
       // was read. A press naming no version sends none, which a yes on held
@@ -695,7 +695,7 @@ async function cardChange(
   const text = args.positional.slice(2).join(" ").trim();
   if (!text && answers.length === 0)
     invalid("card reply takes your words", [`Usage: ${C} ${CARD_USAGE}`]);
-  const thread = await read<Thread>(connection, "card", "inf:cards:reply", [
+  const thread = await read<Thread>(connection, "card", "miko:cards:reply", [
     id,
     { text, ...(answers.length > 0 ? { answers } : {}) },
   ]);
@@ -715,7 +715,7 @@ async function taskChange(
     const text = args.positional.slice(2).join(" ").trim();
     if (!text) invalid("task steer takes your words", [`Usage: ${C} task steer <key> <words>`]);
     const id = await taskIdOf(connection, key);
-    const sent = await read<{ ok: boolean; text?: string }>(connection, "task", "inf:task:steer", [
+    const sent = await read<{ ok: boolean; text?: string }>(connection, "task", "miko:task:steer", [
       id,
       text,
     ]);
@@ -728,7 +728,7 @@ async function taskChange(
     const sent = await read<{ ok: boolean; text?: string }>(
       connection,
       "task",
-      "inf:task:interrupt",
+      "miko:task:interrupt",
       [id],
     );
     if (!sent.ok) throw new AxiError(sent.text ?? "Refused.", "REFUSED");
@@ -738,7 +738,7 @@ async function taskChange(
   const detail = await read<TaskRow & { dropEffects?: DropEffects }>(
     connection,
     "task",
-    "inf:tasks:detail",
+    "miko:tasks:detail",
     [id],
   );
   // Nothing to do is an answer: a stopped task stopped again, a running one started again.
@@ -750,7 +750,7 @@ async function taskChange(
   // A drop sends what it affects, as the window's review shows it, and the answer names them.
   const review =
     button === "drop" && detail.dropEffects ? dropReviewKeys(detail.dropEffects) : null;
-  const done = await read<{ ok: boolean; text?: string }>(connection, "task", "inf:task:run", [
+  const done = await read<{ ok: boolean; text?: string }>(connection, "task", "miko:task:run", [
     id,
     TASK_BUTTONS[button],
     review,
@@ -803,7 +803,7 @@ async function say(
   });
   // The window's hints, by the names you know them by: the card, the task and the project.
   const cardId = args.flags["--card"];
-  const cards = await read<CardRow[]>(connection, "say", "inf:cards:list");
+  const cards = await read<CardRow[]>(connection, "say", "miko:cards:list");
   if (typeof cardId === "string" && !cards.some((one) => one.id === cardId))
     throw new AxiError(`No open card ${cardId}`, "REFUSED", [`${C} card list`]);
   const taskKey = args.flags["--task"];
@@ -811,7 +811,7 @@ async function say(
   const projectKey = args.flags["--project"];
   let projectId: string | undefined;
   if (typeof projectKey === "string") {
-    const projects = await read<Project[]>(connection, "say", "inf:projects:list");
+    const projects = await read<Project[]>(connection, "say", "miko:projects:list");
     projectId = projects.find((one) => one.key.toLowerCase() === projectKey.toLowerCase())?.id;
     if (!projectId)
       throw new AxiError(`No project ${projectKey}`, "REFUSED", [`${C} project list`]);
@@ -820,7 +820,7 @@ async function say(
   const start = wait
     ? String(answerOf(await connection.call("say", "captain.watch", { waitMs: 0 })).cursor)
     : undefined;
-  await read(connection, "say", "inf:converse", [
+  await read(connection, "say", "miko:converse", [
     {
       text,
       ...(files.length > 0 ? { files } : {}),
@@ -838,20 +838,20 @@ async function say(
   let cursor = start;
   let last: LastTurn | null = null;
   for (;;) {
-    last = await read<LastTurn | null>(connection, "say", "inf:conversation:last-turn");
+    last = await read<LastTurn | null>(connection, "say", "miko:conversation:last-turn");
     const remaining = deadline - Date.now();
     if ((last?.you.trim() === text && last.reply) || remaining <= 0) break;
     const changed = answerOf(
       await connection.call("say", "captain.watch", {
         ...(cursor ? { after: cursor } : {}),
         waitMs: remaining,
-        channels: ["inf:event", "inf:cards"],
+        channels: ["miko:event", "miko:cards"],
       }),
     );
     cursor = String(changed.cursor);
   }
   const keys = keysOf(await boardOf(connection, "say"));
-  const shown = (await read<CardRow[]>(connection, "say", "inf:cards:list"))
+  const shown = (await read<CardRow[]>(connection, "say", "miko:cards:list"))
     .filter((one) => one.author === "firstmate" && before.get(one.id) !== one.offerId)
     .map((one) => ({
       id: one.id,
@@ -881,7 +881,7 @@ async function activity(args: AxiArguments, connection: CaptainConnection): Prom
   const lines = await read<{ kind: string; text: string; at: number; taskKey?: string }[]>(
     connection,
     "activity",
-    "inf:feed:recent",
+    "miko:feed:recent",
   );
   const taskKey = args.flags["--task"];
   const rows = lines
@@ -901,7 +901,7 @@ async function activity(args: AxiArguments, connection: CaptainConnection): Prom
 
 async function allowance(args: AxiArguments, connection: CaptainConnection): Promise<string> {
   if (args.positional.length > 0) invalid("allowance takes no words");
-  const snapshot = await read<Snapshot>(connection, "allowance", "inf:quota:snapshot");
+  const snapshot = await read<Snapshot>(connection, "allowance", "miko:quota:snapshot");
   const rows = allowanceRows(snapshot);
   return printed(
     args,
@@ -930,8 +930,8 @@ type Repo = { name: string; path: string; runsOn: string | null; delivery: strin
 
 async function project(args: AxiArguments, connection: CaptainConnection): Promise<string> {
   const verb = verbOf(args, ["list", "show"], "project");
-  const projects = await read<Project[]>(connection, "project", "inf:projects:list");
-  const repos = await read<Repo[]>(connection, "project", "inf:repos:list");
+  const projects = await read<Project[]>(connection, "project", "miko:projects:list");
+  const repos = await read<Repo[]>(connection, "project", "miko:repos:list");
   // One row for each repository a project holds (INF-4220): one for a project of one, as before.
   const rowsOf = (one: Project) =>
     (one.repos ?? (one.repo ? [one.repo] : [undefined])).map((member) => {
@@ -975,7 +975,7 @@ async function automation(args: AxiArguments, connection: CaptainConnection): Pr
   const listing = await read<{ state: string; rules?: Rule[]; reason?: string }>(
     connection,
     "automation",
-    "inf:automation:list",
+    "miko:automation:list",
   );
   if (listing.state !== "ready")
     throw new AxiError(listing.reason ?? "Automation is not ready.", "REFUSED");
@@ -999,7 +999,7 @@ async function automation(args: AxiArguments, connection: CaptainConnection): Pr
   const history = await read<{ firedAt: number; delivery: string; events: number }[]>(
     connection,
     "automation",
-    "inf:automation:history",
+    "miko:automation:history",
     [id],
   );
   const runs = history.map((run) => ({
@@ -1036,7 +1036,7 @@ async function knowledge(args: AxiArguments, connection: CaptainConnection): Pro
         statement?: string;
         scope: string;
       };
-    }>(connection, "knowledge", "inf:knowledge:entry", [{ id }]);
+    }>(connection, "knowledge", "miko:knowledge:entry", [{ id }]);
     if (answer.state !== "ready" || !answer.entry)
       throw new AxiError(answer.reason ?? `No entry ${id}`, "REFUSED");
     const { entry } = answer;
@@ -1054,7 +1054,7 @@ async function knowledge(args: AxiArguments, connection: CaptainConnection): Pro
       text.chars ? [`${C} knowledge show ${id} --full`] : [],
     );
   }
-  const listing = await read<Collections>(connection, "knowledge", "inf:knowledge:collections");
+  const listing = await read<Collections>(connection, "knowledge", "miko:knowledge:collections");
   if (listing.state !== "ready")
     throw new AxiError(listing.reason ?? "Knowledge is not ready.", "REFUSED");
   const collections = listing.collections ?? [];
@@ -1081,7 +1081,7 @@ async function knowledge(args: AxiArguments, connection: CaptainConnection): Pro
     const found = await read<{
       state: string;
       rows?: { id: string; title: string; findings: number }[];
-    }>(connection, "knowledge", "inf:knowledge:concepts", [{ scope: each, query }]);
+    }>(connection, "knowledge", "miko:knowledge:concepts", [{ scope: each, query }]);
     for (const row of found.rows ?? [])
       rows.push({ id: row.id, title: row.title, findings: row.findings, scope: each });
   }
@@ -1093,10 +1093,10 @@ async function knowledge(args: AxiArguments, connection: CaptainConnection): Pro
 }
 
 const WATCH_GROUPS: Record<string, string[]> = {
-  cards: ["inf:cards", "inf:cards:thread"],
-  tasks: ["inf:tasks", "inf:tasks:delta"],
-  activity: ["inf:event"],
-  allowance: ["inf:quota"],
+  cards: ["miko:cards", "miko:cards:thread"],
+  tasks: ["miko:tasks", "miko:tasks:delta"],
+  activity: ["miko:event"],
+  allowance: ["miko:quota"],
 };
 /** Seconds `watch` waits by default, and at most: inside the minute a command is given. */
 const WATCH_SECONDS = 25;
@@ -1236,7 +1236,7 @@ async function api(
 /** The skill `setup` writes: a pointer at the command, nothing more (the captain's pick). */
 export const SKILL_TEXT = `---
 name: ${C}
-description: Use Infinitary from the terminal as the person - what waits on them, their cards, tasks, crew, allowance, projects, automation and knowledge; their words to their first mate, a card's buttons and a task's own buttons; and notes. Use when asked about Infinitary, its tasks or its cards.
+description: Use Miko Crew from the terminal as the person - what waits on them, their cards, tasks, crew, allowance, projects, automation and knowledge; their words to their first mate, a card's buttons and a task's own buttons; and notes. Use when asked about Miko Crew, its tasks or its cards.
 ---
 Run \`${C}\` first: it shows what waits on the person and the next commands. \`${C} --help\` lists every command, and \`${C} <command> --help\` explains one.
 `;
@@ -1299,7 +1299,7 @@ async function note(args: AxiArguments, connection: CaptainConnection): Promise<
   );
   return printed(args, data, [
     `Run \`${C} receipts\` to see when your first mate handled it`,
-    "listening 0 means no turned-on rule listens, so nothing wakes your first mate: turn on the Infinitary Inbox events rule in Settings → Automation",
+    "listening 0 means no turned-on rule listens, so nothing wakes your first mate: turn on the Miko Crew Inbox events rule in Settings → Automation",
   ]);
 }
 
@@ -1321,10 +1321,10 @@ async function receipts(args: AxiArguments, connection: CaptainConnection): Prom
 /** The bare command: what waits on you, then the next commands. */
 async function home(connection: CaptainConnection): Promise<Record<string, unknown>> {
   const [cards, board, crew, snapshot] = await Promise.all([
-    read<CardRow[]>(connection, "home", "inf:cards:list"),
+    read<CardRow[]>(connection, "home", "miko:cards:list"),
     boardOf(connection, "home"),
-    read<{ working: number; idle: number; queued: number }>(connection, "home", "inf:crew:counts"),
-    read<Snapshot>(connection, "home", "inf:quota:snapshot"),
+    read<{ working: number; idle: number; queued: number }>(connection, "home", "miko:crew:counts"),
+    read<Snapshot>(connection, "home", "miko:quota:snapshot"),
   ]);
   const keys = keysOf(board);
   const lanes = new Map<Lane, TaskRow[]>(LANES.map((lane) => [lane, []]));

@@ -5,8 +5,8 @@ import { HAND_OVER_CSS } from "../handOverPage";
 import { standaloneDocument } from "../savedDataRefusal";
 
 /**
- * A standalone screen shown when Infinitary cannot open, offering Reset
- * Infinitary (docs/reset.md, "Where a reset can start"): the screen's own
+ * A standalone screen shown when Miko Crew cannot open, offering Reset
+ * Miko Crew (docs/reset.md, "Where a reset can start"): the screen's own
  * words and buttons, then the reset's question in place, with Keep
  * everything focused so Enter never resets. Like the hand-over, every button
  * is a form's submit button the window reads from its navigation; the page
@@ -98,12 +98,12 @@ const SCREEN_CSS = `${HAND_OVER_CSS}
 `;
 
 export function screenDocument(view: ScreenView): string {
-  return standaloneDocument({ title: "Infinitary", body: screenBody(view), css: SCREEN_CSS });
+  return standaloneDocument({ title: "Miko Crew", body: screenBody(view), css: SCREEN_CSS });
 }
 
 /**
- * Draws the screen in `win` and follows its buttons: Reset Infinitary asks
- * the question, Keep everything goes back, and Reset Infinitary runs
+ * Draws the screen in `win` and follows its buttons: Reset Miko Crew asks
+ * the question, Keep everything goes back, and Reset Miko Crew runs
  * `reset`. A reset that was not confirmed goes back to the screen and says
  * nothing changed. `again` and `quit`, on a screen that offers them, are the
  * caller's.
@@ -111,7 +111,7 @@ export function screenDocument(view: ScreenView): string {
 export async function followResetScreen(input: {
   win: BrowserWindow;
   words: ScreenWords;
-  /** Whether the screen offers Try again and Quit beside Reset Infinitary. */
+  /** Whether the screen offers Try again and Quit beside Reset Miko Crew. */
   again: boolean;
   reset: () => Promise<ResetAnswer>;
   onAgain?: () => void;

@@ -5,7 +5,7 @@ import type { HomeRead } from "../browserFreshHome";
 const CARD_ID = "card-chat-language";
 
 /** The card's thread, empty until the captain replies, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 type Words = { title: string; body: string };
 

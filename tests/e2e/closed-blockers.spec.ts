@@ -19,7 +19,7 @@ import {
 
 /** Current blockers are live work, not the closed edges retained in the task's history. */
 function seeded(): string {
-  const userDataDir = scratchDir("infinitary-closed-blockers-");
+  const userDataDir = scratchDir("miko-crew-closed-blockers-");
   const db = openDatabase(userDataDir);
   // A wait's time names its day only when that day is not today, and the app reads today from a
   // minute clock (useMinute) that can trail this test's by up to a minute, so around midnight the

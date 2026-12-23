@@ -62,7 +62,7 @@ test.afterEach(async () => {
 
 /** A project where it lives, a bare repository on this disk, and the home's clone of it. */
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-web-search-beside-");
+  const root = scratchDir("miko-crew-e2e-web-search-beside-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -162,7 +162,7 @@ async function exaStandIn() {
 /** The home, and the Mac mini joined to it from a data folder of its own, in reach. */
 async function homeAndComputer(options: { codexThere?: boolean; scenarios?: boolean }) {
   process.env.PI_OFFLINE = "1";
-  const userDataDir = scratchDir("infinitary-e2e-web-search-beside-home-");
+  const userDataDir = scratchDir("miko-crew-e2e-web-search-beside-home-");
   seedAccounts(userDataDir);
   const app = await launchApp({
     userDataDir,
@@ -173,7 +173,7 @@ async function homeAndComputer(options: { codexThere?: boolean; scenarios?: bool
   apps.push(app);
   const { page } = app;
   const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-web-search-beside-computer-");
+  const dataDir = scratchDir("miko-crew-e2e-web-search-beside-computer-");
   const port = app.mockProvider?.port;
   if (!port) throw new Error("The stand-in provider did not start.");
   seedAccounts(dataDir, options.codexThere);

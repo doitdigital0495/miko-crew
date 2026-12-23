@@ -35,7 +35,7 @@ import {
  * INF-1352's plan, piece 7, the captain's answer starter=login-agent: "The
  * window sets it up in the background through the seam a work computer
  * uses, so a crash restarts it and Start at login keeps it"). Opening
- * Infinitary's window with no command running sets `<app> run` up with this
+ * Miko Crew's window with no command running sets `<app> run` up with this
  * account's own service manager, as a computer that runs work sets up
  * `<app> work run` (./background.ts), and the window opens beside it:
  *

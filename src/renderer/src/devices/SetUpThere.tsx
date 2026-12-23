@@ -35,9 +35,9 @@ import "./setUpThere.css";
  * (design skill `components/devices/SetUpThere`, docs/first-launch.md,
  * "Setting it up from here"): the address as Join by its address takes it,
  * then seven steps in a list - read its SSH key, sign in, check its system,
- * send Infinitary, start the first mate there, connect from here, connect a
+ * send Miko Crew, start the first mate there, connect from here, connect a
  * subscription for it - each with what it found once done. The first five
- * are `inf:devices:home-at`, asked again with each answer; connecting from
+ * are `miko:devices:home-at`, asked again with each answer; connecting from
  * here is Join by its address's two requests, asked again while the first
  * mate there is still opening. Joined, the window starts over as that
  * computer's, whose own first launch is the seventh step. A stop names the

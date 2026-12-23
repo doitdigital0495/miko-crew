@@ -22,7 +22,7 @@
       // The personal fixtures' server halves are extension code: they import
       // the authoring types by the specifier the workspace serves, under
       // either name.
-      "@infinitary/contracts": ["./src/shared/personal/contracts.ts"],
+      "@mikocrew/contracts": ["./src/shared/personal/contracts.ts"],
       "@firstmate/contracts": ["./src/shared/personal/contracts.ts"]
     }
   },

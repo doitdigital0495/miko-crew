@@ -51,7 +51,7 @@ import java.security.SecureRandom
 
 /**
  * One of the captain's panels, drawn on the phone (docs/android.md, "Panels"), the iPhone's `PanelWebHost`. A System
- * WebView holds a trusted parent page (`PanelHost.generated.js`, built from ios/Infinitary/CardRuntime/panelHost.ts),
+ * WebView holds a trusted parent page (`PanelHost.generated.js`, built from ios/MikoCrew/CardRuntime/panelHost.ts),
  * which frames the panel's own code in a sandboxed frame at its own host. Native code serves that frame only the panel's
  * own files and the library they were built for, each pinned in its import map, and passes the parent page's asks to the
  * computer only on the channels `PhonePanelGate` allows. The page reaches native code only through a web message listener

@@ -116,7 +116,7 @@ async function pictureThere(switchOn: boolean) {
     codex: backend.runtime,
   });
   const home = homeSide(at.deviceId, switchOn);
-  for (const channel of ["inf:work:image-choice", "inf:work:image-usage"] as const)
+  for (const channel of ["miko:work:image-choice", "miko:work:image-usage"] as const)
     at.home.route(channel, home.answer(channel));
   at.spec.tools = [...at.spec.tools, "generate_image"];
   await at.open();
@@ -131,7 +131,7 @@ async function pictureThere(switchOn: boolean) {
   const asked = () =>
     at.home.effects
       .map((effect) => effect.channel)
-      .filter((channel) => channel.startsWith("inf:work:image"));
+      .filter((channel) => channel.startsWith("miko:work:image"));
   return { text, backend, home, asked, dataDir: at.dataDir };
 }
 
@@ -156,7 +156,7 @@ describe("a crewmate's generate_image on a computer that runs work", () => {
         usage: expect.objectContaining({ input: 970, output: 1460 }),
       }),
     ]);
-    expect(asked()).toEqual(["inf:work:image-choice", "inf:work:image-usage"]);
+    expect(asked()).toEqual(["miko:work:image-choice", "miko:work:image-usage"]);
   });
 
   it("sends nothing when the home has the switch off", async () => {
@@ -164,7 +164,7 @@ describe("a crewmate's generate_image on a computer that runs work", () => {
     expect(text).toContain("Image generation is off in Settings > Intelligence");
     expect(backend.requests).toEqual([]);
     expect(home.booked).toEqual([]);
-    expect(asked()).toEqual(["inf:work:image-choice"]);
+    expect(asked()).toEqual(["miko:work:image-choice"]);
   });
 });
 
@@ -234,7 +234,7 @@ describe("a crewmate's Grok picture on a computer that runs work", () => {
       accounts: [GROK_ACCOUNT],
       allowance: CREDITS_LEFT,
     });
-    for (const channel of ["inf:work:image-choice", "inf:work:image-usage"] as const)
+    for (const channel of ["miko:work:image-choice", "miko:work:image-usage"] as const)
       at.home.route(channel, home.answer(channel));
     at.spec.tools = [...at.spec.tools, "generate_image"];
     await at.open();

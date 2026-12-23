@@ -58,7 +58,7 @@ const asOpened = ({ path, body }: { path: string; body?: string }) => ({ path, b
 // and each open task's yes by task.
 test("Always allow here on GitHub lets any task do the same there, and Remove in Settings makes it ask again", async () => {
   test.setTimeout(300_000);
-  const userDataDir = scratchDir("infinitary-place-always-");
+  const userDataDir = scratchDir("miko-crew-place-always-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub({ host: "github.com" });
   launched = await launchApp({
@@ -79,7 +79,7 @@ test("Always allow here on GitHub lets any task do the same there, and Remove in
   );
   await brief(page, GITHUB_ALWAYS_MARKER);
   const card = await approval(page, changeTitle);
-  await expect(cardBody(page, changeTitle).locator("[data-inf-ask-reach]")).toContainText(
+  await expect(cardBody(page, changeTitle).locator("[data-miko-ask-reach]")).toContainText(
     INTEGRATION_ASK_WORDS.alwaysHereLine,
   );
   if (evidenceDir) {
@@ -98,7 +98,7 @@ test("Always allow here on GitHub lets any task do the same there, and Remove in
   const other = await approval(page, changeTitle);
   const inLab = [GITHUB_ALWAYS_CALLS[0], GITHUB_LATER_CALLS[0]].map(asOpened);
   expect(opened()).toEqual(inLab);
-  await expect(cardBody(page, changeTitle).locator("[data-inf-ask-facts]")).toContainText(
+  await expect(cardBody(page, changeTitle).locator("[data-miko-ask-facts]")).toContainText(
     "octo/meterbox",
   );
   await pressKey(

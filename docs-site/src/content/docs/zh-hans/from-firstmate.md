@@ -11,10 +11,10 @@ source:
   "#turning-the-runbook-off":
     "d002a2c2bec3efe5"
 title: 从 kunchenguid/firstmate 迁移
-description: 在不改动原文件夹的前提下，把 kunchenguid/firstmate 文件夹中的项目、排队中的任务、长期偏好和机密文件迁入 Infinitary。
+description: 在不改动原文件夹的前提下，把 kunchenguid/firstmate 文件夹中的项目、排队中的任务、长期偏好和机密文件迁入 Miko Crew。
 ---
 
-如果你一直在终端里用 [kunchenguid/firstmate](https://github.com/kunchenguid/firstmate) 运行项目，Infinitary 可以通过两次选择把你的配置迁过来。
+如果你一直在终端里用 [kunchenguid/firstmate](https://github.com/kunchenguid/firstmate) 运行项目，Miko Crew 可以通过两次选择把你的配置迁过来。
 你的 `kunchenguid/firstmate` 文件夹不会被改动，所以在迁移期间和完成后都能照常运行。
 
 ## 迁移如何进行 {#how-a-move-works}
@@ -22,7 +22,7 @@ description: 在不改动原文件夹的前提下，把 kunchenguid/firstmate �
 1. 点击首次启动开头语下方的 **迁入我的项目**，或在设置 → **项目** 中点击 **迁移 kunchenguid/firstmate 配置**（或运行同名命令），也可以直接让大副迁移并给出你的 `kunchenguid/firstmate` 文件夹路径。
    在大副所在电脑上，这些按钮和命令会打开文件夹选择器，把带该文件夹路径的请求草稿放进消息框而不发送。
 2. 一名船员会只读检查该文件夹以及所有本地副手目录，不修改任何文件，然后汇报找到的项目。
-3. 大副会通过 Infinitary 自己的项目设置卡片提议这些项目。
+3. 大副会通过 Miko Crew 自己的项目设置卡片提议这些项目。
    确认前，你可以勾选要添加的项目并调整每个项目的设置。
 4. 项目添加后，船员会用一张卡片列出其余内容：各项目排队中的任务、改写为长期指令的偏好、按路径列出的机密文件，以及仍在进行的任务。
 5. 选择 **Bring these over**，即可把保留的任务记入计划、保存保留的指令，并为每个勾选的文件启动独立的机密迁入任务。
@@ -42,9 +42,9 @@ description: 在不改动原文件夹的前提下，把 kunchenguid/firstmate �
 ## 哪些内容会留在原处 {#what-stays-behind}
 
 - **进行中的工作**：`kunchenguid/firstmate` 里正在运行的任务默认留在原处，避免两套系统同时操作同一分支或拉取请求。
-  如果某个分支已完整推送，你也可以自行停止原智能体，让 Infinitary 接手。
+  如果某个分支已完整推送，你也可以自行停止原智能体，让 Miko Crew 接手。
 - **历史与报告**：已完成任务、归档和过往报告会留在 `kunchenguid/firstmate` 文件夹中。
-- **无需对应的机制**：监控进程、会话后端、工作树池和离开模式会由 Infinitary 自带的监督、工作副本和配套应用取代。
+- **无需对应的机制**：监控进程、会话后端、工作树池和离开模式会由 Miko Crew 自带的监督、工作副本和配套应用取代。
 - **其他电脑上的目录**：仅能通过 SSH 访问的远程副手目录只会列出名称而不读取；将该电脑加入 [你的其他电脑](/zh-hans/your-other-computers/) 后即可一并迁移。
 
 等进行中的工作全部落地后，关闭 `kunchenguid/firstmate` 或删除其文件夹始终由你自己决定。

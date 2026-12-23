@@ -102,7 +102,7 @@ describe(".github/actions/electron-builder-tools", () => {
   let server: Awaited<ReturnType<typeof standIn>> | undefined;
 
   beforeEach(() => {
-    folder = scratchDir("infinitary-builder-tools-");
+    folder = scratchDir("miko-crew-builder-tools-");
   });
 
   afterEach(async () => {

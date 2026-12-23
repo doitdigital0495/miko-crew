@@ -152,7 +152,7 @@ export type SessionHostOptions = {
    * Where this computer's Claude client keeps its transcripts - the
    * terminal's `~/.claude` and each Claude account's own folder - so the
    * words from outside a conversation there holds go from them too
-   * (`inf:session:delete-outside`). Absent, only its record is read.
+   * (`miko:session:delete-outside`). Absent, only its record is read.
    */
   claudeConfigDirs?: () => string[];
   /**

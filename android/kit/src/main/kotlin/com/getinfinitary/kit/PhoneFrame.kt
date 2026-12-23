@@ -41,13 +41,13 @@ class PhoneFrame private constructor(
                 else -> null
             }
             val value: JsonElement? = if (obj["t"].text == "push") obj["payload"] else obj["value"]
-            val cards = if (value != null && (channel == "inf:cards" || channel == PhoneContract.cards)) {
+            val cards = if (value != null && (channel == "miko:cards" || channel == PhoneContract.cards)) {
                 runCatching { PhoneCard.list(value) }
             } else null
-            val board = if (value != null && (channel == "inf:tasks" || channel == PhoneRequest.`board`.raw)) {
+            val board = if (value != null && (channel == "miko:tasks" || channel == PhoneRequest.`board`.raw)) {
                 runCatching { PhoneBoard.read(value, home) }
             } else null
-            val delta = if (value != null && channel == "inf:tasks:delta") runCatching { PhoneBoardDelta.read(value, home) } else null
+            val delta = if (value != null && channel == "miko:tasks:delta") runCatching { PhoneBoardDelta.read(value, home) } else null
             return PhoneFrame(obj, cards, board, delta)
         }
     }

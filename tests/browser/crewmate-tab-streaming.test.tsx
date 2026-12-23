@@ -58,7 +58,7 @@ test("words a crewmate streams draw its tab again but not the tab's message box"
   const since = Date.UTC(2026, 10, 30, 17, 3);
   let text = "";
   // The crewmate's session so far: its brief and one line it said, as the seeded session holds.
-  bridge.answer("inf:tasks:crewmate", () => ({
+  bridge.answer("miko:tasks:crewmate", () => ({
     taskId: TASK_ID,
     earlier: 0,
     revision: "2",
@@ -72,7 +72,7 @@ test("words a crewmate streams draw its tab again but not the tab's message box"
       { kind: "said", id: "u1", at: since - 60_000, text: "I will start from the Settings page." },
     ],
   }));
-  bridge.answer("inf:tasks:crewmate:live", () => ({
+  bridge.answer("miko:tasks:crewmate:live", () => ({
     taskId: TASK_ID,
     text,
     since: text ? since : null,
@@ -89,7 +89,7 @@ test("words a crewmate streams draw its tab again but not the tab's message box"
   const live = () => document.querySelector("[data-task-crewmate]")?.textContent ?? "";
   const stream = async (word: string) => {
     text = `${text} ${word}`.trim();
-    bridge.push("inf:event", { type: "assistant_delta", taskId: TASK_ID, text: word });
+    bridge.push("miko:event", { type: "assistant_delta", taskId: TASK_ID, text: word });
     await expect.poll(live).toContain(text);
   };
 

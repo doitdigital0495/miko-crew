@@ -11,10 +11,10 @@ source:
   "#turning-the-runbook-off":
     "d002a2c2bec3efe5"
 title: Von kunchenguid/firstmate umziehen
-description: Übernimm Projekte, geplante Aufgaben, feste Vorgaben und Geheimnisdateien aus einem kunchenguid/firstmate-Ordner in Infinitary, ohne diesen Ordner zu verändern.
+description: Übernimm Projekte, geplante Aufgaben, feste Vorgaben und Geheimnisdateien aus einem kunchenguid/firstmate-Ordner in Miko Crew, ohne diesen Ordner zu verändern.
 ---
 
-Wenn du deine Projekte bisher mit [kunchenguid/firstmate](https://github.com/kunchenguid/firstmate) im Terminal geführt hast, kann Infinitary dein Setup in zwei Schritten übernehmen.
+Wenn du deine Projekte bisher mit [kunchenguid/firstmate](https://github.com/kunchenguid/firstmate) im Terminal geführt hast, kann Miko Crew dein Setup in zwei Schritten übernehmen.
 Dein `kunchenguid/firstmate`-Ordner wird nie verändert, sodass er während und nach dem Umzug weiterarbeitet.
 
 ## So läuft ein Umzug ab {#how-a-move-works}
@@ -22,7 +22,7 @@ Dein `kunchenguid/firstmate`-Ordner wird nie verändert, sodass er während und 
 1. Drück unter den Einstiegen beim ersten Start **Meine Projekte übernehmen**, in den Einstellungen → **Projekte** **Ein kunchenguid/firstmate-Setup übernehmen** (oder führe den gleichnamigen Befehl aus) oder bitte deinen Ersten Offizier direkt und nenne den Pfad zu deinem `kunchenguid/firstmate`-Ordner.
    Auf dem Computer deines Ersten Offiziers öffnen die Schaltflächen und der Befehl die Ordnerauswahl und entwerfen die Bitte mit dem Pfad dieses Ordners im Nachrichtenfeld, ohne sie abzuschicken.
 2. Ein Crewmitglied liest diesen Ordner und alle lokalen Second-Mate-Ordner ohne eine Datei zu ändern und meldet die gefundenen Projekte.
-3. Dein Erster Offizier schlägt diese Projekte auf der eigenen Projekt-Einrichtungskarte von Infinitary vor.
+3. Dein Erster Offizier schlägt diese Projekte auf der eigenen Projekt-Einrichtungskarte von Miko Crew vor.
    Wähle aus, was hinzugefügt wird, und passe die Einstellungen einzelner Projekte vor dem Bestätigen an.
 4. Sobald die Projekte hinzugefügt sind, zeigt das Crewmitglied eine Karte für den Rest: geplante Aufgaben je Projekt, feste Vorgaben als Richtlinien, Geheimnisdateien nach Pfad und laufende Arbeit.
 5. Wähle **Bring these over**, um die ausgewählten Aufgaben anzulegen, die ausgewählten Richtlinien zu speichern und für jede gewählte Datei eine Geheimnis-Übernahme zu starten.
@@ -42,9 +42,9 @@ Wenn du keinen Ordner genannt hast, fragt dein Erster Offizier in einer Zeile na
 ## Was dort bleibt {#what-stays-behind}
 
 - **Laufende Arbeit**: Aktive Aufgaben in `kunchenguid/firstmate` bleiben standardmäßig dort, damit nie zwei Systeme gleichzeitig an demselben Branch oder Pull Request arbeiten.
-  Wenn ein Branch vollständig gepusht ist, kannst du den dortigen Agenten auch selbst stoppen und Infinitary übernehmen lassen.
+  Wenn ein Branch vollständig gepusht ist, kannst du den dortigen Agenten auch selbst stoppen und Miko Crew übernehmen lassen.
 - **Verlauf und Berichte**: Erledigte Aufgaben, Archive und ältere Berichte bleiben in deinem `kunchenguid/firstmate`-Ordner.
-- **Werkzeuge ohne Entsprechung**: Watcher, Session-Backends, Worktree-Pools und Abwesenheitsmodi werden durch die eigene Überwachung, Arbeitskopien und Begleit-App von Infinitary ersetzt.
+- **Werkzeuge ohne Entsprechung**: Watcher, Session-Backends, Worktree-Pools und Abwesenheitsmodi werden durch die eigene Überwachung, Arbeitskopien und Begleit-App von Miko Crew ersetzt.
 - **Ordner auf anderen Computern**: Entfernte Second-Mate-Ordner über SSH werden genannt, aber nicht gelesen; füge diesen Computer unter [Deine anderen Computer](/de/your-other-computers/) hinzu, um auch ihn umzuziehen.
 
 Das Beenden von `kunchenguid/firstmate` oder das Löschen seines Ordners bleibt immer dein eigener Schritt, sobald laufende Arbeit gelandet ist.

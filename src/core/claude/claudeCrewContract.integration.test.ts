@@ -67,7 +67,7 @@ function evidence(journey: string, observed: unknown): void {
 }
 
 function crewmate() {
-  const home = scratchDir("infinitary-claude-contract-home-");
+  const home = scratchDir("miko-crew-claude-contract-home-");
   const installed = resolveClaudeExecutable();
   const client = installed ?? sdkBundledClaudeClient();
   const stub = writeMockClaudeClient(home, {
@@ -76,7 +76,7 @@ function crewmate() {
   const cwd = join(home, "worktrees", "repo");
   mkdirSync(cwd, { recursive: true });
   execFileSync("git", ["init", "-q", cwd]);
-  const paths = appPathsFor(scratchDir("infinitary-claude-contract-app-"));
+  const paths = appPathsFor(scratchDir("miko-crew-claude-contract-app-"));
   const store = new SessionRecordStore(crewmateSessionsDir(paths, "task-1"));
   stores.push(store);
   const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
@@ -198,8 +198,8 @@ it("starts a new conversation when an upgrade reworded a tool it had, or its tas
   expect(lost.renewal).toEqual({ from: started.id, changed: ["prompt"] });
   expect(lost.id).not.toBe(started.id);
   expect(lost.messages).not.toContain("cobalt");
-  expect(lost.tools).not.toContain("mcp__infinitary__open_change");
-  expect(lost.tools).toContain("mcp__infinitary__report");
+  expect(lost.tools).not.toContain("mcp__mikocrew__open_change");
+  expect(lost.tools).toContain("mcp__mikocrew__report");
   // The next build reworded the report tool: a reopened conversation would
   // describe it the old way, so the crewmate moves to a new one.
   const after = await c.turn(upgraded(build, { report: REWORDED }), "Carry on.", started.id);

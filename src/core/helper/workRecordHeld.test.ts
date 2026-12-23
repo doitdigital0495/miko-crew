@@ -63,7 +63,7 @@ function grantFor(deviceId: string): DeviceGrant {
 
 describe("the work folder's record, held open by another program from the moment it appears", () => {
   it("keeps the window's grant with the home's name in the one write that puts it in place, and sets the work up", async () => {
-    const dataDir = join(scratchDir("infinitary-held-record-"), "work");
+    const dataDir = join(scratchDir("miko-crew-held-record-"), "work");
     const grant = grantFor("pc");
     // A background whose run takes the work folder, as a real one does.
     const background = vi.fn(async () => {
@@ -84,7 +84,7 @@ describe("the work folder's record, held open by another program from the moment
   });
 
   it("adopts the window's grant with its name in one write, for a join by a command", () => {
-    const userData = scratchDir("infinitary-held-adopt-");
+    const userData = scratchDir("miko-crew-held-adopt-");
     const dataDir = join(userData, "work");
     const grant = grantFor("pc");
     const window = new JoinedHome(join(userData, "joined"));
@@ -96,7 +96,7 @@ describe("the work folder's record, held open by another program from the moment
   });
 
   it("keeps the home's name and where this computer runs, heard in one welcome, in one write", () => {
-    const dataDir = join(scratchDir("infinitary-held-heard-"), "work");
+    const dataDir = join(scratchDir("miko-crew-held-heard-"), "work");
     const grant = grantFor("pc");
     const joinedHome = new JoinedHome(dataDir);
     joinedHome.join(grant, 1_000);

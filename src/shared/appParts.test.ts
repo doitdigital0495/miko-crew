@@ -8,7 +8,7 @@ import { FIRST_CREWMATE_BODY } from "./firstCrewmateNote";
 // card size?" A body names the app's own part; every reader puts the part's
 // code in its place, and the card checks refuse a name no reader would fill.
 
-const REFERENCE = '<script data-inf-part="map"></script>';
+const REFERENCE = '<script data-miko-part="map"></script>';
 const BODY = `<p>The core's parts.</p><div class="mz" id="map"><script type="application/json" data-map>{"maps":{}}</script></div>${REFERENCE}`;
 
 describe("a card body naming the app's map part", () => {
@@ -26,15 +26,15 @@ describe("a card body naming the app's map part", () => {
   });
 
   it("leaves a name the app does not ship as an empty script, and the card checks refuse it", () => {
-    const body = BODY.replace(REFERENCE, '<script data-inf-part="chart"></script>');
+    const body = BODY.replace(REFERENCE, '<script data-miko-part="chart"></script>');
     expect(withAppParts(body)).toBe(body);
     expect(appPartProblem(body)).toContain("names no part the app ships; its parts are map");
   });
 
   it.each([
-    ["with a source", '<script data-inf-part="map" src="map.js"></script>'],
-    ["in single quotes", "<script data-inf-part='map'></script>"],
-    ["holding code of its own", '<script data-inf-part="map">alert(1)</script>'],
+    ["with a source", '<script data-miko-part="map" src="map.js"></script>'],
+    ["in single quotes", "<script data-miko-part='map'></script>"],
+    ["holding code of its own", '<script data-miko-part="map">alert(1)</script>'],
   ])("is refused when the reference is written %s, which no reader fills", (_, reference) => {
     const body = BODY.replace(REFERENCE, reference);
     expect(withAppParts(body)).toBe(body);
@@ -47,7 +47,7 @@ describe("a card body naming the app's map part", () => {
 // name it, so a written card keeps the card rules on motion.
 describe("the app's own stage part", () => {
   it("is filled in the first crewmate's note and refused in a written card", () => {
-    const reference = '<script data-inf-part="stage"></script>';
+    const reference = '<script data-miko-part="stage"></script>';
     expect(FIRST_CREWMATE_BODY).toContain(reference);
     expect(withAppParts(FIRST_CREWMATE_BODY)).toContain(
       `<style>${sources.stage.style}</style><script>${sources.stage.script}</script>`,

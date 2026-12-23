@@ -17,7 +17,7 @@
       "id": "decision-model-uses",
       "kind": "feature",
       "title": "Switch each use of your decision model on or off",
-      "body": "Under Decisions, Settings lists every way Infinitary asks your decision model, each with its own switch. Task classification always stays on, and Propose standing direction starts on. Turning on Jev or an OpenRouter decision model asks once, in one dialog, for every use. If you turned one on before, Propose standing direction asks for your OK before it uses that model.",
+      "body": "Under Decisions, Settings lists every way Miko Crew asks your decision model, each with its own switch. Task classification always stays on, and Propose standing direction starts on. Turning on Jev or an OpenRouter decision model asks once, in one dialog, for every use. If you turned one on before, Propose standing direction asks for your OK before it uses that model.",
       "area": "subscriptions",
       "picture": {
         "dark": "decision-model-uses-dark.webp",

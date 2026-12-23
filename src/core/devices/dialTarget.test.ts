@@ -55,7 +55,7 @@ afterEach(async () => {
 
 async function home() {
   const dispatch = (async (channel) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "miko:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -63,12 +63,12 @@ async function home() {
         protocolVersion: PROTOCOL_VERSION,
         capabilities: [...HOME_CAPABILITIES],
       };
-    if (channel === "inf:work:progress") return { text: "Noted." };
+    if (channel === "miko:work:progress") return { text: "Noted." };
     throw new Error(`Rejected ${channel}: malformed request`);
   }) as CoreDispatch;
   const port = await claimedPort();
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-target-home-"), "devices"),
+    dir: join(scratchDir("miko-crew-target-home-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     port,
@@ -128,7 +128,7 @@ describe("a device's dial goes to an address or a private socket, with the same 
     const client = await connectClient(grant, { dial: { target: { socket: route.socket } } });
     expect(client.welcome).toMatchObject({ t: "welcome", takesWork: true });
     await expect(
-      client.invoke("inf:work:progress", [{ task: "t1", callId: "c1", text: "Started." }]),
+      client.invoke("miko:work:progress", [{ task: "t1", callId: "c1", text: "Started." }]),
     ).resolves.toEqual({ text: "Noted." });
     await client.close();
     // One connection to use the link, one to stay connected: both through the socket.

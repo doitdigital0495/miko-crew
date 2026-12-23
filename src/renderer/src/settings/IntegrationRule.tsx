@@ -13,7 +13,7 @@ export function ruleWords(rule: IntegrationActionView["rule"], asker?: string): 
   return asker ? m.settingsIntegrationsRuleAsker({ asker }) : m.settingsIntegrationsRuleAllowed();
 }
 
-/** The line over such a connection's actions: Infinitary does not ask there, the place does. */
+/** The line over such a connection's actions: Miko Crew does not ask there, the place does. */
 export function AskerLine({ integration }: { integration: IntegrationView }) {
   if (!integration.asker) return null;
   return (

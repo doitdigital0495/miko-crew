@@ -129,7 +129,7 @@ export async function runInTerminal(
   options: OpenerOptions,
 ): Promise<TerminalStepResult> {
   const env = terminalEnv(hostEnv(), getWorkDisplay());
-  const dir = await mkdtemp(join(tmpdir(), "infinitary-step-"));
+  const dir = await mkdtemp(join(tmpdir(), "miko-crew-step-"));
   try {
     await chmod(dir, 0o700);
     const windows = options.platform === "win32";

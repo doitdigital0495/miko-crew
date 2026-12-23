@@ -55,7 +55,7 @@ const result = (id: string, content: unknown, isError = false) => ({
 const storyCall = (id: string, story: unknown) => ({
   type: "tool_use",
   id,
-  name: "mcp__infinitary__show_merge_card",
+  name: "mcp__mikocrew__show_merge_card",
   input: { id: "merge-landing-heading", story },
 });
 const wordingStory = {
@@ -110,12 +110,12 @@ const transcript: Entry[] = [
           input_schema: { type: "object" },
         },
         {
-          name: "mcp__infinitary__show_merge_card",
+          name: "mcp__mikocrew__show_merge_card",
           description: "Show your merge card",
           input_schema: { type: "object" },
         },
         {
-          name: "mcp__infinitary__note_progress",
+          name: "mcp__mikocrew__note_progress",
           description: "Note progress",
           input_schema: { type: "object" },
         },
@@ -131,7 +131,7 @@ const transcript: Entry[] = [
       {
         type: "tool_use",
         id: "call-note",
-        name: "mcp__infinitary__note_progress",
+        name: "mcp__mikocrew__note_progress",
         input: { text: "Merge card" },
       },
     ]),
@@ -168,7 +168,7 @@ const transcript: Entry[] = [
       {
         type: "tool_use",
         id: "call-task",
-        name: "mcp__infinitary__tasks",
+        name: "mcp__mikocrew__tasks",
         input: { key: "INF-1" },
       },
     ]),
@@ -279,7 +279,7 @@ describe("the refusal replay's fork", () => {
 
 describe("the refusal replay's score", () => {
   const story = (input: unknown) => [
-    { type: "tool_use", name: "mcp__infinitary__show_merge_card", input },
+    { type: "tool_use", name: "mcp__mikocrew__show_merge_card", input },
   ];
 
   it("reads the builder's next step", () => {
@@ -377,13 +377,13 @@ describe("the refusal replay's guard", () => {
   });
 
   it("lets a recorded app call go on and ends the case at a recorded story", () => {
-    expect(guardCall(fork, "mcp__infinitary__tasks", { key: "INF-1" }, scratch(), 0)).toEqual({
+    expect(guardCall(fork, "mcp__mikocrew__tasks", { key: "INF-1" }, scratch(), 0)).toEqual({
       allow: true,
     });
     expect(
       guardCall(
         fork,
-        "mcp__infinitary__show_merge_card",
+        "mcp__mikocrew__show_merge_card",
         {
           id: "merge-landing-heading",
           story: { ...wordingStory, noPicture: "Only words change." },

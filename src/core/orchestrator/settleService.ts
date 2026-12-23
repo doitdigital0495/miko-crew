@@ -1319,7 +1319,7 @@ export class SettleService {
 
   /**
    * A user-initiated discard from a leftover task card (and the shell's
-   * inf:task:delete, which behaves like discard). Its outcome must outlive
+   * miko:task:delete, which behaves like discard). Its outcome must outlive
    * the surface that requested it, exactly like the other card settles.
    */
   async requestDiscard(taskId: string): Promise<void> {

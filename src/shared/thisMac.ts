@@ -105,7 +105,7 @@ export const thisMacSchema = z.discriminatedUnion("role", [
      */
     linkBack: z.number().int().positive().optional(),
     /**
-     * The window was opened beside Infinitary started by a command, which no
+     * The window was opened beside Miko Crew started by a command, which no
      * longer runs (`./commandNotice.ts`): absent while it runs, and in a
      * window whose own program runs the first mate.
      */
@@ -119,7 +119,7 @@ export const thisMacSchema = z.discriminatedUnion("role", [
      */
     workFor: z.strictObject({ name: z.string().min(1).max(256), control: z.boolean() }).optional(),
     /**
-     * The window stands beside Infinitary started by a command, which runs
+     * The window stands beside Miko Crew started by a command, which runs
      * the first mate in a program of its own (docs/run.md, "Quit and Stop"):
      * quitting closes only the window, and Settings → General offers Stop.
      */
@@ -147,14 +147,14 @@ export const thisMacSchema = z.discriminatedUnion("role", [
     messagesWhileReading: z.literal(true).optional(),
     /**
      * The first mate there answers its own update's requests
-     * (`inf:home-update:*`, the `home-update` contract change), so Settings
+     * (`miko:home-update:*`, the `home-update` contract change), so Settings
      * → General offers its Update row (docs/view.md, "Updating the first
      * mate's computer").
      */
     homeUpdates: z.literal(true).optional(),
     /**
      * The first mate's computer resets itself when this Mac's Reset
-     * Infinitary row asks (`inf:home-reset:start`, the `home-reset` contract
+     * Miko Crew row asks (`miko:home-reset:start`, the `home-reset` contract
      * change), so Settings → General offers that row (docs/reset.md).
      */
     homeResets: z.literal(true).optional(),
@@ -264,7 +264,7 @@ export const thisMacSchema = z.discriminatedUnion("role", [
     /**
      * The first mate there is too old to show a task's browser here (the
      * `browser-from-any-view` contract change), so its view says to update
-     * Infinitary there (docs/view.md, "A task's browser on a view").
+     * Miko Crew there (docs/view.md, "A task's browser on a view").
      */
     browserNeedsUpdateThere: z.literal(true).optional(),
     /**
@@ -297,7 +297,7 @@ export const thisMacSchema = z.discriminatedUnion("role", [
     /**
      * The first mate there does not answer Settings -> Secrets from a view
      * (the `secrets-from-a-view` contract change), so Secrets says to update
-     * Infinitary there (docs/view.md, "Settings on a view").
+     * Miko Crew there (docs/view.md, "Settings on a view").
      */
     secretsNeedUpdateThere: z.literal(true).optional(),
     /**

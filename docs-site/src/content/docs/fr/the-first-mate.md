@@ -26,7 +26,7 @@ title: Le second
 description: Qui est votre second, ce qu’il fait et ne fait pas, comment lui parler et comment choisir le modèle avec lequel il répond.
 ---
 
-Votre second est celui à qui vous parlez dans Infinitary.
+Votre second est celui à qui vous parlez dans Miko Crew.
 Il est dessiné au milieu de la fenêtre, et il dirige votre équipage.
 
 ## Ce que fait votre second {#what-your-first-mate-does}
@@ -90,7 +90,7 @@ Appuyez sur la touche de dictée, ou maintenez-la, pour parler.
 L’indication dans la zone de message la nomme : « tapez, ou appuyez/maintenez ⌥ droite pour parler ».
 Sous Linux et Windows, la touche est Ctrl droite.
 Ce que vous dites est transformé en texte sur votre ordinateur, et vous pouvez le modifier avant de l’envoyer.
-Vous pouvez parler aussi longtemps qu'il le faut : toutes les deux minutes environ, les mots déjà dits entrent dans le message pendant qu'Infinitary continue d'écouter. Après 20 minutes, il arrête d'écouter, garde chaque mot et l'indique sous la zone du message ; l'appui que vous vouliez pour arrêter ne relance rien.
+Vous pouvez parler aussi longtemps qu'il le faut : toutes les deux minutes environ, les mots déjà dits entrent dans le message pendant que Miko Crew continue d'écouter. Après 20 minutes, il arrête d'écouter, garde chaque mot et l'indique sous la zone du message ; l'appui que vous vouliez pour arrêter ne relance rien.
 Pour changer la touche, ou désactiver la dictée, utilisez **Dictée** dans [Réglages → Général](/fr/settings/#general).
 
 ### Lui répondre sur une carte {#answer-it-on-a-card}
@@ -126,7 +126,7 @@ L’ouvrir et la lire ne dit rien à votre second.
 
 Votre second répond grâce à l’un de vos abonnements.
 Pour choisir le modèle, ouvrez Réglages → Intelligence et utilisez **Modèle du second**.
-**Auto (selon les abonnements)** laisse Infinitary choisir parmi ce que proposent vos abonnements.
+**Auto (selon les abonnements)** laisse Miko Crew choisir parmi ce que proposent vos abonnements.
 Un changement s’applique la prochaine fois que votre second est inactif.
 
 Si vous avez deux comptes chez le même fournisseur, la ligne indique **Modèle et compte du second**, et vous pouvez aussi choisir le compte.
@@ -142,7 +142,7 @@ Votre second vit sur un seul ordinateur.
 Votre téléphone et vos autres ordinateurs le joignent là.
 Configurez-le sur un ordinateur qui reste allumé le plus possible.
 
-Quand cet ordinateur est en veille ou qu’Infinitary y est fermé, votre second ne peut pas répondre.
-Pour ouvrir Infinitary quand vous vous connectez, activez **Ouvrir à la connexion** dans Réglages → Général.
+Quand cet ordinateur est en veille ou que Miko Crew y est fermé, votre second ne peut pas répondre.
+Pour ouvrir Miko Crew quand vous vous connectez, activez **Ouvrir à la connexion** dans Réglages → Général.
 
 Pour joindre votre second depuis ailleurs, voir [Vos autres ordinateurs](/fr/your-other-computers/) et [iPhone et iPad](/fr/iphone-and-ipad/).

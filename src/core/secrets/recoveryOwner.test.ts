@@ -164,7 +164,7 @@ describe("protected recovery export", () => {
       const receipt = await requests.broker({
         id: `search-${n}`,
         reason:
-          "Infinitary searches the web with Exa for a crewmate, as your Web search list allows.",
+          "Miko Crew searches the web with Exa for a crewmate, as your Web search list allows.",
         broker: "web-search",
         input: { query: `electron showInactive ${n}` },
       });

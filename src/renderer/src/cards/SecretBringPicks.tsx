@@ -5,7 +5,7 @@ import { MicroLabel } from "../design";
 
 /**
  * The tick rows of a bring card (docs/secrets.md, "Bringing secrets from
- * another tool"): host chrome between Infinitary's own bring card's body and
+ * another tool"): host chrome between Miko Crew's own bring card's body and
  * its buttons, one tick box per secret the Bring into Secrets button names
  * (`secretBringRows`). A row Secrets already keeps arrives unticked; one the
  * source holds as empty, too large or not text cannot be ticked. The ticks

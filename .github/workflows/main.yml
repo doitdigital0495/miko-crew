@@ -50,7 +50,7 @@ on:
       - "**"
       - "!ios/**"
       # The desktop packager ships this shared font notice too.
-      - "ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt"
+      - "ios/MikoCrew/MikoCrewApp/Fonts/Font-licenses.txt"
       # The Android app builds nothing of the desktop app (android.yml checks it).
       - "!android/**"
       - "!docs/**"

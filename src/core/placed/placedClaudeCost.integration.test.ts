@@ -61,7 +61,7 @@ afterEach(async () => {
 
 it("holds a placed Claude crewmate at the next model boundary without losing its running tool", async () => {
   const model = { provider: CLAUDE_MODEL_PROVIDER, id: "claude-haiku-4-5" };
-  const home = scratchDir("infinitary-placed-cost-client-");
+  const home = scratchDir("miko-crew-placed-cost-client-");
   const api = await startStubApi();
   const executable = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
@@ -112,7 +112,7 @@ it("holds a placed Claude crewmate at the next model boundary without losing its
       },
     );
     const { db, tasks, paths, devices, placed } = world.placement;
-    const prepared = (await devices.ask(world.machine, "inf:working-copy:prepare", [
+    const prepared = (await devices.ask(world.machine, "miko:working-copy:prepare", [
       { orderId: "prepare-cost", task: CREWMATE_TASK },
     ])) as { dir: string };
     workDir = prepared.dir;

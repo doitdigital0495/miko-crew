@@ -7,7 +7,7 @@ import { secretAskHow } from "./askHow";
  * Asking the captain to keep a secret (docs/secrets.md, "Asking to keep a
  * secret"; INF-4239, direction A): an agent names each secret, an optional
  * place and the kept secret it replaces, with a reason, and never a value.
- * Infinitary raises its own card, whose window draws one masked field per
+ * Miko Crew raises its own card, whose window draws one masked field per
  * secret; the values go from that field straight to the protected owner.
  */
 export type SecretAskInput = {

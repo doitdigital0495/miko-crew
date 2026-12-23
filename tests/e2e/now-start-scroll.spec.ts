@@ -17,7 +17,7 @@ import { focusOn, pressKey } from "./windowKeys";
  * Needs Electron's routed pointer, not a real account or shared resources.
  */
 function seeded(): string {
-  const userDataDir = scratchDir("infinitary-now-start-scroll-");
+  const userDataDir = scratchDir("miko-crew-now-start-scroll-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const subjects = [

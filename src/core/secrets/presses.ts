@@ -8,7 +8,7 @@ const fileSchema = z.object({ requests: z.array(z.string()) });
  * The uses an Allow is being answered for, kept beside Secrets in one small
  * file (`<userData>/secret-presses.json`) from the press until its answer is
  * done, which for a one-use card is when its program ends: a press closes its
- * card at once, so if Infinitary closes before the use starts, the next start
+ * card at once, so if Miko Crew closes before the use starts, the next start
  * says nothing ran (docs/secrets.md, "An allowed use that never started"). It
  * holds request ids only, never a value, and grants nothing. `SecretsSettings`
  * is its one writer.

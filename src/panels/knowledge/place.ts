@@ -1,4 +1,4 @@
-import type { StoreValue } from "@infinitary/contracts";
+import type { StoreValue } from "@mikocrew/contracts";
 import { type Camera, HOME_CAMERA, PITCH_LIMIT, ZOOM_MAX, ZOOM_MIN } from "./graph";
 
 /**

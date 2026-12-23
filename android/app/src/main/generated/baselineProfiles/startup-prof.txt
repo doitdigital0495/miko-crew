@@ -19491,7 +19491,7 @@ SPLcom/getinfinitary/kit/JoinedMac;->getAddresses()Ljava/util/List;
 SPLcom/getinfinitary/kit/JoinedMac;->getHomeNumber()Ljava/lang/Integer;
 SPLcom/getinfinitary/kit/JoinedMac;->getName()Ljava/lang/String;
 SPLcom/getinfinitary/kit/JoinedMac;->getPin()Ljava/lang/String;
-SPLcom/getinfinitary/kit/JoinedMac;->write$Self$infinitary_android_kit(Lcom/getinfinitary/kit/JoinedMac;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+SPLcom/getinfinitary/kit/JoinedMac;->write$Self$mikocrew_android_kit(Lcom/getinfinitary/kit/JoinedMac;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
 Lcom/getinfinitary/kit/JoinedMac$$ExternalSyntheticLambda0;
 SPLcom/getinfinitary/kit/JoinedMac$$ExternalSyntheticLambda0;-><init>()V
 SPLcom/getinfinitary/kit/JoinedMac$$ExternalSyntheticLambda0;->invoke()Ljava/lang/Object;
@@ -19550,7 +19550,7 @@ SPLcom/getinfinitary/kit/PhoneBoard;->getTasks()Ljava/util/List;
 PLcom/getinfinitary/kit/PhoneBoard;->groups_delegate$lambda$0$live(Lcom/getinfinitary/kit/PhoneTask;)Lcom/getinfinitary/kit/PhoneTask;
 PLcom/getinfinitary/kit/PhoneBoard;->groups_delegate$lambda$0$liveParent(Ljava/util/HashMap;Lcom/getinfinitary/kit/PhoneTask;)Lcom/getinfinitary/kit/PhoneTask;
 HPLcom/getinfinitary/kit/PhoneBoard;->groups_delegate$lambda$0(Lcom/getinfinitary/kit/PhoneBoard;)Ljava/util/LinkedHashMap;
-PLcom/getinfinitary/kit/PhoneBoard;->leaving$infinitary_android_kit(Ljava/util/Set;)Lcom/getinfinitary/kit/PhoneBoard$ClosedLeftOut;
+PLcom/getinfinitary/kit/PhoneBoard;->leaving$mikocrew_android_kit(Ljava/util/Set;)Lcom/getinfinitary/kit/PhoneBoard$ClosedLeftOut;
 PLcom/getinfinitary/kit/PhoneBoard;->order$lambda$0(Lcom/getinfinitary/kit/PhoneTask;Lcom/getinfinitary/kit/PhoneTask;)I
 HPLcom/getinfinitary/kit/PhoneBoard;->presenting$lambda$0$0(Lcom/getinfinitary/kit/PhoneTask;Lcom/getinfinitary/kit/PhoneCard;)Z
 HPLcom/getinfinitary/kit/PhoneBoard;->presenting(Ljava/util/List;)Lcom/getinfinitary/kit/PhoneBoard;
@@ -19594,7 +19594,7 @@ SPLcom/getinfinitary/kit/PhoneBoard$Companion$read$3;->invoke(Lkotlinx/serializa
 Lcom/getinfinitary/kit/PhoneBoard$Link;
 SPLcom/getinfinitary/kit/PhoneBoard$Link;-><clinit>()V
 SPLcom/getinfinitary/kit/PhoneBoard$Link;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-PLcom/getinfinitary/kit/PhoneBoard$Link;->getKey$infinitary_android_kit()Ljava/lang/String;
+PLcom/getinfinitary/kit/PhoneBoard$Link;->getKey$mikocrew_android_kit()Ljava/lang/String;
 Lcom/getinfinitary/kit/PhoneBoard$Link$Companion;
 SPLcom/getinfinitary/kit/PhoneBoard$Link$Companion;-><init>()V
 SPLcom/getinfinitary/kit/PhoneBoard$Link$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -20085,7 +20085,7 @@ Lcom/getinfinitary/kit/PhoneProjectFocus;
 SPLcom/getinfinitary/kit/PhoneProjectFocus;-><clinit>()V
 SPLcom/getinfinitary/kit/PhoneProjectFocus;-><init>()V
 HSPLcom/getinfinitary/kit/PhoneProjectFocus;->countsAsWorking(Lcom/getinfinitary/kit/PhoneTask;)Z
-SPLcom/getinfinitary/kit/PhoneProjectFocus;->held$infinitary_android_kit(Ljava/lang/String;Lcom/getinfinitary/kit/PhoneProjectFocus$Pills;)Ljava/lang/String;
+SPLcom/getinfinitary/kit/PhoneProjectFocus;->held$mikocrew_android_kit(Ljava/lang/String;Lcom/getinfinitary/kit/PhoneProjectFocus$Pills;)Ljava/lang/String;
 SPLcom/getinfinitary/kit/PhoneProjectFocus;->held(Ljava/lang/String;Lcom/getinfinitary/kit/PhoneBoard;)Ljava/lang/String;
 HSPLcom/getinfinitary/kit/PhoneProjectFocus;->light(Lcom/getinfinitary/kit/PhoneTask;)Lcom/getinfinitary/kit/PhoneProjectFocus$Light;
 HSPLcom/getinfinitary/kit/PhoneProjectFocus;->pills(Lcom/getinfinitary/kit/PhoneBoard;)Lcom/getinfinitary/kit/PhoneProjectFocus$Pills;
@@ -20506,7 +20506,7 @@ Lcom/getinfinitary/kit/PhoneTask$QueueWait$Companion;
 SPLcom/getinfinitary/kit/PhoneTask$QueueWait$Companion;-><init>()V
 SPLcom/getinfinitary/kit/PhoneTask$QueueWait$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 SPLcom/getinfinitary/kit/PhoneTask$QueueWait$Companion;->read(Lkotlinx/serialization/json/JsonElement;)Lcom/getinfinitary/kit/PhoneTask$QueueWait;
-SPLcom/getinfinitary/kit/PhoneTask$QueueWait$Companion;->worded$infinitary_android_kit(Ljava/lang/String;Lcom/getinfinitary/kit/PhoneSaid;Ljava/lang/Double;)Ljava/lang/String;
+SPLcom/getinfinitary/kit/PhoneTask$QueueWait$Companion;->worded$mikocrew_android_kit(Ljava/lang/String;Lcom/getinfinitary/kit/PhoneSaid;Ljava/lang/Double;)Ljava/lang/String;
 Lcom/getinfinitary/kit/PhoneTask$QueueWait$Companion$read$fact$1$1;
 SPLcom/getinfinitary/kit/PhoneTask$QueueWait$Companion$read$fact$1$1;-><init>(Ljava/lang/Object;)V
 Lcom/getinfinitary/kit/PhoneTask$Reasoning;
@@ -20551,9 +20551,9 @@ Lcom/getinfinitary/kit/PhoneTask$WorkPosture$Review;
 PLcom/getinfinitary/kit/PhoneTaskFacts;-><clinit>()V
 PLcom/getinfinitary/kit/PhoneTaskFacts$Companion;-><init>()V
 PLcom/getinfinitary/kit/PhoneTaskFacts$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-HPLcom/getinfinitary/kit/PhoneTaskFacts$Companion;->getPostureWords$infinitary_android_kit()Ljava/util/Map;
-HPLcom/getinfinitary/kit/PhoneTaskFacts$Companion;->getStatusWords$infinitary_android_kit()Ljava/util/Map;
-HPLcom/getinfinitary/kit/PhoneTaskFacts$Companion;->restWords$infinitary_android_kit(Lcom/getinfinitary/kit/PhoneTask$WorkPosture;)Ljava/lang/String;
+HPLcom/getinfinitary/kit/PhoneTaskFacts$Companion;->getPostureWords$mikocrew_android_kit()Ljava/util/Map;
+HPLcom/getinfinitary/kit/PhoneTaskFacts$Companion;->getStatusWords$mikocrew_android_kit()Ljava/util/Map;
+HPLcom/getinfinitary/kit/PhoneTaskFacts$Companion;->restWords$mikocrew_android_kit(Lcom/getinfinitary/kit/PhoneTask$WorkPosture;)Ljava/lang/String;
 HPLcom/getinfinitary/kit/PhoneTaskFacts$Companion;->status$default(Lcom/getinfinitary/kit/PhoneTaskFacts$Companion;Lcom/getinfinitary/kit/PhoneTask;DZILjava/lang/Object;)Lcom/getinfinitary/kit/PhoneTaskFacts$Status;
 HPLcom/getinfinitary/kit/PhoneTaskFacts$Companion;->status$reading$default(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Double;Ljava/util/List;ILjava/lang/Object;)Lcom/getinfinitary/kit/PhoneTaskFacts$Status;
 HPLcom/getinfinitary/kit/PhoneTaskFacts$Companion;->status$reading(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Double;Ljava/util/List;)Lcom/getinfinitary/kit/PhoneTaskFacts$Status;
@@ -20607,7 +20607,7 @@ Lcom/getinfinitary/kit/PhoneTaskList$Companion;
 SPLcom/getinfinitary/kit/PhoneTaskList$Companion;-><init>()V
 SPLcom/getinfinitary/kit/PhoneTaskList$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 PLcom/getinfinitary/kit/PhoneTaskList$Companion;->carries(Lcom/getinfinitary/kit/PhoneTask;Ljava/lang/String;)Z
-PLcom/getinfinitary/kit/PhoneTaskList$Companion;->fold$infinitary_android_kit(Ljava/lang/String;)Ljava/lang/String;
+PLcom/getinfinitary/kit/PhoneTaskList$Companion;->fold$mikocrew_android_kit(Ljava/lang/String;)Ljava/lang/String;
 HSPLcom/getinfinitary/kit/PhoneTaskList$Companion;->rest(Lcom/getinfinitary/kit/PhoneTask;)Lcom/getinfinitary/kit/PhoneTaskList$Rest;
 PLcom/getinfinitary/kit/PhoneTaskList$Companion;->tagProject(Lcom/getinfinitary/kit/PhoneBoard;Ljava/lang/String;)Lcom/getinfinitary/kit/PhoneBoard$Project;
 HPLcom/getinfinitary/kit/PhoneTaskList$Companion;->word(Lcom/getinfinitary/kit/PhoneTask;)Ljava/lang/String;

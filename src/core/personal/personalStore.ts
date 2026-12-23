@@ -21,9 +21,9 @@ export type StoreSlice = {
 /**
  * The personal-extension store (talk-to-personalize Step 2): every
  * extension's slice of `plugin_kv` (migration 33), namespaced by extension
- * id. One writer for the panel side (over `inf:plugins:db`) and the server
+ * id. One writer for the panel side (over `miko:plugins:db`) and the server
  * side (`context.db`, bound through `forExtension`); one listener list, so
- * a write from either side reaches the renderer as one `inf:plugins:db`
+ * a write from either side reaches the renderer as one `miko:plugins:db`
  * notice and re-evaluates `presence`.
  *
  * Caps are enforced here and nowhere else: a key at most

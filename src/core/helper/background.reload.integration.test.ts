@@ -28,7 +28,7 @@ afterEach(() => {
 
 /** A stand-in launchd holding one agent's run, which ends a second after its SIGTERM. */
 function launchdHolding(label: string) {
-  const dir = scratchDir("infinitary-reload-launchd-");
+  const dir = scratchDir("miko-crew-reload-launchd-");
   const log = join(dir, "asked.log");
   const loaded = join(dir, "loaded");
   const pidFile = join(dir, "run.pid");

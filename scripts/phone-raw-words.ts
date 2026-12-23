@@ -29,10 +29,10 @@ import { ledgerProblems, type RawWords, readsAsWords } from "./raw-words.ts";
 
 /** Where the check reads: the phone app's own code and the package it shares with its tests. */
 export const PHONE_RAW_WORDS_ROOTS: readonly string[] = [
-  "ios/Infinitary/InfinitaryApp/",
-  "ios/Infinitary/InfinitaryKit/Sources/",
-  "ios/Infinitary/PhoneLoadClock/",
-  "ios/Infinitary/InfinitaryWidget/",
+  "ios/MikoCrew/MikoCrewApp/",
+  "ios/MikoCrew/MikoCrewKit/Sources/",
+  "ios/MikoCrew/PhoneLoadClock/",
+  "ios/MikoCrew/MikoCrewWidget/",
 ];
 
 /** Whether the check reads this tracked file: the phone's Swift, never a generated file or a test. */

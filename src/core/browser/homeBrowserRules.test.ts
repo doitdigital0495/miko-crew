@@ -46,7 +46,7 @@ const RULES = {
 
 describe("the home's answer to a computer that runs its work", () => {
   it("carries the home's own browser keys, read from its policy", async () => {
-    const dir = scratchDir("infinitary-home-browser-rules-");
+    const dir = scratchDir("miko-crew-home-browser-rules-");
     const policy = homePolicy(RULES);
     const stores = createHomeBrowserStores({
       host: {
@@ -85,7 +85,7 @@ describe("the home's answer to a computer that runs its work", () => {
       } as never,
       {} as never,
     );
-    const answer = await requests.answer("work", "inf:work:browser-policy", { task: "t1" });
+    const answer = await requests.answer("work", "miko:work:browser-policy", { task: "t1" });
     expect(answer).toEqual({ installedOnly: false, rules: RULES });
     stores?.closeAll();
   });

@@ -94,7 +94,7 @@ function closeStub(stub: StubEndpoint): Promise<void> {
 // Made per launch, never at module load: Playwright's runner loads this file
 // too, and a directory made there outlives every worker's cleanup.
 const clients = () => ({
-  INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+  INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")),
 });
 
 function launchWithStub(stub: StubEndpoint, options: LaunchOptions = {}): Promise<LaunchedApp> {
@@ -260,7 +260,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
         await expect(strip).toBeVisible();
         const before = (await sharingView(page)).diagnostics;
         const channel =
-          action === "OK" ? "inf:settings:sharing:viewed" : "inf:settings:sharing:set";
+          action === "OK" ? "miko:settings:sharing:viewed" : "miko:settings:sharing:set";
         await refuseNext(app, channel, false, REFUSAL, true);
         for (
           let i = 0;
@@ -291,7 +291,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
         // An unavailable recovery read must not erase the last confirmed state
         // or the refusal, and a later write still works without leaving home.
         await refuseNext(app, channel);
-        await refuseNext(app, "inf:settings:sharing:get");
+        await refuseNext(app, "miko:settings:sharing:get");
         await choice.press("Enter");
         await assertReadableSettingsFeedback(strip.getByRole("alert"), REFUSAL);
         await expect(strip.getByRole("alert")).not.toHaveText(refusal);
@@ -376,7 +376,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
         await expect(strip).toBeVisible();
         await refuseNext(
           app,
-          action === "OK" ? "inf:settings:sharing:viewed" : "inf:settings:sharing:set",
+          action === "OK" ? "miko:settings:sharing:viewed" : "miko:settings:sharing:set",
           true,
         );
         await strip.getByRole("button", { name: action, exact: true }).click();

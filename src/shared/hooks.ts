@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * A person's own hooks for crew work (docs/hooks.md): commands written for
- * Claude Code's hooks that Infinitary runs itself at the action gate, before
+ * Claude Code's hooks that Miko Crew runs itself at the action gate, before
  * and after each crewmate call on every model. Off until the person turns
  * Hooks on in Settings, General, and only a kept copy of what they approved
  * there runs.
@@ -150,11 +150,11 @@ export const hookRunSchema = z.object({
 export type HookRun = z.infer<typeof hookRunSchema>;
 
 /**
- * Why an organization's hook that Infinitary runs cannot run as written, so
+ * Why an organization's hook that Miko Crew runs cannot run as written, so
  * it stops every call it covers: a program or script that is not an
  * absolute path, a file from the project's folder, a matcher that is not a
  * regular expression (it then covers every call), a time limit outside 1
- * second to 10 minutes, or arguments, which Infinitary does not add.
+ * second to 10 minutes, or arguments, which Miko Crew does not add.
  */
 export const ORGANIZATION_HOOK_PROBLEMS = [
   "no-command",
@@ -177,11 +177,11 @@ export const organizationHookRowSchema = z.object({
   timeout: z.number().int().positive(),
   /** Each policy source that names it, as Settings names a source. */
   sources: z.array(z.object({ kind: z.string().max(64), location: z.string().max(4096) })),
-  /** Another event or hook type, which Infinitary does not run. */
+  /** Another event or hook type, which Miko Crew does not run. */
   notRun: z.enum(["event", "type"]).optional(),
   /** Why it stops every call it covers. */
   problem: organizationHookProblemSchema.optional(),
-  /** Claude Code's `if` rule as the policy writes it, which Infinitary does not read. */
+  /** Claude Code's `if` rule as the policy writes it, which Miko Crew does not read. */
   if: z.string().max(HOOK_COMMAND_MAX).optional(),
 });
 export type OrganizationHookRow = z.infer<typeof organizationHookRowSchema>;

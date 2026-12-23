@@ -40,7 +40,7 @@ it("sends an older view its actions without their group, on a reply and a push",
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:integrations:list") return listed;
+      if (channel === "miko:integrations:list") return listed;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -74,14 +74,14 @@ it("sends an older view its actions without their group, on a reply and a push",
     rule: "never",
   };
 
-  const read = olderView.parse(await older.invoke("inf:integrations:list", []));
+  const read = olderView.parse(await older.invoke("miko:integrations:list", []));
   expect(read.integrations.map((row) => row.actions)).toEqual([[plain]]);
-  expect(await current.invoke("inf:integrations:list", [])).toEqual(listed);
+  expect(await current.invoke("miko:integrations:list", [])).toEqual(listed);
 
-  at.events.emit("inf:integrations", listed);
-  const pushed = await older.push((push) => push.channel === "inf:integrations");
+  at.events.emit("miko:integrations", listed);
+  const pushed = await older.push((push) => push.channel === "miko:integrations");
   expect(olderView.parse(pushed.payload).integrations[0]?.actions).toEqual([plain]);
-  const whole = await current.push((push) => push.channel === "inf:integrations");
+  const whole = await current.push((push) => push.channel === "miko:integrations");
   expect(whole.payload).toEqual(listed);
 
   await older.close();

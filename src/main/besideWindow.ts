@@ -169,7 +169,7 @@ export type BesideWindowOptions = {
   /** What this app is changed: every window hears it. */
   changed: () => void;
   localWindow?: Pick<LocalWindowOptions, "link"> & { readyMs?: number };
-  /** The first mate said the captain acted on a phone (`inf:window:captain-on-phone`). */
+  /** The first mate said the captain acted on a phone (`miko:window:captain-on-phone`). */
   phoneActed?: () => void;
   now: () => number;
 };
@@ -310,7 +310,7 @@ export class BesideWindow {
     this.startedAt = beside.startedAt ?? null;
     this.joined = joinedRun(beside.status());
     this.look = new ViewLook(beside.look, (value) =>
-      options.broadcast("inf:shell:preferences", value),
+      options.broadcast("miko:shell:preferences", value),
     );
     this.preferences = {
       get: () => this.look.get(),
@@ -319,7 +319,7 @@ export class BesideWindow {
       // The first mate keeps the keys; this window installs them.
       setKeymap: (keymap: SavedKeymap) => {
         this.look.setKeymap(keymap);
-        void this.ask("inf:settings:keys:set", [keymap]).catch(() => {
+        void this.ask("miko:settings:keys:set", [keymap]).catch(() => {
           // The copy here stands until the first mate is read again.
         });
       },
@@ -446,12 +446,12 @@ export class BesideWindow {
       return;
     }
     if (!this.window.inReach()) return;
-    void this.window.dispatch("inf:own-window:focused", []).catch(() => {});
+    void this.window.dispatch("miko:own-window:focused", []).catch(() => {});
   }
 
   /**
    * The window came to the front or left it: a first mate from before
-   * `inf:window:someone-here` holds a card's push to a phone while it is in
+   * `miko:window:someone-here` holds a card's push to a phone while it is in
    * front (docs/phone-push.md); a newer one goes by `here`. A first mate that
    * forgot it as the connection dropped hears it again at the next welcome.
    */
@@ -463,7 +463,7 @@ export class BesideWindow {
 
   /** A first mate from before this request refuses it, and its phone pushes as it did. */
   private sayFront(inFront: boolean): void {
-    void this.window.dispatch("inf:window:front", [inFront]).catch(() => {});
+    void this.window.dispatch("miko:window:front", [inFront]).catch(() => {});
   }
 
   /**
@@ -480,7 +480,7 @@ export class BesideWindow {
 
   /** A first mate from before this request refuses it, and holds the phone only on the front. */
   private sayHere(someoneHere: boolean): void {
-    void this.window.dispatch("inf:window:someone-here", [someoneHere]).catch(() => {});
+    void this.window.dispatch("miko:window:someone-here", [someoneHere]).catch(() => {});
   }
 
   /**
@@ -639,7 +639,7 @@ export class BesideWindow {
    */
   async replacing(): Promise<void> {
     if (!this.options.beside.installsUpdates || !this.window.inReach()) return;
-    await this.window.dispatch("inf:update:hold", ["replaced"]);
+    await this.window.dispatch("miko:update:hold", ["replaced"]);
     await this.options.beside.starter?.stop({ forget: false });
   }
 
@@ -651,35 +651,35 @@ export class BesideWindow {
   ): Promise<InvokeResponse<C>> {
     switch (channel) {
       // Read from the copy kept here, so the window draws right before the first mate answers.
-      case "inf:shell:preferences":
-      case "inf:settings:appearance:get":
-      case "inf:settings:layout:get": {
+      case "miko:shell:preferences":
+      case "miko:settings:appearance:get":
+      case "miko:settings:layout:get": {
         await this.answering;
         const look = this.look.get();
         return (
-          channel === "inf:shell:preferences"
+          channel === "miko:shell:preferences"
             ? look
-            : channel === "inf:settings:appearance:get"
+            : channel === "miko:settings:appearance:get"
               ? look.appearance
               : look.layout
         ) as InvokeResponse<C>;
       }
       // Changed at the first mate, which keeps it; the copy follows its answer at once,
       // so a held size key steps from the size just set.
-      case "inf:settings:appearance:set": {
-        const appearance = await this.ask("inf:settings:appearance:set", rawArgs);
+      case "miko:settings:appearance:set": {
+        const appearance = await this.ask("miko:settings:appearance:set", rawArgs);
         return this.look.followAppearance(appearance) as InvokeResponse<C>;
       }
-      case "inf:settings:layout:set": {
-        const layout = await this.ask("inf:settings:layout:set", rawArgs);
+      case "miko:settings:layout:set": {
+        const layout = await this.ask("miko:settings:layout:set", rawArgs);
         return this.look.followLayout(layout) as InvokeResponse<C>;
       }
       // A first mate from before the one list keeps its own in its look, so Remove
       // takes nothing there: the appearance save that follows carries the shorter list.
-      case "inf:settings:own-list:remove": {
+      case "miko:settings:own-list:remove": {
         if (this.held) await this.held;
         if (listsChange(this.window.homeChanges(), SHARED_OWN_LIST)) break;
-        const [removal] = parseInvokeRequest("inf:settings:own-list:remove", rawArgs);
+        const [removal] = parseInvokeRequest("miko:settings:own-list:remove", rawArgs);
         return removeFromOwnList(this.look.ownList(), removal) as InvokeResponse<C>;
       }
       default:
@@ -687,25 +687,25 @@ export class BesideWindow {
     if (OWN_APP.has(channel) && this.options.beside.installsUpdates) {
       // A status names the view that started an update under way (`ownUpdate`).
       const answer =
-        channel === "inf:update:status"
+        channel === "miko:update:status"
           ? await this.asked.status()
           : await answerOwnApp(this.options.updates, channel, rawArgs);
       return (
-        channel === "inf:update:status" || channel === "inf:update:check"
+        channel === "miko:update:status" || channel === "miko:update:check"
           ? await this.withResuming(answer as UpdateStatus)
           : answer
       ) as InvokeResponse<C>;
     }
     const answer = await this.ask(channel, rawArgs, viewer);
-    if (channel === "inf:settings:dictation:get" || channel === "inf:settings:dictation:set")
-      this.dictation = (answer as InvokeResponse<"inf:settings:dictation:get">).enabled;
+    if (channel === "miko:settings:dictation:get" || channel === "miko:settings:dictation:set")
+      this.dictation = (answer as InvokeResponse<"miko:settings:dictation:get">).enabled;
     return answer;
   }
 
   /**
    * One step of Join by its address (docs/run.md, "Joining another
    * computer"): the command's first mate keeps this computer's SSH trust
-   * and Infinitary's own key, so it signs in there and answers this
+   * and Miko Crew's own key, so it signs in there and answers this
    * program, never the window's page. One from before the request answers
    * as a step that could not ask.
    */
@@ -715,7 +715,7 @@ export class BesideWindow {
     if (!listsChange(changes, JOIN_BY_ADDRESS_BESIDE)) return { refused: "failed" };
     // A first mate from before reads its options strictly, so it is asked no `reach`.
     const { reach: _, ...asked } = options;
-    return this.window.dispatch("inf:devices:link-at", [
+    return this.window.dispatch("miko:devices:link-at", [
       address,
       listsChange(changes, JOIN_BY_ADDRESS_REACH) ? { ...asked, reach: true } : asked,
     ]);
@@ -758,23 +758,23 @@ export class BesideWindow {
   private heard(channel: PushChannel, payload: unknown, replayed: boolean): void {
     switch (channel) {
       // Its look is this window's: followed, kept, and told to the window from the copy.
-      case "inf:shell:preferences": {
+      case "miko:shell:preferences": {
         const theirs = shellPreferencesSchema.safeParse(payload);
         if (theirs.success) this.look.follow(theirs.data);
         return;
       }
       // The captain acted on a phone: this program reads whether this computer was touched just before.
-      case "inf:window:captain-on-phone":
+      case "miko:window:captain-on-phone":
         if (!replayed) this.options.phoneActed?.();
         return;
       // Its Dock choice, applied to this program.
-      case "inf:presence:dock": {
+      case "miko:presence:dock": {
         const dock = dockPresenceSchema.safeParse(payload);
         if (dock.success) this.options.beside.presence.setShowInDock(dock.data.showInDock);
         return;
       }
       // What only a program in the person's session can do; an ask a welcome sent again is old.
-      case "inf:own-window:ask": {
+      case "miko:own-window:ask": {
         const asked = ownWindowAskedSchema.safeParse(payload);
         if (asked.success && !replayed) void this.answer(asked.data.id, asked.data.ask);
         return;
@@ -783,10 +783,10 @@ export class BesideWindow {
       // computers that control it, and this window is on the computer the
       // person is at, where a sign-in's return port is the first mate's
       // own. A page a welcome sent again after a drop is old news.
-      case "inf:app:open-page":
-      case "inf:app:sign-in-page": {
+      case "miko:app:open-page":
+      case "miko:app:sign-in-page": {
         const page = (
-          channel === "inf:app:open-page" ? openPageSchema : signInPageSchema
+          channel === "miko:app:open-page" ? openPageSchema : signInPageSchema
         ).safeParse(payload);
         if (!replayed && page.success && this.options.openPage)
           void this.options.openPage(page.data.url).catch(() => {
@@ -795,13 +795,13 @@ export class BesideWindow {
         break;
       }
       // The microphone here follows the first mate's switch, wherever it was turned.
-      case "inf:settings:dictation": {
+      case "miko:settings:dictation": {
         const settings = dictationSettingsSchema.safeParse(payload);
         if (settings.success) this.dictation = settings.data.enabled;
         break;
       }
       // The first mate never posts: its cards' notifications are posted here.
-      case "inf:cards":
+      case "miko:cards":
         this.notices.observe(payload);
         break;
       default:
@@ -844,7 +844,7 @@ export class BesideWindow {
     } catch (error) {
       answer = { kind: "failed", message: (error as Error).message };
     }
-    await this.window.dispatch("inf:own-window:answer", [id, answer]).catch(() => {
+    await this.window.dispatch("miko:own-window:answer", [id, answer]).catch(() => {
       // The first mate left: its ask ended with the connection.
     });
   }
@@ -881,7 +881,7 @@ export class BesideWindow {
   ): Promise<UpdateStatus> {
     if (step === "install") {
       this.asked.start(from);
-      if (from) this.options.broadcast("inf:update:asked", { from });
+      if (from) this.options.broadcast("miko:update:asked", { from });
     }
     if (step === "later") await this.asked.later();
     return this.withResuming(await this.asked.status());
@@ -1173,14 +1173,14 @@ export class BesideWindow {
     const first = !this.welcomed;
     this.welcomed = true;
     try {
-      await ask("inf:own-window:here");
+      await ask("miko:own-window:here");
       if (this.inFront) this.sayFront(true);
       if (this.someoneHere !== null) this.sayHere(this.someoneHere);
       const [look, keys, presence, dictation] = await Promise.all([
-        ask("inf:shell:preferences"),
-        ask("inf:settings:keys:get"),
-        ask("inf:presence:get"),
-        ask("inf:settings:dictation:get"),
+        ask("miko:shell:preferences"),
+        ask("miko:settings:keys:get"),
+        ask("miko:presence:get"),
+        ask("miko:settings:dictation:get"),
       ]);
       const theirs: ShellPreferences = shellPreferencesSchema.parse(look);
       // Keys the first mate could not read are never installed over the copy here.
@@ -1452,7 +1452,7 @@ export class BesideWindow {
   private async withResuming(status: UpdateStatus): Promise<UpdateStatus> {
     if (status.work || !this.window.inReach()) return status;
     try {
-      const hold = await this.window.dispatch("inf:update:hold", ["status"]);
+      const hold = await this.window.dispatch("miko:update:hold", ["status"]);
       return hold.work ? { ...status, work: hold.work } : status;
     } catch {
       return status;

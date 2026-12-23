@@ -1201,7 +1201,7 @@ export function parseArgs(argv: string[]): CliArgs {
   };
 }
 
-const USAGE = `Package the Infinitary capture into an eval/training corpus (PoC-2 C4).
+const USAGE = `Package the Miko Crew capture into an eval/training corpus (PoC-2 C4).
 
   pnpm export:corpus --out <dir>      (or: node scripts/export-corpus.ts --out <dir>)
 

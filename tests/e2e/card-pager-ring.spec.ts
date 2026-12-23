@@ -27,7 +27,7 @@ const newBadge = (page: Page) => page.locator("[data-card-new]");
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
 test("the new-card key and badge show each new card, and the arrows go round past either end", async ({}) => {
-  const userDataDir = scratchDir("infinitary-pager-ring-");
+  const userDataDir = scratchDir("miko-crew-pager-ring-");
   const db = openDatabase(userDataDir);
   try {
     const cards = new CardStore(db);

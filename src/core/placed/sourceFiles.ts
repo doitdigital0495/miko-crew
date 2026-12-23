@@ -26,8 +26,8 @@ export async function sendSourceFile(
     do {
       const read = readSync(fd, bytes, 0, Math.min(bytes.length, size - offset), offset);
       if (!read && size > 0) throw new Error("The source file changed while being sent.");
-      const answer = workOrders["inf:session:source-file"].response.parse(
-        await devices.ask(machine, "inf:session:source-file", [
+      const answer = workOrders["miko:session:source-file"].response.parse(
+        await devices.ask(machine, "miko:session:source-file", [
           {
             task,
             name,

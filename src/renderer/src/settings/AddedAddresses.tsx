@@ -35,7 +35,7 @@ export function AddedAddresses({
         <div className="fm-devices-row" data-added-address={entry.address} key={entry.address}>
           <span className="fm-devices-dot" data-tone="ok" />
           <span className="fm-devices-text">
-            <span className="fm-devices-name inf-mono">{entry.address}</span>
+            <span className="fm-devices-name miko-mono">{entry.address}</span>
             <span className="fm-devices-detail">
               {m.settingsDevicesAddedBy({
                 device: entry.byName ?? entry.by,

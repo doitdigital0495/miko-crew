@@ -31,7 +31,7 @@ const home = join(work, "home");
 const data = join(home, "Library/Application Support", userDataFolderOf("inf", "release"));
 const installed = "/Applications/Infinitary.app";
 const draft = { path: join(data, "personal-workspace", "installation-guide.md"), text: "Keep the introduction and the annotated installation notes.\n" };
-assert(!existsSync(installed), "The disposable Mac must have no Infinitary installation");
+assert(!existsSync(installed), "The disposable Mac must have no Miko Crew installation");
 mkdirSync(join(home, "Library", "Preferences"), { recursive: true, mode: 0o700 });
 mkdirSync(fixtures, { recursive: true });
 mkdirSync(evidence, { recursive: true });
@@ -166,7 +166,7 @@ try {
 
   // A private local CA, trusted only on this disposable Mac. No production provider override
   // or weakened signature or checksum check enters either app.
-  writeFileSync(join(work, "openssl.cnf"), "[req]\ndistinguished_name=dn\nx509_extensions=ext\nprompt=no\n[dn]\nCN=Infinitary isolated update verification\n[ext]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,digitalSignature\nsubjectAltName=DNS:downloads.getinfinitary.com,IP:127.0.0.1\n");
+  writeFileSync(join(work, "openssl.cnf"), "[req]\ndistinguished_name=dn\nx509_extensions=ext\nprompt=no\n[dn]\nCN=Miko Crew isolated update verification\n[ext]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,digitalSignature\nsubjectAltName=DNS:downloads.getinfinitary.com,IP:127.0.0.1\n");
   run("/usr/bin/openssl", ["req", "-x509", "-nodes", "-newkey", "rsa:2048", "-days", "1", "-config", join(work, "openssl.cnf"), "-keyout", key, "-out", certificate]);
   chmodSync(key, 0o600);
   // Empty password: disposable public trust material, no signing secret in this keychain.

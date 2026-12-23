@@ -35,7 +35,7 @@ const git = (dir: string, ...args: string[]) =>
     { encoding: "utf8" },
   ).trim();
 
-const REBUILT = "inf/meter-rebuilt-narrowly";
+const REBUILT = "miko/meter-rebuilt-narrowly";
 
 describe("the review of a task rebuilt on a new branch", () => {
   it("names the new branch and its head, not the old branch", async () => {

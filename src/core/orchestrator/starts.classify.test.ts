@@ -116,7 +116,7 @@ describe("the task graph (R1)", () => {
       id: "inf44910",
       title: "Run the merge batch check's test groups on the Windows PC",
       status: "idle",
-      branch: "inf/batch-tests-on-pc",
+      branch: "miko/batch-tests-on-pc",
     });
     const head = "4f1c0d2b9e8a7c6d5e4f3a2b1c0d9e8f7a6b5c4d";
     const story = changePresentationSchema.parse({
@@ -948,7 +948,7 @@ describe("background job results (R2)", () => {
     }
   });
 
-  // INF-405: a Claude client that ends while Infinitary runs on takes the
+  // INF-405: a Claude client that ends while Miko Crew runs on takes the
   // background tasks it still ran with it, and the crewmate must never wait
   // on them.
   it("tells the crewmate once, as its next turn, of each background task its Claude client still ran when the client ended (INF-405)", async () => {

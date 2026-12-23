@@ -15,15 +15,15 @@ import type { WaitingSecretAsk } from "./asks";
 const BITBUCKET = [
   "<ol>",
   '<li>Open <a href="https://bitbucket.org/account/settings/api-tokens/">bitbucket.org/account/settings/api-tokens</a> and choose <strong>Create API token with scopes</strong>.</li>',
-  "<li>Name it <code>Infinitary</code> and pick an expiry.</li>",
-  '<li>Tick these scopes:<ul class="inf-grid"><li><code>read:repository:bitbucket</code></li><li><code>read:pullrequest:bitbucket</code></li><li><code>write:pullrequest:bitbucket</code></li></ul></li>',
+  "<li>Name it <code>Miko Crew</code> and pick an expiry.</li>",
+  '<li>Tick these scopes:<ul class="miko-grid"><li><code>read:repository:bitbucket</code></li><li><code>read:pullrequest:bitbucket</code></li><li><code>write:pullrequest:bitbucket</code></li></ul></li>',
   "<li>Copy the token: Bitbucket shows it only once.</li>",
   "</ol>",
   "<details><summary>Why these scopes</summary><p>Reading and commenting on pull requests, nothing more.</p></details>",
 ].join("");
 
 const STRIPE_TABLE =
-  '<table><thead><tr><th>Place</th><th>Where</th></tr></thead><tbody><tr><td>Test</td><td><a href="https://dashboard.stripe.com/test/apikeys">dashboard.stripe.com/test/apikeys</a></td></tr></tbody></table><p class="inf-muted">Press <kbd>Reveal</kbd>, then copy.</p>';
+  '<table><thead><tr><th>Place</th><th>Where</th></tr></thead><tbody><tr><td>Test</td><td><a href="https://dashboard.stripe.com/test/apikeys">dashboard.stripe.com/test/apikeys</a></td></tr></tbody></table><p class="miko-muted">Press <kbd>Reveal</kbd>, then copy.</p>';
 
 function drawn(fragment: string): string {
   const how = secretAskHow(fragment);
@@ -68,7 +68,7 @@ describe("an asker's how-to", () => {
     ["a button", "<button>Save</button>", "<button>"],
     ["an inline style", '<p style="color:red">Red</p>', "style"],
     ["a handler", '<p onclick="x()">Press</p>', "onclick"],
-    ["a data hook", '<p data-inf-action="merge">Merge</p>', "data-inf-action"],
+    ["a data hook", '<p data-miko-action="merge">Merge</p>', "data-miko-action"],
     ["a class of its own", '<p class="secret-ask-elsewhere">Shown</p>', "secret-ask-elsewhere"],
     ["a number that is not one", '<table><tr><td colspan="1;x">One</td></tr></table>', "colspan"],
     // The card numbers each list's steps itself, from one: a list resumed elsewhere would draw the wrong numbers.

@@ -104,7 +104,7 @@ function busyMs(slices: Slice[]): number {
 test("starting and ending voice input leaves the window thread free", {
   tag: [PERF_TAG, MAC_ONLY_TAG],
 }, async () => {
-  const userDataDir = scratchDir("infinitary-voice-freeze-");
+  const userDataDir = scratchDir("miko-crew-voice-freeze-");
   mkdirSync(join(userDataDir, "models"), { recursive: true });
   execFileSync("cp", ["-cR", MODEL_DIR, join(userDataDir, "models", "whisper-large-v3-turbo")]);
   const traceDir = test.info().outputPath("chromium");
@@ -166,7 +166,7 @@ test("starting and ending voice input leaves the window thread free", {
     // Where the model's memory went instead: the helper process, while it is loaded.
     const helperPid = await app.evaluate(
       ({ app: a }) =>
-        a.getAppMetrics().find((m) => m.type === "Utility" && m.name === "Infinitary Voice")?.pid,
+        a.getAppMetrics().find((m) => m.type === "Utility" && m.name === "Miko Crew Voice")?.pid,
     );
     const helperMB = helperPid ? Math.round(footprintMB(helperPid)) : null;
 

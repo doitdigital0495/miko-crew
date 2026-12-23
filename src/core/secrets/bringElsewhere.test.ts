@@ -31,7 +31,7 @@ import { SecretRequests } from "./requests";
 // into unintended places". The tool is on a computer that runs work: the
 // bring runs there, and the values cross once to the home over the
 // authenticated work route. The home's bring owner and that computer's
-// command are the real owners, joined only by the `inf:work:secret-bring`
+// command are the real owners, joined only by the `miko:work:secret-bring`
 // shapes the work route carries, each request and answer parsed as it would
 // be and kept here to search. Custody is the disposable stand-in; the tools
 // are real /bin/sh programs printing invented markers.

@@ -18,7 +18,7 @@ import kotlinx.serialization.json.JsonPrimitive
 data class PhoneStandby(val deviceId: String, val name: String, val pin: String, val listens: List<String>) {
     companion object {
         /**
-         * The list a welcome or `inf:home:routes` carries; null when it carries none, as a home from before. An entry
+         * The list a welcome or `miko:home:routes` carries; null when it carries none, as a home from before. An entry
          * that is not whole is left out, never guessed.
          */
         fun list(value: JsonElement?): List<PhoneStandby>? {
@@ -42,7 +42,7 @@ data class PhoneStandby(val deviceId: String, val name: String, val pin: String,
     }
 }
 
-/** What one computer that keeps a copy says Take over rests on there (`inf:standby:offer`), as its own window shows it. */
+/** What one computer that keeps a copy says Take over rests on there (`miko:standby:offer`), as its own window shows it. */
 data class PhoneTakeOverOffer(
     /** When its copy is from, in milliseconds since 1970; null while it holds no whole copy. */
     val copyAt: Long?,
@@ -135,7 +135,7 @@ object PhoneTakeOver {
     }
 
     /**
-     * The joined record after `inf:home:routes`: the computers that keep a copy as the home now lists them. Its addresses
+     * The joined record after `miko:home:routes`: the computers that keep a copy as the home now lists them. Its addresses
      * are the welcome's own, refreshed the same way.
      */
     fun routed(mac: JoinedMac, payload: JsonElement?): JoinedMac? {

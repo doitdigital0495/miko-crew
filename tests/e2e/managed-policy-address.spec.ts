@@ -43,11 +43,11 @@ function serve(
 }
 
 test("Policy address: a signed policy applies as a source Settings names, and a copy no pinned key signed turns every switch off", async () => {
-  const tls = collectorTlsFixture(scratchDir("infinitary-policy-address-tls-"));
+  const tls = collectorTlsFixture(scratchDir("miko-crew-policy-address-tls-"));
   const server = await policyServer(tls);
   const key = signingKey();
   serve(server, key, { serial: 3, disableBrowser: true });
-  const policyDir = scratchDir("infinitary-policy-");
+  const policyDir = scratchDir("miko-crew-policy-");
   namePolicyAddress(policyDir, server.url, [key.publicKey]);
   const app = await launchApp({
     env: { INFINITARY_MANAGED_POLICY_DIR: policyDir, NODE_EXTRA_CA_CERTS: tls.caPath },
@@ -76,7 +76,7 @@ test("Policy address: a signed policy applies as a source Settings names, and a 
       );
       const effective = (await page.evaluate(() => window.infinitary.policy.get())).effective;
       expect(effective).toEqual({ ...NO_POLICY, disableBrowser: true });
-      expect(server.seen[0]?.headers["user-agent"]).toMatch(/^Infinitary\/\S+$/);
+      expect(server.seen[0]?.headers["user-agent"]).toMatch(/^Miko Crew\/\S+$/);
       expect(server.seen[0]?.headers.cookie).toBeUndefined();
       const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
       if (evidence) {
@@ -126,11 +126,11 @@ test("Policy address: a signed policy applies as a source Settings names, and a 
 // sets shows on the same rows as one from a file on the computer, names the
 // address as its source, and refuses a change.
 test("Policy address: a channel and a runbook it alone locks show the address as their source and refuse a change", async () => {
-  const tls = collectorTlsFixture(scratchDir("infinitary-policy-address-tls-"));
+  const tls = collectorTlsFixture(scratchDir("miko-crew-policy-address-tls-"));
   const server = await policyServer(tls);
   const key = signingKey();
   serve(server, key, { serial: 1, updateChannel: "stable", runbooks: { lessons: false } });
-  const policyDir = scratchDir("infinitary-policy-");
+  const policyDir = scratchDir("miko-crew-policy-");
   namePolicyAddress(policyDir, server.url, [key.publicKey]);
   const app = await launchApp({
     env: { INFINITARY_MANAGED_POLICY_DIR: policyDir, NODE_EXTRA_CA_CERTS: tls.caPath },

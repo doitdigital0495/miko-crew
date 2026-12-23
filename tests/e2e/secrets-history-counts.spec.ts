@@ -92,7 +92,7 @@ function journaledUses(userDataDir: string): number {
 test("Use history lists an added key's newest ten searches and counts the rest by day, the same after the journal folds and the app restarts", async () => {
   test.setTimeout(4 * 60_000);
   const url = await exaStandIn();
-  const userDataDir = scratchDir("infinitary-history-counts-");
+  const userDataDir = scratchDir("miko-crew-history-counts-");
   launched = await launchSecrets({ userDataDir, env: { INFINITARY_EXA_SEARCH_URL: url } });
   const first = launched;
   expect(

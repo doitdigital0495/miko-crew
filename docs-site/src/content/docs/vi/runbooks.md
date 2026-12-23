@@ -26,7 +26,7 @@ description: Hướng dẫn bằng văn bản mà thuyền phó và thủy thủ
 
 Quy trình là hướng dẫn bằng văn bản mà thuyền phó và thủy thủ đoàn của bạn làm theo cho một loại công việc, chẳng hạn lập kế hoạch cho một thay đổi, dạy một bài học hay đặt tên commit.
 Quy trình chứa lời văn, ví dụ và ảnh, và không chạy gì trên máy tính của bạn.
-Infinitary có sẵn các quy trình riêng, và bạn có thể tạo hoặc thêm quy trình khác.
+Miko Crew có sẵn các quy trình riêng, và bạn có thể tạo hoặc thêm quy trình khác.
 
 <img class="picture-dark" src="/pictures/runbooks-dark.webp" alt="Cài đặt, mục Quy trình: danh sách Tích hợp sẵn gồm Quy trình làm việc thường gặp, Đánh giá bàn giao, Quy tắc kiểm thử, Các mức độ kỹ lưỡng, Đặt tên commit và PR, Chương trình và Dự án cá nhân nhỏ, mỗi mục có một mô tả ngắn, nút Xem và một công tắc đang bật." width="1168" height="618" />
 <img class="picture-light" src="/pictures/runbooks-light.webp" alt="Cài đặt, mục Quy trình: danh sách Tích hợp sẵn gồm Quy trình làm việc thường gặp, Đánh giá bàn giao, Quy tắc kiểm thử, Các mức độ kỹ lưỡng, Đặt tên commit và PR, Chương trình và Dự án cá nhân nhỏ, mỗi mục có một mô tả ngắn, nút Xem và một công tắc đang bật." width="1168" height="618" />
@@ -38,7 +38,7 @@ Bạn cũng có thể tìm **Mở Quy trình** trong tìm kiếm lệnh.
 
 Mục này có ba nhóm:
 
-- **Tích hợp sẵn** liệt kê các quy trình đi kèm Infinitary.
+- **Tích hợp sẵn** liệt kê các quy trình đi kèm Miko Crew.
 - **Của bạn** liệt kê các quy trình bạn đã thêm hoặc đã tạo cùng thuyền phó.
 - **Tự tạo quy trình** có **Thư mục quy trình của bạn** và các ví dụ về những gì bạn có thể yêu cầu.
 
@@ -58,7 +58,7 @@ Quy trình đang tắt không hướng dẫn ai, nhưng vẫn nằm trong danh s
 
 Hầu hết các quy trình tích hợp sẵn bắt đầu ở trạng thái bật.
 Sáu quy trình bắt đầu ở trạng thái tắt cho đến khi bạn bật chúng: **Pull request theo lô**, **Bình luận pull request**, **Nhịp kiểm tra**, **Dọn dẹp máy tính**, **Kiến trúc nâng cao** và **Kiểm chứng hình thức**.
-**Dọn dẹp máy tính** chỉ bắt đầu ở trạng thái tắt khi cài mới: nếu bạn đã dùng Infinitary trước đây, nó giữ cài đặt bạn đã có.
+**Dọn dẹp máy tính** chỉ bắt đầu ở trạng thái tắt khi cài mới: nếu bạn đã dùng Miko Crew trước đây, nó giữ cài đặt bạn đã có.
 
 - **Quy trình làm việc thường gặp**: cách thuyền phó tiếp cận việc lập kế hoạch, xây dựng, sửa lỗi và nghiên cứu.
 - **Đánh giá bàn giao**: cách các thủy thủ đánh giá các kiểm tra, các bản sửa và khi nào một thay đổi sẵn sàng để gộp, cho công việc đi qua pull request.
@@ -78,7 +78,7 @@ Sáu quy trình bắt đầu ở trạng thái tắt cho đến khi bạn bật 
   Xem [Dự án](/vi/projects/#how-changes-reach-your-project).
 - **Bình luận pull request**: một thủy thủ trả lời các bình luận trên pull request của nó cho đến khi pull request được gộp.
   Nó tự sửa những điểm rõ ràng, và đưa những điểm chưa rõ đến bạn dưới dạng một lựa chọn.
-- **Mục công việc bên ngoài**: khi công việc trả lời một vấn đề (issue), phiếu hoặc yêu cầu được lưu bên ngoài Infinitary, một tác vụ riêng sẽ trả lời mục đó và đóng nó lại khi công việc đã được phát hành.
+- **Mục công việc bên ngoài**: khi công việc trả lời một vấn đề (issue), phiếu hoặc yêu cầu được lưu bên ngoài Miko Crew, một tác vụ riêng sẽ trả lời mục đó và đóng nó lại khi công việc đã được phát hành.
   Mỗi lần trả lời hoặc đóng đều chờ bạn nhấn, trừ khi bạn đã cho phép.
   Nó cũng quy định những gì một thủy thủ đang đọc một vấn đề có thể đề xuất và các lựa chọn mà thẻ của nó đưa ra cho bạn, chẳng hạn **Hoan nghênh pull request** cho một ý tưởng: không có gì được đưa vào kho chờ, và thủy thủ xin phép trả lời rằng một pull request sẽ được hoan nghênh, theo cách riêng của dự án.
   Xem [Một bước chờ công việc](/vi/tasks-and-crewmates/#a-step-that-waits-on-work).
@@ -86,14 +86,14 @@ Sáu quy trình bắt đầu ở trạng thái tắt cho đến khi bạn bật 
   Nó mang theo một tự động hóa mà bạn có thể tạm dừng trong Cài đặt → **Tự động hóa**, và tắt quy trình này sẽ gỡ bỏ tự động hóa đó.
 - **Dọn dẹp máy tính**: một lần xem xét chỉ đọc, sau khi bạn đồng ý, và một thẻ để chọn những phần còn sót lại cần dừng.
   Xem [Những gì bạn có thể yêu cầu](/vi/what-you-can-ask-for/#a-look-at-a-computer-under-strain).
-  Khi quy trình này bật, Infinitary cũng theo dõi dịch vụ theo dõi thay đổi tệp của macOS trên mỗi máy Mac và hiện một thẻ khi dịch vụ đó dùng quá nhiều bộ nhớ, kèm lựa chọn **Khởi động lại và tự kiểm soát**; khi quy trình này tắt, Infinitary hoàn toàn không kiểm tra dịch vụ đó.
+  Khi quy trình này bật, Miko Crew cũng theo dõi dịch vụ theo dõi thay đổi tệp của macOS trên mỗi máy Mac và hiện một thẻ khi dịch vụ đó dùng quá nhiều bộ nhớ, kèm lựa chọn **Khởi động lại và tự kiểm soát**; khi quy trình này tắt, Miko Crew hoàn toàn không kiểm tra dịch vụ đó.
   Tắt quy trình này sẽ hiện một thẻ đề nghị gỡ bỏ việc tự khởi động lại trên mỗi máy Mac đang bật nó.
 - **Chuyển bí mật vào**: cách một thủy thủ chuyển bí mật từ một công cụ khác vào **Bí mật** mà không tác nhân nào nhìn thấy giá trị.
   Thủy thủ chỉ đọc quy trình này trong lúc chuyển như vậy.
   Xem [Bí mật](/vi/secrets/).
-- **Chuyển từ kunchenguid/firstmate**: cách thuyền phó và một thủy thủ chuyển dự án, công việc đang xếp hàng, sở thích lâu dài và các tệp bí mật từ một thư mục `kunchenguid/firstmate` vào Infinitary mà không thay đổi thư mục đó.
+- **Chuyển từ kunchenguid/firstmate**: cách thuyền phó và một thủy thủ chuyển dự án, công việc đang xếp hàng, sở thích lâu dài và các tệp bí mật từ một thư mục `kunchenguid/firstmate` vào Miko Crew mà không thay đổi thư mục đó.
   Xem [Chuyển từ kunchenguid/firstmate](/vi/from-firstmate/).
-- **Phản hồi**: gõ `/feedback` và vài từ vào bất kỳ ô tin nhắn nào, và một thủy thủ sẽ soạn một vấn đề (issue) gửi người làm ra Infinitary để bạn đọc và tự đăng.
+- **Phản hồi**: gõ `/feedback` và vài từ vào bất kỳ ô tin nhắn nào, và một thủy thủ sẽ soạn một vấn đề (issue) gửi người làm ra Miko Crew để bạn đọc và tự đăng.
   Nó mang thông tin về ứng dụng và hệ thống của bạn, không bao giờ có tên, đường dẫn hay dự án của bạn.
 - **Kiến trúc nâng cao**: vẽ sơ đồ các phần của một dự án và cách chúng kết nối, và cho thấy một thay đổi dịch chuyển những gì trên sơ đồ đó.
   Đây là một tính năng thử nghiệm.
@@ -102,7 +102,7 @@ Sáu quy trình bắt đầu ở trạng thái tắt cho đến khi bạn bật 
   Một thay đổi không có quy tắc như vậy chỉ tốn một dòng trong báo cáo của nó.
   Đây là một tính năng thử nghiệm.
 
-Infinitary không cho bạn tắt **Pull request theo lô** khi một dự án đang dùng pull request theo lô, và nêu tên dự án đó.
+Miko Crew không cho bạn tắt **Pull request theo lô** khi một dự án đang dùng pull request theo lô, và nêu tên dự án đó.
 
 ## Đọc một quy trình {#read-a-runbook}
 
@@ -127,11 +127,11 @@ Một thay đổi đối với một quy trình ở đó đến với thuyền p
 Một quy trình cũng có thể thêm mục riêng của nó vào thẻ gộp.
 Nó giữ một lược đồ cho những gì thủy thủ cung cấp, và mỗi thứ một mẫu cho thẻ và cho pull request, trong thư mục riêng của nó.
 Hãy nhờ thuyền phó tạo một quy trình như vậy, chẳng hạn “Tạo một quy trình thêm mục Trình đọc màn hình vào thẻ gộp, liệt kê từng trang được đọc thành tiếng.”
-Thẻ gộp tiếp theo sẽ hiện mục đó, không cần cập nhật Infinitary.
+Thẻ gộp tiếp theo sẽ hiện mục đó, không cần cập nhật Miko Crew.
 Một quy trình có thể vẽ lại bảng Kiểm chứng trực tiếp của thẻ gộp theo cùng cách, chẳng hạn “Tạo một quy trình hiện Kiểm chứng trực tiếp thành một dòng cho mỗi kịch bản.”
-Infinitary điền bảng đó từ hồ sơ riêng của nó về những gì đã được kiểm chứng trực tiếp, nên thủy thủ không bao giờ tự viết nó.
+Miko Crew điền bảng đó từ hồ sơ riêng của nó về những gì đã được kiểm chứng trực tiếp, nên thủy thủ không bao giờ tự viết nó.
 Quy trình cũng có thể vẽ lại danh sách các kiểm tra dưới Đã kiểm tra và phần thu gọn Cách đã kiểm tra, chẳng hạn “Tạo một quy trình hiện các kiểm tra thành một bảng.”
-Thủy thủ vẫn viết các kiểm tra nó đã chạy, và Infinitary vẽ chúng qua các mẫu của quy trình.
+Thủy thủ vẫn viết các kiểm tra nó đã chạy, và Miko Crew vẽ chúng qua các mẫu của quy trình.
 
 ## Biến một quy trình tích hợp sẵn thành của bạn {#make-a-built-in-runbook-yours}
 
@@ -162,7 +162,7 @@ Một bản cập nhật cho quy trình đã thêm sẽ hỏi lại bạn trên 
 Để gỡ bỏ một quy trình đã thêm, hãy nhờ thuyền phó gỡ nó theo tên.
 Một quy trình tích hợp sẵn mà nó đã tắt vẫn tắt cho đến khi bạn bật lại.
 
-Một quy trình trong **Của bạn** mà Infinitary không đọc được sẽ hiện lý do, không có công tắc, và không hướng dẫn ai cho đến khi được sửa.
+Một quy trình trong **Của bạn** mà Miko Crew không đọc được sẽ hiện lý do, không có công tắc, và không hướng dẫn ai cho đến khi được sửa.
 
 ## Từ một máy tính khác {#from-another-computer}
 

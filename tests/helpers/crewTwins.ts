@@ -141,7 +141,7 @@ export function claudeCrewTwin(dir: string): string {
             {
               type: "tool_use",
               id: `call-${n}`,
-              name: `mcp__infinitary__${turn.tool.name}`,
+              name: `mcp__mikocrew__${turn.tool.name}`,
               input: turn.tool.args,
             },
           ],

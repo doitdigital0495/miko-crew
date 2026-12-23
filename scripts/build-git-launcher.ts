@@ -8,7 +8,7 @@
 // A file that already holds both chips is one @electron/universal takes as
 // it is, so it needs no line in mac.x64ArchFiles.
 //
-// Only a Mac that builds Infinitary compiles it, with Apple's developer
+// Only a Mac that builds Miko Crew compiles it, with Apple's developer
 // tools; a person who installs the app gets it built. A Mac with no
 // developer tools skips it with a note, and that checkout then runs the
 // system git (resolveBundledGit finds no launcher).

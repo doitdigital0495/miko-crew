@@ -1,4 +1,4 @@
-import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
+import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@mikocrew/contracts";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";

@@ -15,7 +15,7 @@ describe("afterMergeStrip", () => {
         { title: "Remove the old batch branches" },
       ],
     );
-    const lines = [...html.matchAll(/<p data-inf-after-merge-uses="">(.*?)<\/p>/g)].map(
+    const lines = [...html.matchAll(/<p data-miko-after-merge-uses="">(.*?)<\/p>/g)].map(
       (line) => line[1],
     );
     expect(lines).toEqual([m.cardAfterMergeUses({ uses })]);
@@ -36,7 +36,7 @@ describe("afterMergeStrip", () => {
       completion: { kind: "manual" as const, label: "I submitted it" },
     };
     const lead = (html: string) =>
-      html.match(/<p data-inf-after-merge-lead="captain">(.*?)<\/p>/)?.[1];
+      html.match(/<p data-miko-after-merge-lead="captain">(.*?)<\/p>/)?.[1];
     expect(lead(afterMergeStrip([step], [], false))).toBe("Steps only you can do");
     expect(lead(afterMergeStrip([step]))).toBe(m.cardRequiredActionsLead());
   });
@@ -58,9 +58,9 @@ describe("afterMergeStrip", () => {
       completion: { kind: "manual" as const, label: "I submitted it" },
     };
     const moved =
-      '<p>Three parts.</p><section class="inf-plan-steps" data-inf-plan-steps><p>Steps only you can do</p></section><details><summary>Spec</summary></details>';
+      '<p>Three parts.</p><section class="miko-plan-steps" data-miko-plan-steps><p>Steps only you can do</p></section><details><summary>Spec</summary></details>';
     const earlier =
-      '<section class="inf-plan-parts" data-inf-plan-parts></section><p>Three parts.</p>';
+      '<section class="miko-plan-parts" data-miko-plan-parts></section><p>Three parts.</p>';
     expect(afterMergeStrip([step], [], false, moved)).toBe("");
     expect(afterMergeStrip([step], [], true, moved)).toContain(step.consequence);
     expect(afterMergeStrip([step], [], false, earlier)).toContain(step.consequence);

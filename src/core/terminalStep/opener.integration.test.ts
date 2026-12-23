@@ -12,7 +12,7 @@ import { runInTerminal } from "./opener";
 // runs the wrapper under /bin/sh with what the person typed.
 
 function opener(answer: string | undefined): { program: string; record: string } {
-  const root = scratchDir("infinitary-terminal-opener-");
+  const root = scratchDir("miko-crew-terminal-opener-");
   const record = join(root, "opened");
   const program = join(root, "open");
   const typed = answer === undefined ? "/dev/null" : join(root, "typed");
@@ -30,7 +30,7 @@ function opener(answer: string | undefined): { program: string; record: string }
  * waits as it would in a window, until the test ends its process.
  */
 function heldOpener(typed: string): { program: string; record: string } {
-  const root = scratchDir("infinitary-terminal-opener-");
+  const root = scratchDir("miko-crew-terminal-opener-");
   const record = join(root, "opened");
   const program = join(root, "open");
   writeFileSync(

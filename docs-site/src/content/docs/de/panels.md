@@ -22,7 +22,7 @@ title: Panels
 description: Panels sitzen links und rechts im Fenster und zeigen deine Aufgaben, die Aktivität deiner Crew und alles, was du deinen ersten Offizier bauen lässt.
 ---
 
-Ein Panel ist ein Kasten am Rand des Infinitary-Fensters.
+Ein Panel ist ein Kasten am Rand des Miko-Crew-Fensters.
 Panels sitzen auf zwei Leisten, einer links und einer rechts, rund um deine Unterhaltung mit deinem ersten Offizier.
 Eine Leiste, die nichts zu zeigen hat, nimmt keinen Platz ein.
 
@@ -32,7 +32,7 @@ Ein eingeklapptes Panel kann in wenigen Worten sagen, was es enthält, zum Beisp
 
 ## Die eigenen Panels der App {#the-apps-own-panels}
 
-Infinitary bringt diese Panels mit.
+Miko Crew bringt diese Panels mit.
 
 - **Aktivität**, unten auf der linken Leiste.
   Es zeigt, woran dein erster Offizier und deine Crew gerade arbeiten, Zeile für Zeile.
@@ -98,7 +98,7 @@ Du kannst ein Panel entfernen, um das du gebeten hast, oder eines, das du hinzug
 - **Mit der Tastatur.**
   Drück ⌫ auf dem Pfeil in der Kopfzeile des Panels oder auf seiner Zeile unter **Einstellungen**, **Panels**.
 
-Infinitary fragt zuerst: **Entfernen** nimmt das Panel mit seinen gespeicherten Daten weg, und **Abbrechen** behält es.
+Miko Crew fragt zuerst: **Entfernen** nimmt das Panel mit seinen gespeicherten Daten weg, und **Abbrechen** behält es.
 Solange ein Crewmitglied das Panel baut, bleibt es; entferne es, sobald die Runde dieser Aufgabe endet.
 Die eigenen Panels der App lassen sich nicht entfernen, nur ausblenden, und ein Panel, das mit einem Leitfaden kam, geht, wenn du den Leitfaden ausschaltest.
 
@@ -116,7 +116,7 @@ Siehe [Tastatur](/de/keyboard/).
 
 Du kannst ein eigenes Panel bestellen.
 Sag deinem ersten Offizier, was es zeigen soll, zum Beispiel „Bau mir ein Panel, das das Wetter in Tokio zeigt“.
-Ein Crewmitglied baut es aus den eigenen Bausteinen der App, sodass es aussieht wie der Rest von Infinitary.
+Ein Crewmitglied baut es aus den eigenen Bausteinen der App, sodass es aussieht wie der Rest von Miko Crew.
 
 Nachdem deine Crew drei Aufgaben abgeschlossen hat, erscheint oben auf der linken Leiste ein leerer Kasten **Eigenes Panel erstellen**.
 Klick darauf, um die Bitte im Nachrichtenfeld zu beginnen.
@@ -135,7 +135,7 @@ Wenn ein früher gebautes Panel noch nicht so sendet, bitte deinen ersten Offizi
 ## Dateien, die ein Panel zeigt {#files-a-panel-shows}
 
 Ein Panel, um das du gebeten hast, kann dir ein PDF, ein Video, ein Bild oder einen Ton zeigen, zum Beispiel einen Bericht, den es für dich geholt hat.
-Drück den Knopf des Panels dafür, etwa **Zeigen**, und die Datei öffnet sich im eigenen Betrachter von Infinitary über dem Fenster.
+Drück den Knopf des Panels dafür, etwa **Zeigen**, und die Datei öffnet sich im eigenen Betrachter von Miko Crew über dem Fenster.
 Blättere und zoome in einem PDF mit den Pfeiltasten und + oder -, spiel ein Video mit der Leertaste ab und drück Esc, um zum Panel zurückzukehren.
 **Sichern** kopiert die Datei in deinen Ordner Downloads.
 Das Panel behält von jeder Datei eine eigene Kopie, bis zu 2 GB, und gibt die ältesten zuerst ab.
@@ -148,7 +148,7 @@ Mit **Einstellungen**, **Allgemein**, **Deine Panels** schaltest du alle Panels 
 Die eigenen Panels der App bleiben.
 Schalt den Schalter wieder ein, um deine Panels zurückzuholen.
 
-Wenn Infinitary kurz nach dem Start zweimal schließt, schaltet es deine Panels von selbst aus, falls eines davon die Ursache war.
+Wenn Miko Crew kurz nach dem Start zweimal schließt, schaltet es deine Panels von selbst aus, falls eines davon die Ursache war.
 Der Schalter sagt es dann.
 Schalt sie wieder ein, wenn du so weit bist.
 
@@ -159,7 +159,7 @@ Der Punkt erscheint, wenn die Hintergrundarbeit des Panels gestoppt oder pausier
 Bleib mit dem Zeiger auf dem Punkt, oder erreiche ihn mit Tab, um eine Zeile dazu zu sehen.
 Drück den Punkt, oder drück Enter, um seine Details zu öffnen, und nutze dann die Schaltfläche dort: **Erneut versuchen**, **Panel aktualisieren**, **Erneut fragen** oder **Ersten Offizier fragen**.
 Drück Esc, um die Details zu schließen.
-Die Infinitary-App auf deinem iPhone oder iPad zeigt denselben Punkt; tipp darauf, um die Details zu lesen.
+Die Miko-Crew-App auf deinem iPhone oder iPad zeigt denselben Punkt; tipp darauf, um die Details zu lesen.
 
 Du kannst ein eigenes oder hinzugefügtes Panel direkt aus der Liste entfernen, ohne die Panels wieder einzuschalten, auch im abgesicherten Modus.
 Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in **Einstellungen → Allgemein**. Wähle neben dem Panel **Entfernen** und bestätige das Entfernen.

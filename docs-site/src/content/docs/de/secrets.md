@@ -83,15 +83,15 @@ Vergessen entfernt es von dem Computer, auf dem dein erster Offizier lebt, schal
 ### Wenn ein Crewmitglied eines braucht, das du nicht aufbewahrt hast {#when-a-crewmate-needs-one-you-have-not-kept}
 
 Ein Crewmitglied, das ein Geheimnis braucht, das du nicht aufbewahrt hast, fragt danach mit dem Namen, nie mit dem Wert.
-Infinitary zeigt dann eine eigene Karte, zum Beispiel „Website-Veröffentlichung zu Geheimnisse hinzufügen?“, mit der Begründung des Crewmitglieds in seinen eigenen Worten.
+Miko Crew zeigt dann eine eigene Karte, zum Beispiel „Website-Veröffentlichung zu Geheimnisse hinzufügen?“, mit der Begründung des Crewmitglieds in seinen eigenen Worten.
 Wenn du das Geheimnis selbst erstellen oder finden musst, zeigt die Karte auch **So bekommst du es**: die Schritte, Namen oder Orte, die das Crewmitglied für diesen Fall aufgeschrieben hat, und eine Zeile, die sagt, wer sie geschrieben hat.
 Prüf jede Adresse, die sie zeigt, bevor du dich dort anmeldest.
 
-Tipp oder füg jeden Wert in das verborgene Feld ein, das Infinitary auf der Karte zeichnet, und wähl dann **Geheimnis speichern**.
+Tipp oder füg jeden Wert in das verborgene Feld ein, das Miko Crew auf der Karte zeichnet, und wähl dann **Geheimnis speichern**.
 **Nicht speichern** speichert nichts.
 Das Crewmitglied bekommt den Namen des Geheimnisses, nie seinen Wert, und jede Nutzung fragt trotzdem bei dir nach.
 
-Gib ein Geheimnis nur in ein Feld ein, das Infinitary zeichnet, nie in das Antwortfeld einer Karte oder in dein Nachrichtenfeld.
+Gib ein Geheimnis nur in ein Feld ein, das Miko Crew zeichnet, nie in das Antwortfeld einer Karte oder in dein Nachrichtenfeld.
 
 ## Einen Wert kopieren {#copy-a-value}
 
@@ -104,7 +104,7 @@ Auf einem Mac und unter Windows wandert er nicht auf deine anderen Geräte.
 Unter Linux kann ein Verlaufswerkzeug der Zwischenablage ihn trotzdem behalten, und die Zeile sagt das.
 
 Die Zeile sagt dann „Kopiert. Um … wird er aus der Zwischenablage entfernt.“ und nennt dabei die Uhrzeit, 90 Sekunden nach dem Kopieren.
-Infinitary entfernt ihn dann, oder wenn du **Jetzt entfernen** wählst, oder wenn du Infinitary beendest.
+Miko Crew entfernt ihn dann, oder wenn du **Jetzt entfernen** wählst, oder wenn du Miko Crew beendest.
 Hast du inzwischen etwas anderes kopiert, lässt es deine Zwischenablage unberührt.
 
 Auf dem Computer des Ersten Offiziers steht in der Zeile und im [Nutzungsverlauf](#use-history-and-backups) **Von dir kopiert**. Bei einem verknüpften Mac zeigt die Zeile den Zeitpunkt der Autorisierung. Der Verlauf nennt den Mac, der die Kopie autorisiert hat, ohne zu bestätigen, dass der Wert in seiner Zwischenablage angekommen ist.
@@ -115,19 +115,19 @@ Bitte ihn um einen, und er bringt dir eine Karte, zum Beispiel „Website-Veröf
 
 ## Eine Nutzung erlauben {#allow-a-use}
 
-Wenn ein Crewmitglied ein Geheimnis nutzen möchte, zeigt Infinitary eine Karte, zum Beispiel „App-Store-Connect-Schlüssel an python3 geben?“, mit der Aufgabe, die gefragt hat, über dem Titel.
+Wenn ein Crewmitglied ein Geheimnis nutzen möchte, zeigt Miko Crew eine Karte, zum Beispiel „App-Store-Connect-Schlüssel an python3 geben?“, mit der Aufgabe, die gefragt hat, über dem Titel.
 Die Karte sagt genau, was es erhalten würde:
 
 - **Geheimnis**: jedes Geheimnis und der Name, unter dem das Programm es bekommt.
 - **Führt aus**: der genaue Befehl.
 - **Grund des Crewmitglieds**: der Grund des Crewmitglieds, in seinen eigenen Worten.
 
-**Alles, was überprüft wurde** listet auf, was Infinitary am Programm überprüft hat und was es nicht überprüfen konnte.
+**Alles, was überprüft wurde** listet auf, was Miko Crew am Programm überprüft hat und was es nicht überprüfen konnte.
 Wähl dann:
 
 - **Nur dieses Mal** gibt das Geheimnis nur diesem Lauf.
 - **Für diese Aufgabe erlauben** gibt es diesem Lauf und lässt dasselbe Programm, etwa python3, dasselbe Geheimnis für diese Aufgabe erneut nutzen, mit beliebigen Argumenten oder Skripten.
-  Das gilt, bis die Aufgabe geschlossen wird, Infinitary neu startet, du das Geheimnis ersetzt oder in Einstellungen → Geheimnisse in der Zeile des Geheimnisses auf **Zugriff beenden** drückst.
+  Das gilt, bis die Aufgabe geschlossen wird, Miko Crew neu startet, du das Geheimnis ersetzt oder in Einstellungen → Geheimnisse in der Zeile des Geheimnisses auf **Zugriff beenden** drückst.
   Es wird nur für die Aufgabe eines Crewmitglieds angeboten und nie für ein Geheimnis, das jedes Mal fragen soll.
   Du kannst es auch auf einem Telefon, Mac oder Windows-PC wählen, der Geheimnisse freigibt, sodass eine Reihe von Läufen eines Skripts in einer Aufgabe dich nur einmal fragt.
   Läuft das Programm auf einem anderen Computer, der Arbeit ausführt, gilt es nur für die Läufe dieses Programms aus dieser Aufgabe auf diesem Computer, und die Zeile neben der Schaltfläche nennt den Computer.
@@ -147,9 +147,9 @@ Was ein Geheimnis erhält, kann es behalten.
 Erlauben bestätigt nie eine eigene Handlung, etwa ein Deployment oder das Senden von etwas.
 Das Crewmitglied erfährt, wann sein Programm startet, damit es weiterarbeitet, und ob der Lauf zu Ende gegangen ist, nie, was er ausgegeben hat.
 Eine Anfrage wartet auf dich, solange ihre Aufgabe offen ist, du kannst sie also auch Stunden später beantworten.
-Hat sich inzwischen etwas geändert, das sie nutzen würde, etwa das Programm oder das Geheimnis, führt Infinitary nichts aus, und das Crewmitglied fragt erneut.
+Hat sich inzwischen etwas geändert, das sie nutzen würde, etwa das Programm oder das Geheimnis, führt Miko Crew nichts aus, und das Crewmitglied fragt erneut.
 Fragt ein Crewmitglied erneut nach demselben Programm mit denselben Geheimnissen, aktualisiert es seinen wartenden Lauf, statt einen neuen hinzuzufügen.
-Schließt sich Infinitary, während eine Anfrage wartet oder ihr Programm läuft, erfährt das Crewmitglied beim nächsten Öffnen von Infinitary, wie es ausgegangen ist.
+Schließt sich Miko Crew, während eine Anfrage wartet oder ihr Programm läuft, erfährt das Crewmitglied beim nächsten Öffnen von Miko Crew, wie es ausgegangen ist.
 
 Solange eine Anfrage wartet, zeigt Einstellungen → Geheimnisse sie ganz oben, mit **Anfrage prüfen**, um ihre Karte zu öffnen.
 
@@ -160,9 +160,9 @@ Jede Zeile ist schon angehakt, und die Zahl über den Schaltflächen sagt, wie v
 Eine Bestätigung erlaubt jeden angehakten Lauf, jeden genau so, wie seine Zeile ihn zeigt, und ein Lauf ohne Haken wird abgelehnt, was sein Crewmitglied erfährt.
 **Für jede Aufgabe erlauben** und **Immer erlauben** erscheinen nur, wenn jeder Lauf auf der Karte sie bekommen könnte, und jeder Lauf behält seine eigene Erlaubnis.
 Ein Lauf, der fragt, während die Karte offen ist, kommt dazu, und ein Klick auf die Karte, wie sie vorher war, bewirkt nichts; lies sie also noch einmal und wähle.
-Eine Anfrage, die Infinitary für sich selbst stellt und nicht für ein Crewmitglied, behält eine eigene Karte.
+Eine Anfrage, die Miko Crew für sich selbst stellt und nicht für ein Crewmitglied, behält eine eigene Karte.
 Ein Telefon, ein Mac oder ein Windows-PC, der für diesen Computer bestätigt, erlaubt alle angehakten Läufe mit einem Klick und einer Bestätigung dort, etwa Face ID, Touch ID oder Windows Hello, für dieses Mal oder für jede Aufgabe.
-Ein Gerät mit einer älteren Version von Infinitary erlaubt pro Klick einen angehakten Lauf.
+Ein Gerät mit einer älteren Version von Miko Crew erlaubt pro Klick einen angehakten Lauf.
 
 ## Gespeicherte Entscheidungen {#saved-decisions}
 
@@ -193,7 +193,7 @@ Der **Nutzungsverlauf** kennzeichnet einen solchen Lauf als immer erlaubt in die
 Du kannst eine Nutzung von deinem iPhone oder iPad aus erlauben, während du nicht an deinem Computer bist.
 
 1. Schalte in Einstellungen → **Geräte** in der Zeile deines Telefons **Gibt Geheimnisse frei** ein.
-2. Öffne Infinitary auf dem Telefon, das dann seinen Code zeigt.
+2. Öffne Miko Crew auf dem Telefon, das dann seinen Code zeigt.
 3. Wähl **Codes vergleichen** und prüf, ob der Code auf der Karte deines Computers mit dem in den Einstellungen des Telefons übereinstimmt.
 4. Wähl auf deinem Computer **Bestätigen und erlauben**, der dich um eine Bestätigung bittet.
 
@@ -215,25 +215,25 @@ Wenn du Geheimnisse in einem anderen Werkzeug aufbewahrst, etwa in Automic Vault
 3. Das Crewmitglied zeigt eine Karte, zum Beispiel „3 Geheimnisse aus Automic Vault übernehmen?“, die den Befehl nennt, den es ausführt, oder die Datei, die es liest, und den Grund.
 4. Hak jedes Geheimnis an, das du behalten willst, und wähl dann **In Geheimnisse übernehmen** oder **Nicht übernehmen**.
 
-Infinitary führt den Befehl selbst aus oder liest die Datei selbst und behält nur, was du anhakst.
+Miko Crew führt den Befehl selbst aus oder liest die Datei selbst und behält nur, was du anhakst.
 Bei einer Datei wie einer .env-Datei listet **Datei lesen** zuerst die Namen auf, die sie enthält.
 Das Crewmitglied bekommt Namen, nie einen Wert, und die Kopie im anderen Werkzeug bleibt, wie sie ist.
-Du kannst sie im Fenster von Infinitary auf dem Computer wählen, auf dem dein erster Offizier lebt, oder auf der Karte auf deinem iPhone oder iPad.
+Du kannst sie im Fenster von Miko Crew auf dem Computer wählen, auf dem dein erster Offizier lebt, oder auf der Karte auf deinem iPhone oder iPad.
 Wenn der Befehl einen Schlüssel braucht, den Geheimnisse aufbewahrt, etwa den Entsperrschlüssel deines Tresors, bittet dich **In Geheimnisse übernehmen** dort um Bestätigung, wo du es wählst, wie eine Erlaubnis: Auf einem Telefon, Mac oder Windows-PC muss dafür zuerst **Gibt Geheimnisse frei** eingeschaltet sein.
 
 Wenn das Werkzeug auf einem anderen deiner Computer liegt, der Arbeit ausführt, nenn diesen Computer in deiner Anfrage, und ein Crewmitglied dort übernimmt die Geheimnisse von ihm.
 Die Karte erscheint trotzdem auf dem Computer, auf dem dein erster Offizier lebt, mit einer Zeile **Auf Computer**, die den Computer nennt, auf dem der Befehl läuft.
 Wenn du **In Geheimnisse übernehmen** wählst, führt dieser Computer den Befehl aus und schickt nur die angehakten Geheimnisse einmal über die Verbindung zwischen deinen Computern.
 **Datei lesen** schickt jeden Wert der Datei einmal, damit die Karte ihre Namen auflisten kann, und Geheimnisse behält trotzdem nur, was du anhakst.
-Wenn dieser Befehl einen Schlüssel braucht, den Geheimnisse aufbewahrt, bestätigst du das genauso, und Infinitary schickt den Schlüssel nur für diesen einen Lauf an diesen Computer.
+Wenn dieser Befehl einen Schlüssel braucht, den Geheimnisse aufbewahrt, bestätigst du das genauso, und Miko Crew schickt den Schlüssel nur für diesen einen Lauf an diesen Computer.
 
 ## Schlüssel für deine Integrationen {#keys-for-your-integrations}
 
-Wenn du dich in Einstellungen → **Integrationen** bei Google oder bei einem MCP-Server anmeldest oder einen MCP-Server mit Schlüsseln hinzufügst, bewahrt Infinitary diese Schlüssel in Geheimnisse auf.
+Wenn du dich in Einstellungen → **Integrationen** bei Google oder bei einem MCP-Server anmeldest oder einen MCP-Server mit Schlüsseln hinzufügst, bewahrt Miko Crew diese Schlüssel in Geheimnisse auf.
 Auch das Geheimnis des Google-Clients, den du dort einrichtest, bewahrt es auf.
 Geheimnisse listet sie mit **In Integrationen verwalten** statt Ersetzen und Vergessen auf.
 Der Schlüssel eines Servers bietet auch **Wert kopieren** an; der Eintrag einer Anmeldung nicht.
-Infinitary nutzt sie ohne Rückfrage, denn das Anmelden oder das Hinzufügen des Servers mit seinen Schlüsseln war deine Zustimmung.
+Miko Crew nutzt sie ohne Rückfrage, denn das Anmelden oder das Hinzufügen des Servers mit seinen Schlüsseln war deine Zustimmung.
 Deine Crew kann sie weder sehen noch ihre Nutzung anfragen.
 Melde dich in Integrationen ab oder entferne den Server, um sie zu vergessen.
 Siehe [Integrationen](/de/integrations/).
@@ -282,7 +282,7 @@ Ist dieser Speicher GNOME Keyring, öffne **Einstellungen**, dann **Geheimnisse*
 Das Passwort geht einmal an den Computer ohne Bildschirm und wird nirgends aufbewahrt.
 Bei einem anderen Geheimnisspeicher sagt Geheimnisse, dass ihn nur der eigene Bildschirm dieses Computers öffnet.
 
-Wenn Infinitary nicht mehr lesen kann, was es aufbewahrt hat, zeigt Geheimnisse **Wiederherstellung nötig** und erlaubt keine Nutzung.
+Wenn Miko Crew nicht mehr lesen kann, was es aufbewahrt hat, zeigt Geheimnisse **Wiederherstellung nötig** und erlaubt keine Nutzung.
 **Wiederherstellungsoptionen** öffnet **Sichern und Wiederherstellen**, um aus einer Sicherung wiederherzustellen.
 **Neu beginnen** löscht deine gespeicherten Geheimnisse, gespeicherte Entscheidungen, Freigaben per Telefon und befristeten Zugriff und lässt sich nicht rückgängig machen.
 Auf einem Computer, der nicht bestätigen kann, dass du es bist, sind **Aus Sicherung wiederherstellen** und **Neu beginnen** aus, und der Hinweis sagt, was du ändern musst, damit dieser Computer dich bestätigen kann.
@@ -314,14 +314,14 @@ Siehe auch [Deine anderen Computer](/de/your-other-computers/#move-your-first-ma
 
 ## Aus 1Password verknüpfen {#link-from-1password}
 
-Sobald du 1Password unter **Einstellungen**, dann **Integrationen**, mit einem Service-Konto verbunden hast, kannst du Einträge direkt aus 1Password verknüpfen, ohne ihre Werte in Infinitary zu kopieren.
+Sobald du 1Password unter **Einstellungen**, dann **Integrationen**, mit einem Service-Konto verbunden hast, kannst du Einträge direkt aus 1Password verknüpfen, ohne ihre Werte in Miko Crew zu kopieren.
 
 1. Wähle **Aus 1Password verknüpfen** unter **Einstellungen** → **Secrets** oder **Aus 1Password wählen** auf der Anfragekarte eines Crewmitglieds.
 2. Wähle Tresor, Eintrag und Feld nach Namen aus oder füge eine 1Password-Secret-Referenz (`op://Vault/Item/field`) ein.
 3. Gib einen **Namen** und optional einen **Ort** an und wähle **Zugangsdaten verknüpfen**.
 
 Neue Verknüpfungen starten mit **Fragt dich**.
-Bei jeder erlaubten Ausführung liest Infinitary den aktuellen Wert live aus 1Password, übergibt ihn nur dem genehmigten Programm und löscht ihn ohne Zwischenspeicherung wieder aus dem Speicher.
+Bei jeder erlaubten Ausführung liest Miko Crew den aktuellen Wert live aus 1Password, übergibt ihn nur dem genehmigten Programm und löscht ihn ohne Zwischenspeicherung wieder aus dem Speicher.
 Der **Nutzungsverlauf** protokolliert Tresor- und Eintragsnamen, deren IDs sowie den letzten Änderungszeitpunkt des Eintrags.
 Öffne eine verknüpfte Zeile und wähle **Freigabe beenden**, um die Verknüpfung zu entfernen; der Eintrag bleibt in 1Password.
 Deine Verknüpfungen gehören zur verschlüsselten Sicherung und kommen mit, wenn dein erster Offizier umzieht oder von einer Kopie startet, die deine Geheimnisse aufbewahrt; die verknüpften Werte bleiben in 1Password.

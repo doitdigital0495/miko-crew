@@ -591,7 +591,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   // A home built before plan-parts-uncapped reads at most 12 parts; this build declares no count of its own.
   "src/core/helper/toolCallbacks.ts": {
     OLDER_HOME_PLAN_PARTS_MAX: outside(
-      "refused in words naming 12 and the older home: declare the rest on a later plan card, or update Infinitary on the home",
+      "refused in words naming 12 and the older home: declare the rest on a later plan card, or update Miko Crew on the home",
     ),
   },
   "src/core/hostEnv.ts": {
@@ -758,7 +758,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/core/phonePush.ts": {
     APPLE_PAYLOAD_LIMIT: outside(
-      "a withdrawal names the pushes that fit, still-to-go ones first and the rest in the next; when Infinitary opens, the phone removes notifications for cards no longer on the stage or already seen; the widget's facts keep their counts and name the rows that fit, and the app's own record names the rest once it opens",
+      "a withdrawal names the pushes that fit, still-to-go ones first and the rest in the next; when Miko Crew opens, the phone removes notifications for cards no longer on the stage or already seen; the widget's facts keep their counts and name the rows that fit, and the app's own record names the rest once it opens",
     ),
   },
   "src/core/observe/liveBuffer.ts": {
@@ -1300,7 +1300,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     HOME_MOVE_TEXT_MAX: record(
       "the home cuts a longer line to it with an ellipsis (`homeMoveText`), the firewall's command before the addresses so a cut loses addresses",
     ),
-    // An older or newer destination checks `inf:home:programs` against this schema (`home-move-programs`).
+    // An older or newer destination checks `miko:home:programs` against this schema (`home-move-programs`).
     HOME_PROGRAMS_MAX: record(
       "the Ready list asks about the first local servers only and names no missing program for the rest; each still shows in Settings, Integrations",
     ),
@@ -1378,7 +1378,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FRAME_FIND_TEXT_MAX: physical("none yet: a page's words past the bound are not read, so a match there is not found"),
     FRAME_PICTURE_ALT_MAX: physical("none yet: the image message is dropped; the picture does not open"),
     FRAME_PICTURE_WHERE_MAX: physical("clipped by the bridge to fit the viewer's header; the card body keeps the whole header"),
-    FRAME_EXPAND_STATE_MAX: physical("inf.expand returns false and posts nothing; the part opens its still picture"),
+    FRAME_EXPAND_STATE_MAX: physical("miko.expand returns false and posts nothing; the part opens its still picture"),
     FRAME_DEMO_SRC_MAX: record("none needed: every name the host serves fits; others are dropped"),
     FRAME_DEMO_CAPTION_MAX: physical("clipped for the player; the card body keeps the whole caption"),
     FRAME_LOG_SRC_MAX: record("none needed: every log name the host serves fits; others are dropped"),

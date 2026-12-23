@@ -489,7 +489,7 @@ describe("Move now and the stop wait for an address that answered with that comp
 
   // Five times its fastest measured run (4.5 s), rounded up (docs/test-cohorts.md).
   it(`holds for each of the ${cases.length} cases`, { timeout: 25_000 }, async () => {
-    const userData = scratchDir("infinitary-home-move-reach-cases-");
+    const userData = scratchDir("miko-crew-home-move-reach-cases-");
     mkdirSync(join(userData, "devices"), { recursive: true });
     writeFileSync(join(userData, "devices", "devices.json"), "[]\n");
     const old = oldHome();
@@ -514,7 +514,7 @@ describe("Move now and the stop wait for an address that answered with that comp
         providers: () => [],
         stagingDir: join(userData, "home-moving"),
         ask: async (_id, channel) => {
-          if (channel === "inf:home:ready")
+          if (channel === "miko:home:ready")
             return {
               appVersion: VERSION,
               freeBytes: ROOMY,

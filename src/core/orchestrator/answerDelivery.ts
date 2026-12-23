@@ -276,14 +276,14 @@ export function noticeCard(
   const label = saidMark(
     said("cardAskNoticeQuoteLabel", { time: { time: seen.at } }),
     "span",
-    'class="inf-quote-k"',
+    'class="miko-quote-k"',
   );
   return {
     id: noticeCardId(askId),
     title: ANSWER_NOTICE_TITLE,
     meta: FIRSTMATE_CARD_META,
     body: [
-      `<blockquote class="inf-lit">${label}<p>${escapeCardText(excerptOf(text))}</p></blockquote>`,
+      `<blockquote class="miko-lit">${label}<p>${escapeCardText(excerptOf(text))}</p></blockquote>`,
       ...(reason ? [saidMark(reason, "p")] : []),
       saidMark(said("cardAskNoticeClosing"), "p"),
       cardWordsMark([NOTICE_SAID.title, NOTICE_SAID.askAgain, NOTICE_SAID.leaveIt]),

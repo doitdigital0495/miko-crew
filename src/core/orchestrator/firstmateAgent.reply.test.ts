@@ -487,7 +487,7 @@ describe("FirstmateAgent reply line", () => {
     await answerRetry(4);
     expect(deletes).toEqual([
       [
-        "inf:automation:delete",
+        "miko:automation:delete",
         [schedule?.id],
         {
           kind: "firstmate",

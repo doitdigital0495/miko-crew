@@ -70,7 +70,7 @@ async function openIntelligence(page: import("@playwright/test").Page) {
 }
 
 test("a signed-in Claude account on a Mac with no Claude Code is not ready, not signed out", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir);
   const app = await launchApp({
     withMockProvider: true,
@@ -108,7 +108,7 @@ test("a signed-in Claude account on a Mac with no Claude Code is not ready, not 
 });
 
 test("a Claude Code older than the SDK's own is named with both versions", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir);
   const app = await launchApp({
     withMockProvider: true,
@@ -147,7 +147,7 @@ test("a Claude Code older than the SDK's own is named with both versions", async
 });
 
 test("with no Claude Code and no account, the Claude chip is disabled with the install note", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   const app = await launchApp({
     withMockProvider: true,
     userDataDir,
@@ -167,7 +167,7 @@ test("with no Claude Code and no account, the Claude chip is disabled with the i
 
 test("a Firstmate on Claude whose Claude Code is gone pauses with the client's sentence, and asks to move", async () => {
   const mockProvider = await startMockProvider();
-  const homeDir = scratchDir("infinitary-home-");
+  const homeDir = scratchDir("miko-crew-home-");
   let app = await launchClaudeSeat({ mockProvider, homeDir, withCodex: true });
   const { userDataDir } = app;
   await app.close();
@@ -197,7 +197,7 @@ test("a Firstmate on Claude whose Claude Code is gone pauses with the client's s
 });
 
 test("with only Claude and no Claude Code, the stage says why the gate is still up", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir);
   const app = await launchApp({
     withMockProvider: true,

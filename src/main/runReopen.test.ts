@@ -47,7 +47,7 @@ describe("the run opened from the Dock", () => {
   it("starts a development run's app folder in Electron's own bundle", () => {
     const run = runApp();
     const electron =
-      "/src/infinitary/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron";
+      "/src/mikocrew/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron";
     openWindowOnReopen({
       app: run.app,
       execPath: electron,
@@ -57,7 +57,7 @@ describe("the run opened from the Dock", () => {
     run.events.emit("activate");
     expect(run.opened).toEqual([
       {
-        bundle: "/src/infinitary/node_modules/electron/dist/Electron.app",
+        bundle: "/src/mikocrew/node_modules/electron/dist/Electron.app",
         args: ["/src/infinitary"],
       },
     ]);

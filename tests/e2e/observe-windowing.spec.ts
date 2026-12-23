@@ -23,7 +23,7 @@ function transcript(count: number) {
 }
 
 test("Observe reaches every row of a long history and crew, and never lists the retired session, even with its file kept", async () => {
-  const userDataDir = scratchDir("infinitary-observe-scale-");
+  const userDataDir = scratchDir("miko-crew-observe-scale-");
   const file = join(userDataDir, "main.jsonl");
   const retired = join(userDataDir, "supervision.jsonl");
   // Dogfood's history length; its last row is the one the end of the list shows.

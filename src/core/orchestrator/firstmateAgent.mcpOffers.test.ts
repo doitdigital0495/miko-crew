@@ -42,7 +42,7 @@ function world() {
     seedTasks: [{ id: "t1", title: "Find the Acme MCP address", status: "idle" }],
   });
   harness.agent.bindAppDispatch(
-    async (channel) => (channel === "inf:integrations:list" ? VIEW : true) as never,
+    async (channel) => (channel === "miko:integrations:list" ? VIEW : true) as never,
   );
   const add = async (value: typeof EU, askId?: string) =>
     (

@@ -24,10 +24,10 @@ it("records and broadcasts a project's move from automatic placement to this com
     expect(repo.runsOn).toBe(AUTOMATIC_COMPUTER);
     const events: unknown[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event") events.push(payload);
+      if (channel === "miko:event") events.push(payload);
     });
     try {
-      const changed = await core.dispatch("inf:devices:runs-on", [repo.id, null]);
+      const changed = await core.dispatch("miko:devices:runs-on", [repo.id, null]);
       expect(changed.runsOn).toBeNull();
       expect(core.services.repos.get(repo.id)?.runsOn).toBeNull();
       expect(events).toContainEqual(
@@ -40,7 +40,7 @@ it("records and broadcasts a project's move from automatic placement to this com
       );
       // INF-3676: its feed line says this computer and here as places, which a computer that
       // controls the first mate names.
-      const moved = (await core.dispatch("inf:feed:recent", [])).find((line) =>
+      const moved = (await core.dispatch("miko:feed:recent", [])).find((line) =>
         line.text.startsWith(`${repo.name} runs on`),
       );
       expect(moved).toMatchObject({
@@ -59,7 +59,7 @@ it("records and broadcasts a project's move from automatic placement to this com
       );
       // A card written before the move must not apply its stale project settings.
       await expect(
-        core.dispatch("inf:repos:configure", [repo.id, { name: "renamed" }], {
+        core.dispatch("miko:repos:configure", [repo.id, { name: "renamed" }], {
           kind: "captain",
           projectBefore: repo,
         }),
@@ -67,7 +67,7 @@ it("records and broadcasts a project's move from automatic placement to this com
       expect(core.services.repos.get(repo.id)?.name).toBe(repo.name);
       // Only an exact-change card can change where an existing project lives.
       await expect(
-        core.dispatch("inf:repos:configure", [repo.id, { origin }], {
+        core.dispatch("miko:repos:configure", [repo.id, { origin }], {
           kind: "firstmate",
           wake: "captain",
           action: "project-settings",

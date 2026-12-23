@@ -500,7 +500,7 @@ export const workShapeSchema = z.object({
           url: z.string().optional(),
           /** The branch it carries where the project lives. */
           branch: z.string().optional(),
-          /** What the host answered when Infinitary tried to close it, as it said it. */
+          /** What the host answered when Miko Crew tried to close it, as it said it. */
           problem: z.string().optional(),
         }),
         /** The abandoned task that opened it, by key and by id. */

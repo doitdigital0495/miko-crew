@@ -20,7 +20,7 @@ const MISS_WORDS: Record<SwitchMiss, () => string> = {
 export type ModelPick = { model: string } | { level: Slot };
 
 /**
- * The menu's items from what the host listed (`inf:task:switch-options`):
+ * The menu's items from what the host listed (`miko:task:switch-options`):
  * one row per Difficulty level, its badge's bars beside its word and a
  * check on the level chosen, each opening Auto, which names the app's pick
  * there now, then each model placed there, the running one tagged Running,

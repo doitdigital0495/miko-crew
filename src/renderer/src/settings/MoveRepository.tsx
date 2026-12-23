@@ -15,7 +15,7 @@ const OWN = "\u0000own";
  * chosen from every other live project, or a project of its own when the
  * repository shares its project; Move then turns the line into one question
  * with Cancel focused, so Enter never moves. Its Move runs the same
- * `inf:repos:move` the move card applies, at once on the captain's click.
+ * `miko:repos:move` the move card applies, at once on the captain's click.
  */
 type Phase = { kind: "rest" } | { kind: "asking" } | { kind: "moving" };
 

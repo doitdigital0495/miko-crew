@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 function pairingAt(options: { abilitiesUnreadable?: boolean } = {}) {
-  const dir = join(scratchDir("infinitary-pairing-grant-"), "devices");
+  const dir = join(scratchDir("miko-crew-pairing-grant-"), "devices");
   if (options.abilitiesUnreadable) {
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "abilities.json"), "{ not json");
@@ -49,7 +49,7 @@ const shown = (from: string) =>
     socket: {
       remoteAddress: from,
       getPeerX509Certificate: () =>
-        new X509Certificate(createKeyIdentity("Infinitary device").cert),
+        new X509Certificate(createKeyIdentity("Miko Crew device").cert),
     },
   }) as unknown as IncomingMessage;
 
@@ -65,7 +65,7 @@ const JOINS: {
   parts: AbilityChoice;
 }[] = [
   {
-    name: "Infinitary at its first launch on another Mac",
+    name: "Miko Crew at its first launch on another Mac",
     body: { kind: "mac", user: BUILDER, window: true },
     from: "192.168.1.30",
     parts: { control: true, work: true },

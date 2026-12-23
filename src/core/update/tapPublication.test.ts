@@ -31,7 +31,7 @@ import {
 } from "./updateChannels";
 
 const NOTICE =
-  "Infinitary is in private alpha: a pre-release build for a small group of early users, provided as is. Feedback is welcome.";
+  "Miko Crew is in private alpha: a pre-release build for a small group of early users, provided as is. Feedback is welcome.";
 const SHA_A = "a".repeat(64);
 const SHA_B = "b".repeat(64);
 const COMMIT = "c".repeat(40);
@@ -314,7 +314,7 @@ describe("the update targets writer", () => {
     for (const conflicting of [
       publication("stable", "0.1.25", { sha256: SHA_B }),
       publication("stable", "0.1.25", { sourceCommit: OTHER_COMMIT }),
-      publication("stable", "0.1.25", { assetName: "Infinitary-universal.zip" }),
+      publication("stable", "0.1.25", { assetName: "Miko Crew-universal.zip" }),
     ]) {
       expect(() => advance(first, conflicting)).toThrow(/a published version's bytes never change/);
     }
@@ -455,7 +455,7 @@ describe("the tap files of one publication", () => {
     ).toEqual({});
   });
 
-  // INF-42: Infinitary's tap carries no stable cask from its first alpha
+  // INF-42: Miko Crew's tap carries no stable cask from its first alpha
   // (rename step 12) until its first stable (step 14), so until then no
   // caveat may tell a person to uninstall the alpha for a stable cask.
   it("names in every cask's caveats only a cask the tap carries, and the other channel once it does", () => {
@@ -626,13 +626,13 @@ describe("republishing the casks", () => {
 
   it("carries a reviewed notice to both casks at their targets", () => {
     const current = tapAfter(publication("stable", "0.1.25"));
-    const notice = "Infinitary is in private alpha. A changed notice reaches both casks.";
+    const notice = "Miko Crew is in private alpha. A changed notice reaches both casks.";
     const result = republishCasks(current, casksFor(current), notice);
     expect(result.changed).toEqual(["stable", "alpha"]);
     for (const channel of ["stable", "alpha"] as const) {
       const cask = readCask(result.files[caskPathFor(channel)] ?? "");
       expect(cask.caveats.slice(0, 2)).toEqual([
-        "Infinitary is in private alpha. A changed notice reaches both casks.",
+        "Miko Crew is in private alpha. A changed notice reaches both casks.",
         "",
       ]);
       expect(cask.version).toBe("0.1.25");
@@ -720,10 +720,10 @@ describe("activating the alpha channel", () => {
     ).toBeNull();
   });
 
-  // Infinitary's own tap starts empty after Firstmate 3000's stables (the
-  // Infinitary rename, FI3-1780 steps 7 and 12): the record of past releases
+  // Miko Crew's own tap starts empty after Firstmate 3000's stables (the
+  // Miko Crew rename, FI3-1780 steps 7 and 12): the record of past releases
   // names the protected stable every stable the tap will carry numbers above.
-  it("lets Infinitary's first alpha publish when the archived stable is protected", () => {
+  it("lets Miko Crew's first alpha publish when the archived stable is protected", () => {
     expect(alphaActivationProblem(undefined, { archivedStable: "0.4.1" })).toBeNull();
     expect(
       alphaActivationProblem(targetsAfter(publication("alpha", "0.4.2-alpha.1")), {
@@ -737,8 +737,8 @@ describe("activating the alpha channel", () => {
 });
 
 // The old-cask switch (FI3-1780 step 10, FI3-1729): Firstmate 3000's casks,
-// under their own tokens on their own tap, install Infinitary for the people
-// who installed Firstmate 3000, and their marker says so, so Infinitary's
+// under their own tokens on their own tap, install Miko Crew for the people
+// who installed Firstmate 3000, and their marker says so, so Miko Crew's
 // update notice keeps naming the command those people use.
 describe("Firstmate 3000's casks after the old-cask switch", () => {
   const oldDownload = (tag: string, version: string) =>
@@ -754,7 +754,7 @@ describe("Firstmate 3000's casks after the old-cask switch", () => {
     FIRSTMATE_TAP,
   );
 
-  it("installs Infinitary under the old token and says it came through the old cask", () => {
+  it("installs Miko Crew under the old token and says it came through the old cask", () => {
     expect(readCask(switched)).toMatchObject({
       token: "firstmate-3000@alpha",
       version: "0.4.2-alpha.3",
@@ -770,7 +770,7 @@ describe("Firstmate 3000's casks after the old-cask switch", () => {
     );
   });
 
-  it("refuses a download from Infinitary's own tap under the old cask", () => {
+  it("refuses a download from Miko Crew's own tap under the old cask", () => {
     expect(() =>
       renderCask(
         "alpha",
@@ -819,7 +819,7 @@ describe("Firstmate 3000's casks after the old-cask switch", () => {
       sha256: SHA_A,
       sourceCommit: COMMIT,
     });
-    // Infinitary's own reader refuses that file: it names the old tap's releases.
+    // Miko Crew's own reader refuses that file: it names the old tap's releases.
     expect(
       parseUpdateTargets(JSON.parse(result.files["firstmate-3000-updates.json"] ?? "")),
     ).toBeNull();

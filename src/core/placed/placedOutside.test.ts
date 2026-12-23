@@ -107,7 +107,7 @@ function onlyFixtureTools(): void {
   // task commands. hostEnv also appends installer directories, so replacing
   // process.env.PATH alone does not isolate it. Keep git for working copies;
   // withTaskShell still adds the real command path when the task is granted it.
-  const bin = scratchDir("infinitary-placed-host-bin-");
+  const bin = scratchDir("miko-crew-placed-host-bin-");
   symlinkSync("/usr/bin/git", join(bin, "git"));
   const inheritedHostEnv = hostEnvironment.hostEnv;
   const environment = vi.spyOn(hostEnvironment, "hostEnv").mockImplementation((extra) => ({
@@ -211,7 +211,7 @@ describe("the integrations command on a computer that runs work", () => {
       .trim()
       .split("\n")
       .map((line) => (JSON.parse(line) as { channel: string }).channel);
-    expect(calls.filter((channel) => channel === "inf:work:use-integration")).toHaveLength(2);
+    expect(calls.filter((channel) => channel === "miko:work:use-integration")).toHaveLength(2);
 
     if (!approval) throw new Error("The host approval card is missing");
     model([{ text: "The issue request was refused." }]);
@@ -287,7 +287,7 @@ describe("the integrations command on a computer that runs work", () => {
   it("starts no integrations work on an older major and supplies the command after updating", async () => {
     // An installed command must not supply a missing command on the older
     // computer, even on CI runners that have no task commands of their own.
-    const installed = scratchDir("infinitary-installed-task-command-");
+    const installed = scratchDir("miko-crew-installed-task-command-");
     writeFileSync(
       join(installed, "infinitary-integrations-axi"),
       "#!/bin/sh\nprintf 'runner-installed command reached\\n'\nexit 0\n",
@@ -421,7 +421,7 @@ describe("the files command between this Mac and a computer that runs work", () 
    * Mac's files command over a scratch home folder.
    */
   async function withFiles() {
-    const homeFolder = realpathSync(scratchDir("infinitary-files-home-folder-"));
+    const homeFolder = realpathSync(scratchDir("miko-crew-files-home-folder-"));
     mkdirSync(join(homeFolder, "Documents"));
     mkdirSync(join(homeFolder, "Projects"));
     const at = await world(undefined, {
@@ -511,7 +511,7 @@ describe("the files command between this Mac and a computer that runs work", () 
 
   it("copies a file from the computer that runs work for a task on this Mac, piece by piece over the connection", async () => {
     const { at, home } = await withFiles();
-    const folder = realpathSync(scratchDir("infinitary-files-there-"));
+    const folder = realpathSync(scratchDir("miko-crew-files-there-"));
     const footage = randomBytes(9 * 1024 * 1024 + 17);
     writeFileSync(join(folder, "footage.mov"), footage);
     seedTask(home.tasks, { id: "t-here", title: "Edit the footage", status: "running" });
@@ -582,10 +582,10 @@ describe("the files command between this Mac and a computer that runs work", () 
     expect(setAside()).toEqual([]);
     const reads = new CardFileReads({
       card: (id) => home.cards().find((one) => one.id === id),
-      localDir: () => scratchDir("infinitary-card-files-none-here-"),
+      localDir: () => scratchDir("miko-crew-card-files-none-here-"),
       router: home.files,
     });
-    const downloads = scratchDir("infinitary-card-files-downloads-");
+    const downloads = scratchDir("miko-crew-card-files-downloads-");
     const saved = await saveIntoDownloads({
       folder: downloads,
       read: (offset) => reads.piece(card.id, file.id, offset),
@@ -615,7 +615,7 @@ describe("the Secrets command on a computer that runs work", () => {
   it("lists and shows this Mac's secrets from the crewmate's shell there, while a use, its value and custody stay here", async () => {
     const value = "invented-staging-database-password";
     const custody = disposableCustody();
-    const dir = scratchDir("infinitary-placed-secrets-");
+    const dir = scratchDir("miko-crew-placed-secrets-");
     const raised: string[] = [];
     let confirms = 0;
     const settings = new SecretsSettings({
@@ -722,7 +722,7 @@ describe("the Secrets command on a computer that runs work", () => {
       .trim()
       .split("\n")
       .map((line) => (JSON.parse(line) as { channel: string }).channel);
-    expect(calls).toEqual(["inf:work:secrets", "inf:work:secrets"]);
+    expect(calls).toEqual(["miko:work:secrets", "miko:work:secrets"]);
 
     await at.stopComputer();
     expect(filesHolding(at.dataDir, value)).toEqual([]);
@@ -746,7 +746,7 @@ describe("the Secrets command on a computer that runs work", () => {
       const settings = new SecretsSettings({
         open: (initialize) =>
           ProtectedSecrets.open({
-            dir: scratchDir("infinitary-placed-secret-out-of-reach-"),
+            dir: scratchDir("miko-crew-placed-secret-out-of-reach-"),
             custody: disposableCustody(),
             initialize,
             environment: () => ({}),
@@ -802,7 +802,7 @@ describe("the Secrets command on a computer that runs work", () => {
       const restartRead = deferred<void>();
       const ask = devices.ask.bind(devices);
       vi.spyOn(devices, "ask").mockImplementation(async (deviceId, channel, args) => {
-        if (channel === "inf:session:roster") await restartRead.promise;
+        if (channel === "miko:session:roster") await restartRead.promise;
         return ask(deviceId, channel, args);
       });
       if (back) {
@@ -853,7 +853,7 @@ describe("asking to keep a secret from a computer that runs work", () => {
     const settings = new SecretsSettings({
       open: (initialize) =>
         ProtectedSecrets.open({
-          dir: scratchDir("infinitary-placed-secret-asks-"),
+          dir: scratchDir("miko-crew-placed-secret-asks-"),
           custody: disposableCustody(),
           initialize,
           environment: () => ({}),
@@ -974,7 +974,7 @@ describe("bringing secrets from a tool on a computer that runs work", () => {
     const raised: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
     const heard: { task: string; ended: SecretBringEnded }[] = [];
     const owner = await ProtectedSecrets.open({
-      dir: scratchDir("infinitary-placed-secret-brings-"),
+      dir: scratchDir("miko-crew-placed-secret-brings-"),
       custody: disposableCustody(),
       initialize: true,
       environment: () => ({}),
@@ -1005,7 +1005,7 @@ describe("bringing secrets from a tool on a computer that runs work", () => {
       taskTitle: () => "Move the deploy key",
     });
     const computers = new Set<string>();
-    const tools = realpathSync(scratchDir("infinitary-placed-bring-tool-"));
+    const tools = realpathSync(scratchDir("miko-crew-placed-bring-tool-"));
     const av = join(tools, "av");
     writeFileSync(av, `#!/bin/sh\nprintf 'DEPLOY_TOKEN=${VALUE}\\0'\n`);
     chmodSync(av, 0o755);
@@ -1247,7 +1247,7 @@ describe("Google content on a computer that runs work", () => {
     let cut = 0;
     const asked = vi.spyOn(home.devices, "ask").mockImplementation(async (...args) => {
       const answer = await ask(...args);
-      if (args[1] !== "inf:session:copy") return answer;
+      if (args[1] !== "miko:session:copy") return answer;
       const copy = answer as { files: { name: string; data: string }[]; more: boolean };
       return {
         ...copy,

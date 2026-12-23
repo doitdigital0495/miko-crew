@@ -11,10 +11,10 @@ source:
   "#turning-the-runbook-off":
     "d002a2c2bec3efe5"
 title: Migrer depuis kunchenguid/firstmate
-description: Importez vos projets, tâches en attente, préférences permanentes et fichiers de secrets depuis un dossier kunchenguid/firstmate vers Infinitary sans modifier ce dossier.
+description: Importez vos projets, tâches en attente, préférences permanentes et fichiers de secrets depuis un dossier kunchenguid/firstmate vers Miko Crew sans modifier ce dossier.
 ---
 
-Si vous utilisez [kunchenguid/firstmate](https://github.com/kunchenguid/firstmate) dans un terminal pour gérer vos projets, Infinitary peut migrer votre configuration en deux choix.
+Si vous utilisez [kunchenguid/firstmate](https://github.com/kunchenguid/firstmate) dans un terminal pour gérer vos projets, Miko Crew peut migrer votre configuration en deux choix.
 Votre dossier `kunchenguid/firstmate` n’est jamais modifié, de sorte qu’il continue de fonctionner pendant la migration et après.
 
 ## Déroulement d’une migration {#how-a-move-works}
@@ -22,7 +22,7 @@ Votre dossier `kunchenguid/firstmate` n’est jamais modifié, de sorte qu’il 
 1. Appuyez sur **Migrer mes projets** sous les amorces du premier lancement, appuyez sur **Migrer une configuration kunchenguid/firstmate** dans Réglages → **Projets** (ou lancez la commande du même nom), ou demandez directement à votre second en indiquant le chemin de votre dossier `kunchenguid/firstmate`.
    Sur l’ordinateur de votre second, les boutons et la commande ouvrent le sélecteur de dossier et préparent la demande avec le chemin de ce dossier dans la zone de message sans l’envoyer.
 2. Un équipier lit ce dossier ainsi que tout dossier local de seconds assistants sans modifier aucun fichier, puis rapporte les projets trouvés.
-3. Votre second propose ces projets sur la carte de configuration de projet d’Infinitary.
+3. Votre second propose ces projets sur la carte de configuration de projet de Miko Crew.
    Choisissez ce qu’il faut ajouter et ajustez les réglages de chaque projet avant de confirmer.
 4. Une fois les projets ajoutés, l’équipier affiche une seule carte pour le reste : tâches en attente par projet, préférences permanentes reformulées en directives, fichiers de secrets par chemin et travaux encore en cours.
 5. Choisissez **Bring these over** pour enregistrer les tâches retenues, sauvegarder les directives retenues et lancer une tâche d’importation de secrets pour chaque fichier retenu.
@@ -42,9 +42,9 @@ Si vous n’avez pas indiqué de dossier, votre second vous demande son chemin e
 ## Ce qui reste en place {#what-stays-behind}
 
 - **Travaux en cours** : les tâches actives dans `kunchenguid/firstmate` y restent par défaut afin que deux systèmes ne travaillent jamais en même temps sur la même branche ou pull request.
-  Lorsqu’une branche est déjà poussée sans rien de manquant, vous pouvez aussi arrêter cet agent vous-même et laisser Infinitary prendre le relais.
+  Lorsqu’une branche est déjà poussée sans rien de manquant, vous pouvez aussi arrêter cet agent vous-même et laisser Miko Crew prendre le relais.
 - **Historique et rapports** : les tâches terminées, archives et rapports passés restent dans votre dossier `kunchenguid/firstmate`.
-- **Mécanismes sans équivalent** : surveillants, moteurs de session, réserves de worktrees et modes d’absence sont remplacés par la supervision, les copies de travail et l’application compagnon d’Infinitary.
+- **Mécanismes sans équivalent** : surveillants, moteurs de session, réserves de worktrees et modes d’absence sont remplacés par la supervision, les copies de travail et l’application compagnon de Miko Crew.
 - **Dossiers sur d’autres ordinateurs** : les dossiers distants accessibles par SSH sont mentionnés sans être lus ; ajoutez cet ordinateur dans [Vos autres ordinateurs](/fr/your-other-computers/) pour le migrer aussi.
 
 Arrêter `kunchenguid/firstmate` ou supprimer son dossier reste toujours votre propre étape une fois les travaux en cours terminés.

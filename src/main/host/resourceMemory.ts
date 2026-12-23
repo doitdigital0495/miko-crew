@@ -270,7 +270,7 @@ export async function readMacMemoryFacts(
 
 /**
  * Electron's memory facts on `platform` as a reading in bytes, or nothing
- * for a platform Infinitary reads none on or a reading out of bounds.
+ * for a platform Miko Crew reads none on or a reading out of bounds.
  * Electron reports KiB. Keep unlike OS estimates unlike: Linux's
  * `MemAvailable` beside its free memory, a Mac's purgeable and file-backed
  * memory. On Windows Electron's free memory is Windows' available physical

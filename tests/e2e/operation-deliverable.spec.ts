@@ -27,7 +27,7 @@ import { usageSummary } from "./usage";
 // INF-1430 piece 2: the effect, report, requested tier, tool boundary and durable close.
 // Disposable folder and scripted model; no accounts, devices or shared services.
 test("an operation makes its named effect and closes finished from reported evidence", async () => {
-  const userDataDir = scratchDir("infinitary-operation-");
+  const userDataDir = scratchDir("miko-crew-operation-");
   const { repoDir } = seedRepo(userDataDir);
   const operationModel = starterFor("xai", "medium");
   const fixtureDir = join(userDataDir, "quota");

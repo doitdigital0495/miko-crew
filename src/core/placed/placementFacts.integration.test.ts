@@ -103,7 +103,7 @@ describe("Automatic placement when the project host is slow to answer", () => {
     const ledger: RepoView = {
       id: "repo-ledger",
       name: "ledger",
-      path: scratchDir("infinitary-placement-facts-"),
+      path: scratchDir("miko-crew-placement-facts-"),
       setupKind: "clone",
       kind: "project",
       origin,
@@ -222,7 +222,7 @@ describe("Automatic placement when a computer that runs work finds the project h
     const ledger: RepoView = {
       id: "repo-ledger",
       name: "ledger",
-      path: scratchDir("infinitary-placement-facts-"),
+      path: scratchDir("miko-crew-placement-facts-"),
       setupKind: "clone",
       kind: "project",
       origin,
@@ -234,7 +234,7 @@ describe("Automatic placement when a computer that runs work finds the project h
     };
     const tasks = new TaskService({ db: freshDatabase(), strict: true });
     /** The Mac mini's own folder, where its git runs. */
-    const there = scratchDir("infinitary-placement-facts-there-");
+    const there = scratchDir("miko-crew-placement-facts-there-");
     let sequence = 0;
     // The connection carries each order and answer as JSON, across the
     // network between the two computers; the Mac mini answers with the code

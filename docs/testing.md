@@ -88,7 +88,7 @@ Record the version, selection reasons, files or parts, required platforms or dev
   So are the thread and evidence owners `CardStore` keeps behind its own methods, `src/core/storage/cardThreadStore.ts` and `src/core/storage/cardEvidenceStore.ts`, each to the tests that drive its tables through `cardStore.ts`, a hub over `TWO_HOP_IMPORTER_CAP`.
   `src/core/homeMove/outgoingRecord.ts` and `src/core/homeMove/outgoingRun.ts` select the resume tests that drive interrupted copies through move wiring and `OutgoingHomeMove`, beyond two hops.
   An inventory test declares additional indirect files in an `inventoryFiles` literal array of project-relative file paths in its own test file, as `src/shared/actions.test.ts` does for its settings request schemas.
-  A generated file's freshness test that reads its source only through the generator's path constant declares that source the same way, as `src/core/personal/infinitaryEnv.test.ts` does for `src/shared/personal/contracts.ts`.
+  A generated file's freshness test that reads its source only through the generator's path constant declares that source the same way, as `src/core/personal/mikoCrewEnv.test.ts` does for `src/shared/personal/contracts.ts`.
   A test that pins a file's output it reaches only through another module declares that file the same way: `src/shared/publishedContract.test.ts` declares `docs/contract.json`, and `src/core/orchestrator/crewFacts.test.ts` the modules whose feed and timeline lines it pins (INF-3545).
   The existing literal-path reader selects it whenever a named file changes, including deletion; no new parser, transitive traversal or CI job is needed.
   Name only files the inventory actually checks that direct imports, capped two-hop reach or the explicit links do not already cover, and add a real-file selector regression with unrelated nonselection.
@@ -186,7 +186,7 @@ A test sizes the page as the journey sized the window: `openSize()` (`tests/brow
 A test that reads where a part is drawn draws it as the app does: in the container the app puts it in, with the app's stylesheet (`src/renderer/src/design/styles.css`), after `document.fonts.ready`; without them the page draws with the computer's own fonts, which differ between a Mac, GitHub's Linux runners and a Linux computer with only DejaVu fonts, so a line can wrap on one and not on another (`tests/browser/custom-api-http-place.test.tsx`).
 Reading a screen goes through the shared readers beside the tests: the card stack's shown card, its body's and its settle facts' frames, and the answers the core gives its close (`stack.ts`), the main message box and a pasted picture (`prompt.ts`), the stage's characters and crew (`crew.ts`), and boxes compared with each other (`layout.ts`).
 A card body with no script draws in its own frame, as in the app, and so do a settle card's facts; a frame the shell serves over its own scheme - a scripted card body, a panel, the task record, Now, the task browser - mounts and stays empty in a page.
-A card's pictures are the core's own copies: the home reads each through `inf:cards:picture` and names it by a data address in the card's body, since a page cannot load the shell's scheme.
+A card's pictures are the core's own copies: the home reads each through `miko:cards:picture` and names it by a data address in the card's body, since a page cannot load the shell's scheme.
 `bodyDrawn(title)` waits until the shown card's body has drawn, and `inCardBody(title, read)` runs `read` inside it.
 A test that scrolls a list back after a smooth scroll first waits for that scroll's `scrollend`: the page's Chromium drops a smooth scroll started within a frame of an instant scroll that cut another smooth scroll short (`tests/browser/thread-place.test.tsx`).
 
@@ -682,7 +682,7 @@ Unit tests are unchanged.
 
 The hybrid owners above decide required proof: portable journeys use Linux CI, every edited unit file has three total local runs, and selected native journeys use the admitted Mac route.
 The setting below governs local command refusal, not a second assignment of every check to one place; without it, commands allow local diagnostics where the project rules permit them.
-A computer opts into CI mode with one git setting, `git config --global infinitary.checks ci` (INF-800, the captain's approval: "Only the heavy checks: journeys, the phone check and the replay gate").
+A computer opts into CI mode with one git setting, `git config --global mikocrew.checks ci` (INF-800, the captain's approval: "Only the heavy checks: journeys, the phone check and the replay gate").
 INF-2074's ci-gate fix adds the typecheck and the lint; INF-2273 leaves every edited unit file's three total rounds local, outside this setting.
 In CI mode these checks refuse to start outside CI and name their route on request instead (`scripts/checks-mode.ts`).
 A committed journey copied under another name, or a journey's edits run before they are committed, is still that journey: its proof goes through its route at the exact version, never a local run of a copy.
@@ -1051,7 +1051,7 @@ The reading, `Read hosted Mac allocation cancellations`, and the recovery proof 
 After a passing retry and a successful batch verdict, a separate proof job whose name carries `[infinitary-recovery]` pairs each replaced check ID with its passing same-attempt retry job ID (`recordMacRecovery` in `scripts/batch-mac-retry.mjs`) and emits an `infinitary-recovered: <originalId>-><replacementId>[,...]` notice.
 A failed or missing retry still blocks.
 GitHub keeps the cancelled check and can still label the overall workflow failed even when the retry passed.
-Infinitary waits for the verdict instead of holding on an unplaced hosted-runner cancellation in the active batch attempt.
+Miko Crew waits for the verdict instead of holding on an unplaced hosted-runner cancellation in the active batch attempt.
 After that attempt ends, it clears only the exact verified cancellation named by a passing `[infinitary-recovery]` job's notice and backed by its own distinct passing replacement job in that same attempt (`docs/forge.md`, "A held batch").
 Every unrelated failure still blocks.
 An alpha cut, a rehearsal's too, makes the same retry in `release.yml` (`planCutMacRetry` in `scripts/batch-mac-retry.mjs`) once its desktop checks end, its reading waiting out GitHub not answering the same way.
@@ -1279,7 +1279,7 @@ The `request` job refuses any other device, on every route, before a phone Mac i
 The chooser compares ordinary coverage with the complete live part table, independent of order, and keeps `coverage`, `iphoneOnly`, `screens` and `repeats` in `phone-placement`.
 INF-2582 direction A (the captain's choice "A: wait once and trim the soak"), with INF-4241's middle rule (the captain's "today's rule, plus the short Duo and iPad passes when the change edits the phone app's screens") in place of its "iPhone only; iPad waits for the release check", shapes the gate of an affected request in four ways.
 A part the change only reaches runs on the iPhone (the chooser's `iphone_parts`); a part whose test code changed, or every part of a change the chooser could not read, runs on each device its row names.
-A change that edits the phone app's screens, a hand-written Swift file under `ios/Infinitary/InfinitaryApp/` (`appScreenEdits` in `scripts/affected-phone.ts`), also runs the iPad's and the Duo's short passes: every part whose row names that device, once, whether the change reaches it or not; a regenerated file (`.generated.swift`, or any file not in Swift) and translated words do not count, and named `parts` never add them.
+A change that edits the phone app's screens, a hand-written Swift file under `ios/MikoCrew/MikoCrewApp/` (`appScreenEdits` in `scripts/affected-phone.ts`), also runs the iPad's and the Duo's short passes: every part whose row names that device, once, whether the change reaches it or not; a regenerated file (`.generated.swift`, or any file not in Swift) and translated words do not count, and named `parts` never add them.
 Otherwise a part about the iPad or the Duo that the change only reaches waits for the next phone release on those devices.
 Its selection runs once, then only parts whose test's own code changed run twice more on the iPhone alone (the iPad runs each once, INF-2732), each further pass dealt into the request's jobs like any other (`phonePasses` in `scripts/phone-test-plan.ts`).
 This holds for a proper subset as for a complete selection (INF-2811), so a branch that edits one part's test code gets all three of that part's iPhone runs from its one affected request.
@@ -1428,7 +1428,7 @@ Its push starts no branch check of its own, since `ci.yml` has no push trigger.
 A request names a version a branch of the project holds (`docs/public-ci.md`, "A check requested by hand"), so the push is what lets the request run, and the branch is deleted once its diagnostic ends.
 A diagnostic that needs the branch check asks for it by name: `ci.yml` requested on the branch with `branch_check: true` runs the jobs and steps a push of a task branch runs, measured from where the branch left `main`, or from the batch version it is built on, current or earlier, or the practice version, as a push finds it ("A pushed branch"), under `Manual request` names such as `Manual request · Build and critical path (Linux)`.
 A request without it runs only the code checks and the build, as before.
-A task's own branch keeps its `inf/` name, and its pull request runs its branch check, since that check is what its change needs to join a batch ("The swept batch").
+A task's own branch keeps its `miko/` name, and its pull request runs its branch check, since that check is what its change needs to join a batch ("The swept batch").
 `tests/batch-pull.test.ts` holds that `ci.yml` has no push trigger, `tests/docs-site-publish-workflow.test.ts` holds that `docs-site.yml` has none, and `tests/release-workflows-pr-checks.test.ts` holds that a request naming `branch_check` starts the branch check's jobs.
 
 ### An outside contributor's pull request
@@ -1458,13 +1458,13 @@ This project's own pull requests start `contributors.yml` and skip every job.
 
 ### The weekly audit of the pull request check
 
-An Automation rule (`docs/automation.md`) asks the first mate every week to start a task in the Infinitary project that repeats INF-2915's audit, at the captain's request, and since INF-4500 audits the failures that got past the pull request check too.
+An Automation rule (`docs/automation.md`) asks the first mate every week to start a task in the Miko Crew project that repeats INF-2915's audit, at the captain's request, and since INF-4500 audits the failures that got past the pull request check too.
 The first mate saves the rule as a draft, and the captain turns it on in Settings → Automation:
 
 - Name: Weekly pull request check audit.
 - Schedule: every Monday at 5:00 AM, America/Los_Angeles.
-- Project: Infinitary.
-- Prompt: "Start a task in Infinitary that runs the weekly audit of the pull request check in docs/testing.md ("The weekly audit of the pull request check") for the week up to {{scheduled time}}.
+- Project: Miko Crew.
+- Prompt: "Start a task in Miko Crew that runs the weekly audit of the pull request check in docs/testing.md ("The weekly audit of the pull request check") for the week up to {{scheduled time}}.
   It answers on a card and changes no code."
 
 The audit is an answer: its crewmate ships nothing, and its card is the deliverable.

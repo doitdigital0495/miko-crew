@@ -70,7 +70,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     environment = true,
     extra: Partial<HostCapabilities> = {},
   ): Promise<Core> {
-    userDataDir = scratchDir("infinitary-core-local-");
+    userDataDir = scratchDir("miko-crew-core-local-");
     quotaDir = quotaFixture("infinitary-core-local-quota-");
     process.env.PI_OFFLINE = "1";
     if (environment) {
@@ -140,9 +140,9 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
           expect(found.total).toBe(1);
         }
         expect(processSearch).toHaveBeenCalledTimes(state === "absent" ? 0 : 1);
-        // The window's search of earlier work reads the same way (`inf:tasks:search`).
+        // The window's search of earlier work reads the same way (`miko:tasks:search`).
         const windowSearch = vi.spyOn(booted.services.recordReader, "closed");
-        const earlier = booted.dispatch("inf:tasks:search", ["audit"]);
+        const earlier = booted.dispatch("miko:tasks:search", ["audit"]);
         if (state === "failed") await expect(earlier).rejects.toThrow("configured reader failed");
         else expect((await earlier).map((task) => task.id)).toEqual(["archived-audit"]);
         expect(windowSearch).toHaveBeenCalledTimes(state === "absent" ? 0 : 1);
@@ -170,43 +170,43 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
 
   it("an unpackaged checkout seats the Firstmate on the named model: the gate closes and the feed says where", async () => {
     const booted = await boot(false);
-    const feed = await booted.dispatch("inf:feed:recent", []);
+    const feed = await booted.dispatch("miko:feed:recent", []);
     expect(feed.map((line) => line.text)).toContain(LINE);
     expect(feed.map((line) => line.text)).not.toContain(`First mate · note: ${LINE}`);
     // No account, no custom provider in the app's own models.json - only
     // the seat can answer, and that closes the first-run gate.
-    expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(false);
+    expect((await booted.dispatch("miko:app:first-run", [])).gateOpen).toBe(false);
     expect(existsSync(join(userDataDir, "dev", "local-orchestrator", "models.json"))).toBe(true);
     expect(existsSync(join(userDataDir, "auth", "models.json"))).toBe(false);
   }, 60_000);
 
   it("keeps browser data management but starts no task browser when the enterprise policy disables it", async () => {
-    const policyDir = scratchDir("infinitary-core-policy-");
+    const policyDir = scratchDir("miko-crew-core-policy-");
     writeFileSync(join(policyDir, "managed-policy.json"), '{"disableBrowser":true}');
     vi.stubEnv("INFINITARY_MANAGED_POLICY_DIR", policyDir);
     try {
       const open = vi.fn<HostTaskBrowser["open"]>();
       const booted = await boot(false, false, { browser: { open } });
       expect(booted.services.browsers).toBeUndefined();
-      expect(await booted.dispatch("inf:browser:reopen", ["task"])).toMatchObject({ ok: false });
+      expect(await booted.dispatch("miko:browser:reopen", ["task"])).toMatchObject({ ok: false });
       const paths = appPathsFor(userDataDir);
       const signIns = new WebSignIns(paths.webSignInsDir);
       signIns.record("aurora.example", { automatic: true });
       const privateSites = new PrivateSites(paths.privateSitesFile);
       privateSites.add("wiki.corp.example");
-      expect(await booted.dispatch("inf:browser:private-sites", [])).toEqual({
+      expect(await booted.dispatch("miko:browser:private-sites", [])).toEqual({
         available: true,
         sites: ["wiki.corp.example"],
       });
-      expect(await booted.dispatch("inf:browser:sign-ins", [])).toMatchObject({
+      expect(await booted.dispatch("miko:browser:sign-ins", [])).toMatchObject({
         available: true,
         signIns: [{ site: "aurora.example", automatic: true }],
       });
       expect(
-        await booted.dispatch("inf:browser:sign-ins:remove", ["aurora.example"]),
+        await booted.dispatch("miko:browser:sign-ins:remove", ["aurora.example"]),
       ).toMatchObject({ ok: true });
       expect(
-        await booted.dispatch("inf:browser:private-sites:remove", ["wiki.corp.example"]),
+        await booted.dispatch("miko:browser:private-sites:remove", ["wiki.corp.example"]),
       ).toEqual({ ok: true, sites: [] });
       expect(signIns.list()).toEqual([]);
       expect(privateSites.list()).toEqual([]);
@@ -253,24 +253,24 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       expect(opened).toBe(hasBrowser ? 1 : 0);
       // The captain's view of a task's browser (piece 2): Stop browser and
       // Open again reach a task browser wherever the host has one.
-      expect(await booted.dispatch("inf:browser:stop", ["t1"])).toEqual(
+      expect(await booted.dispatch("miko:browser:stop", ["t1"])).toEqual(
         hasBrowser
           ? { ok: false, text: "This task's browser is not running." }
           : { ok: false, text: "This computer keeps no task browsers." },
       );
-      expect(await booted.dispatch("inf:browser:reopen", ["t1"])).toEqual(
+      expect(await booted.dispatch("miko:browser:reopen", ["t1"])).toEqual(
         hasBrowser
           ? { ok: false, text: "This task has no browser to open again." }
           : { ok: false, text: "This computer keeps no task browsers." },
       );
       // Taking control and handing it back (piece 4) do too.
       const handle = { session: "run-1", generation: 1 };
-      expect(await booted.dispatch("inf:browser:take", ["t1", handle])).toEqual(
+      expect(await booted.dispatch("miko:browser:take", ["t1", handle])).toEqual(
         hasBrowser
           ? { ok: false, text: "This browser is no longer running, so there is nothing to take." }
           : { ok: false, text: "This computer keeps no task browsers." },
       );
-      expect(await booted.dispatch("inf:browser:return", ["t1", handle])).toEqual(
+      expect(await booted.dispatch("miko:browser:return", ["t1", handle])).toEqual(
         hasBrowser
           ? {
               ok: false,
@@ -281,17 +281,17 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       // Signed-in sites (INF-4585): Settings lists them wherever the Mac
       // keeps task browsers, in a folder of their own that nothing writes
       // until the captain returns control from the kept profile.
-      expect(await booted.dispatch("inf:browser:sign-ins", [])).toEqual({
+      expect(await booted.dispatch("miko:browser:sign-ins", [])).toEqual({
         available: hasBrowser,
         signIns: [],
       });
-      expect(await booted.dispatch("inf:browser:sign-ins:remove", ["aurora.example"])).toEqual(
+      expect(await booted.dispatch("miko:browser:sign-ins:remove", ["aurora.example"])).toEqual(
         hasBrowser
           ? { ok: false, text: "This computer keeps no sign-in for aurora.example." }
           : { ok: false, text: "This computer keeps no task browsers." },
       );
       expect(
-        await booted.dispatch("inf:browser:return", [
+        await booted.dispatch("miko:browser:return", [
           "t1",
           handle,
           { site: "aurora.example", automatic: false },
@@ -327,12 +327,12 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       const booted = await boot(packaged, false);
       // + A phone too, now the phone app is on TestFlight (the captain's
       // "Show it now, as you chose for TestFlight", INF-279).
-      expect(await booted.dispatch("inf:devices:shown", [])).toEqual({
+      expect(await booted.dispatch("miko:devices:shown", [])).toEqual({
         shown: true,
       });
       // Joining by a command: another user on this Mac runs this one.
       await expect(
-        booted.dispatch("inf:devices:invite", [{ kind: "work", command: "another-user" }]),
+        booted.dispatch("miko:devices:invite", [{ kind: "work", command: "another-user" }]),
       ).resolves.toMatchObject({
         kind: "work",
         command: {
@@ -346,28 +346,28 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       // system"). A command adds only a computer that runs work.
       if (packaged)
         await expect(
-          booted.dispatch("inf:devices:invite", [{ kind: "mac", command: "another-mac" }]),
+          booted.dispatch("miko:devices:invite", [{ kind: "mac", command: "another-mac" }]),
         ).resolves.toMatchObject({ kind: "mac", command: { for: "another-mac" } });
       else
         await expect(
-          booted.dispatch("inf:devices:invite", [{ kind: "mac", command: "another-mac" }]),
+          booted.dispatch("miko:devices:invite", [{ kind: "mac", command: "another-mac" }]),
         ).rejects.toThrow("cannot send itself to another computer");
       await expect(
-        booted.dispatch("inf:devices:invite", [{ kind: "mac", command: "another-user" }]),
+        booted.dispatch("miko:devices:invite", [{ kind: "mac", command: "another-user" }]),
       ).rejects.toThrow(
         "Only the command for another user on this computer adds one that only runs work",
       );
       await expect(
-        booted.dispatch("inf:devices:invite", [{ kind: "work", command: "another-mac" }]),
+        booted.dispatch("miko:devices:invite", [{ kind: "work", command: "another-mac" }]),
       ).rejects.toThrow(
         "Only the command for another user on this computer adds one that only runs work",
       );
-      await expect(booted.dispatch("inf:devices:invite", [{ kind: "view" }])).rejects.toThrow(
+      await expect(booted.dispatch("miko:devices:invite", [{ kind: "view" }])).rejects.toThrow(
         "A new link adds a computer that can control your first mate and run work",
       );
-      expect(await booted.dispatch("inf:devices:list", [])).toEqual([]);
+      expect(await booted.dispatch("miko:devices:list", [])).toEqual([]);
       expect(booted.services.appBundle()).toBeNull();
-      await expect(booted.dispatch("inf:devices:keep", ["mini"])).rejects.toThrow(
+      await expect(booted.dispatch("miko:devices:keep", ["mini"])).rejects.toThrow(
         "No device with that id",
       );
       // Adding a computer by its address, its yes to leaving another
@@ -375,27 +375,27 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       // reaches no computer. An installed release asks the computer's system
       // first, so it is not asked here, where it would reach the network.
       if (!packaged) {
-        await expect(booted.dispatch("inf:devices:add", ["sam@mini.local"])).rejects.toThrow(
-          "This copy of Infinitary cannot send itself to another computer.",
+        await expect(booted.dispatch("miko:devices:add", ["sam@mini.local"])).rejects.toThrow(
+          "This copy of Miko Crew cannot send itself to another computer.",
         );
         await expect(
-          booted.dispatch("inf:devices:add", ["sam@mini.local", { leave: true }]),
-        ).rejects.toThrow("This copy of Infinitary cannot send itself to another computer.");
+          booted.dispatch("miko:devices:add", ["sam@mini.local", { leave: true }]),
+        ).rejects.toThrow("This copy of Miko Crew cannot send itself to another computer.");
       }
-      await expect(booted.dispatch("inf:devices:update", ["mini"])).rejects.toThrow(
+      await expect(booted.dispatch("miko:devices:update", ["mini"])).rejects.toThrow(
         "No device with that id",
       );
-      await expect(booted.dispatch("inf:devices:add", ["-oProxyCommand=x"])).rejects.toThrow();
+      await expect(booted.dispatch("miko:devices:add", ["-oProxyCommand=x"])).rejects.toThrow();
       // This Mac's own SSH connections: the core starts none by itself -
       // only the shell does, once it attached the paired connection.
-      await expect(booted.dispatch("inf:devices:try-again", [])).resolves.toEqual({ tried: 0 });
+      await expect(booted.dispatch("miko:devices:try-again", [])).resolves.toEqual({ tried: 0 });
       await expect(
-        booted.dispatch("inf:devices:change-address", ["mini", "sam@studio.local"]),
+        booted.dispatch("miko:devices:change-address", ["mini", "sam@studio.local"]),
       ).rejects.toThrow("No device with that id");
       expect(booted.services.sshConnections.state("mini")).toBeUndefined();
       // A computer's own sign-in where projects live, asked whole.
       await expect(
-        booted.dispatch("inf:devices:forge-sign-in", ["mini", "github.com"]),
+        booted.dispatch("miko:devices:forge-sign-in", ["mini", "github.com"]),
       ).rejects.toThrow("No computer that runs work has that id");
       // A crewmate's conversation on a computer that runs work: every work
       // request is read, here refused only for its malformed request. The Web
@@ -404,8 +404,8 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       // that is not on that computer.
       const device = { kind: "device" as const, deviceId: "mini" };
       const nothingToRead = new Set<string>([
-        "inf:work:web-search-choice",
-        "inf:work:image-choice",
+        "miko:work:web-search-choice",
+        "miko:work:image-choice",
       ]);
       for (const channel of WORK_INVOKE_CHANNELS)
         await expect(
@@ -449,7 +449,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       const detach = booted.services.workDevices.attach({
         ask: async (_deviceId, channel) => {
           orders.push(channel);
-          if (channel === "inf:sign-ins:list")
+          if (channel === "miko:sign-ins:list")
             return {
               providers: [],
               accounts: [
@@ -503,8 +503,8 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       });
       expect(placed.signInWait("mini")).toBeUndefined();
       detach();
-      expect(orders.includes("inf:session:close")).toBe(true);
-      expect(orders.includes("inf:sign-ins:list")).toBe(true);
+      expect(orders.includes("miko:session:close")).toBe(true);
+      expect(orders.includes("miko:sign-ins:list")).toBe(true);
       const offered: string[] = [];
       const tools = createAppTools({
         dispatch: booted.dispatch,
@@ -526,7 +526,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
           ?.text ?? "[]",
       ) as { action: string }[];
       expect(intelligence.some((line) => line.action === "device-sign-in")).toBe(true);
-      expect(await booted.dispatch("inf:devices:sign-ins", [])).toEqual([]);
+      expect(await booted.dispatch("miko:devices:sign-ins", [])).toEqual([]);
       // Each device line offers its card, and the captain's click alone acts.
       const change = tools.find((tool) => tool.name === "app_change");
       for (const [value, evidence] of [
@@ -552,7 +552,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       ) as { action: string }[];
       expect(projects.some((line) => line.action === "project-runs-on")).toBe(true);
       expect(projects.some((line) => line.action === "project-settings")).toBe(true);
-      const { repo } = await booted.dispatch("inf:repos:setup", [
+      const { repo } = await booted.dispatch("miko:repos:setup", [
         { kind: "init", name: "website" },
       ]);
       const runsOn = await change?.run({
@@ -564,12 +564,12 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       expect(runsOn?.text).toBe(
         "No computer that runs work has that deviceId. Look with app_state.",
       );
-      await expect(booted.dispatch("inf:devices:runs-on", [repo.id, null])).resolves.toMatchObject({
+      await expect(booted.dispatch("miko:devices:runs-on", [repo.id, null])).resolves.toMatchObject({
         id: repo.id,
         runsOn: null,
       });
       expect(
-        (await booted.dispatch("inf:repos:list", [])).every((entry) => entry.runsOn === null),
+        (await booted.dispatch("miko:repos:list", [])).every((entry) => entry.runsOn === null),
       ).toBe(true);
       expect(offered).toEqual(["app-device-invite", "app-device-invite", "app-device-invite"]);
       // Devices says of a Mac a command added that macOS holds it on the
@@ -593,7 +593,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
         } as unknown as IncomingMessage,
       );
       if (!held.ok) throw new Error(held.reason);
-      expect(await booted.dispatch("inf:devices:list", [])).toEqual([
+      expect(await booted.dispatch("miko:devices:list", [])).toEqual([
         expect.objectContaining({ id: held.grant.deviceId, heldOnLocalNetwork: true }),
       ]);
       booted.dispose();
@@ -610,11 +610,11 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     );
     // An older view's strict reader, from before this field.
     const older = remoteLoginRefusedAnswerSchema.omit({ uncertain: true });
-    const plain = await booted.dispatch("inf:devices:update", ["mini"]);
+    const plain = await booted.dispatch("miko:devices:update", ["mini"]);
     expect(older.parse(plain)).toEqual({ refused: "failed", lines: [...said] });
     expect(plain).toEqual({ refused: "failed", lines: [...said] });
     for (const options of [{ packageFallback: true as const }, { address: "sam@ubuntu.local" }])
-      expect(await booted.dispatch("inf:devices:update", ["mini", options])).toEqual({
+      expect(await booted.dispatch("miko:devices:update", ["mini", options])).toEqual({
         refused: "failed",
         lines: [...said],
         uncertain: true,
@@ -625,7 +625,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
   // nothing was saved here, so a paired device counts as a model account does, read with no secret.
   it("calls a first launch untouched until a device is paired here", async () => {
     const booted = await boot(true);
-    expect(await booted.dispatch("inf:app:first-run", [])).toMatchObject({
+    expect(await booted.dispatch("miko:app:first-run", [])).toMatchObject({
       gateOpen: true,
       untouched: true,
     });
@@ -648,39 +648,39 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       } as unknown as IncomingMessage,
     );
     if (!held.ok) throw new Error(held.reason);
-    const after = await booted.dispatch("inf:app:first-run", []);
+    const after = await booted.dispatch("miko:app:first-run", []);
     expect(after.gateOpen).toBe(true);
     expect(after.untouched).toBeUndefined();
   }, 60_000);
 
   it("a packaged build cannot enable it: the same environment seats nothing, the Settings control is absent, and the write is refused", async () => {
     const booted = await boot(true);
-    const feed = await booted.dispatch("inf:feed:recent", []);
+    const feed = await booted.dispatch("miko:feed:recent", []);
     expect(feed.map((line) => line.text)).not.toContain(LINE);
-    expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(true);
+    expect((await booted.dispatch("miko:app:first-run", [])).gateOpen).toBe(true);
     expect(existsSync(join(userDataDir, "dev", "local-orchestrator"))).toBe(false);
-    expect(await booted.dispatch("inf:settings:local-orchestrator:get", [])).toEqual({
+    expect(await booted.dispatch("miko:settings:local-orchestrator:get", [])).toEqual({
       available: false,
       setting: { enabled: false, baseUrl: "http://localhost:11434/v1", model: "" },
       active: null,
       problem: null,
     });
     await expect(
-      booted.dispatch("inf:settings:local-orchestrator:set", [
+      booted.dispatch("miko:settings:local-orchestrator:set", [
         { enabled: true, baseUrl: "http://127.0.0.1:9/v1", model: "local-test" },
       ]),
     ).rejects.toThrow(/packaged build has none/);
-    expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(true);
+    expect((await booted.dispatch("miko:app:first-run", [])).gateOpen).toBe(true);
     expect(existsSync(join(userDataDir, "dev", "local-orchestrator"))).toBe(false);
   }, 60_000);
 
   it("an unpackaged checkout seats the Firstmate from the Settings row, and unseats it: the gate follows", async () => {
     // No environment at all: the row is the only way to ask for the seat.
     const booted = await boot(false, false);
-    const before = await booted.dispatch("inf:settings:local-orchestrator:get", []);
+    const before = await booted.dispatch("miko:settings:local-orchestrator:get", []);
     expect(before).toMatchObject({ available: true, active: null, problem: null });
-    expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(true);
-    const on = await booted.dispatch("inf:settings:local-orchestrator:set", [
+    expect((await booted.dispatch("miko:app:first-run", [])).gateOpen).toBe(true);
+    const on = await booted.dispatch("miko:settings:local-orchestrator:set", [
       { enabled: true, baseUrl: "http://127.0.0.1:9/v1/", model: " local-test " },
     ]);
     expect(on).toEqual({
@@ -689,17 +689,17 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       active: { model: "local-test", host: "127.0.0.1:9", source: "setting" },
       problem: null,
     });
-    expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(false);
+    expect((await booted.dispatch("miko:app:first-run", [])).gateOpen).toBe(false);
     expect(existsSync(join(userDataDir, "dev", "local-orchestrator", "models.json"))).toBe(true);
-    const feedOn = await booted.dispatch("inf:feed:recent", []);
+    const feedOn = await booted.dispatch("miko:feed:recent", []);
     expect(feedOn.map((line) => line.text)).toContain(LINE);
     expect(feedOn.map((line) => line.text)).not.toContain(`First mate · note: ${LINE}`);
-    const off = await booted.dispatch("inf:settings:local-orchestrator:set", [
+    const off = await booted.dispatch("miko:settings:local-orchestrator:set", [
       { enabled: false, baseUrl: "http://127.0.0.1:9/v1/", model: "local-test" },
     ]);
     expect(off.active).toBeNull();
-    expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(true);
-    const feedOff = await booted.dispatch("inf:feed:recent", []);
+    expect((await booted.dispatch("miko:app:first-run", [])).gateOpen).toBe(true);
+    const feedOff = await booted.dispatch("miko:feed:recent", []);
     expect(feedOff.map((line) => line.text)).toContain(
       "Your first mate is back on its usual model; the local seat is off.",
     );
@@ -728,8 +728,8 @@ describe("safe mode takes back the panels the captain added", () => {
   });
 
   it("boots an added panel off with the captain's own, then serves both again on the switch", async () => {
-    userDataDir = scratchDir("infinitary-core-safe-");
-    quotaDir = scratchDir("infinitary-core-safe-quota-");
+    userDataDir = scratchDir("miko-crew-core-safe-");
+    quotaDir = scratchDir("miko-crew-core-safe-quota-");
     writeFileSync(
       join(quotaDir, "snapshot.json"),
       JSON.stringify({ generatedAt: "2026-09-01T00:00:00.000Z", providers: [] }),
@@ -767,15 +767,15 @@ describe("safe mode takes back the panels the captain added", () => {
 
     core = await startCore(fakeHost(userDataDir).host);
     const listed = async () =>
-      (await core?.dispatch("inf:plugins:personal:list", []))?.extensions.map(
+      (await core?.dispatch("miko:plugins:personal:list", []))?.extensions.map(
         (view) => `${view.source}:${view.id}`,
       );
-    expect(await core.dispatch("inf:shell:preferences", [])).toMatchObject({
+    expect(await core.dispatch("miko:shell:preferences", [])).toMatchObject({
       panels: { enabled: false, offReason: "safe-mode" },
     });
     expect(await listed()).toEqual([]);
 
-    await core.dispatch("inf:settings:panels:set", [true]);
+    await core.dispatch("miko:settings:panels:set", [true]);
     await waitFor(() => core?.services.personal.snapshot().extensions.length === 2, 10_000);
     expect(await listed()).toEqual(["yours:clock", "installed:meter"]);
   });
@@ -793,7 +793,7 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
   let quotaDir: string;
 
   async function boot(version: string): Promise<Core> {
-    userDataDir = scratchDir("infinitary-core-knowledge-");
+    userDataDir = scratchDir("miko-crew-core-knowledge-");
     quotaDir = quotaFixture("infinitary-core-knowledge-quota-");
     process.env.PI_OFFLINE = "1";
     const { host } = fakeHost(userDataDir, true);
@@ -811,19 +811,19 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
   });
 
   const READS = [
-    ["inf:knowledge:collections", []],
-    ["inf:knowledge:graph", [{ scope: "captain" }]],
-    ["inf:knowledge:concepts", [{ scope: "captain" }]],
-    ["inf:knowledge:findings", [{ scope: "captain", filter: "recheck" }]],
-    ["inf:knowledge:entry", [{ id: "c-abcdef" }]],
-    ["inf:knowledge:directions", [{ scope: "captain" }]],
-    ["inf:knowledge:refs", [{ ids: ["f-abcdef"] }]],
-    ["inf:knowledge:uses", [{ task: "t-1" }]],
+    ["miko:knowledge:collections", []],
+    ["miko:knowledge:graph", [{ scope: "captain" }]],
+    ["miko:knowledge:concepts", [{ scope: "captain" }]],
+    ["miko:knowledge:findings", [{ scope: "captain", filter: "recheck" }]],
+    ["miko:knowledge:entry", [{ id: "c-abcdef" }]],
+    ["miko:knowledge:directions", [{ scope: "captain" }]],
+    ["miko:knowledge:refs", [{ ids: ["f-abcdef"] }]],
+    ["miko:knowledge:uses", [{ task: "t-1" }]],
   ] as const;
 
   it("a stable build answers every Knowledge read", async () => {
     const booted = await boot("0.2.0");
-    expect(await booted.dispatch("inf:knowledge:enabled", [])).toEqual({
+    expect(await booted.dispatch("miko:knowledge:enabled", [])).toEqual({
       enabled: true,
       held: false,
     });
@@ -838,11 +838,11 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
   it("an alpha answers them, and reading them makes no collection file", async () => {
     const booted = await boot("0.2.0-alpha.1");
     expect(existsSync(join(userDataDir, "knowledge"))).toBe(false);
-    expect(await booted.dispatch("inf:knowledge:enabled", [])).toEqual({
+    expect(await booted.dispatch("miko:knowledge:enabled", [])).toEqual({
       enabled: true,
       held: false,
     });
-    expect(await booted.dispatch("inf:knowledge:collections", [])).toEqual({
+    expect(await booted.dispatch("miko:knowledge:collections", [])).toEqual({
       state: "ready",
       collections: [
         {
@@ -867,27 +867,27 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
     });
     // Reading makes nothing: the first write makes the collection's file.
     expect(existsSync(join(userDataDir, "knowledge"))).toBe(false);
-    expect(await booted.dispatch("inf:knowledge:entry", [{ id: "c-abcdef" }])).toEqual({
+    expect(await booted.dispatch("miko:knowledge:entry", [{ id: "c-abcdef" }])).toEqual({
       state: "missing",
     });
-    expect(await booted.dispatch("inf:knowledge:refs", [{ ids: ["f-abcdef"] }])).toEqual({
+    expect(await booted.dispatch("miko:knowledge:refs", [{ ids: ["f-abcdef"] }])).toEqual({
       state: "ready",
       refs: [],
     });
-    expect(await booted.dispatch("inf:knowledge:uses", [{ task: "t-1" }])).toEqual({
+    expect(await booted.dispatch("miko:knowledge:uses", [{ task: "t-1" }])).toEqual({
       state: "ready",
       uses: [],
       total: 0,
     });
     expect(existsSync(join(userDataDir, "knowledge"))).toBe(false);
     await expect(
-      booted.dispatch("inf:knowledge:graph", [{ scope: "repo-elsewhere" }]),
+      booted.dispatch("miko:knowledge:graph", [{ scope: "repo-elsewhere" }]),
     ).rejects.toThrow("No collection repo-elsewhere");
   }, 60_000);
 });
 
 /**
- * Directions saved before Infinitary recorded where it heard the captain
+ * Directions saved before Miko Crew recorded where it heard the captain
  * (INF-6987's approved plan, piece P, and the captain's pick to confirm
  * them once on one card): the first start that finds them asks the first
  * mate once, through the real boot, and a later start does not ask again.
@@ -907,7 +907,7 @@ describe("directions saved before heard marks", () => {
   });
 
   it("ask the first mate to confirm them at the first start, and not after a restart", async () => {
-    userDataDir = scratchDir("infinitary-core-heard-");
+    userDataDir = scratchDir("miko-crew-core-heard-");
     quotaDir = quotaFixture("infinitary-core-heard-quota-");
     process.env.PI_OFFLINE = "1";
     const dir = join(userDataDir, "knowledge");
@@ -990,8 +990,8 @@ describe("the idle ladder across a restart", () => {
   });
 
   it("raises the overdue stall card at boot, once, and its Discard ends the task", async () => {
-    userDataDir = scratchDir("infinitary-core-idle-");
-    quotaDir = scratchDir("infinitary-core-idle-quota-");
+    userDataDir = scratchDir("miko-crew-core-idle-");
+    quotaDir = scratchDir("miko-crew-core-idle-quota-");
     writeFileSync(
       join(quotaDir, "snapshot.json"),
       JSON.stringify({ generatedAt: "2026-09-01T00:00:00.000Z", providers: [] }),
@@ -1028,7 +1028,7 @@ describe("the idle ladder across a restart", () => {
     core = await startCore(fakeHost(userDataDir).host);
     const booted = core;
     const stallCards = async () =>
-      (await booted.dispatch("inf:cards:list", [])).filter(
+      (await booted.dispatch("miko:cards:list", [])).filter(
         (card) => card.id === "card-stall-stuck-task",
       );
     await waitFor(() => booted.services.supervisor.cards.snapshot().length > 0, 10_000);
@@ -1043,7 +1043,7 @@ describe("the idle ladder across a restart", () => {
     booted.services.supervisor.watch.reconcileIdle(Date.now());
     expect(await stallCards()).toHaveLength(1);
 
-    await booted.dispatch("inf:cards:act", ["card-stall-stuck-task", "discard", "chrome"]);
+    await booted.dispatch("miko:cards:act", ["card-stall-stuck-task", "discard", "chrome"]);
     await waitFor(() => booted.services.tasks.get("stuck-task")?.status === "dropped", 10_000);
     expect(booted.services.tasks.get("stuck-task")?.closedReason).toBe("discarded");
     expect(await stallCards()).toEqual([]);
@@ -1060,8 +1060,8 @@ describe("the idle ladder across a restart", () => {
   // each computer's accounts through the computer port, so the port is there
   // before boot recovery runs.
   it("boots with work open on a home account a cut-off still holds, and tells the first mate once", async () => {
-    userDataDir = scratchDir("infinitary-core-cut-off-");
-    quotaDir = scratchDir("infinitary-core-cut-off-quota-");
+    userDataDir = scratchDir("miko-crew-core-cut-off-");
+    quotaDir = scratchDir("miko-crew-core-cut-off-quota-");
     writeFileSync(
       join(quotaDir, "snapshot.json"),
       JSON.stringify({ generatedAt: "2026-09-01T00:00:00.000Z", providers: [] }),
@@ -1127,7 +1127,7 @@ describe("the idle ladder across a restart", () => {
  */
 describe("a Claude Code installed on the computer a booted core runs on", () => {
   it("is never found", () => {
-    const bin = scratchDir("infinitary-core-installed-claude-");
+    const bin = scratchDir("miko-crew-core-installed-claude-");
     const installed = join(bin, process.platform === "win32" ? "claude.exe" : "claude");
     writeFileSync(installed, "#!/bin/sh\n", { mode: 0o755 });
 
@@ -1153,7 +1153,7 @@ describe("a microphone card an earlier version left", () => {
   });
 
   it("comes down at the next launch", async () => {
-    userDataDir = scratchDir("infinitary-core-mic-card-");
+    userDataDir = scratchDir("miko-crew-core-mic-card-");
     process.env.PI_OFFLINE = "1";
     const earlier = await startCore(fakeHost(userDataDir).host);
     core = earlier;
@@ -1163,7 +1163,7 @@ describe("a microphone card an earlier version left", () => {
       "macOS will ask for microphone access the first time you hold to talk.",
     );
     const ids = async (booted: Core) =>
-      (await booted.dispatch("inf:cards:list", [])).map((card) => card.id);
+      (await booted.dispatch("miko:cards:list", [])).map((card) => card.id);
     expect(await ids(earlier)).toContain("card-voice-mic-primer");
     await earlier.dispose();
 
@@ -1192,7 +1192,7 @@ describe("the captain's language choice at boot", () => {
   });
 
   it("speaks the saved choice over the computer's language before the core is handed back", async () => {
-    userDataDir = scratchDir("infinitary-core-language-");
+    userDataDir = scratchDir("miko-crew-core-language-");
     process.env.PI_OFFLINE = "1";
     const db = openDatabase(userDataDir);
     new SettingsStore(db).setAppearance({ ...DEFAULT_APPEARANCE, language: "ja" });
@@ -1227,7 +1227,7 @@ describe("a provider key in the environment at first launch", () => {
   });
 
   it("leaves the sign-in screen up on a packaged build with OPENAI_API_KEY set", async () => {
-    userDataDir = scratchDir("infinitary-core-env-key-");
+    userDataDir = scratchDir("miko-crew-core-env-key-");
     quotaDir = quotaFixture("infinitary-core-env-key-quota-");
     process.env.PI_OFFLINE = "1";
     process.env.OPENAI_API_KEY = "not-a-real-key";
@@ -1242,11 +1242,11 @@ describe("a provider key in the environment at first launch", () => {
           .some((model) => model.provider === "openai"),
       30_000,
     );
-    expect(await core.dispatch("inf:app:first-run", [])).toMatchObject({ gateOpen: true });
+    expect(await core.dispatch("miko:app:first-run", [])).toMatchObject({ gateOpen: true });
   }, 60_000);
 
   it("still counts a models.json provider whose key names an environment variable", async () => {
-    userDataDir = scratchDir("infinitary-core-env-key-");
+    userDataDir = scratchDir("miko-crew-core-env-key-");
     quotaDir = quotaFixture("infinitary-core-env-key-quota-");
     process.env.PI_OFFLINE = "1";
     process.env.INFINITARY_MOCK_PROVIDER_KEY = "not-a-real-key";
@@ -1260,7 +1260,7 @@ describe("a provider key in the environment at first launch", () => {
       () => auth.customProviderModels().some((model) => model.provider === MOCK_PROVIDER_ID),
       30_000,
     );
-    expect(await core.dispatch("inf:app:first-run", [])).toMatchObject({ gateOpen: false });
+    expect(await core.dispatch("miko:app:first-run", [])).toMatchObject({ gateOpen: false });
   }, 60_000);
 });
 
@@ -1282,7 +1282,7 @@ describe("a run from source on the person's own data", () => {
   });
 
   it("leaves the version the installed app recorded as the record's last", async () => {
-    userDataDir = scratchDir("infinitary-core-source-run-");
+    userDataDir = scratchDir("miko-crew-core-source-run-");
     process.env.PI_OFFLINE = "1";
     const installed = fakeHost(userDataDir).host;
     core = await startCore({ ...installed, app: { ...installed.app, version: "0.8.6-alpha.16" } });
@@ -1367,27 +1367,27 @@ describe("Batched pull requests across the update that starts it off", () => {
   });
 
   it("refuses the choice while off and keeps the runbook on for a project already batching", async () => {
-    userDataDir = scratchDir("infinitary-core-batches-");
+    userDataDir = scratchDir("miko-crew-core-batches-");
     process.env.PI_OFFLINE = "1";
     const earlier = await startCore(fakeHost(userDataDir).host);
     core = earlier;
     const batches = async (booted: Core) =>
-      (await booted.dispatch("inf:settings:runbooks:get", [])).find((book) => book.id === "batches")
+      (await booted.dispatch("miko:settings:runbooks:get", [])).find((book) => book.id === "batches")
         ?.enabled;
     expect(await batches(earlier)).toBe(false);
     const { repo } = await earlier.services.repos.setup({ kind: "init", name: "meter" });
     const origin = "https://github.com/o/meter.git";
     await git(repo.path, ["remote", "add", "origin", origin]);
-    await earlier.dispatch("inf:repos:configure", [repo.id, { origin, delivery: "direct-pr" }]);
+    await earlier.dispatch("miko:repos:configure", [repo.id, { origin, delivery: "direct-pr" }]);
     expect(
-      (await earlier.dispatch("inf:repos:list", [])).find((each) => each.id === repo.id),
+      (await earlier.dispatch("miko:repos:list", [])).find((each) => each.id === repo.id),
     ).toMatchObject({ batchesOffered: false });
     await expect(
-      earlier.dispatch("inf:repos:configure", [repo.id, { delivery: "queue-pr" }]),
+      earlier.dispatch("miko:repos:configure", [repo.id, { delivery: "queue-pr" }]),
     ).rejects.toThrow(BATCHES_OFF_REFUSAL);
-    await earlier.dispatch("inf:settings:runbooks:set", ["batches", true]);
+    await earlier.dispatch("miko:settings:runbooks:set", ["batches", true]);
     expect(
-      await earlier.dispatch("inf:repos:configure", [repo.id, { delivery: "queue-pr" }]),
+      await earlier.dispatch("miko:repos:configure", [repo.id, { delivery: "queue-pr" }]),
     ).toMatchObject({ delivery: "queue-pr", batchesOffered: true });
     // What an earlier version saved: a batched project and no switch for the runbook.
     earlier.services.settings.setRunbookStates({});
@@ -1396,7 +1396,7 @@ describe("Batched pull requests across the update that starts it off", () => {
     const next = await startCore(fakeHost(userDataDir).host);
     core = next;
     expect(await batches(next)).toBe(true);
-    await expect(next.dispatch("inf:settings:runbooks:set", ["batches", false])).rejects.toThrow(
+    await expect(next.dispatch("miko:settings:runbooks:set", ["batches", false])).rejects.toThrow(
       offerInUse(BATCHED_PULL_REQUESTS_OFFER, ["meter"]),
     );
     expect(await batches(next)).toBe(true);

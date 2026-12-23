@@ -31,7 +31,7 @@ describe("the first mate's merge_from", () => {
     const harness = setup({
       seedTasks: [
         // Still running: the combining task waits for it.
-        { id: "t-meter", title: "Cap the meter", status: "idle", branch: "inf/meter" },
+        { id: "t-meter", title: "Cap the meter", status: "idle", branch: "miko/meter" },
         // Not started yet: it waits for it too.
         { id: "t-gauge", title: "Cap the gauge", status: "queued" },
         { id: "t-dial", title: "Cap the dial", status: "queued" },

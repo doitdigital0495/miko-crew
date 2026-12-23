@@ -442,7 +442,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     ).toEqual(["captain"]);
     expect(h.events).toContainEqual({
       type: "firstmate_note",
-      text: `The card's browser for "Help me book a flight to Lisbon" had stopped when Infinitary quit, so its crewmate is told to open the site again and ask you anew.`,
+      text: `The card's browser for "Help me book a flight to Lisbon" had stopped when Miko Crew quit, so its crewmate is told to open the site again and ask you anew.`,
       taskId: expect.any(String),
     });
   });

@@ -96,7 +96,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
 
   beforeAll(() => {
     setStamps({ clock: Date.parse("2026-09-10T09:00:00.000Z"), entryId: 0 });
-    template = scratchDir("infinitary-r1-template-");
+    template = scratchDir("miko-crew-r1-template-");
     dir = template;
     buildFixture(dir);
     fixtureStamps = stamps();
@@ -119,7 +119,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
   beforeEach(() => {
     // Export the full immutable corpus once. Each mutation still runs the real
     // CLI against its own filesystem/database, never a shared writable input.
-    dir = scratchDir("infinitary-r1-");
+    dir = scratchDir("miko-crew-r1-");
     cpSync(template, dir, { recursive: true });
     // Fork headers contain an absolute parent path. Rebase that link too, so
     // a mutation of the copied parent cannot reach the shared template.

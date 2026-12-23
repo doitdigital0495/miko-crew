@@ -509,7 +509,7 @@ async function deliveryAsRead(
  * Prerequisites: the hermetic launcher and local git. Shared resources: none.
  */
 test("change evidence and permissions an older release saved read the same after the upgrade, and no kept merge is sent twice", async () => {
-  const userDataDir = scratchDir("infinitary-upgraded-delivery-");
+  const userDataDir = scratchDir("miko-crew-upgraded-delivery-");
   const project = seedChartProject(userDataDir);
   const github = await startGitHubStub();
   for (const [role, number] of Object.entries(CHART_PULLS)) {

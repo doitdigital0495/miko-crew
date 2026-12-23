@@ -23,7 +23,7 @@ const REPO_ROOT = join(__dirname, "../../..");
 const made: string[] = [];
 
 function workspace(): string {
-  const dir = scratchDir("infinitary-personal-");
+  const dir = scratchDir("miko-crew-personal-");
   made.push(dir);
   return dir;
 }
@@ -47,7 +47,7 @@ describe("seeding the workspace skills", () => {
       expect(readFileSync(skillPath(dir, id, "SKILL.md"), "utf8")).toContain(`name: ${id}`);
     }
     expect(readFileSync(skillPath(dir, DESIGN_SKILL_ID, "readme.md"), "utf8")).toContain(
-      "Infinitary — Design System",
+      "Miko Crew — Design System",
     );
     expect(readdirSync(skillPath(dir, DESIGN_SKILL_ID, "tokens")).sort()).toContain("colors.css");
   });
@@ -98,7 +98,7 @@ describe("seeding the workspace skills", () => {
     expect(readdirSync(skillPath(dir, "github-prs"))).toEqual(["SKILL.md"]);
   });
 
-  // The Infinitary rename (step 9) moved the design skill's folder: a
+  // The Miko Crew rename (step 9) moved the design skill's folder: a
   // workspace seeded before it keeps one design skill, the new one.
   it("takes away the design skill's copy under its name before the rename", async () => {
     const dir = workspace();

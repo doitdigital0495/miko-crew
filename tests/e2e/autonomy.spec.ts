@@ -60,7 +60,7 @@ const git = (...args: string[]) =>
   execFileSync("git", ["-C", repoDir, ...args], { encoding: "utf8" }).trim();
 
 test.beforeEach(async () => {
-  const userDataDir = scratchDir("infinitary-autonomy-");
+  const userDataDir = scratchDir("miko-crew-autonomy-");
   repoDir = seedRepo(userDataDir).repoDir;
   github = await startGitHubStub();
   github.servePull(CHANGE);

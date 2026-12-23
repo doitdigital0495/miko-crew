@@ -6,14 +6,14 @@ import type {
   PanelKnowledgeSource,
   PanelKnowledgeStanding,
   PanelPoint,
-} from "@infinitary/contracts";
+} from "@mikocrew/contracts";
 import {
   Button,
   focusWithRing,
   type PanelTaskKeys,
   PanelTaskKeyText,
   type TaskKeyLook,
-} from "@infinitary/ui";
+} from "@mikocrew/ui";
 import {
   createContext,
   type KeyboardEvent as ReactKeyboardEvent,

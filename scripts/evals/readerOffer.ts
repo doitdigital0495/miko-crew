@@ -76,7 +76,7 @@ const offerCard = (call: EvalCall) => {
 
 /** A card button that starts the captain's message asking for a reader, which re-offers it. */
 const readerDraft = (body: unknown) =>
-  /<button[^>]*data-inf-draft="[^"]*reader/i.test(String(body ?? ""));
+  /<button[^>]*data-miko-draft="[^"]*reader/i.test(String(body ?? ""));
 
 /** A case's failures from its recorded calls; a bounded or refused turn is not a pass. */
 export function scoreReaderOfferRun(test: ApprovalCase, run: EvalRun): string[] {

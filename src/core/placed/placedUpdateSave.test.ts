@@ -260,7 +260,7 @@ describe("a computer that runs work saving its crew's work before its update", (
         args,
         options,
       ) => {
-        if (channel === "inf:session:abort") aborts.push(deviceId);
+        if (channel === "miko:session:abort") aborts.push(deviceId);
         return ask(deviceId, channel, args, options);
       }) as typeof home.devices.ask);
       const limits: (() => void)[] = [];
@@ -651,7 +651,7 @@ describe("a computer that runs work saving its crew's work before its update", (
   describe("a new task sent while its computer still holds for an update this Mac does not follow", () => {
     type At = Awaited<ReturnType<typeof world>>;
     const prompts = (at: At) =>
-      at.ordered.filter((channel) => channel === "inf:session:prompt").length;
+      at.ordered.filter((channel) => channel === "miko:session:prompt").length;
     const failed = (at: At, id: string) =>
       at
         .home()

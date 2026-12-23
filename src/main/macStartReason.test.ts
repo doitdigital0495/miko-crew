@@ -12,7 +12,7 @@ const label = "com.getinfinitary.infinitary.run";
 // Issue #198: recorded on a macOS 26.6.2 Mac whose launchd held every start of the loaded job,
 // from one reload of it: the old job let go, then the new one loaded and never spawned.
 const held = [
-  "2026-12-01 06:51:43.115 Df launchd[1:767e17] [gui/501/com.getinfinitary.infinitary.run:] bootout initiated by: launchctl[11407]<-Infinitary[11372]",
+  "2026-12-01 06:51:43.115 Df launchd[1:767e17] [gui/501/com.getinfinitary.infinitary.run:] bootout initiated by: launchctl[11407]<-Miko Crew[11372]",
   "2026-12-01 06:51:43.115 Df launchd[1:767e17] [gui/501 [100023]:] removing service: com.getinfinitary.infinitary.run",
   "2026-12-01 06:51:43.115 Df launchd[1:767e17] [gui/501/com.getinfinitary.infinitary.run:] internal event: PETRIFIED, code = 0",
   "2026-12-01 06:51:43.122 Df launchd[1:767c40] [gui/501 [100023]:] pending spawn, domain in on-demand-only mode: com.getinfinitary.infinitary.run",

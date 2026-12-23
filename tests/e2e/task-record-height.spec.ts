@@ -191,7 +191,7 @@ test("a task record opened on an empty stage keeps one height from its first vis
  * the card's one scroller.
  */
 test("a long Activity scrolls in the record card's one scroller, never inside its frame", async () => {
-  const userDataDir = scratchDir("infinitary-record-activity-scroll-");
+  const userDataDir = scratchDir("miko-crew-record-activity-scroll-");
   const db = openDatabase(userDataDir);
   let at = Date.now() - 60 * 60_000;
   const tasks = new TaskService({ db, strict: true, now: () => (at += 60_000) });

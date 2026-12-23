@@ -145,7 +145,7 @@ describe("electron-builder configuration", () => {
 
   it("carries the D-15 naming", () => {
     expect(parsed.appId).toBe("com.getinfinitary.infinitary");
-    expect(parsed.productName).toBe("Infinitary");
+    expect(parsed.productName).toBe("Miko Crew");
   });
 
   it("targets macOS universal only (D-1)", () => {
@@ -569,7 +569,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
   it("asks for the microphone in our own words, in the release and the local app", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     expect((release.extendInfo as Record<string, unknown>).NSMicrophoneUsageDescription).toBe(
-      "Infinitary hears you only while you talk to it. What you say becomes text on this computer and is never stored.",
+      "Miko Crew hears you only while you talk to it. What you say becomes text on this computer and is never stored.",
     );
     expect(dev.extends).toBe("./electron-builder.yml");
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
@@ -586,7 +586,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     const info = release.extendInfo as Record<string, unknown>;
     expect(info.NSLocalNetworkUsageDescription).toBe(
-      "Infinitary lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac.",
+      "Miko Crew lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac.",
     );
     expect(info).not.toHaveProperty("NSBonjourServices");
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
@@ -598,13 +598,13 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * macOS shows this sentence when a crewmate's search reaches another
    * app's data (INF-1217: the captain chose "Build A: fewer searches,
    * explain and record"; docs/macos-privacy.md). Without it macOS shows
-   * only its own words, which never say why Infinitary asks.
+   * only its own words, which never say why Miko Crew asks.
    */
   it("says in our own words why a search reaches other apps' data, in the release and the local app", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     const info = release.extendInfo as Record<string, unknown>;
     expect(info.NSAppDataUsageDescription).toBe(
-      "A crewmate's search reached files that another app keeps. Infinitary's work rarely needs them, so Don't Allow is usually fine.",
+      "A crewmate's search reached files that another app keeps. Miko Crew's work rarely needs them, so Don't Allow is usually fine.",
     );
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
       "NSAppDataUsageDescription",
@@ -685,7 +685,7 @@ function plantAppGit(contents: string): void {
 
 // Synthetic single-arch Mach-O stubs + license file for the bundled Tailscale helper.
 function plantAppTailscale(contents: string): void {
-  const srcFile = join(scratchDir("infinitary-ts-stub-"), "stub.c");
+  const srcFile = join(scratchDir("miko-crew-ts-stub-"), "stub.c");
   writeFileSync(
     srcFile,
     '#include <stdio.h>\nint main(void) { puts("infinitary-tailscale 1.106.4"); return 0; }\n',
@@ -736,7 +736,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
       "Contents/MacOS/Infinitary",
       "Contents/MacOS/Infinitary Background",
       "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
-      "Contents/Frameworks/Infinitary Helper.app/Contents/MacOS/Infinitary Helper",
+      "Contents/Frameworks/MikoCrew Helper.app/Contents/MacOS/Infinitary Helper",
       `${unpacked}/better-sqlite3/build/Release/better_sqlite3.node`,
       // F14: no Claude client ships, so none may pass as single-arch.
       `${unpacked}/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude`,
@@ -758,7 +758,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
    * koffi's two single-arch addons exactly where electron-builder unpacks them.
    */
   function fixtureApp(): string {
-    const app = join(scratchDir("infinitary-verify-app-"), "Infinitary.app");
+    const app = join(scratchDir("miko-crew-verify-app-"), "Infinitary.app");
     const contents = join(app, "Contents");
     mkdirSync(join(contents, "MacOS"), { recursive: true });
     mkdirSync(join(contents, "Resources"), { recursive: true });
@@ -768,7 +768,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>com.getinfinitary.infinitary</string>
-<key>CFBundleExecutable</key><string>Infinitary</string>
+<key>CFBundleExecutable</key><string>Miko Crew</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>1.2.3</string>
 </dict></plist>
@@ -802,7 +802,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
     const main = join(contents, "MacOS", "Infinitary");
     execFileSync("lipo", ["-create", ...addons, "-output", main]);
     chmodSync(main, 0o755);
-    const background = join(contents, "MacOS", "Infinitary Background");
+    const background = join(contents, "MacOS", "Miko Crew Background");
     writeFileSync(background, readFileSync(main));
     chmodSync(background, 0o755);
     return app;
@@ -877,7 +877,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
     const result = verifyApp(app);
     expect(result.status).toBe(1);
     expect(result.stderr).toMatch(
-      /^verify-app: single-arch Mach-O outside mac\.x64ArchFiles: .*\/Contents\/MacOS\/Infinitary Background \(/m,
+      /^verify-app: single-arch Mach-O outside mac\.x64ArchFiles: .*\/Contents\/MacOS\/MikoCrew Background \(/m,
     );
   });
 
@@ -957,7 +957,7 @@ describe("verify-app and the git helper", () => {
   it.skipIf(process.platform !== "darwin")(
     "fails a bundle whose git helper is missing or not executable",
     () => {
-      const app = join(scratchDir("infinitary-verify-askpass-"), "Infinitary.app");
+      const app = join(scratchDir("miko-crew-verify-askpass-"), "Infinitary.app");
       const contents = join(app, "Contents");
       mkdirSync(join(contents, "MacOS"), { recursive: true });
       mkdirSync(join(contents, "Resources"), { recursive: true });
@@ -967,14 +967,14 @@ describe("verify-app and the git helper", () => {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>com.getinfinitary.infinitary</string>
-<key>CFBundleExecutable</key><string>Infinitary</string>
+<key>CFBundleExecutable</key><string>Miko Crew</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>1.2.3</string>
 </dict></plist>
 `,
       );
       writeFileSync(join(contents, "Resources", "app.asar"), "");
-      for (const file of ["Infinitary", "Infinitary Background"]) {
+      for (const file of ["Miko Crew", "Miko Crew Background"]) {
         const executable = join(contents, "MacOS", file);
         writeFileSync(executable, "#!/bin/sh\n");
         chmodSync(executable, 0o755);
@@ -1011,7 +1011,7 @@ describe("the signed channel workflow", () => {
     "refuses a bundle whose version fields are not the release's numeric core, before launching it",
     () => {
       const standIn = (short: string, build: string) => {
-        const app = join(scratchDir("infinitary-launch-gate-"), "Infinitary.app");
+        const app = join(scratchDir("miko-crew-launch-gate-"), "Infinitary.app");
         mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
         const entries = { CFBundleShortVersionString: short, CFBundleVersion: build };
         writeFileSync(
@@ -1057,9 +1057,9 @@ describe("the signed channel workflow", () => {
       // The stand-in is Electron's own process tree with the app's quit
       // shape and a child that outlives it (tests/fixtures/launch-gate-app).
       const { app, version } = launchGateApp();
-      const profiles = scratchDir("infinitary-launch-gate-profiles-");
-      const home = scratchDir("infinitary-launch-gate-home-");
-      const witness = scratchDir("infinitary-launch-gate-witness-");
+      const profiles = scratchDir("miko-crew-launch-gate-profiles-");
+      const home = scratchDir("miko-crew-launch-gate-home-");
+      const witness = scratchDir("miko-crew-launch-gate-witness-");
       const gate = await runGate(join(root, "scripts", "check-app-launch.sh"), [app, version], {
         ...process.env,
         TMPDIR: profiles,
@@ -1087,8 +1087,8 @@ describe("the signed channel workflow", () => {
       // stand-in starts one in a session of its own that names the home only
       // in its environment, as the core starts the login shell.
       const { app } = launchGateApp();
-      const homes = scratchDir("infinitary-data-folder-homes-");
-      const witness = scratchDir("infinitary-data-folder-witness-");
+      const homes = scratchDir("miko-crew-data-folder-homes-");
+      const witness = scratchDir("miko-crew-data-folder-witness-");
       const check = await runGate(
         join(root, "scripts", "check-user-data-dir.sh"),
         [app, "launch-gate-app"],
@@ -1117,7 +1117,7 @@ describe("the signed channel workflow", () => {
 function launchGateApp(): { app: string; version: string } {
   const fixture = join(root, "tests", "fixtures", "launch-gate-app");
   const version: string = JSON.parse(readFileSync(join(fixture, "package.json"), "utf8")).version;
-  const app = join(scratchDir("infinitary-launch-gate-"), "Infinitary.app");
+  const app = join(scratchDir("miko-crew-launch-gate-"), "Infinitary.app");
   cpSync(join(dirname(electronBinary()), "..", ".."), app, {
     recursive: true,
     verbatimSymlinks: true,
@@ -1299,9 +1299,9 @@ describe("the alpha (roadmap 1.2)", () => {
   });
 
   // The captain's site address (FI3-1780's question 4, INF-12): every cask,
-  // on Infinitary's tap and Firstmate 3000's, links to Infinitary's website,
+  // on Miko Crew's tap and Firstmate 3000's, links to Miko Crew's website,
   // never a repository.
-  it("points the cask's homepage at Infinitary's website, never a repository", () => {
+  it("points the cask's homepage at Miko Crew's website, never a repository", () => {
     const oldCask = renderCask(
       "stable",
       {
@@ -1333,9 +1333,9 @@ describe("the alpha (roadmap 1.2)", () => {
         /Feedback is welcome on Discord: https:\/\/discord\.gg\/Wsy2NpnZDu$/,
       );
     }
-    expect(notice).toMatch(/^Infinitary is in alpha: a pre-release build/);
+    expect(notice).toMatch(/^Miko Crew is in alpha: a pre-release build/);
     expect(notice).toContain(
-      "The public home for Infinitary’s source code and releases is https://github.com/infinitary-labs/infinitary-apps.",
+      "The public home for Miko Crew’s source code and releases is https://github.com/infinitary-labs/infinitary-apps.",
     );
     expect(notice).toContain("https://getinfinitary.com/privacy");
     expect(notice).toContain("no warranty");
@@ -1372,7 +1372,7 @@ describe("the alpha (roadmap 1.2)", () => {
     "passes Homebrew's own style cops (the real consumer's read of both casks)",
     () => {
       // Homebrew reads a file as a cask by its place under Casks/, as in the tap.
-      const dir = join(scratchDir("infinitary-cask-"), "Casks");
+      const dir = join(scratchDir("miko-crew-cask-"), "Casks");
       mkdirSync(dir);
       const stable = join(dir, "infinitary.rb");
       const alpha = join(dir, "infinitary@alpha.rb");

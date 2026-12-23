@@ -26,16 +26,16 @@ function homeKeeping(list: OwnList) {
   const settings = new SettingsStore(openInMemoryDatabase());
   let hear: HomeLinkOptions["onPush"] = () => {};
   const service = new ShellPreferencesService(settings, (channel, payload) => {
-    if (channel === "inf:shell:preferences") hear(channel, payload, false);
+    if (channel === "miko:shell:preferences") hear(channel, payload, false);
   });
   service.setOwnList(list);
   const asked: string[] = [];
   const invoke = async (channel: string, args: unknown[]) => {
     asked.push(channel);
-    if (channel === "inf:shell:preferences") return service.get();
-    if (channel === "inf:settings:own-list:get") return service.ownList();
-    if (channel === "inf:settings:own-list:join") return service.joinOwnList(args[0] as OwnList);
-    if (channel === "inf:settings:own-list:remove")
+    if (channel === "miko:shell:preferences") return service.get();
+    if (channel === "miko:settings:own-list:get") return service.ownList();
+    if (channel === "miko:settings:own-list:join") return service.joinOwnList(args[0] as OwnList);
+    if (channel === "miko:settings:own-list:remove")
       return service.removeOwn(args[0] as OwnListRemoval);
     return null;
   };
@@ -103,7 +103,7 @@ function viewKeeping(
   });
   views.push(view);
   const look = async () =>
-    (await view.dispatch("inf:settings:appearance:get", [])) as ShellPreferences["appearance"];
+    (await view.dispatch("miko:settings:appearance:get", [])) as ShellPreferences["appearance"];
   return { view, joined, dir, look, welcome: () => caughtUp?.("reload") };
 }
 
@@ -199,17 +199,17 @@ it("follows the list's changes there, and Remove here takes one off every comput
   home.service.setOwnList({ themes: [MOSS, DUSK] });
   expect((await look()).ownColorThemes).toEqual([MOSS, DUSK]);
   // A window's save carrying an older copy of the list keeps the one heard.
-  await view.dispatch("inf:settings:appearance:set", [{ ...(await look()), ownColorThemes: [] }]);
+  await view.dispatch("miko:settings:appearance:set", [{ ...(await look()), ownColorThemes: [] }]);
   expect((await look()).ownColorThemes).toEqual([MOSS, DUSK]);
 
   expect(
-    await view.dispatch("inf:settings:own-list:remove", [{ kind: "theme", id: "own-moss" }]),
+    await view.dispatch("miko:settings:own-list:remove", [{ kind: "theme", id: "own-moss" }]),
   ).toEqual({ styles: [RAIN], themes: [DUSK] });
   expect(home.service.ownList().themes).toEqual([DUSK]);
   const after = await look();
   expect(after.theme).toBe("dark");
   expect(after.colorTheme).toBeUndefined();
-  await view.dispatch("inf:settings:own-list:remove", [{ kind: "style", id: "own-rain" }]);
+  await view.dispatch("miko:settings:own-list:remove", [{ kind: "style", id: "own-rain" }]);
   expect((await look()).ambientStyle).toBe(DEFAULT_AMBIENT_STYLE);
   expect(home.service.ownList()).toEqual({ styles: [], themes: [DUSK] });
 
@@ -239,7 +239,7 @@ it("keeps what it wears and plays through a switch to a first mate whose list la
   await show(studio, top);
   const onPro = await show(pro, join(top, "kept", "pro"));
   const wearing = { ...(await onPro.look()), colorTheme: "own-moss", ambientStyle: "own-rain" };
-  await onPro.view.dispatch("inf:settings:appearance:set", [wearing]);
+  await onPro.view.dispatch("miko:settings:appearance:set", [wearing]);
 
   const onStudio = await show(studio, top);
   expect(await onStudio.look()).toMatchObject({
@@ -248,13 +248,13 @@ it("keeps what it wears and plays through a switch to a first mate whose list la
     ambientStyle: "own-rain",
   });
   // A save from Settings on Studio sends the whole look it was served, picks and all.
-  await onStudio.view.dispatch("inf:settings:appearance:set", [
+  await onStudio.view.dispatch("miko:settings:appearance:set", [
     { ...(await onStudio.look()), size: 110 },
   ]);
   const back = await show(pro, join(top, "kept", "pro"));
   expect(await back.look()).toMatchObject({ colorTheme: "own-moss", ambientStyle: "own-rain" });
 
-  // Removed on MacBook Pro while Studio is shown: shown again, it wears Dark and plays Infinitary.
+  // Removed on MacBook Pro while Studio is shown: shown again, it wears Dark and plays Miko Crew.
   await show(studio, top);
   pro.service.removeOwn({ kind: "theme", id: "own-moss" });
   pro.service.removeOwn({ kind: "style", id: "own-rain" });
@@ -280,12 +280,12 @@ it("keeps its own list facing a first mate from before the one list, and removes
   await new Promise<void>((resolve) => setImmediate(resolve));
   expect(joined.ownListJoined()).toBe(false);
   expect(home.asked.filter((channel) => channel.includes("own-list"))).toEqual([]);
-  await view.dispatch("inf:settings:appearance:set", [
+  await view.dispatch("miko:settings:appearance:set", [
     { ...(await look()), ownColorThemes: [DUSK, MOSS] },
   ]);
   expect((await look()).ownColorThemes).toEqual([DUSK, MOSS]);
   expect(
-    await view.dispatch("inf:settings:own-list:remove", [{ kind: "theme", id: "own-dusk" }]),
+    await view.dispatch("miko:settings:own-list:remove", [{ kind: "theme", id: "own-dusk" }]),
   ).toEqual({ styles: [], themes: [MOSS] });
   expect((await look()).colorTheme).toBeUndefined();
   expect(home.asked.filter((channel) => channel.includes("own-list"))).toEqual([]);

@@ -86,7 +86,7 @@ async function send(page: Page, text: string) {
  * (`docs/forge.md`, "Bitbucket pull requests").
  */
 async function openedOnBitbucket() {
-  const userDataDir = scratchDir("infinitary-bitbucket-delivery-");
+  const userDataDir = scratchDir("miko-crew-bitbucket-delivery-");
   const bare = join(userDataDir, "bitbucket-field-notes.git");
   git("init", "--bare", "--initial-branch=main", bare);
   const dir = join(userDataDir, "field-notes");
@@ -267,7 +267,7 @@ async function seededMerge(
   crewVerdict?: "ready" | "red",
   signedIn = true,
 ) {
-  const userDataDir = scratchDir("infinitary-bitbucket-merge-");
+  const userDataDir = scratchDir("miko-crew-bitbucket-merge-");
   const taskId = "notestask";
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");

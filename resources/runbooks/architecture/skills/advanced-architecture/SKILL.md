@@ -96,7 +96,7 @@ A change that moves nothing on the map, such as a docs edit, gets no change view
 ## Drawing it on a card
 
 Copy `parts/map.html` into a card body whole and fill in only its JSON block.
-Its last line, `<script data-inf-part="map"></script>`, names the map's code, which the app puts in its place wherever the card is drawn, so keep it exactly as it is.
+Its last line, `<script data-miko-part="map"></script>`, names the map's code, which the app puts in its place wherever the card is drawn, so keep it exactly as it is.
 The block holds:
 
 - `maps`: every map file to draw, keyed by its folder (`""` for the top).

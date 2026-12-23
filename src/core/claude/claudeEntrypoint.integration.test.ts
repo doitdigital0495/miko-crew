@@ -19,7 +19,7 @@ import { locateClaudeTranscript } from "./claudeTranscript";
 
 /**
  * INF-1627's accepted workaround for Claude Code issue 97074: identify
- * Infinitary truthfully, even when the host inherited another entrypoint.
+ * Miko Crew truthfully, even when the host inherited another entrypoint.
  * Real client requests and persisted messages, not just SDK options, own
  * the transport fact. Dummy credentials and a local API keep this check
  * independent of Anthropic's accounting and the person's sign-in.
@@ -39,7 +39,7 @@ afterAll(async () => {
 
 type Shape = "crewmate" | "seat" | "question";
 function boxed(shape: Shape) {
-  const home = scratchDir("infinitary-claude-entrypoint-");
+  const home = scratchDir("miko-crew-claude-entrypoint-");
   const cwd = join(home, "repo");
   mkdirSync(cwd);
   const client = resolveClaudeExecutable();
@@ -50,7 +50,7 @@ function boxed(shape: Shape) {
   const spec: SessionSpec =
     shape === "crewmate"
       ? crewmateSessionSpec(
-          appPathsFor(scratchDir("infinitary-entrypoint-app-")),
+          appPathsFor(scratchDir("miko-crew-entrypoint-app-")),
           { ...crewmateToolDelegate(), machineId: LOCAL_MACHINE_ID, cwd },
           binding,
         )
@@ -143,7 +143,7 @@ function expectTranscript(box: ReturnType<typeof boxed>, entrypoint: string, tur
   );
 }
 
-describe("Infinitary's Claude launch identity on the real client", () => {
+describe("Miko Crew's Claude launch identity on the real client", () => {
   for (const shape of ["crewmate", "seat", "question"] as const) {
     it(`identifies the ${shape}'s requests and persisted messages as infinitary`, async () => {
       const box = boxed(shape);

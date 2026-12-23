@@ -46,11 +46,11 @@ Si l’ordinateur de travail est déconnecté quand l’ordinateur principal dé
 
 Le navigateur s’exécute sur l’ordinateur où s’exécute la tâche, et appartient à cette seule tâche.
 Il démarre vide et déconnecté de tout, séparé de votre propre navigateur, si bien qu’il n’utilise jamais les connexions, l’historique ni les mots de passe enregistrés de votre navigateur.
-Quand Google Chrome ou Microsoft Edge est installé sur cet ordinateur, le navigateur de la tâche s’exécute dedans, séparé de la même façon ; sinon, il utilise celui d’Infinitary.
+Quand Google Chrome ou Microsoft Edge est installé sur cet ordinateur, le navigateur de la tâche s’exécute dedans, séparé de la même façon ; sinon, il utilise celui de Miko Crew.
 Sur un ordinateur géré par votre organisation, son administrateur peut imposer Chrome ou Edge : chaque navigateur démarre alors avec un profil neuf, sous la stratégie de navigateur de l’organisation, et si aucun n’est utilisable, le navigateur ne s’ouvre pas, et l’équipier et l’onglet Navigateur disent pourquoi.
 Sa fenêtre reste réduite, et les images que l’équipier prend de la page ne l’amènent jamais sur votre écran.
 Elle peut apparaître un instant quand un site ouvre une deuxième page, et sous Linux aussi quand le navigateur s’ouvre.
-Sous Linux, un clic dans la page peut aussi la faire passer au premier plan et lui donner le clavier, et Infinitary demande alors à Chrome de la réduire à nouveau.
+Sous Linux, un clic dans la page peut aussi la faire passer au premier plan et lui donner le clavier, et Miko Crew demande alors à Chrome de la réduire à nouveau.
 Rien de ce que demande une page ne s’ouvre dans votre propre navigateur ni dans une autre app.
 Une connexion qui tente d’ouvrir une app de votre ordinateur, comme un authentificateur, est refusée elle aussi.
 Quand vous avez le contrôle, la ligne sous la barre d’adresse le dit : connectez-vous autrement, par exemple avec un code.
@@ -65,7 +65,7 @@ Pendant que l’équipier pilote, le navigateur refuse une page qui demande votr
 Un site qui demande une clé d’accès apprend qu’il n’y en a pas, et propose donc un autre moyen, comme un mot de passe ou un code.
 Quand une page a besoin d’une connexion, d’un code ou d’un paiement, l’équipier vous le demande ([voir plus bas](#when-a-page-needs-you)).
 
-Le navigateur s’arrête quand l’équipier le ferme, quand vous appuyez sur **Arrêter le navigateur**, quand sa tâche se ferme, après 30 minutes sans usage pendant que personne ne regarde, ou quand Infinitary quitte.
+Le navigateur s’arrête quand l’équipier le ferme, quand vous appuyez sur **Arrêter le navigateur**, quand sa tâche se ferme, après 30 minutes sans usage pendant que personne ne regarde, ou quand Miko Crew quitte.
 Chaque ordinateur fait tourner à la fois autant de navigateurs de tâche que sa mémoire le permet : un pour 4 Go, au plus un par processeur, et jamais plus de 16.
 Un ordinateur de 16 Go en fait tourner quatre, un de 8 Go deux.
 
@@ -116,7 +116,7 @@ Pendant que vous avez le contrôle :
 - vous pouvez saisir ou coller une adresse web dans le champ d’adresse, où un clic ou ⌥⌘L (Ctrl+Alt+L sous Linux et Windows) vous place, puis appuyer sur Entrée pour l’ouvrir ; rien n’enregistre ce que vous y saisissez, si bien qu’un lien de connexion reçu par e-mail n’a jamais à passer par une carte ;
 - un site web qui ne répond pas en https, ou un lien qui mène à du http simple, propose **Ouvrir en http** dans la ligne sous le champ d’adresse ; votre clic ouvre ce site en http jusqu’à ce que vous rendiez le contrôle, le champ indique **Non sécurisé** tant que vous y êtes, et l’équipier n’ouvre toujours les sites web qu’en https ;
 - une page qui demande votre caméra, votre micro, votre presse-papiers ou vos notifications vous le demande sur une ligne au-dessus de la page, avec **Autoriser une fois** et **Pas maintenant**, et Rendre le contrôle reprend ce que vous avez autorisé ;
-- une page qui demande un fichier ouvre pour vous le sélecteur de fichiers d’Infinitary.
+- une page qui demande un fichier ouvre pour vous le sélecteur de fichiers de Miko Crew.
 
 Une fois le contrôle rendu, l’équipier jette un œil neuf sur la page.
 Il ne lit pas ce que vous avez tapé dans les champs de la page : ils apparaissent remplis, avec leurs mots masqués.
@@ -187,12 +187,12 @@ Si une connexion gardée n’a pas connecté la page, la carte suivante propose 
 
 Certains sites demandent un identifiant que l'équipage peut utiliser seul, comme un compte à part créé pour un site de comptabilité.
 Dans Réglages → **Secrets**, sous **Sites connectés**, appuyez sur **Ajouter une connexion**, saisissez le site, un nom d'utilisateur et un mot de passe, puis choisissez la règle, **L’utiliser sans demander** ou **Me demander à chaque fois**.
-Infinitary garde les deux valeurs dans Secrets, où vous seul voyez qu'elles existent.
+Miko Crew garde les deux valeurs dans Secrets, où vous seul voyez qu'elles existent.
 Sur un ordinateur qui pilote votre premier officier depuis un autre, le même formulaire se trouve dans Réglages → **Général**, sous **Connexions aux sites web**.
 
-Quand le navigateur d'une tâche est sur une page de ce site, le équipier demande à Infinitary de se connecter, et Infinitary saisit le nom d'utilisateur et le mot de passe dans le formulaire de connexion de la page, aussi quand il se trouve dans un cadre du même site.
+Quand le navigateur d'une tâche est sur une page de ce site, le équipier demande à Miko Crew de se connecter, et Miko Crew saisit le nom d'utilisateur et le mot de passe dans le formulaire de connexion de la page, aussi quand il se trouve dans un cadre du même site.
 L'équipier ne lit jamais ces valeurs : les champs affichent « (value hidden) », aucune image n'est prise tant qu'un champ en contient une, et l'Activité de la tâche indique chaque usage de votre identifiant, sans les valeurs.
-Infinitary n'appuie jamais sur le bouton du formulaire ; l'équipier ou vous le faites.
+Miko Crew n'appuie jamais sur le bouton du formulaire ; l'équipier ou vous le faites.
 Il ne saisit un mot de passe que dans un champ de mot de passe, que sur une page du site pour lequel vous l'avez gardé, et jamais en http simple.
 Un code envoyé sur votre téléphone n'est pas couvert : connectez-vous vous-même.
 Avec **Me demander à chaque fois**, la tâche demande d'abord sur sa carte, et **Utiliser ma connexion à example.com** l'autorise à saisir.
@@ -243,5 +243,5 @@ Un fichier qu’il n’a pas est à vous de le donner : il vous le demande sur 
 Une tâche qui s’exécute sur un autre de vos ordinateurs y a son navigateur.
 Vous le regardez et en prenez le contrôle depuis n’importe quelle fenêtre, comme pour un navigateur de cet ordinateur.
 Cet ordinateur garde ses propres sites connectés, et la liste des [sites privés](#private-sites) s’y applique aussi.
-Une page là-bas qui demande un fichier pendant que vous avez le contrôle attend l’équipier, car le sélecteur de fichiers d’Infinitary ne peut pas joindre cet ordinateur.
+Une page là-bas qui demande un fichier pendant que vous avez le contrôle attend l’équipier, car le sélecteur de fichiers de Miko Crew ne peut pas joindre cet ordinateur.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).

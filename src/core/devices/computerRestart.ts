@@ -52,7 +52,7 @@ export type RestartHost = {
 };
 
 /**
- * Restart (docs/devices.md, "Restarting"): starts Infinitary on a computer
+ * Restart (docs/devices.md, "Restarting"): starts Miko Crew on a computer
  * that runs work again. Its crew's work is saved first, for at most
  * `RESTART_SAVE_MS`, while it answers. A Mac or Linux computer added by its
  * address restarts over this computer's SSH, which works even when its

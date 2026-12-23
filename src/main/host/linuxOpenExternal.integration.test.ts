@@ -14,7 +14,7 @@ import { openExternalOnLinux } from "./linuxOpenExternal";
 const dirs: string[] = [];
 
 function scratchDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), "inf-linux-open-"));
+  const dir = mkdtempSync(join(tmpdir(), "miko-linux-open-"));
   dirs.push(dir);
   return dir;
 }

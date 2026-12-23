@@ -29,7 +29,7 @@ Tokens, helper classes and on-brand prose are now an authoring PREFERENCE that t
 ### What the removal added, in the same change
 
 - **Effect-bearing actions are host chrome's alone.**
-  The one live vector the sanitizer never touched: a card's own script could call `inf.action(id)` for an action carrying a merge effect and merge its own PR at mount, before the captain had read the card.
+  The one live vector the sanitizer never touched: a card's own script could call `miko.action(id)` for an action carrying a merge effect and merge its own PR at mount, before the captain had read the card.
   The host now declares only the card's effect-FREE actions to the frame (`bridgeActionIds` in `src/renderer/src/cards/bridgeActions.ts`), so the bridge refuses the rest with `action_not_declared`.
   The core also checks the current card at dispatch time and refuses an effect-bearing action from a frame, so an in-place revision cannot reopen the path through a stale declaration.
   A settle, an `open`, or a host op happens only when the captain clicks the footer button React renders (`tests/e2e/card-effect-gate.spec.ts`).
@@ -65,9 +65,9 @@ What changed is where a script-bearing body is served, not what the frame may do
   The sandbox tokens, every CSP directive and the hashes are unchanged; the bridge gained one host message, `activate`, and a `held` flag on `resize`, and `FRAME_BRIDGE_SHA256` moved with it.
   A prepared page runs none of the card's own code, so a prepared card can make no sound, run no timer and ask nothing of the host before it is shown.
 - What a script can reach.
-  The same as the bridge: `inf.action(id, value)` for the card's declared ids (undeclared ids refused, values bounded), `inf.onTheme`, `inf.subscribe` against the reads its crewmate declared while the card is open, and an empty declaration otherwise (always `read_not_declared`; Live reads on a crewmate's card, below), `inf.fetch` (refused, no grant), resize, link, picture, task-key and draft notifications - minus the card's effect-bearing actions, which are never declared to the frame.
+  The same as the bridge: `miko.action(id, value)` for the card's declared ids (undeclared ids refused, values bounded), `miko.onTheme`, `miko.subscribe` against the reads its crewmate declared while the card is open, and an empty declaration otherwise (always `read_not_declared`; Live reads on a crewmate's card, below), `miko.fetch` (refused, no grant), resize, link, picture, task-key and draft notifications - minus the card's effect-bearing actions, which are never declared to the frame.
 - Words for the message box (FI3-1164).
-  A `data-inf-draft` button's press posts the `draft` message: one line of at most 500 characters, from the document the frame shows.
+  A `data-miko-draft` button's press posts the `draft` message: one line of at most 500 characters, from the document the frame shows.
   The window takes it only from the card on screen whose frame holds its focus - the captain's own click or key, which a script cannot give - and only while the message box is not held, then puts the words at the start of the box with the caret after them.
   It sends nothing: the worst a body can do is put words in front of the captain, who reads them in the box before anything leaves, as with text the captain pastes.
   No `window.infinitary`, no parent DOM, no storage, no network, no top-level navigation, no popups, no forms.
@@ -77,7 +77,7 @@ What changed is where a script-bearing body is served, not what the frame may do
 The captain's ask: let cards read what the first mate, Settings and custom panels read, through the same interface and no new one.
 What a card's script may reach grows by exactly what a custom panel's manifest may name: reads from `PANEL_READ_NAMES` and published views through the `sql` read.
 The sandbox tokens, every CSP directive, the bridge and `FRAME_BRIDGE_SHA256` are unchanged, and the frame's network stays closed.
-A read's answer can still leave the frame by one path: the card's script may raise one of its declared actions that carries no effect, with a value of up to 4 KB and no click, while the card is shown (`inf.action`, source `frame` in `src/core/orchestrator/cardActions.ts`), and its crewmate is told what the script chose.
+A read's answer can still leave the frame by one path: the card's script may raise one of its declared actions that carries no effect, with a value of up to 4 KB and no click, while the card is shown (`miko.action`, source `frame` in `src/core/orchestrator/cardActions.ts`), and its crewmate is told what the script chose.
 INF-5531's approved plan accepted that path, as a panel's own code has it: a crewmate's card is trusted like a panel a crewmate builds, the listed reads are tasks, pull requests and knowledge a crewmate mostly reads already or low-stakes facts such as allowances and computer load, and no published view carries an account id or a path.
 Such an action runs no effect and authorizes nothing (script-triggered actions authorize nothing, `primitives/cards-and-consent.md`).
 
@@ -147,7 +147,7 @@ The test load catches a file whose structure is sound and whose data is not, suc
   So the sanitizer and the card's own renderer process are the boundary for every font a card draws; the host's check and its test load only show that a font the body names by path is a font that works, and stop nothing a card's own script sets out to load.
 
 **Other computers.**
-A crewmate on a computer that runs work has the check and the test load run there, by that computer's own probe, and sends each kept copy home before the card (`inf:work:typeface`), which the home keeps only under that task's own id; a paired view asks the home for a font by its minted name (`inf:cards:typeface`), and its own frame scheme serves the answer, never a path.
+A crewmate on a computer that runs work has the check and the test load run there, by that computer's own probe, and sends each kept copy home before the card (`miko:work:typeface`), which the home keeps only under that task's own id; a paired view asks the home for a font by its minted name (`miko:cards:typeface`), and its own frame scheme serves the answer, never a path.
 The home keeps what that computer sends as it keeps its pictures, trusting the check the paired computer ran; the frame's sanitizer and its process of its own still stand between those bytes and the home's own window.
 
 ## Data files for a card's script (INF-3989)
@@ -160,16 +160,16 @@ The frame's policy is unchanged: `connect-src` stays at none, no host of the fra
 
 - The host's check at `emit_card`: a contained regular file of at most 8 MB, UTF-8 text that parses as JSON, its bytes the ones counted and copied, named by those bytes under that task's own id.
 - The bridge's `data` request carries an address, never a path; the window answers only a minted name (`<taskId>-<32 hex>.json`, parsed by `@shared/cardPictures`) that the card's own body carries (`FrameMountSpec.data`), counted against `FRAME_MAX_IN_FLIGHT`, and refuses anything else.
-- The `inf:cards:data` read answers a minted name from `crewmates/<taskId>/cards/` alone: no path segments, no listing.
+- The `miko:cards:data` read answers a minted name from `crewmates/<taskId>/cards/` alone: no path segments, no listing.
 - The answer is text handed to the card's own script, which runs in its sandboxed frame as it would with the same data in its body; nothing in the text is run by the host.
 - A copied address reaches only data the captain already has, as with pictures.
-- A computer that runs work checks the file there and sends it home before the card as a card's media; the phone asks its Mac for the text the same way, from its trusted parent page alone (`ios/Infinitary/CardRuntime/cardHost.ts`).
+- A computer that runs work checks the file there and sends it home before the card as a card's media; the phone asks its Mac for the text the same way, from its trusted parent page alone (`ios/MikoCrew/CardRuntime/cardHost.ts`).
 - The bridge gained one request verb, `data`, and one refusal code, `data_failed`; `FRAME_BRIDGE_SHA256` moved with it.
 
 ## The app's own parts in card bodies
 
 The captain asked whether a card could import code it repeats, so it would not count toward the card's size ("does our cards not support importing repetitive boilerplates, avoiding counting them in the card size?").
-A body names one of the app's own parts with an empty `<script data-inf-part="map"></script>`, and each reader puts its own build's style and script for that part in its place (`docs/card-authoring.md`, "Parts by reference").
+A body names one of the app's own parts with an empty `<script data-miko-part="map"></script>`, and each reader puts its own build's style and script for that part in its place (`docs/card-authoring.md`, "Parts by reference").
 The frame's policy is unchanged: the part's script is an inline script of the served markup, pinned by its hash like any other, and nothing is fetched.
 
 **Layers.**
@@ -250,9 +250,9 @@ So the two sources are paths of the shell's own scheme, answered in-process, and
 1. Server side.
    `app-frame://lib/` answers only a file named in the pins the main build baked in when it built the lib (`scripts/frame-lib.ts` -> `virtual:fm-frame-lib`), and only while that file's bytes still hash to the pin; any other name, a traversal, or drifted bytes is a 404.
    In a packaged app the lib and the pins are both inside the integrity-checked archive.
-   `app-frame://panel-<id>/` answers only the `.mjs` files the registry read and hashed when it mounted that panel - bytes held in memory, so a file written to the cache afterwards reaches no frame - and the registry asks the first mate for the graph's files by source, id and version (`inf:plugins:files`), which answers only for a panel of the mount's source it serves right now at exactly that version (`PersonalExtensions.framePanelDir`): never a removed panel's, a stale version, an added panel's graph under the captain's name or the other way round, a crewmate's draft unless the mount asked for that draft and the window is on the first mate's own computer, or anything while the switch is off.
+   `app-frame://panel-<id>/` answers only the `.mjs` files the registry read and hashed when it mounted that panel - bytes held in memory, so a file written to the cache afterwards reaches no frame - and the registry asks the first mate for the graph's files by source, id and version (`miko:plugins:files`), which answers only for a panel of the mount's source it serves right now at exactly that version (`PersonalExtensions.framePanelDir`): never a removed panel's, a stale version, an added panel's graph under the captain's name or the other way round, a crewmate's draft unless the mount asked for that draft and the window is on the first mate's own computer, or anything while the switch is off.
    The answer crosses the connection to a window on another computer as bytes, never a folder's name; the registry holds them under the bounds the first mate's own read keeps (`PANEL_FILE_CAP`, `PANEL_BYTES_CAP`).
-   Files built for another version of the app than the window's import the first mate's panel library at that version (`inf:plugins:library`): the registry holds it in memory only whole - every path a lib path, every file's bytes matching the pin the answer names, the boot among them, under the same bounds - and serves `app-frame://lib-<16 hex>/` only from that copy, only while a mount draws from it.
+   Files built for another version of the app than the window's import the first mate's panel library at that version (`miko:plugins:library`): the registry holds it in memory only whole - every path a lib path, every file's bytes matching the pin the answer names, the boot among them, under the same bounds - and serves `app-frame://lib-<16 hex>/` only from that copy, only while a mount draws from it.
    Those pins come from the first mate, as the panel's own files do: the window trusts the first mate's build for that library exactly as far as it trusts it for the panel, and the pins only keep a frame from running bytes other than the ones the answer named.
    Such a mount's policy admits the version host instead of `app-frame://lib/`, so the window's own lib and the first mate's never mix in one frame.
 2. Client side.
@@ -265,7 +265,7 @@ Its gestures are declared from what it was granted (`framePanelActions`; `docs/u
 - The card actions every panel has (`cards.emit`, `cards.close`, `cards.open`) put up, take down and list that panel's own cards, each drawn by its own card view and changing nothing else; a card's own page also keeps its place (`card.keep`, at most 4,096 bytes on its stack entry, gone at Hide).
 - A panel granted `tasks.board` points (`point.openTask`, `point.openRecord`, `point.peekTask`, `point.showCard`, `point.aim`), only at a task or a waiting card that board lists, or a closed task its own granted `tasks.search` found: it opens a record, brings a card forward, rests the crew summary beside its own page or the row it names in a card's, or aims the captain's next message while its own card is shown.
   It reads nothing more by pointing, and letting go of an aim, which moves nothing, needs no click.
-- A panel the captain agreed may move the captain's tasks - its consent card says so in its own line, and an update that adds it asks again - runs `tasks.run`, one of the task record's six moves through `inf:task:run` and its write-time checks, named on the task's record as coming from that panel.
+- A panel the captain agreed may move the captain's tasks - its consent card says so in its own line, and an update that adds it asks again - runs `tasks.run`, one of the task record's six moves through `miko:task:run` and its write-time checks, named on the task's record as coming from that panel.
   Merge and discard are never moves.
 - Its own page speaks to its rail (`rail.summarize`, `rail.show`): words in its own collapsed header, and whether it shows at all when its presence is its code's.
 - A mouse click on one of its controls marked with one of its own commands names that command's key at the bottom of the window (`keys.clicked`, `docs/keyboard.md` "The key reminder"), only for its own panel's commands and only while its frame holds the window's focus; it reads and moves nothing.
@@ -273,8 +273,8 @@ Its gestures are declared from what it was granted (`framePanelActions`; `docs/u
 A card it puts up comes to the front, and opening, bringing forward, aiming and moving count, only while its frame holds the window's focus, which only the captain's click or key gives it (`whenFrameHoldsFocus`); otherwise a card waits behind the one the captain is reading and the rest does nothing, so a script can neither take the stage from the captain, aim the captain's words, nor move the captain's work.
 Any other action id is refused (`action_not_declared`).
 Its view state is the count of presses of its own header buttons, with how the latest came, and of F6's focus asks (`asks`), the task ids of the records the captain has open and the shown entry's task when it reads the board (`view`), whether it is collapsed, and, in a card's frame, that card's data, revision and kept place.
-The bridge keeps the first of these pushes, `inf.birthState`, so the page counts presses from its birth; it reads nothing the page was not already pushed, and `FRAME_BRIDGE_SHA256` moved with it.
-`inf.fetch` is refused (`capability_not_granted`; `net` is refused at install anyway), and it has no server code (a tree holding `server.ts` is refused at install and at every scan).
+The bridge keeps the first of these pushes, `miko.birthState`, so the page counts presses from its birth; it reads nothing the page was not already pushed, and `FRAME_BRIDGE_SHA256` moved with it.
+`miko.fetch` is refused (`capability_not_granted`; `net` is refused at install anyway), and it has no server code (a tree holding `server.ts` is refused at install and at every scan).
 No `window.infinitary`, no parent DOM, no storage, no network, no top-level navigation, no popups, no forms, no `eval`.
 
 A card view is part of the same pinned graph: `cards/<view>.mjs`, compiled and hashed with the panel at install, mounted at a host of its own exactly as a panel is, with the card's id in its config and its data pushed as view state.
@@ -283,7 +283,7 @@ Only the shown card has a frame, so a panel's cards waiting their turn hold no p
 
 **What one of the captain's own panels adds.**
 Its frame is declared everything above that its manifest asks for, and three actions more.
-`server.invoke` hands an action's name and input to its own `server.ts` through `inf:plugins:invoke`, which runs in the panel's own process (`PanelRuntimes`); the value is checked like any input and capped at a store value's size, 256 KiB, and a draft's page reaches only its draft's server.
+`server.invoke` hands an action's name and input to its own `server.ts` through `miko:plugins:invoke`, which runs in the panel's own process (`PanelRuntimes`); the value is checked like any input and capped at a store value's size, 256 KiB, and a draft's page reaches only its draft's server.
 `panel.body` tells the window whether its body drew or stopped and why, which is only the words `place_panel` reads back.
 `files.show` opens a file its `server.ts` kept in the app's viewer, by id alone and only while its frame holds focus ("A panel's kept files" under "The file viewer's frame").
 A crewmate's draft is bound apart: its own store slice, set by the host from the mount, cards that reach no stack, and no gesture that ever counts.
@@ -323,14 +323,14 @@ The file draws in a frame of its own, never in a card's or a panel's, and every 
   PDF.js 4.10.38 is one of them, run with `isEvalSupported: false` and XFA off, with no scripting or annotation layer, so a PDF runs no code of its own and a link in it never navigates.
   Its parser runs in the frame's own thread: its worker module is imported, never started as a Worker, whose source the policy refuses.
 - What the host serves: the view's document at its root, and its file at `file`, a byte range at a time, typed by what the bytes said and never sniffed, to `GET` alone; any other path, a query, a closed or unminted view, or a PDF's `file` is a 404.
-  Each piece is read through `inf:cards:file`, as Save reads it, from the home or the computer that keeps the copy, and checked against the size and SHA-256 the view opened with, so a copy replaced under an open view serves nothing more.
-- A PDF has no address at all: the window reads its pieces (`inf:cards:view-piece`) and hands them to the frame over `postMessage`, one at a time.
+  Each piece is read through `miko:cards:file`, as Save reads it, from the home or the computer that keeps the copy, and checked against the size and SHA-256 the view opened with, so a copy replaced under an open view serves nothing more.
+- A PDF has no address at all: the window reads its pieces (`miko:cards:view-piece`) and hands them to the frame over `postMessage`, one at a time.
 - Bridge: the window accepts messages only from that frame's own `contentWindow` and parses each against `fileViewFromFrameSchema` (ready, pages, media state, a picture's size, failed, a key from a closed list); the frame accepts messages only from its parent and only in the shapes of `src/shared/fileViewerBridge.ts`.
 - Playback: a recording or a sound plays only on the captain's own press of Play or Space, one pass, never looping; it pauses when the window hides, stops a card's playing clip, and the ambient music steps aside while it sounds.
 
 **A panel's kept files.**
 A page of the captain's own panel with a `server.ts` shows a file that server kept (`docs/personal-panels.md`, "Files a panel shows") in the same viewer, through `FileViews.openKept`.
-The panel's frame asks with the `files.show` action, which the window runs only while that frame holds focus, and it sends an id alone: the viewer reads pieces through `inf:plugins:kept-file`, which the core answers only for a file in that panel's own index, so a page never names a path and never reaches another panel's files.
+The panel's frame asks with the `files.show` action, which the window runs only while that frame holds focus, and it sends an id alone: the viewer reads pieces through `miko:plugins:kept-file`, which the core answers only for a file in that panel's own index, so a page never names a path and never reaches another panel's files.
 The panel's frame never loads the file, and `panelFrameCsp` is unchanged.
 
 **Checked.**
@@ -372,13 +372,13 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
   - Messages from other windows/frames are ignored (source identity check).
   - Malformed payloads are dropped by schema validation.
   - Undeclared action ids are dropped before reaching the orchestrator (unit + e2e tested).
-    An agent script calling `inf.action` gets the same check as a `data-inf-action` click - and an effect-bearing action is never declared to the frame at all, so neither can run one.
+    An agent script calling `miko.action` gets the same check as a `data-miko-action` click - and an effect-bearing action is never declared to the frame at all, so neither can run one.
 - [x] Resource exhaustion
   - The frame is destroyed with its card; one frame exists per visible card (the stack shows one card at a time), plus the prepared next card's held page, which runs none of its own code.
     Scripted card mounts are capped separately (`CARD_MOUNT_CAP`), so cards cannot exhaust the template mounts the app's own panels use.
   - A runaway script (`while (true)`, a hot animation loop) wedges only its own renderer process (Isolation, above).
     The frame watchdog in `FrameController`, armed for scripted card mounts, pings the bridge every `FRAME_WATCHDOG_INTERVAL_MS` while the window's page shows, its clock stopped while the page is hidden; a frame that leaves `FRAME_WATCHDOG_MISSES` pings in a row unanswered is torn down, and the card body shows "This card stopped responding." with a Retry.
-    A tick at which the main process has not answered the previous tick's question (`inf:frames:alive`) counts nothing, because the frame's answers pass through that process; a page that is stuck on its own is still torn down.
+    A tick at which the main process has not answered the previous tick's question (`miko:frames:alive`) counts nothing, because the frame's answers pass through that process; a page that is stuck on its own is still torn down.
     The clock starts when the host points the iframe at the mount, not at the bridge's `ready`: a script that loops at parse time can wedge its frame before that `ready` reaches the host (observed in the e2e), so a document not born within the same number of intervals is torn down too.
     The iframe is removed and the served document unmounted; the browser reaps the orphaned process on its own.
     A miss is counted only when a tick finds the previous ping unanswered, so a throttled host clock pings less often but never invents a miss.

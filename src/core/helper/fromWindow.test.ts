@@ -21,7 +21,7 @@ function grantFor(deviceId: string, kind: DeviceGrant["kind"] = "mac"): DeviceGr
   return { at: "192.168.1.20:47623", homeKey: home, deviceId, kind, key: own.key, cert: own.cert };
 }
 
-const workDir = () => join(scratchDir("infinitary-from-window-"), "work");
+const workDir = () => join(scratchDir("miko-crew-from-window-"), "work");
 
 describe("a Mac's window and its work", () => {
   it("keeps the window's grant for its work and sets it up in the background, once", async () => {
@@ -74,7 +74,7 @@ describe("a Mac's window and its work", () => {
   });
 
   // Intent: outside request #341, docs/view.md "A computer that cannot
-  // control": Infinitary opened on a computer whose Can control is off is its
+  // control": Miko Crew opened on a computer whose Can control is off is its
   // own app with a note naming the first mate's computer, and offers to
   // control it again once the switch is back on.
   it("tells its own window what the home last said of its control, and nothing before it said", () => {

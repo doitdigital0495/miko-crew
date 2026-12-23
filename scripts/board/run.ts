@@ -18,7 +18,7 @@ if (!existsSync(join("out", "main", "index.js"))) {
   console.error("The scoreboard launches the built app: run `pnpm build` first.");
   process.exit(1);
 }
-const dir = mkdtempSync(join(tmpdir(), "infinitary-board-"));
+const dir = mkdtempSync(join(tmpdir(), "miko-crew-board-"));
 const out = join(dir, "board.json");
 try {
   const run = spawnSync(

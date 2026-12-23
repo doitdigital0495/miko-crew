@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "settings",
       "title": "Automations and waiting work can listen to Slack",
-      "body": "A connected Slack can now start an automation, or let waiting work go on, when someone replies in a thread you name or a message is posted in a conversation you name, from anyone or from one person you pick, or when someone mentions you, a direct message counting as a mention. Infinitary looks every two minutes, or five for mentions, with your own sign-in, and learns where, who, when and the message's link, never its words. Your own messages never set one off.",
+      "body": "A connected Slack can now start an automation, or let waiting work go on, when someone replies in a thread you name or a message is posted in a conversation you name, from anyone or from one person you pick, or when someone mentions you, a direct message counting as a mention. Miko Crew looks every two minutes, or five for mentions, with your own sign-in, and learns where, who, when and the message's link, never its words. Your own messages never set one off.",
       "picture": {
         "dark": "slack-events-dark.webp",
         "light": "slack-events-light.webp",

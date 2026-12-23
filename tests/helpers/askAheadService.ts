@@ -15,7 +15,7 @@ import { scratchDir } from "./scratchDirs";
  * unsafe data reader.
  */
 export function askingAhead(options: { reader?: boolean } = {}) {
-  const store = new IntegrationSettingsStore(scratchDir("infinitary-ask-ahead-"));
+  const store = new IntegrationSettingsStore(scratchDir("miko-crew-ask-ahead-"));
   const writes: string[] = [];
   const binding = githubIntegration({
     signIns: {

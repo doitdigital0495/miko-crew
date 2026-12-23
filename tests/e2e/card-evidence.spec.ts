@@ -43,7 +43,7 @@ import {
 
 /** Runs `pnpm export:corpus --human-supervision` on a closed app's userData. */
 function exportPack(userDataDir: string) {
-  const out = scratchDir("infinitary-card-evidence-pack-");
+  const out = scratchDir("miko-crew-card-evidence-pack-");
   const run = spawnSync(
     process.execPath,
     ["scripts/export-corpus.ts", "--user-data", userDataDir, "--out", out, "--human-supervision"],
@@ -207,7 +207,7 @@ const ROLLOUT_BODY = [
   '<label><input type="radio" name="tone" value="loud"> Loud</label>',
   '<input type="hidden" name="source" value="rollout-v1">',
   '<label>Tilt <input id="tilt" type="range" min="0" max="90" value="16"></label>',
-  "<script>document.getElementById('tilt').oninput = (event) => inf.stage('look', { tiltDeg: Number(event.target.value) });</script>",
+  "<script>document.getElementById('tilt').oninput = (event) => miko.stage('look', { tiltDeg: Number(event.target.value) });</script>",
 ].join("");
 
 function option(value: string, label: string, authoredDefault = false) {
@@ -329,7 +329,7 @@ const ROLLOUT_QUESTIONS: CardQuestion[] = [
 ];
 
 test("a footer click records what each question asked; a draft the captain never sent is kept nowhere", async () => {
-  const userDataDir = scratchDir("infinitary-card-evidence-");
+  const userDataDir = scratchDir("miko-crew-card-evidence-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   const decision = (id: string, title: string, body: string, action: string) =>

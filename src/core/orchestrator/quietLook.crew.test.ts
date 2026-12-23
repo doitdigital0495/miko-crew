@@ -274,7 +274,7 @@ describe("the quiet look (docs/report-sort.md)", () => {
     h.supervisor.watch.sendQuietLooks();
     await settle();
     const looks = frames.filter(
-      (frame) => frame.channel === "inf:session:prompt" && frame.text.includes(LOOK_WORDS),
+      (frame) => frame.channel === "miko:session:prompt" && frame.text.includes(LOOK_WORDS),
     );
     expect(looks).toHaveLength(1);
   });

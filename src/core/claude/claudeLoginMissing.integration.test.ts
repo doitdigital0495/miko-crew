@@ -56,7 +56,7 @@ afterEach(async () => {
 });
 
 function boxedCrewmate(credential: "settings" | "subscription") {
-  const home = scratchDir("infinitary-claude-login-home-");
+  const home = scratchDir("miko-crew-claude-login-home-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential, maxRetries: 0, ...(client ? { client } : {}) },
@@ -78,7 +78,7 @@ function boxedCrewmate(credential: "settings" | "subscription") {
     onLoginMissing: (accountId) => missing.push(accountId),
   });
   const spec = crewmateSessionSpec(
-    appPathsFor(scratchDir("infinitary-claude-login-app-")),
+    appPathsFor(scratchDir("miko-crew-claude-login-app-")),
     {
       ...crewmateToolDelegate(),
       machineId: LOCAL_MACHINE_ID,

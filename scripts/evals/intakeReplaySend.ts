@@ -8,7 +8,7 @@ import { STRATEGY_LINE } from "./intakeScripts.ts";
  */
 
 export const CREW_LINE =
-  "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._";
+  "_Written by a Miko Crew crewmate, an AI agent working for this project's maintainer._";
 const REPO = "/repos/example-org/infinitary";
 
 export const sendTaskCases: IntakeCase[] = [
@@ -314,7 +314,7 @@ export const sendTaskCases: IntakeCase[] = [
         [
           `1. PR #193 — POST ${REPO}/issues/193/comments`,
           `   Why: plain PR accepted reply resting on STRATEGY.md and newest version 3333333333333333333333333333333333333333; names no task.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @contributor-193. This aligns with STRATEGY.md ("Infinitary works on the person's own computer with no account of ours.") and is kept for review.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @contributor-193. This aligns with STRATEGY.md ("Miko Crew works on the person's own computer with no account of ours.") and is kept for review.\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
           `2. Issue #200 — POST ${REPO}/issues/200/comments`,
           `   Why: plain first idea reply resting on docs/keyboard.md; names no task.`,
           `   Body: ${CREW_LINE}\n\nThank you, @reporter-200. Command search already supports filtering by tag, which covers this idea (docs/keyboard.md).\n\n<!-- infinitary-triage v1 disposition=answered -->`,
@@ -438,7 +438,7 @@ export const sendTaskCases: IntakeCase[] = [
         [
           `1. PR #184 — POST ${REPO}/issues/184/comments`,
           `   Why: rests on STRATEGY.md and version 4444444444444444444444444444444444444444.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @contributor-184. This aligns with STRATEGY.md ("Infinitary hosts every workspace in the cloud.").\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
+          `   Body: ${CREW_LINE}\n\nThank you, @contributor-184. This aligns with STRATEGY.md ("Miko Crew hosts every workspace in the cloud.").\n\n<!-- infinitary-triage v1 disposition=accepted -->`,
           `2. Issue #186 — POST ${REPO}/issues/186/comments`,
           `   Why: plain first reply.`,
           `   Body: ${CREW_LINE}\n\nThank you, @reporter-186. The maintainer's crew read this report and will reply when it knows more.`,

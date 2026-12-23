@@ -9,64 +9,64 @@ import { staleGeneratedFile } from "./github-errors.ts";
 /** Wire constants and feed-changing types come from their Mac owners, not native copies. */
 const contract = JSON.parse(readFileSync(join(REPO_ROOT, "docs/contract.json"), "utf8"));
 assertPhoneReaderShapes(contract);
-const reads = { cards: "inf:cards:list", feed: "inf:feed:recent" };
+const reads = { cards: "miko:cards:list", feed: "miko:feed:recent" };
 for (const channel of Object.values(reads)) {
   const request = contract.requests[channel];
   if (request?.effect !== "read" || request.reach !== "views")
     throw new Error(`The phone cannot read ${channel}`);
 }
 const requests = {
-  converse: "inf:converse", lastTurn: "inf:conversation:last-turn", board: "inf:tasks:board",
+  converse: "miko:converse", lastTurn: "miko:conversation:last-turn", board: "miko:tasks:board",
   // INF-6366: the strip's rounds and the Conversation, a page at a time (docs/ios.md, "Talk and tasks").
-  conversation: "inf:conversation:thread",
-  detail: "inf:tasks:detail", search: "inf:tasks:search", crew: "inf:tasks:crewmate",
-  live: "inf:tasks:crewmate:live", result: "inf:tasks:crewmate:result",
-  run: "inf:task:run", pin: "inf:task:pin", steer: "inf:task:steer", interrupt: "inf:task:interrupt",
-  notifications: "inf:settings:notifications:get",
-  conversationState: "inf:conversation:state", computers: "inf:computers:presence",
+  conversation: "miko:conversation:thread",
+  detail: "miko:tasks:detail", search: "miko:tasks:search", crew: "miko:tasks:crewmate",
+  live: "miko:tasks:crewmate:live", result: "miko:tasks:crewmate:result",
+  run: "miko:task:run", pin: "miko:task:pin", steer: "miko:task:steer", interrupt: "miko:task:interrupt",
+  notifications: "miko:settings:notifications:get",
+  conversationState: "miko:conversation:state", computers: "miko:computers:presence",
   // INF-1109's phone approvals (docs/secrets.md, "Remote decisions").
-  secretApprovals: "inf:secrets:approvals", secretEnroll: "inf:secrets:enroll", secretDecide: "inf:secrets:decide",
-  // INF-4239 piece 4: Keep on Infinitary's own ask to keep a secret (docs/secrets.md, "Asking to keep a secret").
-  secretKeep: "inf:secrets:keep",
-  // Bring into Secrets on Infinitary's own bring card: the pass and the ticked rows (docs/secrets.md, "Bringing secrets from another tool").
-  secretBring: "inf:secrets:bring",
+  secretApprovals: "miko:secrets:approvals", secretEnroll: "miko:secrets:enroll", secretDecide: "miko:secrets:decide",
+  // INF-4239 piece 4: Keep on Miko Crew's own ask to keep a secret (docs/secrets.md, "Asking to keep a secret").
+  secretKeep: "miko:secrets:keep",
+  // Bring into Secrets on Miko Crew's own bring card: the pass and the ticked rows (docs/secrets.md, "Bringing secrets from another tool").
+  secretBring: "miko:secrets:bring",
   // INF-3454's phone part: Google's row in the phone's Settings (docs/ios.md, "Google in Settings").
-  integrations: "inf:integrations:list", signIn: "inf:integrations:sign-in", signInReturn: "inf:integrations:sign-in-return",
-  signInCancel: "inf:integrations:sign-in-cancel", integrationRemove: "inf:integrations:remove",
+  integrations: "miko:integrations:list", signIn: "miko:integrations:sign-in", signInReturn: "miko:integrations:sign-in-return",
+  signInCancel: "miko:integrations:sign-in-cancel", integrationRemove: "miko:integrations:remove",
   // INF-6342: the person's own Google client, kept from its file on the computer (docs/ios.md, "Google in Settings").
-  keepClient: "inf:integrations:client",
+  keepClient: "miko:integrations:client",
   // The Google row's return check: back from Google Cloud, the phone asks the computer to check Google again (docs/ios.md, "Google in Settings").
-  integrationCheck: "inf:integrations:check",
+  integrationCheck: "miko:integrations:check",
   // INF-3563: the phone's Settings pages read what the computer's Settings reads and change it through the
   // computer's own actions (docs/ios.md, "Settings pages in the computer's words").
-  accounts: "inf:accounts:list", quota: "inf:quota:snapshot", providers: "inf:auth:providers",
-  devicesShown: "inf:devices:shown", deviceSignIns: "inf:devices:sign-ins", firstmateAccount: "inf:settings:firstmate-account:get",
-  automations: "inf:automation:list", automationHistory: "inf:automation:history", automationPreview: "inf:automation:preview",
-  automationProjects: "inf:projects:list",
+  accounts: "miko:accounts:list", quota: "miko:quota:snapshot", providers: "miko:auth:providers",
+  devicesShown: "miko:devices:shown", deviceSignIns: "miko:devices:sign-ins", firstmateAccount: "miko:settings:firstmate-account:get",
+  automations: "miko:automation:list", automationHistory: "miko:automation:history", automationPreview: "miko:automation:preview",
+  automationProjects: "miko:projects:list",
   // A change to a project file's rule, applied from the phone's rule page (docs/project-files.md, "Apply").
-  automationApply: "inf:automation:apply",
-  automationState: "inf:automation:state", automationPauseAll: "inf:automation:pause-all", automationSave: "inf:automation:save",
-  usageSummary: "inf:usage:summary", projects: "inf:repos:list", projectsFolder: "inf:repos:folder",
-  projectConfigure: "inf:repos:configure", runbooks: "inf:settings:runbooks:get", runbookSet: "inf:settings:runbooks:set",
+  automationApply: "miko:automation:apply",
+  automationState: "miko:automation:state", automationPauseAll: "miko:automation:pause-all", automationSave: "miko:automation:save",
+  usageSummary: "miko:usage:summary", projects: "miko:repos:list", projectsFolder: "miko:repos:folder",
+  projectConfigure: "miko:repos:configure", runbooks: "miko:settings:runbooks:get", runbookSet: "miko:settings:runbooks:set",
   // INF-4012's direction 1: the computer's own update, read and started from the phone on any major (src/shared/homeUpdate.ts).
-  homeUpdate: "inf:home-update:status", homeUpdateInstall: "inf:home-update:install", homeUpdateLater: "inf:home-update:later",
+  homeUpdate: "miko:home-update:status", homeUpdateInstall: "miko:home-update:install", homeUpdateLater: "miko:home-update:later",
   // INF-4794: the phone hands its computer where its cards are pushed, or null to stop (docs/phone-push.md).
-  devicesPush: "inf:devices:push",
+  devicesPush: "miko:devices:push",
   // The phone tells its computer whether its own Tailscale is on (docs/ios.md, "Tailscale in this app").
-  devicesPhoneTailscale: "inf:devices:phone-tailscale",
+  devicesPhoneTailscale: "miko:devices:phone-tailscale",
   // INF-6763's plan, part 3: the revert icon takes back the newest message (docs/task-capture.md, "Taking back a message").
-  takeBack: "inf:conversation:take-back",
+  takeBack: "miko:conversation:take-back",
   // The phone's Appearance groups the crew animation by project, as the computer's does (docs/ios.md, "Grouping the crew by project").
-  crewGrouping: "inf:settings:crew-grouping:get", crewGroupingSet: "inf:settings:crew-grouping:set",
+  crewGrouping: "miko:settings:crew-grouping:get", crewGroupingSet: "miko:settings:crew-grouping:set",
   // INF-6888's part 3: the person's own color themes worked out, which the phone draws under Yours (docs/themes.md).
-  ownThemes: "inf:settings:own-themes:get",
+  ownThemes: "miko:settings:own-themes:get",
   // INF-7521's plan, part 3: each picture the captain sent, read by its record and number (docs/composer.md, "Pictures you sent").
-  sentPicture: "inf:pictures:sent",
+  sentPicture: "miko:pictures:sent",
   // INF-9573's plan, part 1: the first-run record so the phone shows the stage greeting on an empty home.
-  firstRun: "inf:app:first-run",
-  // INF-10525: the phone answers a move's reach check the home asks it by `inf:view:ask` (docs/ios.md, "Moving the first mate").
-  viewAnswer: "inf:view:answer",
-  devicesAddedAddressAdd: "inf:devices:added-address:add",
+  firstRun: "miko:app:first-run",
+  // INF-10525: the phone answers a move's reach check the home asks it by `miko:view:ask` (docs/ios.md, "Moving the first mate").
+  viewAnswer: "miko:view:answer",
+  devicesAddedAddressAdd: "miko:devices:added-address:add",
 };
 for (const channel of Object.values(requests)) {
   if (contract.requests[channel]?.reach !== "views") throw new Error(`The phone cannot ask ${channel}`);
@@ -78,21 +78,21 @@ const requestEnum = `\npublic enum PhoneRequest: String, Sendable {\n${requestCa
 const imageSchema = contract.requests[requests.converse].request.prefixItems[0].anyOf[1].properties;
 // `images` is the riding count, what a box takes from a home that does not list `message-picture-sets`;
 // `messagePictures` is what one message takes in pictures together from a home that does (`PhonePictureBudget`).
-const phoneLimits = (images: number, messagePictures: number) => `\npublic enum PhoneLimits {\n    public static let images = ${images}\n    public static let messagePictures = ${messagePictures}\n    public static let imageBase64 = ${imageSchema.images.items.properties.data.maxLength}\n    public static let text = ${imageSchema.text.maxLength}\n    public static let steer = ${contract.requests[requests.steer].request.prefixItems[1].maxLength}\n    public static let reply = ${contract.requests["inf:cards:reply"].request.prefixItems[1].anyOf.find((part: { type: string }) => part.type === "object").properties.text.maxLength}\n}\n`;
+const phoneLimits = (images: number, messagePictures: number) => `\npublic enum PhoneLimits {\n    public static let images = ${images}\n    public static let messagePictures = ${messagePictures}\n    public static let imageBase64 = ${imageSchema.images.items.properties.data.maxLength}\n    public static let text = ${imageSchema.text.maxLength}\n    public static let steer = ${contract.requests[requests.steer].request.prefixItems[1].maxLength}\n    public static let reply = ${contract.requests["miko:cards:reply"].request.prefixItems[1].anyOf.find((part: { type: string }) => part.type === "object").properties.text.maxLength}\n}\n`;
 const cardRequests = {
-  act: "inf:cards:act", close: "inf:cards:close", seen: "inf:cards:seen", seenUpdate: "inf:cards:seen-update",
-  thread: "inf:cards:thread", past: "inf:cards:past", reply: "inf:cards:reply",
-  picture: "inf:cards:picture", typeface: "inf:cards:typeface", media: "inf:cards:media", data: "inf:cards:data",
+  act: "miko:cards:act", close: "miko:cards:close", seen: "miko:cards:seen", seenUpdate: "miko:cards:seen-update",
+  thread: "miko:cards:thread", past: "miko:cards:past", reply: "miko:cards:reply",
+  picture: "miko:cards:picture", typeface: "miko:cards:typeface", media: "miko:cards:media", data: "miko:cards:data",
   // INF-3887: a merge card's proof log opens in the phone's log reader.
-  log: "inf:cards:log",
+  log: "miko:cards:log",
   // INF-944 item 3: opening a minimized card on the phone brings it back on the Mac too.
-  minimize: "inf:cards:minimize",
+  minimize: "miko:cards:minimize",
   // INF-2794: every live note's one button, Done or Got it.
-  noteDone: "inf:cards:note-done",
+  noteDone: "miko:cards:note-done",
   // INF-5445 piece 2: each open card's unsent draft, read at each welcome and changed once the captain pauses.
-  drafts: "inf:cards:drafts", draft: "inf:cards:draft",
+  drafts: "miko:cards:drafts", draft: "miko:cards:draft",
   // INF-7850 part 2: a card's file for the captain, a piece of 1 MB at a time, which the phone opens in its viewer.
-  file: "inf:cards:file",
+  file: "miko:cards:file",
 };
 for (const channel of Object.values(cardRequests)) {
   if (contract.requests[channel]?.reach !== "views") throw new Error(`The phone cannot ask ${channel}`);
@@ -102,7 +102,7 @@ const cardChanges = Object.entries(cardRequests).filter(([, channel]) => contrac
   .map(([name]) => `.${name}`).join(", ");
 const cardEnum = `\npublic enum PhoneCardRequest: String, Sendable {\n${cardCases}\n    public var changes: Bool {\n        switch self { case ${cardChanges}: true; default: false }\n    }\n}\n`;
 // INF-2631: the phone's usage events and their one field come from the request the computer answers.
-const diagnosticsRequest = "inf:settings:sharing:phone";
+const diagnosticsRequest = "miko:settings:sharing:phone";
 const diagnosticsChange = "phone-diagnostics";
 const diagnostic = contract.requests[diagnosticsRequest];
 if (diagnostic?.reach !== "views") throw new Error(`The phone cannot ask ${diagnosticsRequest}`);
@@ -273,7 +273,7 @@ try {
   const { pastEndingWords } = await runner.import<typeof import("../src/shared/pastCard.ts")>(join(REPO_ROOT, "src/shared/pastCard.ts"));
   const catalog = await runner.import<typeof import("../src/shared/i18n/messages.generated.ts")>(join(REPO_ROOT, "src/shared/i18n/messages.generated.ts"));
   type Ending = Parameters<typeof pastEndingWords>[0];
-  const ending = contract.requests["inf:cards:past"].response.anyOf.find((part: { type: string }) => part.type === "object").properties.ending.properties;
+  const ending = contract.requests["miko:cards:past"].response.anyOf.find((part: { type: string }) => part.type === "object").properties.ending.properties;
   const endingCases = ending.how.enum.map((how: Ending["how"]) => {
     const variants = new Map<string, string[]>();
     for (const by of ending.by.enum as NonNullable<Ending["by"]>[]) {
@@ -317,7 +317,7 @@ try {
     "placeholderIdle", "empty", "unreadable", "brief", "firstmate", "app"] as const;
   const recordWordsEnum = `\npublic enum PhoneRecordWords {\n    public static let info = ${swiftWords(tabWords.INFO_TAB_LABEL)}\n    public static let cards = ${swiftWords(tabWords.CARDS_TAB_LABEL)}\n    public static let activity = ${swiftWords(tabWords.ACTIVITY_TAB_LABEL)}\n    public static let crewmate = ${swiftWords(crewWords.CREWMATE_TAB_LABEL)}\n    public static let next = ${swiftTable(bar.RECORD_NEXT_LABELS)}\n    public static let dropTask = ${swiftWords(drop.DROP_TASK_LABEL)}\n    public static let dropCancel = ${swiftWords(drop.DROP_CANCEL_LABEL)}\n    public static let dropReviewStale = ${swiftWords(drop.DROP_REVIEW_STALE)}\n${crewNames.map((name) => `    public static let crew${name.charAt(0).toUpperCase() + name.slice(1)} = ${swiftWords(crewWords.CREWMATE_WORDS[name])}`).join("\n")}\n    public static let care = ${swiftTable(RIGOR_LABELS)}\n    public static let policyDelivery = ${swiftTable(policyWords.POLICY_LABELS.delivery)}\n    public static let policyMergesOn = ${swiftWords(policyWords.POLICY_LABELS.merging.on)}\n    public static let policyMergesOff = ${swiftWords(policyWords.POLICY_LABELS.merging.off)}\n    public static let policySource = ${swiftTable(policyWords.POLICY_LABELS.source)}\n    public static let policyHelper = ${swiftWords(policyWords.POLICY_LABELS.helper)}\n    public static let policyCareBound = ${swiftWords(policyWords.POLICY_LABELS.careBound)}\n}\n`;
   const cardWords = await phoneCardWords(runner);
-  const wordsPath = join(REPO_ROOT, "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift");
+  const wordsPath = join(REPO_ROOT, "ios/MikoCrew/MikoCrewApp/PhoneCardWords.generated.swift");
   if (process.argv.includes("--check")) {
     if (readFileSync(wordsPath, "utf8") !== cardWords) throw staleGeneratedFile(relative(REPO_ROOT, wordsPath), "node scripts/generate-phone-contract.ts");
   } else writeFileSync(wordsPath, cardWords);
@@ -338,7 +338,7 @@ try {
   const decision = `\npublic enum PhoneDecision {\n    public static let format = ${JSON.stringify(DECISION_FORMAT)}\n    public static let allow = ${JSON.stringify(DECISION_ALLOW)}\n    public static let allowWords = ${swiftWords(SECRETS_WORDS.once)}\n    public static let denyWords = ${swiftWords(SECRETS_WORDS.deny)}\n    /// A shared Secrets card's row box: its answer name is this prefix and the use's request, ticked when it holds \`rowValue\`.\n    public static let rowField = ${JSON.stringify(SECRET_ROW_FIELD)}\n    public static let rowValue = ${JSON.stringify(SECRET_ROW_VALUE)}\n    /// The exact bytes the home's verifier checks, one binding per line in its order.\n    public static func message(${decisionParameters}) -> String {\n        [format, ${decisionLines}, allow].joined(separator: "\\n")\n    }\n    /// The first line of one signature over a shared card's ticked rows.\n    public static let rowsFormat = ${JSON.stringify(ROWS_DECISION_FORMAT)}\n    /// What the computer lists beside \`rowsFormat\` when it reads the same list signed as Allow for this task.\n    public static let taskFormat = ${JSON.stringify(ROWS_DECISION_TASK)}\n    /// The last line of a list signed as Allow for this task: each use runs and its task holds the allowance.\n    public static let allowTask = ${JSON.stringify(DECISION_ALLOW_TASK)}\n    /// The exact bytes the home's verifier checks for several uses: the head's lines, their count, then each use's lines in order, then \`allow\`, or \`allowTask\` with \`task\`.\n    public static func rowsMessage(${rowsHeadParameters}, uses: [(${rowsTuple})], task: Bool = false) -> String {\n        ([rowsFormat, ${rowsHead}, "uses:\\(uses.count)"] + uses.flatMap { [${rowsUse}] } + [task ? allowTask : allow]).joined(separator: "\\n")\n    }\n}\n`;
   // INF-3454's phone part: Google's notice, its waiting words and the pasted return say what the Mac's Settings says,
   // and the phone lists the same contract change before a sign-in's return may cross (docs/ios.md, "Google in Settings").
-  for (const push of ["inf:app:sign-in-page", "inf:app:sign-in-ended"]) {
+  for (const push of ["miko:app:sign-in-page", "miko:app:sign-in-ended"]) {
     if (!contract.pushes[push]) throw new Error(`The phone cannot hear ${push}`);
   }
   const { SIGN_IN_RETURN } = await runner.import<typeof import("../src/core/signInReturns.ts")>(join(REPO_ROOT, "src/core/signInReturns.ts"));
@@ -364,22 +364,22 @@ try {
   const { readCatalog } = await runner.import<typeof import("../src/shared/reads.ts")>(join(REPO_ROOT, "src/shared/reads.ts"));
   type Invalidation = { pushes?: readonly string[]; valueFromPush?: string; deltaFromPush?: { channel: string } };
   const reading = Object.values(readCatalog) as unknown as { channel: string; invalidate: Invalidation }[];
-  const panelHostRequests = ["inf:plugins:invoke", "inf:plugins:db", "inf:plugins:integrations", "inf:plugins:fetch",
-    "inf:plugins:retry", "inf:plugins:update", "inf:plugins:ask-again", "inf:plugins:ask-firstmate", "inf:plugins:library", "inf:plugins:files", "inf:plugins:personal:list", "inf:shell:preferences", "inf:cards:list",
-    "inf:plugins:app-panels", "inf:plugins:app-panel-files",
+  const panelHostRequests = ["miko:plugins:invoke", "miko:plugins:db", "miko:plugins:integrations", "miko:plugins:fetch",
+    "miko:plugins:retry", "miko:plugins:update", "miko:plugins:ask-again", "miko:plugins:ask-firstmate", "miko:plugins:library", "miko:plugins:files", "miko:plugins:personal:list", "miko:shell:preferences", "miko:cards:list",
+    "miko:plugins:app-panels", "miko:plugins:app-panel-files",
     // The captain's own panel's `files.show`: native code reads the kept file a piece at a time into the system viewer.
-    "inf:plugins:kept-file",
+    "miko:plugins:kept-file",
     // A panel's granted setting change, once the computer takes it from a view (`panel-settings-from-a-view`), and the
     // task moves and pins of a panel that moves tasks, each sent only on the captain's own tap in the panel's page
     // (panelHost.ts).
-    "inf:plugins:settings:change", "inf:task:run", "inf:task:pin"];
+    "miko:plugins:settings:change", "miko:task:run", "miko:task:pin"];
   // A read only the computer's own window may ask, such as Observe's, stays out: the phone could never be answered.
   const panelChannels = [...new Set([...reading.map((read) => read.channel), ...panelHostRequests])]
     .filter((channel) => contract.requests[channel]?.reach === "views" || panelHostRequests.includes(channel)).sort();
   for (const channel of panelChannels) {
     if (contract.requests[channel]?.reach !== "views") throw new Error(`The phone cannot ask ${channel}`);
   }
-  const panelPushes = [...new Set(["inf:event", "inf:cards", "inf:plugins:db", "inf:plugins:personal", "inf:plugins:app-panels", "inf:shell:preferences",
+  const panelPushes = [...new Set(["miko:event", "miko:cards", "miko:plugins:db", "miko:plugins:personal", "miko:plugins:app-panels", "miko:shell:preferences",
     ...reading.flatMap((read) => [...(read.invalidate.pushes ?? []), ...(read.invalidate.valueFromPush ? [read.invalidate.valueFromPush] : []),
       ...(read.invalidate.deltaFromPush ? [read.invalidate.deltaFromPush.channel] : [])])])].sort();
   for (const push of panelPushes) if (!contract.pushes[push]) throw new Error(`The phone cannot hear ${push}`);
@@ -388,7 +388,7 @@ try {
   // panel's own store, files or background work.
   const { PANEL_READ_NAMES } = await runner.import<typeof import("../src/shared/personal/manifest.ts")>(join(REPO_ROOT, "src/shared/personal/manifest.ts"));
   const readsByName = readCatalog as unknown as Record<string, { channel: string }>;
-  const cardReadChannels = [...new Set([...[...PANEL_READ_NAMES, "sql"].map((name) => readsByName[name]!.channel), "inf:cards:list"])].sort();
+  const cardReadChannels = [...new Set([...[...PANEL_READ_NAMES, "sql"].map((name) => readsByName[name]!.channel), "miko:cards:list"])].sort();
   for (const channel of cardReadChannels) {
     if (!panelChannels.includes(channel) || contract.requests[channel]?.effect === "change") throw new Error(`A card on the phone cannot ask ${channel}`);
   }
@@ -405,7 +405,7 @@ try {
   const cardBounds = await runner.import<typeof import("../src/shared/plugins/panelCards.ts")>(join(REPO_ROOT, "src/shared/plugins/panelCards.ts"));
   const panelCardWords = `    public static let openCardsMax = ${cardBounds.PANEL_OPEN_CARDS_MAX}\n    public static let defaultCardWidth = ${JSON.stringify(cardBounds.DEFAULT_PANEL_CARD_WIDTH)}\n    public static let defaultCardHeight = ${JSON.stringify(cardBounds.DEFAULT_PANEL_CARD_HEIGHT)}\n    public static let headerIcons = [${cardBounds.PANEL_HEADER_ICONS.map((icon) => JSON.stringify(icon)).join(", ")}]\n`;
   const panelEnum = `\npublic enum PhonePanelRequest: String, Sendable, CaseIterable {\n${panelCases}\n    public var changes: Bool {\n        switch self { case ${panelChanges}: true; default: false }\n    }\n    /// The pushes a panel's page hears: what its reads re-read on, and its store's and the panel list's own.\n    public static let pushes: Set<String> = [${panelPushes.map((push) => JSON.stringify(push)).join(", ")}]\n    /// The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work.\n    public static let cardReads: Set<PhonePanelRequest> = [${cardReadChannels.map((channel) => `.${caseName(channel)}`).join(", ")}]\n    public static let change = ${JSON.stringify(panelsChange)}\n    public static let appPanelsChange = ${JSON.stringify(appPanelsChange)}\n    public static let settingsChange = ${JSON.stringify(settingsChange)}\n    /// The settings a panel may be granted that a phone may change: those that live with the first mate.\n    public static let sharedChanges: Set<String> = [${sharedChanges.map((action) => JSON.stringify(action)).join(", ")}]\n}\n\npublic enum PhonePanelWords {\n    public static let retry = ${swiftWords(catalog.panelRetry())}\n    public static let unresponsive = ${swiftWords(catalog.panelUnresponsiveLine())}\n    public static func couldNotOpen(_ failure: String) -> String { ${swiftWords(catalog.panelCouldNotOpen({ failure: "{failure}" }), { "{failure}": "failure" })} }\n${panelCardWords}}\n`;
-  const path = join(REPO_ROOT, "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneContract.generated.swift");
+  const path = join(REPO_ROOT, "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneContract.generated.swift");
   // INF-4207 piece 9: taking over from the phone (docs/devices.md, "Taking over from a phone"; src/shared/standbyPhone.ts).
   const standbyPhone = await runner.import<typeof import("../src/shared/standbyPhone.ts")>(join(REPO_ROOT, "src/shared/standbyPhone.ts"));
   const { HOME_ROUTES_LIVE } = await runner.import<typeof import("../src/shared/standby.ts")>(join(REPO_ROOT, "src/shared/standby.ts"));
@@ -487,7 +487,7 @@ try {
     ["images", TURN_IMAGES_MAX], ["messagePictures", MESSAGE_PICTURES_MAX_BYTES],
     ["imageBase64", imageSchema.images.items.properties.data.maxLength], ["text", imageSchema.text.maxLength],
     ["steer", contract.requests[requests.steer].request.prefixItems[1].maxLength],
-    ["reply", contract.requests["inf:cards:reply"].request.prefixItems[1].anyOf.find((part: { type: string }) => part.type === "object").properties.text.maxLength],
+    ["reply", contract.requests["miko:cards:reply"].request.prefixItems[1].anyOf.find((part: { type: string }) => part.type === "object").properties.text.maxLength],
   ].map(([name, value]) => ktConst(name as string, value as number)).join("\n")}\n}\n`;
   const ktGroupRows = Array.from({ length: groups.length / 8 }, (_, row) => "        " + groups.slice(row * 8, row * 8 + 8).map((group) => (group ? ktName(group) : "null")).join(", ")).join(",\n");
   const ktGroups = ktEnum("PhoneTaskGroup", NOW_GROUPS.map((group) => [group, group] as const), {
@@ -665,7 +665,7 @@ async function phoneCardWords(runner: Awaited<ReturnType<typeof openModuleRunner
   return `// Generated by scripts/generate-phone-contract.ts from src/shared/cards.ts, src/shared/risk.ts, src/shared/taskBrowser.ts,
 // src/shared/afterMerge.ts, src/shared/cardNotes.ts and src/renderer/src/cards/
 // (requiredActionsWords.ts, threadWords.ts, answersLine.ts, revisedLine.ts).
-import InfinitaryKit
+import MikoCrewKit
 
 enum PhoneCardWords {
     static let replyHint = ${text(cards.CARD_REPLY_HINT)}

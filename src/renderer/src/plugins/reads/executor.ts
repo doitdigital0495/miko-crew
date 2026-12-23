@@ -35,7 +35,7 @@ export type ReadApi = {
   read: (name: ReadName, args: unknown, grant: ReadGrant, held?: string) => Promise<unknown>;
   onEvent: (listener: (event: FmEvent) => void) => () => void;
   onPush: (
-    channel: Exclude<CorePushChannel, "inf:event">,
+    channel: Exclude<CorePushChannel, "miko:event">,
     listener: (payload: unknown) => void,
   ) => () => void;
   /** Every read runs again: the source of truth could not replay a gap (docs/view.md). */

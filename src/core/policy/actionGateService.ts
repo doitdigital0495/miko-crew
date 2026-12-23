@@ -16,7 +16,7 @@ import { stricterApproval } from "./sessionPolicy";
 /**
  * The home's action gate (docs/action-gate.md): every crewmate call a
  * runtime cannot pass on its own comes here, from this Mac's sessions or,
- * over `inf:work:action-gate`, from a computer that runs work. It reads the
+ * over `miko:work:action-gate`, from a computer that runs work. It reads the
  * crew's mode on the task's computer, the captain's unused yes naming the
  * call, and under Automatic review the reviewer; it uses up a yes the call
  * ran on and puts every deciding verdict on the task's timeline.

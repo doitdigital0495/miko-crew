@@ -10,9 +10,9 @@ const src = (id: string) => cardPictureUrl(id, "png");
 
 describe("a body's verified pictures with their sizes", () => {
   it("gives each verified picture the size the host read from its file", () => {
-    const body = `<p>Before</p><figure class="inf-pictures"><img src="${src(shot.id)}" alt="A"><IMG alt="B" src="${src(other.id)}"></figure>`;
+    const body = `<p>Before</p><figure class="miko-pictures"><img src="${src(shot.id)}" alt="A"><IMG alt="B" src="${src(other.id)}"></figure>`;
     expect(withPictureSizes(body, [shot, other])).toBe(
-      `<p>Before</p><figure class="inf-pictures"><img width="2560" height="1600" src="${src(shot.id)}" alt="A"><IMG width="1206" height="2622" alt="B" src="${src(other.id)}"></figure>`,
+      `<p>Before</p><figure class="miko-pictures"><img width="2560" height="1600" src="${src(shot.id)}" alt="A"><IMG width="1206" height="2622" alt="B" src="${src(other.id)}"></figure>`,
     );
   });
 

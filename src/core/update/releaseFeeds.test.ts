@@ -197,7 +197,7 @@ describe("public release feeds without cask publication", () => {
   it("refuses a Windows installer under another name before any feed is written", () => {
     for (const version of ["0.5.0-alpha.9", "0.5.0"]) {
       const misnamed = publication(version, { windows: true });
-      if (misnamed.manifest.windows) misnamed.manifest.windows.asset = "Infinitary-setup.exe";
+      if (misnamed.manifest.windows) misnamed.manifest.windows.asset = "Miko Crew-setup.exe";
       expect(
         () =>
           releaseFeedFiles({

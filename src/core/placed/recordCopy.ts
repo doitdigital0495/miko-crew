@@ -183,13 +183,13 @@ export class RecordCopy {
       try {
         let more = true;
         while (more) {
-          const answer = (await devices.ask(deviceId, "inf:session:copy", [
+          const answer = (await devices.ask(deviceId, "miko:session:copy", [
             {
               task,
               from: naming.from(this.held(recordDir)),
               ...(refresh ? { refresh: true } : {}),
             },
-          ])) as WorkOrderResponse<"inf:session:copy">;
+          ])) as WorkOrderResponse<"miko:session:copy">;
           for (const file of answer.files) this.write(recordDir, file);
           naming.took(answer);
           refresh = false;
@@ -258,9 +258,9 @@ export class RecordCopy {
               .filter(([name]) => !whole.has(name))
               .map(([name, offset]) => ({ name, offset })),
           );
-          const answer = (await devices.ask(deviceId, "inf:session:copy", [
+          const answer = (await devices.ask(deviceId, "miko:session:copy", [
             { task, from },
-          ])) as WorkOrderResponse<"inf:session:copy">;
+          ])) as WorkOrderResponse<"miko:session:copy">;
           for (const file of answer.files) {
             if (!wanted.has(file.name)) {
               this.write(recordDir, file);
@@ -393,7 +393,7 @@ class CopyNames {
     return [...named.map(({ name, offset }) => ({ name, offset })), ...also];
   }
 
-  took(answer: WorkOrderResponse<"inf:session:copy">): void {
+  took(answer: WorkOrderResponse<"miko:session:copy">): void {
     for (const file of answer.files) {
       const set = stagedSet(file.name);
       if (set !== undefined) this.back.add(set);

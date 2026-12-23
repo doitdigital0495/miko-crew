@@ -21,7 +21,7 @@ import { buildWindow, parseTimestamp } from "../pace";
  * chat, completions) and a `quota_reset_date` (INF-560's plan).
  *
  * The request carries only the bearer and an Accept header: no borrowed
- * editor identity, so Infinitary does not claim to be something it is not
+ * editor identity, so Miko Crew does not claim to be something it is not
  * where it has the choice.
  */
 export const COPILOT_USAGE_URL = "https://api.github.com/copilot_internal/user";
@@ -34,7 +34,7 @@ export const COPILOT_CHAT_LABEL = "chat";
 export const COPILOT_PLAN = "GitHub Copilot";
 
 /**
- * What Infinitary says about a Copilot sign-in whose answer carried no
+ * What Miko Crew says about a Copilot sign-in whose answer carried no
  * metered window - every allowance unlimited, or a seat billed another way.
  * It states what happened on this read, never what the plan allows.
  */

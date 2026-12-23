@@ -76,7 +76,7 @@ export const SCREEN_READER_FILES: Record<string, string> = {
 
 /** The runbook written into a fresh folder, with any file replaced. */
 export function writeScreenReaderRunbook(replace: Record<string, string> = {}): string {
-  const root = scratchDir("infinitary-screen-reader-runbook-");
+  const root = scratchDir("miko-crew-screen-reader-runbook-");
   for (const [file, text] of Object.entries({ ...SCREEN_READER_FILES, ...replace })) {
     mkdirSync(join(root, file, ".."), { recursive: true });
     writeFileSync(join(root, file), text);
@@ -145,7 +145,7 @@ export const SHORT_VALIDATION_FILES: Record<string, string> = {
 
 /** The short validation runbook written into a fresh folder, with any file replaced. */
 export function writeShortValidationRunbook(replace: Record<string, string> = {}): string {
-  const root = scratchDir("infinitary-short-validation-runbook-");
+  const root = scratchDir("miko-crew-short-validation-runbook-");
   for (const [file, text] of Object.entries({ ...SHORT_VALIDATION_FILES, ...replace })) {
     mkdirSync(join(root, file, ".."), { recursive: true });
     writeFileSync(join(root, file), text);
@@ -203,7 +203,7 @@ export const CHECKS_TABLE_FILES: Record<string, string> = {
 
 /** The checks table runbook written into a fresh folder, with any file replaced. */
 export function writeChecksTableRunbook(replace: Record<string, string> = {}): string {
-  const root = scratchDir("infinitary-checks-table-runbook-");
+  const root = scratchDir("miko-crew-checks-table-runbook-");
   for (const [file, text] of Object.entries({ ...CHECKS_TABLE_FILES, ...replace })) {
     mkdirSync(join(root, file, ".."), { recursive: true });
     writeFileSync(join(root, file), text);

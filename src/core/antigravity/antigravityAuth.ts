@@ -58,7 +58,7 @@ import { usageEnv } from "./antigravityUsage";
  * sign-in and is the only thing that reads it: each folder account keeps its
  * agy folder at `accounts/google-antigravity/<id>/home/.gemini` (mode 0700),
  * signs in with `agy acp --login --gemini-dir <folder>` and
- * `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`, and Infinitary never reads, copies or
+ * `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`, and Miko Crew never reads, copies or
  * refreshes what it saves and never touches the person's Terminal Keychain
  * sign-in.
  *
@@ -652,7 +652,7 @@ async function programServed(
       {
         protocolVersion: 1,
         clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false },
-        clientInfo: { name: "infinitary", title: "Infinitary", version: clientVersion },
+        clientInfo: { name: "infinitary", title: "Miko Crew", version: clientVersion },
       },
       waitMs,
     );
@@ -689,7 +689,7 @@ async function acpLogoutFolder(
       {
         protocolVersion: 1,
         clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false },
-        clientInfo: { name: "infinitary", title: "Infinitary", version: clientVersion },
+        clientInfo: { name: "infinitary", title: "Miko Crew", version: clientVersion },
       },
       5_000,
     );

@@ -116,7 +116,7 @@ class CardsRunJourney : Journey() {
 
     /**
      * A choice's words as its line shows them: the radio's name, then any words drawn after it on its line that the name
-     * lacks. The Default tag is drawn after the label's own words (`label[data-inf-default-label]::after`), and Chromium
+     * lacks. The Default tag is drawn after the label's own words (`label[data-miko-default-label]::after`), and Chromium
      * folds it into the radio's name only when it first names the radio after the page tagged it; a body drawn again,
      * as a revised row's card draws it, can keep the tag as a text of its own beside the radio, while the screen shows
      * the same line either way.

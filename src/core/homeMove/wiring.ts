@@ -134,13 +134,13 @@ export function askSignInsAgainAt(
     );
   ask();
   subscribe((channel) => {
-    if (channel === "inf:quota" || channel === "inf:forges") ask();
+    if (channel === "miko:quota" || channel === "miko:forges") ask();
   });
 }
 
 /**
  * Your other devices the move asks to check its new computer (`devicesReach`): computers that run work by
- * `inf:home:dial`, and windows and phones by the home's own window ask, each listing its own change.
+ * `miko:home:dial`, and windows and phones by the home's own window ask, each listing its own change.
  */
 export function devicesReachHost(
   services: Pick<CoreServices, "computers" | "workDevices">,
@@ -150,7 +150,7 @@ export function devicesReachHost(
     (change: string) =>
     async (deviceId: string, name: string, dialAsk: HomeDialAsk): Promise<unknown> =>
       (
-        await viewWindows?.ask({ deviceId, name }, "inf:devices:reach", [dialAsk], undefined, {
+        await viewWindows?.ask({ deviceId, name }, "miko:devices:reach", [dialAsk], undefined, {
           change,
           waitMs: DEVICE_REACH_WAIT_MS,
         })
@@ -394,7 +394,7 @@ export function outgoingHomeMove(
     tellMoved: (moved) => services.workDevices.tellMoved(moved),
     onMoved: (handOver) => onHomeMoved(handOver),
     onStopped: () => onHomeMoved(null),
-    emit: (progress) => emit("inf:home-move:progress", progress),
+    emit: (progress) => emit("miko:home-move:progress", progress),
     stagingDir: homeMoveStaging(userData),
     cleanupOffered: () => services.runbooks.offers().has(CLEANUP_LOOK_OFFER),
     askLook: (look) =>

@@ -70,7 +70,7 @@ test.afterEach(async () => {
 
 /** A project where it lives, a bare repository on this disk, and the home's clone of it. */
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-task-move-");
+  const root = scratchDir("miko-crew-e2e-task-move-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -115,7 +115,7 @@ function grokModels(port: number): string {
 
 async function homeAndComputer() {
   process.env.PI_OFFLINE = "1";
-  const userDataDir = scratchDir("infinitary-e2e-task-move-home-");
+  const userDataDir = scratchDir("miko-crew-e2e-task-move-home-");
   seedGrokKey(userDataDir);
   const quota = join(userDataDir, "quota");
 
@@ -757,7 +757,7 @@ test("a move that fails after its work reached the computer removes what it made
   await expect.poll(async () => (await view(page, id))?.activity, { timeout: 60_000 }).toBe("idle");
   writeFileSync(join(here, "notes.md"), "the banner's height\n");
   await expect.poll(async () => (await view(page, id))?.movable).toBe(true);
-  const elsewhere = scratchDir("infinitary-e2e-task-move-elsewhere-");
+  const elsewhere = scratchDir("miko-crew-e2e-task-move-elsewhere-");
   mkdirSync(join(dataDir, "tasks", id), { recursive: true });
   symlinkSync(elsewhere, join(dataDir, "tasks", id, "evidence"));
 

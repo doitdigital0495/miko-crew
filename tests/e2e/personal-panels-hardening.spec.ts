@@ -75,7 +75,7 @@ test.describe
     let userDataDir: string;
 
     test.beforeAll(async () => {
-      userDataDir = scratchDir("infinitary-e2e-panels-off-");
+      userDataDir = scratchDir("miko-crew-e2e-panels-off-");
       seedFixtures(userDataDir);
       launched = await launchApp({ userDataDir, withMockProvider: true });
       await expect
@@ -141,7 +141,7 @@ test.describe
     let userDataDir: string;
 
     test.beforeAll(() => {
-      userDataDir = scratchDir("infinitary-e2e-safe-mode-");
+      userDataDir = scratchDir("miko-crew-e2e-safe-mode-");
       seedFixtures(userDataDir);
     });
 
@@ -294,7 +294,7 @@ test.describe
     let launched: LaunchedApp;
 
     test.beforeAll(async () => {
-      const userDataDir = scratchDir("infinitary-e2e-panels-stopped-");
+      const userDataDir = scratchDir("miko-crew-e2e-panels-stopped-");
       const workspace = seedFixtures(userDataDir);
       seedUnresponsivePanel(workspace);
       launched = await launchApp({ userDataDir, withMockProvider: true });
@@ -384,7 +384,7 @@ test.describe
     let workspace: string;
 
     test.beforeAll(async () => {
-      const userDataDir = scratchDir("infinitary-e2e-panels-paused-");
+      const userDataDir = scratchDir("miko-crew-e2e-panels-paused-");
       workspace = appPathsFor(userDataDir).personalWorkspaceDir;
       mkdirSync(workspace, { recursive: true });
       seedOlderApiPanel(workspace);

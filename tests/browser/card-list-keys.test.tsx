@@ -48,10 +48,10 @@ function litInView(): boolean {
 
 test("the card list's ↓ and ↑ go round past either end", async () => {
   const seeded = subscribed(await seededHome({ titles: TITLES }));
-  const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = seeded["miko:shell:preferences"] as InvokeResponse<"miko:shell:preferences">;
   const home = {
     ...seeded,
-    "inf:shell:preferences": {
+    "miko:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, cardView: "list" as const },
     },

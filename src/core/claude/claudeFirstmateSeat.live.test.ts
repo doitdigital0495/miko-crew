@@ -32,7 +32,7 @@ vi.setConfig({ testTimeout: 180_000 });
 
 describe.runIf(LIVE)("the Claude seat on this machine's own login", () => {
   it("answers, steers, resumes and records a real session", async () => {
-    const home = scratchDir("infinitary-claude-seat-live-");
+    const home = scratchDir("miko-crew-claude-seat-live-");
     const cwd = join(home, "firstmate", "home");
     const claudeDir = appPathsFor(home).firstmateClaudeDir;
     const store = new SessionRecordStore(claudeDir);

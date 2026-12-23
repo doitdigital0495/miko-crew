@@ -38,7 +38,7 @@ test.afterEach(async () => {
 });
 
 test("Commits as under the GitHub row saves a name and email, and goes back to Git's settings, by keys alone", async () => {
-  const userDataDir = scratchDir("infinitary-commit-identity-");
+  const userDataDir = scratchDir("miko-crew-commit-identity-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub();
   launched = await launchApp({ withMockProvider: true, userDataDir, env: github.env });

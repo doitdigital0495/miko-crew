@@ -119,7 +119,7 @@ export function validationRequestStrip(
       `<ul>${items.map((item) => `<li>${escapeCardText(item)}</li>`).join("")}</ul>`;
     return [
       "<details><summary>The recorded gap</summary><dl>",
-      `<dt>Version</dt><dd class="inf-mono">${escapeCardText(gap.request.head.slice(0, 7))}</dd>`,
+      `<dt>Version</dt><dd class="miko-mono">${escapeCardText(gap.request.head.slice(0, 7))}</dd>`,
       `<dt>Missing</dt><dd>${escapeCardText(gap.request.missingCapability)}</dd>`,
       `<dt>Why it cannot run</dt><dd>${escapeCardText(gap.request.reason)}</dd>`,
       `<dt>Tried instead</dt><dd>${list(gap.request.alternatives.map((item) => `${item.attempted}: ${item.result}`))}</dd>`,
@@ -135,24 +135,24 @@ export function validationRequestStrip(
     // runs Check all: a script here would make the card a playable
     // preview, whose questions no key steps through.
     return [
-      '<section class="inf-call inf-call-gap" data-inf-call="gap">',
-      `<fieldset data-inf-options-only><legend>${escapeCardText(approvalLabel)} lets the ticked checks go ahead without live proof and keeps the rest held</legend>`,
-      '<label><input type="checkbox" data-inf-check-all> Check all</label>',
+      '<section class="miko-call miko-call-gap" data-miko-call="gap">',
+      `<fieldset data-miko-options-only><legend>${escapeCardText(approvalLabel)} lets the ticked checks go ahead without live proof and keeps the rest held</legend>`,
+      '<label><input type="checkbox" data-miko-check-all> Check all</label>',
       ...permissions.map(
         (gap) =>
           `<div><label><input type="checkbox" name="${VALIDATION_GAPS_FIELD}" value="${escapeCardText(gap.request.id)}" required> ${escapeCardText(gap.scenario.action)}</label>${gapDetails(gap)}</div>`,
       ),
       "</fieldset>",
-      `<p class="inf-muted">${lasting}</p>`,
+      `<p class="miko-muted">${lasting}</p>`,
       "</section>",
     ].join("");
   }
   if (request.kind === "gap") {
     return [
-      '<section class="inf-call inf-call-gap" data-inf-call="gap">',
-      `<div class="inf-call-k">${escapeCardText(approvalLabel)} lets this go ahead without live proof of</div>`,
-      `<div class="inf-call-line" data-inf-call-line>${escapeCardText(permission.scenario.action)}</div>`,
-      `<p class="inf-muted">${lasting}</p>`,
+      '<section class="miko-call miko-call-gap" data-miko-call="gap">',
+      `<div class="miko-call-k">${escapeCardText(approvalLabel)} lets this go ahead without live proof of</div>`,
+      `<div class="miko-call-line" data-miko-call-line>${escapeCardText(permission.scenario.action)}</div>`,
+      `<p class="miko-muted">${lasting}</p>`,
       gapDetails(permission),
       "</section>",
     ].join("");
@@ -165,7 +165,7 @@ export function validationRequestStrip(
       ["What it uses", permission.scenario.resources ?? ""],
       ["Cost of one run", permission.scenario.cost ?? ""],
     ];
-    return `<section class="inf-panel"><h3>Check approval</h3><dl>${entries.map(([name, value]) => `<dt>${escapeCardText(name)}</dt><dd>${escapeCardText(value)}</dd>`).join("")}</dl><p>${escapeCardText(approvalLabel)} covers every later run of this check in this task, after fixes and on later versions, while each run uses only these and costs no more than this. It grants no merge permission.</p></section>`;
+    return `<section class="miko-panel"><h3>Check approval</h3><dl>${entries.map(([name, value]) => `<dt>${escapeCardText(name)}</dt><dd>${escapeCardText(value)}</dd>`).join("")}</dl><p>${escapeCardText(approvalLabel)} covers every later run of this check in this task, after fixes and on later versions, while each run uses only these and costs no more than this. It grants no merge permission.</p></section>`;
   }
   const entries: [string, string][] = [
     ["Version", request.head.slice(0, 7)],
@@ -183,7 +183,7 @@ export function validationRequestStrip(
   const exact = request.forgeWrite
     ? `<details><summary>Exact request</summary><pre>${escapeCardText(`${request.forgeWrite.host} ${request.forgeWrite.method} ${request.forgeWrite.path}\nBody SHA-256: ${request.forgeWrite.bodyDigest ?? "No body"}`)}</pre></details>`
     : "";
-  return `<section class="inf-panel"><h3>Validation action</h3><dl>${entries.map(([name, value]) => `<dt>${escapeCardText(name)}</dt><dd>${escapeCardText(value)}</dd>`).join("")}</dl>${exact}<p>This choice grants no merge permission and covers only this action.</p></section>`;
+  return `<section class="miko-panel"><h3>Validation action</h3><dl>${entries.map(([name, value]) => `<dt>${escapeCardText(name)}</dt><dd>${escapeCardText(value)}</dd>`).join("")}</dl>${exact}<p>This choice grants no merge permission and covers only this action.</p></section>`;
 }
 
 /**

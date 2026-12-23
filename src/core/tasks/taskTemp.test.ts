@@ -18,13 +18,13 @@ import {
 } from "./taskTemp";
 
 /**
- * The Infinitary rename (step 8 of FI3-1780's plan): a task's temporary
- * folder is marked with Infinitary's marker now, and one Firstmate 3000
+ * The Miko Crew rename (step 8 of FI3-1780's plan): a task's temporary
+ * folder is marked with Miko Crew's marker now, and one Firstmate 3000
  * provisioned before the update is still the app's to remove at the close.
  */
 describe("a task's temporary folder across the rename", () => {
-  it("removes a folder Firstmate 3000 provisioned under its own marker, and marks new ones Infinitary's", async () => {
-    const root = scratchDir("infinitary-task-temp-");
+  it("removes a folder Firstmate 3000 provisioned under its own marker, and marks new ones Miko Crew's", async () => {
+    const root = scratchDir("miko-crew-task-temp-");
     const older = join(root, "older");
     mkdirSync(join(older, TEMP_DIR_NAME), { recursive: true });
     writeFileSync(join(older, OLDER_TEMP_MARKER_NAME), "fm3000-temp-v1\n");
@@ -61,7 +61,7 @@ describe("a task's temporary folder across the rename", () => {
  */
 describe("closed tasks' temporary folders", () => {
   it("tries a computer's removal again at the next pass, with no new close", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-task-temp-retry-"));
+    const paths = appPathsFor(scratchDir("miko-crew-task-temp-retry-"));
     const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1_000, strict: true });
     seedTask(tasks, { id: "away", title: "away", status: "cancelled", deviceId: "mini" });
     const asked: (string | null | undefined)[] = [];
@@ -97,7 +97,7 @@ describe("closed tasks' temporary folders", () => {
    * record with thousands of tasks kept on computers out of reach (INF-5047).
    */
   it("finds a kept folder's earlier note without decoding the task's history", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-task-temp-history-"));
+    const paths = appPathsFor(scratchDir("miko-crew-task-temp-history-"));
     const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1_000, strict: true });
     seedTask(tasks, { id: "away", title: "away", status: "cancelled", deviceId: "mini" });
     for (let step = 1; step <= 40; step += 1)
@@ -133,7 +133,7 @@ describe("closed tasks' temporary folders", () => {
  */
 describe("a closed task's temporary folder that a plain delete leaves behind", () => {
   it("deletes a folder the task made read-only, such as a package cache", async () => {
-    const root = scratchDir("infinitary-task-temp-read-only-");
+    const root = scratchDir("miko-crew-task-temp-read-only-");
     const folder = join(root, "task");
     provisionTaskTemp(folder);
     const cache = join(folder, TEMP_DIR_NAME, "cache", "package");
@@ -157,7 +157,7 @@ describe("a closed task's temporary folder that a plain delete leaves behind", (
   });
 
   it("removes the folder a moved task left here once its last computer has answered", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-task-temp-moved-"));
+    const paths = appPathsFor(scratchDir("miko-crew-task-temp-moved-"));
     const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1_000, strict: true });
     seedTask(tasks, { id: "moved", title: "moved", status: "cancelled", deviceId: "mini" });
     const left = join(paths.crewmatesDir, "moved");

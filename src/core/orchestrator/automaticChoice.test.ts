@@ -16,10 +16,10 @@ import { type DecisionCards, decisionCardsFor } from "@shared/decisionCards";
 import { describe, expect, it } from "vitest";
 import { type AutomaticChoiceFacts, automaticChoice, recommendedPicks } from "./automaticChoice";
 
-const RECOMMENDED = `<fieldset data-inf-options-only><legend>Where readings live</legend>
-<label><input type="radio" name="store" value="sqlite" required data-inf-recommended> SQLite file</label>
+const RECOMMENDED = `<fieldset data-miko-options-only><legend>Where readings live</legend>
+<label><input type="radio" name="store" value="sqlite" required data-miko-recommended> SQLite file</label>
 <label><input type="radio" name="store" value="json" required> JSON files</label></fieldset>`;
-const UNRECOMMENDED = RECOMMENDED.replace(" data-inf-recommended", "");
+const UNRECOMMENDED = RECOMMENDED.replace(" data-miko-recommended", "");
 
 const SETTINGS = [undefined, "ask", "recommend", "choose"] as const;
 const REPOS = ["none", "personal", "project"] as const;

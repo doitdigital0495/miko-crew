@@ -69,7 +69,7 @@ function boardPages(page: Page) {
 }
 
 function fixture(): string {
-  const userDataDir = scratchDir("infinitary-waiting-crewmate-");
+  const userDataDir = scratchDir("miko-crew-waiting-crewmate-");
   const db = openDatabase(userDataDir);
   // A wait's time names its day only when that day is not today, and the app reads today from a
   // minute clock (useMinute) that can trail this test's by up to a minute, so around midnight the

@@ -24,7 +24,7 @@ function setup() {
   let list = (): AutomationList => ({ state: "ready", rules: automationRulesOf({ scheduler }) });
   const tool = createAppTools({
     dispatch: ((channel: string) => {
-      if (channel !== "inf:automation:list") throw new Error(`Unexpected request ${channel}`);
+      if (channel !== "miko:automation:list") throw new Error(`Unexpected request ${channel}`);
       return list();
     }) as never,
     actor: () => ({ kind: "firstmate", wake: "captain" }),

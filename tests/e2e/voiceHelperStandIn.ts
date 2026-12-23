@@ -15,7 +15,7 @@ import { scratchDir } from "../helpers/scratchDirs";
  * every computer the suite runs on. Returns the entry's path.
  */
 export function writeVoiceHelperStandIn(text: string): string {
-  const entry = join(scratchDir("infinitary-voice-helper-"), "voiceHelperStandIn.mjs");
+  const entry = join(scratchDir("miko-crew-voice-helper-"), "voiceHelperStandIn.mjs");
   writeFileSync(
     entry,
     `const text = ${JSON.stringify(text)};

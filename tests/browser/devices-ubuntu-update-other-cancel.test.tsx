@@ -18,7 +18,7 @@ import {
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
-type UpdateAnswer = InvokeResponse<"inf:devices:update">;
+type UpdateAnswer = InvokeResponse<"miko:devices:update">;
 
 test("canceling another update's question while the Ubuntu worker's corrected address is tried keeps the worker's answer", async () => {
   const bridge = fakeBridge(freshHome());
@@ -41,10 +41,10 @@ test("canceling another update's question while the Ubuntu worker's corrected ad
   const studioAddress = studio.remoteLogin as string;
   const studioAnswer = held<UpdateAnswer>();
   let workerAnswer = held<UpdateAnswer>();
-  bridge.answer("inf:devices:list", [worker, studio]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:update", (deviceId: string) =>
+  bridge.answer("miko:devices:list", [worker, studio]);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:update", (deviceId: string) =>
     deviceId === studio.id ? studioAnswer.promise : workerAnswer.promise,
   );
   await openSize();
@@ -87,7 +87,7 @@ test("canceling another update's question while the Ubuntu worker's corrected ad
   await userEvent.type(field, corrected);
   await userEvent.click(button(form, "Try again"));
   await expect
-    .poll(() => bridge.requests("inf:devices:update").at(-1))
+    .poll(() => bridge.requests("miko:devices:update").at(-1))
     .toEqual([worker.id, { address: corrected }]);
   await userEvent.click(button(studioQuestion, "Cancel"));
   await gone(`[data-device-password-question="${studioAddress}"]`);
@@ -106,7 +106,7 @@ test("canceling another update's question while the Ubuntu worker's corrected ad
   await userEvent.type(workerQuestion.querySelector("input") as HTMLInputElement, "worker-pw");
   await userEvent.click(button(workerQuestion, "Update"));
   await expect
-    .poll(() => bridge.requests("inf:devices:update").at(-1))
+    .poll(() => bridge.requests("miko:devices:update").at(-1))
     .toEqual([worker.id, { password: "worker-pw", address: corrected }]);
   workerAnswer.resolve(worker);
   await gone('[data-worker-update="mini"]');

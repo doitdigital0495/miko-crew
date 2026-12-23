@@ -14,7 +14,7 @@ export function actionsKey(actions: readonly CardAction[]): string {
 }
 
 /** A plan card's Critique line as the host draws it (`critiqueLine` in `src/core/orchestrator/planCritiques.ts`). */
-export const CRITIQUE_LINE = /<p class="inf-plan-critique" data-inf-plan-critique [^>]*>[^<]*<\/p>/;
+export const CRITIQUE_LINE = /<p class="miko-plan-critique" data-miko-plan-critique [^>]*>[^<]*<\/p>/;
 
 /** A body without the host's Critique line, which the app redraws as a critique runs and the author never writes. */
 function authoredBody(body: string): string {

@@ -82,6 +82,6 @@ export function startHomeSecrets({
       devices.list().some((device) => device.id === id && isControllingComputer(device)),
     note: (line) => broadcastEvent({ type: "firstmate_note", ...saidLine(line), tone: "info" }),
   });
-  workDevices.onViewDevice(() => emit("inf:secrets:changed", {}));
+  workDevices.onViewDevice(() => emit("miko:secrets:changed", {}));
   return { secrets, secretBrings };
 }

@@ -12,7 +12,7 @@ import { hostEnv } from "../hostEnv";
  * Taking over from the older copy that holds the saved work (INF-5468's
  * plan, piece 3; docs/saved-data-compatibility.md, "An older copy still
  * running"): before the one-time move, the older folder may still be held
- * by an earlier Infinitary, under either name, with no window - its background
+ * by an earlier Miko Crew, under either name, with no window - its background
  * work (`work/running.lock`) or a run a command started (Chromium's
  * `SingletonLock`). The step reads who holds it from those locks, confirms
  * the process is one of ours by its program, lets go of the agent the older

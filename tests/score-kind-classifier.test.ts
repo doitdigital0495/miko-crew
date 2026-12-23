@@ -35,7 +35,7 @@ describe("the kind classifier's spawn corpus", () => {
   });
 
   it("reads a grouped spawn exactly as a flat one", () => {
-    dir = scratchDir("infinitary-kind-corpus-");
+    dir = scratchDir("miko-crew-kind-corpus-");
     const words = {
       goal: "The meter test is really fixed",
       constraints: [{ kind: "tests-required" }],
@@ -77,7 +77,7 @@ describe("the kind classifier's spawn corpus", () => {
   });
 
   it("reads a Claude-served session's spawns beside a Pi session's (W1 S11)", () => {
-    dir = scratchDir("infinitary-kind-corpus-");
+    dir = scratchDir("miko-crew-kind-corpus-");
     // The recorded Claude-served session, as a real export would carry it.
     cpSync(
       join(__dirname, "fixtures", "replay", "sep26-claude", "firstmate", "claude"),

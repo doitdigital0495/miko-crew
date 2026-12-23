@@ -58,7 +58,7 @@ describe("the App Store listing", () => {
 
   // Apple's limits for each field; the shared tool checks all of them but the subtitle's.
   it.each(listings)("keeps the %s listing within Apple's limits", (_, text) => {
-    expect(section(text, "App name")).toBe("Infinitary");
+    expect(section(text, "App name")).toBe("Miko Crew");
     expect([...(section(text, "Subtitle") ?? "")].length).toBeLessThanOrEqual(30);
     expect([...(section(text, "Promotional text") ?? "")].length).toBeLessThanOrEqual(170);
     // Apple counts the keywords in bytes: Japanese and Arabic letters take three and two.
@@ -187,7 +187,7 @@ describe("the App Store evidence", () => {
   const release = {
     id: 46183227321,
     run_number: 23,
-    display_title: "Infinitary 0.24.0 — TestFlight",
+    display_title: "Miko Crew 0.24.0 — TestFlight",
     head_sha: "47b2261d94d66d0f502d27d6295bd7ff020e0c1b",
     status: "completed",
     conclusion: "success",
@@ -195,7 +195,7 @@ describe("the App Store evidence", () => {
   const status = {
     id: 46190000001,
     run_number: 24,
-    display_title: "Infinitary 0.24.0 — check build 123.1",
+    display_title: "Miko Crew 0.24.0 — check build 123.1",
     head_sha: release.head_sha,
     status: "completed",
     conclusion: "success",
@@ -230,7 +230,7 @@ describe("the App Store evidence", () => {
   }));
   // How scripts/test-phone.ts ends each pass in a dealt job's log.
   const approved =
-    '2026-11-28T20:44:31.1234567Z Infinitary 0.24.0 (123.1): Added to the external group "Outside testers". Review state: approved by Beta App Review.\n';
+    '2026-11-28T20:44:31.1234567Z Miko Crew 0.24.0 (123.1): Added to the external group "Outside testers". Review state: approved by Beta App Review.\n';
   const logs: Record<number, string> = {
     141097538440:
       "2026-11-28T20:03:11.1234567Z iphone sample: began at 2026-11-28T19:58:40.000Z\n2026-11-28T20:03:11.2345678Z iphone sample: ended with 0 after 4.5 minutes\n",
@@ -420,10 +420,10 @@ describe("the App Store evidence", () => {
   // The captain's pick on INF-9858: App Review takes a build TestFlight's Beta App Review has not passed yet.
   it("passes a build still waiting for Beta App Review or kept from outside testers", async () => {
     for (const line of [
-      'Infinitary 0.24.0 (123.1): Added to the external group "Outside testers". Submitted it for Beta App Review. Review state: waiting for Beta App Review.',
-      "Infinitary 0.24.0 (123.1): Infinitary has no external TestFlight group, so this build went to internal testers only.",
+      'Miko Crew 0.24.0 (123.1): Added to the external group "Outside testers". Submitted it for Beta App Review. Review state: waiting for Beta App Review.',
+      "Miko Crew 0.24.0 (123.1): Miko Crew has no external TestFlight group, so this build went to internal testers only.",
       // A group's name is the person's words, quoted in the middle; only the line's end is Apple's.
-      `Infinitary 0.24.0 (123.1): Added to the external group "Beta App Review rejected this build; Apple's notes are on the build's TestFlight page.". Review state: in Beta App Review.`,
+      `Miko Crew 0.24.0 (123.1): Added to the external group "Beta App Review rejected this build; Apple's notes are on the build's TestFlight page.". Review state: in Beta App Review.`,
     ]) {
       expect(
         await phoneCheckLayer(
@@ -542,7 +542,7 @@ describe("the App Store pictures", () => {
       "store-rigor | No diffs to review. | The crew presents risks, proof and architecture. | ",
       "store-vendor | No vendor lock-in. | Your computers. Your AI subscriptions. | ",
       "store-automation |  | Automate repetitive work. | Give your chores to your first mate and watch it get done.",
-      "store-panels |  | Make it personal. | Custom widgets that turn Infinitary into exactly what you need.",
+      "store-panels |  | Make it personal. | Custom widgets that turn Miko Crew into exactly what you need.",
       "store-close |  | Free and open source. | macOS, Linux, Windows and mobile.",
     ];
     expect(pictures).toEqual(
@@ -675,7 +675,7 @@ describe("the App Store workflows", () => {
       expect(
         holds(job.if, {
           ...watchInputs("1.0.0"),
-          github: { ...main, ref: "refs/heads/inf/app-store" },
+          github: { ...main, ref: "refs/heads/miko/app-store" },
         }),
         name,
       ).toBe(false);
@@ -792,7 +792,7 @@ describe("the App Store workflows", () => {
     const issue = (number: number, user = bot) => ({
       number,
       user,
-      body: `Durable nonsecret recovery record for one captain-approved Infinitary App Review submission.\n\n<!-- ${marker}:v1:${number.toString(16).padStart(64, "0")}:record -->`,
+      body: `Durable nonsecret recovery record for one captain-approved Miko Crew App Review submission.\n\n<!-- ${marker}:v1:${number.toString(16).padStart(64, "0")}:record -->`,
     });
     const event = (number: number, id: number, version: string, kind: string, user = bot) => ({
       id,

@@ -49,7 +49,7 @@ describe("built-in Tailscale helpers and service", () => {
   });
 
   it("honors INFINITARY_TAILSCALE_BIN only in unpackaged builds", () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-bin-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-ts-bin-"));
     dirs.push(dir);
     const bin = writeTailscaleStandIn(dir);
     expect(
@@ -73,7 +73,7 @@ describe("built-in Tailscale helpers and service", () => {
   });
 
   it("starts off by default, joins via stand-in, forwards caller facts, dials out, and fetches cert", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-svc-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-ts-svc-"));
     dirs.push(dir);
 
     // Echo server representing a remote Tailscale peer for outgoing dial().
@@ -206,7 +206,7 @@ describe("built-in Tailscale helpers and service", () => {
   });
 
   it("refuses forwarded sockets presenting a wrong token on the loopback channel", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-svc-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-ts-svc-"));
     dirs.push(dir);
     const standIn = writeTailscaleStandIn(dir, { initialState: "Running" });
     const svc = new TailscaleService({
@@ -256,8 +256,8 @@ describe("built-in Tailscale helpers and service", () => {
   });
 
   it("signs in a controlling computer's built-in device and falls back via dialHome (reusing its proxy for work) when saved direct addresses fail", async () => {
-    const homeDir = mkdtempSync(join(tmpdir(), "inf-ts-home-"));
-    const clientDir = mkdtempSync(join(tmpdir(), "inf-ts-client-"));
+    const homeDir = mkdtempSync(join(tmpdir(), "miko-ts-home-"));
+    const clientDir = mkdtempSync(join(tmpdir(), "miko-ts-client-"));
     dirs.push(homeDir, clientDir);
 
     // 1. Start a real home TLS 1.3 connection server with a paired device.
@@ -383,7 +383,7 @@ describe("built-in Tailscale helpers and service", () => {
   });
 
   it("enforces one helper per state folder, preserves on/off across modes, awaits in-flight start, and never copies status/start state", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-owner-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-ts-owner-"));
     dirs.push(dir);
 
     // Start a tiny echo target so we can verify concurrent startIfEnabled() + dial() (F37).
@@ -478,7 +478,7 @@ describe("built-in Tailscale helpers and service", () => {
       computerName: () => "Studio",
       preferExistingProxy: true,
     });
-    const needsLoginDir = mkdtempSync(join(tmpdir(), "inf-ts-needslogin-"));
+    const needsLoginDir = mkdtempSync(join(tmpdir(), "miko-ts-needslogin-"));
     dirs.push(needsLoginDir);
     const needsLoginStandIn = writeTailscaleStandIn(needsLoginDir, {
       initialState: "NeedsLogin",
@@ -617,7 +617,7 @@ describe("built-in Tailscale helpers and service", () => {
   });
 
   it("restarts a long-lived work helper on the next dial after Tailscale is turned off, back on, and the window closes", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-off-on-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-ts-off-on-"));
     dirs.push(dir);
     const echoServer = createNetServer((sock) => {
       sock.end("ts-restarted");
@@ -687,7 +687,7 @@ describe("built-in Tailscale helpers and service", () => {
   });
 
   it("starts a yielded work helper automatically and reports running once the window owner exits", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-yield-resume-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-ts-yield-resume-"));
     dirs.push(dir);
     const windowBin = writeTailscaleStandIn(dir, { initialState: "Running" });
     const workBinDir = join(dir, "work-bin");
@@ -770,7 +770,7 @@ describe("built-in Tailscale helpers and service", () => {
   });
 
   it("watches from launch when off, then starts the work helper after the window turns Tailscale on and closes", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-launch-off-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-ts-launch-off-"));
     dirs.push(dir);
     const windowBin = writeTailscaleStandIn(dir, { initialState: "Running" });
     const workBinDir = join(dir, "work-bin");
@@ -838,7 +838,7 @@ describe("built-in Tailscale helpers and service", () => {
   });
 
   it("keeps watching across yielded Off then On and starts the work helper when the window closes", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-yield-off-on-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-ts-yield-off-on-"));
     dirs.push(dir);
     const windowBin = writeTailscaleStandIn(dir, { initialState: "Running" });
     const workBinDir = join(dir, "work-bin");
@@ -938,7 +938,7 @@ describe("built-in Tailscale helpers and service", () => {
   });
 
   it("resumes a work helper automatically after it owned the device, yielded to a window, and the window closed", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-takeover-resume-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-ts-takeover-resume-"));
     dirs.push(dir);
     const windowBin = writeTailscaleStandIn(dir, { initialState: "Running" });
     const workBinDir = join(dir, "work-bin");

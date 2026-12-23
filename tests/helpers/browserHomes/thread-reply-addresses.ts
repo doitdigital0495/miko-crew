@@ -12,8 +12,8 @@ const KEY = `${SCRATCH_PROJECT_KEY}-1`;
 
 /** The card's thread, read when it shows, and the reply's task key, which the window looks up. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [CARD_ID]],
-  ["inf:tasks:keys", [[KEY]]],
+  ["miko:cards:thread", [CARD_ID]],
+  ["miko:tasks:keys", [[KEY]]],
 ];
 
 /**

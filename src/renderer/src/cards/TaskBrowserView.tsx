@@ -873,7 +873,7 @@ export function TaskBrowserView({
       ? unansweredWords(fact.site, driver, fact.starting)
       : undefined;
   // A page on an address the browser refuses shows the engine's own error:
-  // the same line says what Infinitary blocked and why.
+  // the same line says what Miko Crew blocked and why.
   const blocked =
     fact?.state === "open" && fact.policyBlocked
       ? m.cardBrowserBlockedPolicy({ site: fact.site })

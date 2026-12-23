@@ -119,7 +119,7 @@ async function send(page: Page, text: string) {
 
 for (const host of HOSTS) {
   test(`a crewmate cannot merge or move the default branch through raw writes on ${host}`, async () => {
-    const userDataDir = scratchDir("infinitary-gitlab-guard-");
+    const userDataDir = scratchDir("miko-crew-gitlab-guard-");
     const { bare } = seedNotesProject(userDataDir, host);
     git("-C", bare, "branch", "topic", "main");
     seedGitLabSignIn(userDataDir, host);
@@ -181,7 +181,7 @@ for (const host of HOSTS) {
   });
 
   test(`a crewmate opens a merge request on ${host}, its pipeline reads as the checks, and the captain's click squash-merges that version`, async () => {
-    const userDataDir = scratchDir("infinitary-gitlab-delivery-");
+    const userDataDir = scratchDir("miko-crew-gitlab-delivery-");
     const { bare } = seedNotesProject(userDataDir, host);
     seedGitLabSignIn(userDataDir, host);
     const gitlab = await startGitLabStub(host);
@@ -232,7 +232,7 @@ for (const host of HOSTS) {
       await expect
         .poll(() => facts.cell("checks").getAttribute("title"))
         .toContain(currentCheckSummary(task.delivery ?? {})?.words ?? "missing check reading");
-      await expect(cardBody(page, cardTitle).locator('[data-inf-fact="crew-verdict"]')).toHaveCount(
+      await expect(cardBody(page, cardTitle).locator('[data-miko-fact="crew-verdict"]')).toHaveCount(
         0,
       );
       expect(
@@ -296,7 +296,7 @@ for (const host of HOSTS) {
   test(`a crewmate on ${host} reads a failed job's log, saves its artifacts archive, and writes only to its own project`, async ({
     browserName: _browserName,
   }, testInfo) => {
-    const userDataDir = scratchDir("infinitary-gitlab-evidence-");
+    const userDataDir = scratchDir("miko-crew-gitlab-evidence-");
     const { bare } = seedNotesProject(userDataDir, host);
     seedGitLabSignIn(userDataDir, host);
     const gitlab = await startGitLabStub(host);
@@ -514,7 +514,7 @@ const REFUSALS: {
 for (const host of ["gitlab.com"] as const) {
   for (const refusal of REFUSALS) {
     test(`a merge on ${host} with ${refusal.change} merges nothing and leaves the task open`, async () => {
-      const userDataDir = scratchDir("infinitary-gitlab-refused-");
+      const userDataDir = scratchDir("miko-crew-gitlab-refused-");
       const taskId = "notestask";
       const repoDir = join(userDataDir, "repo");
       const worktreeDir = join(userDataDir, "worktree");

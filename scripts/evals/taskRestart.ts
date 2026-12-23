@@ -437,7 +437,7 @@ export const restartHost = async (
       // without --update-shallow git rejects it, still exits 0, and leaves FETCH_HEAD empty.
       git(folders.copy, ["init", "-q", "-b", "main"]);
       git(folders.copy, ["fetch", "-q", "--no-tags", "--update-shallow", `file://${restart.mirror}`, restart.base]);
-      git(folders.copy, ["checkout", "-q", "-b", `inf/${restart.id}`, "FETCH_HEAD"]);
+      git(folders.copy, ["checkout", "-q", "-b", `miko/${restart.id}`, "FETCH_HEAD"]);
       git(folders.copy, ["branch", "-q", "-f", "main", "FETCH_HEAD"]);
       writeFileSync(join(folders.home, ".gitconfig"), "[user]\n\tname = Evaluation Builder\n\temail = builder@evaluation.invalid\n");
       for (const [name, text] of Object.entries(shellPrograms(folders, PLAYWRIGHT)))

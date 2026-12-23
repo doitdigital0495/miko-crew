@@ -33,7 +33,7 @@ describe("eboekhouden-integration compatibility projection", () => {
   };
 
   it("drops the rows and the addable entry for older desktop views", () => {
-    for (const channel of ["inf:integrations:list", "inf:integrations"] as const) {
+    for (const channel of ["miko:integrations:list", "miko:integrations"] as const) {
       const projected = lookFor(channel, listed, ["eboekhoudenIntegration"]) as typeof listed;
       expect(projected.integrations.map((r) => r.kind)).toEqual(["google"]);
       expect(projected.addable.map((a) => a.kind)).toEqual(["google"]);
@@ -41,7 +41,7 @@ describe("eboekhouden-integration compatibility projection", () => {
   });
 
   it("keeps them for views that list the change", () => {
-    const kept = lookFor("inf:integrations:list", listed, []) as typeof listed;
+    const kept = lookFor("miko:integrations:list", listed, []) as typeof listed;
     expect(kept.integrations.map((r) => r.kind)).toEqual(["google", "eboekhouden"]);
     expect(kept.addable.map((a) => a.kind)).toEqual(["google", "eboekhouden"]);
   });

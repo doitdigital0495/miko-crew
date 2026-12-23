@@ -27,7 +27,7 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 umask 077
 key_path="$(node scripts/phone-release.ts prepare-key "$work/private-keys")"
-archive="$work/Infinitary.xcarchive"
+archive="$work/MikoCrew.xcarchive"
 export_path="$work/export"
 
 # Build embedded libtailscale (BSD-3-Clause) for iOS with Tailscale log upload compiled out (INF-9620 part 2).
@@ -41,7 +41,7 @@ tailscale_args=(
 # Use the runner's selected Xcode, shared with the simulator gate; never change xcode-select.
 xcodebuild -version
 xcodebuild archive \
-  -project ios/Infinitary/Infinitary.xcodeproj -scheme Infinitary \
+  -project ios/MikoCrew/MikoCrew.xcodeproj -scheme MikoCrew \
   -configuration Release -destination 'generic/platform=iOS' \
   -derivedDataPath "$work/DerivedData" -archivePath "$archive" \
   -disableAutomaticPackageResolution -onlyUsePackageVersionsFromResolvedFile \
@@ -58,7 +58,7 @@ import plistlib, sys
 with open(sys.argv[1], 'rb') as source:
     info = plistlib.load(source)
 expected = {
-    'CFBundleDisplayName': 'Infinitary',
+    'CFBundleDisplayName': 'Miko Crew',
     'CFBundleIdentifier': 'com.getinfinitary.app',
     'CFBundleShortVersionString': sys.argv[2],
     'CFBundleVersion': sys.argv[3],
@@ -79,15 +79,15 @@ if info.get('ITSAppUsesNonExemptEncryption') is not False:
     raise SystemExit('Archive is missing its authentication/TLS encryption declaration')
 # Each part the app embeds, with its own identifier and the app's version and build: INF-4794's notification part that
 # opens card pushes, and INF-7417's widget part that draws the Home Screen widget.
-for folder, identifier, label in [('InfinitaryNotifications', 'com.getinfinitary.app.notifications', 'Notification'),
-                                  ('InfinitaryWidget', 'com.getinfinitary.app.widget', 'Widget')]:
+for folder, identifier, label in [('MikoCrewNotifications', 'com.getinfinitary.app.notifications', 'Notification'),
+                                  ('MikoCrewWidget', 'com.getinfinitary.app.widget', 'Widget')]:
     with open(sys.argv[1].replace('/Info.plist', '/PlugIns/' + folder + '.appex/Info.plist'), 'rb') as source:
         part = plistlib.load(source)
     for name, value in {'CFBundleIdentifier': identifier,
                         'CFBundleShortVersionString': sys.argv[2], 'CFBundleVersion': sys.argv[3]}.items():
         if part.get(name) != value:
             raise SystemExit(label + ' part identity mismatch: ' + name)
-print('Archived Infinitary with the requested version, build and phone icon.')
+print('Archived Miko Crew with the requested version, build and phone icon.')
 PY
 # Outside issue #1308: a required @rpath library only the bundle carries must be reachable on every iOS the app supports.
 node scripts/phone-bundle-loads.ts "$archive/Products/Applications/Infinitary.app"
@@ -113,7 +113,7 @@ if ! xcrun altool --upload-app --p8-file-path "$key_path" \
   exit 1
 fi
 node scripts/phone-release.ts receipt accepted
-printf 'Apple accepted Infinitary %s (%s) for processing. Internal TestFlight availability is checked separately.\n' "$VERSION" "$BUILD_NUMBER"
+printf 'Apple accepted Miko Crew %s (%s) for processing. Internal TestFlight availability is checked separately.\n' "$VERSION" "$BUILD_NUMBER"
 
 # Keep this inside the release command, after confirmed upload.
 # A listing failure must not turn an accepted upload into a reason to upload again.

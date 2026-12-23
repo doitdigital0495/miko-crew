@@ -6,8 +6,8 @@ import { endLeftoverPrograms } from "./leftovers";
 import { runReset } from "./running";
 
 /**
- * Reset Infinitary where no first mate runs: from the screens shown when
- * Infinitary cannot open and from the reset command (docs/reset.md, "Where
+ * Reset Miko Crew where no first mate runs: from the screens shown when
+ * Miko Crew cannot open and from the reset command (docs/reset.md, "Where
  * a reset can start"). The person confirms with the system's own
  * confirmation; this program clears what it reaches outside the folder,
  * writes the mark, ends every program still holding a file in the folder and
@@ -16,7 +16,7 @@ import { runReset } from "./running";
  * What only a running first mate undoes stays as a plain wipe leaves it:
  * paired devices are not told, open tasks' stops do not run, accounts are
  * not signed out with their providers and projects keep the settings
- * Infinitary wrote into them.
+ * Miko Crew wrote into them.
  */
 export function resetWithoutFirstMate(
   input: ResetPlace & {

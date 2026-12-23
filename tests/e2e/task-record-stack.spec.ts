@@ -31,7 +31,7 @@ async function send(page: Page, text: string) {
 }
 
 test("records page one per task beside the cards, and the character returns when the stack is empty", async () => {
-  const userDataDir = scratchDir("infinitary-record-stack-");
+  const userDataDir = scratchDir("miko-crew-record-stack-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const chart = seedTask(tasks, {

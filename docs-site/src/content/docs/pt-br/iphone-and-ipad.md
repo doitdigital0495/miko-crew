@@ -26,7 +26,7 @@ source:
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
     "06967864c42e18e7"
-  "#infinitary-on-your-home-screen":
+  "#miko-crew-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
@@ -39,12 +39,12 @@ source:
   "#leave-or-remove":
     "059e1311ef9c76b1"
 title: iPhone e iPad
-description: Baixe o Infinitary para iPhone e iPad na App Store e depois conecte-se ao seu computador para ler cartões e enviar mensagens.
+description: Baixe o Miko Crew para iPhone e iPad na App Store e depois conecte-se ao seu computador para ler cartões e enviar mensagens.
 ---
 
 Se sua organização desativar o acesso remoto no computador do seu imediato, seu iPhone ou iPad vai mostrá-lo como inacessível. Quando a restrição for removida, você poderá se reconectar sem emparelhar novamente.
 
-O Infinitary no iPhone e no iPad mostra o imediato que está no seu computador.
+O Miko Crew no iPhone e no iPad mostra o imediato que está no seu computador.
 Seu imediato, as tarefas dele e o trabalho delas ficam no seu computador.
 O celular mostra os cartões, as tarefas e a Atividade dele, e envia para lá suas mensagens e respostas.
 
@@ -52,15 +52,15 @@ Ele precisa do iOS 18 ou posterior.
 
 ## Como obter {#getting-it}
 
-Baixe o Infinitary para iPhone e iPad na [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Para experimentar as versões novas antes, [envie um e-mail para help@getinfinitary.com para entrar no TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
+Baixe o Miko Crew para iPhone e iPad na [App Store](https://apps.apple.com/app/infinitary/id6838484382).
+Para experimentar as versões novas antes, [envie um e-mail para help@getinfinitary.com para entrar no TestFlight](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request).
 
 ## Conectar-se ao seu computador {#join-your-computer}
 
 1. No seu computador, abra Ajustes → **Dispositivos** e aperte **+ Um celular**.
-   Se nenhum celular se conectou ainda, primeiro aparece um código que abre a App Store: leia-o com a câmera do celular para baixar o Infinitary.
+   Se nenhum celular se conectou ainda, primeiro aparece um código que abre a App Store: leia-o com a câmera do celular para baixar o Miko Crew.
    Depois aperte **Já tenho o app**, e aparece um código para ler, com o link dele ao lado.
-2. Abra o Infinitary no seu celular.
+2. Abra o Miko Crew no seu celular.
    Ele dá as boas-vindas com três formas de entrar: **Ler o código**, **Colar o link** e **Conectar pelo endereço**.
 3. Escolha **Ler o código** e aponte a câmera para o código no seu computador.
 4. Confira o nome do computador e depois aperte **Conectar a** seguido desse nome.
@@ -82,7 +82,7 @@ Se você ainda não tem um computador para se conectar, toque em **Conhecer um e
 Ele abre um computador inventado com alguns cartões, tarefas e Atividade, para você responder a um cartão e enviar uma mensagem.
 Tudo fica no seu celular, e uma mensagem recebe uma resposta dizendo isso.
 Para voltar, toque em **Sair do exemplo** abaixo da barra superior, ou em Ajustes → **Seu computador**.
-A primeira tela também tem o link **Baixe o Infinitary para o seu computador**, porque o app funciona com o Infinitary no seu computador.
+A primeira tela também tem o link **Baixe o Miko Crew para o seu computador**, porque o app funciona com o Miko Crew no seu computador.
 
 ## Mais de um computador {#more-than-one-computer}
 
@@ -149,17 +149,17 @@ Cada faixa (Trabalhando, Verificações, Revisão, Aguardando você, Esperando n
 
 Ajustes → Aparência → **Tema** no seu iPhone ou iPad é só dele.
 Escolha **Dispositivo**, **Escuro**, **Claro** ou um dos treze temas do seu computador com o nome que o autor deu, como **Dracula** ou **Catppuccin Latte**.
-A escolha muda as cores do app inteiro na hora, cartões incluídos, e continua depois que o Infinitary fecha.
+A escolha muda as cores do app inteiro na hora, cartões incluídos, e continua depois que o Miko Crew fecha.
 Seu computador e seus outros dispositivos mantêm o próprio tema.
 Os temas que você fez com seu imediato no computador aparecem em **Seus**, e mudam ali quando você os muda no computador.
 Com vários computadores, **Seus** mostra os temas de cada um, e o que você escolheu continua escolhido quando você troca de computador.
 
 ## Ler um cartão em um iPhone dobrável aberto {#read-a-card-on-an-open-foldable-iphone}
 
-Com **Dividir na dobra** ativado em Ajustes → Aparência, o Infinitary recolhe o painel lateral enquanto você lê um cartão, deixando mais espaço para o cartão.
+Com **Dividir na dobra** ativado em Ajustes → Aparência, o Miko Crew recolhe o painel lateral enquanto você lê um cartão, deixando mais espaço para o cartão.
 Use **Mostrar painéis**, ao lado de Ajustes, para trazer de volta Tarefas, Atividade e seus painéis, ou **Recolher painéis** para voltar ao cartão.
 Os painéis que você mostra continuam abertos quando chegam novos cartões.
-Se o painel fosse se recolher sozinho enquanto você digita, o Infinitary espera o teclado fechar.
+Se o painel fosse se recolher sozinho enquanto você digita, o Miko Crew espera o teclado fechar.
 Quando nenhum cartão está aberto, o painel aparece.
 Toque no cartão para esconder a última resposta, ou toque na caixa de mensagem para vê-la de novo.
 **Maximizar o cartão**, no canto do cartão, também esconde a caixa de mensagem.
@@ -172,14 +172,14 @@ Ela também volta quando a janela fica larga o suficiente.
 
 A caixa de mensagem fica no pé de **Início**.
 Digite, ou use o ditado do próprio teclado, e anexe fotos da sua biblioteca.
-Uma mensagem leva fotos de até 25 MB no total; de um computador com uma versão mais antiga do Infinitary, leva quatro.
+Uma mensagem leva fotos de até 25 MB no total; de um computador com uma versão mais antiga do Miko Crew, leva quatro.
 No registro de uma tarefa, a caixa no pé da aba **Tripulante** também leva fotos e as envia mesmo sem nada digitado.
 Suas últimas mensagens e as respostas do seu imediato aparecem acima da caixa.
 
-## Infinitary na sua tela de início {#infinitary-on-your-home-screen}
+## Miko Crew na sua tela de início {#miko-crew-on-your-home-screen}
 
-Adicione o widget do Infinitary para ver o que aguarda você sem abrir o app.
-Toque e segure um espaço vazio da tela de início, toque em **Editar** e depois em **Adicionar widget**, e escolha **Infinitary** no tamanho pequeno, médio ou grande.
+Adicione o widget do Miko Crew para ver o que aguarda você sem abrir o app.
+Toque e segure um espaço vazio da tela de início, toque em **Editar** e depois em **Adicionar widget**, e escolha **Miko Crew** no tamanho pequeno, médio ou grande.
 
 - O widget conta as tarefas que aguardam você e as tarefas em andamento no computador que seu celular mostra, em todos os projetos dele, e nomeia os cartões em espera mais recentes e as tarefas em andamento.
 - Toque em um cartão para abri-lo em **Início**, ou em uma tarefa em andamento para abrir o registro dela em **Tarefas**.
@@ -187,21 +187,21 @@ Toque e segure um espaço vazio da tela de início, toque em **Editar** e depois
 - O widget grande tem a caixa de mensagem: toque nela para abrir **Início** pronto para digitar.
 - Sem nenhum cartão aguardando, o widget mostra seu imediato.
 
-O widget mostra o que o Infinitary viu por último, com o horário em que viu, no tema próprio do seu celular.
-Ele se atualiza enquanto o Infinitary está aberto no seu celular; enquanto o Infinitary está fechado, ele se atualiza sempre que o seu computador envia a notificação de um cartão ou remove uma.
+O widget mostra o que o Miko Crew viu por último, com o horário em que viu, no tema próprio do seu celular.
+Ele se atualiza enquanto o Miko Crew está aberto no seu celular; enquanto o Miko Crew está fechado, ele se atualiza sempre que o seu computador envia a notificação de um cartão ou remove uma.
 Os nomes de cartões e tarefas aparecem enquanto seu celular está desbloqueado.
-Quando você sai do computador mostrado ou o esquece, o widget se esvazia e pede que você abra o Infinitary.
+Quando você sai do computador mostrado ou o esquece, o widget se esvazia e pede que você abra o Miko Crew.
 
 ## Atalhos e Siri {#shortcuts-and-siri}
 
-O Infinitary adiciona três ações ao app Atalhos, que você também pode executar pela Siri ou pelo Spotlight.
+O Miko Crew adiciona três ações ao app Atalhos, que você também pode executar pela Siri ou pelo Spotlight.
 
-- **Escrever ao seu imediato** envia uma mensagem ao imediato do computador que seu celular mostra, sem abrir o Infinitary.
+- **Escrever ao seu imediato** envia uma mensagem ao imediato do computador que seu celular mostra, sem abrir o Miko Crew.
   Ela só diz que enviou quando seu computador já tem a mensagem; se seu computador continuar fora de alcance por 15 segundos, ela diz que nada foi enviado e não tenta de novo.
 - **Ver o que está aguardando** diz quantas tarefas aguardam você e quantas estão em andamento, nomeia os cartões em espera e mostra o widget médio.
-  Se seu computador estiver fora de alcance, ela responde com o que o Infinitary viu por último, e quando.
+  Se seu computador estiver fora de alcance, ela responde com o que o Miko Crew viu por último, e quando.
   Em um atalho, ela passa as contagens e os cartões em espera para a próxima ação.
-- **Abrir um cartão aguardando** abre o Infinitary no primeiro cartão em espera, ou em um que você escolher.
+- **Abrir um cartão aguardando** abre o Miko Crew no primeiro cartão em espera, ou em um que você escolher.
 
 Quando seu celular está bloqueado, cada ação pede primeiro o Face ID ou seu código.
 Nenhuma ação responde a um cartão ou muda seu trabalho.
@@ -210,27 +210,27 @@ Nenhuma ação responde a um cartão ou muda seu trabalho.
 
 Os Ajustes do celular mostram **Projetos**, **Inteligência**, **Manuais**, **Uso** e **Automação** do seu computador, com as mesmas palavras do seu computador.
 Quando seu computador tem uma atualização pronta, o celular pode iniciá-la, depois de perguntar a você primeiro.
-Veja [Atualizar e remover o Infinitary](/pt-br/update-and-remove/#your-other-computers-and-your-phone).
+Veja [Atualizar e remover o Miko Crew](/pt-br/update-and-remove/#your-other-computers-and-your-phone).
 
 ## Quando seu computador está fora de alcance {#when-your-computer-is-out-of-reach}
 
-O celular precisa do seu computador acordado, com o Infinitary aberto.
-Se não conseguir alcançá-lo, ele diz “Seu computador está fora de alcance. Verifique se o Infinitary está aberto e se os dois dispositivos estão na mesma rede.”
+O celular precisa do seu computador acordado, com o Miko Crew aberto.
+Se não conseguir alcançá-lo, ele diz “Seu computador está fora de alcance. Verifique se o Miko Crew está aberto e se os dois dispositivos estão na mesma rede.”
 
 Se o seu computador agora responde em outro endereço, por exemplo depois que seu imediato se mudou, abra os Ajustes do celular, toque em **Seu computador** e use **Alcançar em outro endereço**: digite o endereço e toque em **Tentar**.
 O celular guarda o endereço só se o seu computador responder lá com a própria chave, e então se conecta lá.
 Antes que seu imediato se mude para outro computador, seu celular também verifica se consegue alcançar esse computador, como seus outros dispositivos.
 
-Com as notificações ativadas, seu celular mostra uma notificação para cada novo cartão, mesmo com o Infinitary fechado nele.
+Com as notificações ativadas, seu celular mostra uma notificação para cada novo cartão, mesmo com o Miko Crew fechado nele.
 Enquanto você está em um computador que mostra seu imediato, seu celular fica em silêncio; os cartões que chegaram nesse meio-tempo chegam a ele assim que você sai, depois de cinco minutos sem teclado ou mouse ou assim que a tela bloqueia, e um cartão que você já viu lá nunca chega.
 Com mais de um computador mantido, cada um envia as próprias notificações, e a notificação diz o nome do computador de onde veio; tocar nela mostra esse computador e abre o cartão.
-Cada computador continua enviando as notificações enquanto você mostra outro: seu celular deixa para ele um bilhete lacrado pelo retransmissor do Infinitary sempre que a permissão de notificações dele é renovada, e só esse computador consegue ler.
+Cada computador continua enviando as notificações enquanto você mostra outro: seu celular deixa para ele um bilhete lacrado pelo retransmissor do Miko Crew sempre que a permissão de notificações dele é renovada, e só esse computador consegue ler.
 
 ## Tailscale neste app {#tailscale-in-this-app}
 
-Se o seu iPhone ou iPad já usa outro app de VPN, o iOS permite apenas um app de VPN ativo por vez. Abra **Ajustes → Dispositivos** no Infinitary e ative **Tailscale neste app** (desativado por padrão) para entrar na sua rede Tailscale diretamente dentro do Infinitary, sem instalar o app do Tailscale e sem ocupar o espaço de VPN do iOS. Se a primeira entrada por link falhar antes de o computador responder e o link trouxer um endereço Tailscale com o Tailscale desativado, o erro oferece **Ativar Tailscale neste app** para entrar na conta e tentar o link novamente assim que o Tailscale estiver em execução.
+Se o seu iPhone ou iPad já usa outro app de VPN, o iOS permite apenas um app de VPN ativo por vez. Abra **Ajustes → Dispositivos** no Miko Crew e ative **Tailscale neste app** (desativado por padrão) para entrar na sua rede Tailscale diretamente dentro do Miko Crew, sem instalar o app do Tailscale e sem ocupar o espaço de VPN do iOS. Se a primeira entrada por link falhar antes de o computador responder e o link trouxer um endereço Tailscale com o Tailscale desativado, o erro oferece **Ativar Tailscale neste app** para entrar na conta e tentar o link novamente assim que o Tailscale estiver em execução.
 
-Faça login na página do Tailscale na folha do navegador integrado; é necessária uma conta gratuita do Tailscale, e o Infinitary entra como `infinitary-` mais o nome do dispositivo com o envio de logs do Tailscale desativado; o servidor de coordenação do Tailscale ainda sabe os nomes dos dispositivos, endereços e quando estão online. O Infinitary tenta primeiro os endereços diretos salvos do seu computador e inicia o endereço Tailscale 1,5 segundo depois na mesma rodada para que a primeira conexão aberta vença, voltando ao direto primeiro na próxima reconexão. Atalhos, vários computadores e entrada por link funcionam por ele; **Assumir** continua direto. Quando conectado assim, a linha de alcance mostra **Ao vivo pelo Tailscale**, e uma chave expirada mostra **Entrar novamente**.
+Faça login na página do Tailscale na folha do navegador integrado; é necessária uma conta gratuita do Tailscale, e o Miko Crew entra como `infinitary-` mais o nome do dispositivo com o envio de logs do Tailscale desativado; o servidor de coordenação do Tailscale ainda sabe os nomes dos dispositivos, endereços e quando estão online. O Miko Crew tenta primeiro os endereços diretos salvos do seu computador e inicia o endereço Tailscale 1,5 segundo depois na mesma rodada para que a primeira conexão aberta vença, voltando ao direto primeiro na próxima reconexão. Atalhos, vários computadores e entrada por link funcionam por ele; **Assumir** continua direto. Quando conectado assim, a linha de alcance mostra **Ao vivo pelo Tailscale**, e uma chave expirada mostra **Entrar novamente**.
 ## Sair ou remover {#leave-or-remove}
 
 Para parar de mostrar seu computador, abra Ajustes no celular, toque em **Seu computador** e escolha **Sair de** seguido do nome do seu computador.

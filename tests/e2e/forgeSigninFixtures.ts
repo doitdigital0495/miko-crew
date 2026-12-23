@@ -67,7 +67,7 @@ export async function arrangeSignin(
   { signedIn, host = "github.com", keptHere = false, githubCli, claude = false }: ArrangeOptions,
   scenarios: readonly Scenario[],
 ): Promise<ArrangedSignin> {
-  const userDataDir = scratchDir("infinitary-forge-signin-");
+  const userDataDir = scratchDir("miko-crew-forge-signin-");
   const bare = join(userDataDir, "github-meterlab.git");
   git("init", "--bare", "--initial-branch=main", bare);
   const meterlab = join(userDataDir, "meterlab");

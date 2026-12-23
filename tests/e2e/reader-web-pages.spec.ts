@@ -45,7 +45,7 @@ test.afterEach(async () => {
  * named web hosts answered by the local page stand-in at `pages`.
  */
 async function arrange(pages: Record<string, string>): Promise<void> {
-  userDataDir = scratchDir("infinitary-reader-web-");
+  userDataDir = scratchDir("miko-crew-reader-web-");
   const bare = join(userDataDir, "github-meterlab.git");
   git("init", "--bare", "--initial-branch=main", bare);
   const meterlab = join(userDataDir, "meterlab");
@@ -132,7 +132,7 @@ test("an unsafe data reader opens the page its brief names and waits on the capt
     const cardTitle = cardReaderPagesTitle();
     const card = shownCard(page, cardTitle);
     await expect(card).toBeVisible({ timeout: 45_000 });
-    const rows = cardBody(page, cardTitle).locator("[data-inf-ask-row]");
+    const rows = cardBody(page, cardTitle).locator("[data-miko-ask-row]");
     await expect(rows).toHaveCount(1);
     await expect(rows.nth(0)).toContainText(`GET ${UNSAFE_DATA_READER_OTHER_PAGE}`);
     await expect(rows.nth(0).getByRole("checkbox")).toBeChecked();

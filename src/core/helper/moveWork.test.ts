@@ -21,10 +21,10 @@ import { moveWork } from "./moveWork";
 import { helperPlace } from "./place";
 
 /**
- * The work's own part in the one-time move of the Infinitary rename
- * (docs/helper.md, "Under the other name"): Infinitary's run finds its work
+ * The work's own part in the one-time move of the Miko Crew rename
+ * (docs/helper.md, "Under the other name"): Miko Crew's run finds its work
  * in Firstmate 3000's folder, moves that folder into its own with the move
- * engine, and hands its background to Infinitary's label in the new folder.
+ * engine, and hands its background to Miko Crew's label in the new folder.
  * The engine copies with Node's own copy (a Linux computer's), so nothing
  * is spawned; launchctl is a stand-in that writes down what it was asked.
  */
@@ -40,8 +40,8 @@ function computer(
     separateOverSsh?: boolean;
   } = {},
 ) {
-  const appData = scratchDir("infinitary-move-work-");
-  const homeDir = scratchDir("infinitary-move-work-home-");
+  const appData = scratchDir("miko-crew-move-work-");
+  const homeDir = scratchDir("miko-crew-move-work-home-");
   const older = join(appData, "firstmate-3000");
   const own = join(appData, "infinitary");
   const work = join(older, "work");
@@ -121,7 +121,7 @@ function computer(
       env: {},
       deps: {
         platform: "linux",
-        claudeConfigDir: scratchDir("infinitary-move-work-claude-"),
+        claudeConfigDir: scratchDir("miko-crew-move-work-claude-"),
         hostname: "builder-mac",
       },
       log: (line) => notes.push(line),
@@ -129,8 +129,8 @@ function computer(
   return { older, own, work, app, place, asked, agentFile, notes, run };
 }
 
-describe("Infinitary's run that finds its work in Firstmate 3000's folder", () => {
-  it("moves the folder into its own, then hands its background to Infinitary's label there", async () => {
+describe("Miko Crew's run that finds its work in Firstmate 3000's folder", () => {
+  it("moves the folder into its own, then hands its background to Miko Crew's label there", async () => {
     const at = computer();
     expect(at.place.dataDir).toBe(at.work);
     expect(await at.run()).toEqual({ kind: "handed-over" });
@@ -147,7 +147,7 @@ describe("Infinitary's run that finds its work in Firstmate 3000's folder", () =
       expect(existsSync(join(at.work, left))).toBe(true);
     }
 
-    // Infinitary's agent starts the copy in the new folder while its grant is there.
+    // Miko Crew's agent starts the copy in the new folder while its grant is there.
     const app = join(work, "app", "infinitary.AppImage");
     const file = at.agentFile(OWN_LABEL);
     expect(readInstalled(work)).toEqual({ service: { label: OWN_LABEL, file }, app });
@@ -176,7 +176,7 @@ describe("Infinitary's run that finds its work in Firstmate 3000's folder", () =
     );
   });
 
-  it("goes on from the new folder when the service manager refuses Infinitary's agent, and points the old one there for its next load", async () => {
+  it("goes on from the new folder when the service manager refuses Miko Crew's agent, and points the old one there for its next load", async () => {
     const at = computer({ refuses: OWN_LABEL });
     expect(await at.run()).toEqual({ kind: "here", dataDir: join(at.own, "work") });
     const work = join(at.own, "work");
@@ -246,7 +246,7 @@ describe("Infinitary's run that finds its work in Firstmate 3000's folder", () =
     expect(at.asked).toEqual([]);
   });
 
-  it("leaves the work where it is when its agent is under Infinitary's label already", async () => {
+  it("leaves the work where it is when its agent is under Miko Crew's label already", async () => {
     const at = computer({ agent: "own" });
     expect(await at.run()).toEqual({ kind: "stayed", dataDir: at.work });
     expect(existsSync(at.own)).toBe(false);

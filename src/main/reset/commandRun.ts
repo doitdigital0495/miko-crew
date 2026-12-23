@@ -49,7 +49,7 @@ export async function runResetCommand(input: {
   });
   return answerResetCommand(input.words, {
     // Electron starts only once the folder's lock is held, as a window's start
-    // asks it first, so no second Chromium opens on a folder Infinitary runs on.
+    // asks it first, so no second Chromium opens on a folder Miko Crew runs on.
     canConfirm: async () => {
       await app.whenReady();
       return canConfirm(authentication);

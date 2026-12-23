@@ -28,7 +28,7 @@ export const FRAME_VISUAL_SCRIPT = `
       if (!element || !node.data) continue;
       var ok = shown.get(element);
       // A charted option's label sits in a clipped 1 px box; its words on the chart stand for it.
-      if (ok === undefined) { ok = findShown(element) && element.getClientRects().length > 0 && !element.closest("[data-inf-tradeoff-charted]"); shown.set(element, ok); }
+      if (ok === undefined) { ok = findShown(element) && element.getClientRects().length > 0 && !element.closest("[data-miko-tradeoff-charted]"); shown.set(element, ok); }
       if (!ok) continue;
       // The line break between two blocks lays out at no size, and a cursor drawn there is a 0 px block at the body's top-left.
       if (!/\\S/.test(node.data)) { var drawn = document.createRange(); drawn.selectNodeContents(node); if (!drawn.getClientRects().length) continue; }
@@ -218,11 +218,11 @@ export const FRAME_VISUAL_SCRIPT = `
     var label = el.closest("label");
     var ctrl = label && label.control ? label.control : null;
     if (!ctrl) {
-      var mark = el.closest("[data-inf-tradeoff-pick]");
+      var mark = el.closest("[data-miko-tradeoff-pick]");
       if (mark) ctrl = tradeoffChoice(mark);
     }
     if (!ctrl) {
-      var part = el.closest("[data-inf-plan-part]");
+      var part = el.closest("[data-miko-plan-part]");
       if (part) ctrl = part.querySelector('input[type="checkbox"], input[type="radio"]');
     }
     if (!ctrl || !ctrl.name || !reachable(ctrl)) return null;
@@ -268,14 +268,14 @@ export const FRAME_VISUAL_SCRIPT = `
   function cursorActionAt(words, c) {
     var pt = visualPoint(words, c), el = pt && pt.node.parentElement;
     if (!el) return null;
-    return el.closest("a[href], button, [data-inf-action], [data-inf-draft], [data-inf-log], [data-inf-task], [data-inf-entry], summary");
+    return el.closest("a[href], button, [data-miko-action], [data-miko-draft], [data-miko-log], [data-miko-task], [data-miko-entry], summary");
   }
   // The words a tradeoff chart draws for a charted option, where the cursor lands in its place.
   function chartMarkOf(control) {
-    if (!control.hasAttribute("data-inf-tradeoff-charted")) return null;
+    if (!control.hasAttribute("data-miko-tradeoff-charted")) return null;
     var scope = control.closest("fieldset") || document;
-    var marks = scope.querySelectorAll("[data-inf-tradeoff-pick]");
-    for (var i = 0; i < marks.length; i++) if (tradeoffChoice(marks[i]) === control) return marks[i].querySelector("[data-inf-tradeoff-words]") || marks[i];
+    var marks = scope.querySelectorAll("[data-miko-tradeoff-pick]");
+    for (var i = 0; i < marks.length; i++) if (tradeoffChoice(marks[i]) === control) return marks[i].querySelector("[data-miko-tradeoff-words]") || marks[i];
     return null;
   }
   function cursorControlStart(words, control) {
@@ -299,7 +299,7 @@ export const FRAME_VISUAL_SCRIPT = `
     visual.on = true; visual.mode = "cursor"; visual.a = null; visual.c = pt;
     if (!visual.cursor) {
       visual.cursor = document.createElement("div");
-      visual.cursor.setAttribute("data-inf-cursor", "");
+      visual.cursor.setAttribute("data-miko-cursor", "");
       visual.cursor.setAttribute("aria-hidden", "true");
       document.documentElement.appendChild(visual.cursor);
     }
@@ -339,7 +339,7 @@ export const FRAME_VISUAL_SCRIPT = `
     var box = visualCharBox(words, c);
     if (!visual.caret) {
       visual.caret = document.createElement("div");
-      visual.caret.setAttribute("data-inf-visual-caret", "");
+      visual.caret.setAttribute("data-miko-visual-caret", "");
       visual.caret.setAttribute("aria-hidden", "true");
       document.documentElement.appendChild(visual.caret);
     }
@@ -429,7 +429,7 @@ export const FRAME_VISUAL_SCRIPT = `
       }
     }
     var selection = window.getSelection();
-    var lit = annotation.mode && annotation.current && !annotation.current.span ? document.querySelector('[data-inf-target="' + annotation.current.start + '"]') : null;
+    var lit = annotation.mode && annotation.current && !annotation.current.span ? document.querySelector('[data-miko-target="' + annotation.current.start + '"]') : null;
     if (lit) {
       var part = document.createRange(); part.selectNodeContents(lit);
       a = c = visualChar(words, visualIndex(words, part.startContainer, part.startOffset), 1);
@@ -509,7 +509,7 @@ export const FRAME_VISUAL_SCRIPT = `
     visualEnd(false, true);
     if (!el) return;
     annotation.index = annotationParts().indexOf(el);
-    annotation.current = { start: Number(el.getAttribute("data-inf-target")) };
+    annotation.current = { start: Number(el.getAttribute("data-miko-target")) };
     paintAnnotations();
     el.scrollIntoView({ block: "nearest" });
   }
@@ -676,7 +676,7 @@ export const FRAME_VISUAL_SCRIPT = `
       }
       var action = cursorActionAt(words, c);
       if (action) {
-        if (action.matches("a[href], [data-inf-task], [data-inf-entry], [data-inf-log]")) {
+        if (action.matches("a[href], [data-miko-task], [data-miko-entry], [data-miko-log]")) {
           var ar = action.getBoundingClientRect();
           post({ type: "visual-moved", top: Math.max(0, ar.top + window.scrollY), height: Math.max(0, ar.height), focus: "frame" });
           action.click();
@@ -781,6 +781,6 @@ export const FRAME_VISUAL_SCRIPT = `
     });
   }, true);
   var visualStyle = document.createElement("style");
-  visualStyle.textContent = "[data-inf-visual-caret]{position:absolute;width:2px;border-radius:1px;background:var(--accent);pointer-events:none;z-index:2147483647}[data-inf-cursor]{position:absolute;background:var(--accent);color:var(--bg-0);border-radius:2px;pointer-events:none;white-space:pre;text-align:center;overflow:hidden;z-index:2147483647}";
+  visualStyle.textContent = "[data-miko-visual-caret]{position:absolute;width:2px;border-radius:1px;background:var(--accent);pointer-events:none;z-index:2147483647}[data-miko-cursor]{position:absolute;background:var(--accent);color:var(--bg-0);border-radius:2px;pointer-events:none;white-space:pre;text-align:center;overflow:hidden;z-index:2147483647}";
   document.head.appendChild(visualStyle);
 `;

@@ -24,7 +24,7 @@ export function OnePasswordPicker({
 }) {
   const [mode, setMode] = useState<"pick" | "ref">("pick");
   // An own account links by pasted reference only: the SDK names an item's fields together
-  // with their values, which Infinitary loads only for what is linked. Undefined until read.
+  // with their values, which Miko Crew loads only for what is linked. Undefined until read.
   const [ownAccount, setOwnAccount] = useState<boolean | undefined>(undefined);
   const [vaults, setVaults] = useState<OnePasswordVaultView[]>([]);
   const [vaultsLoaded, setVaultsLoaded] = useState(false);

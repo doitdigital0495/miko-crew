@@ -17,8 +17,8 @@ type Input = { title: string };
  * the working row reads for what the crewmate is doing on the reply.
  */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [CARD_ID]],
-  ["inf:tasks:detail", [TASK_ID]],
+  ["miko:cards:thread", [CARD_ID]],
+  ["miko:tasks:detail", [TASK_ID]],
 ];
 
 /**

@@ -22,17 +22,17 @@ const CHART = `
   <fieldset>
     <legend>How much of the screen may one card take?</legend>
     <label><input type="radio" name="share" value="third"> A third</label>
-    <label><input type="radio" name="share" value="half" data-inf-recommended> Half</label>
+    <label><input type="radio" name="share" value="half" data-miko-recommended> Half</label>
     <label><input type="radio" name="share" value="window"> As wide as in the window</label>
-    <label><input type="radio" name="share" value="other" data-inf-write-in> Something else</label>
-    <table data-inf-tradeoff>
+    <label><input type="radio" name="share" value="other" data-miko-write-in> Something else</label>
+    <table data-miko-tradeoff>
       <tr><td></td><th>Game in view</th><th>Room for the card</th><th>Laptops</th><th>Ship fast</th></tr>
-      <tr data-inf-option="third"><td>A third</td><td data-inf-level="high">most</td>
-        <td data-inf-level="medium">some</td><td data-inf-level="low">stay small</td><td data-inf-level="high">small</td></tr>
-      <tr data-inf-option="half"><td>Half</td><td data-inf-level="medium">less</td>
-        <td data-inf-level="high">most</td><td data-inf-level="high">wider</td><td data-inf-level="high">small</td></tr>
-      <tr data-inf-option="window"><td>As in the window</td><td data-inf-level="low">least</td>
-        <td data-inf-level="high">all of it</td><td data-inf-level="high">wider</td><td data-inf-level="medium">a cap</td></tr>
+      <tr data-miko-option="third"><td>A third</td><td data-miko-level="high">most</td>
+        <td data-miko-level="medium">some</td><td data-miko-level="low">stay small</td><td data-miko-level="high">small</td></tr>
+      <tr data-miko-option="half"><td>Half</td><td data-miko-level="medium">less</td>
+        <td data-miko-level="high">most</td><td data-miko-level="high">wider</td><td data-miko-level="high">small</td></tr>
+      <tr data-miko-option="window"><td>As in the window</td><td data-miko-level="low">least</td>
+        <td data-miko-level="high">all of it</td><td data-miko-level="high">wider</td><td data-miko-level="medium">a cap</td></tr>
     </table>
   </fieldset>`;
 const NOTES = [
@@ -66,11 +66,11 @@ function expectPlace(card: HTMLElement, width: number, rightToLeft: boolean, whi
 test("each card opens in the overlay at its window width, hugging the panel's trailing edge", async () => {
   const home = await seededHome({ notes: NOTES });
   const bridge = fakeBridge(home);
-  bridge.answer("inf:overlay:start", { cardId: null });
-  bridge.answer("inf:overlay:ready", { ok: true });
-  bridge.answer("inf:overlay:pointer", { ok: true });
-  bridge.answer("inf:overlay:wide", { ok: true });
-  bridge.answer("inf:overlay:hide", { ok: true });
+  bridge.answer("miko:overlay:start", { cardId: null });
+  bridge.answer("miko:overlay:ready", { ok: true });
+  bridge.answer("miko:overlay:pointer", { ok: true });
+  bridge.answer("miko:overlay:wide", { ok: true });
+  bridge.answer("miko:overlay:hide", { ok: true });
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL.width, PANEL.height);
   await openWindow(bridge);

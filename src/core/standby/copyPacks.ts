@@ -19,11 +19,11 @@ export type CopyFile = StandbyFile & { abs: string; database: boolean; known?: K
 /**
  * Sends the files a copy lacks for a full copy (docs/devices.md, "A full
  * copy"), as a move sends its record: small files many to an order with
- * `inf:standby:pack`, each with its size and SHA-256, a larger one in
+ * `miko:standby:pack`, each with its size and SHA-256, a larger one in
  * pieces, the bytes compressed, and up to `HOME_MOVE_ORDERS_IN_FLIGHT`
  * orders on their way at once. A copy whose version lacks
  * `standby-copy-packs` takes each file as its own blob with
- * `inf:standby:piece`, still several files on their way at once.
+ * `miko:standby:piece`, still several files on their way at once.
  *
  * Each file's size, hash and `known` become those of the bytes that
  * crossed, read once: a small file from one read, a larger one from its

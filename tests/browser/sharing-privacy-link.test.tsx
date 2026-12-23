@@ -13,14 +13,14 @@ import { openWindow } from "./window";
  */
 test("the Sharing section's privacy button opens the repository's privacy statement", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:app:open-external", { ok: true });
+  bridge.answer("miko:app:open-external", { ok: true });
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
   const button = page.getByRole("button", { name: m.settingsSharingPrivacyPolicy(), exact: true });
   await button.element().scrollIntoView();
   await userEvent.click(button);
   await expect
-    .poll(() => bridge.requests("inf:app:open-external"))
+    .poll(() => bridge.requests("miko:app:open-external"))
     .toEqual([[PRIVACY_POLICY_PAGE]]);
   expect(PRIVACY_POLICY_PAGE).toMatch(
     /^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/main\/PRIVACY\.md$/,

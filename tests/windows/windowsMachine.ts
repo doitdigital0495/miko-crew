@@ -69,7 +69,7 @@ export function removalEntries(): RemovalEntry[] {
     foreach ($hive in 'HKCU','HKLM') {
       Get-ChildItem "$($hive):\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall" -ErrorAction SilentlyContinue |
         ForEach-Object { Get-ItemProperty $_.PSPath } |
-        Where-Object { $_.DisplayName -like 'Infinitary*' } |
+        Where-Object { $_.DisplayName -like 'Miko Crew*' } |
         ForEach-Object { [pscustomobject]@{ hive = $hive; DisplayName = $_.DisplayName; UninstallString = $_.UninstallString } }
     }`);
 }
@@ -83,7 +83,7 @@ export function startMenuEntry(): { readonly link: string; readonly appId: strin
   return ps(`
     $link = Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs\\Infinitary.lnk'
     if (-not (Test-Path -LiteralPath $link)) { $null } else {
-      $app = Get-StartApps | Where-Object { $_.Name -eq 'Infinitary' } | Select-Object -First 1
+      $app = Get-StartApps | Where-Object { $_.Name -eq 'Miko Crew' } | Select-Object -First 1
       [pscustomobject]@{ link = $link; appId = $app.AppID }
     }`);
 }
@@ -107,7 +107,7 @@ function appRows(): ProcessRow[] {
     }`);
 }
 
-/** Each running Infinitary.exe started by something other than Infinitary itself, with that parent's name. */
+/** Each running Infinitary.exe started by something other than Miko Crew itself, with that parent's name. */
 export function topAppProcesses(): { readonly pid: number; readonly parent: string }[] {
   return topApps(appRows()).map(({ pid, parent }) => ({ pid, parent }));
 }

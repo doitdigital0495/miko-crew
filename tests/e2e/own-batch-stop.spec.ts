@@ -45,7 +45,7 @@ const RUNNING = [{ name: "unit-tests", status: "in_progress", conclusion: null }
  */
 test("a stop that ends a batched change's approval tells its crewmate and the first mate that it left the line", async () => {
   test.setTimeout(4 * 60_000);
-  const userDataDir = scratchDir("infinitary-own-batch-stop-");
+  const userDataDir = scratchDir("miko-crew-own-batch-stop-");
   const { repoDir } = seedRepo(userDataDir);
   const github = await startGitHubStub();
   github.headOf((branch) =>

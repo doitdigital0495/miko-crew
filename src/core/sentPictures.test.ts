@@ -5,7 +5,7 @@
  * line in a task's Crewmate tab - and one core read answers it, or says its
  * kept copy is gone or changed, without a view ever learning where it lives.
  * Each case drives the real supervisor or first mate through its harness
- * and reads back through `inf:pictures:sent`'s own method.
+ * and reads back through `miko:pictures:sent`'s own method.
  */
 import { createHash } from "node:crypto";
 import { rmSync, writeFileSync } from "node:fs";

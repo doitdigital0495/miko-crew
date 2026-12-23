@@ -93,7 +93,7 @@ function checkPushOrigin(project: { origin: string; pushOrigin?: string } | unde
  * commit (`retire`).
  */
 
-export type PreparedCopy = Extract<WorkOrderResponse<"inf:working-copy:prepare">, { dir: string }>;
+export type PreparedCopy = Extract<WorkOrderResponse<"miko:working-copy:prepare">, { dir: string }>;
 
 export type WorkingCopiesOptions = Pick<WorkspaceServiceOptions, "pnpm" | "pool"> & {
   /** Bound on a clone's and a dispatch's fetch. */
@@ -229,7 +229,7 @@ export class WorkingCopies {
 
   /**
    * The task's working copy, made now or found as it was
-   * (`inf:working-copy:prepare`). A clone the host refuses for want of this
+   * (`miko:working-copy:prepare`). A clone the host refuses for want of this
    * computer's own sign-in throws `ForgeAuthRequiredError`, which the
    * order's answer carries home typed (`SessionHost`).
    */
@@ -314,14 +314,14 @@ export class WorkingCopies {
 
   /**
    * The home's default workspace as this computer keeps it
-   * (`inf:working-copy:seed`): the commit named is asked for first, then the
+   * (`miko:working-copy:seed`): the commit named is asked for first, then the
    * bundle's pieces gather outside the working copy and, once whole and
    * matching its digest, are fetched into `SEEDED_REF` of this computer's
    * own default workspace, never its checked-out branch.
    */
   seed(
-    request: WorkOrderRequest<"inf:working-copy:seed">[0],
-  ): Promise<WorkOrderResponse<"inf:working-copy:seed">> {
+    request: WorkOrderRequest<"miko:working-copy:seed">[0],
+  ): Promise<WorkOrderResponse<"miko:working-copy:seed">> {
     const { task, sha, piece } = request;
     return this.serial(`${task}:seed`, async () => {
       const repo = await this.workspace.ensureDefaultRepo();
@@ -482,7 +482,7 @@ export class WorkingCopies {
     workingBranch?: string,
     /** As the order's `since`: the version a reviewer conversation last read. */
     since?: string,
-  ): Promise<WorkOrderResponse<"inf:working-copy:revision">> {
+  ): Promise<WorkOrderResponse<"miko:working-copy:revision">> {
     const workspace = await this.workspaceOf(task);
     if (!workspace) throw new Error("The source task has no working copy here.");
     const head = headSha ?? (await this.workspace.branchHead(workspace.repoDir, workspace.branch));
@@ -536,14 +536,14 @@ export class WorkingCopies {
 
   /**
    * Whether the working copy holds edits or commits that never merged, and
-   * where the project it was cloned from lives (`inf:working-copy:status`):
+   * where the project it was cloned from lives (`miko:working-copy:status`):
    * null for one of this computer's own local workspace, which has none.
    */
   async status(
     task: string,
     pushed?: string,
     marked?: { includeMarkedBranches?: boolean; expectedHead?: string },
-  ): Promise<WorkOrderResponse<"inf:working-copy:status">> {
+  ): Promise<WorkOrderResponse<"miko:working-copy:status">> {
     const wantMarked = Boolean(marked?.includeMarkedBranches || marked?.expectedHead);
     const workspace = await this.workspaceOf(task);
     if (!workspace) {
@@ -597,7 +597,7 @@ export class WorkingCopies {
 
   /**
    * One of the task's refs as a bundle for the home, leaving out what it
-   * has (`inf:working-copy:bundle`): the bundle stays in `bundles/` for the
+   * has (`miko:working-copy:bundle`): the bundle stays in `bundles/` for the
    * home to read until the next one of that ref, or until the task retires.
    */
   bundle(
@@ -605,7 +605,7 @@ export class WorkingCopies {
     ref: BundledRef,
     have: readonly string[],
     branch?: string,
-  ): Promise<WorkOrderResponse<"inf:working-copy:bundle">> {
+  ): Promise<WorkOrderResponse<"miko:working-copy:bundle">> {
     return this.serial(task, async () => {
       const workspace = await this.copyOf(task);
       if (!workspace) return { sha: null };
@@ -622,8 +622,8 @@ export class WorkingCopies {
     });
   }
 
-  /** The bundle (or move pack) made last for that ref, from `offset` (`inf:working-copy:read`). */
-  read(task: string, ref: ReadableRef, offset: number): WorkOrderResponse<"inf:working-copy:read"> {
+  /** The bundle (or move pack) made last for that ref, from `offset` (`miko:working-copy:read`). */
+  read(task: string, ref: ReadableRef, offset: number): WorkOrderResponse<"miko:working-copy:read"> {
     const fd = openSync(this.bundleFile(task, ref), "r");
     try {
       const size = fstatSync(fd).size;
@@ -643,10 +643,10 @@ export class WorkingCopies {
 
   /**
    * Saves what the working copy holds that never merged as one commit on
-   * the task's kept ref (`inf:working-copy:keep`), as the home saves its
+   * the task's kept ref (`miko:working-copy:keep`), as the home saves its
    * own: uncommitted edits and branch commits, null when there is nothing.
    */
-  keep(task: string, always = false): Promise<WorkOrderResponse<"inf:working-copy:keep">> {
+  keep(task: string, always = false): Promise<WorkOrderResponse<"miko:working-copy:keep">> {
     return this.serial(task, async () => {
       const workspace = await this.copyOf(task);
       if (!workspace) return { kept: null };
@@ -665,7 +665,7 @@ export class WorkingCopies {
 
   /**
    * The task's work was rebuilt on `to`, which its working copy here has
-   * checked out (`inf:working-copy:adopt-branch`): the mark and the task's
+   * checked out (`miko:working-copy:adopt-branch`): the mark and the task's
    * own remote move to it from `from` (`adoptTaskBranch`); `restore`
    * undoes a move the home's record did not take.
    */
@@ -694,7 +694,7 @@ export class WorkingCopies {
 
   /**
    * Deletes the task's working copy once the home holds its kept work
-   * (`inf:working-copy:retire`): `kept` must be the commit the kept ref
+   * (`miko:working-copy:retire`): `kept` must be the commit the kept ref
    * points at here and hold every commit of the checkout and the branch
    * that never merged, and with none, nothing may be unmerged. The copy goes
    * to the pool or the trash as the home's does, its branch and kept ref
@@ -736,7 +736,7 @@ export class WorkingCopies {
 
   /**
    * The person's own discard of a closed task's kept copy (`discard` on
-   * `inf:working-copy:retire`): the folder, its branch and its kept ref go
+   * `miko:working-copy:retire`): the folder, its branch and its kept ref go
    * with whatever they hold, never saved.
    */
   discard(task: string): Promise<void> {
@@ -759,15 +759,15 @@ export class WorkingCopies {
    */
   checkFiles(
     task: string,
-    files: WorkOrderRequest<"inf:working-copy:check-files">[0]["files"],
-  ): WorkOrderResponse<"inf:working-copy:check-files">["checks"] {
+    files: WorkOrderRequest<"miko:working-copy:check-files">[0]["files"],
+  ): WorkOrderResponse<"miko:working-copy:check-files">["checks"] {
     const root = this.has(task) ? this.dir(task) : undefined;
     return files.map((file) => checkKeptFile(file, root));
   }
 
   /**
    * Packs the task's work to move it to another computer
-   * (`inf:working-copy:move-out`): the pack waits in `bundles/` for the
+   * (`miko:working-copy:move-out`): the pack waits in `bundles/` for the
    * home to read with `move`, until the next one or until the task retires.
    * Its conversation must already be idle and let go (`SessionHost`).
    */
@@ -775,7 +775,7 @@ export class WorkingCopies {
     task: string,
     folders: MovedFolders,
     keep: readonly string[] = [],
-  ): Promise<WorkOrderResponse<"inf:working-copy:move-out">> {
+  ): Promise<WorkOrderResponse<"miko:working-copy:move-out">> {
     return this.serial(task, async () => {
       const workspace = await this.workspaceOf(task);
       if (!workspace) throw new Error("No working copy is here for this task.");
@@ -792,7 +792,7 @@ export class WorkingCopies {
   }
 
   /**
-   * The working copy of a task that moves here (`inf:working-copy:move-in`):
+   * The working copy of a task that moves here (`miko:working-copy:move-in`):
    * the commits a bundle may leave out first; then the branch's commits
    * from the bundle the home sent, a working copy at `head` on the task's
    * branch, and its work unpacked from the pack, checked against what left.
@@ -800,10 +800,10 @@ export class WorkingCopies {
    * answer again; one holding anything else is refused, never replaced.
    */
   moveIn(
-    request: WorkOrderRequest<"inf:working-copy:move-in">[0],
+    request: WorkOrderRequest<"miko:working-copy:move-in">[0],
     files: { bundle?: string; pack?: string },
     folders: MovedFolders,
-  ): Promise<WorkOrderResponse<"inf:working-copy:move-in">> {
+  ): Promise<WorkOrderResponse<"miko:working-copy:move-in">> {
     const { task, project, seed, head } = request;
     return this.serial(task, async () => {
       const remote = project && "origin" in project && project.pushOrigin ? project : undefined;
@@ -871,9 +871,9 @@ export class WorkingCopies {
 
   /** Fetch starting work into a private ref; leave the new task branch untouched. */
   sourceRef(
-    input: WorkOrderRequest<"inf:working-copy:source-ref">[0],
+    input: WorkOrderRequest<"miko:working-copy:source-ref">[0],
     file: string,
-  ): Promise<WorkOrderResponse<"inf:working-copy:source-ref">> {
+  ): Promise<WorkOrderResponse<"miko:working-copy:source-ref">> {
     return this.serial(input.task, async () => {
       const workspace = await this.workspaceOf(input.task);
       if (!workspace) throw new Error("The destination task has no working copy.");
@@ -886,13 +886,13 @@ export class WorkingCopies {
 
   /**
    * One piece of an artifact the home downloaded for the task
-   * (`inf:working-copy:artifact`): pieces gather outside the working copy,
+   * (`miko:working-copy:artifact`): pieces gather outside the working copy,
    * and once every byte is there and its digest matches, it is written into
    * the working copy as the home writes one (`writeArtifact`).
    */
   artifact(
-    request: WorkOrderRequest<"inf:working-copy:artifact">[0],
-  ): Promise<WorkOrderResponse<"inf:working-copy:artifact">> {
+    request: WorkOrderRequest<"miko:working-copy:artifact">[0],
+  ): Promise<WorkOrderResponse<"miko:working-copy:artifact">> {
     const { task, runId, artifactId, part, size, sha256 } = request;
     return this.serial(`${task}:artifact`, async () => {
       if (!this.has(task)) throw new Error("No working copy is here for this task.");
@@ -977,7 +977,7 @@ export class WorkingCopies {
     if (!workspace && (await this.workspace.removeEmptyWorktreeDir(checked(task)))) return null;
     if (!workspace)
       throw new Error(
-        `Infinitary cannot read the work history in ${this.dir(task)}. The working copy stays here until its history can be read.`,
+        `Miko Crew cannot read the work history in ${this.dir(task)}. The working copy stays here until its history can be read.`,
       );
     // Every working copy here was made on its task's branch, which stays the
     // task's wherever its checkout points now, as a reviewer's checks out the
@@ -1004,7 +1004,7 @@ function checked(task: string): string {
 }
 
 /**
- * The name a task's kept work is under in this repository: Infinitary's, or
+ * The name a task's kept work is under in this repository: Miko Crew's, or
  * Firstmate 3000's for work kept before this computer was updated; null
  * when there is none.
  */

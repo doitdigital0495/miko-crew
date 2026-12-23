@@ -121,7 +121,7 @@ export type SettleFactsReading = {
  */
 export type MergeBehind = {
   /**
-   * `earlier`: an earlier version of Infinitary saved the card's offer
+   * `earlier`: an earlier version of Miko Crew saved the card's offer
    * without where its change lives, so its click approves nothing until the
    * card is shown again, though the change itself did not move.
    * `unpushed`: the task's working copy holds commits newer than the card's
@@ -162,7 +162,7 @@ export function heldLine(
             ? "mergeHeldCommitted"
             : "mergeHeldOther",
   );
-  return `<p class="inf-panel" ${MERGE_HELD_MARK}="${kept}">${saidMark(words, "strong")}</p>`;
+  return `<p class="miko-panel" ${MERGE_HELD_MARK}="${kept}">${saidMark(words, "strong")}</p>`;
 }
 
 /**
@@ -170,16 +170,16 @@ export function heldLine(
  * wait on the captain (INF-5396's audit, finding 2): each question by its
  * title, since the merge waits for their answers.
  */
-const REVIEW_QUESTIONS_LINE = /<div class="inf-panel" data-merge-waits[^>]*>[\s\S]*?<\/ul><\/div>/;
+const REVIEW_QUESTIONS_LINE = /<div class="miko-panel" data-merge-waits[^>]*>[\s\S]*?<\/ul><\/div>/;
 
 function reviewQuestionsLine(titles: readonly string[]): string {
   if (titles.length === 0) return "";
   const items = titles.map((title) => `<li>${escapeCardText(title)}</li>`).join("");
-  return `<div class="inf-panel" data-merge-waits style="margin-bottom: var(--space-3)">${saidMark(said("mergeWaitsForReview"), "p")}<ul>${items}</ul></div>`;
+  return `<div class="miko-panel" data-merge-waits style="margin-bottom: var(--space-3)">${saidMark(said("mergeWaitsForReview"), "p")}<ul>${items}</ul></div>`;
 }
 
 /** The work-filed rows a merge card carries (`SettleFacts.followupNotice`): each row closes on its last span. */
-const FOLLOWUPS = /<div class="inf-followups" data-followups>[\s\S]*?<\/span><\/div><\/div>/;
+const FOLLOWUPS = /<div class="miko-followups" data-followups>[\s\S]*?<\/span><\/div><\/div>/;
 
 /**
  * A card with the facts the record holds now: its strip replaced in place,
@@ -509,7 +509,7 @@ export class SettleFacts {
       const title = rest ? ` title="${escapeCardText(rest)}"` : "";
       states.push({
         level,
-        html: `<span class="inf-foot-state${label ? "" : " inf-foot-alone"}" data-fact="${fact}"${attributes ? ` ${attributes}` : ""} data-level="${level}"${title}${stop}>${statusDot(dot)}${label ? `<span class="inf-foot-k">${label}</span> ` : ""}<span class="${SETTLE_FACT_VALUE_CLASS}">${value}</span></span>${rest ? `<span class="inf-foot-rest" data-rest="${fact}" aria-hidden="true">${escapeCardText(rest)}</span>` : ""}`,
+        html: `<span class="miko-foot-state${label ? "" : " miko-foot-alone"}" data-fact="${fact}"${attributes ? ` ${attributes}` : ""} data-level="${level}"${title}${stop}>${statusDot(dot)}${label ? `<span class="miko-foot-k">${label}</span> ` : ""}<span class="${SETTLE_FACT_VALUE_CLASS}">${value}</span></span>${rest ? `<span class="miko-foot-rest" data-rest="${fact}" aria-hidden="true">${escapeCardText(rest)}</span>` : ""}`,
       });
     };
     const ci = factsDelivery?.ci;
@@ -545,7 +545,7 @@ export class SettleFacts {
       const detail = span ? checksSpanWords(counts, span, now) : counts;
       const age =
         span?.finishedAt != null
-          ? `<span class="inf-foot-age"> · ${checksFinishedAgo(span.finishedAt, now)}</span>`
+          ? `<span class="miko-foot-age"> · ${checksFinishedAgo(span.finishedAt, now)}</span>`
           : "";
       const alone = STANDALONE_CHECK_WORDS.has(word);
       state(
@@ -792,9 +792,9 @@ export class SettleFacts {
     // states or what needs the captain under them.
     const shown = part === "whole" ? states : [];
     const needed = part === "whole" ? needs : [];
-    const line = `<p class="inf-foot-line">${
+    const line = `<p class="miko-foot-line">${
       shown.length > 0
-        ? `<span class="inf-foot-states">${shown
+        ? `<span class="miko-foot-states">${shown
             .map((each, index) => ({ ...each, index }))
             .sort(
               (a, b) =>
@@ -804,8 +804,8 @@ export class SettleFacts {
             .map((each) => each.html)
             .join("")}</span>`
         : ""
-    }<span class="inf-foot-ref">${refs.join("")}</span></p>${filesLine}`;
-    return `${SETTLE_FACTS_OPEN}${line}${needed.length > 0 ? `<section class="inf-foot-needs">${needed.join("")}</section>` : ""}</div>`;
+    }<span class="miko-foot-ref">${refs.join("")}</span></p>${filesLine}`;
+    return `${SETTLE_FACTS_OPEN}${line}${needed.length > 0 ? `<section class="miko-foot-needs">${needed.join("")}</section>` : ""}</div>`;
   }
 
   /**
@@ -889,7 +889,7 @@ export class SettleFacts {
           : said("projectFilesMergeBoth", { rule });
     });
     return sentences.length
-      ? `<div class="inf-foot-files" data-project-files>${sentences.map((words) => saidMark(words, "p")).join("")}</div>`
+      ? `<div class="miko-foot-files" data-project-files>${sentences.map((words) => saidMark(words, "p")).join("")}</div>`
       : "";
   }
 
@@ -1029,18 +1029,18 @@ export class SettleFacts {
         const words =
           state === "deferred"
             ? {
-                word: saidMark(said("settleFollowupDeferred"), "span", 'class="inf-followup-word"'),
+                word: saidMark(said("settleFollowupDeferred"), "span", 'class="miko-followup-word"'),
                 sentence: englishOf(said("settleFollowupDeferredSentence")),
               }
             : {
-                word: `<span class="inf-followup-word">${state === "hold" ? statusDot("warn") : ""}${FOLLOWUP_WORDS[state].word}</span>`,
+                word: `<span class="miko-followup-word">${state === "hold" ? statusDot("warn") : ""}${FOLLOWUP_WORDS[state].word}</span>`,
                 sentence: FOLLOWUP_WORDS[state].sentence,
               };
         const sentence = [words.sentence, this.filingSentence(followUp)].filter(Boolean).join(" ");
-        return `<div class="inf-followup" data-followup="${state}" title="${escapeCardText(sentence)}"><span class="inf-followup-key">${escapeCardText(followUp.key || followUp.id)}</span><span class="inf-followup-title">${escapeCardText(followUp.title)}</span>${words.word}</div>`;
+        return `<div class="miko-followup" data-followup="${state}" title="${escapeCardText(sentence)}"><span class="miko-followup-key">${escapeCardText(followUp.key || followUp.id)}</span><span class="miko-followup-title">${escapeCardText(followUp.title)}</span>${words.word}</div>`;
       })
       .join("");
-    return `<div class="inf-followups" data-followups><div class="inf-followups-k">Filed while working on this</div>${html}</div>`;
+    return `<div class="miko-followups" data-followups><div class="miko-followups-k">Filed while working on this</div>${html}</div>`;
   }
 
   /**
@@ -1247,14 +1247,14 @@ function sentBackHistory(entries: readonly BatchSendBackFact[]): string {
         : "";
     return `<li>${change}${escapeCardText(entry.reason)}${never}</li>`;
   });
-  return `<details class="inf-foot-why" data-history="batch"><summary>${escapeCardText(BATCH_CHECK_WORDS.sentBackSummary(entries.length))}</summary><ul>${items.join("")}</ul></details>`;
+  return `<details class="miko-foot-why" data-history="batch"><summary>${escapeCardText(BATCH_CHECK_WORDS.sentBackSummary(entries.length))}</summary><ul>${items.join("")}</ul></details>`;
 }
 
 const capital = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 
 /** A line under the status line saying why a state needs the captain, in the open. */
 function why(fact: SettleFact, words: string): string {
-  return `<p class="inf-foot-why" data-why="${fact}">${words}</p>`;
+  return `<p class="miko-foot-why" data-why="${fact}">${words}</p>`;
 }
 
 /** How much a state needs the captain, by the mark it draws. */

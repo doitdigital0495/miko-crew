@@ -71,7 +71,7 @@ export function claudeActionGate(input: ClaudeActionGateInput): {
   const action = (tool: string, toolInput: unknown, held: boolean): GateAction =>
     gateAction("claude", tool, toolInput, claudePass(input.cwd, tool, toolInput), {
       ...(held ? { held: true as const } : {}),
-      // The client's own reviewer decides each call in auto mode: Infinitary's is not asked as well.
+      // The client's own reviewer decides each call in auto mode: Miko Crew's is not asked as well.
       ...(input.clientMode() === "auto" ? { runtimeReviews: true as const } : {}),
     });
   const decide = (tool: string, toolInput: unknown, held: boolean, signal?: AbortSignal) =>

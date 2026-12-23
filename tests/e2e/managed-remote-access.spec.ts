@@ -71,7 +71,7 @@ test("a managed startup keeps the local window and refuses remote commands and t
 });
 
 // The approved enterprise controls plan (docs/devices.md): closing remote
-// access while Infinitary runs suspends listed peers, not the local window.
+// access while Miko Crew runs suspends listed peers, not the local window.
 test("the organization suspends a paired computer and its controls until the policy lifts", async () => {
   const folder = scratchDir("remote-access-policy-");
   const file = join(folder, "managed-policy.json");

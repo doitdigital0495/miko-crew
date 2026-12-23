@@ -145,7 +145,7 @@ describe("the corpus and replay commands under plain Node", () => {
   });
 
   it("extracts recorded sessions of both seats exactly as the extractor does in process", () => {
-    const userData = scratchDir("infinitary-corpus-node-");
+    const userData = scratchDir("miko-crew-corpus-node-");
     const out = join(userData, "corpus.jsonl");
     const sessionsDir = join(REPLAY_FIXTURES, "fleet-captain-only/firstmate/sessions");
     const claudeSessionsDir = join(REPLAY_FIXTURES, "sep26-claude/firstmate/claude");
@@ -181,7 +181,7 @@ describe("the corpus and replay commands under plain Node", () => {
   it.each(PIPED)(
     "%s writes every record to a pipe, the same bytes as its --out file",
     (name, inputsOf) => {
-      const dir = scratchDir("infinitary-corpus-pipe-");
+      const dir = scratchDir("miko-crew-corpus-pipe-");
       const out = join(dir, "out.jsonl");
       const inputs = inputsOf(dir);
       const run = (extra: string[]) =>

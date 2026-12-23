@@ -190,7 +190,7 @@ export function deviceSetupBody(facts: DeviceSetupFacts): string {
       (facts.reach === "connecting"
         ? "Its work is connecting to this computer."
         : "It is not connected for work yet.");
-    return `<p>${escapeHtml(foundSentence(facts))}</p><p data-setup-wait="work">${escapeHtml(reason)}</p><p class="inf-muted">You can set up its sign-ins here once its work connects.</p>`;
+    return `<p>${escapeHtml(foundSentence(facts))}</p><p data-setup-wait="work">${escapeHtml(reason)}</p><p class="miko-muted">You can set up its sign-ins here once its work connects.</p>`;
   }
   if (!facts.signIns) {
     const reason = facts.signInsUnanswered
@@ -205,7 +205,7 @@ export function deviceSetupBody(facts: DeviceSetupFacts): string {
         `<li data-setup-row="${row.id}" data-done="${row.done}"><strong>${escapeHtml(row.need)}</strong> · ${row.done ? `<mark>${escapeHtml(row.state)}</mark>` : escapeHtml(row.state)}</li>`,
     )
     .join("");
-  return `<p>${escapeHtml(foundSentence(facts))} It runs work once it has:</p><ul>${items}</ul><p class="inf-muted">Nothing from ${HERE.this}'s sign-ins goes there.</p>`;
+  return `<p>${escapeHtml(foundSentence(facts))} It runs work once it has:</p><ul>${items}</ul><p class="miko-muted">Nothing from ${HERE.this}'s sign-ins goes there.</p>`;
 }
 
 /**

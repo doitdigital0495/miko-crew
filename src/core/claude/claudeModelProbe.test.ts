@@ -72,7 +72,7 @@ describeWithClaude("the routed Claude models (live catalog probe)", () => {
   // The client reads the host's environment here, and keeps its own scratch,
   // which it never removes, in /tmp/claude-<uid> unless this names a folder.
   beforeEach(() => {
-    vi.stubEnv("CLAUDE_CODE_TMPDIR", scratchDir("infinitary-claude-model-probe-tmp-"));
+    vi.stubEnv("CLAUDE_CODE_TMPDIR", scratchDir("miko-crew-claude-model-probe-tmp-"));
   });
   afterEach(() => {
     vi.unstubAllEnvs();

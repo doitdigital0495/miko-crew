@@ -30,7 +30,7 @@ test("a card's own script can neither move nor copy the words, nor start the mod
       window.addEventListener("message", (event) => event.data === "after" && done());
       window.postMessage("after", "*");
     });
-    return document.querySelector("[data-inf-visual-caret]") !== null;
+    return document.querySelector("[data-miko-visual-caret]") !== null;
   });
   expect(forged).toBe(false);
 

@@ -87,7 +87,7 @@ const typedLine = (words: string): TypedWake => ({ facts: { kind: "crewmate-tab-
  * and idle, whose prompt the hero picture shows.
  */
 function seededReplay(): string {
-  const userDataDir = scratchDir("infinitary-crewmate-replay-");
+  const userDataDir = scratchDir("miko-crew-crewmate-replay-");
   const db = openDatabase(userDataDir);
   const base = Date.now() - 60 * 60_000;
   let at = base;
@@ -176,7 +176,7 @@ function seededReplay(): string {
   result(2.1, "edit", `The file ${WORKTREE}/${FILE} has been updated.`);
   call(3, "bash", "Bash", { command: "pnpm test src/settings", description: TESTS_RAN });
   result(4, "bash", "Test Files  3 passed (3)\n     Tests  12 passed (12)");
-  call(5, "plan", "mcp__infinitary__note_progress", {
+  call(5, "plan", "mcp__mikocrew__note_progress", {
     text: "The toggle is in; the tests pass.",
     plan: [
       { label: "Read the Settings code", short: "Read", state: "done" },
@@ -188,7 +188,7 @@ function seededReplay(): string {
     attachment: { type: "queued_command", prompt: renderWake(typedLine(TYPED)) },
   });
   assistant(7, { type: "text", text: "Adding the Tab stop as well, then photographing it." });
-  call(8, "capture", "mcp__infinitary__browser_capture", { name: "settings-dark" });
+  call(8, "capture", "mcp__mikocrew__browser_capture", { name: "settings-dark" });
   result(8.1, "capture", [
     { type: "text", text: "Saved settings-dark.png" },
     {
@@ -196,9 +196,9 @@ function seededReplay(): string {
       source: { type: "base64", media_type: "image/png", data: picture.toString("base64") },
     },
   ]);
-  call(9, "card", "mcp__infinitary__emit_card", { id: CARD.id, title: CARD.title });
-  call(9.2, "change", "mcp__infinitary__open_change", { title: CHANGE_TITLE, body: "..." });
-  call(10, "report", "mcp__infinitary__report", REPORT);
+  call(9, "card", "mcp__mikocrew__emit_card", { id: CARD.id, title: CARD.title });
+  call(9.2, "change", "mcp__mikocrew__open_change", { title: CHANGE_TITLE, body: "..." });
+  call(10, "report", "mcp__mikocrew__report", REPORT);
   for (const id of [REPLAY, UNDERWAY]) {
     seedCrewTranscript(userDataDir, id, `${SESSION}.jsonl`, lines);
   }

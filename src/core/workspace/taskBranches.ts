@@ -33,7 +33,7 @@ export function defaultTaskBranch(taskId: string): string {
 }
 
 /** Where a task's branch starts when the first mate wrote no name: the built-in naming runbook's words. */
-export const TITLE_BRANCH_PREFIX = "inf/";
+export const TITLE_BRANCH_PREFIX = "miko/";
 
 /** A title slug's longest length, in characters, cut at a hyphen (the captain's plan). */
 const SLUG_MAX = 48;

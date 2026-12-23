@@ -335,7 +335,7 @@
     if (!any) at = -1;
     counter();
     // the full-screen copy says where it stands, which the app hands back to the card's map on close
-    if (full) window.inf?.expand?.(root, stateNow());
+    if (full) window.miko?.expand?.(root, stateNow());
   }
 
   const files = (k) => `${fmt(k)} file${k === 1 ? "" : "s"}`;

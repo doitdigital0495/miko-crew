@@ -32,7 +32,7 @@ export type PhoneBuildRun = (command: string, args: string[]) => Promise<string>
 
 /** The one build-for-testing command every phone check runs, whether a job builds for itself or for its check. */
 export function phoneBuildArguments(derivedData: string, packageCache: string, arch: string = process.arch): string[] {
-  return ["-project", "ios/Infinitary/Infinitary.xcodeproj", "-scheme", "Infinitary", "-xcconfig", "ios/Infinitary/SimulatorTests.xcconfig",
+  return ["-project", "ios/MikoCrew/MikoCrew.xcodeproj", "-scheme", "MikoCrew", "-xcconfig", "ios/MikoCrew/SimulatorTests.xcconfig",
     "-destination", "generic/platform=iOS Simulator", "-derivedDataPath", derivedData, "-packageCachePath", packageCache,
     `ARCHS=${arch === "x64" ? "x86_64" : "arm64"}`, "build-for-testing"];
 }
@@ -157,7 +157,7 @@ async function main() {
   const plans = readdirSync(products).filter((name) => name.endsWith(".xctestrun"));
   const [plan] = plans;
   if (!plan || plans.length !== 1) throw new Error(`The build made ${plans.length} test plans, not one`);
-  await checkPhoneBundleLoads(join(products, "Debug-iphonesimulator", "Infinitary.app"));
+  await checkPhoneBundleLoads(join(products, "Debug-iphonesimulator", "MikoCrew.app"));
   const manifest = await keepPhoneBuild(products, plan, identity, resolve(values.out), run);
   console.log(`Kept the build of ${manifest.commit} (${manifest.xcode.replace(/\n/g, ", ")}, simulator SDK ${manifest.sdk}, ${manifest.arch}) `
     + `for this check's other jobs, archive SHA-256 ${manifest.sha256}`);

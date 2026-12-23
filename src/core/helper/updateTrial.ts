@@ -369,7 +369,7 @@ export function trialWatchOf(context: BackgroundContext, service: Service): Tria
       unload: (label) => [program, "bootout", `${domain}/${label}`],
     };
   }
-  // A Windows PC gets a newer Infinitary only by an install there, with no trial here.
+  // A Windows PC gets a newer Miko Crew only by an install there, with no trial here.
   if ("schtasks" in context) return null;
   const program = context.systemctl.program;
   if (!program) return null;

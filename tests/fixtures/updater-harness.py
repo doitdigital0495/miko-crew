@@ -41,7 +41,7 @@ class Answer(io.BytesIO):
 
 
 def load():
-    loader = SourceFileLoader("infinitary_update_case", program)
+    loader = SourceFileLoader("mikocrew_update_case", program)
     module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
     loader.exec_module(module)
     return module

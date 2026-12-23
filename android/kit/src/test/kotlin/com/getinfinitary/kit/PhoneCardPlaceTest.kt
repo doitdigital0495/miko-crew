@@ -10,7 +10,7 @@ import org.junit.Test
 
 /**
  * Where a card's live part, such as the architecture map, stands as the body names it: an element marked
- * `data-inf-expand` asks with its place among the body's such elements and a state of at most 4,096 bytes
+ * `data-miko-expand` asks with its place among the body's such elements and a state of at most 4,096 bytes
  * (`docs/card-authoring.md`, `FRAME_EXPAND_STATE_MAX`), taken as the iPhone's card host takes it (`docs/ios.md`, "Cards").
  */
 class PhoneCardPlaceTest {

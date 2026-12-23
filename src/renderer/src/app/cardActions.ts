@@ -130,7 +130,7 @@ export type CardSlice = {
   /**
    * A card action. A footer click passes `collect`, the body frame's fresh
    * reading of its form: the answers ride the click (never a body's own
-   * `inf.action`), falling back on the last reading when the frame cannot
+   * `miko.action`), falling back on the last reading when the frame cannot
    * give one.
    */
   actOnCard: (
@@ -150,7 +150,7 @@ export type CardSlice = {
   pressNote: (cardId: string, mounted?: CardMount, input?: CardPressInput) => Promise<void>;
   /** Read one card's thread from the core; idempotent, and safe to call on every show. */
   loadThread: (cardId: string) => void;
-  /** Adopt a pushed thread (`inf:cards:thread`). */
+  /** Adopt a pushed thread (`miko:cards:thread`). */
   applyThread: (cardId: string, messages: CardMessage[]) => void;
   setReplyDraft: (cardId: string, text: string) => void;
   attachReplyImages: (cardId: string, items: ImageAttachment[]) => void;
@@ -321,7 +321,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
   };
   /**
    * Keep on an ask card: reads its masked fields now and sends them with the
-   * button's one-time pass. Infinitary withdraws the card once everything is
+   * button's one-time pass. Miko Crew withdraws the card once everything is
    * kept; otherwise the card stays and shows why, with what was typed still
    * in its fields for another Keep.
    */
@@ -337,7 +337,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
   /**
    * Bring into Secrets on a bring card: sends the ids of the ticked rows
    * with the button's one-time pass, never a value (docs/secrets.md,
-   * "Bringing secrets from another tool"). Infinitary withdraws the card once
+   * "Bringing secrets from another tool"). Miko Crew withdraws the card once
    * the bring ends; otherwise the card stays and shows why.
    */
   const bringSecrets = (cardId: string, pass: string): Promise<void> =>

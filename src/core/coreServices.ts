@@ -225,11 +225,11 @@ export type CoreServices = {
   recordReader: import("./recordReads/recordReader").RecordReader;
   /** Personal extensions (talk-to-personalize Step 2): the seeded workspace, compiled and served. */
   personal: PersonalExtensions;
-  /** Removes one of the captain's own or added panels, as the first mate's remove does (`inf:plugins:remove`). */
+  /** Removes one of the captain's own or added panels, as the first mate's remove does (`miko:plugins:remove`). */
   removePanel: (id: string, confirmed?: OffPanel) => Promise<PanelRemoveAnswer>;
-  /** Removes an added runbook through the installer's queue, as the first mate's remove does (`inf:settings:runbooks:remove`). */
+  /** Removes an added runbook through the installer's queue, as the first mate's remove does (`miko:settings:runbooks:remove`). */
   removeRunbook: (id: string) => Promise<string>;
-  /** What the window did with each panel, as it last said (`inf:plugins:personal:mounts`). */
+  /** What the window did with each panel, as it last said (`miko:plugins:personal:mounts`). */
   panelMounts: PanelMountsHolder;
   /**
    * Each task's own browser (docs/task-browser.md): this Mac's, and a task's
@@ -269,7 +269,7 @@ export type CoreServices = {
   onepassword: OnePasswordBinding;
   /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */
   secrets: SecretsSettings;
-  /** Bringing secrets from another tool: Infinitary's own card and the window's Bring (docs/secrets.md). */
+  /** Bringing secrets from another tool: Miko Crew's own card and the window's Bring (docs/secrets.md). */
   secretBrings: SecretBrings;
   /** Words from outside in saved conversations: their sweep and the captain's delete. */
   savedOutsideData: SavedOutsideData;
@@ -301,12 +301,12 @@ export type CoreServices = {
   inviteDevice: (request: DeviceInviteRequest) => Promise<DeviceInvite>;
   /**
    * The app a command on another Mac gets from this one, or null when this
-   * copy cannot send itself (docs/devices.md, "Getting Infinitary from this Mac").
+   * copy cannot send itself (docs/devices.md, "Getting Miko Crew from this Mac").
    */
   appBundle: () => string | null;
   /**
    * The Firstmate a computer that names its system and chip gets from this
-   * one (docs/devices.md, "Infinitary for another system"), or its Ubuntu
+   * one (docs/devices.md, "Miko Crew for another system"), or its Ubuntu
    * package when it asks for that (`deb`), or null when there is none to send.
    */
   farBuild: (

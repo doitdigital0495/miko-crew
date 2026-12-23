@@ -23,7 +23,7 @@ export function secretAskTitle(ask: WaitingSecretAsk): string {
  * and the version it replaces are said once, beside its field: the window
  * draws the masked fields outside the card's page, from its Save button
  * (`secretKeepFields`), so nothing in this body can read them. A line
- * marked `data-inf-secret-elsewhere` shows only where no field is drawn, an
+ * marked `data-miko-secret-elsewhere` shows only where no field is drawn, an
  * older window or phone: the frame's own stylesheet hides it. The asker's
  * own words, its reason and its how-to, take the direction of their own
  * language (`dir="auto"`), so English steps read left to right in Arabic.
@@ -61,10 +61,10 @@ export function secretAskBody(
     .secret-ask-how-body ol > li { counter-increment:secret-ask-step; position:relative; margin:0; padding-inline-start:32px; min-height:22px; }
     .secret-ask-how-body ol > li::before { content:counter(secret-ask-step); position:absolute; inset-inline-start:0; top:1px; box-sizing:border-box; width:20px; height:20px; font:11px/18px var(--font-mono); text-align:center; color:var(--fg-2); border:1px solid var(--line-2); border-radius:50%; }
     .secret-ask-how-body li > :last-child { margin-bottom:0; }
-    .secret-ask-how-body ul.inf-grid { list-style:none; margin:6px 0 0; padding:8px 12px; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:4px 12px; background:var(--bg-1); border:1px solid var(--line-1); border-radius:var(--radius-m); }
-    .secret-ask-how-body ul.inf-grid > li { margin:0; }
+    .secret-ask-how-body ul.miko-grid { list-style:none; margin:6px 0 0; padding:8px 12px; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:4px 12px; background:var(--bg-1); border:1px solid var(--line-1); border-radius:var(--radius-m); }
+    .secret-ask-how-body ul.miko-grid > li { margin:0; }
     .secret-ask-how-body :not(pre) > code { padding:1px 5px; background:var(--bg-1); border:1px solid var(--line-1); border-radius:var(--radius-s); }
-    .secret-ask-how-body ul.inf-grid code { padding:0; background:none; border:0; }
+    .secret-ask-how-body ul.miko-grid code { padding:0; background:none; border:0; }
     .secret-ask-how-body pre { padding:8px 12px; background:var(--bg-1); border:1px solid var(--line-1); border-radius:var(--radius-m); overflow-x:auto; }
     .secret-ask-how-body a { font-family:var(--font-mono); font-size:var(--text-sm); color:var(--accent); text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere; }
     .secret-ask-how-body table { width:100%; border-collapse:collapse; font-size:var(--text-sm); }
@@ -90,6 +90,6 @@ export function secretAskBody(
     <p class="secret-ask-reason" dir="auto">“${text(ask.reason)}”</p>
     <p class="secret-ask-asked">${text(words.asked(ask.task ? (taskTitle ?? ask.task) : null))}</p>
     ${how}
-    <p class="secret-ask-elsewhere" data-inf-secret-elsewhere>${text(words.elsewhere)}</p>
+    <p class="secret-ask-elsewhere" data-miko-secret-elsewhere>${text(words.elsewhere)}</p>
   </div>`;
 }

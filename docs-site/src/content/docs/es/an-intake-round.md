@@ -23,8 +23,8 @@ description: Haz que tu tripulación lea las nuevas incidencias y solicitudes de
 ---
 
 Una ronda de recepción es una tarea que lee lo que otras personas escribieron en tu proyecto, como nuevas incidencias y solicitudes de incorporación de cambios, y redacta qué hacer con cada una.
-La construyes con piezas que Infinitary ya tiene: una automatización, un tripulante que solo lee y una directriz con tus propias palabras.
-Funciona con cualquier proyecto al que Infinitary llegue donde vive, en GitHub, GitLab o Bitbucket.
+La construyes con piezas que Miko Crew ya tiene: una automatización, un tripulante que solo lee y una directriz con tus propias palabras.
+Funciona con cualquier proyecto al que Miko Crew llegue donde vive, en GitHub, GitLab o Bitbucket.
 
 ## Iniciar una ronda según un horario {#start-a-round-on-a-schedule}
 
@@ -53,7 +53,7 @@ Una respuesta puede salir sin tarjeta cuando dijiste, con tus propias palabras, 
 3. Cuando una respuesta es claramente una que tu directriz cubre, el tripulante de esa tarea la publica una vez, sin tarjeta, nombrando tu directriz.
    Una respuesta que le parezca rara, o que tu directriz no cubra, espera tu clic en una tarjeta.
 
-Infinitary solo comprueba que tu directriz sigue vigente: su redacción actual se te oyó a ti y no está retirada.
+Miko Crew solo comprueba que tu directriz sigue vigente: su redacción actual se te oyó a ti y no está retirada.
 Si una respuesta es una que tus palabras permiten lo juzga tu tripulante.
 Un sí que ya diste en una tarjeta para el mismo trabajo deja salir una respuesta de la misma manera.
 Si ya aprobaste antes el mismo tipo de respuesta, su tarjeta también puede ofrecer **Sí, y que sea permanente**.
@@ -66,7 +66,7 @@ Cuando el tripulante que lee propone trabajo sobre una incidencia, como reproduc
 Para responder una sola vez por todas las rondas, elige **Empezar ahora** o **Guardar para después** en esa fila y marca **A partir de ahora**, que nombra la automatización.
 La fila de una idea también ofrece **Dar la bienvenida a una solicitud de incorporación de cambios**: no se anota nada, y el tripulante pide, en una tarjeta propia, responder dando las gracias a su autor y diciendo cómo acepta el proyecto una solicitud de incorporación de cambios.
 Cuando la fila del lector en la tarjeta de la automatización solo contiene ofertas para empezar trabajo, deja su respuesta en **Anotar como elegiste** y elige **Enviar mis opciones**.
-Mientras la automatización está activada, Infinitary registra ese trabajo sin tarjeta, hasta 8 por ronda.
+Mientras la automatización está activada, Miko Crew registra ese trabajo sin tarjeta, hasta 8 por ronda.
 Para cambiar o borrar esa respuesta, pídeselo a tu primer oficial.
 
 ## Lo que sigue esperándote {#what-still-waits-for-you}

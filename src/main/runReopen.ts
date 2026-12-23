@@ -3,7 +3,7 @@ import { dirname } from "node:path";
 import { hostEnv } from "@core/hostEnv";
 
 /**
- * Clicking Infinitary while only its command runs (docs/run.md, "Opened
+ * Clicking Miko Crew while only its command runs (docs/run.md, "Opened
  * while it runs"; INF-4113 reproduced it). A packaged Mac app's command runs
  * from its own file inside the app (scripts/mac-app-launcher.m), where macOS
  * never hands it a click. One that runs from the app's main executable - a
@@ -80,7 +80,7 @@ export const TOLD_THE_PERSON = "[app] told the person:";
  * have closed its last window and opened none at the ask; macOS cannot be
  * asked to reopen that one process without the person's consent to control
  * the app, and its open of the bundle may reach another copy or start one, so
- * the launch sends nothing and tells the person to click Infinitary in the
+ * the launch sends nothing and tells the person to click Miko Crew in the
  * Dock (`tellDock`) while that holder still holds the folder (`holderAlive`).
  * The word is taken away once a window answers or that holder lets the folder
  * go, and how it ended is read afterwards, as before it: an answer ends the

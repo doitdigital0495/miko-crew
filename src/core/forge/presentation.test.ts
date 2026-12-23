@@ -136,7 +136,7 @@ function tables(body: string) {
 }
 function inGrid(body: string) {
   return DomUtils.findAll(
-    (node) => node.attribs.class === "inf-grid",
+    (node) => node.attribs.class === "miko-grid",
     parseDocument(body).children,
   );
 }
@@ -252,7 +252,7 @@ describe("the layout GitHub can actually display", () => {
 it("supplies the recording's measured duration and poster dimensions to the card viewer", () => {
   const selected = story(["recording", "recording"], "private");
   const body = presentationCardBody(selected);
-  expect(figures(body).map((figure) => Number(figure.attribs["data-inf-demo-duration"]))).toEqual(
+  expect(figures(body).map((figure) => Number(figure.attribs["data-miko-demo-duration"]))).toEqual(
     Array(4).fill(DEMO_RECORDING.durationMs),
   );
   const images = DomUtils.findAll((node) => node.name === "img", parseDocument(body).children);
@@ -433,7 +433,7 @@ describe("version-two stories read in two tiers", () => {
     const body = presentationMarkdown(selected, urls, "passed");
     // Each row pairs the matching entries: the picture beside the picture, the recording beside the recording.
     expect(
-      tables(card)[0]?.rows.map((row) => row.map((figure) => figure?.attribs["data-inf-demo"])),
+      tables(card)[0]?.rows.map((row) => row.map((figure) => figure?.attribs["data-miko-demo"])),
     ).toEqual([
       [undefined, undefined],
       [`app-frame://media/${video}.mp4`, `app-frame://media/${video}.mp4`],

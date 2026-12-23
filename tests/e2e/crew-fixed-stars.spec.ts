@@ -38,7 +38,7 @@ const CREW = [
 ] as const;
 
 function fixture(): string {
-  const userDataDir = scratchDir("infinitary-fixed-stars-");
+  const userDataDir = scratchDir("miko-crew-fixed-stars-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   for (const [id, title] of CREW) {

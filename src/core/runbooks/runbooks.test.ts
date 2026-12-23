@@ -87,7 +87,7 @@ describe("runbooks over existing prompt and skill doors", () => {
         return readFileSync(file, "utf8").trim();
       });
     expect(runbookGuidesRead(books)).toBe(sections.join("\n\n"));
-    const extra = scratchDir("inf-unplaced-runbook-");
+    const extra = scratchDir("miko-unplaced-runbook-");
     cpSync(root, extra, { recursive: true });
     const path = join(extra, "lessons/runbook.json");
     const manifest = JSON.parse(readFileSync(path, "utf8"));
@@ -97,7 +97,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   it("views a fresh read-only temporary copy without changing the real bundle or switches", () => {
     const { books, settings } = fixture();
     const states = settings.getRunbookStates();
-    const temp = scratchDir("inf-view-runbook-");
+    const temp = scratchDir("miko-view-runbook-");
     const before = books.firstmate();
     const view = books.view("sequences", temp);
     const copied: string[] = [];
@@ -125,7 +125,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   });
   it("lists an unreadable personal folder with a reason, then serves its repaired real guidance", () => {
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-new-runbook-"), "runbooks");
+    const personal = join(scratchDir("miko-new-runbook-"), "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     expect(books.personalFolder()).toBe(personal);
     const dir = join(personal, "my-workflows");
@@ -252,7 +252,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     );
     const staged = await stageRunbookSkills(
       reopened.crew(code).skills,
-      join(scratchDir("inf-architecture-"), "skills"),
+      join(scratchDir("miko-architecture-"), "skills"),
     );
     const skill = staged.find((each) => each.name === "advanced-architecture");
     for (const file of ["SKILL.md", "parts/map.html", "parts/map.schema.json"])
@@ -306,7 +306,7 @@ describe("runbooks over existing prompt and skill doors", () => {
       expect(served(on, facts)).not.toContain(review);
     }
     expect(runbookGuidesRead(on).endsWith(guide)).toBe(true);
-    const cwd = scratchDir("inf-formal-verification-");
+    const cwd = scratchDir("miko-formal-verification-");
     const runbookSkills = await stageRunbookSkills(on.crew(code).skills, join(cwd, "skills"));
     const loader = createCrewmateResourceLoader("base", undefined, { cwd, runbookSkills });
     await loader.reload();
@@ -369,7 +369,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   it("copies editable guidance off, replaces the built-in on request and keeps both across restart", () => {
     // Intent: INF-1177 piece 4, using the actual bundled Common workflows.
     const { db, settings } = fixture();
-    const personal = join(scratchDir("inf-personal-runbooks-"), "runbooks");
+    const personal = join(scratchDir("miko-personal-runbooks-"), "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     const original = books.firstmate();
     books.copy("sequences", "my-workflows", "My workflows");
@@ -403,7 +403,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   // built-in the copy replaced serves in its place.
   it("serves no personal runbook under the policy, says why, and serves the built-in a copy replaced", () => {
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-policy-runbooks-"), "runbooks");
+    const personal = join(scratchDir("miko-policy-runbooks-"), "runbooks");
     let allowed = true;
     const books = new Runbooks(
       root,
@@ -455,7 +455,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   // only Remove, and the built-in it replaced serves again.
   it("serves no added runbook the policy blocks, says why, and serves the built-in it replaced", () => {
     const { settings } = fixture();
-    const added = join(scratchDir("inf-policy-installed-"), "studio-workflows");
+    const added = join(scratchDir("miko-policy-installed-"), "studio-workflows");
     cpSync(join(root, "sequences"), added, { recursive: true });
     writeFileSync(
       join(added, "runbook.json"),
@@ -557,9 +557,9 @@ describe("runbooks over existing prompt and skill doors", () => {
       runbooks: books,
     } as unknown as Parameters<typeof plainSettingsChannels>[0]);
     const action = ACTIONS.runbook;
-    expect(action.change).toBe("inf:settings:runbooks:set");
+    expect(action.change).toBe("miko:settings:runbooks:set");
     expect(() =>
-      channels["inf:settings:runbooks:set"](
+      channels["miko:settings:runbooks:set"](
         ...(action.toRequest(
           { id: "formal-verification", enabled: false },
           null,
@@ -609,7 +609,7 @@ describe("runbooks over existing prompt and skill doors", () => {
 
   it("turns off the built-in a copy locked on replaces, unless the policy names that built-in too", () => {
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-locked-copy-"), "runbooks");
+    const personal = join(scratchDir("miko-locked-copy-"), "runbooks");
     let locks: PolicyLocks = {};
     let allowed = true;
     let installed: string[] = [];
@@ -663,7 +663,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     // An installed runbook the policy locks on keeps the built-in off even
     // while personal runbooks are off and the person's own copy of it is on:
     // the row, the refusal and what serves agree.
-    const team = join(scratchDir("inf-locked-installed-"), "team-workflows");
+    const team = join(scratchDir("miko-locked-installed-"), "team-workflows");
     cpSync(join(personal, "my-workflows"), team, { recursive: true });
     const manifest = JSON.parse(readFileSync(join(team, "runbook.json"), "utf8"));
     writeFileSync(
@@ -733,7 +733,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   // its crew is served the built-ins alone while the home's policy allows them.
   it("serves a task's crew no personal runbook when its computer's policy turns them off", () => {
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-policy-crew-runbooks-"), "runbooks");
+    const personal = join(scratchDir("miko-policy-crew-runbooks-"), "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     books.copy("delivery", "my-delivery", "My delivery");
     const path = books.list().find((book) => book.id === "my-delivery")?.path;
@@ -758,7 +758,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   // from is not served it, while the home and its other tasks still are.
   it("serves a task's crew no added runbook its computer's own install sources leave out", () => {
     const { db, settings } = fixture();
-    const approved = scratchDir("inf-policy-computer-sources-");
+    const approved = scratchDir("miko-policy-computer-sources-");
     const added = join(approved, "studio-testing");
     cpSync(join(root, "testing"), added, { recursive: true });
     writeFileSync(
@@ -810,7 +810,7 @@ describe("runbooks over existing prompt and skill doors", () => {
 
     expect(served(null)).toContain("studio-testing");
     expect(served(computer([`folder:${approved}`]))).toContain("studio-testing");
-    const elsewhere = served(computer([`folder:${scratchDir("inf-policy-elsewhere-")}`]));
+    const elsewhere = served(computer([`folder:${scratchDir("miko-policy-elsewhere-")}`]));
     expect(elsewhere).not.toContain("studio-testing");
     expect(elsewhere).toEqual(
       new Runbooks(root, fixture().settings).crew(code).served.map(({ id }) => id),
@@ -824,7 +824,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     // Intent: the captain's ask that runbooks can include panels; a copy of
     // the real Common workflows shows them under the built-in's id.
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-personal-runbooks-"), "runbooks");
+    const personal = join(scratchDir("miko-personal-runbooks-"), "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     const heard: string[] = [];
     const stop = books.subscribe(() => heard.push("changed"));
@@ -862,7 +862,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     // Intent: the captain's approved plan for the Batches panel: Copy writes the panel's
     // compiled messages into the copy, and the copy shows the panel under the built-in's id.
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-batches-copy-"), "runbooks");
+    const personal = join(scratchDir("miko-batches-copy-"), "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     expect(books.list().find((book) => book.id === "batches")?.panels).toEqual([
       { id: "batches-panel", title: "Batches" },
@@ -876,14 +876,14 @@ describe("runbooks over existing prompt and skill doors", () => {
       extensionId: "batches-panel",
       extensionDir: panel?.dir ?? "",
       kind: "panel",
-      cacheRoot: scratchDir("inf-batches-copy-compiled-"),
+      cacheRoot: scratchDir("miko-batches-copy-compiled-"),
     });
     expect(compiled.views).toEqual(["details"]);
   });
   it("copies the bundled lesson skills and tested parts into an editable runbook", () => {
     // Intent: INF-1177 piece 4 and the captain's repair request: the real Lessons copy passes unchanged admission.
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-personal-lesson-runbook-"), "runbooks");
+    const personal = join(scratchDir("miko-personal-lesson-runbook-"), "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     books.copy("lessons", "my-lessons", "My lessons");
     expect(readFileSync(join(personal, "my-lessons/skills/lessons/parts/quiz.html"), "utf8")).toBe(
@@ -898,7 +898,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   it("never overwrites personal folders, accepts an escaping id or follows a linked copy root", () => {
     // Intent: copy and edit keeps the captain's work intact; the actual bundle is the copy source.
     const { settings } = fixture();
-    const workspace = scratchDir("inf-runbook-copy-collision-");
+    const workspace = scratchDir("miko-runbook-copy-collision-");
     const personal = join(workspace, "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     expect(() => books.copy("missing", "mine", "Mine")).toThrow("built-in");
@@ -1039,7 +1039,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     const passage = renderAppToolMentions(
       readFileSync(join(root, "delivery/crew.md"), "utf8"),
     ).trim();
-    const cwd = scratchDir("inf-delivery-prompt-");
+    const cwd = scratchDir("miko-delivery-prompt-");
     for (const backend of ["pi", "claude"] as const) {
       const binding = backend === "pi" ? fakeBinding("test") : { backend, accountId: "test" };
       const prompt = () =>
@@ -1092,7 +1092,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   it("materializes actual lesson skills and HTML parts on the running computer, and off removes their reach", async () => {
     const { books } = fixture();
     const skills = books.crew(code).skills;
-    const staged = await stageRunbookSkills(skills, join(scratchDir("inf-runbooks-"), "skills"));
+    const staged = await stageRunbookSkills(skills, join(scratchDir("miko-runbooks-"), "skills"));
     const lesson = staged.find((skill) => skill.name === "lessons");
     expect(lesson).toBeDefined();
     expect(readFileSync(join(lesson?.dir ?? "", "SKILL.md"), "utf8")).toBe(
@@ -1124,17 +1124,17 @@ describe("runbooks over existing prompt and skill doors", () => {
     fresh.books.set("computer-cleanup", true);
     expect(cleanupOn(new Runbooks(root, new SettingsStore(fresh.db)))).toBe(true);
 
-    const earlierRoot = scratchDir("inf-earlier-runbooks-");
+    const earlierRoot = scratchDir("miko-earlier-runbooks-");
     cpSync(root, earlierRoot, { recursive: true });
     const manifest = join(earlierRoot, "computer-cleanup/runbook.json");
     const { startsOff, ...startedOn } = JSON.parse(readFileSync(manifest, "utf8"));
     expect(startsOff).toBe(true);
     writeFileSync(manifest, JSON.stringify(startedOn));
     const beforeUpdate = MIGRATIONS.indexOf(computerCleanupStaysOn);
-    const earlierProfile = scratchDir("inf-earlier-profile-");
+    const earlierProfile = scratchDir("miko-earlier-profile-");
     openDatabase(earlierProfile, beforeUpdate).close();
     const update = (saved: Record<string, boolean> | undefined) => {
-      const dir = scratchDir("inf-updated-profile-");
+      const dir = scratchDir("miko-updated-profile-");
       cpSync(earlierProfile, dir, { recursive: true });
       const earlier = openDatabase(dir, beforeUpdate);
       if (saved) new SettingsStore(earlier).setRunbookStates(saved);
@@ -1196,7 +1196,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(runbookGuidesRead(books)).toContain(firstmateGuide);
     const staged = await stageRunbookSkills(
       books.crew(look).skills,
-      join(scratchDir("inf-cleanup-look-"), "skills"),
+      join(scratchDir("miko-cleanup-look-"), "skills"),
     );
     const cleanup = staged.find((skill) => skill.name === "computer-cleanup");
     expect(cleanup).toBeDefined();
@@ -1268,7 +1268,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(ASK_SECRET_TOOL_DESCRIPTION).toContain("bring-secrets");
     const staged = await stageRunbookSkills(
       books.crew(look).skills,
-      join(scratchDir("inf-bring-secrets-"), "skills"),
+      join(scratchDir("miko-bring-secrets-"), "skills"),
     );
     const skill = staged.find((entry) => entry.name === "bring-secrets");
     expect(skill).toBeDefined();
@@ -1352,7 +1352,7 @@ describe("runbooks over existing prompt and skill doors", () => {
 
     const staged = await stageRunbookSkills(
       books.crew(look).skills,
-      join(scratchDir("inf-from-firstmate-"), "skills"),
+      join(scratchDir("miko-from-firstmate-"), "skills"),
     );
     const skill = staged.find((entry) => entry.name === "from-firstmate");
     expect(skill).toBeDefined();
@@ -1414,7 +1414,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     const repairing = { ...code, kind: "fix" as const, delivery: "queue-pr" as const };
     const staged = await stageRunbookSkills(
       books.crew(repairing).skills,
-      join(scratchDir("inf-batch-repair-"), "skills"),
+      join(scratchDir("miko-batch-repair-"), "skills"),
     );
     const repair = staged.find((skill) => skill.name === "batch-repair");
     expect(repair).toBeDefined();
@@ -1513,7 +1513,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     );
     expect(updated.list().find((book) => book.id === "batches")?.enabled).toBe(true);
     // A personal copy keeps the offer, so turning it on in place of ours is allowed.
-    const personal = join(scratchDir("inf-batch-copy-"), "runbooks");
+    const personal = join(scratchDir("miko-batch-copy-"), "runbooks");
     const withCopy = open(personal);
     withCopy.copy("batches", "my-batches", "My batches");
     withCopy.set("my-batches", true);
@@ -1525,7 +1525,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   });
   it("puts only the matched section in the actual crew preset on both backends", () => {
     const { books } = fixture();
-    const root = scratchDir("inf-runbook-prompt-");
+    const root = scratchDir("miko-runbook-prompt-");
     for (const backend of ["pi", "claude"] as const) {
       const binding = backend === "pi" ? fakeBinding("test") : { backend, accountId: "test" };
       const prompt = (kind: string) =>
@@ -1554,7 +1554,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     // INF-1109's required update composes main's runbooks with approved local
     // use and remote catalog-only discovery at the positional prompt seam.
     const { books } = fixture();
-    const cwd = scratchDir("inf-runbook-secrets-");
+    const cwd = scratchDir("miko-runbook-secrets-");
     for (const backend of ["pi", "claude"] as const) {
       const binding = backend === "pi" ? fakeBinding("test") : { backend, accountId: "test" };
       for (const mode of ["use", "list", "none"] as const) {
@@ -1584,7 +1584,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   });
   it("keeps project then personal skills ahead of runbook skills in the Pi resource door", async () => {
     const { books } = fixture();
-    const cwd = scratchDir("inf-runbook-roots-");
+    const cwd = scratchDir("miko-runbook-roots-");
     const files = books.crew(code).skills;
     const runbookSkills = await stageRunbookSkills(files, join(cwd, "runbooks"));
     const personalSkills = await stageRunbookSkills(files, join(cwd, "personal"));
@@ -1624,7 +1624,7 @@ describe("the first mate's explainer rules for a quick answer's replies", () => 
   });
 
   it("refuses a personal runbook with an unknown {{tool:...}} placeholder at scan instead of throwing at crewmate start", () => {
-    const personal = scratchDir("inf-bad-tool-placeholder-");
+    const personal = scratchDir("miko-bad-tool-placeholder-");
     const dir = join(personal, "bad-placeholder");
     mkdirSync(join(dir, "skills", "demo"), { recursive: true });
     writeFileSync(

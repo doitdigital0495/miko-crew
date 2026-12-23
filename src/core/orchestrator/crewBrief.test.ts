@@ -475,8 +475,8 @@ describe("CrewSupervisor: the captain's pictures ride the crewmate's brief", () 
   // returns, so the start Automatic makes at once must carry it itself.
   it("briefs a crewmate that Automatic starts at once with its message's pictures and files", async () => {
     vi.useRealTimers();
-    initOverflowDir(scratchDir("infinitary-automatic-text-"));
-    const dir = scratchDir("infinitary-automatic-pictures-");
+    initOverflowDir(scratchDir("miko-crew-automatic-text-"));
+    const dir = scratchDir("miko-crew-automatic-pictures-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
     const crewmate = fakeCrewmate();
@@ -527,7 +527,7 @@ describe("CrewSupervisor: the captain's pictures ride the crewmate's brief", () 
   it("hands a planned task the complete text file from its message, not just its preview", async () => {
     // INF-1389 friction 3: a complete text attachment follows the started task.
     vi.useRealTimers();
-    initOverflowDir(scratchDir("infinitary-task-text-"));
+    initOverflowDir(scratchDir("miko-crew-task-text-"));
     const crewmate = fakeCrewmate();
     const { supervisor, tasks } = setup(crewmate);
     const build = supervisor.intake.plan({
@@ -552,7 +552,7 @@ describe("CrewSupervisor: the captain's pictures ride the crewmate's brief", () 
   it("refuses a changed text attachment before starting the model", async () => {
     // INF-1389 friction 3: never pass off a truncated or changed file as the attachment.
     vi.useRealTimers();
-    initOverflowDir(scratchDir("infinitary-task-text-"));
+    initOverflowDir(scratchDir("miko-crew-task-text-"));
     const crewmate = fakeCrewmate();
     const { supervisor, ops, tasks } = setup(crewmate);
     const messageFiles: MessageFile[] = [];

@@ -5,7 +5,7 @@ import kotlin.math.min
 
 /**
  * The conversation (INF-6337's plan, INF-6366 on the phone; docs/ios.md, "Talk and tasks"): everything the captain did
- * directly and what came back, as the computer reads it a page at a time (`inf:conversation:thread`,
+ * directly and what came back, as the computer reads it a page at a time (`miko:conversation:thread`,
  * `src/shared/conversation.ts`). A round is one act of the captain's - a message to the first mate, a press of a card's
  * own button, or a line typed under a card - with what answered it.
  */

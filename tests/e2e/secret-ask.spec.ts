@@ -26,7 +26,7 @@ const HOW = `<ol><li>Open <a href="${DASHBOARD}">dashboard.stripe.com/test/apike
 
 // Intent: INF-4239, the captain's direction A and "all macs windows and phone
 // app in one build piece", here on the first mate's computer: a crewmate asks
-// by name, place and reason; Infinitary raises its own card with one masked
+// by name, place and reason; Miko Crew raises its own card with one masked
 // field per secret; the captain reaches the fields with Tab and keeps both
 // with Enter in the last; the values go straight into Secrets. INF-5516 with
 // the captain's write-in: the asker's own "How to get it" layout is drawn,
@@ -39,7 +39,7 @@ const HOW = `<ol><li>Open <a href="${DASHBOARD}">dashboard.stripe.com/test/apike
 // folder finds neither value outside the sealed values.
 // Prerequisites: Electron and the built renderer; no account, native store or
 // network. Shared resources: none beyond its own scratch folders.
-test("a crewmate's ask is kept from Infinitary's own card by keys alone", async () => {
+test("a crewmate's ask is kept from Miko Crew's own card by keys alone", async () => {
   const launched = await launchSecrets();
   const { app, page, userDataDir } = launched;
   try {
@@ -94,7 +94,7 @@ test("a crewmate's ask is kept from Infinitary's own card by keys alone", async 
     await expect(card.getByText(SECRET_ASK_CARD_WORDS.place(KEY.place))).toHaveCount(1);
     // The card's own page holds no field, and its line for older windows is hidden here.
     await expect(cardBody(page, title).locator("input")).toHaveCount(0);
-    await expect(cardBody(page, title).locator("[data-inf-secret-elsewhere]")).toBeHidden();
+    await expect(cardBody(page, title).locator("[data-miko-secret-elsewhere]")).toBeHidden();
     const [keyField, hookField] = [
       card.locator('[data-secret-ask-field="s1"]'),
       card.locator('[data-secret-ask-field="s2"]'),
@@ -201,7 +201,7 @@ test("another Mac's window keeps the first mate's ask over the connection", asyn
       actions: { id: string; effect?: unknown }[];
     };
     const cardOn = async (view: Awaited<ReturnType<typeof connectClient>>) =>
-      ((await view.invoke("inf:cards:list", [])) as Listed[]).find((one) => one.title === title);
+      ((await view.invoke("miko:cards:list", [])) as Listed[]).find((one) => one.title === title);
 
     // An older window gets the card without Keep in Secrets, so it never sends a value it cannot.
     const older = await cardOn(await pair([]));
@@ -214,14 +214,14 @@ test("another Mac's window keeps the first mate's ask over the connection", asyn
     if (!keep) throw new Error("The other Mac's window reads no Keep on the ask's card.");
     expect(keep.fields.map((field) => [field.name, field.place])).toEqual([[KEY.name, KEY.place]]);
     expect(
-      await view.invoke("inf:secrets:keep", [
+      await view.invoke("miko:secrets:keep", [
         { pass: keep.pass, values: [{ field: keep.fields[0]?.id, value: KEY.value }] },
       ]),
     ).toEqual({ kept: true });
     await expect(shownCard(page, title)).toHaveCount(0);
     // A spent pass sent again keeps nothing.
     expect(
-      await view.invoke("inf:secrets:keep", [
+      await view.invoke("miko:secrets:keep", [
         { pass: keep.pass, values: [{ field: keep.fields[0]?.id, value: KEY.value }] },
       ]),
     ).toEqual({ kept: false, words: SECRET_ASK_CARD_WORDS.gone });

@@ -137,7 +137,7 @@ function seed(userDataDir: string): Seeded {
       body:
         `<p>I read the reconciliation in ${ledger.key} before writing this summary.</p>` +
         `<p>${format.key} still waits on your choice of format.</p>` +
-        `<p>The older notes are in <span class="inf-mono">${earlier.key}</span>.</p>` +
+        `<p>The older notes are in <span class="miko-mono">${earlier.key}</span>.</p>` +
         "<p>F13-572 and ZZ9-404 name no task, so they stay plain text.</p>" +
         `<p>The author's own link stays one: <a href="https://example.com/">${ledger.key}</a>.</p>` +
         // The card's own task's key, which links like any other.
@@ -177,7 +177,7 @@ async function onTop(page: Page, target: Locator): Promise<boolean> {
 
 test("a task key in a card body opens its task's summary on a rest and the task on a click", async () => {
   expect(BOARD_RECENT_MS).toBeLessThan(8 * DAY);
-  const userDataDir = scratchDir("infinitary-card-task-keys-");
+  const userDataDir = scratchDir("miko-crew-card-task-keys-");
   const seeded = seed(userDataDir);
   const launched = await launchApp({ userDataDir });
   try {
@@ -212,7 +212,7 @@ test("a task key in a card body opens its task's summary on a rest and the task 
       await expect(body.locator("a", { hasText: "F13-572" })).toHaveCount(0);
       await expect(body.locator("a", { hasText: "ZZ9-404" })).toHaveCount(0);
       await expect(body.locator('a[href="https://example.com/"]')).toHaveText(seeded.ledger);
-      await expect(body.locator('a[href="https://example.com/"] [data-inf-task]')).toHaveCount(0);
+      await expect(body.locator('a[href="https://example.com/"] [data-miko-task]')).toHaveCount(0);
       await expect(numberOf(seeded.ledger)).toHaveAttribute("role", "link");
       await cardSurface(page).screenshot({ path: test.info().outputPath("card-key-links.png") });
     });
@@ -440,7 +440,7 @@ test("a task key in a card body opens its task's summary on a rest and the task 
  * body's frame and the key the card's own head draws.
  */
 test("a task key and its Tasks row light each other, and every other key of that task", async () => {
-  const userDataDir = scratchDir("infinitary-card-task-keys-lit-");
+  const userDataDir = scratchDir("miko-crew-card-task-keys-lit-");
   const seeded = seed(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -457,24 +457,24 @@ test("a task key and its Tasks row light each other, and every other key of that
       await expect(keyLinks(seeded.format)).toHaveCount(2);
       await restOnFramedKey(page, keyLinks(seeded.format).first());
       await expect(nowRow(page, seeded.format)).toHaveAttribute("data-now-lit", "");
-      await expect(keyLinks(seeded.format).nth(1)).toHaveAttribute("data-inf-lit", "");
-      await expect(keyLinks(seeded.ledger).first()).not.toHaveAttribute("data-inf-lit", "");
+      await expect(keyLinks(seeded.format).nth(1)).toHaveAttribute("data-miko-lit", "");
+      await expect(keyLinks(seeded.ledger).first()).not.toHaveAttribute("data-miko-lit", "");
       await expect(nowRow(page, seeded.ledger)).not.toHaveAttribute("data-now-lit", "");
       await page.screenshot({ path: test.info().outputPath("lit-key-to-row.png") });
       await body.getByText("name no task").dispatchEvent("pointerover");
       await expect(nowRow(page, seeded.format)).not.toHaveAttribute("data-now-lit", "");
-      await expect(linkedTaskKeys(body).and(page.locator("[data-inf-lit]"))).toHaveCount(0);
+      await expect(linkedTaskKeys(body).and(page.locator("[data-miko-lit]"))).toHaveCount(0);
     });
 
     await test.step("a rest on a row lights each key of its task in the body, the last rest winning", async () => {
       await restOnRow(page, seeded.ledger);
-      await expect(keyLinks(seeded.ledger).first()).toHaveAttribute("data-inf-lit", "");
-      await expect(keyLinks(seeded.format).first()).not.toHaveAttribute("data-inf-lit", "");
+      await expect(keyLinks(seeded.ledger).first()).toHaveAttribute("data-miko-lit", "");
+      await expect(keyLinks(seeded.format).first()).not.toHaveAttribute("data-miko-lit", "");
       await restOnRow(page, seeded.format);
-      await expect(keyLinks(seeded.format).first()).toHaveAttribute("data-inf-lit", "");
-      await expect(keyLinks(seeded.ledger).first()).not.toHaveAttribute("data-inf-lit", "");
+      await expect(keyLinks(seeded.format).first()).toHaveAttribute("data-miko-lit", "");
+      await expect(keyLinks(seeded.ledger).first()).not.toHaveAttribute("data-miko-lit", "");
       await page.mouse.move(4, 400);
-      await expect(keyLinks(seeded.format).first()).not.toHaveAttribute("data-inf-lit", "");
+      await expect(keyLinks(seeded.format).first()).not.toHaveAttribute("data-miko-lit", "");
     });
 
     await test.step("the card's own task's keys, in its head and its body, light too, and light the row", async () => {
@@ -484,7 +484,7 @@ test("a task key and its Tasks row light each other, and every other key of that
       await restOnRow(page, seeded.author);
       await expect(nowRow(page, seeded.author)).toHaveAttribute("data-now-lit", "");
       await expect(head).toHaveAttribute("data-task-lit", "");
-      await expect(keyLinks(seeded.author)).toHaveAttribute("data-inf-lit", "");
+      await expect(keyLinks(seeded.author)).toHaveAttribute("data-miko-lit", "");
       await page.mouse.move(4, 400);
       await expect(head).not.toHaveAttribute("data-task-lit", "");
       await restOnTaskKey(page, head);
@@ -496,7 +496,7 @@ test("a task key and its Tasks row light each other, and every other key of that
 });
 
 test("sliding into a task key from beside the card opens its summary", async () => {
-  const userDataDir = scratchDir("infinitary-card-task-keys-slide-");
+  const userDataDir = scratchDir("miko-crew-card-task-keys-slide-");
   const seeded = seed(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -612,7 +612,7 @@ function seedNamedWork(userDataDir: string) {
 }
 
 test("a task's record links every other task's key it shows, and its own links only its project part", async () => {
-  const userDataDir = scratchDir("infinitary-record-task-keys-");
+  const userDataDir = scratchDir("miko-crew-record-task-keys-");
   const work = seedNamedWork(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -690,7 +690,7 @@ test("a task's record links every other task's key it shows, and its own links o
 });
 
 test("a task key in a thread line or a card's title opens its summary on a rest and its task on a click", async () => {
-  const userDataDir = scratchDir("infinitary-thread-task-keys-");
+  const userDataDir = scratchDir("miko-crew-thread-task-keys-");
   const work = seedNamedWork(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -746,7 +746,7 @@ test("the key in a card's head opens its task's record, and Hide returns to the 
   // how we give the user a way to go to the task from there", built as the
   // task's key leading the head, and "let's make sure the task key is added
   // to all decision cards about a task".
-  const userDataDir = scratchDir("infinitary-card-head-key-");
+  const userDataDir = scratchDir("miko-crew-card-head-key-");
   const work = seedNamedWork(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -869,7 +869,7 @@ test("the key in a card's head opens its task's record, and Hide returns to the 
 });
 
 test("a task key in Activity opens its summary beside the panel, by pointer and by keys", async () => {
-  const userDataDir = scratchDir("infinitary-activity-task-keys-");
+  const userDataDir = scratchDir("miko-crew-activity-task-keys-");
   const work = seedNamedWork(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -949,7 +949,7 @@ test("a task key in Activity opens its summary beside the panel, by pointer and 
  * so the key the pointer left from must not keep its summary open.
  */
 test("leaving the window across its left edge from a task key in Activity closes its summary", async () => {
-  const userDataDir = scratchDir("infinitary-activity-key-leave-");
+  const userDataDir = scratchDir("miko-crew-activity-key-leave-");
   const work = seedNamedWork(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -972,7 +972,7 @@ test("leaving the window across its left edge from a task key in Activity closes
 });
 
 test("a task key in Settings › Usage opens its summary there, and a click opens the task on the main view", async () => {
-  const userDataDir = scratchDir("infinitary-usage-task-keys-");
+  const userDataDir = scratchDir("miko-crew-usage-task-keys-");
   seedUsageLedger(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {
@@ -1039,8 +1039,8 @@ function seedChoices(userDataDir: string): {
       meta: "crewmate 1",
       body:
         "<p>Two pieces of ledger work are ready.</p>" +
-        `<fieldset><legend>Ledger work</legend><label><input type="checkbox" name="start" value="ledger"> Start <span class="inf-mono">${ledger.key}</span> now, before the format is chosen</label></fieldset>` +
-        `<fieldset data-inf-options-only><legend>Format</legend><label><input type="radio" name="format" value="choose"> Let ${format.key} choose the format</label>` +
+        `<fieldset><legend>Ledger work</legend><label><input type="checkbox" name="start" value="ledger"> Start <span class="miko-mono">${ledger.key}</span> now, before the format is chosen</label></fieldset>` +
+        `<fieldset data-miko-options-only><legend>Format</legend><label><input type="radio" name="format" value="choose"> Let ${format.key} choose the format</label>` +
         '<label><input type="radio" name="format" value="csv"> Use CSV</label></fieldset>',
       status: "ready",
       createdAt: Date.now(),
@@ -1056,7 +1056,7 @@ function seedChoices(userDataDir: string): {
 }
 
 test("a task key in a choice's label opens its task and leaves the choice as it was", async () => {
-  const userDataDir = scratchDir("infinitary-choice-task-keys-");
+  const userDataDir = scratchDir("miko-crew-choice-task-keys-");
   const { ids, keys } = seedChoices(userDataDir);
   const [ledgerKey, formatKey] = keys;
   const launched = await launchApp({ userDataDir });
@@ -1171,7 +1171,7 @@ test("a first mate card's head names its tasks' projects, each opening its summa
   // #311, part first-mate-card-project of the approved plan, with the
   // captain's answers "Only from the tasks its buttons act on or it names"
   // and "Open the task's record, as a click on the whole key does now".
-  const userDataDir = scratchDir("infinitary-card-head-projects-");
+  const userDataDir = scratchDir("miko-crew-card-head-projects-");
   const work = seedFirstmateCard(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });
   try {

@@ -1,10 +1,10 @@
-# Infinitary Strategy
+# Miko Crew Strategy
 
 ## Vision
 
 <!-- vision: author-approved 2026-11-22 -->
 
-`Infinitary` exists to enable every individual to easily leverage the full power of AI to achieve their ambition, with a studio of their own.
+`Miko Crew` exists to enable every individual to easily leverage the full power of AI to achieve their ambition, with a studio of their own.
 It serves the captain: one person with more to do than attention to give, who may or may not have a professional technical background.
 It turns what they ask once into work that is made with care, shown with its evidence and kept on record.
 The feeling it aims for is calm: confidence that the work is in hand, yet they remain in control of their vision and important decisions.
@@ -69,7 +69,7 @@ Directions, knowledge, runbooks and panels are the captain's to read and change.
 
 A first mate lives on one computer; every other computer and mobile device is a view of it or a place its crew works, and none becomes a second first mate for the same work.
 One person may be part of many unrelated projects or businesses, so the app on any device can switch between several first mates, each with its own record, knowledge and secrets.
-Infinitary on mobile devices adds no feature the desktop app lacks: it may adapt how things work and where they sit, and anything new there needs the captain's deliberate decision first.
+Miko Crew on mobile devices adds no feature the desktop app lacks: it may adapt how things work and where they sit, and anything new there needs the captain's deliberate decision first.
 What one surface can do, every surface does the same way: every feature works from the keyboard, every word ships in every language the app speaks, the first mate and crew look and move the same everywhere, and an integration serves the first mate, a crewmate, a schedule and a panel alike.
 Closing the window ends nothing: the first mate and crew keep working while their computer is awake.
 
@@ -84,7 +84,7 @@ Work beyond code - a question answered, a web page driven while the captain watc
 
 ### Scope
 
-Infinitary is not a chat app, not a code editor, not a terminal or session manager, not a dashboard for watching agents, and not a model provider.
+Miko Crew is not a chat app, not a code editor, not a terminal or session manager, not a dashboard for watching agents, and not a model provider.
 This vision covers what the apps do for the person using them, on the desktop and on mobile devices; pricing and the company are not decided here.
 The project holds itself to its own standard: a change to it arrives with its evidence and merges on the captain's yes or a grant they made.
 

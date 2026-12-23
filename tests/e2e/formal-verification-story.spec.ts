@@ -81,7 +81,7 @@ const LOAD_TEST_WORDS = "Held 200 readings a second for ten minutes with no read
 
 test("a merge card names the rule formal verification checked, or why there was none", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-formal-verification-");
+  const userDataDir = scratchDir("miko-crew-formal-verification-");
   const dir = join(userDataDir, "meterlab");
   const git = (...args: string[]) =>
     execFileSync("git", args, { env: baseEnv(userDataDir), stdio: "pipe" });

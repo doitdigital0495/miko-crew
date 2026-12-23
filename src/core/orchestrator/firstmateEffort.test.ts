@@ -7,7 +7,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { readFirstmateEffort } from "./firstmateEffort";
 
 function home(file?: string): string {
-  const dir = scratchDir("infinitary-firstmate-effort-");
+  const dir = scratchDir("miko-crew-firstmate-effort-");
   if (file !== undefined) writeFileSync(join(dir, "settings.json"), file);
   return dir;
 }

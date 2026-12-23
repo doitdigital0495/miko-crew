@@ -38,7 +38,7 @@ async function keptAhead(rows: [method: string, path: string, body?: string][]) 
 }
 
 const rowsOn = (body: string) =>
-  [...body.matchAll(/<span class="inf-ask-name inf-ask-call">(.*?)<\/span><label/g)].map((match) =>
+  [...body.matchAll(/<span class="miko-ask-name miko-ask-call">(.*?)<\/span><label/g)].map((match) =>
     (match[1] ?? "").replace(/<[^>]+>/g, ""),
   );
 
@@ -79,7 +79,7 @@ describe("the card for rows asked ahead (INF-7339 piece 3)", () => {
       "Delete a repository: Delete the project octo/scratch-batch-proof",
       "Delete a repository: Delete the project octo-labs/scratch-batch-proof",
     ]);
-    expect(card.body?.match(/class="inf-ask inf-ask-removes"/g)).toHaveLength(2);
+    expect(card.body?.match(/class="miko-ask miko-ask-removes"/g)).toHaveLength(2);
     expect(card.body?.match(/<input type="checkbox"[^>]* checked>/g)).toHaveLength(6);
     // One shared reason is said once, above the lines.
     expect(card.body?.split(asks[0]?.reason ?? "-")).toHaveLength(2);
@@ -100,7 +100,7 @@ describe("the card for rows asked ahead (INF-7339 piece 3)", () => {
     const second = { ...(asks[1] as IntegrationAsk), reason: "File the box's readings too." };
     const body = integrationAheadCard([asks[0] as IntegrationAsk, second], TASK).body ?? "";
     expect(body).not.toContain(`<dt>${"Crewmate’s reason"}</dt>`);
-    expect(body).toContain(`<p class="inf-ask-why">File the box's readings too.</p>`);
+    expect(body).toContain(`<p class="miko-ask-why">File the box's readings too.</p>`);
   });
 });
 
@@ -164,8 +164,8 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
       h.supervisor.integrationAsks.askIntegration(taskId, ask);
     }
     const body = h.supervisor.cards.get(`integration-ask-${first?.id}`)?.body ?? "";
-    const tagged = [...body.matchAll(/data-inf-ask-row="([^"]+)"[\s\S]*?(?=data-inf-ask-row=|$)/g)]
-      .filter((match) => match[0].includes("inf-ask-joined"))
+    const tagged = [...body.matchAll(/data-miko-ask-row="([^"]+)"[\s\S]*?(?=data-miko-ask-row=|$)/g)]
+      .filter((match) => match[0].includes("miko-ask-joined"))
       .map((match) => match[1]);
     expect(tagged).toEqual(later.map((ask) => ask.id));
   });
@@ -210,9 +210,9 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
     const onCard = rows.slice(0, 8);
     const waiting = rows.slice(8);
     expect(rowsOn(card?.body ?? "")).toHaveLength(8);
-    for (const ask of onCard) expect(card?.body).toContain(`data-inf-ask-row="${ask.id}"`);
-    for (const ask of waiting) expect(card?.body).not.toContain(`data-inf-ask-row="${ask.id}"`);
-    expect(card?.body).toContain('data-inf-asks-more="2"');
+    for (const ask of onCard) expect(card?.body).toContain(`data-miko-ask-row="${ask.id}"`);
+    for (const ask of waiting) expect(card?.body).not.toContain(`data-miko-ask-row="${ask.id}"`);
+    expect(card?.body).toContain('data-miko-asks-more="2"');
     expect(card?.body).not.toContain("octo/other");
     expect(h.supervisor.cards.get("integration-ask-ia-call")?.body).not.toContain("meter-");
 
@@ -246,10 +246,10 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
     const next = h.supervisor.cards.get(`integration-ask-${waiting[0]?.id}`);
     expect(rowsOn(next?.body ?? "")).toHaveLength(2);
     for (const ask of waiting) {
-      expect(next?.body).toContain(`data-inf-ask-row="${ask.id}"`);
+      expect(next?.body).toContain(`data-miko-ask-row="${ask.id}"`);
       expect(saved.find((kept) => kept.id === ask.id)?.outcome).toBeUndefined();
     }
-    expect(next?.body).not.toContain("data-inf-asks-more");
+    expect(next?.body).not.toContain("data-miko-asks-more");
     expect(h.supervisor.cards.get("integration-ask-ia-call")).toBeDefined();
   });
 
@@ -290,7 +290,7 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
     expect(card?.title).toBe("Allow this task to use GitHub?");
     expect(rowsOn(card?.body ?? "")).toHaveLength(3);
     // The three rows came in one request, so none joined while the card waited.
-    expect(card?.body).not.toContain("inf-ask-joined");
+    expect(card?.body).not.toContain("miko-ask-joined");
     expect(h.supervisor.cards.get("integration-ask-ia-call")?.title).not.toBe(card?.title);
     const prompts = crewmate.promptCalls.length;
 

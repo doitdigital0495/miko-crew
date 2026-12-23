@@ -96,7 +96,7 @@ describe("a run of the app's own words in a card body", () => {
   });
 
   it("keeps a run whose fact it cannot read as it was saved", () => {
-    const saved = `<span data-inf-said="{&quot;m&quot;:&quot;gone&quot;}">Old words</span>`;
+    const saved = `<span data-miko-said="{&quot;m&quot;:&quot;gone&quot;}">Old words</span>`;
     setCurrentLanguage("en-XA");
     expect(wordSaidBody(saved).body).toBe(saved);
   });

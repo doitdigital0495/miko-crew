@@ -128,7 +128,7 @@ function seedAnswer(userDataDir: string, id: string): string {
       priority: 30,
       title: CITING,
       meta: "firstmate",
-      body: `<p>Deploys go out on Tuesdays <span class="inf-mono">${id}</span>, as ${task.key} checks.</p>`,
+      body: `<p>Deploys go out on Tuesdays <span class="miko-mono">${id}</span>, as ${task.key} checks.</p>`,
       actions: [],
       status: "ready",
       createdAt: Date.now(),
@@ -167,7 +167,7 @@ async function launch(userDataDir: string, version: string, mockProvider: MockPr
 }
 
 test("stable and alpha share Knowledge reads, tools, citations and purge", async () => {
-  const userDataDir = scratchDir("infinitary-knowledge-gate-");
+  const userDataDir = scratchDir("miko-crew-knowledge-gate-");
   const knowledgeDir = join(userDataDir, "knowledge");
   const mockProvider = await startMockProvider({ scenarios: [knowledgeFact] });
   try {
@@ -248,7 +248,7 @@ test("stable and alpha share Knowledge reads, tools, citations and purge", async
 });
 
 test("unreadable directions pause new Firstmate work and leave the collection alone", async () => {
-  const userDataDir = scratchDir("infinitary-knowledge-unreadable-");
+  const userDataDir = scratchDir("miko-crew-knowledge-unreadable-");
   const knowledgeDir = join(userDataDir, "knowledge");
   mkdirSync(knowledgeDir, { recursive: true });
   // e2e-fixture: mutation -- Prove the app refuses a knowledge store overwritten by another writer.

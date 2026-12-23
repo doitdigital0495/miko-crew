@@ -30,13 +30,13 @@ describe("cardBodyMarkup", () => {
     const { html, marked } = cardBodyMarkup(body, marks);
     expect(marked).toBe(true);
     const all = elements(html);
-    const parts = all.filter((node) => node.attribs?.["data-inf-changed"] !== undefined);
+    const parts = all.filter((node) => node.attribs?.["data-miko-changed"] !== undefined);
     expect(parts.map((node) => node.name)).toEqual(["p", "tr"]);
     // The author's own attributes are untouched: the anchor names ride a style block.
     expect(all.find((node) => node.name === "p")?.attribs?.style).toBe("color:var(--fg-1)");
-    const bars = all.filter((node) => node.attribs?.["data-inf-bar"] !== undefined);
+    const bars = all.filter((node) => node.attribs?.["data-miko-bar"] !== undefined);
     expect(bars).toHaveLength(2);
-    const anchors = parts.map((node) => `--fm-new-${node.attribs?.["data-inf-changed"]}`).sort();
+    const anchors = parts.map((node) => `--fm-new-${node.attribs?.["data-miko-changed"]}`).sort();
     expect(bars.map((bar) => bar.attribs?.style?.replace("position-anchor:", "")).sort()).toEqual(
       anchors,
     );
@@ -45,15 +45,15 @@ describe("cardBodyMarkup", () => {
 
   it("keeps revision markers separate from author New tags on every part kind", () => {
     const body =
-      "<h3>Heading</h3><p>Paragraph</p><ul><li>Item</li></ul><table><tr><td>Cell</td></tr></table><figure>Drawing</figure><figure data-inf-new>New view</figure>";
+      "<h3>Heading</h3><p>Paragraph</p><ul><li>Item</li></ul><table><tr><td>Cell</td></tr></table><figure>Drawing</figure><figure data-miko-new>New view</figure>";
     const marks = [...body.matchAll(/<(?:h3|p|li|tr|figure)\b/g)].map((match) => match.index);
     const all = elements(cardBodyMarkup(body, marks).html);
-    const changed = all.filter((node) => node.attribs?.["data-inf-changed"] !== undefined);
+    const changed = all.filter((node) => node.attribs?.["data-miko-changed"] !== undefined);
     expect(changed.map((node) => node.name)).toEqual(["h3", "p", "li", "tr", "figure", "figure"]);
-    const tagged = all.filter((node) => node.attribs?.["data-inf-new"] !== undefined);
+    const tagged = all.filter((node) => node.attribs?.["data-miko-new"] !== undefined);
     expect(tagged).toEqual([changed.at(-1)]);
-    expect(tagged[0]?.attribs?.["data-inf-new"]).toBe("");
-    expect(all.filter((node) => node.attribs?.["data-inf-bar"] !== undefined)).toHaveLength(
+    expect(tagged[0]?.attribs?.["data-miko-new"]).toBe("");
+    expect(all.filter((node) => node.attribs?.["data-miko-bar"] !== undefined)).toHaveLength(
       marks.length,
     );
   });
@@ -61,7 +61,7 @@ describe("cardBodyMarkup", () => {
   it("keeps navigation targets but no change bars when no valid mark is supplied", () => {
     const plain = cardBodyMarkup(body);
     expect(plain.marked).toBe(false);
-    expect(plain.html.replace(/ data-inf-target="\d+"/g, "")).toBe(body);
+    expect(plain.html.replace(/ data-miko-target="\d+"/g, "")).toBe(body);
     expect(cardBodyMarkup(body, [3])).toEqual(plain);
     // A legacy plain-text body is never marked: its markup is the host's.
     expect(cardBodyMarkup("one\n\ntwo", [0]).marked).toBe(false);
@@ -72,15 +72,15 @@ describe("cardBodyMarkup", () => {
   // the body's own offsets, so a bar after the part still marks its part.
   it("puts the app's part in place of its reference after marking the body's own parts", () => {
     const body =
-      '<p>Old.</p><div id="map"></div><script data-inf-part="map"></script><p>New after the map.</p>';
+      '<p>Old.</p><div id="map"></div><script data-miko-part="map"></script><p>New after the map.</p>';
     const { html, marked } = cardBodyMarkup(body, [body.lastIndexOf("<p>")]);
     expect(marked).toBe(true);
     const all = elements(html);
-    expect(all.find((node) => node.attribs?.["data-inf-changed"] !== undefined)).toMatchObject({
+    expect(all.find((node) => node.attribs?.["data-miko-changed"] !== undefined)).toMatchObject({
       name: "p",
       children: [{ data: "New after the map." }],
     });
-    expect(html).not.toContain("data-inf-part");
+    expect(html).not.toContain("data-miko-part");
     const scripts = all.filter((node) => node.name === "script");
     expect(scripts).toHaveLength(1);
     expect(scripts[0]?.children?.length).toBe(1);
@@ -88,14 +88,14 @@ describe("cardBodyMarkup", () => {
 
   it("builds a page born held, so its animations wait until the card is shown (FI3-871)", () => {
     expect(buildPrototypeSrcdoc("<p>Plain.</p>", "light")).toContain(
-      '<html lang="en" dir="ltr" data-theme="light" data-inf-held>',
+      '<html lang="en" dir="ltr" data-theme="light" data-miko-held>',
     );
   });
 
   it("carries the bars' style in every card document", () => {
     const document = buildPrototypeSrcdoc(body, "dark", marks);
     expect(document).toContain(CARD_CHANGES_STYLE.trim().split("\n")[0]);
-    expect(document).toContain('data-inf-changed="0"');
+    expect(document).toContain('data-miko-changed="0"');
   });
 });
 

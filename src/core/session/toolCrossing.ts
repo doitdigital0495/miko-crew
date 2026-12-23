@@ -202,14 +202,14 @@ type Uncarried<C extends WorkToolChannel> = Entry<C>["carries"] extends "fields"
  */
 type NotCarried = {
   /** The home resolves these, and only the first mate declares the rest (`EmittedCardInput`). */
-  "inf:work:card": "taskId" | "reviewTaskId" | "attachment" | "risk" | "afterMerge" | "aboutTask";
+  "miko:work:card": "taskId" | "reviewTaskId" | "attachment" | "risk" | "afterMerge" | "aboutTask";
   /**
    * The home reads the captain's words itself, from the card `captainWordsFrom`
    * names, and keeps an ask's whole words itself when it cuts them (`deliveredAsk`).
    */
-  "inf:work:report": "captainWords" | "whole";
+  "miko:work:report": "captainWords" | "whole";
   /** A release file never leaves its computer: the forwarder refuses it (`PLACED_RELEASE_FILE_REFUSAL`). */
-  "inf:work:github-write": "file";
+  "miko:work:github-write": "file";
 };
 
 /**
@@ -262,14 +262,14 @@ export type PlacedToolFieldCoverage = None<
   | UnknownSlot
   | Exclude<
       keyof DeclaredAction,
-      keyof InvokeRequest<"inf:work:card">[0]["card"]["actions"][number]
+      keyof InvokeRequest<"miko:work:card">[0]["card"]["actions"][number]
     >
   | Exclude<
       keyof NonNullable<DeclaredCardInput["browserHandoff"]>,
-      keyof NonNullable<InvokeRequest<"inf:work:card">[0]["card"]["browserHandoff"]>
+      keyof NonNullable<InvokeRequest<"miko:work:card">[0]["card"]["browserHandoff"]>
     >
   | Exclude<
       keyof Parameters<NonNullable<CrewmateToolDelegate["onCardRefused"]>>[0],
-      keyof InvokeRequest<"inf:work:card-refused">[0]["refusal"]
+      keyof InvokeRequest<"miko:work:card-refused">[0]["refusal"]
     >
 >;

@@ -14,7 +14,7 @@ import {
  * INF-7521's approved plan, part 2: a picture the captain sent opens in the
  * viewer on a press and the arrows page the others; only a copy the computer
  * says is gone draws as gone. Each picture here is a real PNG the browser
- * encodes, read through a stand-in for `inf:pictures:sent` that answers when
+ * encodes, read through a stand-in for `miko:pictures:sent` that answers when
  * the test says, as a slow or failing computer would.
  */
 

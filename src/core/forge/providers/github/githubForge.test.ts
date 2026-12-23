@@ -839,7 +839,7 @@ describe("GitHubForge", () => {
         json: { total_count: workflowRuns.length, workflow_runs: workflowRuns },
       }),
     });
-    const branch = "inf/card-option-words-flow-2be5";
+    const branch = "miko/card-option-words-flow-2be5";
     const facts = await forge.checks({ url: null, branch, headSha: head });
     // What the merge boundary reads: the newer request decided every check
     // the older one left, so the version's checks passed.

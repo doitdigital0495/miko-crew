@@ -927,7 +927,7 @@ describe("a computer that runs work signs in to its own subscriptions from its h
       expect(held.forges.view().signIns).toEqual([]);
       if (prompt)
         await expect(
-          held.host.answer("inf:sign-ins:answer", [
+          held.host.answer("miko:sign-ins:answer", [
             { signInId: first.signInId, promptId: prompt.promptId, value: KEY },
           ]),
         ).rejects.toThrow("no longer waiting");

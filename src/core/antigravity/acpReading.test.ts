@@ -24,9 +24,9 @@ const OWN = new Set(["report", "emit_card", "card", "note_progress"]);
 
 describe("the tool a call names", () => {
   it("reads the app's tool through each prefix the program may give it, longest name first", () => {
-    expect(toolNameOf({ title: "infinitary/report" }, OWN)).toBe("report");
-    expect(toolNameOf({ title: "mcp_infinitary_emit_card" }, OWN)).toBe("emit_card");
-    expect(toolNameOf({ title: "infinitary.note_progress" }, OWN)).toBe("note_progress");
+    expect(toolNameOf({ title: "mikocrew/report" }, OWN)).toBe("report");
+    expect(toolNameOf({ title: "mcp_mikocrew_emit_card" }, OWN)).toBe("emit_card");
+    expect(toolNameOf({ title: "mikocrew.note_progress" }, OWN)).toBe("note_progress");
     expect(toolNameOf({ title: "x", rawInput: { name: "infinitary:card" } }, OWN)).toBe("card");
     // A name that only ends in an app tool's name, with no server before it, is not one.
     expect(toolNameOf({ title: "postcard", kind: "other" }, OWN)).toBe("postcard");
@@ -65,7 +65,7 @@ describe("the model a session runs on", () => {
       name: gemini.id,
     });
     expect(chooseGeminiModel({ current: other.id, offered: [] }, undefined)).toBe(
-      `Infinitary runs Antigravity on Gemini models only, and ${other.id} is not one.`,
+      `Miko Crew runs Antigravity on Gemini models only, and ${other.id} is not one.`,
     );
   });
 
@@ -114,16 +114,16 @@ describe("the model a session runs on", () => {
     const orch = { id: "gemini-pro-orchestrator-neon", name: "Orchestrator (Neon)" };
     const neon = { id: "gemini-4-neon", name: "Gemini 4 Neon" };
     expect(chooseGeminiModel({ current: orch.id, offered: recordedOffer }, orch.id)).toBe(
-      "Orchestrator (Neon) works only inside Antigravity, so Infinitary cannot run it.",
+      "Orchestrator (Neon) works only inside Antigravity, so Miko Crew cannot run it.",
     );
     expect(
       chooseGeminiModel({ current: neon.id, offered: recordedOffer.slice(0, 3) }, orch.id),
-    ).toBe(`${orch.id} works only inside Antigravity, so Infinitary cannot run it.`);
+    ).toBe(`${orch.id} works only inside Antigravity, so Miko Crew cannot run it.`);
     expect(chooseGeminiModel({ current: orch.id, offered: recordedOffer }, undefined)).toEqual(
       neon,
     );
     expect(chooseGeminiModel({ current: orch.id, offered: [] }, undefined)).toBe(
-      `${orch.id} works only inside Antigravity, so Infinitary cannot run it.`,
+      `${orch.id} works only inside Antigravity, so Miko Crew cannot run it.`,
     );
   });
 

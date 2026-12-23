@@ -60,9 +60,9 @@ async function expectReadable(reason: string): Promise<void> {
 
 function refuseReadings(bridge: FakeBridge) {
   const probe = { calls: 0 };
-  bridge.answer("inf:quota:refresh", () => {
+  bridge.answer("miko:quota:refresh", () => {
     probe.calls += 1;
-    return Promise.reject(transported("inf:quota:refresh", "Error", REQUEST_REASON));
+    return Promise.reject(transported("miko:quota:refresh", "Error", REQUEST_REASON));
   });
   return probe;
 }
@@ -96,7 +96,7 @@ test("account connection and sign-in failures keep readable reasons and retryabl
     await seededHome({ accountId: ACCOUNT_ID, providerId: "openrouter", label: "Personal" }),
   );
   const bridge = fakeBridge(home);
-  const reading = home["inf:quota:snapshot"];
+  const reading = home["miko:quota:snapshot"];
   if (reading === undefined || typeof reading === "function")
     throw new Error("The home answers no allowance reading");
   const unhandled: unknown[] = [];
@@ -109,9 +109,9 @@ test("account connection and sign-in failures keep readable reasons and retryabl
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
   await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
   const controls = [
-    ["inf:accounts:add", () => page.getByRole("button", { name: "Connect Codex", exact: true })],
+    ["miko:accounts:add", () => page.getByRole("button", { name: "Connect Codex", exact: true })],
     [
-      "inf:accounts:sign-in",
+      "miko:accounts:sign-in",
       () =>
         page
           .elementLocator(
@@ -123,7 +123,7 @@ test("account connection and sign-in failures keep readable reasons and retryabl
   for (const [channel, control] of controls) {
     // Each attempt's end asks the core to read the allowance again; it reads
     // what it read at boot until the last section refuses it.
-    bridge.answer("inf:quota:refresh", reading);
+    bridge.answer("miko:quota:refresh", reading);
 
     // Section: a refused request keeps its reason readable and its control retryable.
     let held = holdRefusal(bridge, channel, "TypeError", REQUEST_REASON);

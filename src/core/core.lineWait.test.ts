@@ -77,7 +77,7 @@ it("serves one heavy-run wait and bounds the same hold by join time after admiss
       }),
       ask: async (id, order) => {
         switch (order) {
-          case "inf:session:roster":
+          case "miko:session:roster":
             return {
               tasksDir: join(dir, id, "tasks"),
               worktreesDir: join(dir, id, "worktrees"),
@@ -127,7 +127,7 @@ it("serves one heavy-run wait and bounds the same hold by join time after admiss
       title: "Run the desktop checks",
       status: "idle",
       startPolicy: "on-request",
-      branch: "inf/desktop-checks",
+      branch: "miko/desktop-checks",
       sessionFile: join(dir, "desktop-checks.jsonl"),
     });
     const claim = await core.services.loadLine

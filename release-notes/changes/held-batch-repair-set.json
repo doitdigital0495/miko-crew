@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "projects",
       "title": "Held batches keep approved fixes together and stop when a change cannot be included",
-      "body": "When a batched pull request is held, Infinitary now keeps its approved fixes together so retrying or updating the batch never drops one. If a fix conflicts or a change in the held batch loses its approval, Infinitary stops instead of pushing a partial batch, shows the reason in Settings → Projects, and alerts the crew once.",
+      "body": "When a batched pull request is held, Miko Crew now keeps its approved fixes together so retrying or updating the batch never drops one. If a fix conflicts or a change in the held batch loses its approval, Miko Crew stops instead of pushing a partial batch, shows the reason in Settings → Projects, and alerts the crew once.",
       "picture": {
         "dark": "held-batch-repair-set-dark.webp",
         "light": "held-batch-repair-set-light.webp",

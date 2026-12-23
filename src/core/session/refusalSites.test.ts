@@ -83,8 +83,8 @@ describe("reworded agent-facing schema refusal sites", () => {
     const rawArgs = ["", { limit: 0 }];
     const parsed = tupleSchema.safeParse(rawArgs);
     if (parsed.success) throw new Error("expected parse failure");
-    expect(commandDoorRefusal(parsed.error, "inf:tasks:list", rawArgs)).toBe(
-      "inf:tasks:list: argument 1 is empty, and it needs non-empty text. argument 2.limit is 0, and at least 1 pass.",
+    expect(commandDoorRefusal(parsed.error, "miko:tasks:list", rawArgs)).toBe(
+      "miko:tasks:list: argument 1 is empty, and it needs non-empty text. argument 2.limit is 0, and at least 1 pass.",
     );
   });
 
@@ -331,7 +331,7 @@ describe("reworded agent-facing schema refusal sites", () => {
   });
 
   it("IntegrationsService translates invalid action input with zodRefusal", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-int-refusal-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-int-refusal-"));
     try {
       const service = new IntegrationsService({
         root: dir,
@@ -382,7 +382,7 @@ describe("reworded agent-facing schema refusal sites", () => {
   });
 
   it("PersonalExtensions translates querySql and readManifest schema faults with zodRefusal", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-personal-refusal-"));
+    const dir = mkdtempSync(join(tmpdir(), "miko-personal-refusal-"));
     try {
       const panelDir = join(dir, "clock");
       mkdirSync(panelDir, { recursive: true });

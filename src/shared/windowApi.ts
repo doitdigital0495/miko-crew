@@ -312,18 +312,18 @@ export type FirstmateApi = {
      */
     restartCommand: () => Promise<boolean>;
     /**
-     * Stop, beside Infinitary started by a command (`ThisMac.byCommand`):
-     * its first mate and crew stop until the person starts Infinitary again.
+     * Stop, beside Miko Crew started by a command (`ThisMac.byCommand`):
+     * its first mate and crew stop until the person starts Miko Crew again.
      * False where none runs beside this window.
      */
     stopCommand: () => Promise<boolean>;
     /** Quits this window's program. */
     quit: () => Promise<{ ok: true }>;
-    /** What Reset Infinitary's question counts: the open tasks it stops (docs/reset.md). */
+    /** What Reset Miko Crew's question counts: the open tasks it stops (docs/reset.md). */
     resetScope: () => Promise<ResetScope>;
     /**
-     * Reset Infinitary, once the person confirmed it: the app quits and its
-     * next start wipes this computer's Infinitary and opens on the welcome screen.
+     * Reset Miko Crew, once the person confirmed it: the app quits and its
+     * next start wipes this computer's Miko Crew and opens on the welcome screen.
      */
     reset: () => Promise<ResetAnswer>;
     /** One of the window's own buttons where the app draws them; answers the window's state after it. */
@@ -650,7 +650,7 @@ export type FirstmateApi = {
      */
     updateLater: (deviceId: string) => Promise<boolean>;
     /**
-     * Restart Infinitary (docs/devices.md, "Restarting") on a computer that
+     * Restart Miko Crew (docs/devices.md, "Restarting") on a computer that
      * runs work; answers once it is back or the wait ran out, or why not.
      */
     restart: (deviceId: string) => Promise<DeviceRestartResult>;
@@ -689,7 +689,7 @@ export type FirstmateApi = {
       /** Where each computer's copy stands. */
       list: () => Promise<StandbyViews>;
       /** The selected device’s last saved takeover endpoints, available only at home. */
-      savedAddresses: (deviceId: string) => Promise<InvokeResponse<"inf:standby:saved-addresses">>;
+      savedAddresses: (deviceId: string) => Promise<InvokeResponse<"miko:standby:saved-addresses">>;
       /** The captain turning a computer's Can run your first mate on (true) or off (false). */
       name: (deviceId: string, on: boolean) => Promise<{ ok: boolean; text: string }>;
       /** The captain's Keep secrets there: that computer asks the person there to confirm. */
@@ -750,11 +750,11 @@ export type FirstmateApi = {
     onThisMac: (listener: (thisMac: ThisMac) => void) => () => void;
     /** Joins Firstmate on another Mac with a pasted link; on success the window starts over. */
     join: (link: string) => Promise<JoinOutcome>;
-    /** One step of asking the computer at an address for a link over SSH (`inf:devices:join-at`). */
+    /** One step of asking the computer at an address for a link over SSH (`miko:devices:join-at`). */
     joinAt: (address: string, options?: JoinAtOptions) => Promise<JoinAtAnswer>;
     /** Joins with the link `joinAt` held, or forgets it. */
     joinHeld: (choice: "join" | "forget") => Promise<JoinOutcome>;
-    /** One step of setting the first mate up on the computer at an address over SSH (`inf:devices:home-at`). */
+    /** One step of setting the first mate up on the computer at an address over SSH (`miko:devices:home-at`). */
     homeAt: (address: string, options?: HomeAtOptions) => Promise<HomeAtAnswer>;
     /** Cancel: the setup under way at that address stops at its next step. */
     cancelHomeAt: (address: string) => Promise<{ ok: true }>;
@@ -826,7 +826,7 @@ export type FirstmateApi = {
       source: CardActionSource,
       value?: unknown,
       submission?: CardSubmission,
-    ) => Promise<InvokeResponse<"inf:cards:act">>;
+    ) => Promise<InvokeResponse<"miko:cards:act">>;
     minimize: (cardId: string, minimized: boolean) => Promise<{ ok: true }>;
     close: (cardId: string, submission?: CardSubmission) => Promise<{ ok: true }>;
     /**
@@ -915,7 +915,7 @@ export type FirstmateApi = {
      * (docs/card-threads.md, "Pointing at a place"). A name the home did not
      * mint is refused.
      */
-    picture: (name: string) => Promise<InvokeResponse<"inf:cards:picture">>;
+    picture: (name: string) => Promise<InvokeResponse<"miko:cards:picture">>;
     /** The captain's reply, verbatim; the core routes it to the card's author. */
     reply: (
       cardId: string,
@@ -935,7 +935,7 @@ export type FirstmateApi = {
       submission?: CardSubmission,
     ) => Promise<CardThread>;
     onThread: (listener: (thread: CardThread) => void) => () => void;
-    /** A card's draft another window changed (`inf:cards:draft`). */
+    /** A card's draft another window changed (`miko:cards:draft`). */
     onDraft?: (listener: (draft: CardDraft) => void) => () => void;
   };
   events: {
@@ -946,7 +946,7 @@ export type FirstmateApi = {
     recent: () => Promise<FeedLine[]>;
   };
   crew: {
-    /** Live strip counts; live updates ride inf:event crew_counts. */
+    /** Live strip counts; live updates ride miko:event crew_counts. */
     counts: () => Promise<CrewCounts>;
   };
   /**
@@ -1185,9 +1185,9 @@ export type FirstmateApi = {
     install: (options?: UpdateInstallOptions) => Promise<UpdateInstallResult>;
     /** Update later: lets an update go while it saves the crew's work. */
     later: () => Promise<UpdateStatus>;
-    /** Turn off updates with no password (`inf:update:password-free-off`). */
+    /** Turn off updates with no password (`miko:update:password-free-off`). */
     passwordFreeOff: () => Promise<UpdateStatus>;
-    /** A paired view started this computer's update (`inf:update:asked`): its name. */
+    /** A paired view started this computer's update (`miko:update:asked`): its name. */
     onAsked: (listener: (asked: UpdateAsked) => void) => () => void;
     /**
      * Whether this window holds words not yet sent: an app following its

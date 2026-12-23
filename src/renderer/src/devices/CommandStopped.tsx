@@ -9,7 +9,7 @@ import { motionEase, motionToken } from "../design/motion";
 /**
  * The notice over a window whose command stopped (design skill
  * `components/devices/CommandStopped.prompt.md`; docs/run.md, "When the
- * command stops"). The window was opened beside Infinitary started by a
+ * command stops"). The window was opened beside Miko Crew started by a
  * command and holds no first mate of its own, so it says what happened
  * over the whole window: it waits where the command will be started
  * again, and otherwise offers Start it here beside Quit. Over the program

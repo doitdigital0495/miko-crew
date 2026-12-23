@@ -24,7 +24,7 @@ umask 077
 
 UPDATER=/opt/infinitary/resources/updater/infinitary-update
 SELF=/opt/infinitary/resources/updater/infinitary-allow-updates
-MARK="# Infinitary: updates with no password"
+MARK="# Miko Crew: updates with no password"
 RULES=/etc/sudoers.d
 
 case "${1:-}" in
@@ -53,7 +53,7 @@ fi
 # Only a name a sudoers line holds as it is.
 case "$user" in
   "" | root | -* | *[!A-Za-z0-9._-]*)
-    echo "Run it with sudo from the account that runs Infinitary, not as root." >&2
+    echo "Run it with sudo from the account that runs Miko Crew, not as root." >&2
     exit 2
     ;;
 esac
@@ -67,7 +67,7 @@ ours() {
 
 if [ "$1" = off ]; then
   if [ -e "$rule" ] && ! ours "$rule"; then
-    echo "$rule is not Infinitary's rule for $user, so it stays." >&2
+    echo "$rule is not Miko Crew's rule for $user, so it stays." >&2
     exit 4
   fi
   rm -f "$rule"
@@ -80,7 +80,7 @@ if ! command -v visudo >/dev/null 2>&1; then
   exit 3
 fi
 if [ -e "$rule" ] && ! ours "$rule"; then
-  echo "$rule is not Infinitary's rule for $user, so nothing changed." >&2
+  echo "$rule is not Miko Crew's rule for $user, so nothing changed." >&2
   exit 4
 fi
 mkdir -p "$RULES"
@@ -88,9 +88,9 @@ next="$(mktemp "$RULES/.infinitary-XXXXXX")"
 trap 'rm -f "$next"' EXIT
 cat > "$next" <<EOF
 $MARK for $user
-# Written by $SELF on $user's yes. It lets $user install the Infinitary
+# Written by $SELF on $user's yes. It lets $user install the Miko Crew
 # version they chose, once published and newer than the installed one,
-# with no password. Turn it off in Infinitary's Settings or with: sudo $SELF off
+# with no password. Turn it off in Miko Crew's Settings or with: sudo $SELF off
 # Removing the infinitary package removes it.
 Defaults!$UPDATER !requiretty
 $user ALL=(root) NOPASSWD: $UPDATER check, $UPDATER stable *, $UPDATER alpha *, $SELF off
@@ -103,7 +103,7 @@ fi
 mv -f "$next" "$rule"
 if ! visudo -c -q >/dev/null 2>&1; then
   rm -f "$rule"
-  echo "visudo refused this computer's sudo rules with Infinitary's, so nothing changed." >&2
+  echo "visudo refused this computer's sudo rules with Miko Crew's, so nothing changed." >&2
   exit 5
 fi
 # A sudo that does not read its folder never lets the rule stand.

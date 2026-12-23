@@ -331,7 +331,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       "aff06d7cca82",
       false,
       [
-        "ios/Infinitary/InfinitaryTests/PhoneShellTests.swift",
+        "ios/MikoCrew/MikoCrewTests/PhoneShellTests.swift",
         "release-notes/changes/phone-tab-strip-frames-test.json",
       ],
     ],
@@ -357,7 +357,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       false,
       [
         "docs/ios.md",
-        "ios/Infinitary/InfinitaryApp/PhoneWorkspace.swift",
+        "ios/MikoCrew/MikoCrewApp/PhoneWorkspace.swift",
         "release-notes/changes/ipad-rotation-settles.json",
       ],
     ],
@@ -396,7 +396,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     [
       "the shared font notice alone",
       true,
-      ["ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt"],
+      ["ios/MikoCrew/MikoCrewApp/Fonts/Font-licenses.txt"],
     ],
     // The generated contract follows the code, so it is not a doc.
     [
@@ -603,7 +603,7 @@ describe("main's sort waiting out GitHub not answering", () => {
     {
       number: 512,
       merge_commit_sha: "d20501875f7fe1b4f3439e20e1453fae4cd3a74c",
-      head: { ref: "inf/fix-footer", repo: { full_name: "infinitary-labs/infinitary-apps" } },
+      head: { ref: "miko/fix-footer", repo: { full_name: "infinitary-labs/infinitary-apps" } },
       base: { ref: "main", repo: { full_name: "infinitary-labs/infinitary-apps" } },
     },
   ];

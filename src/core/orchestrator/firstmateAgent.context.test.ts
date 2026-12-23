@@ -204,7 +204,7 @@ describe("INF-1117: scope snapshots follow changes and context lifetime", () => 
     });
     repos.unregister(other.repo.id);
     expect((await next()).project_scopes).toEqual(snapshot("not set"));
-    const personalPath = scratchDir("infinitary-scope-personal-");
+    const personalPath = scratchDir("miko-crew-scope-personal-");
     repos.ensurePersonal(personalPath);
     expect((await next()).project_scopes).toBeUndefined();
     const repoRows = decodeContext(session.prompts.at(-1) as string).repos as unknown as {

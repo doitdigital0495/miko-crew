@@ -104,7 +104,7 @@ function bridge(): AuthInteractionBridge & { notices: AuthNotice[]; prompts: Aut
 }
 
 function freshPaths() {
-  return appPathsFor(scratchDir("infinitary-vault-"));
+  return appPathsFor(scratchDir("miko-crew-vault-"));
 }
 
 beforeEach(() => {
@@ -118,7 +118,7 @@ beforeEach(() => {
  * with it.
  */
 function claudeTerminalFolder(): string {
-  const dir = join(scratchDir("infinitary-claude-default-"), ".claude");
+  const dir = join(scratchDir("miko-crew-claude-default-"), ".claude");
   mkdirSync(dir, { mode: 0o700 });
   return dir;
 }

@@ -70,7 +70,7 @@ function overlaps(): string[] {
 test("a narrow card keeps its head's model chip whole and clear of the key and buttons", async () => {
   const bridge = fakeBridge(await seededHome({ title: TITLE, card: CARD, model: MODEL }));
   // The core records that the captain saw the card, as it does.
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await page.viewport(APP_WINDOW.width, APP_WINDOW.height);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: CARD, exact: true })).toBeVisible();

@@ -96,7 +96,7 @@ async function pauseProcess(pid: number): Promise<void> {
 
 test("a collapsed panel paused past the watchdog still shows new knowledge, and Activity does too", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-knowledge-refresh-");
+  const userDataDir = scratchDir("miko-crew-knowledge-refresh-");
   const seeded = await seedKnowledge(userDataDir);
   const { app, page } = await launchApp({
     userDataDir,
@@ -153,7 +153,7 @@ test("a collapsed panel paused past the watchdog still shows new knowledge, and 
 // stopped an idle, showing panel ("This panel stopped responding.").
 test("an open panel keeps its page through a pause of the app's main process", async () => {
   test.setTimeout(90_000);
-  const userDataDir = scratchDir("infinitary-knowledge-main-pause-");
+  const userDataDir = scratchDir("miko-crew-knowledge-main-pause-");
   const seeded = await seedKnowledge(userDataDir);
   const { app, page } = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -185,7 +185,7 @@ test("an open panel keeps its page through a pause of the app's main process", a
 
 test("a panel the watchdog stops mounts again on its own once per start, and a stop it leaves to Retry does not keep its old counts in the header", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-knowledge-stopped-");
+  const userDataDir = scratchDir("miko-crew-knowledge-stopped-");
   const seeded = await seedKnowledge(userDataDir);
   const { app, page } = await launchApp({
     userDataDir,

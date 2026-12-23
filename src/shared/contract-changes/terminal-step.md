@@ -3,4 +3,4 @@ A step's card can carry the run-terminal-step host action, whose argument names 
 A view that does not list this change gets the step in a shape it reads: the command added as its last instruction, no `terminal`, no run-terminal-step action, and for completion `terminal` completion `manual` with the label "I ran it", which that view never offers as a button, since the card's own actions name none; such a step completes from an updated window.
 A view that lists it gets run-terminal-step only when the window stands in front of a computer the step names.
 A captain action can carry `ran`, the run and computer whose exit status 0 completed it, and `opened`, a run whose result the home still waits for; a view that does not list this change gets it without either.
-The home sends the inf:computer:terminal-step order, which opens the step in that computer's own terminal and answers how it ended, only to a computer that runs work and lists this change.
+The home sends the miko:computer:terminal-step order, which opens the step in that computer's own terminal and answers how it ended, only to a computer that runs work and lists this change.

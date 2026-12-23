@@ -25,9 +25,9 @@ describe("a conversation held on a computer that runs work", () => {
   it("ends a turn the computer quit in the middle of as interrupted, and tells the home once it is back", async () => {
     const at = await placed();
     await at.open();
-    const report = at.home.hold("inf:work:report");
+    const report = at.home.hold("miko:work:report");
     model([{ tools: [{ name: "report", args: { text: "Never answered." } }] }]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:5", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:5", task: TASK, text: "Go." }]);
     await report.reached;
 
     // The quit finishes while this report is held: its interrupted end is on
@@ -49,14 +49,14 @@ describe("a conversation held on a computer that runs work", () => {
       turn: 1,
       outcome: "interrupted",
     });
-    const roster = await at.order("inf:session:roster", []);
+    const roster = await at.order("miko:session:roster", []);
     expect(roster.tasks).toEqual([
       expect.objectContaining({ task: TASK, open: false, closed: false }),
     ]);
     expect(roster.tasks[0]?.running).toBeUndefined();
     // The prompt asked again after the quit is the one that started that turn.
     expect(
-      await at.order("inf:session:prompt", [{ orderId: "rows:5", task: TASK, text: "Go." }]),
+      await at.order("miko:session:prompt", [{ orderId: "rows:5", task: TASK, text: "Go." }]),
     ).toEqual({ turn: 1 });
     expect(at.home.events.filter((record) => record.event.type === "turn_ended")).toHaveLength(1);
   });
@@ -68,7 +68,7 @@ describe("a conversation held on a computer that runs work", () => {
     await at.open();
     await at.stopComputer();
     await at.restartComputer();
-    const roster = await at.order("inf:session:roster", []);
+    const roster = await at.order("miko:session:roster", []);
     expect(roster.tasks).toEqual([
       expect.objectContaining({ task: TASK, open: false, accountId: "acct_e4845125" }),
     ]);
@@ -91,7 +91,7 @@ describe("a conversation held on a computer that runs work", () => {
     allowed = false;
     model([{ text: "Never said." }]);
     const asked = api.requests.length;
-    await at.order("inf:session:prompt", [{ orderId: "rows:5", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:5", task: TASK, text: "Go." }]);
     await at.ended(1);
     expect(
       at.home.events.find((record) => record.event.type === "turn_ended")?.event,
@@ -121,7 +121,7 @@ describe("a conversation held on a computer that runs work", () => {
     allowed = false;
     model([{ text: "Never said." }]);
     const asked = api.requests.length;
-    await at.order("inf:session:prompt", [{ orderId: "rows:5", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:5", task: TASK, text: "Go." }]);
     await at.ended(1);
     expect(
       at.home.events.find((record) => record.event.type === "turn_ended")?.event,
@@ -133,7 +133,7 @@ describe("a conversation held on a computer that runs work", () => {
   it.each(["capable welcome", "upgrade before delivery"])(
     "recovers the failed order before welcome (%s)",
     async (connection) => {
-      const tasks = new PlacedTasks(scratchDir("infinitary-placed-interrupted-failure-"));
+      const tasks = new PlacedTasks(scratchDir("miko-crew-placed-interrupted-failure-"));
       const failure = {
         type: "turn_failed" as const,
         taskId: TASK,
@@ -148,7 +148,7 @@ describe("a conversation held on a computer that runs work", () => {
       });
       const home = standInHome();
       const at = Date.now();
-      await home.dispatch("inf:work:events", [
+      await home.dispatch("miko:work:events", [
         {
           task: TASK,
           events: [
@@ -168,7 +168,7 @@ describe("a conversation held on a computer that runs work", () => {
       const host = new SessionHost({
         tasks,
         ask: async (channel, args) => {
-          if (upgraded && channel === "inf:work:events" && !queued) {
+          if (upgraded && channel === "miko:work:events" && !queued) {
             queued = true;
             await pending;
           }
@@ -219,7 +219,7 @@ describe("a conversation held on a computer that runs work", () => {
   // the run that started next from the same folder has gone on.
   it("keeps the saved turn of the run that started next when a stopped run's events answer arrives late (INF-151)", async () => {
     const home = standInHome();
-    const dir = scratchDir("infinitary-placed-late-answer-");
+    const dir = scratchDir("miko-crew-placed-late-answer-");
     const spec: PlacedSpec = {
       binding: { backend: "pi", provider: PROVIDER },
       model: { provider: PROVIDER, id: MODEL },
@@ -261,14 +261,14 @@ describe("a conversation held on a computer that runs work", () => {
     const next = host((channel, args) => home.dispatch(channel, args));
     model([]);
     try {
-      await first.answer("inf:session:open", [{ orderId: "open:1", task: TASK, spec }]);
-      await first.answer("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
+      await first.answer("miko:session:open", [{ orderId: "open:1", task: TASK, spec }]);
+      await first.answer("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
       await answerHeld;
       await first.close();
 
       // The next run reads what the first one left, and runs a turn of its own.
-      await next.answer("inf:session:open", [{ orderId: "open:2", task: TASK, spec }]);
-      await next.answer("inf:session:prompt", [{ orderId: "rows:2", task: TASK, text: "On." }]);
+      await next.answer("miko:session:open", [{ orderId: "open:2", task: TASK, spec }]);
+      await next.answer("miko:session:prompt", [{ orderId: "rows:2", task: TASK, text: "On." }]);
       await expect
         .poll(() => {
           const state = tasks.state(TASK);
@@ -299,7 +299,7 @@ describe("a conversation held on a computer that runs work", () => {
   // conversation's events it refused once are sent at no later welcome or start.
   it("sends a closed conversation's refused events at no later welcome or start (INF-2080)", async () => {
     const home = standInHome();
-    const dir = scratchDir("infinitary-placed-closed-refused-");
+    const dir = scratchDir("miko-crew-placed-closed-refused-");
     const spec: PlacedSpec = {
       binding: { backend: "pi", provider: PROVIDER },
       model: { provider: PROVIDER, id: MODEL },
@@ -312,7 +312,7 @@ describe("a conversation held on a computer that runs work", () => {
     let closedAtHome = false;
     const refused: number[][] = [];
     const ask: SessionHostOptions["ask"] = (channel, args) => {
-      if (channel === "inf:work:events" && closedAtHome) {
+      if (channel === "miko:work:events" && closedAtHome) {
         const [{ events }] = args as [{ events: PlacedEventRecord[] }];
         refused.push(events.map(({ seq }) => seq));
         return Promise.reject(new Error("That task is closed on this computer."));
@@ -332,11 +332,11 @@ describe("a conversation held on a computer that runs work", () => {
     const first = host(firstTasks);
     let next: SessionHost | undefined;
     // The home holds the turn's first events, so the rest wait here until it has closed.
-    const gate = home.hold("inf:work:events");
+    const gate = home.hold("miko:work:events");
     model([]);
     try {
-      await first.answer("inf:session:open", [{ orderId: "open:1", task: TASK, spec }]);
-      await first.answer("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
+      await first.answer("miko:session:open", [{ orderId: "open:1", task: TASK, spec }]);
+      await first.answer("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
       await gate.reached;
       await expect
         .poll(() => {
@@ -345,7 +345,7 @@ describe("a conversation held on a computer that runs work", () => {
         })
         .toBe(true);
       closedAtHome = true;
-      await first.answer("inf:session:close", [{ orderId: "close:1", task: TASK }]);
+      await first.answer("miko:session:close", [{ orderId: "close:1", task: TASK }]);
       gate.open();
       // The refusal is answered in the same pass as its request, before this poll's next look.
       await expect.poll(() => refused.length).toBe(1);
@@ -361,7 +361,7 @@ describe("a conversation held on a computer that runs work", () => {
       expect(tasks.outbox(TASK, tasks.state(TASK).kept)).toEqual([]);
       // Nor does a save before an update wait on them (INF-11578).
       expect(await saveAnswer(first)).toEqual({ stopped: [] });
-      await first.answer("inf:session:release-update", []);
+      await first.answer("miko:session:release-update", []);
 
       // Nor does the run that starts next from the same folder.
       await first.close();
@@ -370,7 +370,7 @@ describe("a conversation held on a computer that runs work", () => {
       expect(refused).toHaveLength(1);
       expect(tasks.state(TASK).closed).toBe(true);
       expect(await saveAnswer(next)).toEqual({ stopped: [] });
-      await next.answer("inf:session:release-update", []);
+      await next.answer("miko:session:release-update", []);
     } finally {
       gate.open();
       await first.close();
@@ -382,7 +382,7 @@ describe("a conversation held on a computer that runs work", () => {
   // pass, so the next welcome sends them again.
   it("sends an open conversation's refused events again at the next welcome (INF-2080)", async () => {
     const home = standInHome();
-    const dir = scratchDir("infinitary-placed-open-refused-");
+    const dir = scratchDir("miko-crew-placed-open-refused-");
     const spec: PlacedSpec = {
       binding: { backend: "pi", provider: PROVIDER },
       model: { provider: PROVIDER, id: MODEL },
@@ -395,7 +395,7 @@ describe("a conversation held on a computer that runs work", () => {
     const host = new SessionHost({
       tasks: new PlacedTasks(dir),
       ask: (channel, args) => {
-        if (channel === "inf:work:events" && refusing) {
+        if (channel === "miko:work:events" && refusing) {
           refusals += 1;
           return Promise.reject(new Error("The home is not ready for this task's events yet."));
         }
@@ -408,8 +408,8 @@ describe("a conversation held on a computer that runs work", () => {
     const tasks = new PlacedTasks(dir);
     model([]);
     try {
-      await host.answer("inf:session:open", [{ orderId: "open:1", task: TASK, spec }]);
-      await host.answer("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
+      await host.answer("miko:session:open", [{ orderId: "open:1", task: TASK, spec }]);
+      await host.answer("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
       await expect
         .poll(() => {
           const state = tasks.state(TASK);
@@ -442,8 +442,8 @@ describe("a conversation held on a computer that runs work", () => {
       const spec: PlacedSpec = { ...at.spec, binding: { backend: "claude" }, model: claude.model };
       claude.answer({ text: "The background check started." });
       try {
-        await at.order("inf:session:open", [{ orderId: "open:continuation", task: TASK, spec }]);
-        await at.order("inf:session:prompt", [
+        await at.order("miko:session:open", [{ orderId: "open:continuation", task: TASK, spec }]);
+        await at.order("miko:session:prompt", [
           { orderId: "rows:continuation", task: TASK, text: "Start the background check." },
         ]);
         await at.ended(1);
@@ -455,11 +455,11 @@ describe("a conversation held on a computer that runs work", () => {
         let root = at.dataDir;
         if (ending === "crash" || ending === "older-crash") {
           // The bytes already on disk before graceful shutdown model a process lost mid-call.
-          root = scratchDir("infinitary-continuation-crash-");
+          root = scratchDir("miko-crew-continuation-crash-");
           cpSync(join(at.dataDir, "tasks"), join(root, "tasks"), { recursive: true });
         }
         if (ending === "closed")
-          await at.order("inf:session:close", [{ orderId: "close:continuation", task: TASK }]);
+          await at.order("miko:session:close", [{ orderId: "close:continuation", task: TASK }]);
         await at.host().close();
         const tasks = new PlacedTasks(root);
         if (ending === "older-crash") {
@@ -519,7 +519,7 @@ describe("a conversation held on a computer that runs work", () => {
     let opens = 0;
     const open = (resume?: string) => {
       opens += 1;
-      return at.order("inf:session:open", [
+      return at.order("miko:session:open", [
         {
           orderId: `open:${TASK}:${opens}`,
           task: TASK,
@@ -528,7 +528,7 @@ describe("a conversation held on a computer that runs work", () => {
       ]);
     };
     const prompt = async (turn: number, text: string) => {
-      await at.order("inf:session:prompt", [{ orderId: `rows:${turn}`, task: TASK, text }]);
+      await at.order("miko:session:prompt", [{ orderId: `rows:${turn}`, task: TASK, text }]);
       await at.ended(turn);
     };
     /** The conversation's own id, as its last turn's end named it to the home. */
@@ -563,8 +563,8 @@ describe("a conversation held on a computer that runs work", () => {
 
     // A task that began after the move has nothing that moved, and is told nothing.
     const fresh = "task-after-the-move";
-    await at.order("inf:session:open", [{ orderId: `open:${fresh}:1`, task: fresh, spec }]);
-    await at.order("inf:session:prompt", [
+    await at.order("miko:session:open", [{ orderId: `open:${fresh}:1`, task: fresh, spec }]);
+    await at.order("miko:session:prompt", [
       { orderId: "rows:fresh", task: fresh, text: "Start the sidebar." },
     ]);
     await expect.poll(() => claude.served().at(-1)?.said).toContain("Start the sidebar.");
@@ -575,10 +575,10 @@ describe("a conversation held on a computer that runs work", () => {
     const at = await placed();
     await at.open();
     model([{ text: "Recorded." }]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:6", task: TASK, text: "Note it." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:6", task: TASK, text: "Note it." }]);
     await at.ended(1);
 
-    const first = await at.order("inf:session:copy", [{ task: TASK, from: [] }]);
+    const first = await at.order("miko:session:copy", [{ task: TASK, from: [] }]);
     expect(first.more).toBe(false);
     expect(first.files).toHaveLength(1);
     const [file] = first.files;
@@ -586,7 +586,7 @@ describe("a conversation held on a computer that runs work", () => {
     expect(text).toContain("Note it.");
     expect(file?.size).toBe(Buffer.byteLength(text));
 
-    const again = await at.order("inf:session:copy", [
+    const again = await at.order("miko:session:copy", [
       { task: TASK, from: [{ name: file?.name ?? "", offset: file?.size ?? 0 }] },
     ]);
     expect(again).toEqual({ files: [], more: false });
@@ -595,11 +595,11 @@ describe("a conversation held on a computer that runs work", () => {
   it("closes a conversation for good when the home closes the record", async () => {
     const at = await placed();
     await at.open();
-    expect(await at.order("inf:session:close", [{ orderId: "close:1", task: TASK }])).toEqual({
+    expect(await at.order("miko:session:close", [{ orderId: "close:1", task: TASK }])).toEqual({
       ok: true,
     });
     await expect(at.open()).rejects.toThrow("opens no more");
-    const roster = await at.order("inf:session:roster", []);
+    const roster = await at.order("miko:session:roster", []);
     expect(roster.tasks).toEqual([expect.objectContaining({ task: TASK, closed: true })]);
   });
 
@@ -621,10 +621,10 @@ describe("a conversation held on a computer that runs work", () => {
       startedAt: 1_794_000_000_000,
       carriedTo: { task: "t-next", key: "INF-9" },
     };
-    expect(await at.order("inf:session:close", [close])).toEqual({ ok: true, leftovers: report });
+    expect(await at.order("miko:session:close", [close])).toEqual({ ok: true, leftovers: report });
     expect(leftovers).toHaveBeenCalledWith(TASK, close);
     // Asked again, the close is already done there and sweeps nothing more.
-    expect(await at.order("inf:session:close", [{ ...close, orderId: "close:2" }])).toEqual({
+    expect(await at.order("miko:session:close", [{ ...close, orderId: "close:2" }])).toEqual({
       ok: true,
     });
     expect(leftovers).toHaveBeenCalledTimes(1);
@@ -636,9 +636,9 @@ describe("a conversation held on a computer that runs work", () => {
     mkdirSync(work, { recursive: true });
     await at.open();
     const folder = join(at.dataDir, "tasks", TASK);
-    const remove = (orderId: string) => at.order("inf:session:remove", [{ orderId, task: TASK }]);
+    const remove = (orderId: string) => at.order("miko:session:remove", [{ orderId, task: TASK }]);
     await expect(remove("remove:1")).rejects.toThrow("still open here");
-    await at.order("inf:session:close", [{ orderId: "close:1", task: TASK }]);
+    await at.order("miko:session:close", [{ orderId: "close:1", task: TASK }]);
     await expect(remove("remove:2")).rejects.toThrow("working copy is still here");
     expect(existsSync(folder)).toBe(true);
 
@@ -646,7 +646,7 @@ describe("a conversation held on a computer that runs work", () => {
     rmSync(work, { recursive: true });
     expect(await remove("remove:3")).toEqual({ ok: true });
     expect(existsSync(folder)).toBe(false);
-    expect((await at.order("inf:session:roster", [])).tasks).toEqual([]);
+    expect((await at.order("miko:session:roster", [])).tasks).toEqual([]);
     expect(await remove("remove:3")).toEqual({ ok: true });
     expect(existsSync(folder)).toBe(false);
   });
@@ -655,7 +655,7 @@ describe("a conversation held on a computer that runs work", () => {
 /** The save before an update's answer, or undefined when it has none within a few seconds. */
 async function saveAnswer(host: SessionHost): Promise<unknown> {
   let answer: unknown;
-  void host.answer("inf:session:save-for-update", []).then((answered) => {
+  void host.answer("miko:session:save-for-update", []).then((answered) => {
     answer = answered;
   });
   await expect.poll(() => answer, { timeout: 5_000 }).toBeDefined();

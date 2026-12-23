@@ -41,7 +41,7 @@ export function raiseCarriedCard(core: Core, cardId = "phone-carried") {
  * picture's name is the label its small picture on the past card reads.
  */
 export async function carriedHeard(core: Core, id: string, bodies: readonly string[]) {
-  const past = await core.dispatch("inf:cards:past", [id]);
+  const past = await core.dispatch("miko:cards:past", [id]);
   const turn = bodies.find((body) => body.includes(`(${id})`) && body.includes("Choice on")) ?? "";
   // The turn's words from the choice on, as the request carries them (JSON-escaped), and whether a JPEG photo rode
   // the turn as an image.
@@ -57,5 +57,5 @@ export async function carriedHeard(core: Core, id: string, bodies: readonly stri
 
 /** Opens the chosen card again as a past card, as its notice does. */
 export function showCarriedPast(core: Core, id: string): Promise<unknown> {
-  return core.dispatch("inf:cards:show-past", [id]);
+  return core.dispatch("miko:cards:show-past", [id]);
 }

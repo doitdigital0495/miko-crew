@@ -110,8 +110,8 @@ No read turns a rule on, pauses it or stamps the captain's authority; only the c
 
 ## Apply
 
-Apply in Settings → Automation, or on the phone's rule page, sends `inf:automation:apply` with the rule and the commit of the change it showed (`automation-apply` in the catalog, the captain's alone).
-Apply in Settings → Projects, on the repository's page, sends `inf:repos:apply-file-settings` with the repository and the commit of the settings change it showed (`project-file-apply`, the captain's alone).
+Apply in Settings → Automation, or on the phone's rule page, sends `miko:automation:apply` with the rule and the commit of the change it showed (`automation-apply` in the catalog, the captain's alone).
+Apply in Settings → Projects, on the repository's page, sends `miko:repos:apply-file-settings` with the repository and the commit of the settings change it showed (`project-file-apply`, the captain's alone).
 The app reads the repository again and refuses when the waiting change is no longer at that commit, so Apply never takes text the captain did not see.
 
 ## Faults

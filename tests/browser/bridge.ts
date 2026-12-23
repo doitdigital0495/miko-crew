@@ -70,20 +70,20 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
       received.set(channel, [...(received.get(channel) ?? []), args]);
       // Main's own fence (src/main/ipc): its token comes back as a push. This
       // fake hands each push over as it is given, so the fence is behind them all.
-      if (channel === "inf:window:fence" && !table.has(channel)) {
+      if (channel === "miko:window:fence" && !table.has(channel)) {
         for (const handler of [...(listeners.get(channel) ?? [])])
           handler(undefined, { token: args[0] });
         return { ok: true };
       }
       // Every window tells main whether it holds words not yet sent, and main
       // takes it from any window (docs/view.md, "Following the home's version").
-      if (channel === "inf:update:unsent" && !table.has(channel)) return { ok: true };
+      if (channel === "miko:update:unsent" && !table.has(channel)) return { ok: true };
       // Every window checks its card stack on a timer; this home's is the one it drew.
-      if (channel === "inf:cards:sync" && !table.has(channel))
+      if (channel === "miko:cards:sync" && !table.has(channel))
         return { stale: false, version: args[0] };
       // Every window reads the yes its own computer's work half keeps (docs/managed-policy.md,
       // "A yes on this computer"); a computer that runs no work for another keeps none.
-      if (channel === "inf:local-yes:work-get" && !table.has(channel))
+      if (channel === "miko:local-yes:work-get" && !table.has(channel))
         return { state: null, failed: false };
       if (!table.has(channel)) {
         unanswered.push(channel);

@@ -369,7 +369,7 @@ export type KnowledgeBinding = {
 export type CrewmateToolDelegate = {
   /**
    * The home's action gate for this crewmate's calls (docs/action-gate.md):
-   * a computer that runs work asks it over `inf:work:action-gate`.
+   * a computer that runs work asks it over `miko:work:action-gate`.
    */
   actionGate?: import("../policy/gateCall").ActionGateAsk;
   /** A request policy read from the home, not an agent tool or transported credential. */
@@ -388,7 +388,7 @@ export type CrewmateToolDelegate = {
   /**
    * The home's Web search list as it stands, and the model each plan row
    * searches with, which a computer that runs work asks before each search
-   * and each row it runs beside the crewmate (`inf:work:web-search-choice`).
+   * and each row it runs beside the crewmate (`miko:work:web-search-choice`).
    */
   webSearchChoice?: () => Promise<{
     choice: WebSearchChoice;
@@ -397,7 +397,7 @@ export type CrewmateToolDelegate = {
   /**
    * A search with a service the person added, which a computer that runs
    * work asks the home to send, since only the home keeps its key
-   * (`inf:work:web-search-service`).
+   * (`miko:work:web-search-service`).
    */
   onWebSearchService?: (service: SearchService, query: string) => Promise<ServiceSearchOutcome>;
   /** A search a computer that runs work ran, booked at the home on the account it ran on there. */
@@ -616,7 +616,7 @@ export type CrewmateToolDelegate = {
   /**
    * The home's Image generation switch and the model a picture session
    * uses, which a computer that runs work asks before each call
-   * (`inf:work:image-choice`).
+   * (`miko:work:image-choice`).
    */
   imageChoice?: () => {
     choice: ImageGenerationChoice;

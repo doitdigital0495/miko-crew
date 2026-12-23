@@ -97,7 +97,7 @@ export function inCommandWords(text: string): string {
   let out = text;
   for (const name of DISTINCTIVE_BRIDGED_APP_TOOLS)
     out = out.replace(
-      new RegExp(`(?<![A-Za-z0-9_-])(?:mcp__infinitary__)?${name}(?![A-Za-z0-9_])`, "g"),
+      new RegExp(`(?<![A-Za-z0-9_-])(?:mcp__mikocrew__)?${name}(?![A-Za-z0-9_])`, "g"),
       appTool(name as BridgedAppToolName, "commands"),
     );
   return out;

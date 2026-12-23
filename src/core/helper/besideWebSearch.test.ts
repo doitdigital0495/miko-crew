@@ -305,9 +305,9 @@ describe("a placed Claude crewmate's own WebSearch asks the home before each cal
     expect(await gate()).toBe(false);
     expect(await gate()).toBe(false);
     expect(asked).toEqual([
-      "inf:work:web-search-choice",
-      "inf:work:web-search-choice",
-      "inf:work:web-search-choice",
+      "miko:work:web-search-choice",
+      "miko:work:web-search-choice",
+      "miko:work:web-search-choice",
     ]);
   });
 

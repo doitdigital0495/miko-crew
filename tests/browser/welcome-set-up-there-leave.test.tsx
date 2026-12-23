@@ -38,7 +38,7 @@ test("leaving or cancelling the setup stops it there, and a stop after a change 
   ];
   const bridge = fakeBridge({
     ...freshHome(),
-    "inf:devices:home-at": () => {
+    "miko:devices:home-at": () => {
       const next = answers.shift();
       if (next === undefined) throw new Error("No answer left");
       if (next !== "wait") return Promise.resolve(next);
@@ -46,14 +46,14 @@ test("leaving or cancelling the setup stops it there, and a stop after a change 
         pending.push(resolve);
       });
     },
-    "inf:devices:home-at-cancel": { ok: true },
-    "inf:devices:join-at": (): JoinAtAnswer => ({
+    "miko:devices:home-at-cancel": { ok: true },
+    "miko:devices:join-at": (): JoinAtAnswer => ({
       asks: "join",
       runsWork: false,
       alsoPrivate: false,
     }),
-    "inf:devices:join-held": { ok: false, refused: "unreachable" },
-    "inf:devices:nearby": NEARBY_OFF,
+    "miko:devices:join-held": { ok: false, refused: "unreachable" },
+    "miko:devices:nearby": NEARBY_OFF,
   });
   await openSize();
   await openWindow(bridge);
@@ -64,7 +64,7 @@ test("leaving or cancelling the setup stops it there, and a stop after a change 
   await shown("[data-home-steps]");
   await userEvent.click(await shown('[data-gate-back="another"]'));
   await gone("[data-home-at]");
-  await expect.poll(() => bridge.requests("inf:devices:home-at-cancel")).toEqual([["sam@studio"]]);
+  await expect.poll(() => bridge.requests("miko:devices:home-at-cancel")).toEqual([["sam@studio"]]);
   pending.shift()?.({ refused: "cancelled", step: "key" });
 
   // Section: a stop after the Ubuntu package went in has no footer saying nothing changed.
@@ -83,11 +83,11 @@ test("leaving or cancelling the setup stops it there, and a stop after a change 
   pending.shift()?.(STARTED);
   const kept = await shown('[data-home-steps="connect"] [data-home-stopped]');
   expect(kept.textContent).toContain(m.devicesHomeKeepsRunning({ computer: "studio" }));
-  expect(bridge.requests("inf:devices:join-at")).toEqual([]);
+  expect(bridge.requests("miko:devices:join-at")).toEqual([]);
   // Ask again still connects to it.
   await userEvent.click(button(kept, m.devicesHomeAskAgain()));
   await expect
-    .poll(() => bridge.requests("inf:devices:join-at").map(([at]) => at))
+    .poll(() => bridge.requests("miko:devices:join-at").map(([at]) => at))
     .toEqual(["sam@studio"]);
   await shown('[data-home-steps="connect"] [data-home-stopped]');
 
@@ -98,8 +98,8 @@ test("leaving or cancelling the setup stops it there, and a stop after a change 
   await expect
     .poll(() => noPrivate.textContent)
     .toContain(m.devicesHomeNoPrivate({ computer: "studio" }));
-  expect(bridge.requests("inf:devices:join-at")).toHaveLength(2);
+  expect(bridge.requests("miko:devices:join-at")).toHaveLength(2);
   await userEvent.click(button(noPrivate, m.devicesHomeAskAgain()));
-  await expect.poll(() => bridge.requests("inf:devices:join-at")).toHaveLength(3);
+  await expect.poll(() => bridge.requests("miko:devices:join-at")).toHaveLength(3);
   expect(unansweredOf(bridge)).toEqual([]);
 });

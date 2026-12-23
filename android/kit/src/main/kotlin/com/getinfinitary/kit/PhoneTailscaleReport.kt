@@ -17,7 +17,7 @@ import java.net.NetworkInterface
  * Tailscale app gives it.
  */
 data class PhoneTailscaleReading(val inApp: Boolean, val privateNetwork: Boolean) {
-    /** The one argument of `inf:devices:phone-tailscale`. */
+    /** The one argument of `miko:devices:phone-tailscale`. */
     val argument: JsonObject get() = JsonObject(mapOf("inApp" to JsonPrimitive(inApp), "privateNetwork" to JsonPrimitive(privateNetwork)))
 
     companion object {

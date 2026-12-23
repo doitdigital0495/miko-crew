@@ -31,7 +31,7 @@ describe("a conversation held on a computer that runs work", () => {
     });
     await expect
       .poll(() => at.home.effects.map((effect) => effect.channel))
-      .toEqual(["inf:work:job-exit"]);
+      .toEqual(["miko:work:job-exit"]);
     expect(at.home.effects[0]).toMatchObject({
       callId: "job:job1",
       request: { task: TASK, exit: { jobId: "job1", exitCode: 0, tail: "passed" } },
@@ -58,7 +58,7 @@ describe("a conversation held on a computer that runs work", () => {
     });
     await expect
       .poll(() => at.home.effects.map((effect) => effect.channel))
-      .toEqual(["inf:work:job-exit"]);
+      .toEqual(["miko:work:job-exit"]);
     const exit = at.home.effects[0]?.request.exit;
     expect(exit).toMatchObject({ jobId: "30d411a0" });
     if (stopped) expect(exit).toHaveProperty("stopped", stopped);
@@ -71,14 +71,14 @@ describe("a conversation held on a computer that runs work", () => {
   it("calls a cut-off knowledge write safe to ask again (INF-416 A)", async () => {
     const controller = new AbortController();
     const at = await placed({ toolSignal: controller.signal });
-    await at.order("inf:session:open", [
+    await at.order("miko:session:open", [
       {
         orderId: `open:${TASK}:1`,
         task: TASK,
         spec: { ...at.spec, tools: [...at.spec.tools, "record_knowledge"] },
       },
     ]);
-    const knowledge = at.home.hold("inf:work:record-knowledge");
+    const knowledge = at.home.hold("miko:work:record-knowledge");
     model([
       {
         tools: [
@@ -98,7 +98,7 @@ describe("a conversation held on a computer that runs work", () => {
     ]);
     const from = api.requests.length;
     try {
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "knowledge-cut", task: TASK, text: "Save it." },
       ]);
       await knowledge.reached;
@@ -164,12 +164,12 @@ describe("a conversation held on a computer that runs work", () => {
     const at = await placed({ toolSignal: controller.signal, tools: [startJob] });
     host = at.host;
     await at.open();
-    const progress = at.home.hold("inf:work:progress");
-    const told = at.home.hold("inf:work:job-exit");
+    const progress = at.home.hold("miko:work:progress");
+    const told = at.home.hold("miko:work:job-exit");
     const tasks = new PlacedTasks(at.dataDir);
     model([{ tools: [{ name: "start_job", args: {} }] }, { text: "Waiting for the job." }]);
     try {
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "job-in-tool", task: TASK, text: "Run the iOS tests." },
       ]);
       await progress.reached;
@@ -184,7 +184,7 @@ describe("a conversation held on a computer that runs work", () => {
       await expect.poll(() => tasks.jobs(TASK)).toEqual([]);
       expect(
         at.home.effects
-          .filter((effect) => effect.channel === "inf:work:job-exit")
+          .filter((effect) => effect.channel === "miko:work:job-exit")
           .map((effect) => effect.request.exit),
       ).toEqual([
         {
@@ -206,7 +206,7 @@ describe("a conversation held on a computer that runs work", () => {
   it("keeps a job's row when the request's deadline withdraws its end unanswered", async () => {
     const at = await placed();
     await at.open();
-    const told = at.home.hold("inf:work:job-exit");
+    const told = at.home.hold("miko:work:job-exit");
     const tasks = new PlacedTasks(at.dataDir);
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"], shouldAdvanceTime: true });
     try {
@@ -235,7 +235,7 @@ describe("a conversation held on a computer that runs work", () => {
   it("tells the home once of each job end its last run left untold - a job its stop killed, one its end left unmarked, and an exit the home had not answered - asking again under the job's id when it stops again before the home answers (INF-367)", async () => {
     const at = await placed();
     await at.open();
-    const told = at.home.hold("inf:work:job-exit");
+    const told = at.home.hold("miko:work:job-exit");
     const asks = (id: string) => at.home.asked.filter((ask) => ask.callId === `job:${id}`).length;
     // The rows a run keeps while its jobs run (`JobManager`): its stop marks
     // the one it kills, and an end without its stop leaves the other as is.
@@ -267,7 +267,7 @@ describe("a conversation held on a computer that runs work", () => {
     expect(asks("45d291d9")).toBeGreaterThan(1);
     expect(asks("5e1f0c2a")).toBeGreaterThan(1);
     const heard = at.home.effects
-      .filter((effect) => effect.channel === "inf:work:job-exit")
+      .filter((effect) => effect.channel === "miko:work:job-exit")
       .map((effect) => effect.request.exit as { jobId: string })
       .sort((a, b) => a.jobId.localeCompare(b.jobId));
     expect(heard).toEqual([
@@ -300,13 +300,13 @@ describe("a conversation held on a computer that runs work", () => {
     const spec: PlacedSpec = { ...at.spec, binding: { backend: "claude" }, model: claude.model };
     const tasks = new PlacedTasks(at.dataDir);
     const rows = () => tasks.jobs(TASK).map(({ id, command }) => ({ id, command }));
-    const told = () => at.home.effects.filter((effect) => effect.channel === "inf:work:job-exit");
+    const told = () => at.home.effects.filter((effect) => effect.channel === "miko:work:job-exit");
     const suite = { id: "bybac1mss", description: "Run the long suite" };
     const lint = { id: "b7rk2q0zt", description: "Lint the project" };
     try {
       claude.answer({ text: "Both run in the background." });
-      await at.order("inf:session:open", [{ orderId: "open:tasks", task: TASK, spec }]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:open", [{ orderId: "open:tasks", task: TASK, spec }]);
+      await at.order("miko:session:prompt", [
         {
           orderId: "rows:tasks",
           task: TASK,
@@ -350,8 +350,8 @@ describe("a conversation held on a computer that runs work", () => {
       // it: the home hears that at once (INF-405), and no row is left for a
       // later start to tell as cut off.
       claude.answer({ text: "The suite runs again." });
-      await at.order("inf:session:open", [{ orderId: "open:tasks:2", task: TASK, spec }]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:open", [{ orderId: "open:tasks:2", task: TASK, spec }]);
+      await at.order("miko:session:prompt", [
         { orderId: "rows:tasks:2", task: TASK, text: "Run the suite again." },
       ]);
       await at.ended(2);
@@ -382,17 +382,17 @@ describe("a conversation held on a computer that runs work", () => {
       const claude = await scriptedClaudeWorld();
       const at = await placed({ claude });
       const spec: PlacedSpec = { ...at.spec, binding: { backend: "claude" }, model: claude.model };
-      const reports = at.home.hold("inf:work:report");
+      const reports = at.home.hold("miko:work:report");
       const report = {
         tool: "report" as const,
         args: { text: "All 29 tests passed." },
         answer: "Reported.",
       };
       try {
-        await at.order("inf:session:open", [{ orderId: "open:1", task: TASK, spec }]);
+        await at.order("miko:session:open", [{ orderId: "open:1", task: TASK, spec }]);
         if (turn === "carried-on") {
           claude.answer({ text: "The check runs in the background." });
-          await at.order("inf:session:prompt", [
+          await at.order("miko:session:prompt", [
             { orderId: "prompt:1", task: TASK, text: "Run the check in the background." },
           ]);
           await at.ended(1);
@@ -402,26 +402,26 @@ describe("a conversation held on a computer that runs work", () => {
           claude.continueTurn();
         } else {
           claude.answer(report);
-          await at.order("inf:session:prompt", [
+          await at.order("miko:session:prompt", [
             { orderId: "prompt:1", task: TASK, text: "Run the check and report it." },
           ]);
         }
         await reports.reached;
 
         const moved = { ...spec, instructions: `${spec.instructions} Updated.` };
-        const kept = await at.order("inf:session:open", [
+        const kept = await at.order("miko:session:open", [
           { orderId: "open:2", task: TASK, spec: moved },
         ]);
         expect(kept.state?.streaming).toBe(true);
         expect(kept.state?.renewal).toBeUndefined();
-        await at.order("inf:session:detach", [{ orderId: "detach:1", task: TASK }]);
+        await at.order("miko:session:detach", [{ orderId: "detach:1", task: TASK }]);
         expect(claude.released()).toBe(false);
 
         reports.open();
         const end = turn === "carried-on" ? "continuation_ended" : "turn_ended";
         await expect.poll(() => at.home.events.some(({ event }) => event.type === end)).toBe(true);
         expect(
-          at.home.effects.filter((effect) => effect.channel === "inf:work:report"),
+          at.home.effects.filter((effect) => effect.channel === "miko:work:report"),
         ).toHaveLength(1);
         if (turn === "carried-on")
           expect(at.home.events.find(({ event }) => event.type === end)?.event).toEqual({
@@ -430,14 +430,14 @@ describe("a conversation held on a computer that runs work", () => {
 
         // Ended, the home's open asked again starts over for the moved
         // instructions, and its answer says so.
-        const again = await at.order("inf:session:open", [
+        const again = await at.order("miko:session:open", [
           { orderId: "open:3", task: TASK, spec: { ...moved, resume: kept.state?.resume } },
         ]);
         expect(claude.released()).toBe(true);
         expect(again.state?.streaming).toBe(false);
         expect(again.state?.renewal).toMatchObject({ from: kept.state?.sessionId });
         claude.answer({ text: "Under the new instructions." });
-        await at.order("inf:session:prompt", [
+        await at.order("miko:session:prompt", [
           { orderId: "prompt:2", task: TASK, text: "Carry on." },
         ]);
         await expect
@@ -464,7 +464,7 @@ describe("a conversation held on a computer that runs work", () => {
       tasks.jobs(TASK).map(({ id, exit }) => (exit ? { id, ended: exit.interrupted } : { id }));
     const told = () =>
       at.home.effects
-        .filter((effect) => effect.channel === "inf:work:job-exit")
+        .filter((effect) => effect.channel === "miko:work:job-exit")
         .map((effect) => effect.request.exit);
     const asks = (id: string) => at.home.asked.filter((ask) => ask.callId === `job:${id}`).length;
     const endedWithClient = (id: string, description: string) => ({
@@ -477,10 +477,10 @@ describe("a conversation held on a computer that runs work", () => {
     });
     const running = async (round: number, instructions: string, task: ClientBackgroundTask) => {
       claude.answer({ text: "It runs in the background." });
-      await at.order("inf:session:open", [
+      await at.order("miko:session:open", [
         { orderId: `open:${round}`, task: TASK, spec: { ...spec, instructions } },
       ]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: `prompt:${round}`, task: TASK, text: "Run it in the background." },
       ]);
       await at.ended(round);
@@ -490,12 +490,12 @@ describe("a conversation held on a computer that runs work", () => {
     const suite = { id: "bybac1mss", description: "Run the long suite" };
     const build = { id: "b2kq7d0wa", description: "Build the app" };
     const lint = { id: "b7rk2q0zt", description: "Lint the project" };
-    const answers = at.home.hold("inf:work:job-exit");
+    const answers = at.home.hold("miko:work:job-exit");
     try {
       // The home's detach ends the idle client: the home is asked at once,
       // and the row keeps the client's end until it answers.
       await running(1, spec.instructions, suite);
-      await at.order("inf:session:detach", [{ orderId: "detach:1", task: TASK }]);
+      await at.order("miko:session:detach", [{ orderId: "detach:1", task: TASK }]);
       await answers.reached;
       expect(rows()).toEqual([{ id: suite.id, ended: "client" }]);
       // A restart before the home answered asks again under the same id.
@@ -507,7 +507,7 @@ describe("a conversation held on a computer that runs work", () => {
 
       // A reopen for new instructions lets go of the idle client too.
       await running(2, spec.instructions, build);
-      await at.order("inf:session:open", [
+      await at.order("miko:session:open", [
         {
           orderId: "open:reopen",
           task: TASK,
@@ -522,7 +522,7 @@ describe("a conversation held on a computer that runs work", () => {
 
       // A close ends the task: its tasks go untold, and no row is left.
       await running(3, `${spec.instructions} Its contract moved.`, lint);
-      await at.order("inf:session:close", [{ orderId: "close:1", task: TASK }]);
+      await at.order("miko:session:close", [{ orderId: "close:1", task: TASK }]);
       expect(rows()).toEqual([]);
       await at.restartComputer();
       expect(told()).toHaveLength(2);
@@ -542,18 +542,18 @@ describe("a conversation held on a computer that runs work", () => {
     const tasks = new PlacedTasks(at.dataDir);
     try {
       claude.answer({ text: "The suite runs in the background." });
-      await at.order("inf:session:open", [{ orderId: "open:older", task: TASK, spec }]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:open", [{ orderId: "open:older", task: TASK, spec }]);
+      await at.order("miko:session:prompt", [
         { orderId: "prompt:older", task: TASK, text: "Run the suite in the background." },
       ]);
       await at.ended(1);
       claude.listBackgroundTasks([{ id: "bybac1mss", description: "Run the long suite" }]);
       await expect.poll(() => tasks.jobs(TASK).length).toBe(1);
-      await at.order("inf:session:detach", [{ orderId: "detach:older", task: TASK }]);
+      await at.order("miko:session:detach", [{ orderId: "detach:older", task: TASK }]);
       await expect.poll(() => tasks.jobs(TASK)).toEqual([]);
       expect(
         at.home.effects
-          .filter((effect) => effect.channel === "inf:work:job-exit")
+          .filter((effect) => effect.channel === "miko:work:job-exit")
           .map((effect) => effect.request.exit),
       ).toEqual([
         {

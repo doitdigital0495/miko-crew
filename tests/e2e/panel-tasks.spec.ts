@@ -140,7 +140,7 @@ test.describe("a panel of the captain's own works with his tasks", () => {
   let launched: LaunchedApp;
 
   test.beforeEach(async () => {
-    const userDataDir = scratchDir("infinitary-e2e-panel-tasks-");
+    const userDataDir = scratchDir("miko-crew-e2e-panel-tasks-");
     seedDesk(userDataDir);
     seedPersonalWorkspace(userDataDir, FIXTURE, PANEL);
     launched = await launchApp({ scenarios: [installPanel], userDataDir, withMockProvider: true });
@@ -253,9 +253,9 @@ test.describe("a panel from elsewhere moves tasks only after the captain agrees"
   let source: string;
 
   test.beforeEach(async () => {
-    const userDataDir = scratchDir("infinitary-e2e-panel-tasks-added-");
+    const userDataDir = scratchDir("miko-crew-e2e-panel-tasks-added-");
     seedDesk(userDataDir);
-    source = join(scratchDir("infinitary-e2e-panel-tasks-source-"), PANEL);
+    source = join(scratchDir("miko-crew-e2e-panel-tasks-source-"), PANEL);
     cpSync(FIXTURE, source, { recursive: true });
     const manifest = JSON.parse(readFileSync(join(source, "manifest.json"), "utf8"));
     writeFileSync(

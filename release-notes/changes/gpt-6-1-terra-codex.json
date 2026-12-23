@@ -16,7 +16,7 @@
       "kind": "improvement",
       "area": "subscriptions",
       "title": "Starting levels for new models can change without an update",
-      "body": "Infinitary checks once a day for the levels new models should start in, so a newly released model can start in the right level without waiting for an Infinitary update. Levels you have already set stay as they are.",
+      "body": "Miko Crew checks once a day for the levels new models should start in, so a newly released model can start in the right level without waiting for a Miko Crew update. Levels you have already set stay as they are.",
       "noPicture": "The change is where a newly seen model starts, which the Models board shows the same way as before.",
       "provenance": {
         "origin": "change"

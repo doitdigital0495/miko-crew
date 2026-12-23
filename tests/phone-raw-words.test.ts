@@ -42,17 +42,17 @@ it("finds the words a person reads typed into a Swift view, and nothing that nam
 });
 
 it("reads the phone app's own Swift and its package, never tests or generated files", () => {
-  expect(isPhoneCheckedFile("ios/Infinitary/InfinitaryApp/PhoneCards.swift")).toBe(true);
+  expect(isPhoneCheckedFile("ios/MikoCrew/MikoCrewApp/PhoneCards.swift")).toBe(true);
   expect(
-    isPhoneCheckedFile("ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneTaskFacts.swift"),
+    isPhoneCheckedFile("ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneTaskFacts.swift"),
   ).toBe(true);
-  expect(isPhoneCheckedFile("ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift")).toBe(
+  expect(isPhoneCheckedFile("ios/MikoCrew/MikoCrewApp/PhoneCardWords.generated.swift")).toBe(
     false,
   );
-  expect(isPhoneCheckedFile("ios/Infinitary/InfinitaryUITests/PhoneJourney.swift")).toBe(false);
+  expect(isPhoneCheckedFile("ios/MikoCrew/MikoCrewUITests/PhoneJourney.swift")).toBe(false);
   expect(
     isPhoneCheckedFile(
-      "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneWordsTests.swift",
+      "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/PhoneWordsTests.swift",
     ),
   ).toBe(false);
 });

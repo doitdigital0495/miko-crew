@@ -94,18 +94,18 @@ export function checkVerdicts(
         : main
           ? CHECK_FAILS_ON_MAIN_WORDS
           : CHECK_VERDICT_MISSING;
-      const summary = `<span class="inf-check-v">${verdict}</span> <span class="inf-mono inf-check-name">${escapeCardText(check)}</span>`;
+      const summary = `<span class="miko-check-v">${verdict}</span> <span class="miko-mono miko-check-name">${escapeCardText(check)}</span>`;
       // The host's fact stays in the open under the check, whatever the
       // crewmate's verdict says, so the two never hide each other.
       const fact = main
-        ? `<p class="inf-check-outside" data-check-outside="${escapeCardText(check)}">${escapeCardText(failsOnMainSentence(main, now))}</p>`
+        ? `<p class="miko-check-outside" data-check-outside="${escapeCardText(check)}">${escapeCardText(failsOnMainSentence(main, now))}</p>`
         : "";
       if (!diagnosis)
-        return `<p class="inf-check-verdict" data-check-verdict>${summary}</p>${fact}`;
+        return `<p class="miko-check-verdict" data-check-verdict>${summary}</p>${fact}`;
       // A stable disclosure identity keeps the captain's open evidence through
       // live age refreshes, but not when its version or diagnosis changes.
       const identity = escapeCardText(JSON.stringify([headSha, check, diagnosis]));
-      return `<details class="inf-check-verdict" data-check-verdict data-inf-disclosure="${identity}"><summary>${summary}</summary><p class="inf-check-evidence">${escapeCardText(diagnosis.evidence)}</p></details>${fact}`;
+      return `<details class="miko-check-verdict" data-check-verdict data-miko-disclosure="${identity}"><summary>${summary}</summary><p class="miko-check-evidence">${escapeCardText(diagnosis.evidence)}</p></details>${fact}`;
     })
     .join("");
 }

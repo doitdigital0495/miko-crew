@@ -54,7 +54,7 @@ export function watchRefusedLaunch(deps: {
     relaunchWith,
   } = deps;
   // On a Mac this launch never opens a window of its own while it waits: no Dock icon and no
-  // menu bar, so the one Infinitary in the Dock is the holder the person may be told to click,
+  // menu bar, so the one Miko Crew in the Dock is the holder the person may be told to click,
   // and a word it shows comes from its copy, which shows no Dock icon either (`askPersonWord`).
   if (hostPlatform() === "darwin") app.setActivationPolicy("prohibited");
   const answer = join(dataDir, windowAnswerFile(answerAsk));
@@ -194,7 +194,7 @@ export function watchRefusedLaunch(deps: {
       // One app writes a data folder: pnpm dev says in its terminal why it ended.
       if (sourceOnOwnData && kind === "window")
         console.warn(
-          `[data folder] Infinitary is already open on ${dataDir}; quit it to run this copy on your saved data.`,
+          `[data folder] Miko Crew is already open on ${dataDir}; quit it to run this copy on your saved data.`,
         );
       break;
     }

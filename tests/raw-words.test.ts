@@ -12,7 +12,7 @@ export function Strip({ count, onKey }: { count: number; onKey: (key: string) =>
   const press = (event: KeyboardEvent) => { if (event.key === "Escape") onKey("close"); };
   console.warn("a log line stays English");
   return (
-    <div className="inf-row fm-strip" data-strip="open" style={{ padding: "3px 8px", transition: "opacity var(--dur-fast) ease" }}>
+    <div className="miko-row fm-strip" data-strip="open" style={{ padding: "3px 8px", transition: "opacity var(--dur-fast) ease" }}>
       <button type="button" aria-label="Close the strip" onKeyDown={press}>×</button>
       <span title={m.fileAdd()}>{m.composerLines({ count })}</span>
       Nothing to show yet

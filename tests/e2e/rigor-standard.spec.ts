@@ -57,7 +57,7 @@ let launched: LaunchedApp;
 let github: GitHubStub;
 
 test.beforeEach(async () => {
-  const userDataDir = scratchDir("infinitary-rigor-standard-");
+  const userDataDir = scratchDir("miko-crew-rigor-standard-");
   const repo = seedRepo(userDataDir);
   github = await startGitHubStub();
   github.servePull({ number: 56, title: "fix: the meter reads on the first paint" });

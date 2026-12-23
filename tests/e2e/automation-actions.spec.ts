@@ -36,7 +36,7 @@ const AUDIT = "Weekly dependency audit";
 const DIGEST = "Morning digest";
 
 test("Settings → Automation's changes and the first mate's take one path and name who made them", async () => {
-  const userDataDir = scratchDir("infinitary-automation-actions-");
+  const userDataDir = scratchDir("miko-crew-automation-actions-");
   const db = openDatabase(userDataDir);
   const scheduler = new Scheduler({
     store: new ScheduleStore(db),

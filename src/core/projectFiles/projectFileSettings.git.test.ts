@@ -48,7 +48,7 @@ function git(dir: string, ...args: string[]): string {
 
 /** A repository on main with one empty commit, and the merges the captain clicked in it. */
 function repository(id: string) {
-  const dir = scratchDir(`infinitary-file-settings-${id}-`);
+  const dir = scratchDir(`miko-crew-file-settings-${id}-`);
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init", "--initial-branch=main");
   git(dir, "commit", "--allow-empty", "-m", "init");
@@ -104,7 +104,7 @@ type Repository = ReturnType<typeof repository>;
 function world(repos: Repository[]) {
   const db = freshDatabase();
   cleanups.push(() => db.close());
-  const registry = new RepoRegistry(db, scratchDir("infinitary-fleet-"));
+  const registry = new RepoRegistry(db, scratchDir("miko-crew-fleet-"));
   const [first, ...rest] = repos as [Repository, ...Repository[]];
   seedProject(db, { id: first.id, name: first.id, path: first.dir, rigor: "quick", key: "HAR" });
   const projectId = registry.projectOf(first.id)?.id as string;

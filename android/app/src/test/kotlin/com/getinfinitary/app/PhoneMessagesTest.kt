@@ -27,7 +27,7 @@ import java.util.Locale
 @RunWith(RobolectricTestRunner::class)
 class PhoneMessagesTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val catalogDir = File(System.getProperty("infinitary.catalog") ?: error("The build names the catalog folder"))
+    private val catalogDir = File(System.getProperty("mikocrew.catalog") ?: error("The build names the catalog folder"))
 
     private fun speak(tag: String) {
         RuntimeEnvironment.setQualifiers(qualifier(tag))

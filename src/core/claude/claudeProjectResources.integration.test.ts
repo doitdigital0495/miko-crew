@@ -100,7 +100,7 @@ function plantSkill(root: string, name: string, frontmatter = ""): void {
 
 /** A box with a working copy in it, planted where the client's project source would look. */
 function box(client?: string) {
-  const home = scratchDir("infinitary-claude-project-home-");
+  const home = scratchDir("miko-crew-claude-project-home-");
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0, client },
   });
@@ -137,7 +137,7 @@ function box(client?: string) {
   put(join(home, "CLAUDE.md"), "Planted in HOME.\n");
   put(join(home, ".claude", "CLAUDE.md"), "Planted in HOME's Claude folder.\n");
   plantSkill(join(home, ".claude", "skills"), "home-skill");
-  const recordDir = scratchDir("infinitary-claude-project-record-");
+  const recordDir = scratchDir("miko-crew-claude-project-record-");
   const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
   const logs: string[] = [];
   const factory = createClaudeSessionFactory({

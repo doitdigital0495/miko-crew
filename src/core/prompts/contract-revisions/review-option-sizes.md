@@ -4,7 +4,7 @@ INF-3716, from the captain's question whether the reason for a review card's rec
 
 What the first mate is now told:
 
-- The review findings wake: every option shows the reviewer's rough size, and `data-inf-recommended` goes on the reviewer's recommended way, named as the reviewer's pick with its reason.
+- The review findings wake: every option shows the reviewer's rough size, and `data-miko-recommended` goes on the reviewer's recommended way, named as the reviewer's pick with its reason.
 - Where the first mate would pick differently, it says so on that option under its own name, with its reason and where that reason comes from; when the reviewer recommends none, it marks nothing or marks its own pick, named as its own.
 - A builder's view appears only when the builder gave one, on its option, under the builder's name.
 

@@ -18,7 +18,7 @@ import { scratchDir } from "../helpers/scratchDirs";
  * @journey-area src/core/claude/
  *
  * A stand-in for Claude's own client, for e2e. It speaks the three commands
- * Infinitary drives - `--version`, `auth login --claudeai` and `auth status
+ * Miko Crew drives - `--version`, `auth login --claudeai` and `auth status
  * --json` - and, when a spec names a listing, the SDK's `initialize`
  * handshake that carries the account's model list (the runtime catalog
  * read, docs/model-lists.md) - against
@@ -408,7 +408,7 @@ function boxedExecutables(): BoxedExecutables {
   // No mutable client state is shared. Isolated Vitest workers finish one
   // integration file per process; scratchDir removes preparation after that
   // file (or at Playwright worker exit). Keep the existing cleanup and leak gate.
-  const dir = scratchDir("infinitary-claude-executables-");
+  const dir = scratchDir("miko-crew-claude-executables-");
   const shimDir = writeKeychainShim(dir);
   const path = writeClientScript(
     dir,

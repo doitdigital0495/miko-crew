@@ -349,7 +349,7 @@ describe("when a beat goes out", () => {
     f.tasks.turns.markIdle("phone-time");
     const change = {
       taskId: "phone-time",
-      branch: "inf/phone-time",
+      branch: "miko/phone-time",
       head: "c85a434".padEnd(40, "0"),
       title: "feat(phone): show where a task's time went",
       body: "Shows where a task's time went.",

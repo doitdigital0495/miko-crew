@@ -52,7 +52,7 @@ describe("a computer's sign-ins view", () => {
         version: () => undefined,
       },
       emit: (channel, payload) => {
-        if (channel === "inf:devices:sign-ins") pushed.push(payload as DeviceSignInsView[]);
+        if (channel === "miko:devices:sign-ins") pushed.push(payload as DeviceSignInsView[]);
       },
       broadcastEvent: () => {},
       reachOf: () => reach,
@@ -91,19 +91,19 @@ describe("a computer's sign-ins view", () => {
       const args = [
         { tokenCommand: { command: "company-token --audience claude", refreshSeconds: 300 } },
       ];
-      await expect(signIns.custom(MINI.id, "inf:sign-ins:custom-connect", args)).rejects.toThrow(
+      await expect(signIns.custom(MINI.id, "miko:sign-ins:custom-connect", args)).rejects.toThrow(
         "before saving a token command",
       );
       expect(ask).not.toHaveBeenCalled();
       changes.push("custom-token-command");
-      await expect(signIns.custom(MINI.id, "inf:sign-ins:custom-connect", args)).resolves.toEqual({
+      await expect(signIns.custom(MINI.id, "miko:sign-ins:custom-connect", args)).resolves.toEqual({
         listed: [],
       });
-      expect(ask).toHaveBeenCalledWith(MINI.id, "inf:sign-ins:custom-connect", args);
+      expect(ask).toHaveBeenCalledWith(MINI.id, "miko:sign-ins:custom-connect", args);
       // A computer on this major has them without listing the name.
       contract = PROTOCOL_VERSION;
       changes.length = 0;
-      await expect(signIns.custom(MINI.id, "inf:sign-ins:custom-connect", args)).resolves.toEqual({
+      await expect(signIns.custom(MINI.id, "miko:sign-ins:custom-connect", args)).resolves.toEqual({
         listed: [],
       });
       expect(ask).toHaveBeenCalledTimes(2);
@@ -131,17 +131,17 @@ describe("a computer's sign-ins view", () => {
       const tokenCommand = { command: "company-token --audience claude", refreshSeconds: 300 };
       const withReader = [{ tokenCommand, allowanceReader: "~/bin/hub-allowance" }];
       await expect(
-        signIns.custom(MINI.id, "inf:sign-ins:custom-connect", withReader),
+        signIns.custom(MINI.id, "miko:sign-ins:custom-connect", withReader),
       ).rejects.toThrow("before saving an allowance reader");
       expect(ask).not.toHaveBeenCalled();
       await expect(
-        signIns.custom(MINI.id, "inf:sign-ins:custom-connect", [{ tokenCommand }]),
+        signIns.custom(MINI.id, "miko:sign-ins:custom-connect", [{ tokenCommand }]),
       ).resolves.toEqual({ listed: [] });
       changes.push("custom-allowance-reader");
       await expect(
-        signIns.custom(MINI.id, "inf:sign-ins:custom-connect", withReader),
+        signIns.custom(MINI.id, "miko:sign-ins:custom-connect", withReader),
       ).resolves.toEqual({ listed: [] });
-      expect(ask).toHaveBeenLastCalledWith(MINI.id, "inf:sign-ins:custom-connect", withReader);
+      expect(ask).toHaveBeenLastCalledWith(MINI.id, "miko:sign-ins:custom-connect", withReader);
       expect(ask).toHaveBeenCalledTimes(2);
     } finally {
       signIns.dispose();
@@ -190,7 +190,7 @@ describe("a computer's sign-ins view", () => {
     };
     try {
       const checks = ["alpha", "beta", "gamma"].map((model) =>
-        signIns.custom(MINI.id, "inf:sign-ins:custom-check", ["draft-1", model]),
+        signIns.custom(MINI.id, "miko:sign-ins:custom-check", ["draft-1", model]),
       );
       await settle();
       expect(asked).toEqual(["alpha"]);
@@ -206,7 +206,7 @@ describe("a computer's sign-ins view", () => {
       changes.push("custom-checks-at-once");
       asked.length = 0;
       const atOnce = ["delta", "epsilon"].map((model) =>
-        signIns.custom(MINI.id, "inf:sign-ins:custom-check", ["draft-1", model]),
+        signIns.custom(MINI.id, "miko:sign-ins:custom-check", ["draft-1", model]),
       );
       await settle();
       expect(asked).toEqual(["delta", "epsilon"]);
@@ -220,7 +220,7 @@ describe("a computer's sign-ins view", () => {
   it("sends Keep going on credits only to a computer that lists the change, for an account it has", async () => {
     const changes: string[] = [];
     const ask = vi.fn(async (_deviceId: string, channel: string) =>
-      channel === "inf:sign-ins:list"
+      channel === "miko:sign-ins:list"
         ? {
             providers: [],
             accounts: [
@@ -254,7 +254,7 @@ describe("a computer's sign-ins view", () => {
       await signIns.refresh(MINI.id);
       expect(signIns.view()[0]?.keepGoing).toBe(false);
       await expect(signIns.keepGoing(MINI.id, "acct-codex", true)).rejects.toThrow(
-        "Update Infinitary on Mac mini to keep going on credits there.",
+        "Update Miko Crew on Mac mini to keep going on credits there.",
       );
       changes.push("computer-keep-going");
       expect(signIns.view()[0]?.keepGoing).toBe(true);
@@ -262,8 +262,8 @@ describe("a computer's sign-ins view", () => {
         "Mac mini has no account with that id.",
       );
       await expect(signIns.keepGoing(MINI.id, "acct-codex", true)).resolves.toEqual({ ok: true });
-      expect(ask.mock.calls.filter(([, channel]) => channel === "inf:sign-ins:keep-going")).toEqual(
-        [[MINI.id, "inf:sign-ins:keep-going", [{ accountId: "acct-codex", on: true }]]],
+      expect(ask.mock.calls.filter(([, channel]) => channel === "miko:sign-ins:keep-going")).toEqual(
+        [[MINI.id, "miko:sign-ins:keep-going", [{ accountId: "acct-codex", on: true }]]],
       );
     } finally {
       signIns.dispose();
@@ -276,7 +276,7 @@ describe("a computer's sign-ins view", () => {
   it("sends an allowance reader only to a computer that lists the change, for an account it has", async () => {
     const changes: string[] = [];
     const ask = vi.fn(async (_deviceId: string, channel: string) =>
-      channel === "inf:sign-ins:list"
+      channel === "miko:sign-ins:list"
         ? {
             providers: [],
             accounts: [
@@ -294,7 +294,7 @@ describe("a computer's sign-ins view", () => {
             ],
             quota: null,
           }
-        : channel === "inf:sign-ins:allowance-reader-check"
+        : channel === "miko:sign-ins:allowance-reader-check"
           ? { ok: false, reason: "reader_timeout" }
           : { ok: true },
     );
@@ -310,15 +310,15 @@ describe("a computer's sign-ins view", () => {
       broadcastEvent: () => {},
     });
     const sent = () =>
-      ask.mock.calls.filter(([, channel]) => channel.startsWith("inf:sign-ins:allowance-reader"));
+      ask.mock.calls.filter(([, channel]) => channel.startsWith("miko:sign-ins:allowance-reader"));
     try {
       await signIns.refresh(MINI.id);
       expect(signIns.view()[0]?.allowanceReader).toBe(false);
       await expect(signIns.setAllowanceReader(MINI.id, "acct-hub", "hub-usage")).rejects.toThrow(
-        "Update Infinitary on Mac mini to read an allowance there.",
+        "Update Miko Crew on Mac mini to read an allowance there.",
       );
       await expect(signIns.checkAllowanceReader(MINI.id, "hub-usage")).rejects.toThrow(
-        "Update Infinitary on Mac mini to read an allowance there.",
+        "Update Miko Crew on Mac mini to read an allowance there.",
       );
       expect(sent()).toEqual([]);
       changes.push("allowance-reader");
@@ -339,11 +339,11 @@ describe("a computer's sign-ins view", () => {
       expect(sent()).toEqual([
         [
           MINI.id,
-          "inf:sign-ins:allowance-reader",
+          "miko:sign-ins:allowance-reader",
           [{ accountId: "acct-hub", command: "hub-usage" }],
         ],
-        [MINI.id, "inf:sign-ins:allowance-reader", [{ accountId: "acct-hub", command: null }]],
-        [MINI.id, "inf:sign-ins:allowance-reader-check", [{ command: "hub-usage" }]],
+        [MINI.id, "miko:sign-ins:allowance-reader", [{ accountId: "acct-hub", command: null }]],
+        [MINI.id, "miko:sign-ins:allowance-reader-check", [{ command: "hub-usage" }]],
       ]);
     } finally {
       signIns.dispose();
@@ -355,7 +355,7 @@ describe("a computer's sign-ins view", () => {
     const changes: string[] = [];
     const broadcast = vi.fn();
     const ask = vi.fn(async (_deviceId: string, channel: string, _args: unknown[]) =>
-      channel === "inf:sign-ins:list"
+      channel === "miko:sign-ins:list"
         ? {
             providers: [],
             accounts: [
@@ -393,10 +393,10 @@ describe("a computer's sign-ins view", () => {
       await signIns.refresh(MINI.id);
       expect(signIns.view()[0]?.savedReset).toBeUndefined();
       await expect(signIns.redeemSavedReset(MINI.id, "acct-codex", true)).rejects.toThrow(
-        "Update Infinitary on Mac mini to use a saved reset there.",
+        "Update Miko Crew on Mac mini to use a saved reset there.",
       );
       expect(ask.mock.calls.map(([, channel]) => channel)).not.toContain(
-        "inf:sign-ins:use-saved-reset",
+        "miko:sign-ins:use-saved-reset",
       );
       // Its reason stays under the account's row, where a card's press lands.
       expect(signIns.view()[0]?.flows).toEqual([
@@ -404,7 +404,7 @@ describe("a computer's sign-ins view", () => {
           accountId: "acct-codex",
           ended: expect.objectContaining({
             outcome: "failed",
-            error: "Update Infinitary on Mac mini to use a saved reset there.",
+            error: "Update Miko Crew on Mac mini to use a saved reset there.",
           }),
         }),
       ]);
@@ -412,10 +412,10 @@ describe("a computer's sign-ins view", () => {
       expect(signIns.view()[0]?.savedReset).toBe(true);
       const used = signIns.redeemSavedReset(MINI.id, "acct-codex", true);
       await vi.waitFor(() =>
-        expect(ask.mock.calls.some(([, c]) => c === "inf:sign-ins:use-saved-reset")).toBe(true),
+        expect(ask.mock.calls.some(([, c]) => c === "miko:sign-ins:use-saved-reset")).toBe(true),
       );
       const [, , [order]] = ask.mock.calls.find(
-        ([, channel]) => channel === "inf:sign-ins:use-saved-reset",
+        ([, channel]) => channel === "miko:sign-ins:use-saved-reset",
       ) as [string, string, [{ signInId: string; accountId: string; signIn: boolean }]];
       expect(order).toMatchObject({ accountId: "acct-codex", signIn: true });
       // Its sign-in shows under the account's row while it runs, in place of the refusal.
@@ -426,8 +426,8 @@ describe("a computer's sign-ins view", () => {
         m.accountsSavedResetBusy({ account: "Codex · Work" }),
       );
       await signIns.start(MINI.id, "anthropic-claude", "oauth");
-      expect(ask.mock.calls.map(([, channel]) => channel)).not.toContain("inf:sign-ins:cancel");
-      expect(ask.mock.calls.filter(([, c]) => c === "inf:sign-ins:use-saved-reset")).toHaveLength(
+      expect(ask.mock.calls.map(([, channel]) => channel)).not.toContain("miko:sign-ins:cancel");
+      expect(ask.mock.calls.filter(([, c]) => c === "miko:sign-ins:use-saved-reset")).toHaveLength(
         1,
       );
       signIns.step(MINI.id, {
@@ -447,12 +447,12 @@ describe("a computer's sign-ins view", () => {
 
       const failed = signIns.redeemSavedReset(MINI.id, "acct-codex", false);
       await vi.waitFor(() =>
-        expect(ask.mock.calls.filter(([, c]) => c === "inf:sign-ins:use-saved-reset")).toHaveLength(
+        expect(ask.mock.calls.filter(([, c]) => c === "miko:sign-ins:use-saved-reset")).toHaveLength(
           2,
         ),
       );
       const [, , [second]] = ask.mock.calls
-        .filter(([, channel]) => channel === "inf:sign-ins:use-saved-reset")
+        .filter(([, channel]) => channel === "miko:sign-ins:use-saved-reset")
         .at(-1) as [string, string, [{ signInId: string }]];
       signIns.step(MINI.id, {
         signInId: second.signInId,
@@ -462,12 +462,12 @@ describe("a computer's sign-ins view", () => {
 
       // Cancel under the row asks that computer to stop, and the use stays until its own end arrives.
       const orders = () =>
-        ask.mock.calls.filter(([, channel]) => channel === "inf:sign-ins:use-saved-reset");
+        ask.mock.calls.filter(([, channel]) => channel === "miko:sign-ins:use-saved-reset");
       const stopped = signIns.redeemSavedReset(MINI.id, "acct-codex", false);
       await vi.waitFor(() => expect(orders()).toHaveLength(3));
       const [, , [third]] = orders().at(-1) as [string, string, [{ signInId: string }]];
       await signIns.cancel(third.signInId);
-      expect(ask).toHaveBeenCalledWith(MINI.id, "inf:sign-ins:cancel", [
+      expect(ask).toHaveBeenCalledWith(MINI.id, "miko:sign-ins:cancel", [
         { signInId: third.signInId },
       ]);
       expect(signIns.view()[0]?.flows).toContainEqual(
@@ -498,7 +498,7 @@ describe("a computer's sign-ins view", () => {
     let refuseOff = false;
     let inReach = true;
     const ask = vi.fn(async (_deviceId: string, channel: string, args: unknown[]) => {
-      if (channel === "inf:sign-ins:list")
+      if (channel === "miko:sign-ins:list")
         return {
           providers: [],
           accounts: [
@@ -539,7 +539,7 @@ describe("a computer's sign-ins view", () => {
       broadcastEvent: () => {},
     });
     const orders = () =>
-      ask.mock.calls.filter(([, channel]) => channel === "inf:sign-ins:use-saved-resets");
+      ask.mock.calls.filter(([, channel]) => channel === "miko:sign-ins:use-saved-resets");
     try {
       await signIns.refresh(MINI.id);
       // Off: that computer saves it and answers, and no flow shows under the row.
@@ -587,7 +587,7 @@ describe("a computer's sign-ins view", () => {
   it("sends account settings and an allowance read only to a computer that lists the change", async () => {
     const changes: string[] = [];
     const ask = vi.fn(async (_deviceId: string, channel: string) =>
-      channel === "inf:sign-ins:list"
+      channel === "miko:sign-ins:list"
         ? {
             providers: [],
             accounts: [
@@ -629,13 +629,13 @@ describe("a computer's sign-ins view", () => {
       await signIns.refresh(MINI.id);
       expect(signIns.view()[0]?.accountSettings).toBe(false);
       await expect(signIns.setAccount(MINI.id, pause)).rejects.toThrow(
-        "Update Infinitary on Mac mini to change its accounts from here.",
+        "Update Miko Crew on Mac mini to change its accounts from here.",
       );
       // An older computer is only asked for its sign-ins again.
-      const listed = sent("inf:sign-ins:list").length;
+      const listed = sent("miko:sign-ins:list").length;
       await signIns.readAllowance();
-      expect(sent("inf:sign-ins:read-allowance")).toEqual([]);
-      expect(sent("inf:sign-ins:list").length).toBe(listed + 1);
+      expect(sent("miko:sign-ins:read-allowance")).toEqual([]);
+      expect(sent("miko:sign-ins:list").length).toBe(listed + 1);
 
       changes.push("computer-account-settings");
       expect(signIns.view()[0]?.accountSettings).toBe(true);
@@ -648,21 +648,21 @@ describe("a computer's sign-ins view", () => {
         providerId: "openai-codex",
         accountId: null,
       });
-      expect(sent("inf:sign-ins:set-enabled")).toEqual([
-        [MINI.id, "inf:sign-ins:set-enabled", [{ accountId: "acct-codex", enabled: false }]],
+      expect(sent("miko:sign-ins:set-enabled")).toEqual([
+        [MINI.id, "miko:sign-ins:set-enabled", [{ accountId: "acct-codex", enabled: false }]],
       ]);
-      expect(sent("inf:sign-ins:pin")).toEqual([
-        [MINI.id, "inf:sign-ins:pin", [{ providerId: "openai-codex", accountId: null }]],
+      expect(sent("miko:sign-ins:pin")).toEqual([
+        [MINI.id, "miko:sign-ins:pin", [{ providerId: "openai-codex", accountId: null }]],
       ]);
       await signIns.readAllowance();
-      expect(sent("inf:sign-ins:read-allowance")).toEqual([
-        [MINI.id, "inf:sign-ins:read-allowance", []],
+      expect(sent("miko:sign-ins:read-allowance")).toEqual([
+        [MINI.id, "miko:sign-ins:read-allowance", []],
       ]);
       // INF-4280's audit, fix 2: a host it holds no sign-in to is refused before anything is sent.
       await expect(signIns.signOutForge(MINI.id, "gitlab.com")).rejects.toThrow(
         "Mac mini has no sign-in to gitlab.com. Signed in: github.com.",
       );
-      expect(sent("inf:sign-ins:forge-out")).toEqual([]);
+      expect(sent("miko:sign-ins:forge-out")).toEqual([]);
     } finally {
       signIns.dispose();
     }

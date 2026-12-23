@@ -9,12 +9,12 @@ import { real, undoProjectSettings, within } from "../reset/projectGit";
 type ResetHandlers = {
   [C in Extract<
     CoreInvokeChannel,
-    "inf:app:reset-scope" | "inf:app:reset-prepare" | "inf:home-reset:start"
+    "miko:app:reset-scope" | "miko:app:reset-prepare" | "miko:home-reset:start"
   >]: (...args: InvokeRequest<C>) => Promise<InvokeResponse<C>> | InvokeResponse<C>;
 };
 
 /**
- * Reset Infinitary's first-mate side (docs/reset.md): the counts its
+ * Reset Miko Crew's first-mate side (docs/reset.md): the counts its
  * question shows, the undoing the window's own program asks once the person
  * confirmed, and a reset a computer that controls this one asks once the
  * person confirmed it there. No agent reaches the last two: neither the
@@ -28,13 +28,13 @@ export function resetHandlers(
   /** The computer whose request started this reset, left on the list since it resets itself. */
   let asker: string | undefined;
   return {
-    "inf:app:reset-scope": () => resetScope(deps),
-    "inf:app:reset-prepare": () => prepareReset(deps, asker ? { keep: asker } : {}),
-    "inf:home-reset:start": async () => {
+    "miko:app:reset-scope": () => resetScope(deps),
+    "miko:app:reset-prepare": () => prepareReset(deps, asker ? { keep: asker } : {}),
+    "miko:home-reset:start": async () => {
       const from = controllingComputer(services);
       if (!from) throw new Error("Only a computer that controls this first mate can reset it.");
       if (!host.resetForController)
-        throw new Error("Infinitary cannot reset this computer from another one.");
+        throw new Error("Miko Crew cannot reset this computer from another one.");
       await host.resetForController();
       // Only an accepted ask is kept; its reset starts on a later tick, after this.
       asker = from;

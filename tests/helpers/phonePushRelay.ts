@@ -29,7 +29,7 @@ export type FcmMessage = {
 };
 
 /**
- * INF-4794: a stand-in for Infinitary's push relay beside the phone test home (docs/phone-push.md). The phone asks
+ * INF-4794: a stand-in for Miko Crew's push relay beside the phone test home (docs/phone-push.md). The phone asks
  * it for a grant and the home's real phone sender posts each sealed card to it; it answers as the relay does and
  * hands each card push to the part's simulator as Apple would (`push`). The grant alone comes in its answer, since a
  * simulator delivers no background push. It reads no card: what the home posts stays

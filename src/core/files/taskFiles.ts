@@ -22,7 +22,7 @@ export type AskHomeForFiles = {
 
 /**
  * The files command on a computer that runs work: each list and copy asked
- * of the home (`inf:work:files`, `inf:work:copy-file`), which reads the file
+ * of the home (`miko:work:files`, `miko:work:copy-file`), which reads the file
  * where it is and delivers its copy into the task's hand-over folder here.
  */
 export function filesAskedOfHome(ask: AskHomeForFiles): TaskFiles {

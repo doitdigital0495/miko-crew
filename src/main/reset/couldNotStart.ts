@@ -15,7 +15,7 @@ import { resetWithoutFirstMate } from "./withoutFirstMate";
 
 /**
  * Counts this window start on its own folder, or, when earlier starts that
- * never got through reached `START_ATTEMPTS_SHOWN`, shows Infinitary could
+ * never got through reached `START_ATTEMPTS_SHOWN`, shows Miko Crew could
  * not start instead and answers true: this start goes no further. The count
  * goes once a window is ready to show, and once the first mate or the view
  * started (./app.ts).
@@ -49,10 +49,10 @@ export function couldNotStartYet(input: {
 }
 
 /**
- * Infinitary could not start (docs/reset.md, "Infinitary could not start"):
+ * Miko Crew could not start (docs/reset.md, "Miko Crew could not start"):
  * the last starts never got as far as starting it, so this one shows a
  * standalone screen instead of trying again by itself. Try again starts the
- * app once more with the count gone; Reset Infinitary asks in place first,
+ * app once more with the count gone; Reset Miko Crew asks in place first,
  * then resets with no first mate running; Quit leaves the count, so the next
  * start shows this screen again.
  */
@@ -64,7 +64,7 @@ export async function showCouldNotStart(input: {
   restart: () => Promise<void>;
 }): Promise<void> {
   await app.whenReady();
-  const win = standaloneWindow({ title: "Infinitary", width: 640, height: 420 });
+  const win = standaloneWindow({ title: "Miko Crew", width: 640, height: 420 });
   if (!input.hidden) markRefusalWindow(win);
   win.on("closed", () => app.quit());
   await followResetScreen({

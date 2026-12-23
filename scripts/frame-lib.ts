@@ -39,7 +39,7 @@ import { FILE_VIEWER_LIB_DIR } from "../src/shared/fileViewer";
  * panels are ordinary folders", or a built-in runbook's panel folder,
  * `builtinPanelSource`) that the PANEL COMPILER builds for the
  * frame realm, exactly as it builds a panel added from elsewhere - the same
- * allowlist, so the folder reaches nothing but React, `@infinitary/ui` and
+ * allowlist, so the folder reaches nothing but React, `@mikocrew/ui` and
  * its own files - and its output is copied into the lib under
  * `builtin/<id>/` and pinned with the rest.
  */
@@ -90,7 +90,7 @@ export async function buildFrameLib(root: string, outDir: string): Promise<Recor
       sourcemap: false,
       modulePreload: false,
       reportCompressedSize: false,
-      // Electron 43's Chromium, and the WebKit of Infinitary on iPhone and iPad from iOS 18, which draws the
+      // Electron 43's Chromium, and the WebKit of Miko Crew on iPhone and iPad from iOS 18, which draws the
       // computer's panels from this same library (docs/ios.md, "Panels").
       target: ["chrome140", "safari18"],
       rollupOptions: {

@@ -31,7 +31,7 @@ test("a reply that asks for work shows the crewmate's interim line and what it r
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [replyProgress],
-    userDataDir: scratchDir("infinitary-reply-progress-"),
+    userDataDir: scratchDir("miko-crew-reply-progress-"),
   });
   try {
     const { page } = launched;

@@ -43,7 +43,7 @@ function pointerAt(
   y: number,
 ): boolean | undefined {
   window.dispatchEvent(new MouseEvent("mousemove", { clientX: x, clientY: y }));
-  return bridge.requests("inf:overlay:pointer").at(-1)?.[0];
+  return bridge.requests("miko:overlay:pointer").at(-1)?.[0];
 }
 
 /** Reads the shown card's place against its pager, hide button and panel, and where the pointer reaches the app. */
@@ -90,11 +90,11 @@ test("the overlay's pager hangs under its card and the hide button above it, on 
   const home = await seededHome({ titles: TITLES, paragraphs: PARAGRAPHS });
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:overlay:start", { cardId: null });
-  bridge.answer("inf:overlay:ready", { ok: true });
-  bridge.answer("inf:overlay:pointer", { ok: true });
-  bridge.answer("inf:overlay:wide", { ok: true });
-  bridge.answer("inf:overlay:hide", { ok: true });
+  bridge.answer("miko:overlay:start", { cardId: null });
+  bridge.answer("miko:overlay:ready", { ok: true });
+  bridge.answer("miko:overlay:pointer", { ok: true });
+  bridge.answer("miko:overlay:wide", { ok: true });
+  bridge.answer("miko:overlay:hide", { ok: true });
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL_WIDTH, PANEL_HEIGHTS[0] ?? 0);
   await openWindow(bridge);

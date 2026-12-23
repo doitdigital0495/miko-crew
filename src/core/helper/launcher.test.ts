@@ -14,7 +14,7 @@ import { appLauncher, packageLauncher } from "./launcher";
 
 /** An installed package's folder, /opt/infinitary, as the package lays it out. */
 function installed(packageType: string, withLauncher: boolean) {
-  const dir = scratchDir("infinitary-launcher-");
+  const dir = scratchDir("miko-crew-launcher-");
   const resourcesDir = join(dir, "resources");
   mkdirSync(join(resourcesDir, "launcher"), { recursive: true });
   writeFileSync(join(resourcesDir, "package-type"), `${packageType}\n`);

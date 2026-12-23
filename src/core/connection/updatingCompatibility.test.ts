@@ -20,7 +20,7 @@ it("leaves a device's updating out of the list for a view without the change", a
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:list") return [mini];
+      if (channel === "miko:devices:list") return [mini];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -29,12 +29,12 @@ it("leaves a device's updating out of the list for a view without the change", a
   const current = await connectClient(grant, { changes: ["computer-updating"] });
   const olderList = z.array(deviceViewSchema.omit({ updating: true }));
   const { updating: _updating, ...without } = mini;
-  expect(olderList.parse(await older.invoke("inf:devices:list", []))).toEqual([without]);
-  expect(await current.invoke("inf:devices:list", [])).toEqual([mini]);
-  at.events.emit("inf:devices", [mini]);
-  const pushed = await older.push((push) => push.channel === "inf:devices");
+  expect(olderList.parse(await older.invoke("miko:devices:list", []))).toEqual([without]);
+  expect(await current.invoke("miko:devices:list", [])).toEqual([mini]);
+  at.events.emit("miko:devices", [mini]);
+  const pushed = await older.push((push) => push.channel === "miko:devices");
   expect(olderList.parse(pushed.payload)).toEqual([without]);
-  expect((await current.push((push) => push.channel === "inf:devices")).payload).toEqual([mini]);
+  expect((await current.push((push) => push.channel === "miko:devices")).payload).toEqual([mini]);
   await older.close();
   await current.close();
 });

@@ -91,7 +91,7 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
   const updateScenario = (next: AgyCommandScenario) =>
     writeFileSync(agy.scenarioPath, JSON.stringify(next));
 
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedFirstmateAccount(userDataDir);
   const launched = await launchApp({
     withMockProvider: true,

@@ -25,8 +25,8 @@ export function stableChanges(root: string, version: string): StableChanges {
 }
 
 export function fitXText(version: string, { previous, total }: StableChanges, titles: readonly string[], link: string) {
-  const headline = `Infinitary ${version} is out: ${total} changes shipped since ${previous}.`;
-  const short = `Infinitary ${version}: ${total} changes since ${previous}.`;
+  const headline = `Miko Crew ${version} is out: ${total} changes shipped since ${previous}.`;
+  const short = `Miko Crew ${version}: ${total} changes since ${previous}.`;
   const lines = titles.map((title) => `– ${title.replace(/\s+/g, " ").trim()}`);
   const attempt = (head: string, count: number, lead: string) => {
     const text = [head, lines.slice(0, count).join("\n"), lead + link].filter(Boolean).join("\n\n");
@@ -64,10 +64,10 @@ export function sinceLine(previous: string, previousAt: string, publishedAt: str
 function releaseCard(root: string, version: string, total: number, since: string, chrome: string): XPicture {
   const scratch = mkdtempSync(join(tmpdir(), "x-release-card-"));
   try {
-    const fonts = join(root, ".claude/skills/infinitary-design/assets/fonts");
+    const fonts = join(root, ".claude/skills/miko-crew-design/assets/fonts");
     const font = (name: string) => `data:font/woff2;base64,${readFileSync(join(fonts, name)).toString("base64")}`;
     const html = join(scratch, "card.html");
-    writeFileSync(html, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Infinitary ${version}</title>
+    writeFileSync(html, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Miko Crew ${version}</title>
 <style>
 @font-face{font-family:Grotesk;src:url(${font("spacegrotesk-latin.woff2")});font-weight:300 700}
 @font-face{font-family:Mono;src:url(${font("jetbrainsmono-normal-latin.woff2")});font-weight:100 800}
@@ -79,7 +79,7 @@ h1 span{font:400 58px Mono,monospace;color:#98a4bd;letter-spacing:0}
 strong{font-size:${Math.min(352, 1150 / String(total).length)}px;font-weight:300;line-height:.92;letter-spacing:-.04em;color:#7fdcff;margin-top:10px}
 p{font-size:80px;line-height:1.2;margin:0}
 footer{font:400 37px/1.3 Mono,monospace;color:#7a86a0;letter-spacing:.02em;margin-top:22px}
-</style><main><h1>Infinitary <span>${version}</span></h1><strong>${total}</strong><p>changes shipped</p>
+</style><main><h1>Miko Crew <span>${version}</span></h1><strong>${total}</strong><p>changes shipped</p>
 <footer>${since}</footer></main></html>`);
     const output = join(scratch, "release-card.png");
     const env = { PATH: process.env.PATH, HOME: scratch, LANG: "en_US.UTF-8", TMPDIR: scratch };
@@ -89,7 +89,7 @@ footer{font:400 37px/1.3 Mono,monospace;color:#7a86a0;letter-spacing:.02em;margi
     const bytes = readFileSync(output);
     if (bytes.readUInt32BE(16) !== 1600 || bytes.readUInt32BE(20) !== 900 || bytes.length > 5_000_000)
       throw new Error("Chrome did not draw a 1600 × 900 release card within X's image limit.");
-    return { name: "release-card.png", mime: "image/png", bytes, alt: `Infinitary ${version}: ${total} changes shipped, ${since}` };
+    return { name: "release-card.png", mime: "image/png", bytes, alt: `Miko Crew ${version}: ${total} changes shipped, ${since}` };
   } finally {
     rmSync(scratch, { force: true, recursive: true });
   }

@@ -39,7 +39,7 @@ function seal(root: string, key: string) {
 }
 
 it("opens what the computer sealed only with the key the request named", () => {
-  const root = scratchDir("inf-wsl-evidence-");
+  const root = scratchDir("miko-wsl-evidence-");
   const key = makeKey(root);
   // One line of base64, so the request's input holds it whole.
   expect(key.line).toMatch(/^[A-Za-z0-9+/]+=*$/);
@@ -60,7 +60,7 @@ it("opens what the computer sealed only with the key the request named", () => {
     "user namespaces: passes\n",
   );
 
-  const other = makeKey(scratchDir("inf-wsl-evidence-other-"));
+  const other = makeKey(scratchDir("miko-wsl-evidence-other-"));
   const refused = run("wsl-evidence.sh", [
     "open",
     other.private,
@@ -71,7 +71,7 @@ it("opens what the computer sealed only with the key the request named", () => {
 });
 
 it("seals nothing for a key that is not a public key", () => {
-  const root = scratchDir("inf-wsl-evidence-");
+  const root = scratchDir("miko-wsl-evidence-");
   const sealed = seal(root, Buffer.from("not a key").toString("base64"));
   expect(sealed.status).not.toBe(0);
   expect(sealed.stdout).toContain(
@@ -81,7 +81,7 @@ it("seals nothing for a key that is not a public key", () => {
 });
 
 it("keeps a key it already made", () => {
-  const root = scratchDir("inf-wsl-evidence-");
+  const root = scratchDir("miko-wsl-evidence-");
   const first = makeKey(root);
   const before = readFileSync(first.private, "utf8");
   const again = run("wsl-evidence.sh", ["key", join(root, "key")]);

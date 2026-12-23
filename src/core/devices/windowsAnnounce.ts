@@ -42,7 +42,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-public static class InfinitaryAnnouncement {
+public static class MikoCrewAnnouncement {
   [StructLayout(LayoutKind.Sequential)]
   struct RegisterRequest {
     public uint Version;
@@ -115,7 +115,7 @@ Add-Type -TypeDefinition @'
 ${ANNOUNCE_SOURCE}
 '@
 $ask = $env:INFINITARY_ANNOUNCE | ConvertFrom-Json
-exit [InfinitaryAnnouncement]::Run($ask.service, $ask.host, [uint16]$ask.port)
+exit [MikoCrewAnnouncement]::Run($ask.service, $ask.host, [uint16]$ask.port)
 `;
 
 /** How long a stopped run has to take its announcement back before it is ended. */

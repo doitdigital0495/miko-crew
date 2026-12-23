@@ -42,7 +42,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const KEPT = [...APP_KEPT_PARTS].sort();
 
 function setup(start: KeptFilesLength = "30-days") {
-  const paths = appPathsFor(scratchDir("infinitary-kept-files-"));
+  const paths = appPathsFor(scratchDir("miko-crew-kept-files-"));
   // 8 PM on April 11, 1970 in Los Angeles, where every case runs (the zone is pinned below): the UTC
   // day is already April 12, so a day read in UTC fails here on any runner, and each expected day is typed.
   let now = new Date(1970, 3, 11, 20).getTime();
@@ -147,7 +147,7 @@ describe("a closed task's working files kept longer", () => {
     expect(about).toContain(`${task.key}: Title of kept-a`);
     expect(about).toContain("They are not the task's record.");
     expect(about).toContain("The task closed on April 11, 1970.");
-    expect(about).toContain("Infinitary keeps these files until May 11, 1970, then deletes them.");
+    expect(about).toContain("Miko Crew keeps these files until May 11, 1970, then deletes them.");
     // Owner-only: the folder and each task's folder in it.
     expect(statSync(paths.keptFilesDir).mode & 0o777).toBe(0o700);
     expect(statSync(dir).mode & 0o777).toBe(0o700);
@@ -519,7 +519,7 @@ describe("a closed task's working files kept longer", () => {
       status: "cancelled",
       deviceId: "mini",
     });
-    const there = new PlacedTasks(scratchDir("infinitary-kept-files-there-"));
+    const there = new PlacedTasks(scratchDir("miko-crew-kept-files-there-"));
     const folders = {
       here: join(paths.crewmatesDir, "moved"),
       there: there.ensure("moved").root,

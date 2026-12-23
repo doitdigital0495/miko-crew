@@ -53,14 +53,14 @@ test("Runs your first mate opens the move's Ready list, and Move now stays off w
   const home = freshHome();
   const bridge = fakeBridge(home);
   // An older computer in reach, one out of reach, and one in reach on this version.
-  bridge.answer("inf:devices:list", [AIR, OLDER_MINI, STUDIO, BOX]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:devices:list", [AIR, OLDER_MINI, STUDIO, BOX]);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
   const label = deviceLabel(BOX);
   const blocking = `${label} runs a first mate of its own now.`;
   const noting = `You sign in to Claude again on ${label}.`;
-  bridge.answer("inf:home-move:ready", {
+  bridge.answer("miko:home-move:ready", {
     deviceId: "box",
     name: label,
     gaps: [
@@ -92,7 +92,7 @@ test("Runs your first mate opens the move's Ready list, and Move now stays off w
   expect(aside.querySelector('[data-gap="sign-ins"]')?.textContent).toBe(noting);
   const moveNow = button(aside, m.settingsDevicesMoveNow());
   expect(moveNow.disabled).toBe(true);
-  expect(bridge.requests("inf:home-move:start")).toEqual([]);
+  expect(bridge.requests("miko:home-move:start")).toEqual([]);
   expect(runsSwitch("box")?.getAttribute("aria-checked")).toBe("false");
 
   // Section: Escape in the row's ⋯ menu closes the menu alone; the Ready list stays open.

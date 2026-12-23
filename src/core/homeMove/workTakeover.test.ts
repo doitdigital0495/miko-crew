@@ -104,8 +104,8 @@ describe("a first mate arriving over a computer's work service", () => {
       expect(await git(at.copy, ["status", "--porcelain=v1", "--untracked-files=all"])).toBe(
         status,
       );
-      expect(await git(at.project, ["rev-parse", "inf/fix-title"])).toBe(before.head);
-      expect(await git(at.project, ["config", "branch.inf/fix-title.remote"])).toBe(
+      expect(await git(at.project, ["rev-parse", "miko/fix-title"])).toBe(before.head);
+      expect(await git(at.project, ["config", "branch.miko/fix-title.remote"])).toBe(
         "infinitary-inf/fix-title",
       );
       expect(await git(at.project, ["for-each-ref", "refs/infinitary-hand-over"])).toBe("");

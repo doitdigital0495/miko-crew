@@ -19,8 +19,8 @@ import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 test("Language stays English over the computer's, takes the captain's choice on Enter, on leaving or a pick and across a restart, and returns to English", async () => {
   const computer = { INFINITARY_LANGUAGE: "de" };
   // One data folder and HOME across both launches, so the second reads what the first saved.
-  const userDataDir = scratchDir("infinitary-language-");
-  const homeDir = scratchDir("infinitary-language-home-");
+  const userDataDir = scratchDir("miko-crew-language-");
+  const homeDir = scratchDir("miko-crew-language-home-");
   const first = await launchApp({ withMockProvider: true, env: computer, userDataDir, homeDir });
   try {
     const { page } = first;

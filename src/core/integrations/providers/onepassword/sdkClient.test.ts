@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Intent: a read the caller stopped waiting for (timeout or Disconnect) starts no further
-// SDK call, and the value is read last so no metadata wait can hold it (INA-7, Infinitary
+// SDK call, and the value is read last so no metadata wait can hold it (INA-7, Miko Crew
 // reads only linked items and keeps nothing it is not using). The SDK boundary is faked.
 const calls: string[] = [];
 let initGate: Promise<void> = Promise.resolve();

@@ -78,7 +78,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
     modelsJson: (port) => mockProviderOverrideModelsJson(port, KEY_PROVIDER),
     scenarios: [destinationStory(true)],
     prepareHome: gitIdentityHome("Critical Path", "critical-path@localhost"),
-    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")) },
+    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")) },
   });
   try {
     const { app, page, mockProvider } = launched;

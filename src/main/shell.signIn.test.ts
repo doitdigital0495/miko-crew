@@ -31,8 +31,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
       stops.push(closeEach);
       const pro = await otherMac();
       const studio = await otherMac();
-      // Studio's open Infinitary answers the fixed command at its door with a link of its own.
-      const studioData = join(scratchDir("infinitary-shell-studio-"), "data");
+      // Studio's open Miko Crew answers the fixed command at its door with a link of its own.
+      const studioData = join(scratchDir("miko-crew-shell-studio-"), "data");
       doors.push(
         await PhoneDoor.open({
           dir: join(studioData, PHONE_DOOR_FOLDER),
@@ -41,7 +41,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
         }),
       );
       const sshd = await server();
-      const signInDir = join(scratchDir("infinitary-shell-sign-in-"), "sign-in");
+      const signInDir = join(scratchDir("miko-crew-shell-sign-in-"), "sign-in");
       const signIn = new AddressSignIn({
         ssh: sshd.ssh({ remote: { INFINITARY_USER_DATA_DIR: studioData } }),
         trust: shellSignInTrust(signInDir, () => {}),

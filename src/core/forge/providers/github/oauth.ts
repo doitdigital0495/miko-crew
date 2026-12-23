@@ -4,7 +4,7 @@ import { fetchWithin } from "../../api";
 
 /**
  * The app's own GitHub sign-in (git integration PR 1.2, `docs/forge.md`):
- * GitHub's OAuth device flow for the Infinitary OAuth App, which the
+ * GitHub's OAuth device flow for the Miko Crew OAuth App, which the
  * infinitary-labs organization owns. The device flow needs no client
  * secret, so the only thing the app carries is the client id, which GitHub
  * treats as public.
@@ -29,7 +29,7 @@ import { fetchWithin } from "../../api";
  */
 
 /**
- * The Infinitary OAuth App's client id: a public identifier. Every released
+ * The Miko Crew OAuth App's client id: a public identifier. Every released
  * version sends it, so it never changes - renaming the app and moving it to
  * infinitary-labs kept it (INF-875).
  */

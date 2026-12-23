@@ -68,9 +68,9 @@ Read the card, then choose:
 - **Discard** drops the work.
 
 If the checks are still running, the button reads **Merge when checks pass**.
-Click it, and Infinitary merges as soon as they pass.
+Click it, and Miko Crew merges as soon as they pass.
 If the checks failed, the button reads **Merge after fixing errors**.
-Click it, and Infinitary merges once the errors are fixed and the checks pass.
+Click it, and Miko Crew merges once the errors are fixed and the checks pass.
 
 To ask for a change instead, type in the card's field, which reads "anything to add?", and press **Chat**.
 The crewmate answers in a thread beside the card, and updates the card when it has finished.

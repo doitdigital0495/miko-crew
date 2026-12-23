@@ -132,7 +132,7 @@ let launched: LaunchedApp;
 let userDataDir: string;
 
 test.beforeAll(async () => {
-  userDataDir = scratchDir("infinitary-sequences-");
+  userDataDir = scratchDir("miko-crew-sequences-");
   // Two bugs a reader's offer rows filed for later, as the captain's Keep for
   // later files them: a reproduce step on the open issue, waiting until
   // someone starts it.

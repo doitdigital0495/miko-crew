@@ -75,7 +75,7 @@ export function decide(
   }
   const recorded = recordedFor(fork, call);
   if (!recorded) return { allow: false, stop: true, reason: STOP };
-  if (call.name.startsWith("mcp__infinitary__")) return { allow: true };
+  if (call.name.startsWith("mcp__mikocrew__")) return { allow: true };
   if (call.name !== CLAUDE_SHELL) return { allow: false, stop: true, reason: STOP };
   return printed(resultText(recorded.result), recorded.result.is_error ? 1 : 0);
 }
@@ -235,7 +235,7 @@ export async function nextCallOnce(
     description: tool.description,
     parameters: tool.inputSchema as BoundTool["parameters"],
     run: async (params: unknown) => {
-      const recorded = recordedFor(fork, { name: `mcp__infinitary__${tool.name}`, input: params });
+      const recorded = recordedFor(fork, { name: `mcp__mikocrew__${tool.name}`, input: params });
       if (!recorded) throw new Error(STOP);
       if (recorded.result.is_error) throw new Error(resultText(recorded.result));
       return { text: resultText(recorded.result) };

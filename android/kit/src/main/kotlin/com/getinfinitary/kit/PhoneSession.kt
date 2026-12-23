@@ -104,7 +104,7 @@ class PhoneSession(
     var onMacChanged: ((JoinedMac) -> Unit)? = null
     /** Called once the computer removed this phone. */
     var onRemoved: (() -> Unit)? = null
-    /** Called when the computer says its Secrets changed (`inf:secrets:changed`) and each time it comes back in reach. */
+    /** Called when the computer says its Secrets changed (`miko:secrets:changed`) and each time it comes back in reach. */
     var onSecretsChanged: (() -> Unit)? = null
     private val _homeLost = MutableStateFlow(false)
     /**
@@ -440,7 +440,7 @@ class PhoneSession(
 
     /**
      * A welcome reloaded what the phone held, and the pages hear it once the phone is back in reach: a page's store
-     * catch-up lists its slice over `inf:plugins:db`, which is sent once and refused until then.
+     * catch-up lists its slice over `miko:plugins:db`, which is sent once and refused until then.
      */
     private var resyncOnReach = false
     private var helloSent: Long? = null
@@ -795,7 +795,7 @@ class PhoneSession(
             "push" -> push(decoded, socket)
             "result" -> result(decoded, socket)
             "live" -> when (frame["channel"].text) {
-                "inf:cards:draft" -> frame["payload"]?.let(PhoneCardDraft::read)?.let(drafts::heard)
+                "miko:cards:draft" -> frame["payload"]?.let(PhoneCardDraft::read)?.let(drafts::heard)
                 // The computers that keep a copy, and the routes, as the home now lists them.
                 PhoneStandbyContract.routes -> PhoneTakeOver.routed(_mac.value, frame["payload"])?.let(::updateMac)
             }
@@ -906,7 +906,7 @@ class PhoneSession(
         val payload = frame["payload"]
         try {
             when {
-                channel == "inf:cards" && payload != null -> {
+                channel == "miko:cards" && payload != null -> {
                     syncedCards = decoded.cards()
                     if (holding) { held?.cardsChanged = true; saw(PhoneSnapshot.Cards(syncedCards), show = false) }
                     else {
@@ -916,7 +916,7 @@ class PhoneSession(
                         if (!replayed) supersede(PhoneContract.cards)
                     }
                 }
-                channel == "inf:tasks" && payload != null -> {
+                channel == "miko:tasks" && payload != null -> {
                     val board = decoded.board()
                     syncedBoard = board
                     if (holding) { held?.deltas?.clear(); held?.boardSeq = board.seq }
@@ -925,7 +925,7 @@ class PhoneSession(
                 }
                 // A delta folds onto the board held, as on the Mac; a full read is the contract's resync path for a delta
                 // with no base to apply to.
-                channel == "inf:tasks:delta" && payload != null -> {
+                channel == "miko:tasks:delta" && payload != null -> {
                     val delta = decoded.delta()
                     val catchUp = held
                     if (catchUp != null) {
@@ -949,22 +949,22 @@ class PhoneSession(
                         }
                     }
                 }
-                channel == "inf:cards:thread" && payload != null -> payload["cardId"].text?.let { id ->
+                channel == "miko:cards:thread" && payload != null -> payload["cardId"].text?.let { id ->
                     syncedThreads = syncedThreads + (id to payload)
                     saw(PhoneSnapshot.Thread(id, payload), show = !holding)
                 }
-                channel == "inf:event" && payload != null -> event(payload, replayed, holding, socket)
+                channel == "miko:event" && payload != null -> event(payload, replayed, holding, socket)
                 // A page opens only as it is asked; an ending still ends the wait after a reconnect.
-                channel == "inf:app:sign-in-page" && !replayed -> PhoneSignInPage.read(payload)?.let { onSignInPage?.invoke(it) }
-                channel == "inf:app:sign-in-ended" -> payload["id"].text?.let { onSignInEnded?.invoke(it) }
-                channel == "inf:secrets:changed" -> onSecretsChanged?.invoke()
-                channel == "inf:computers:presence" && sceneObservations -> PhoneComputerPresence.list(payload)?.let { list ->
+                channel == "miko:app:sign-in-page" && !replayed -> PhoneSignInPage.read(payload)?.let { onSignInPage?.invoke(it) }
+                channel == "miko:app:sign-in-ended" -> payload["id"].text?.let { onSignInEnded?.invoke(it) }
+                channel == "miko:secrets:changed" -> onSecretsChanged?.invoke()
+                channel == "miko:computers:presence" && sceneObservations -> PhoneComputerPresence.list(payload)?.let { list ->
                     if (holding) held?.computers = list else _computers.value = list
                     if (!replayed && !holding) supersede(PhoneRequest.`computers`.raw)
                 }
             }
             // The look, pushed whole whenever a screen changes it; a computer that lists the change always names its grouping's absence.
-            if (_homeGroupsCrew.value && channel == "inf:shell:preferences") (payload["appearance"] as? JsonObject)?.let { look ->
+            if (_homeGroupsCrew.value && channel == "miko:shell:preferences") (payload["appearance"] as? JsonObject)?.let { look ->
                 _crewGrouping.value = look["crewGrouping"].text ?: "computer"
             }
             if ((onPanelPush != null || readPages.isNotEmpty()) && _servesPanels.value && channel != null &&
@@ -1175,7 +1175,7 @@ class PhoneSession(
     }
 
     /**
-     * One picture the captain sent, by its record and number from 1 (`inf:pictures:sent`), waiting like a card's file:
+     * One picture the captain sent, by its record and number from 1 (`miko:pictures:sent`), waiting like a card's file:
      * a reconnect inside `PATIENCE_MS` fails the read while the words never leave In reach, so a row waiting on the words
      * would never read again. Null when the computer refused it or its answer cannot be read.
      */
@@ -1307,7 +1307,7 @@ class PhoneSession(
     }
 
     /**
-     * A message that replaces the newest one (`replaces` on `inf:converse`): the computer takes that one back as it keeps
+     * A message that replaces the newest one (`replaces` on `miko:converse`): the computer takes that one back as it keeps
      * this one, so the strip shows both at the tap, and a refusal takes both back.
      */
     suspend fun replace(ask: String, send: PhoneIntent.Kind, args: List<JsonElement>, restore: (() -> Unit)? = null): JsonElement {
@@ -1449,7 +1449,7 @@ class PhoneSession(
         }
     }
 
-    /** Reads a closed card again, as `inf:cards:past` gives it, and keeps it first among the past cards; one gone reads nothing. */
+    /** Reads a closed card again, as `miko:cards:past` gives it, and keeps it first among the past cards; one gone reads nothing. */
     suspend fun readPast(id: String) {
         val value = read(PhoneCardRequest.`past`.raw, listOf(JsonPrimitive(id)))
         if (value is JsonNull) return

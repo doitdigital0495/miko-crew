@@ -51,12 +51,12 @@ describe("a conversation held on a computer that runs work", () => {
       },
       { text: "Shown." },
     ]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:4", task: TASK, text: "Show it." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:4", task: TASK, text: "Show it." }]);
     await at.ended(1);
 
     expect(at.home.effects.map((effect) => effect.channel)).toEqual([
-      "inf:work:picture",
-      "inf:work:card",
+      "miko:work:picture",
+      "miko:work:card",
     ]);
     const [picture, card] = at.home.effects;
     expect(at.home.pictures.get(String(picture?.request.id))).toEqual(picture_);
@@ -97,22 +97,22 @@ describe("a conversation held on a computer that runs work", () => {
             name: "emit_card",
             args: {
               title: "A demo from another Mac",
-              body: `<p>It moves.</p><figure data-inf-demo="${join(folders.evidence, "demo.mp4")}"><img src="${join(folders.evidence, "demo.png")}" alt="It moves"></figure>`,
+              body: `<p>It moves.</p><figure data-miko-demo="${join(folders.evidence, "demo.mp4")}"><img src="${join(folders.evidence, "demo.png")}" alt="It moves"></figure>`,
             },
           },
         ],
       },
       { text: "Shown." },
     ]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:demo", task: TASK, text: "Show it." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:demo", task: TASK, text: "Show it." }]);
     await at.ended(1);
 
     expect(decoded).toEqual([recording.length]);
     expect(at.home.effects.map((effect) => effect.channel)).toEqual([
-      "inf:work:picture",
-      "inf:work:media",
-      "inf:work:media",
-      "inf:work:card",
+      "miko:work:picture",
+      "miko:work:media",
+      "miko:work:media",
+      "miko:work:card",
     ]);
     const card = at.home.effects.at(-1)?.request.card as { pictures?: CardPicture[] };
     const demo = card.pictures?.[0]?.demo;
@@ -147,21 +147,21 @@ describe("a conversation held on a computer that runs work", () => {
             name: "emit_card",
             args: {
               title: "A GIF demo from another Mac",
-              body: `<p>It moves.</p><figure data-inf-demo="${join(folders.evidence, "demo.gif")}"><img src="${join(folders.evidence, "demo.png")}" alt="It moves"></figure>`,
+              body: `<p>It moves.</p><figure data-miko-demo="${join(folders.evidence, "demo.gif")}"><img src="${join(folders.evidence, "demo.png")}" alt="It moves"></figure>`,
             },
           },
         ],
       },
       { text: "Shown." },
     ]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:gif", task: TASK, text: "Show it." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:gif", task: TASK, text: "Show it." }]);
     await at.ended(1);
 
     expect(decoded).toEqual([]);
     expect(at.home.effects.map((effect) => effect.channel)).toEqual([
-      "inf:work:picture",
-      "inf:work:media",
-      "inf:work:card",
+      "miko:work:picture",
+      "miko:work:media",
+      "miko:work:card",
     ]);
     expect(at.home.effects[1]?.request).toMatchObject({ extension: "gif", offset: 0 });
     const card = at.home.effects.at(-1)?.request.card as { pictures?: CardPicture[] };
@@ -201,13 +201,13 @@ describe("a conversation held on a computer that runs work", () => {
       },
       { text: "Shown." },
     ]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:font", task: TASK, text: "Show it." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:font", task: TASK, text: "Show it." }]);
     await at.ended(1);
 
     expect(loaded).toEqual(["font/woff2"]);
     expect(at.home.effects.map((effect) => effect.channel)).toEqual([
-      "inf:work:typeface",
-      "inf:work:card",
+      "miko:work:typeface",
+      "miko:work:card",
     ]);
     const [typeface, card] = at.home.effects;
     expect(typeface?.request).toMatchObject({ extension: "woff2" });
@@ -242,7 +242,7 @@ describe("a conversation held on a computer that runs work", () => {
       },
       { text: "Refused." },
     ]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:old", task: TASK, text: "Show it." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:old", task: TASK, text: "Show it." }]);
     await at.ended(1);
 
     expect(at.home.effects.map((effect) => effect.channel)).toEqual([]);
@@ -252,7 +252,7 @@ describe("a conversation held on a computer that runs work", () => {
     expect(toolEnd?.event).toMatchObject({ isError: true });
     // The crewmate reads why, and what to do instead, in the tool's answer.
     expect(JSON.stringify(api.requests.at(-1)?.body?.messages)).toContain(
-      "runs an older Infinitary that cannot show a project's fonts",
+      "runs an older Miko Crew that cannot show a project's fonts",
     );
   });
 
@@ -282,14 +282,14 @@ describe("a conversation held on a computer that runs work", () => {
               name: "emit_card",
               args: {
                 title: "Narration from another Mac",
-                body: `<figure data-inf-sound="${join(folders.evidence, "narration.wav")}"><figcaption>Narration</figcaption></figure>`,
+                body: `<figure data-miko-sound="${join(folders.evidence, "narration.wav")}"><figcaption>Narration</figcaption></figure>`,
               },
             },
           ],
         },
         { text: "Done." },
       ]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "rows:sound", task: TASK, text: "Show it." },
       ]);
       await at.ended(1);
@@ -297,19 +297,19 @@ describe("a conversation held on a computer that runs work", () => {
       if (!keeps) {
         expect(at.home.effects.map((effect) => effect.channel)).toEqual([]);
         expect(JSON.stringify(api.requests.at(-1)?.body?.messages)).toContain(
-          "runs an older Infinitary that cannot play a card's sound clips",
+          "runs an older Miko Crew that cannot play a card's sound clips",
         );
         return;
       }
       expect(at.home.effects.map((effect) => effect.channel)).toEqual([
-        "inf:work:media",
-        "inf:work:card",
+        "miko:work:media",
+        "miko:work:card",
       ]);
       expect(at.home.effects[0]?.request).toMatchObject({ extension: "wav", size: clip.length });
       const id = String(at.home.effects[0]?.request.id);
       expectBytesEqual(at.home.recordings.get(id) as Buffer, clip);
       const card = at.home.effects.at(-1)?.request.card as { body: string };
-      expect(card.body).toContain(`data-inf-sound="app-frame://media/${id}.wav"`);
+      expect(card.body).toContain(`data-miko-sound="app-frame://media/${id}.wav"`);
     },
   );
 
@@ -344,7 +344,7 @@ describe("a conversation held on a computer that runs work", () => {
         },
         { text: "Shown." },
       ]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: `rows:parts-${count}`, task: TASK, text: "Show the plan." },
       ]);
       await at.ended(1);
@@ -356,7 +356,7 @@ describe("a conversation held on a computer that runs work", () => {
         );
         return;
       }
-      expect(at.home.effects.map((effect) => effect.channel)).toEqual(["inf:work:card"]);
+      expect(at.home.effects.map((effect) => effect.channel)).toEqual(["miko:work:card"]);
       const card = at.home.effects[0]?.request.card as { planParts?: { id: string }[] };
       expect(card.planParts?.map((part) => part.id)).toEqual(parts.map((part) => part.id));
     },
@@ -398,7 +398,7 @@ describe("a conversation held on a computer that runs work", () => {
         },
         { text: "Shown." },
       ]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: `rows:kind-${kind}-${homeChanges.length}`, task: TASK, text: "Show the plan." },
       ]);
       await at.ended(1);
@@ -410,7 +410,7 @@ describe("a conversation held on a computer that runs work", () => {
         );
         return;
       }
-      expect(at.home.effects.map((effect) => effect.channel)).toEqual(["inf:work:card"]);
+      expect(at.home.effects.map((effect) => effect.channel)).toEqual(["miko:work:card"]);
       const card = at.home.effects[0]?.request.card as { planParts?: { kind?: string }[] };
       expect(card.planParts?.map((part) => part.kind)).toEqual([kind]);
     },
@@ -445,7 +445,7 @@ describe("a conversation held on a computer that runs work", () => {
         },
         { text: "Done." },
       ]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "rows:data", task: TASK, text: "Show it." },
       ]);
       await at.ended(1);
@@ -455,9 +455,9 @@ describe("a conversation held on a computer that runs work", () => {
       );
       expect(toolEnd?.event).toMatchObject({ isError: false });
       expect(at.home.effects.map((effect) => effect.channel)).toEqual([
-        "inf:work:media",
-        "inf:work:picture",
-        "inf:work:card",
+        "miko:work:media",
+        "miko:work:picture",
+        "miko:work:card",
       ]);
       const [data, , card] = at.home.effects;
       expect(data?.request).toMatchObject({ extension: "json", offset: 0, size: mapJson.length });
@@ -495,15 +495,15 @@ describe("a conversation held on a computer that runs work", () => {
         },
         { text: "Done." },
       ]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "rows:part", task: TASK, text: "Show it." },
       ]);
       await at.ended(1);
 
-      const sent = at.home.effects.find((effect) => effect.channel === "inf:work:card");
+      const sent = at.home.effects.find((effect) => effect.channel === "miko:work:card");
       const sentBody = String((sent?.request.card as { body?: string } | undefined)?.body);
       expect(sentBody).toBe(body);
-      expect(sentBody).toContain("data-inf-part");
+      expect(sentBody).toContain("data-miko-part");
     },
   );
 
@@ -533,10 +533,10 @@ describe("a conversation held on a computer that runs work", () => {
         },
         { text: "Done." },
       ]);
-      await at.order("inf:session:prompt", [{ orderId: "since:1", task: TASK, text: "Show it." }]);
+      await at.order("miko:session:prompt", [{ orderId: "since:1", task: TASK, text: "Show it." }]);
       await at.ended(1);
 
-      const cards = at.home.effects.filter((effect) => effect.channel === "inf:work:card");
+      const cards = at.home.effects.filter((effect) => effect.channel === "miko:work:card");
       expect(cards[0]?.request.card).toMatchObject({
         presentationRevision: 2,
         sinceSeen: "Review repairs grew this from 1,366 to 4,562 added lines.",
@@ -559,11 +559,11 @@ describe("a conversation held on a computer that runs work", () => {
         { tools: [{ name: "show_merge_card", args: { id: "merge-footer", after: "close" } }] },
         { text: "Done." },
       ]);
-      await at.order("inf:session:prompt", [{ orderId: "merge:1", task: TASK, text: "Show it." }]);
+      await at.order("miko:session:prompt", [{ orderId: "merge:1", task: TASK, text: "Show it." }]);
       await at.ended(1);
 
       const asked = at.home.effects.filter(
-        (effect) => effect.channel === "inf:work:show-merge-card",
+        (effect) => effect.channel === "miko:work:show-merge-card",
       );
       expect(asked[0]?.request.input).toEqual({ card: { id: "merge-footer", after: "close" } });
     },
@@ -595,13 +595,13 @@ describe("a conversation held on a computer that runs work", () => {
       },
       { text: "Shown." },
     ]);
-    await at.order("inf:session:prompt", [
+    await at.order("miko:session:prompt", [
       { orderId: "rows:files", task: TASK, text: "Hand it over." },
     ]);
     await at.ended(1);
 
     // Only the card crosses: no picture order carries the file.
-    expect(at.home.effects.map((effect) => effect.channel)).toEqual(["inf:work:card"]);
+    expect(at.home.effects.map((effect) => effect.channel)).toEqual(["miko:work:card"]);
     const sha256 = createHash("sha256").update(letter).digest("hex");
     const id = `${TASK}-${sha256.slice(0, 32)}`;
     const card = at.home.effects[0]?.request.card as { files?: unknown[] };
@@ -643,7 +643,7 @@ describe("a conversation held on a computer that runs work", () => {
       },
       { text: "Shown." },
     ]);
-    await at.order("inf:session:prompt", [
+    await at.order("miko:session:prompt", [
       { orderId: "rows:pdf-kind", task: TASK, text: "Hand it over." },
     ]);
     await at.ended(1);
@@ -673,12 +673,12 @@ describe("a conversation held on a computer that runs work", () => {
       },
       { text: "Shown." },
     ]);
-    await at.order("inf:session:prompt", [
+    await at.order("miko:session:prompt", [
       { orderId: "rows:old-files", task: TASK, text: "Hand it over." },
     ]);
     await at.ended(1);
 
-    expect(at.home.effects.map((effect) => effect.channel)).toEqual(["inf:work:card"]);
+    expect(at.home.effects.map((effect) => effect.channel)).toEqual(["miko:work:card"]);
     const card = at.home.effects[0]?.request.card as { files?: { name: string }[] };
     expect(card.files?.map((file) => file.name)).toEqual(["letter to the landlord.txt"]);
     expect(JSON.stringify(at.home.effects)).not.toContain("Dear landlord");

@@ -39,7 +39,7 @@ let launched: LaunchedApp;
 let github: GitHubStub;
 
 test.beforeAll(async () => {
-  const userDataDir = scratchDir("infinitary-validation-checklist-");
+  const userDataDir = scratchDir("miko-crew-validation-checklist-");
   const repo = seedRepo(userDataDir);
   github = await startGitHubStub();
   seedGitHubSignIn(userDataDir);
@@ -81,7 +81,7 @@ test("a version's gaps share one checklist card, and the keys accept exactly the
   await expect(shownCard(page, GAP_CHECKLIST_TITLE)).toBeVisible({ timeout: 60_000 });
   await showCard(page, GAP_CHECKLIST_TITLE);
   const frame = cardBody(page, GAP_CHECKLIST_TITLE);
-  const rows = frame.locator('input[name="inf-accepted-gaps"]');
+  const rows = frame.locator('input[name="miko-accepted-gaps"]');
   await expect(rows).toHaveCount(GAP_CHECKS.length);
   for (const [, action] of GAP_CHECKS) await expect(frame.getByLabel(action)).not.toBeChecked();
   const checkAll = frame.getByLabel("Check all");

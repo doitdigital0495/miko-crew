@@ -42,8 +42,8 @@ export const panelLines = {
           ],
     area: "panels",
     tier: "asked",
-    change: "inf:settings:layout:set",
-    current: "inf:settings:layout:get",
+    change: "miko:settings:layout:set",
+    current: "miko:settings:layout:get",
     value: z
       .strictObject({
         surface: z.string().trim().min(1).max(64).optional(),

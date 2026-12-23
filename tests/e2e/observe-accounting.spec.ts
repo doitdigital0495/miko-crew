@@ -17,7 +17,7 @@ const PARTIAL_TITLE = "Partly reported usage";
 // A classifier plus two served models from ONE Claude completion.
 // No timestamp-based turn reconstruction: timestamps are not request IDs.
 test("reads mixed-model task usage independently from the transcript model", async () => {
-  const userDataDir = scratchDir("infinitary-observe-accounting-");
+  const userDataDir = scratchDir("miko-crew-observe-accounting-");
   const file = join(userDataDir, "main.jsonl");
   seedTranscript(file, [
     {

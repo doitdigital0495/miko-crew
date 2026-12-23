@@ -1,4 +1,4 @@
-import { Button, TextArea } from "@infinitary/ui";
+import { Button, TextArea } from "@mikocrew/ui";
 import { useState } from "react";
 
 export function NoteField({ send }: { send: (words: string) => void }) {

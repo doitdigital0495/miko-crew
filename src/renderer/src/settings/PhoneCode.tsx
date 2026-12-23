@@ -20,7 +20,7 @@ export function PhoneCode({ link, label }: { link: string; label?: string }) {
   return (
     <svg
       data-phone-code=""
-      className="inf-phone-code"
+      className="miko-phone-code"
       viewBox={`0 0 ${size} ${size}`}
       role="img"
       aria-label={label ?? m.settingsDevicesPhoneCodeLabel()}

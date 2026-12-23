@@ -168,7 +168,7 @@ describe("Codex connected while the app keeps running", () => {
       "fetch",
       standInNetwork(() => ({ catalog: CATALOG })),
     );
-    const paths = appPathsFor(scratchDir("infinitary-codex-connect-"));
+    const paths = appPathsFor(scratchDir("miko-crew-codex-connect-"));
     const told: string[][] = [];
     const vault = AccountVault.create(paths, {
       pi: appPiAccountBackend(paths.modelsPath, {}, () => told.push(codexIds(vault))),
@@ -193,7 +193,7 @@ describe("Codex connected while the app keeps running", () => {
       "fetch",
       standInNetwork(() => answers),
     );
-    const paths = appPathsFor(scratchDir("infinitary-codex-published-"));
+    const paths = appPathsFor(scratchDir("miko-crew-codex-published-"));
     const told: string[][] = [];
     const tell = () => told.push(codexIds(store.vault));
     const store = createAccountStore(paths, {

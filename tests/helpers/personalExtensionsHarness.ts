@@ -57,7 +57,7 @@ export type PersonalHarness = {
 };
 
 export async function harness(watch: { silenceMs?: number } = {}): Promise<PersonalHarness> {
-  const root = realpathSync(scratchDir("infinitary-personal-svc-"));
+  const root = realpathSync(scratchDir("miko-crew-personal-svc-"));
   const workspaceDir = join(root, "personal");
   const cacheRoot = join(root, "cache");
   const db = openInMemoryDatabase();
@@ -77,7 +77,7 @@ export async function harness(watch: { silenceMs?: number } = {}): Promise<Perso
 }
 
 export const PANEL =
-  'import type { PanelProps } from "@infinitary/contracts";\nexport default (props: PanelProps) => props.id;';
+  'import type { PanelProps } from "@mikocrew/contracts";\nexport default (props: PanelProps) => props.id;';
 
 /** Commits the whole workspace the way a turn's report does, under a test identity. */
 export function commitAll(dir: string, message = "chore: build"): void {

@@ -32,7 +32,7 @@ object SceneBoards {
             "createdAt" to createdAt, "blockedBy" to emptyList<String>(), "activity" to "running",
         ).apply { putAll(extra) }
 
-    fun board(seq: Int, tasks: List<Map<String, Any?>>, projects: List<Map<String, Any?>> = listOf(mapOf("id" to "p", "name" to "Infinitary"))): SceneBoard =
+    fun board(seq: Int, tasks: List<Map<String, Any?>>, projects: List<Map<String, Any?>> = listOf(mapOf("id" to "p", "name" to "Miko Crew"))): SceneBoard =
         SceneBoard.of(PhoneBoard.read(json(mapOf("seq" to seq, "tasks" to tasks, "projects" to projects, "links" to emptyList<Any>()))))!!
 
     val studio = listOf(PhoneComputerPresence("studio", "Studio", true))

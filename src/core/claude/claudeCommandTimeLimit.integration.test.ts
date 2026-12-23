@@ -62,7 +62,7 @@ afterEach(async () => {
 });
 
 function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
-  const home = scratchDir("infinitary-claude-time-limit-home-");
+  const home = scratchDir("miko-crew-claude-time-limit-home-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, maxRetries: 0, ...(client ? { client } : {}) },
@@ -83,7 +83,7 @@ function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
     ...(sdkQuery ? { query: sdkQuery } : {}),
   });
   const spec = crewmateSessionSpec(
-    appPathsFor(scratchDir("infinitary-claude-time-limit-app-")),
+    appPathsFor(scratchDir("miko-crew-claude-time-limit-app-")),
     {
       ...crewmateToolDelegate(),
       machineId: LOCAL_MACHINE_ID,

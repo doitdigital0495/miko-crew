@@ -12,7 +12,7 @@ import org.junit.runner.RunWith
 
 /**
  * The `cards-secret` part (scripts/android-test-plan.ts), what the iPhone's `testSecretAskKeptFromPhone` checks: a
- * task's ask to keep a secret reaches the phone as Infinitary's own card with one masked field; the value typed there is
+ * task's ask to keep a secret reaches the phone as Miko Crew's own card with one masked field; the value typed there is
  * kept in Secrets under the asked name and place, and the card goes. A Keep that cannot finish because what the card
  * replaces changed on the computer leaves the card up with new passes, and the phone says why. The card takes a reply
  * for the crewmate that asked only on its back, which Chat turns it to with the caret in the back's field, never in a
@@ -66,7 +66,7 @@ class CardsSecretJourney : SecretsJourney() {
         eventually("The reply never reached the computer as this card's reply", 20_000) {
             home("card-state", method = "GET").list("calls").any { call ->
                 val args = call.optJSONArray("args")
-                call.optString("channel") == "inf:cards:reply" && args?.optString(0)?.startsWith("card-secrets-ask-") == true &&
+                call.optString("channel") == "miko:cards:reply" && args?.optString(0)?.startsWith("card-secrets-ask-") == true &&
                     args.optJSONObject(1)?.optString("text") == question
             }
         }

@@ -13,13 +13,13 @@ import { LOCAL_MACHINE_ID } from "../session/session";
  * captain's latest input, with the computer or phone it came from.
  */
 const CAPTAIN_INPUT_CHANNELS = new Set<CoreInvokeChannel>([
-  "inf:converse",
-  "inf:cards:act",
-  "inf:cards:close",
-  "inf:cards:note-done",
-  "inf:cards:reply",
-  "inf:projects:suggest-tags",
-  "inf:task:steer",
+  "miko:converse",
+  "miko:cards:act",
+  "miko:cards:close",
+  "miko:cards:note-done",
+  "miko:cards:reply",
+  "miko:projects:suggest-tags",
+  "miko:task:steer",
 ]);
 
 export function isCaptainInput(
@@ -96,7 +96,7 @@ export class CaptainPlaces implements CaptainPlaceReads {
       now: () => number;
       /**
        * The captain's input came from a paired phone or iPad, which each
-       * window's program hears (`inf:window:captain-on-phone`, docs/phone-push.md).
+       * window's program hears (`miko:window:captain-on-phone`, docs/phone-push.md).
        */
       onPhone?: () => void;
     },

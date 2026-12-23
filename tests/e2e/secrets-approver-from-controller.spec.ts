@@ -116,13 +116,13 @@ test("a window on a computer that controls a first mate that cannot confirm sets
         await expect
           .poll(
             async () =>
-              (await phone.invoke("inf:secrets:approvals", [{ device: PHONE.device }]))?.asked,
+              (await phone.invoke("miko:secrets:approvals", [{ device: PHONE.device }]))?.asked,
           )
           .toBe(true);
         const key = generateKeyPairSync("ec", { namedCurve: "prime256v1" })
           .publicKey.export({ format: "der", type: "spki" })
           .toString("base64");
-        await phone.invoke("inf:secrets:enroll", [{ ...PHONE, key }]);
+        await phone.invoke("miko:secrets:enroll", [{ ...PHONE, key }]);
         await expect(page.locator(`[data-device-row="${grant.deviceId}"]`)).toContainText(
           SECRET_DEVICE_WORDS.comparing(PHONE.label),
         );

@@ -520,7 +520,7 @@ export function waitingIntegrationAsks(asks: readonly WriteAsk[] | undefined): I
 
 /** A card's body without the marks on rows that joined its last revision. */
 function withoutJoined(body: string): string {
-  return body.replace(/<span class="inf-ask-joined">[^<]*<\/span>/g, "");
+  return body.replace(/<span class="miko-ask-joined">[^<]*<\/span>/g, "");
 }
 
 /** The waiting asks a crewmate's approval card lists as rows, and its click answers, in arrival order. */

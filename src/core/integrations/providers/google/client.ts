@@ -1,9 +1,9 @@
 import { settingFrom } from "@shared/envSettings";
 
 /**
- * Who Infinitary is to Google, and where Google answers (docs/integrations.md,
+ * Who Miko Crew is to Google, and where Google answers (docs/integrations.md,
  * "Google"). Each person signs in as their own Google client, made in
- * Google's Personal mode (INF-5549's plan). Infinitary ships no client of its
+ * Google's Personal mode (INF-5549's plan). Miko Crew ships no client of its
  * own: only a development run names one (`googleSetup`), for tests.
  *
  * A desktop client is public: Google gives it an id, and a secret that an
@@ -89,7 +89,7 @@ const GOOGLE_ENDPOINTS: GoogleEndpoints = {
  * (`INFINITARY_GOOGLE_URL`, every address under it) and a client
  * (`INFINITARY_GOOGLE_CLIENT_ID`, `INFINITARY_GOOGLE_CLIENT_SECRET`), which
  * then takes new sign-ins; a packaged build reaches only Google and names
- * no client, so a sign-in made with Infinitary's retired client cannot
+ * no client, so a sign-in made with Miko Crew's retired client cannot
  * renew.
  */
 export function googleSetup(options: { packaged: boolean; env?: NodeJS.ProcessEnv }): {

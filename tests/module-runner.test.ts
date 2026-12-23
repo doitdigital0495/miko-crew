@@ -46,7 +46,7 @@ describe("offline core module loading", () => {
   it("imports aliases and lazy core dependencies in concurrent runners without any listener", async ({
     signal,
   }) => {
-    const home = scratchDir("infinitary-module-runner-");
+    const home = scratchDir("miko-crew-module-runner-");
     const fixture = join(home, "lazy-core.ts");
     writeFileSync(
       fixture,
@@ -97,7 +97,7 @@ console.log(JSON.stringify({ runners: runners.length, tasks: 0, listeners: 0, cl
   it("exports and imports task records through the real command while the shared port is occupied", async ({
     signal,
   }) => {
-    const home = scratchDir("infinitary-module-command-");
+    const home = scratchDir("miko-crew-module-command-");
     const releasePort = await occupyWebSocketPort();
     const script = join(REPO_ROOT, "scripts/export-tasks.ts");
     const out = join(home, "tasks.jsonl");

@@ -20,9 +20,9 @@ import {
  * Intent: the captain's words "our antigravity integration should just use
  * whatever sign-in that lives with their agy cli. we should not separately
  * manage sign-ins", with their answer for a signed-out agy, "Start agy's own
- * sign-in from Infinitary and pass Google's code". While Antigravity keeps
+ * sign-in from Miko Crew and pass Google's code". While Antigravity keeps
  * one account, connecting asks agy whether it is signed in and otherwise
- * runs agy's own `agy acp --login`, with no folder of Infinitary's and no
+ * runs agy's own `agy acp --login`, with no folder of Miko Crew's and no
  * file-token switch; removing an account sends agy nothing. The stand-in
  * (`tests/helpers/agyCommandStandIn.ts`) plays the program as a real child
  * process; no Google sign-in is used.
@@ -36,12 +36,12 @@ beforeEach(() => runAntigravityMultiAccount(false));
 afterEach(() => runAntigravityMultiAccount(true));
 
 function program(scenario: AgyCommandScenario) {
-  const dir = scratchDir("infinitary-agy-command-");
+  const dir = scratchDir("miko-crew-agy-command-");
   const scenarioPath = join(dir, "scenario.json");
   const logPath = join(dir, "agy-log.jsonl");
   writeFileSync(scenarioPath, JSON.stringify(scenario));
   writeFileSync(logPath, "");
-  const home = scratchDir("infinitary-agy-home-");
+  const home = scratchDir("miko-crew-agy-home-");
   const backend = new AntigravityAuthBackend({
     program: () => ({ command: process.execPath, args: [STAND_IN, scenarioPath, logPath] }),
     env: () => ({ ...process.env, HOME: home }),
@@ -76,7 +76,7 @@ function account() {
   return {
     providerId: ANTIGRAVITY_PROVIDER_ID,
     accountId: "acct_agy",
-    dir: scratchDir("infinitary-agy-account-"),
+    dir: scratchDir("miko-crew-agy-account-"),
   };
 }
 
@@ -143,7 +143,7 @@ describe("Antigravity on agy's own sign-in", () => {
     mkdirSync(join(geminiDir, "antigravity-cli"), { recursive: true });
     writeFileSync(antigravityTokenFile(geminiDir), "stand-in token bytes");
     // A second name for the token, as an agy still running would hold it open.
-    const held = join(scratchDir("infinitary-agy-held-"), "token");
+    const held = join(scratchDir("miko-crew-agy-held-"), "token");
     linkSync(antigravityTokenFile(geminiDir), held);
 
     expect(agy.backend.binding(ref)).toEqual({ via: "antigravity-login" });

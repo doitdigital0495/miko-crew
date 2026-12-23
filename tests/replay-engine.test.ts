@@ -219,11 +219,11 @@ describe("recorded questions in today's authoring (contract 4.56)", () => {
     expect(today).toBe(
       [
         lead,
-        '<fieldset><legend>Where?</legend><label><input type="radio" name="q1_place" value="front" data-inf-recommended required> Front</label>',
+        '<fieldset><legend>Where?</legend><label><input type="radio" name="q1_place" value="front" data-miko-recommended required> Front</label>',
         '<label><input type="radio" name="q1_place" value="back"> Back</label>',
-        '<label><input type="radio" name="q1_place" value="other" data-inf-write-in> Something else</label></fieldset>',
-        '<label>When <select name="when" required><option value="">Choose</option><option value="fri" data-inf-recommended>Friday</option><option value="mon">Monday</option><option value="other" data-inf-write-in>Something else</option></select></label>',
-        '<label>How <select name="how" required><option value="">Choose</option><option value="a" data-inf-recommended>A</option><option value="b">B</option><option value="other" data-inf-write-in>Something else</option></select></label>',
+        '<label><input type="radio" name="q1_place" value="other" data-miko-write-in> Something else</label></fieldset>',
+        '<label>When <select name="when" required><option value="">Choose</option><option value="fri" data-miko-recommended>Friday</option><option value="mon">Monday</option><option value="other" data-miko-write-in>Something else</option></select></label>',
+        '<label>How <select name="how" required><option value="">Choose</option><option value="a" data-miko-recommended>A</option><option value="b">B</option><option value="other" data-miko-write-in>Something else</option></select></label>',
         '<label>Note <textarea name="note" required>Keep it</textarea></label>',
       ].join(""),
     );
@@ -235,15 +235,15 @@ describe("recorded questions in today's authoring (contract 4.56)", () => {
     expect(recordedQuestions(optional, actions)).toBe(optional);
     const quoted = `${lead}<label><input type="radio" name="pace" title="was checked" value="slow" required checked> Slow</label>`;
     expect(recordedQuestions(quoted, actions)).toBe(
-      `${lead}<label><input type="radio" name="pace" title="was checked" value="slow" required data-inf-recommended> Slow</label><label><input type="radio" name="pace" value="other" data-inf-write-in> Something else</label>`,
+      `${lead}<label><input type="radio" name="pace" title="was checked" value="slow" required data-miko-recommended> Slow</label><label><input type="radio" name="pace" value="other" data-miko-write-in> Something else</label>`,
     );
     // A question that already ends with Something else, or is marked as
     // options only, is the author's as written (FI3-1002).
-    const asked = `${lead}<fieldset><legend>Where?</legend><label><input type="radio" name="place" value="front" required> Front</label><label><input type="radio" name="place" value="other" data-inf-write-in> Something else</label></fieldset><fieldset data-inf-options-only><legend>Who?</legend><label><input type="radio" name="who" value="me" required> Me</label></fieldset>`;
+    const asked = `${lead}<fieldset><legend>Where?</legend><label><input type="radio" name="place" value="front" required> Front</label><label><input type="radio" name="place" value="other" data-miko-write-in> Something else</label></fieldset><fieldset data-miko-options-only><legend>Who?</legend><label><input type="radio" name="who" value="me" required> Me</label></fieldset>`;
     expect(recordedQuestions(asked, actions)).toBe(asked);
     // Until INF-4425 a question the captain could skip needed no marked
     // option; today's author writes one that names none as required.
-    const skippable = `${lead}<fieldset data-inf-options-only><legend>Who?</legend><label><input type="radio" name="who" value="me"> Me</label><label><input type="radio" name="who" value="you"> You</label></fieldset>`;
+    const skippable = `${lead}<fieldset data-miko-options-only><legend>Who?</legend><label><input type="radio" name="who" value="me"> Me</label><label><input type="radio" name="who" value="you"> You</label></fieldset>`;
     expect(recordedQuestions(skippable, actions)).toBe(
       skippable.replace('value="me">', 'value="me" required>'),
     );
@@ -457,8 +457,8 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
   }
 
   it("yields the same recorded turns from either seat's record", () => {
-    const pi = readFirstmateRecording([piTwin(scratchDir("infinitary-pi-twin-"))]);
-    const claude = readFirstmateRecording([claudeTwin(scratchDir("infinitary-claude-twin-"))]);
+    const pi = readFirstmateRecording([piTwin(scratchDir("miko-crew-pi-twin-"))]);
+    const claude = readFirstmateRecording([claudeTwin(scratchDir("miko-crew-claude-twin-"))]);
     expect(claude).toEqual(pi);
     // And they are the session: two captain turns (the steer is its own),
     // one drain, each tool answered.
@@ -473,9 +473,9 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
 
   it("trims both the same way to a replay window", () => {
     const window = { from: Date.parse(time(1, 0)), to: null };
-    const pi = readFirstmateRecording([piTwin(scratchDir("infinitary-pi-twin-"))], window);
+    const pi = readFirstmateRecording([piTwin(scratchDir("miko-crew-pi-twin-"))], window);
     const claude = readFirstmateRecording(
-      [claudeTwin(scratchDir("infinitary-claude-twin-"))],
+      [claudeTwin(scratchDir("miko-crew-claude-twin-"))],
       window,
     );
     expect(claude).toEqual(pi);
@@ -485,8 +485,8 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
 });
 
 describe("a Claude-served crewmate replays like its Pi twin (the session contract's step 6)", () => {
-  const pi = () => piCrewTwin(crewSessionsDir(scratchDir("infinitary-pi-crew-"), "pi"));
-  const claude = () => claudeCrewTwin(crewSessionsDir(scratchDir("infinitary-claude-crew-"), "cl"));
+  const pi = () => piCrewTwin(crewSessionsDir(scratchDir("miko-crew-pi-crew-"), "pi"));
+  const claude = () => claudeCrewTwin(crewSessionsDir(scratchDir("miko-crew-claude-crew-"), "cl"));
 
   it("yields the same recorded work from either backend's record", () => {
     const fromPi = readCrewRecording("crewmate", [pi()]);

@@ -15,7 +15,7 @@ import { PLACED_COPY_CHUNK_BYTES } from "@shared/work";
 import Database from "better-sqlite3";
 import { WALK_SLICE_MS } from "./record";
 
-/** The most bytes one order of a move's copy carries before compression (`inf:home:pack`). */
+/** The most bytes one order of a move's copy carries before compression (`miko:home:pack`). */
 export const PACK_BYTES = PLACED_COPY_CHUNK_BYTES;
 
 const deflateAsync = promisify(deflate);

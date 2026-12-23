@@ -41,8 +41,8 @@ const OLD_HOME_CODEX = "acct-codex-old-home";
 const CLOSED_GITHUB_API = "http://127.0.0.1:9";
 test("existing work at the SSH destination of a home move", async () => {
   test.setTimeout(300_000);
-  const oldDir = scratchDir("inf-move-from-");
-  const newDir = scratchDir("inf-move-to-");
+  const oldDir = scratchDir("miko-move-from-");
+  const newDir = scratchDir("miko-move-to-");
   const dataDir = join(newDir, "work");
   const oldPort = await claimedPort();
   const tunnel = await forwardSocket(oldPort);

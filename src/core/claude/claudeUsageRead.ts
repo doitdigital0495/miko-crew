@@ -12,7 +12,7 @@ import type { RenewalStepEnd } from "./claudeRenewalRecord";
  * plan-usage read, asked once in an idle session in the account's folder.
  * The client refreshes its saved sign-in before it sends that read, and again
  * once after a 401, through its own sign-in code; no model turn runs, so it
- * spends no allowance. Infinitary takes no reading from the answer, only
+ * spends no allowance. Miko Crew takes no reading from the answer, only
  * whether it carried plan windows, for the renewal record; the caller judges
  * renewal only by whether the saved sign-in changed (`ClaudeAuthBackend.renew`,
  * docs/claude-renew-probe.md).

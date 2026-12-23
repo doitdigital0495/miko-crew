@@ -38,7 +38,7 @@ const XDOTOOL_MISSING = [
 ].join("\n");
 
 function install(args: string[], plan: { output: string; status: number }) {
-  const root = scratchDir("inf-apt-install-");
+  const root = scratchDir("miko-apt-install-");
   const bin = join(root, "bin");
   const calls = join(root, "calls");
   mkdirSync(bin);

@@ -484,7 +484,7 @@ export function ReplyRow({
       />
       <div style={{ display: "flex" }}>
         <div
-          className="inf-reply-pill"
+          className="miko-reply-pill"
           style={{
             position: "relative",
             display: "flex",
@@ -1315,7 +1315,7 @@ function Message({ message }: { message: CardMessage }) {
         {message.notes?.map((note, at) => (
           <div
             key={JSON.stringify([note.key, note.start, note.span, placeKey(note.place)])}
-            className="inf-sent-note"
+            className="miko-sent-note"
           >
             <NoteAnchor
               cardId={message.cardId}

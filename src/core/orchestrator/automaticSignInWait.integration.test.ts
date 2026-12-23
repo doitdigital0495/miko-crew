@@ -69,7 +69,7 @@ let server: Server | undefined;
 let nativeDeadlines: (() => void) | undefined;
 
 beforeAll(async () => {
-  const dir = scratchDir("infinitary-signin-wait-tls-");
+  const dir = scratchDir("miko-crew-signin-wait-tls-");
   execFileSync(
     "openssl",
     [
@@ -153,7 +153,7 @@ const opus: RoutePreview = {
 };
 
 function ledgerDir(origin: string): string {
-  const dir = scratchDir("infinitary-signin-wait-ledger-");
+  const dir = scratchDir("miko-crew-signin-wait-ledger-");
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", dir, ...args], {
       env: {
@@ -224,7 +224,7 @@ async function commission(
   nativeDeadlines = requestDeadlinesOnLoadClock(clock);
   const port = await signInHost(firstAnswerMs);
   const origin = `https://${HOST}:${port}/acme/ledger.git`;
-  const home = scratchDir("infinitary-signin-wait-home-");
+  const home = scratchDir("miko-crew-signin-wait-home-");
   // git reads none of this computer's own settings, and trusts the stand-in host's certificate.
   vi.stubEnv("HOME", home);
   vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
@@ -233,7 +233,7 @@ async function commission(
   // A fresh install: the app's helper, and no sign-in on file for the host.
   configureGitSignIn({
     askpass: ASKPASS,
-    signInDir: scratchDir("infinitary-signin-wait-forges-"),
+    signInDir: scratchDir("miko-crew-signin-wait-forges-"),
     hosts: () => [`${HOST}:${port}`],
   });
   const here = thisDeviceSystem().system;

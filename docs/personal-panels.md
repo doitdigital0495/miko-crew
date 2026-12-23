@@ -1,6 +1,6 @@
 # Writing panels: the library, the skills, the lint, the build loop, the switch, and panels for others
 
-Steps 3, 4 and 5 of the talk-to-personalize plan (captain-approved 2026-09-18; the plan is `infinitary-ui-plugin-system-reconcile-state-9e/ report.md`, sections 5.3, 5.5, 6 and 7).
+Steps 3, 4 and 5 of the talk-to-personalize plan (captain-approved 2026-09-18; the plan is `miko-crew-ui-plugin-system-reconcile-state-9e/ report.md`, sections 5.3, 5.5, 6 and 7).
 Step 3's subject is **coherence by construction**: a panel the captain asks for is built from the app's own components, guided by the app's own design skill, and checked by a lint that names the token it should have used.
 Step 4 is the build loop that produces one; Step 5 is the switch that takes them all back.
 
@@ -9,8 +9,8 @@ This document is the authoring half - and, since the one plugin vehicle (the cap
 
 ## The library is the panel library
 
-`@infinitary/ui` is `src/renderer/src/design/index.ts`, built into the frame lib every panel loads (`scripts/frame-lib.ts`).
-Firstmate 3000's names for the two modules, `@firstmate/ui` and `@firstmate/contracts`, are the same modules to the compiler (`ownHostModule`, `src/shared/codeNames.ts`), and `infinitary-env.d.ts` declares the contracts under both, so a panel written before the rename compiles and type-checks here.
+`@mikocrew/ui` is `src/renderer/src/design/index.ts`, built into the frame lib every panel loads (`scripts/frame-lib.ts`).
+Firstmate 3000's names for the two modules, `@firstmate/ui` and `@firstmate/contracts`, are the same modules to the compiler (`ownHostModule`, `src/shared/codeNames.ts`), and `miko-crew-env.d.ts` declares the contracts under both, so a panel written before the rename compiles and type-checks here.
 The workspace's types file was `firstmate-env.d.ts` before the rename; the next seed removes it (`RETIRED_MANAGED_FILES`), since the two side by side would declare every type twice.
 There is no second list to keep: **a component is available to a personal panel when it is exported from that barrel**, and nothing else moves.
 
@@ -60,7 +60,7 @@ A key the field's own `onKeyDown` prevented sends nothing, and a field with no `
 The app's own Tasks and Activity panels are folders built on exactly this library and API (`src/panels/now/`, `src/panels/activity/`; `docs/ui-plugins.md`, "The app's own panels are ordinary folders"), so either is a working example of a panel that lists tasks or lines.
 
 A panel may bring a stylesheet of its own: `import styles from "./board.css"` reads the file as text (the compiler's `board.css.mjs`), which the panel puts in a `<style>`; the lint reads it like any panel file, so a raw color in it is named with its token.
-The workspace's `infinitary-env.d.ts` types such an import as a string.
+The workspace's `miko-crew-env.d.ts` types such an import as a string.
 
 ## The skills
 
@@ -92,7 +92,7 @@ The Lessons runbook supplies the lesson skill and its tested card parts through 
 The plan has a personal panel read the app's own data (the task board, the feed, quota) through the read catalog (captain decision Q3).
 Step 4 serves it: `manifest.json` `reads` names any of `quota.snapshot`, `tasks.board`, `feed.recent` and - since git integration PR 1.2 - `forge.changes`, the captain's open proposed changes read with the captain's in-app sign-in (`PANEL_READ_NAMES`, `src/shared/personal/manifest.ts`), the core carries the declaration on the snapshot, and `PersonalPanelBody` hands the panel a `reads` prop (`bindReads`) whose `subscribe` rides the same read executor the built-in frames use - coalesced, pushed on change - for exactly the declared names: an undeclared name, or a catalog entry the panel contract does not list, throws, so the declaration is the grant and nothing else in the catalog (Observe, repos, cards) reaches a panel.
 In every build `reads` may name `knowledge.collections`, `knowledge.graph`, `knowledge.concepts`, `knowledge.findings`, `knowledge.entry`, `knowledge.directions` and `knowledge.direction` (`docs/knowledge.md`, "The browser"), which take arguments as `tasks.detail` does.
-The value types a panel sees are the structural `PanelQuotaSnapshot`, `PanelTaskBoard` and `PanelFeedLine` in `src/shared/personal/contracts.ts` (so `infinitary-env.d.ts` stays self-contained), and `contracts.test.ts` pins that the wire schemas are assignable to them.
+The value types a panel sees are the structural `PanelQuotaSnapshot`, `PanelTaskBoard` and `PanelFeedLine` in `src/shared/personal/contracts.ts` (so `miko-crew-env.d.ts` stays self-contained), and `contracts.test.ts` pins that the wire schemas are assignable to them.
 Assignable is not the same as equal, so `quota.snapshot` reaches a panel or a card through `panelQuotaSnapshot` (`src/shared/quota.ts`), which the read executor applies in a desktop window and on the phone alike and which builds `PanelQuotaSnapshot` field by field.
 Each account's internal id, the identity the provider reports (an email or an organization), payment credits and the sensor's machine reasons stay on the reading Settings draws, and a field later added to the reading reaches no panel until the panel contract names it.
 The row's optional `savedResets` gives the provider's banked reset count as `available` and any reported expiry instants as `expiresAtMs` (epoch milliseconds), without the provider's reset identifiers or immediately applicable count.
@@ -151,7 +151,7 @@ It **rewrites nothing**: it returns findings the author reads and fixes, which i
 |---|---|---|
 | `emoji` | refuse | Emoji never appear, in code or in a manifest title; a `StatusDot` says what a green check would |
 | `external-url` | refuse | A panel loads nothing from the network; fetch in `server.ts`, render the store (a URL in `server.ts` is the point, and is allowed) |
-| `host-bridge` | refuse | Extension code never reaches for `window.infinitary`, or Infinitary's `window.infinitary`; it is handed props |
+| `host-bridge` | refuse | Extension code never reaches for `window.infinitary`, or Miko Crew's `window.infinitary`; it is handed props |
 | `raw-color` | warn | Names the nearest color token for a hex or rgb literal (a three-digit hex counts only where the line is about color: `#186` is a PR) |
 | `raw-font-size` | warn | Names the nearest step on the type scale |
 | `off-scale-radius` | warn | Names the nearest radius (3 / 6 / 10 / 16 / pill) |
@@ -174,7 +174,7 @@ There is one fixture directory per rule (`tests/fixtures/personal-lint/`) plus `
   `tests/fixtures/personal-skills/` holds one per skill, written the way that skill teaches.
   The same spec seeds them into a personal workspace and lets the REAL host compile and mount them, so a skill that taught an import the compiler refuses fails here; `src/core/plugins/personalFixtures.test.ts` runs the real lint over them and requires no findings at all.
 
-The gallery rides the design-fixture seam, `src/renderer/src/design/fixtures/`, which is off unless the window's own `localStorage` carries `infinitary.designFixtures`.
+The gallery rides the design-fixture seam, `src/renderer/src/design/fixtures/`, which is off unless the window's own `localStorage` carries `mikocrew.designFixtures`.
 No product path writes that key, so nothing there reaches a captain's app.
 
 ## The build loop (Step 4)
@@ -225,7 +225,7 @@ While a crewmate is building an extension, the snapshot's `extensions` carry it 
 While any crewmate's session on the workspace is live, the rails take every panel from the last commit, or from the tree a crewmate placed, so a save landing mid-scan can never reach them; a new extension is on no rail until it is placed or committed.
 A window on another computer is told of no draft and is answered none of its files (`docs/view.md`, "Panels in every window").
 The working files ride the snapshot's `drafts`, each compiled and run apart: its own store slice (a copy of the panel's, taken as the build starts, so what the build writes never reaches the rails) and its own `server.ts` on that slice.
-The window draws each draft out of sight at rail width in a rail's chrome (`PanelDrafts`, `[data-panel-draft]`), under `personalDraftPanelId` (`<id>.draft`), inert and hidden from assistive technology, in a frame of its own like every panel; its page reaches its own store and server through the `draft` flag of `inf:plugins:db` and `inf:plugins:invoke`, which the host sets from the mount, its cards and header asks reach nothing, and pointing and moves never count, because no click or key of the captain's is ever on it.
+The window draws each draft out of sight at rail width in a rail's chrome (`PanelDrafts`, `[data-panel-draft]`), under `personalDraftPanelId` (`<id>.draft`), inert and hidden from assistive technology, in a frame of its own like every panel; its page reaches its own store and server through the `draft` flag of `miko:plugins:db` and `miko:plugins:invoke`, which the host sets from the mount, its cards and header asks reach nothing, and pointing and moves never count, because no click or key of the captain's is ever on it.
 Until the build is placed, `capture_panel` photographs that copy, and `lint_panel` names its compile verdict, so a draft that does not compile is the crewmate's to see and never the captain's.
 The report's commit ends the build: the working files are the last commit again, the rails take the new version in one push (the version already placed, when the crewmate placed it), and the draft, its server and its store go.
 A build whose session is gone - the app restarted mid-build, or the task was dropped before its report - stays apart: an uncommitted manifest naming a task that has not finished keeps the rails on the last commit, with no draft running, until a later report commits the files.
@@ -239,7 +239,7 @@ A build is looked at on the captain's own rail before it reports (INF-607): the 
 `place_panel` (`PersonalExtensions.place`) writes the working files of the extension it names, or of every one with uncommitted changes, to a git tree through a scratch index (`workingTree` in `liveWorkspace.ts`, `GIT_INDEX_FILE`, so the workspace's own index is never touched).
 For the rest of the session the rails take that tree in place of the last commit, compiled from the same committed copy a commit's tree is, and a draft whose working files are the placed tree is dropped, so the panel is drawn once, on the rail, with the running dot.
 The window that answers is the one on the first mate's own computer: a window on another computer draws the captain's panels too and says what it did with each, and the first mate keeps none of that, since the rail a crewmate photographs is the one beside it (`docs/view.md`, "Panels in every window").
-Beside a command the first mate's program draws no window (`docs/run.md`, "The window opened beside it"), so the window's own program takes the capture: the first mate asks it with the `capture-panel` kind of `inf:own-window:ask` (`OwnWindow.capturePanel`, `src/core/ownWindow.ts`), the window photographs the panel as it would its own (`captureDockedPanel`), and the PNG comes back in its answer, sent in parts when it is longer than a frame.
+Beside a command the first mate's program draws no window (`docs/run.md`, "The window opened beside it"), so the window's own program takes the capture: the first mate asks it with the `capture-panel` kind of `miko:own-window:ask` (`OwnWindow.capturePanel`, `src/core/ownWindow.ts`), the window photographs the panel as it would its own (`captureDockedPanel`), and the PNG comes back in its answer, sent in parts when it is longer than a frame.
 The first mate stops waiting for that answer after 30 seconds (`PANEL_CAPTURE_ANSWER_MS`), past the window's own bound, and the capture says the window gave no answer.
 On an abort or timeout it sends a cancellation to a window that lists `window-panel-capture-cancel`; an older window keeps its own capture deadline.
 A capture that finds no window to look in, with none open or none beside the command, says so whatever the window last said of the panel, and a panel the window last called drawn that the capture did not find there reads as not found yet, never as off screen (`PanelBuildTools.capture`).
@@ -252,7 +252,7 @@ A row whose state puts something on a rail also says when the rails themselves a
 A folded rail keeps its panels at their size, so a docked panel is still photographed; with Settings open there is nothing to photograph, and the refusal says so.
 A frame on a folded rail is out of sight and throttled, so its height report never comes and a version placed there keeps the earlier one's height; the capture sizes each auto-height frame from its own document instead (`readFrames` in `src/main/host/panelCapture.ts`), so the picture is the panel as it draws once the rails come back, and the live window is never touched.
 Each panel is named by its kind - the app's own, the captain's own, or one the captain added - as well as its id, since a refused panel of the captain's and the app's panel holding its id share the id, and every reader matches both (`mountOf`).
-The window sends the answer on `inf:plugins:personal:mounts` whenever it changes, and the core keeps the newest (`PanelMountsHolder`, `src/core/personal/panelMounts.ts`).
+The window sends the answer on `miko:plugins:personal:mounts` whenever it changes, and the core keeps the newest (`PanelMountsHolder`, `src/core/personal/panelMounts.ts`).
 `place_panel` waits for the window's word on the version it placed, one that is no longer loading, for at most `PLACE_WAIT_MS` (10 s, the window's time to open a frame and draw the module in it, a physical limit), and answers with it, or with the window's last word and the fact that it did not answer.
 `capture_panel` then photographs the docked panel, and when it is not on screen it says why in the same words; a refused panel is never photographed, since what the rail holds under its id is another panel, and a gathered one has nothing on screen to photograph.
 The supervisor puts each place's answer on the task's timeline, never the feed.
@@ -281,7 +281,7 @@ Every other settle mode is refused on a personal task with the reason, and a cre
 The first mate's context block lists "your surfaces" in the saved layout's order (id, title, rail, position, its place in its slot, and the window's own word on its state - drawn, collapsed, folded for room, in its rail's More row, loading, stopped, off, hidden or refused, with the reason, or "no word from the window"); a follow-up resolves to the surface's id, rides a second `personal_ui` spawn naming it, and produces a second commit on the same directory.
 "Remove it" is Tier A: Step 1's `personalize` tool (`src/core/pi/personalizeTool.ts`, action `remove`) has the host delete the directory and commit the removal (`PersonalExtensions.remove`), one feed line and no card.
 The captain removes a panel by hand too: its Remove button or ⌫ on its row in Settings → Panels, a drop on the remove zone above the message box while it is held, or ⌫ on its chevron on the rails, each after a question whose Cancel has focus (design skill `components/panel/Panel.prompt.md`, "Removing a panel", and `components/core/PanelsSettings.prompt.md`, "Removing a row").
-Every door runs the one removal, `removePanel` (`src/core/personal/panelRemoval.ts`), over `inf:plugins:remove` for the window: a panel of the captain's own leaves the workspace in one commit, an added one goes through its installer with its data, its place in the arrangement is forgotten, and the feed says which.
+Every door runs the one removal, `removePanel` (`src/core/personal/panelRemoval.ts`), over `miko:plugins:remove` for the window: a panel of the captain's own leaves the workspace in one commit, an added one goes through its installer with its data, its place in the arrangement is forgotten, and the feed says which.
 The app's own panels are only hidden and a runbook's panel goes with its runbook, so neither offers a Remove.
 A panel is not removed while a live turn is building it (`PersonalExtensions.buildingTask`): it has changes no turn committed yet and a live task's turn is underway, whose commit would take them; the answer names that task, and the window names it by its key.
 A task idle between turns, waiting on the captain, or done holds nothing, since every turn ends in a commit, so its panel removes at once; an edit no turn committed goes with the panel.
@@ -297,7 +297,7 @@ A personal panel runs as a React module in the renderer and, when it ships a `se
 Everything here exists so that trust has a way back.
 
 **The switch is host-owned and it is one row.**
-`panels` joins `appearance` and `layout` on `ShellPreferences` (`src/shared/preferences.ts`: `{ enabled, offReason }`, defaulted so a value written before Step 5 still parses), written only by `ShellPreferencesService.setPersonalPanels` - the window's control over `inf:settings:panels:set`, and the safe-mode boot.
+`panels` joins `appearance` and `layout` on `ShellPreferences` (`src/shared/preferences.ts`: `{ enabled, offReason }`, defaulted so a value written before Step 5 still parses), written only by `ShellPreferencesService.setPersonalPanels` - the window's control over `miko:settings:panels:set`, and the safe-mode boot.
 **The first mate never writes it**: `personalize` has no action for it, and its context says where the switch is instead (below), because the switch's whole point is to be reachable when a panel is what went wrong.
 
 **Off is the core's, not the rails'.**
@@ -332,10 +332,10 @@ The first mate's off line points to the list.
 **Observe's fourth kind.**
 A mount is not a session - it has no transcript and no turns - so it is a group of its own in Observe's list ("Panels"), rows rather than selectable sessions, each carrying its state, its compiled version, what its `server.ts` exported, and the refusal that kept it off a rail.
 With the switch off the group says so instead of showing nothing, which would read the same as having no panels at all.
-It rides one new read (`personal.mounts` over the existing `inf:plugins:personal:list`, its value the snapshot the core already pushes) plus `shell.preferences`; no new IPC channel.
+It rides one new read (`personal.mounts` over the existing `miko:plugins:personal:list`, its value the snapshot the core already pushes) plus `shell.preferences`; no new IPC channel.
 Development and alpha builds only, like the rest of Observe.
 
-The switch uses one core channel (`inf:settings:panels:set`); the off list reads its separate inventory (`inf:plugins:off-panels`).
+The switch uses one core channel (`miko:settings:panels:set`); the off list reads its separate inventory (`miko:plugins:off-panels`).
 The words "extension" and "plugin" still reach no user surface: the control is "Your panels".
 
 **The evidence.**
@@ -383,8 +383,8 @@ A crewmate's draft keeps into a slice of its own that no page shows, cleared whe
 **Showing.**
 `files.show(id)` is the page's `files.show` frame action, declared only on a page of the captain's own panel with a `server.ts`, never on a draft's or an added panel's page, where it rejects.
 It opens the viewer only on the captain's own click or key while the panel's frame holds the window's focus (`frameHoldsFocus`), and answers `true` once it shows the file, `false` otherwise: a call made once focus has left the panel's frame, or for an id the panel does not keep, shows nothing.
-The window opens the view before anything shows (`PanelFileViewer`), and the viewer reads the file's pieces through the core's `inf:plugins:kept-file`, which answers only a file in that panel's own index; the panel's frame never loads the file and keeps `FRAME_CSP`.
-The viewer has Save, which copies the file into Downloads (`inf:plugins:save-kept-file`), and Close, which gives focus back to the frame that asked.
+The window opens the view before anything shows (`PanelFileViewer`), and the viewer reads the file's pieces through the core's `miko:plugins:kept-file`, which answers only a file in that panel's own index; the panel's frame never loads the file and keeps `FRAME_CSP`.
+The viewer has Save, which copies the file into Downloads (`miko:plugins:save-kept-file`), and Close, which gives focus back to the frame that asked.
 
 **Letting go.**
 A panel's copies go when the captain removes it, with the Settings purge, and when a draft ends.
@@ -395,7 +395,7 @@ A `server.ts` written for a panel API this version no longer serves (`SERVED_PAN
 The panel log ("The panel log" below) gets one line the first time each version of the file's text is refused.
 The snapshot carries `paused`: the API the manifest names (1 when it names none), the APIs served, and whether the captain already asked for the update.
 The panel's status mark says so ("The status mark" below), and its details hold the host's line with an Update panel button, outside the panel's code; a draft's details draw no Update panel.
-Update panel (`inf:plugins:update`) tells the first mate once, as the `panel-update-asked` wake, and the first mate starts one personal-workspace task to update the panel; a second press, or a press while the panel is being built, tells no one.
+Update panel (`miko:plugins:update`) tells the first mate once, as the `panel-update-asked` wake, and the first mate starts one personal-workspace task to update the panel; a second press, or a press while the panel is being built, tells no one.
 Once the task that built the update closes with the panel still paused, the press is free again.
 The first mate's surfaces context says which panels are paused.
 The update steps for each older API have one home, the personal-panel skill's "Updating a panel written for an earlier panel API", which the refusal line names.
@@ -422,7 +422,7 @@ Every call waiting on it is refused with the stop's words; an unconfirmed outsid
 
 A stop is keyed by source, panel id, `live` or `draft`, and the code version stopped.
 The live runtime stays stopped at any version: a reload, a restart, a reconnect or the crewmate's next save does not start it.
-Only the captain's Retry (`inf:plugins:retry`) or the panel's removal clears it.
+Only the captain's Retry (`miko:plugins:retry`) or the panel's removal clears it.
 A draft is stopped only at its version, so the next save is tried apart.
 The snapshot carries `stopped` (why, when, and which version).
 The panel's status mark says so, and its details hold the host's line with a Retry ("The status mark" below), outside the panel's code.
@@ -451,7 +451,7 @@ The first read that works clears its row; new background code or a new drawing s
 The snapshot carries `failing` for each failing row: the read (`background` with its task, `call` with its place and action, or `event` with its place and event), the first failure's time, the tries, the newest answer cut to `PANEL_FAILING_ANSWER_MAX`, and whether the captain asked.
 
 The first mate hears a row turn failing once (the `panel-reads-failing` wake, once per panel, code version and read), with the newest answer as words from outside, and puts up a card only when there is something to decide: a fix it can make, or a step only the captain can take, such as signing in again.
-The mark's failing section says since when each read fails, that the panel still shows what it last read, and that it clears by itself, with Ask the first mate (`inf:plugins:ask-firstmate`): that tells the first mate once per row (`panel-reads-asked`), which finds the cause and starts one personal-workspace task to fix the panel's code, or names the captain's step on one card; the button then reads Asked, and the section says the first mate is looking into it.
+The mark's failing section says since when each read fails, that the panel still shows what it last read, and that it clears by itself, with Ask the first mate (`miko:plugins:ask-firstmate`): that tells the first mate once per row (`panel-reads-asked`), which finds the cause and starts one personal-workspace task to fix the panel's code, or names the captain's step on one card; the button then reads Asked, and the section says the first mate is looking into it.
 The first mate's surfaces context lists each failing read on the panel's row: since when, the tries, whether the captain asked, and the newest answer under a key that names it words from outside.
 `panelReadFailures.test.ts` pins the rule on an hourly job that hits a read limit.
 
@@ -469,7 +469,7 @@ The personal-panel skill tells a crewmate building a panel where to read it.
 ## Panels for others (the plugin author's guide)
 
 One plugin vehicle, Phase A (the captain's A1a-A4a; the runtime is `docs/ui-plugins.md`, "The one plugin vehicle").
-A panel someone else adds is written EXACTLY like one a crewmate writes in the personal workspace: a directory with a `panel.tsx` whose default export takes `PanelProps`, built from `@infinitary/ui` and React alone, and a `manifest.json`.
+A panel someone else adds is written EXACTLY like one a crewmate writes in the personal workspace: a directory with a `panel.tsx` whose default export takes `PanelProps`, built from `@mikocrew/ui` and React alone, and a `manifest.json`.
 The library, the skills, the tidy-up and the look above all apply.
 What differs is where it runs and what it is served, and that is the host's call, never the author's.
 
@@ -482,7 +482,7 @@ There is no `server.ts`: a tree holding one is refused.
 A runbook's panels are agreed on that runbook's own add card, which lists each with its grants, rather than on a card of their own; a runbook in the captain's workspace is served what its panels ask, as the captain's own panels are.
 
 **Where it runs.**
-In the frame realm: a sandboxed frame at a host of its own, loading the app's own React and `@infinitary/ui` from the shell's pinned lib (so it looks like the app), with `PanelProps` built over the bridge:
+In the frame realm: a sandboxed frame at a host of its own, loading the app's own React and `@mikocrew/ui` from the shell's pinned lib (so it looks like the app), with `PanelProps` built over the bridge:
 
 | `PanelProps` | In the captain's workspace | Added from elsewhere |
 |---|---|---|
@@ -527,14 +527,14 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   App data reaches a panel only through declared reads: `manifest.reads` ⊆ `PANEL_READ_NAMES` (`quota.snapshot`, `tasks.board`, `feed.recent`), served by `bindReads` over the read executor as `PanelProps.reads`; undeclared throws.
   Step 1's `personalize remove` deletes and commits and refuses while a personal task is building the extension; the words extension/plugin still reach no user surface.
   `tests/e2e/personal-panels.spec.ts`'s second half is the binding flow through the mock provider.
-- Personal panels, the authoring half (talk-to-personalize Step 3, `docs/personal-panels.md`): the app's design library IS the panel library, so Step 3 adds a component by exporting it from `src/renderer/src/design/index.ts` and nothing else moves (Step 2's `hostModules.ts` publishes that namespace as `@infinitary/ui`).
+- Personal panels, the authoring half (talk-to-personalize Step 3, `docs/personal-panels.md`): the app's design library IS the panel library, so Step 3 adds a component by exporting it from `src/renderer/src/design/index.ts` and nothing else moves (Step 2's `hostModules.ts` publishes that namespace as `@mikocrew/ui`).
   It gained the five frame-era looks as components - `design/panel/`: Row, FeedLine, MicroLabel, Empty, Disclosure - spec'd in the design skill's `components/panel/Panel.prompt.md`.
   The authoring skills are `resources/personal-workspace/skills/` (`personal-panel`, plus one per data source) and are seeded into the workspace's `.claude/skills/` together with the app's OWN design skill, copied whole and self-healed EXACTLY (`src/core/personal/workspaceSkills.ts`, called from the workspace seeder): an app-owned skill a crewmate edits is restored, and `captain/` and the extensions are never touched.
   The skills are the one home of the authoring rules - `skillText.test.ts` pins that no persona prompt and not the workspace's own `AGENTS.md` repeats a sentence of them, the same structural pin the card contract has.
   `pluginLint` (`src/core/plugins/pluginLint.ts`) refuses emoji (in code and in a manifest title), an external URL in panel code and a direct `window.infinitary`; warns naming the NEAREST token on a raw color, type size, radius or shadow and on a second accent family (the scale is `src/shared/designTokens.ts`, kept in sync with the token CSS by its own test); notes a list with no empty state; and rewrites nothing.
   Evidence: `tests/fixtures/personal-skills/` is one real extension per data skill, compiled and mounted by the real host in `tests/e2e/ui-kit-panel.spec.ts` and lint-clean in `personalFixtures.test.ts`.
-  The gallery seam (`design/fixtures/`) is off unless the window's own localStorage carries `infinitary.designFixtures`.
-- Hardening the personal panels (talk-to-personalize Step 5, the last; `docs/personal-panels.md` "Hardening"): the host-owned switch is one preference row, `panels` on `ShellPreferences` (`{ enabled, offReason }`), written ONLY by `ShellPreferencesService.setPersonalPanels` - the Settings control over `inf:settings:panels:set`, and the safe-mode boot.
+  The gallery seam (`design/fixtures/`) is off unless the window's own localStorage carries `mikocrew.designFixtures`.
+- Hardening the personal panels (talk-to-personalize Step 5, the last; `docs/personal-panels.md` "Hardening"): the host-owned switch is one preference row, `panels` on `ShellPreferences` (`{ enabled, offReason }`), written ONLY by `ShellPreferencesService.setPersonalPanels` - the Settings control over `miko:settings:panels:set`, and the safe-mode boot.
   The first mate never writes it (`personalize` has no action for it) and its context says where it is instead, because the switch exists for when a panel is what went wrong.
   Off is the CORE's, never the rails': `PersonalExtensions.setEnabled(false)` disposes every `server.ts` process, forgets every compiled panel, stops the watcher, and pushes ONE empty snapshot - so a background task stops ticking and a server action is unreachable, not merely hidden - and started off the service does not seed, scan for runtime reconciliation or compile; `ShellPreferencesService.subscribe` is the wire, so the preference and the unmount land in the same tick.
   Safe mode is a marker, because a crash writes no report (`src/core/personal/safeMode.ts`): every launch writes `pending` into the `launch` settings row before anything a panel could reach and clears it after `EARLY_LAUNCH_MS` (10s) or on a clean quit (`LaunchWatch.dispose`, from `startCore`'s dispose); two launches that never settled and the third writes the switch off with reason `safe-mode`, which is a feed line, the Settings row's words, and a context line - then starts the count over.

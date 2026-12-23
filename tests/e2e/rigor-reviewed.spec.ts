@@ -167,7 +167,7 @@ let launched: LaunchedApp;
 let github: GitHubStub;
 
 test.beforeAll(async () => {
-  userDataDir = scratchDir("infinitary-rigor-reviewed-");
+  userDataDir = scratchDir("miko-crew-rigor-reviewed-");
   const repo = seedRepo(userDataDir);
   repoDir = repo.repoDir;
   github = await startGitHubStub();

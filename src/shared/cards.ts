@@ -115,7 +115,7 @@ export function isPreviewBody(body: string): boolean {
 /**
  * Whether a body is a playable preview, running controls of its own: a press
  * on one of its drawings opens nothing, and a drawing opens as a picture only
- * when the body's own script asks with `inf.picture`. It decides nothing
+ * when the body's own script asks with `miko.picture`. It decides nothing
  * about questions: a named control is a question
  * on every card (INF-8777). A style sheet alone does not make a body
  * playable (INF-5452).
@@ -181,7 +181,7 @@ export type CardAction = z.infer<typeof cardActionSchema>;
  * One verified picture on a card (card pictures, phase 2; minted and
  * served through `./cardPictures`), as the host records it on the row
  * (`cards.pictures`, captain's Q9): what it proves, its size from its own
- * header, and which group it belongs to - a `figure.inf-pictures`, or the
+ * header, and which group it belongs to - a `figure.miko-pictures`, or the
  * picture alone. Never the bytes.
  */
 /**
@@ -221,7 +221,7 @@ export const cardPictureSchema = z.strictObject({
   group: z.number().int().nonnegative(),
   /**
    * The demo recording this picture is the poster of, when it sits in a
-   * `figure[data-inf-demo]`: the poster's own id is the recording's poster id.
+   * `figure[data-miko-demo]`: the poster's own id is the recording's poster id.
    */
   demo: cardDemoSchema.optional(),
 });
@@ -253,7 +253,7 @@ export const PROJECT_PAGE_PATH_MAX = 256;
  * relative to its project folder, from a browser button with
  * `browser_page`. A click opens it in the task's own browser with the
  * captain in control after the host checks it again inside that folder
- * (`inf:cards:open-page`); no browser need be open, and it works the same
+ * (`miko:cards:open-page`); no browser need be open, and it works the same
  * once the task has closed.
  */
 export const liveAttachmentSchema = z.discriminatedUnion("kind", [
@@ -327,7 +327,7 @@ export const riskAssessmentSchema = z.object({
 export type RiskAssessment = z.infer<typeof riskAssessmentSchema>;
 
 /** Marks the line on a merge card whose Merge the app holds behind a newer version (INF-4031). */
-export const MERGE_HELD_MARK = "data-inf-merge-held";
+export const MERGE_HELD_MARK = "data-miko-merge-held";
 
 /**
  * Whether the host writes its task's facts on a card's strip, which the
@@ -449,7 +449,7 @@ export function mergeClosesLine(
 }
 
 function mergeClosesMarkup(words: string): string {
-  return `<p class="inf-merge-closes" ${MERGE_CLOSES_MARK}>${words}</p>`;
+  return `<p class="miko-merge-closes" ${MERGE_CLOSES_MARK}>${words}</p>`;
 }
 
 /**
@@ -984,7 +984,7 @@ export const cardMessageSchema = z.strictObject({
   answers: cardAnswersSchema.optional(),
   /** On a captain's line: sent from his own command, `infinitary-axi`, not the window. */
   through: throughSchema.optional(),
-  /** On a captain's line: the pictures it sent, each read with `inf:pictures:sent`. */
+  /** On a captain's line: the pictures it sent, each read with `miko:pictures:sent`. */
   sent: sentPicturesSchema.optional(),
   ...sentLineFields,
 });
@@ -1042,7 +1042,7 @@ export const pastCardSchema = z.strictObject({
   afterMerge: afterMergeShownListSchema.optional(),
   /** The risk assessment of the version shown, which a past card draws as its live one did. */
   risk: riskAssessmentSchema.optional(),
-  /** The card's latest version's files for the captain (`past-card-files`), matching `inf:cards:file`. */
+  /** The card's latest version's files for the captain (`past-card-files`), matching `miko:cards:file`. */
   files: z.array(cardFileSchema).min(1).optional(),
   ending: z.strictObject({
     how: z.enum(PAST_ENDINGS),
@@ -1060,7 +1060,7 @@ export const pastCardSchema = z.strictObject({
 export type PastCard = z.infer<typeof pastCardSchema>;
 
 /**
- * A captain turn's text, refused past this at the `inf:converse` boundary.
+ * A captain turn's text, refused past this at the `miko:converse` boundary.
  * The composer reads the same number, so an over-long draft is kept, never
  * cleared and lost.
  */
@@ -1158,7 +1158,7 @@ export function requestWriteEffectOf(
  * the account whose sign-in the Subscriptions tab re-runs on arrival, or -
  * for a sign-in where projects live - the host whose sign-in the Projects
  * tab starts on arrival, or what the Devices tab does on arrival.
- * Returned by `inf:cards:act`; the shell never reads an action id.
+ * Returned by `miko:cards:act`; the shell never reads an action id.
  */
 export const shellEffectSchema = z.object({
   kind: z.literal("open"),
@@ -1283,7 +1283,7 @@ export function scriptChooser(author: CardAuthor): "firstmate" | "crewmate" {
 export const CARD_OBSERVATION_SOURCES = [
   // The card's own footer buttons.
   "chrome",
-  // A body's script (`inf.action`).
+  // A body's script (`miko.action`).
   "frame",
   // The card chrome's close.
   "close-control",

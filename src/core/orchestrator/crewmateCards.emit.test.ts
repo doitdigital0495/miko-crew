@@ -84,7 +84,7 @@ describe("CrewSupervisor", () => {
     // the choice sits on the card that shows the thing.
     onCard?.({
       title: "Preview",
-      body: "<button data-inf-action='hold'>Hold</button><script>wire();</script>",
+      body: "<button data-miko-action='hold'>Hold</button><script>wire();</script>",
       actions: [
         { id: "turn", label: "Turn back" },
         { id: "hold", label: "Hold", default: true },

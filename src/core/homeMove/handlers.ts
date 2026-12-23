@@ -2,7 +2,7 @@ import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/i
 import type { OutgoingHomeMove } from "./outgoing";
 
 type HomeMoveHandlers = {
-  [C in Extract<CoreInvokeChannel, `inf:home-move:${string}`>]: (
+  [C in Extract<CoreInvokeChannel, `miko:home-move:${string}`>]: (
     ...args: InvokeRequest<C>
   ) => Promise<InvokeResponse<C>> | InvokeResponse<C>;
 };
@@ -21,19 +21,19 @@ export function homeMoveHandlers(
     if (refused) throw new Error(refused);
   };
   return {
-    "inf:home-move:ready": (deviceId, leave, address) => {
+    "miko:home-move:ready": (deviceId, leave, address) => {
       mayMove();
       if (!move) throw new Error(NO_MOVE);
       return move.ready(deviceId, leave, address, { devices: true });
     },
-    "inf:home-move:start": (deviceId, leave, address) => {
+    "miko:home-move:start": (deviceId, leave, address) => {
       mayMove();
       return move ? move.start(deviceId, leave, address) : { ok: false, text: NO_MOVE };
     },
-    "inf:home-move:now": () => move?.now() ?? null,
-    "inf:home-move:cancel": () => (move ? move.cancel() : { ok: false, text: NO_MOVE }),
-    "inf:home-move:start-here": () => (move ? move.startHere() : { ok: false, text: NO_MOVE }),
-    "inf:home-move:look-for-space": (deviceId, line) => {
+    "miko:home-move:now": () => move?.now() ?? null,
+    "miko:home-move:cancel": () => (move ? move.cancel() : { ok: false, text: NO_MOVE }),
+    "miko:home-move:start-here": () => (move ? move.startHere() : { ok: false, text: NO_MOVE }),
+    "miko:home-move:look-for-space": (deviceId, line) => {
       mayMove();
       return move ? move.lookForSpace(deviceId, line) : { ok: false, text: NO_MOVE };
     },

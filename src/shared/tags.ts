@@ -39,7 +39,7 @@ export const taskTagViewSchema = z.object({
 export type TaskTagView = z.infer<typeof taskTagViewSchema>;
 
 /**
- * One change to a project's tags (`inf:projects:tags`), Settings' and the
+ * One change to a project's tags (`miko:projects:tags`), Settings' and the
  * first mate's alike: add a tag, edit its name or description (a rename
  * keeps it on its tasks), or remove it, which takes it off every task.
  */

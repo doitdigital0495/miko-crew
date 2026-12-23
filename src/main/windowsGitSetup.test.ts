@@ -39,7 +39,7 @@ function pcWithoutGit(answers: number[], overrides: Partial<GitSetupDeps> = {}) 
       }
       return answers.shift() ?? 1;
     },
-    tempDir: scratchDir("infinitary-git-setup-"),
+    tempDir: scratchDir("miko-crew-git-setup-"),
     download: async () => GIT_FOR_WINDOWS.sha256,
     signature: async () => signed,
     install: async () => {

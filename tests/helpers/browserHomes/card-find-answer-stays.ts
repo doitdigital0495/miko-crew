@@ -8,7 +8,7 @@ const CARD_ID = "card-find-answer";
 type Input = { title: string; body: string };
 
 /** The card's thread, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /**
  * The first mate's decision the captain answers with Find open: a body long

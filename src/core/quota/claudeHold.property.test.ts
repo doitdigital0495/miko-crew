@@ -6,7 +6,7 @@ import type { QuotaResponse } from "./http";
 
 // INF-8652 part 1, the four rules its approved plan asks a machine to check:
 // 1. One Claude account's hold or wait never changes when another account is asked.
-// 2. After Claude rejects a sign-in, Infinitary sends that same sign-in again only after a
+// 2. After Claude rejects a sign-in, Miko Crew sends that same sign-in again only after a
 //    release fact (the saved sign-in or login changed, a turn was served on the account, a
 //    person rechecked) or an app start.
 // 3. No request goes out for an account before its saved deadline, across restarts, except a

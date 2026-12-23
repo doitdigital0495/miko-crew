@@ -469,10 +469,10 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
         await expect
           .poll(
             async () =>
-              (await phone.invoke("inf:secrets:approvals", [{ device: PHONE.device }]))?.asked,
+              (await phone.invoke("miko:secrets:approvals", [{ device: PHONE.device }]))?.asked,
           )
           .toBe(true);
-        await phone.invoke("inf:secrets:enroll", [{ ...PHONE, key }]);
+        await phone.invoke("miko:secrets:enroll", [{ ...PHONE, key }]);
         const homeRow = pro.page.locator(`[data-device-row="${grant.deviceId}"]`);
         const compare = homeRow.getByRole("button", {
           name: SECRET_DEVICE_WORDS.compare,
@@ -797,7 +797,7 @@ test("a window on another computer shows Secrets needing recovery there, with St
 });
 
 // INF-7970's approved plan, part 1: a first mate's computer without the change shows Secrets
-// in the window with one line saying to update Infinitary there, and sends nothing. Data: the
+// in the window with one line saying to update Miko Crew there, and sends nothing. Data: the
 // first mate's welcome leaves the change out (`INFINITARY_CONTRACT_CHANGES_WITHOUT`, a
 // development stand-in for an older copy), and a second app joined as a window. Completion:
 // the window's line, and the home's Secrets reads counted while the window asks.

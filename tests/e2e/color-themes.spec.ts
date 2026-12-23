@@ -96,7 +96,7 @@ async function everywhere(page: Page, accent: string): Promise<void> {
 }
 
 test("a color theme picked in Settings recolors the window and every open frame at once", async () => {
-  const userDataDir = scratchDir("infinitary-color-themes-");
+  const userDataDir = scratchDir("miko-crew-color-themes-");
   seedCard(userDataDir);
   const { page, close } = await launchApp({ userDataDir, withMockProvider: true });
   const settings = page.getByRole("button", { name: "Settings", exact: true });
@@ -183,7 +183,7 @@ test("a color theme picked in Settings recolors the window and every open frame 
 // Data: a fresh profile, one card, and the trial's terminal and all-orange asks. Completion: the
 // window's and the card's --accent and the saved own-color-themes row. No network.
 test("the first mate saves, changes and removes a theme of the person's own", async () => {
-  const userDataDir = scratchDir("infinitary-own-color-themes-");
+  const userDataDir = scratchDir("miko-crew-own-color-themes-");
   seedCard(userDataDir);
   const { page, close } = await launchApp({
     userDataDir,

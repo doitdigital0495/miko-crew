@@ -45,7 +45,7 @@ const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).
  */
 test("a project recorded by keys as running no checks shows its merge card at once, watches nothing and merges on one key", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-no-checks-");
+  const userDataDir = scratchDir("miko-crew-no-checks-");
   const bare = join(userDataDir, "github-meterlab.git");
   const meterlab = join(userDataDir, "meterlab");
   const origin = "https://github.com/octo/meterlab.git";

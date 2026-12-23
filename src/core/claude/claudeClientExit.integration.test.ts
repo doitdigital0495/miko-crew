@@ -63,7 +63,7 @@ afterEach(async () => {
 async function boxedClaude() {
   const api = await startStubApi((body) => JSON.stringify(body.system ?? "").includes(INSTRUCTION));
   apis.push(api);
-  const home = scratchDir("infinitary-claude-client-exit-");
+  const home = scratchDir("miko-crew-claude-client-exit-");
   const executable = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
   });

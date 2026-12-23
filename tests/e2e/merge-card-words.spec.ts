@@ -43,7 +43,7 @@ import { cardReply, shownCard, shownEntry } from "./stack";
 // Shared resources: none beyond its own scratch folders.
 test("words typed beside Merge reach the first mate once, and the task it starts names the card", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-merge-words-");
+  const userDataDir = scratchDir("miko-crew-merge-words-");
   const dir = join(userDataDir, "meterlab");
   // The seed's git reads none of this computer's settings: no system, global or inherited -c ones.
   const git = (...args: string[]) =>

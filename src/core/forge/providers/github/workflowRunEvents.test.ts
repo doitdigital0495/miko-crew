@@ -158,7 +158,7 @@ const STOPPED_JOBS = [
 const SUPERSEDED = run(44985522751, {
   name: "ci",
   path: ".github/workflows/ci.yml",
-  head_branch: "inf/ssh-address-default-add-computer-247f",
+  head_branch: "miko/ssh-address-default-add-computer-247f",
   head_sha: "ee9b2a33cae700abccc6fd6269e910a5b83bb53d",
   event: "push",
   conclusion: "cancelled",

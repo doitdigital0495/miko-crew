@@ -27,7 +27,7 @@ import { crewFilingOrigin, graphFor, type LiveFacts, tiersOf, viewOf } from "./t
 
 /**
  * One record's detail as the task protocol reads it (`TaskProtocol.detail`,
- * `taskProtocol.ts`; `inf:tasks:detail`): the row's view and everything the
+ * `taskProtocol.ts`; `miko:tasks:detail`): the row's view and everything the
  * record card shows beside it - its events and the other tasks' events that
  * concern it, its cards, asks, plan, closing, problem and hold. Read from
  * SQLite and the live host facts at each read, from the graph around the
@@ -438,7 +438,7 @@ function problemOf(events: readonly TaskEventView[]): string | null {
 /**
  * An event's data as a view reads it: the kept picture copies a steer sent,
  * and those a card choice carried, stay in the core, which serves each
- * picture through `inf:pictures:sent`; so do the reads a steer's row was
+ * picture through `miko:pictures:sent`; so do the reads a steer's row was
  * noted by, which only the core's transcript reads.
  */
 function viewData(data: Record<string, unknown> | null): Record<string, unknown> | null {

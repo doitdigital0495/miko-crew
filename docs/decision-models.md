@@ -134,7 +134,7 @@ Six rules, from design section 6.
 3. **The user's own key, nowhere else.**
    Entered only in Settings and kept in Secrets as a hidden entry of the `decision-models` consumer (`decisionKeys.ts`; `docs/secrets.md`, "App sign-ins"); the `decision-keys` setting names it by reference only, and it is never in a log, argv, a feed line or a card, and never read from `TYPESAFE_API_KEY` or any ambient config - the same rule that keeps the app out of `~/.pi`.
    Each decision spends it through the `decision-models` broker, which applies it inside Secrets to one request to that model's own address and asks nothing: turning the model on with its key was the person's consent, as signing in is to a sign-in's use, and Secrets' Use history lists each of the newest ten decisions and counts older ones by day (`docs/secrets.md`, "History").
-   Infinitary does read it to place it in a header, which is the quota sensor's existing posture for API keys, and this document says so rather than pretending otherwise.
+   Miko Crew does read it to place it in a header, which is the quota sensor's existing posture for API keys, and this document says so rather than pretending otherwise.
    A key an earlier version kept 0600 under `userData/decisions/<id>/` (`DecisionKeyStore`) moves into Secrets once at launch: the reference is saved first, then the key is kept, then the file goes, so an interrupted move repeats onto the same entry, and until Secrets takes it the model keeps answering from that file.
    A key Secrets cannot keep now is refused with nothing changed; a computer without Secrets keeps the key in that file, as before.
    Replacing the key forgets the earlier entry; the D-13 purge does not touch it; "Remove" on the model's row forgets it.
@@ -153,7 +153,7 @@ Six rules, from design section 6.
    Every native answer lands in `usage_events` (provider `typesafe` for Jev and `google` for Gemini, the served model id, input tokens, cost from the published price pinned in the catalog row) under the caller's task, and its `kind_source` reads `classifier:jev/jev-1.13.0`.
    S5's metrics count it as classified with no change, because `kindSourceClass` folds by prefix.
 
-What this does NOT do: no proxy, no Infinitary-held key, no decision catalog fetch from the vendor (the alias is pinned in code and the response's own `model` field is what gets recorded), and no telemetry about decisions.
+What this does NOT do: no proxy, no Miko Crew-held key, no decision catalog fetch from the vendor (the alias is pinned in code and the response's own `model` field is what gets recorded), and no telemetry about decisions.
 Every approval is asked in the one consent dialog (`ConsentDialog`, design skill `components/core/ConsentDialog.prompt.md`), with every row visible before the act.
 Choosing a provider's model the person has not approved opens the dialog over the list; Not now or Escape returns to the list without approving anything.
 
@@ -174,7 +174,7 @@ The menu offers only the native models the home sends in the view's `natives`, s
 Its view records the current approval screen in the existing settings owner; the key call alone records the first.
 
 Below the row sits the **Uses** list: one row per entry of `DECISION_USES`, its name, one sentence of what it reads, and a switch.
-Task classification shows on and locked, with the note "Always on: Infinitary needs it to work.", and the home refuses to turn it off.
+Task classification shows on and locked, with the note "Always on: Miko Crew needs it to work.", and the home refuses to turn it off.
 A use the answering model's older approval predates shows off with the hint "Turning it on asks your OK for Jev once."; turning it on opens the consent dialog, and Allow approves the current screen and turns it on.
 An older home sends no `uses`, so the list is not drawn and only the row shows.
 
@@ -183,19 +183,19 @@ A pick that cannot answer reads `· decisions auto` while the walk answers for i
 
 Five IPC channels, all `surface: "core"`, and the split between them is the point - the ROW travels on the first pair and carries no secret, the KEY has its own write-only call, and no call returns one:
 
-- `inf:settings:decisions` / `inf:settings:decisions:set`
-- `inf:decisions:key:set` / `inf:decisions:key:remove`
-- `inf:decisions:use:set`, one use's switch, with the approval the consent dialog just gave
+- `miko:settings:decisions` / `miko:settings:decisions:set`
+- `miko:decisions:key:set` / `miko:decisions:key:remove`
+- `miko:decisions:use:set`, one use's switch, with the approval the consent dialog just gave
 
 They hang off the frozen `window.infinitary.models` namespace; the top-level key set is unchanged.
 
 ## The uses
 
-`DECISION_USES` in `src/shared/decisionUses.ts` is the one list of the ways Infinitary asks a decision model a question; the Uses list in Settings draws from it alone.
+`DECISION_USES` in `src/shared/decisionUses.ts` is the one list of the ways Miko Crew asks a decision model a question; the Uses list in Settings draws from it alone.
 Settings words each row from the catalog in the window's language (`DecisionsGroup.tsx`), and each entry's English name, reads line and disclosure are the same catalog messages in English.
 Each entry has a kind:
 
-- `always-on`: Infinitary needs it to work; its switch shows on and locked (task classification).
+- `always-on`: Miko Crew needs it to work; its switch shows on and locked (task classification).
 - `default-on`: on until the person turns it off (reply checks, which Settings names Propose standing direction, the computer question, the reviewer question, the saved-reset question and the action review).
 - `needs-ok`: off until the person agrees to its own disclosure in the consent dialog, once (the event screen, the reader check and requests inside a job, below).
 
@@ -392,7 +392,7 @@ Its question and state are fixed English words that carry nothing of the person'
 `DecisionModels.setSettings` saves the pick only when the answer is a choice among the options with a finite confidence in [0, 1], the test every provider answer already meets.
 So a provider's decision model becomes the answerer only after its test question came back a choice; a write that keeps the pick already saved asks nothing.
 A refusal leaves everything as it was: a 4xx other than 401, 402, 403, 408 or 429 (reason `refused`), or a 200 whose answer is not a choice (`schema`).
-The model is then marked "can't answer Infinitary's questions" in the picker on this home, in the settings row `decision-refusals`, a row of its own so an older build reading the `decisions` row never meets a field it does not know; a later test question that comes back a choice clears the mark, and picking a marked model asks again.
+The model is then marked "can't answer Miko Crew's questions" in the picker on this home, in the settings row `decision-refusals`, a row of its own so an older build reading the `decisions` row never meets a field it does not know; a later test question that comes back a choice clears the mark, and picking a marked model asks again.
 A model that cannot be reached also leaves everything as it was and is never marked: a timeout, OpenRouter's 408 request timeout included, a refused sign-in (401), no credit (402), 403, a rate limit (429), an overload (529) or a network failure.
 The picker stays open and says why in one line (`decisionCheckLine`), and says "Asking … one test question" while the question is out.
 A later write the person makes while the question is out wins, and a pick that passes saves only the answerer and its provider's approval onto the row as it then stands.

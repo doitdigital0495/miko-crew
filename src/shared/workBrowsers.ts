@@ -35,13 +35,13 @@ function aboutBrowser<T extends z.ZodRawShape>(shape: T) {
  */
 export const browserOrders = {
   /** The home's browser policy applies in addition to this computer's own. */
-  "inf:task-browser:policy": {
+  "miko:task-browser:policy": {
     effect: "change",
     request: z.tuple([z.strictObject({ disabled: z.boolean() })]),
     response: doneSchema,
   },
   /** Every browser fact it keeps, by task: asked each time it comes into reach. */
-  "inf:task-browser:facts": {
+  "miko:task-browser:facts": {
     effect: "read",
     request: z.tuple([]),
     response: z.object({
@@ -56,13 +56,13 @@ export const browserOrders = {
     }),
   },
   /** Whether the captain watches the task's browser now: pictures come while he does. */
-  "inf:task-browser:watch": {
+  "miko:task-browser:watch": {
     effect: "change",
     request: aboutBrowser({ watching: z.boolean() }),
     response: doneSchema,
   },
   /** The room his maximized view gives the page, or null for its own size. */
-  "inf:task-browser:size": {
+  "miko:task-browser:size": {
     effect: "change",
     request: aboutBrowser({ size: taskBrowserSizeSchema.nullable() }),
     response: doneSchema,
@@ -74,7 +74,7 @@ export const browserOrders = {
    * answer carries what the page copied there and a right click left to the
    * browser (`browser-copy-carried`).
    */
-  "inf:task-browser:input": {
+  "miko:task-browser:input": {
     effect: "change",
     request: aboutBrowser({ input: taskBrowserInputSchema, here: z.boolean().optional() }),
     response: taskBrowserInputResultSchema,
@@ -83,12 +83,12 @@ export const browserOrders = {
    * What the outline of the task's page names on screen now (`card-note-places`), for the
    * captain's Point at (docs/task-browser.md, "Pointing at a page"). Nothing is recorded.
    */
-  "inf:task-browser:places": {
+  "miko:task-browser:places": {
     effect: "read",
     request: aboutBrowser({}),
     response: taskBrowserPlacesSchema,
   },
-  "inf:task-browser:take": {
+  "miko:task-browser:take": {
     effect: "change",
     request: aboutBrowser({
       handle: taskBrowserHandleSchema.optional(),
@@ -97,7 +97,7 @@ export const browserOrders = {
     response: taskBrowserCommandResultSchema,
   },
   /** The captain's answer to what a page there asks (`browser-asks`): Allow once (Use passkey), Not now, or Show Chrome window. */
-  "inf:task-browser:ask": {
+  "miko:task-browser:ask": {
     effect: "change",
     request: aboutBrowser({
       handle: taskBrowserHandleSchema,
@@ -113,7 +113,7 @@ export const browserOrders = {
    * there. `remember` was the retired copies' tick: a computer with
    * `kept-sign-ins` takes none.
    */
-  "inf:task-browser:return": {
+  "miko:task-browser:return": {
     effect: "change",
     request: aboutBrowser({
       handle: taskBrowserHandleSchema,
@@ -135,28 +135,28 @@ export const browserOrders = {
       z.object({ ok: z.literal(false), text: z.string() }),
     ]),
   },
-  "inf:task-browser:stop": {
+  "miko:task-browser:stop": {
     effect: "change",
     request: aboutBrowser({}),
     response: taskBrowserCommandResultSchema,
   },
-  "inf:task-browser:reopen": {
+  "miko:task-browser:reopen": {
     effect: "change",
     request: aboutBrowser({}),
     response: taskBrowserCommandResultSchema,
   },
   /**
    * A turn of the task's crewmate began or ended at the home (`page-start`):
-   * a build Infinitary started there lives through the turn, and stops at its
+   * a build Miko Crew started there lives through the turn, and stops at its
    * end if the browser is still stopped.
    */
-  "inf:task-browser:turn": {
+  "miko:task-browser:turn": {
     effect: "change",
     request: aboutBrowser({ running: z.boolean() }),
     response: doneSchema,
   },
   /** A crewmate's card asks the captain to take over: the browser pauses before the card goes up. */
-  "inf:task-browser:request": {
+  "miko:task-browser:request": {
     effect: "change",
     request: aboutBrowser({ request: taskBrowserRequestSchema.extend({ site: z.string() }) }),
     response: z.union([
@@ -168,7 +168,7 @@ export const browserOrders = {
    * The retired lending of a saved sign-in's copy: a computer with
    * `kept-sign-ins` refuses it in words, and uses `use-sign-in` instead.
    */
-  "inf:task-browser:grant": {
+  "miko:task-browser:grant": {
     effect: "change",
     request: aboutBrowser({
       handle: taskBrowserHandleSchema,
@@ -181,7 +181,7 @@ export const browserOrders = {
     response: taskBrowserCommandResultSchema,
   },
   /** The retired sign-out of a lent copy: a computer with `kept-sign-ins` does nothing. */
-  "inf:task-browser:sign-out": {
+  "miko:task-browser:sign-out": {
     effect: "change",
     request: z.tuple([z.object({ site: z.string().min(1) })]),
     response: doneSchema,
@@ -191,25 +191,25 @@ export const browserOrders = {
    * (`kept-sign-ins`): the browser opens its page in that computer's kept
    * profile, signed in, and goes back to its crewmate.
    */
-  "inf:task-browser:use-sign-in": {
+  "miko:task-browser:use-sign-in": {
     effect: "change",
     request: aboutBrowser({ handle: taskBrowserHandleSchema }),
     response: taskBrowserCommandResultSchema,
   },
   /** The crewmate said the signed-in site it was given did not sign its page in (`kept-sign-ins`). */
-  "inf:task-browser:sign-in-failed": {
+  "miko:task-browser:sign-in-failed": {
     effect: "change",
     request: aboutBrowser({ site: z.string().min(1) }),
     response: z.object({ ok: z.boolean() }),
   },
   /** The signed-in sites that computer keeps, for Settings (`kept-sign-ins`). */
-  "inf:task-browser:sign-ins": {
+  "miko:task-browser:sign-ins": {
     effect: "read",
     request: z.tuple([]),
     response: z.object({ signIns: z.array(savedSignInSchema) }),
   },
   /** The captain's rule for a site there, bound to the entry Settings showed (`kept-sign-ins`). */
-  "inf:task-browser:sign-in-rule": {
+  "miko:task-browser:sign-in-rule": {
     effect: "change",
     request: z.tuple([
       z.object({ site: z.string().min(1), id: z.string().min(1), automatic: z.boolean() }),
@@ -217,31 +217,31 @@ export const browserOrders = {
     response: taskBrowserCommandResultSchema,
   },
   /** The captain's Remove in Settings: that computer's kept profile signs the site out (`kept-sign-ins`). */
-  "inf:task-browser:sign-in-remove": {
+  "miko:task-browser:sign-in-remove": {
     effect: "change",
     request: z.tuple([z.object({ site: z.string().min(1) })]),
     response: taskBrowserCommandResultSchema,
   },
   /** The captain's Remove all in Settings: that computer's kept profile signs out of every site (`kept-sign-ins`). */
-  "inf:task-browser:sign-in-remove-all": {
+  "miko:task-browser:sign-in-remove-all": {
     effect: "change",
     request: z.tuple([]),
     response: taskBrowserCommandResultSchema,
   },
   /** The captain changed the private sites list: every browser there checks names against it at once. */
-  "inf:task-browser:private-sites": {
+  "miko:task-browser:private-sites": {
     effect: "change",
     request: z.tuple([z.strictObject({ sites: z.array(privateSiteSchema) })]),
     response: doneSchema,
   },
   /** The task closed: its browser there goes, and its command answers nothing more. */
-  "inf:task-browser:close": {
+  "miko:task-browser:close": {
     effect: "change",
     request: aboutBrowser({}),
     response: doneSchema,
   },
 } as const satisfies Record<
-  `inf:task-browser:${string}`,
+  `miko:task-browser:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 

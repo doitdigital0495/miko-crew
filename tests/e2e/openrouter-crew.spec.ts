@@ -56,7 +56,7 @@ test("a crewmate on an install signed in only to OpenRouter runs on an OpenRoute
     modelsJson: (port) => mockProviderOverrideModelsJson(port, "openrouter"),
     scenarios: [destinationStory(true)],
     prepareHome: gitIdentityHome("OpenRouter Crew", "openrouter-crew@localhost"),
-    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")) },
+    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")) },
   });
   try {
     const { app, page, mockProvider } = launched;

@@ -53,7 +53,7 @@ function viewEnv(installs: string | null): Record<string, string> {
 async function viewJoining(home: LaunchedApp, installs: string | null): Promise<LaunchedApp> {
   const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
   const view = await launchApp({
-    userDataDir: scratchDir("infinitary-app-follows-view-"),
+    userDataDir: scratchDir("miko-crew-app-follows-view-"),
     env: viewEnv(installs),
   });
   // Joining starts the window over, so its answer may never return to this page.
@@ -134,7 +134,7 @@ test("an app on another computer gets the first mate's computer's version by its
   const opened: LaunchedApp[] = [];
   const provider = await startMockProvider();
   try {
-    const homeDir = scratchDir("infinitary-app-follows-home-");
+    const homeDir = scratchDir("miko-crew-app-follows-home-");
     // A first mate signed in, so the words typed there can be cleared.
     const homeAgain = () =>
       launchApp({
@@ -147,7 +147,7 @@ test("an app on another computer gets the first mate's computer's version by its
     const version = await home.page.evaluate(
       async () => (await window.infinitary.update.status()).currentVersion,
     );
-    const installs = join(scratchDir("infinitary-app-follows-installs-"), "installs");
+    const installs = join(scratchDir("miko-crew-app-follows-installs-"), "installs");
     let view = await viewJoining(home, installs);
     opened.push(view);
 
@@ -220,7 +220,7 @@ test("an app on another computer that cannot update by itself says why on its ro
   const opened: LaunchedApp[] = [];
   try {
     const home = await launchApp({
-      userDataDir: scratchDir("infinitary-app-follows-cannot-"),
+      userDataDir: scratchDir("miko-crew-app-follows-cannot-"),
       env: { INFINITARY_DEVICE_NAME: HOME },
     });
     opened.push(home);

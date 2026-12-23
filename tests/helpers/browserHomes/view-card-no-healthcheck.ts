@@ -6,7 +6,7 @@ import type { HomeRead } from "../browserFreshHome";
 const CARD_ID = "harbour";
 
 /** The card's thread, read when it shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /** What the test reads back: the card's title, its body and its one button. */
 type Input = { title: string; body: string; actions: CardAction[] };

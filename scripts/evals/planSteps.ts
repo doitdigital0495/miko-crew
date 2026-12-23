@@ -248,11 +248,11 @@ export const phoneChecksCase = approvalCase(
     body: `<p>Make the phone checks faster: shared fixes, then the direction you choose.</p>
 <fieldset><legend>Direction</legend>
 <label><input type="radio" name="direction" value="A"> A: shared fixes only</label>
-<label><input type="radio" name="direction" value="B" data-inf-recommended> B: shared fixes and a cap</label>
+<label><input type="radio" name="direction" value="B" data-miko-recommended> B: shared fixes and a cap</label>
 <label><input type="radio" name="direction" value="C"> C: shared fixes and split tests</label>
 </fieldset>
 <fieldset><legend>Measure a warm start after the other fixes?</legend>
-<label><input type="radio" name="warm-start" value="yes" data-inf-recommended> Yes</label>
+<label><input type="radio" name="warm-start" value="yes" data-miko-recommended> Yes</label>
 <label><input type="radio" name="warm-start" value="no"> No</label>
 </fieldset>`,
     parts: [
@@ -283,16 +283,16 @@ export const chainPlanCase = approvalCase(
       "The plan is on its card: part 1 lets plan cards declare parts and files the chain in one call, part 2 moves a wait on a later plan to what it files, part 3 draws when each part starts if the captain wants it drawn, and part 4 lets parts wait on outside events if the captain wants that now.",
     body: `<p>Let the app set up an approved plan's chain, in up to four parts.</p>
 <fieldset><legend>Show when each part starts on the plan card?</legend>
-<label><input type="radio" name="show-chain" value="draw" data-inf-recommended> Draw it</label>
+<label><input type="radio" name="show-chain" value="draw" data-miko-recommended> Draw it</label>
 <label><input type="radio" name="show-chain" value="skip"> Skip it</label>
 </fieldset>
 <fieldset><legend>Waits on outside events, such as another project's release?</legend>
-<label><input type="radio" name="outside-waits" value="file" data-inf-recommended> File it for later</label>
+<label><input type="radio" name="outside-waits" value="file" data-miko-recommended> File it for later</label>
 <label><input type="radio" name="outside-waits" value="now"> Build it now</label>
 </fieldset>
-<fieldset data-inf-options-only><legend>Careful review</legend>
-<label><input type="checkbox" name="careful" value="part-1" data-inf-recommended checked> Part 1</label>
-<label><input type="checkbox" name="careful" value="part-2" data-inf-recommended checked> Part 2</label>
+<fieldset data-miko-options-only><legend>Careful review</legend>
+<label><input type="checkbox" name="careful" value="part-1" data-miko-recommended checked> Part 1</label>
+<label><input type="checkbox" name="careful" value="part-2" data-miko-recommended checked> Part 2</label>
 <label><input type="checkbox" name="careful" value="part-3"> Part 3</label>
 <label><input type="checkbox" name="careful" value="part-4"> Part 4</label>
 </fieldset>`,
@@ -341,7 +341,7 @@ export const savedStartCase: ApprovalCase = (() => {
     outcome:
       "The plan is on its card: part 1 links the account from the website's footer and share tags, and part 2 links it from the app's README, docs and release note.",
     body: `<p>Link the account in two parts, the website first.</p>
-<fieldset data-inf-options-only><legend>Careful review</legend>
+<fieldset data-miko-options-only><legend>Careful review</legend>
 <label><input type="checkbox" name="careful" value="site"> The website</label>
 <label><input type="checkbox" name="careful" value="app"> The app</label>
 </fieldset>`,

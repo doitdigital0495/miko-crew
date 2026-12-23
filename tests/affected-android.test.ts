@@ -244,7 +244,7 @@ describe("the swept batch's Android reading", () => {
 
   it("skips it for a change the Android check does not read", () => {
     expect(
-      batchRunsAndroid(["ios/Infinitary/InfinitaryApp/PhoneSceneTouches.swift", "docs/ios.md"]),
+      batchRunsAndroid(["ios/MikoCrew/MikoCrewApp/PhoneSceneTouches.swift", "docs/ios.md"]),
     ).toBe(false);
   });
 });

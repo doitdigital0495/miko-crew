@@ -88,7 +88,7 @@ export function seededShape(raw: string | null): WorkShape | null {
  * it proposed, so a recorded decision can ask a required question already
  * answered, which today's lint refuses (FI3-309's plan card asked nine).
  * What it checked or selected was its proposal, and today's author marks
- * that `data-inf-recommended` instead - the frame bridge reads the mark as
+ * that `data-miko-recommended` instead - the frame bridge reads the mark as
  * the proposal - with a select opening on an empty Choose option. Until
  * FI3-1002 no author ended a question with a Something else row either, and
  * today's lint refuses a question with options and none, so the row is added
@@ -138,9 +138,9 @@ const CHOOSE_OPTION = '<option value="">Choose</option>';
 
 /** The Something else row today's author ends a question with (FI3-1002). */
 function somethingElseRow(gap: { name: string; control: "radio" | "checkbox" | "select" }): string {
-  if (gap.control === "select") return '<option value="other" data-inf-write-in>Something else</option>';
+  if (gap.control === "select") return '<option value="other" data-miko-write-in>Something else</option>';
   const name = gap.name.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
-  return `<label><input type="${gap.control}" name="${name}" value="other" data-inf-write-in> Something else</label>`;
+  return `<label><input type="${gap.control}" name="${name}" value="other" data-miko-write-in> Something else</label>`;
 }
 /** One start tag at the head of a string: its name, then each attribute, quoted values whole. */
 const START_TAG = /^<[a-z][^\s/>]*(?:\s+[^\s=/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)*\s*\/?>/i;
@@ -150,13 +150,13 @@ function markRecommended(
   tag: string,
   pick: { attribute: "checked" | "selected"; written: boolean },
 ): string {
-  if (!pick.written) return tag.replace(/\s*\/?>$/, (end) => ` data-inf-recommended${end}`);
+  if (!pick.written) return tag.replace(/\s*\/?>$/, (end) => ` data-miko-recommended${end}`);
   const head = /^<[^\s/>]+/.exec(tag)?.[0] ?? "";
   const rest = tag.slice(head.length);
   return (
     head +
     rest.replace(TAG_ATTRIBUTE, (whole, name: string) =>
-      name.toLowerCase() === pick.attribute ? " data-inf-recommended" : whole,
+      name.toLowerCase() === pick.attribute ? " data-miko-recommended" : whole,
     )
   );
 }

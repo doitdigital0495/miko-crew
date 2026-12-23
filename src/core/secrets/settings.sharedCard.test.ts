@@ -52,7 +52,7 @@ describe("crew secret uses that wait together share one card", () => {
     await f.click(SECRETS_WORDS.once, card, boxes(asked.map((one) => one.request)));
     for (const one of asked) await f.ended(one.request);
     expect(f.confirms()).toBe(1);
-    expect(f.reasons).toEqual(["Allow the 7 exact Secrets uses shown in Infinitary once."]);
+    expect(f.reasons).toEqual(["Allow the 7 exact Secrets uses shown in Miko Crew once."]);
     expect(await w.ran()).toEqual(["--n1", "--n2", "--n3", "--n4", "--n5", "--n6", "--n7"]);
   });
 
@@ -186,7 +186,7 @@ describe("crew secret uses that wait together share one card", () => {
     await f.ended(a.request);
     await f.ended(c.request);
     expect(await f.state(b.request)).toBe("invalidated");
-    expect(f.reasons).toEqual(["Allow the 2 exact Secrets uses shown in Infinitary once."]);
+    expect(f.reasons).toEqual(["Allow the 2 exact Secrets uses shown in Miko Crew once."]);
     expect(await w.ran()).toEqual(["--a", "--c"]);
   });
 

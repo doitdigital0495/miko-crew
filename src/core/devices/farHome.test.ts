@@ -17,7 +17,7 @@ const SHELLS = ["/bin/sh", "/bin/dash"].filter((shell) => existsSync(shell));
 const KEYS = ["ssh-ed25519 AAAAone root@laptop", "ssh-ed25519 AAAAtwo root@phone"];
 
 function computer(accountHome: string) {
-  const dir = scratchDir("infinitary-make-account-");
+  const dir = scratchDir("miko-crew-make-account-");
   const bin = join(dir, "bin");
   const root = join(dir, "root");
   mkdirSync(bin);
@@ -64,7 +64,7 @@ describe.each(SHELLS)("making the infinitary account under %s", (shell) => {
   });
 
   it("adds root's keys as the account, once each, and keeps those already there", async () => {
-    const home = join(scratchDir("infinitary-account-home-"), "infinitary");
+    const home = join(scratchDir("miko-crew-account-home-"), "infinitary");
     mkdirSync(join(home, ".ssh"), { recursive: true });
     writeFileSync(join(home, ".ssh", "authorized_keys"), `${KEYS[0]}\nssh-ed25519 AAAAown\n`);
     const at = computer(home);

@@ -12,8 +12,8 @@ import { GitHubChecks } from "./checkReads";
 // nothing, so its runs count.
 
 const HEAD = "7a6132ac59bf042c6f7a77204e9ca0c3d286e62e";
-const OWN_BRANCH = "inf/app-change-the-ready-list-takes-another-address-07f0";
-const OTHER_BRANCH = "inf/app-change-a-window-out-of-reach-takes-another-15b5";
+const OWN_BRANCH = "miko/app-change-the-ready-list-takes-another-address-07f0";
+const OTHER_BRANCH = "miko/app-change-a-window-out-of-reach-takes-another-15b5";
 const REPO = { id: 1464393445, full_name: "octo/meter" };
 const PUSH_CHECK = "Branch push · Code checks (Linux)";
 

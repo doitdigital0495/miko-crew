@@ -26,7 +26,7 @@ describe("clickup-integration compatibility projection", () => {
   };
 
   it("drops ClickUp rows and addable entries on replies and pushes for older desktop views", () => {
-    for (const channel of ["inf:integrations:list", "inf:integrations"] as const) {
+    for (const channel of ["miko:integrations:list", "miko:integrations"] as const) {
       const projected = lookFor(channel, listed, ["clickupIntegration"]) as typeof listed;
       expect(projected.integrations.map((row) => row.kind)).toEqual(["google"]);
       expect(projected.addable.map((entry) => entry.kind)).toEqual(["google"]);
@@ -34,7 +34,7 @@ describe("clickup-integration compatibility projection", () => {
   });
 
   it("keeps them for a view that lists clickup-integration", () => {
-    const kept = lookFor("inf:integrations:list", listed, []) as typeof listed;
+    const kept = lookFor("miko:integrations:list", listed, []) as typeof listed;
     expect(kept.integrations.map((row) => row.kind)).toEqual(["google", "clickup"]);
     expect(kept.addable.map((entry) => entry.kind)).toEqual(["google", "clickup"]);
   });

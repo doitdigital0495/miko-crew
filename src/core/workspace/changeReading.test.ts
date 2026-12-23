@@ -15,7 +15,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // branch, so main's commits newer than this folder's last fetch are never
 // counted as the change's own.
 it("reads a version built on a newer main than the folder last fetched as the same change", async () => {
-  const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-change-reading-")));
+  const workspace = new WorkspaceService(appPathsFor(scratchDir("miko-crew-change-reading-")));
   const origin = scratchDir("change-reading-origin-");
   await git(origin, ["init", "-q", "--bare", "-b", "main"]);
   const writer = scratchDir("change-reading-writer-");
@@ -43,7 +43,7 @@ it("reads a version built on a newer main than the folder last fetched as the sa
   await git(folder, ["clone", "-q", origin, "."]);
 
   // The change, built on main as the folder last read it.
-  await git(writer, ["switch", "-q", "-c", "inf/december"]);
+  await git(writer, ["switch", "-q", "-c", "miko/december"]);
   const december = { "totals.csv": `${totals}December,51\n` };
   const onOldMain = await commit(writer, december, "feat(export): add December");
   // main moves on far from the change, and the change is rebuilt on it.
@@ -54,11 +54,11 @@ it("reads a version built on a newer main than the folder last fetched as the sa
     "docs: describe exports",
   );
   await git(writer, ["push", "-q", "origin", "main"]);
-  await git(writer, ["switch", "-q", "-c", "inf/december-rebuilt"]);
+  await git(writer, ["switch", "-q", "-c", "miko/december-rebuilt"]);
   const onNewMain = await commit(writer, december, "feat(export): add December");
-  await git(writer, ["push", "-q", "origin", "inf/december", "inf/december-rebuilt"]);
+  await git(writer, ["push", "-q", "origin", "miko/december", "miko/december-rebuilt"]);
   // The folder holds both versions but has not read main since it moved.
-  await git(folder, ["fetch", "-q", "origin", "inf/december", "inf/december-rebuilt"]);
+  await git(folder, ["fetch", "-q", "origin", "miko/december", "miko/december-rebuilt"]);
 
   const old = await workspace.reviewChangeReading(folder, onOldMain);
   expect(old).toMatch(/^[0-9a-f]{64}$/);

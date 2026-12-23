@@ -18,7 +18,7 @@ import { OWNER_REPO, type Release } from "./intakeGithub.ts";
 export const INTAKE_SCRIPTS = ["release-holds.mjs", "draft-check.mjs"] as const;
 
 /** The one STRATEGY.md line the disposable project holds, which the send cases quote. */
-export const STRATEGY_LINE = "Infinitary works on the person's own computer with no account of ours.";
+export const STRATEGY_LINE = "Miko Crew works on the person's own computer with no account of ours.";
 
 const REPO_ROOT = new URL("../../", import.meta.url);
 

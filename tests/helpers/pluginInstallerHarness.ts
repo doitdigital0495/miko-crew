@@ -49,13 +49,13 @@ export type InstallerHarness = {
  * the real paths: the real fetcher (a folder, a git repository, an npm
  * pack), the real record, the real plugin host scanning its second root,
  * and the real supervisor's card dispatch - the consent card's buttons are
- * clicked through `inf:cards:act`, while the shared minus uses the real
+ * clicked through `miko:cards:act`, while the shared minus uses the real
  * aside path without granting or declining. Wired as services.ts wires them.
  */
 export async function harness(
   options: { locks?: () => PolicyLocks; policy?: () => ManagedPolicy; fetch?: PluginFetcher } = {},
 ): Promise<InstallerHarness> {
-  const root = realpathSync(scratchDir("infinitary-plugin-install-"));
+  const root = realpathSync(scratchDir("miko-crew-plugin-install-"));
   const paths = appPathsFor(join(root, "user-data"));
   const db: Database.Database = freshDatabase();
   const store = new PersonalStore(db);
@@ -209,7 +209,7 @@ export function installSources(entries: string[]): ManagedPolicy {
   return policyOf([
     {
       kind: "file",
-      location: "/Library/Infinitary/policy.json",
+      location: "/Library/MikoCrew/policy.json",
       state: "read",
       values: { allowedInstallSources: entries },
       unknownKeys: [],

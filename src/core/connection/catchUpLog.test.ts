@@ -16,23 +16,23 @@ import { describeCatchUp, type PhoneCatchUp, routeOf } from "./catchUpLog";
 
 /** What a phone reads first on a reload, as the phone does it (`initialReads`), the board last. */
 const RELOADS = [
-  "inf:cards:list",
-  "inf:feed:recent",
-  "inf:conversation:last-turn",
-  "inf:conversation:state",
-  "inf:computers:presence",
-  "inf:tasks:board",
+  "miko:cards:list",
+  "miko:feed:recent",
+  "miko:conversation:last-turn",
+  "miko:conversation:state",
+  "miko:computers:presence",
+  "miko:tasks:board",
 ] as const;
 
 const reads = (async (channel) => {
-  if (channel === "inf:cards:list") return [];
-  if (channel === "inf:feed:recent")
+  if (channel === "miko:cards:list") return [];
+  if (channel === "miko:feed:recent")
     return [{ kind: "info", text: "INF-6078 reported the catch-up timings", at: 2000 }];
-  if (channel === "inf:tasks:board")
+  if (channel === "miko:tasks:board")
     return { seq: 7, at: 2000, projects: [], tasks: [], links: [] };
-  if (channel === "inf:conversation:last-turn") return null;
-  if (channel === "inf:conversation:state") return { busy: false };
-  if (channel === "inf:computers:presence") return [];
+  if (channel === "miko:conversation:last-turn") return null;
+  if (channel === "miko:conversation:state") return { busy: false };
+  if (channel === "miko:computers:presence") return [];
   throw new Error(`Unexpected request ${channel}`);
 }) as CoreDispatch;
 
@@ -41,7 +41,7 @@ const PHONE = { system: { system: "ios" }, appVersion: "0.18.0" } as const;
 /** A phone's reload as the phone asks it (`refresh`, `ReadOnlySession.swift`): the board without its closed rows. */
 async function phoneReloads(phone: ConnectionClient) {
   for (const channel of RELOADS)
-    await phone.invoke(channel, channel === "inf:tasks:board" ? [{ closed: false }] : []);
+    await phone.invoke(channel, channel === "miko:tasks:board" ? [{ closed: false }] : []);
 }
 
 async function phoneHome(journal?: { entries: number; bytes: number }) {
@@ -130,7 +130,7 @@ describe("the home's line for each phone's catch-up", () => {
     await first.close();
     for (const word of "Most of the catch-up wait is the task board, read whole".split(" "))
       for (let i = 0; i < 4; i++)
-        at.events.emit("inf:event", { type: "firstmate_reply", text: `${word} is the answer.` });
+        at.events.emit("miko:event", { type: "firstmate_reply", text: `${word} is the answer.` });
     const long = await connectClient(grant, { ...PHONE, cursor });
     expect(long.welcome.catchUp).toBe("reload");
     await phoneReloads(long);
@@ -148,7 +148,7 @@ describe("the home's line for each phone's catch-up", () => {
     expect(first.welcome.changes).toContain("catch-up-shown");
     await phoneReloads(first);
     // Every read is answered and acknowledged, so only the phone's own word is still to come.
-    await first.invoke("inf:conversation:state", []);
+    await first.invoke("miko:conversation:state", []);
     expect(lines).toEqual([]);
     first.sendRaw(JSON.stringify({ t: "shown", ms: 1_840 }));
     const reload = await next(1);

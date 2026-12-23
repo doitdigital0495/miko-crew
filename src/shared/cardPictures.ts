@@ -8,7 +8,7 @@ import { DRAWING_SOURCE_PREFIX } from "./plugins/bridge";
  * working copy. The host verifies it, copies the bytes under the task
  * (`crewmates/<taskId>/cards/<id>.<ext>`), and rewrites the `src` to the
  * frame scheme's `images` host, which serves that copy and nothing else - so
- * no picture's bytes ride the body, SQLite or the `inf:cards` push.
+ * no picture's bytes ride the body, SQLite or the `miko:cards` push.
  *
  * The name is SELF-LOCATING: a picture id is `<taskId>-<32 hex>`, so the
  * shell finds the file from the one URL segment it is asked for, with no
@@ -93,7 +93,7 @@ export const CARD_TYPEFACE_KINDS = [
  * the working copy, and the host keeps its copy beside the pictures under
  * the same self-locating names. No host of the frame scheme serves it: a
  * frame loads nothing by it, and its script asks the bridge for the text
- * (`inf.data`), which the window reads with `inf:cards:data`.
+ * (`miko.data`), which the window reads with `miko:cards:data`.
  */
 export const CARD_DATA_HOST = "data";
 
@@ -107,7 +107,7 @@ export const CARD_DATA_TYPE = "application/json";
  * by its own SHA-256 under the task's folder beside the pictures, so the name
  * locates it as a picture's does. The address is a name, not a place any
  * frame loads: the window's reader and the phone's ask the core for it by
- * that name (`inf:cards:log`), and the frame scheme serves nothing there.
+ * that name (`miko:cards:log`), and the frame scheme serves nothing there.
  */
 export const CARD_LOG_HOST = "logs";
 
@@ -279,11 +279,11 @@ export function isReadableLogSource(src: string): boolean {
   return src.startsWith(prefix) && parseCardLogFileName(src.slice(prefix.length)) !== undefined;
 }
 
-/** A `data-inf-log` the host wrote, or one in another spelling (`@shared/codeNames`). */
+/** A `data-miko-log` the host wrote, or one in another spelling (`@shared/codeNames`). */
 const LOG_SOURCE = new RegExp(`data-(?:${SPELLINGS.join("|")})-log="([^"]*)"`, "g");
 
 /**
- * The proof logs a card body opens: each `data-inf-log` it names, as kept. A
+ * The proof logs a card body opens: each `data-miko-log` it names, as kept. A
  * frame's `log` message opens only one of these, so a body's own script
  * cannot open a log its card does not name.
  */
@@ -346,7 +346,7 @@ export function cardDataName(src: string): string | undefined {
 
 /**
  * The kept data files a card body names, each once, by file name: the only
- * ones its frame may ask the bridge for (`inf.data`), and the ones a computer
+ * ones its frame may ask the bridge for (`miko.data`), and the ones a computer
  * that runs work sends its home before the card (docs/helper.md).
  */
 export function cardDataNames(body: string): string[] {
@@ -388,11 +388,11 @@ export function playableSoundKind(src: string): CardSoundKind | undefined {
   return kind === "m4a" || kind === "mp3" || kind === "wav" ? kind : undefined;
 }
 
-/** A `data-inf-sound` the host wrote. */
-const SOUND_SOURCE = /data-inf-sound="([^"]*)"/g;
+/** A `data-miko-sound` the host wrote. */
+const SOUND_SOURCE = /data-miko-sound="([^"]*)"/g;
 
 /**
- * The sound clips a card body plays: each `data-inf-sound` the host wrote,
+ * The sound clips a card body plays: each `data-miko-sound` the host wrote,
  * as minted. A frame's `sound` message plays only one of these, so a body's
  * own script cannot play anything its card was not verified with.
  */
@@ -410,7 +410,7 @@ export function cardSoundNames(body: string): string[] {
   return [...soundSources(body)].map((src) => src.slice(prefix.length));
 }
 
-/** A `data-inf-demo` the host wrote, or one in another spelling (`@shared/codeNames`). */
+/** A `data-miko-demo` the host wrote, or one in another spelling (`@shared/codeNames`). */
 const DEMO_SOURCE = new RegExp(`data-(?:${SPELLINGS.join("|")})-demo="([^"]*)"`, "g");
 
 /** Whether the viewer may play a recording a frame named (`playableDemoKind`). */
@@ -419,7 +419,7 @@ export function isPlayableDemoSource(src: string): boolean {
 }
 
 /**
- * The recordings a card body plays: each `data-inf-demo` the host wrote, as
+ * The recordings a card body plays: each `data-miko-demo` the host wrote, as
  * minted. A frame's `demo` message plays only one of these, so a body's own
  * script cannot play anything its card was not verified with.
  */

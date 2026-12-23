@@ -28,7 +28,7 @@ import { PACKAGE_TYPE_FILE } from "../update/linuxInstall";
 import { RemoteLoginRefusedError } from "./remoteLogin";
 
 /**
- * A joined Linux computer that runs Infinitary from its Ubuntu package, with
+ * A joined Linux computer that runs Miko Crew from its Ubuntu package, with
  * no SSH server there, updated from this Mac over its own connection
  * (docs/devices.md, "Updating a package over the connection"). INF-7875's
  * report: such a computer under WSL stayed on its old version after Update,
@@ -88,7 +88,7 @@ async function ubuntuComputer(
 ) {
   vi.spyOn(platform, "hostPlatform").mockReturnValue("linux");
   vi.spyOn(platform, "thisDeviceSystem").mockReturnValue({ system: "linux", chip: "x64" });
-  const bytes = debFile(scratchDir("infinitary-package-order-deb-"), options.extra);
+  const bytes = debFile(scratchDir("miko-crew-package-order-deb-"), options.extra);
   let started: { stop: () => Promise<void>; runOn: (app: string) => unknown } | undefined;
   // Without an SSH server, no Remote Login reaches it. With one, Remote
   // Login installs this Mac's package there (remoteLoginUbuntu.test.ts) and
@@ -242,7 +242,7 @@ describe("a joined Ubuntu package computer with no SSH server", () => {
     await at.drop();
     await expect(answer).resolves.toMatchObject({ asks: "password", connection: true });
     there.release();
-    const orders = sent.mock.calls.filter(([, order]) => order === "inf:package:install");
+    const orders = sent.mock.calls.filter(([, order]) => order === "miko:package:install");
     expect(orders).toHaveLength(1);
     expect(there.installed()).toBeNull();
     expect(at.work.version(at.deviceId)?.app).toBe(OLD);
@@ -328,7 +328,7 @@ describe("a joined Ubuntu package computer with no SSH server", () => {
     expect(there.asked()).toBe("");
   });
 
-  it("names the line for an rpm package on a computer that runs Infinitary from one, and sends it no order", async () => {
+  it("names the line for an rpm package on a computer that runs Miko Crew from one, and sends it no order", async () => {
     const { at, there } = await ubuntuComputer("password", { packageKind: "rpm" });
     expect(at.view()?.packageOrder).toBeUndefined();
     await expect.poll(() => at.view()?.packageLine).toBe(RPM_LINE);
@@ -419,7 +419,7 @@ describe("a joined Ubuntu package computer with no SSH server", () => {
 
 describe("the computer's own side of the package install order", () => {
   it("reads which package it runs from the file its package keeps in its resources", () => {
-    const resources = scratchDir("infinitary-package-kind-");
+    const resources = scratchDir("miko-crew-package-kind-");
     expect(packageKindHere(resources)).toBeNull();
     writeFileSync(join(resources, PACKAGE_TYPE_FILE), "deb\n");
     expect(packageKindHere(resources)).toBe("deb");
@@ -429,7 +429,7 @@ describe("the computer's own side of the package install order", () => {
     const there = standInSudo("held");
     const password = Buffer.from(PASSWORD, "utf8");
     const installing = installPackageHere({
-      dataDir: scratchDir("infinitary-package-zeroed-"),
+      dataDir: scratchDir("miko-crew-package-zeroed-"),
       grant: {} as DeviceGrant,
       order: { size: 10, sha256: "0".repeat(64) },
       password,

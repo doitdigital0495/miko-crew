@@ -32,8 +32,8 @@ function seams(overrides: Partial<ResetCommandSeams> = {}) {
 
 describe("the reset command", () => {
   it("is the word reset after the app's own arguments", () => {
-    expect(resetCommand(["/app/Infinitary", "reset"], false)).toEqual([]);
-    expect(resetCommand(["/app/Infinitary", "help"], false)).toBeNull();
+    expect(resetCommand(["/app/MikoCrew", "reset"], false)).toEqual([]);
+    expect(resetCommand(["/app/MikoCrew", "help"], false)).toBeNull();
   });
 
   it("confirms, lets the folder go, then wipes it and says it opens as just installed", async () => {
@@ -57,7 +57,7 @@ describe("the reset command", () => {
     }
   });
 
-  it("asks nothing of the system while Infinitary runs on the folder", async () => {
+  it("asks nothing of the system while Miko Crew runs on the folder", async () => {
     let asked = false;
     const { seams: s } = seams({
       holdFolder: () => false,
@@ -72,7 +72,7 @@ describe("the reset command", () => {
     expect(asked).toBe(false);
   });
 
-  it("wipes nothing while Infinitary runs on the folder", async () => {
+  it("wipes nothing while Miko Crew runs on the folder", async () => {
     const { steps, seams: s } = seams({ holdFolder: () => false });
     expect(await answerResetCommand([], s)).toMatchObject({
       error: `${m.resetCommandRunning()}\n`,

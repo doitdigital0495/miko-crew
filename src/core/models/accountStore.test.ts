@@ -51,7 +51,7 @@ const CLIENT_ROWS: ClaudeModelRow[] = [
 ];
 
 async function claudeStore() {
-  const dir = scratchDir("infinitary-account-store-");
+  const dir = scratchDir("miko-crew-account-store-");
   const store = createAccountStore(
     { accountsDir: join(dir, "accounts") },
     {
@@ -101,7 +101,7 @@ describe("a Claude account's models keep their names", () => {
 // login, so its model list is read in its own folder.
 describe("a Claude account's model list", () => {
   it("is read in the account's own folder, never the default login's", async () => {
-    const dir = scratchDir("infinitary-account-store-");
+    const dir = scratchDir("miko-crew-account-store-");
     const ownFolder = join(dir, ".claude-infinitary-a1b2c3d4");
     const readIn: string[] = [];
     const store = createAccountStore(
@@ -144,7 +144,7 @@ const SONNET_5_6: ClaudeModelRow = {
 
 /** A Claude account whose stand-in client lists `rows` and counts each list it was asked for. */
 async function countedClaudeStore() {
-  const dir = scratchDir("infinitary-account-store-");
+  const dir = scratchDir("miko-crew-account-store-");
   const configDir = join(dir, "claude-config");
   const client = {
     rows: CLIENT_ROWS,
@@ -372,7 +372,7 @@ describe("Check for new models on a Pi account", () => {
   async function grokStore() {
     vi.stubEnv("PI_OFFLINE", undefined);
     const catalog = await startPiDev();
-    const dir = scratchDir("infinitary-account-store-");
+    const dir = scratchDir("miko-crew-account-store-");
     const pi = new PiAccountBackend();
     const listReads: string[] = [];
     // Shaped like xAI's own models answer, which Grok's list reads.

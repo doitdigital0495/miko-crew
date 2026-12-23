@@ -85,9 +85,9 @@ import { piReasoningCapabilities } from "./reasoning";
  *       Claude accounts: bookkeeping only - the credential is the machine's
  *                        default `claude login`, not this directory (CD-1=B)
  *
- * Infinitary owns the matrix - how many accounts exist, where each store
+ * Miko Crew owns the matrix - how many accounts exist, where each store
  * lives, isolation, and which run sees which. The harness owns each store's
- * contents (Pi's login()/getAuth refresh; Claude's own client). Infinitary code
+ * contents (Pi's login()/getAuth refresh; Claude's own client). Miko Crew code
  * never reads, parses, or forwards a token; removing an account deletes its
  * directory and structurally cannot touch a sibling. The vault is the sole
  * account-to-store mapper, so least exposure at spawn is enforced in one
@@ -957,7 +957,7 @@ export class AccountVault {
    * Request auth for the quota sensor, resolved through the account's own
    * runtime (Pi refreshes OAuth inside getAuth, locked, and persists the
    * rotated credential into the account's store). Pi accounts only: Claude
-   * never hands Infinitary a credential through this method.
+   * never hands Miko Crew a credential through this method.
    */
   async resolveForQuota(accountId: string): Promise<ResolvedProviderAuth | undefined> {
     const account = this.get(accountId);
@@ -1253,7 +1253,7 @@ export class AccountVault {
   /**
    * The person's Save or Remove of an account's spending budget
    * (docs/quota.md, "A spending budget"): only an account billed by use with
-   * no allowance Infinitary reads takes one (`takesBudget`).
+   * no allowance Miko Crew reads takes one (`takesBudget`).
    */
   setBudget(accountId: string, budget: AccountBudget | undefined): void {
     const account = this.requireRegistryAccount(accountId);

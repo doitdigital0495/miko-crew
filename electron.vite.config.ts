@@ -183,14 +183,14 @@ export default defineConfig({
     resolve: {
       alias: {
         "@shared": resolve(__dirname, "src/shared"),
-        // The specifiers a panel imports, under Infinitary's names and
+        // The specifiers a panel imports, under Miko Crew's names and
         // Firstmate 3000's, resolve to the files tsconfig.web.json's paths
         // name (tests/panel-contracts-aliases.test.ts). A panel never reaches
         // them through this build: the panel compiler
         // (src/core/personal/compiler.ts) rewrites `ui` to the frame realm's
         // host module and admits `contracts` for types only.
-        "@infinitary/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
-        "@infinitary/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
+        "@mikocrew/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
+        "@mikocrew/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
         "@firstmate/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
         "@firstmate/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
       },

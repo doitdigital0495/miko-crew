@@ -208,7 +208,7 @@ test("a Gemini crewmate resumes on the work computer and its signed-out account 
   });
   agyHome(agy)(worker.homeDir);
   const env = { ...worker.env, ...ANTIGRAVITY_ON };
-  const userData = scratchDir("infinitary-paired-antigravity-home-");
+  const userData = scratchDir("miko-crew-paired-antigravity-home-");
   const port = await claimedPort();
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),

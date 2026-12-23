@@ -34,7 +34,7 @@ test("the question lives only as long as its moment", async () => {
   await expect.poll(question).toBeNull();
   await userEvent.click(paused);
   await expect
-    .poll(() => bridge.requests("inf:accounts:set-enabled"))
+    .poll(() => bridge.requests("miko:accounts:set-enabled"))
     .toEqual([
       ["acct_agy_spare", false],
       ["acct_agy_spare", true],
@@ -46,7 +46,7 @@ test("the question lives only as long as its moment", async () => {
   // A refused switch closes the question and leaves Personal lit.
   await userEvent.click(workStop);
   await userEvent.click(page.getByRole("button", { name: "Make Work active" }));
-  await expect.poll(() => bridge.requests("inf:accounts:pin")).toHaveLength(1);
+  await expect.poll(() => bridge.requests("miko:accounts:pin")).toHaveLength(1);
   await shown('[data-account-error="acct_agy_work"]');
   expect(question()).toBeNull();
   expect(

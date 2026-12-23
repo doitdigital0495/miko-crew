@@ -3,12 +3,12 @@ import { KEY_TEXT_PATTERN } from "./devices";
 
 /**
  * Card pushes to a phone (docs/phone-push.md): the shapes a paired phone,
- * its computer and Infinitary's relay agree on. The computer seals each card
+ * its computer and Miko Crew's relay agree on. The computer seals each card
  * for one phone under that phone's own key; the relay forwards bytes it
  * cannot read.
  */
 
-/** Where a computer posts every card push: Infinitary's relay (docs/architecture.md §1). */
+/** Where a computer posts every card push: Miko Crew's relay (docs/architecture.md §1). */
 export const PHONE_PUSH_RELAY = "https://push.getinfinitary.com/v1/push";
 
 /**
@@ -64,7 +64,7 @@ const registrationRest = {
 };
 
 /**
- * What a paired phone hands its computer (`inf:devices:push`): its push
+ * What a paired phone hands its computer (`miko:devices:push`): its push
  * address and which service it belongs to, the grant the relay sent that
  * address, and the AES-256-GCM key it seals with, 32 random bytes in
  * base64url. The computer keeps it beside the phone's device entry and

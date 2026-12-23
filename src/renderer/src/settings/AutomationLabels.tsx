@@ -16,7 +16,7 @@ import { SettingError } from "./settingRows";
  * A rule's Labels row, under its header (docs/automation.md, "Labels"): its
  * labels as chips, each with a remove, and Add a label, which suggests the
  * labels other rules use. Every change saves at once, like Pause, through
- * `inf:automation:labels`, and makes no new revision. It shows on a rule
+ * `miko:automation:labels`, and makes no new revision. It shows on a rule
  * from a file and on the Heartbeat rule too, whose other fields are fixed.
  */
 export function AutomationLabels({

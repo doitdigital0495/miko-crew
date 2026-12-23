@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 /**
- * Reset Infinitary (docs/reset.md): the row in Settings → General that takes
- * this computer's Infinitary back to how it was just installed.
+ * Reset Miko Crew (docs/reset.md): the row in Settings → General that takes
+ * this computer's Miko Crew back to how it was just installed.
  */
 
 /** What the row's question counts before the person answers it. */

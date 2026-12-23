@@ -16,7 +16,7 @@ import {
  * Claude's own session JSONL → Observe turns, the same vocabulary the Pi
  * parser produces so the pane reads identically for a crewmate on either
  * backend. The file is the one Claude's client writes for a run of ours
- * (src/core/claude/claudeTranscript.ts locates it); Infinitary never writes
+ * (src/core/claude/claudeTranscript.ts locates it); Miko Crew never writes
  * it, so this is a reader over a vendor shape, kept deliberately loose:
  *
  * - one line per content block: an assistant message is split over several

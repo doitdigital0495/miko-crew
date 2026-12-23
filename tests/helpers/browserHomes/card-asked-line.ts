@@ -23,14 +23,14 @@ type Input = {
 
 /** Each note's thread, read when it shows or is prepared. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", ["asked-short"]],
-  ["inf:cards:thread", ["asked-long"]],
-  ["inf:cards:thread", ["asked-automation"]],
-  ["inf:cards:thread", ["asked-click"]],
-  ["inf:cards:thread", ["asked-reply"]],
-  ["inf:cards:thread", ["asked-from"]],
-  ["inf:cards:thread", ["card-draft"]],
-  ["inf:cards:past", ["card-plan"]],
+  ["miko:cards:thread", ["asked-short"]],
+  ["miko:cards:thread", ["asked-long"]],
+  ["miko:cards:thread", ["asked-automation"]],
+  ["miko:cards:thread", ["asked-click"]],
+  ["miko:cards:thread", ["asked-reply"]],
+  ["miko:cards:thread", ["asked-from"]],
+  ["miko:cards:thread", ["card-draft"]],
+  ["miko:cards:past", ["card-plan"]],
 ];
 
 /**

@@ -39,7 +39,7 @@ function setUp(options: {
   homeNumber?: number;
   takeOver?: string | null;
 }) {
-  const userData = scratchDir("infinitary-step-down-");
+  const userData = scratchDir("miko-crew-step-down-");
   const db = openDatabase(userData);
   opened.push(db);
   let now = 1_000;

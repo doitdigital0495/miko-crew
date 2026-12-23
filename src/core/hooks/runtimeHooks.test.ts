@@ -20,7 +20,7 @@ import type { SessionSpec } from "../session/session";
  * command reading Claude Code's input; the home answers Full access.
  */
 
-const work = mkdtempSync(join(tmpdir(), "inf-hook-runtimes-"));
+const work = mkdtempSync(join(tmpdir(), "miko-hook-runtimes-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 
 /** Refuses a bulk delete, read from Claude Code's input whatever the runtime named the call. */

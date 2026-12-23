@@ -37,7 +37,7 @@ const PHONE: PlanPart = {
   needs: [{ on: "guard", moment: "approved" }],
 };
 const CAREFUL_LIST =
-  '<fieldset data-inf-options-only><legend>Careful review</legend><label><input type="checkbox" name="review" value="guard"> The guard</label><label><input type="checkbox" name="review" value="privacy-page"> The page</label></fieldset>';
+  '<fieldset data-miko-options-only><legend>Careful review</legend><label><input type="checkbox" name="review" value="guard"> The guard</label><label><input type="checkbox" name="review" value="privacy-page"> The page</label></fieldset>';
 const PHONE_QUESTION =
   '<fieldset><legend>The phone</legend><label><input type="radio" name="build-phone" value="build"> Build it</label><label><input type="radio" name="build-phone" value="build-careful"> Build it with a careful review</label></fieldset>';
 

@@ -70,7 +70,7 @@ describe("the window's Take over", () => {
       inReach: () => true,
       firstMateHere: async () => false,
       arrive: async () => ({ addresses: [] }),
-      filesOf: (move) => join(scratchDir("infinitary-view-take-over-files-"), move),
+      filesOf: (move) => join(scratchDir("miko-crew-view-take-over-files-"), move),
       started: () => {},
       log: () => {},
       watch: missesEveryChange,

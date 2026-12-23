@@ -274,7 +274,7 @@ function ranOnItsBranch(app: LaunchedApp, key: string) {
 
 test("a new task in an Automatic project waits for CPU room, then starts with this computer's memory and identity", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-automatic-placement-");
+  const userDataDir = scratchDir("miko-crew-automatic-placement-");
   seedAutomaticProject(userDataDir);
   const crew = seedGrokCrew(userDataDir);
   const app = await launchApp({
@@ -323,7 +323,7 @@ test("a new task in an Automatic project waits for CPU room, then starts with th
 
 test("a new task in an Automatic project whose routing names no model starts on this computer's own default", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-automatic-default-");
+  const userDataDir = scratchDir("miko-crew-automatic-default-");
   seedAutomaticProject(userDataDir);
   // No allowance catalog: routing names no model and defers to the runtime
   // default, as it does for a person whose only model is a custom connection.
@@ -361,7 +361,7 @@ test("a new task in an Automatic project whose routing names no model starts on 
 
 test("a premium ask in an Automatic project that no computer can serve waits on the premium reset, and Firstmate hears", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-automatic-premium-");
+  const userDataDir = scratchDir("miko-crew-automatic-premium-");
   seedAutomaticProject(userDataDir);
   // The only model is the crew's Grok, placed at medium: nothing here serves
   // premium. A project kept on This computer holds such an ask on the premium
@@ -451,7 +451,7 @@ test("a premium ask in an Automatic project that no computer can serve waits on 
 
 test("a task in an Automatic project that requires a system no computer runs waits, and Firstmate hears at once", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-automatic-system-");
+  const userDataDir = scratchDir("miko-crew-automatic-system-");
   seedAutomaticProject(userDataDir);
   // INF-720, the captain's Fix 4: INF-653 and INF-665 required Linux, which
   // no computer paired with his runs, and each waited hours on "different
@@ -537,7 +537,7 @@ test("a task in an Automatic project that requires a system no computer runs wai
 // holds the task in a wait naming it, and Firstmate is told once to ask.
 test("a task in an Automatic project naming a model no computer serves waits, and Firstmate hears once", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-automatic-named-");
+  const userDataDir = scratchDir("miko-crew-automatic-named-");
   seedAutomaticProject(userDataDir);
   const app = await launchApp({ scenarios: [gitStatus], userDataDir, withMockProvider: true });
   const mock = app.mockProvider;
@@ -612,7 +612,7 @@ test("a task in an Automatic project naming a model no computer serves waits, an
 // Real services, account vault, routing and Pi must still reach a coding turn.
 // Only the provider endpoint and git-status response are disposable stand-ins.
 test("upgrading Dynamic routing off keeps work at home on its signed-in account and explicit model", async () => {
-  const userDataDir = scratchDir("infinitary-routing-off-");
+  const userDataDir = scratchDir("miko-crew-routing-off-");
   const beforeAlwaysRoute = MIGRATIONS.indexOf(migrateAlwaysRoute);
   seedAutomaticProject(userDataDir, beforeAlwaysRoute);
   const crew = seedGrokCrew(userDataDir);

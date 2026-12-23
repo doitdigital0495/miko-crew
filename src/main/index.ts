@@ -27,7 +27,7 @@ import { workCommand } from "./workCommand";
  * docs/run.md); `<app> status` and `<app> link` read that app's status or ask
  * it for a link, and start nothing (./runStatus.ts, ./linkCommand.ts);
  * `<app> start-at-boot` sets that run up to start at boot, and `<app> help`
- * says how to start it (./startAtBoot.ts); `<app> reset` resets Infinitary
+ * says how to start it (./startAtBoot.ts); `<app> reset` resets Miko Crew
  * on this computer once the person confirms (./reset/command.ts); any
  * other start is the app itself, its window and its core (./app.ts). Each is
  * a chunk of its own, so the work mode never evaluates the app's modules.
@@ -202,7 +202,7 @@ if (word) {
   if (result.error) await new Promise((done) => process.stderr.write(result.error, done));
   process.exit(result.code);
 } else if (reset) {
-  // Reset Infinitary from a terminal (./reset/command.ts): no Dock icon or
+  // Reset Miko Crew from a terminal (./reset/command.ts): no Dock icon or
   // window, and readiness awaited off this module's own top level.
   if (hostPlatform() === "darwin") (await import("electron")).app.setActivationPolicy("prohibited");
   const { choice, dataDir } = await commandDataChoice();

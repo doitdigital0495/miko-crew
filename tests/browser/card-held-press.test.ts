@@ -195,7 +195,7 @@ const paragraph = (start: number) => ({ start, kind: "paragraph", words: false, 
 
 const targetOf = (selector: string) =>
   inFrame(
-    (found: string) => Number(document.querySelector(found)?.getAttribute("data-inf-target")),
+    (found: string) => Number(document.querySelector(found)?.getAttribute("data-miko-target")),
     selector,
   );
 

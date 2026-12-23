@@ -8,7 +8,7 @@ import { expandDock, nowFrame, nowRow, recordBarButton, recordCard } from "./rai
 import { focusOn, pressKey, untilFocused } from "./windowKeys";
 
 test("keyboard Start again replaces dropped work, moves its wait and leaves the old record closed", async () => {
-  const userDataDir = scratchDir("infinitary-start-again-");
+  const userDataDir = scratchDir("miko-crew-start-again-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const old = seedTask(tasks, {

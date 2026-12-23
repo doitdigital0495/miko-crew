@@ -138,7 +138,7 @@ function markupWidth(body: string): CardWidth {
         if (hasHookClass(node.attribs?.class, "pictures") && pictures.length >= 2) {
           width = widerCardWidth(width, "wide");
         }
-        // Old and new wording side by side need two columns of 20rem (the frame stylesheet's `[data-inf-wording]`).
+        // Old and new wording side by side need two columns of 20rem (the frame stylesheet's `[data-miko-wording]`).
         if (hasHook(node.attribs, "wording")) width = widerCardWidth(width, "wide");
       }
       walk((node.children ?? []) as Node[]);

@@ -44,7 +44,7 @@ export type RowForm = {
 };
 
 /** The prefix of every name the run card gives a row's fields. */
-export const RUN_ROW_FIELD = "inf-run-";
+export const RUN_ROW_FIELD = "miko-run-";
 
 type Identity = { id: string; offerId?: string; lifecycleId?: string };
 
@@ -189,7 +189,7 @@ function read(
     })(node);
     // A disabled option still sends its value when it is selected.
     for (const option of options) {
-      if ("data-inf-write-in" in (option.attribs ?? {})) {
+      if ("data-miko-write-in" in (option.attribs ?? {})) {
         asked.writeIn = true;
         continue;
       }
@@ -208,7 +208,7 @@ function read(
       radioGroups.add(asked);
       asked.sources++;
     }
-    if ("data-inf-write-in" in attribs) {
+    if ("data-miko-write-in" in attribs) {
       asked.writeIn = true;
       return;
     }

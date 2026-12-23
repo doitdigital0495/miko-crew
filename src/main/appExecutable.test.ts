@@ -18,7 +18,7 @@ describe("the app's own program", () => {
     for (const [execPath, platform] of [
       ["/Applications/Infinitary.app/Contents/MacOS/Infinitary", "darwin"],
       ["/Applications/Infinitary.app/Contents/MacOS/Infinitary Background", "linux"],
-      ["/opt/Infinitary Background", "darwin"],
+      ["/opt/MikoCrew Background", "darwin"],
       ["/Applications/Infinitary.app/Contents/MacOS/ Background", "darwin"],
       ["C:\\Program Files\\Infinitary\\Infinitary.exe", "win32"],
     ] as const)

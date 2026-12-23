@@ -41,9 +41,9 @@ export type FreshHomeAnswers = {
 
 /** One push main forwards to the window, as the core emitted it. */
 export type StoryPush =
-  | { channel: "inf:event"; payload: PushPayload<"inf:event"> }
-  | { channel: "inf:tasks"; payload: PushPayload<"inf:tasks"> }
-  | { channel: "inf:tasks:delta"; payload: PushPayload<"inf:tasks:delta"> };
+  | { channel: "miko:event"; payload: PushPayload<"miko:event"> }
+  | { channel: "miko:tasks"; payload: PushPayload<"miko:tasks"> }
+  | { channel: "miko:tasks:delta"; payload: PushPayload<"miko:tasks:delta"> };
 
 /**
  * A crewmate sent out and then cancelled, as the fresh home's core played it

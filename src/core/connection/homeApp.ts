@@ -14,12 +14,12 @@ import type { SourceAnswerSeams } from "./homeSource";
 
 /** What each refusal at `FETCH_APP_PATH` says; none echoes the code. */
 const FETCH_APP_REASONS: Record<FetchAppRefusal, string> = {
-  malformed: "The request for Infinitary is not one this home reads.",
+  malformed: "The request for Miko Crew is not one this home reads.",
   unknown: "This home has no open link with that code.",
   kind: `This link is for the app on another ${COMPUTER.one}.`,
   used: "This link was used already.",
   expired: "This link has expired.",
-  none: `This copy of Infinitary cannot send itself to another ${COMPUTER.one}.`,
+  none: `This copy of Miko Crew cannot send itself to another ${COMPUTER.one}.`,
 };
 
 /** What answering `FETCH_APP_PATH` reaches of the connection. */
@@ -32,7 +32,7 @@ export type AppAnswerSeams = Pick<
 };
 
 // A command on another Mac gets Firstmate with its link's code
-// (docs/devices.md, "Getting Infinitary from this Mac"), and a computer
+// (docs/devices.md, "Getting Miko Crew from this Mac"), and a computer
 // its home updates gets it with its own key: pairing says whether the
 // code is open, without spending it, or the key is on its list, and the
 // app goes as one gzipped tar of its bundle, made as it is sent.
@@ -94,7 +94,7 @@ export async function answerApp(
     try {
       build = await options.build(want.system, want.chip, want.package);
     } catch (error) {
-      onProblem(`could not get Infinitary for another system: ${String(error)}`);
+      onProblem(`could not get Miko Crew for another system: ${String(error)}`);
       build = null;
     }
   } else build = ownBundle;
@@ -103,7 +103,7 @@ export async function answerApp(
   const { stream, ended, stop } = copyStream(build);
   ended.catch((error: unknown) => {
     onProblem(
-      `could not send Infinitary: ${error instanceof Error ? error.message : String(error)}`,
+      `could not send Miko Crew: ${error instanceof Error ? error.message : String(error)}`,
     );
     // A copy that fails part way cuts the answer short, so the computer
     // never unpacks half an app.

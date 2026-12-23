@@ -33,7 +33,7 @@ it("lets a view reading only read, start and put off the home's update", async (
         "only reads from a home on 3.2.0 until it is updated",
       );
     // The window's own update request stays the home's, never a view's.
-    await expect(device.invoke("inf:update:install", [])).rejects.toThrow();
+    await expect(device.invoke("miko:update:install", [])).rejects.toThrow();
   }
   const update = [HOME_UPDATE_STATUS, HOME_UPDATE_INSTALL, HOME_UPDATE_LATER];
   expect(at.asked.map((ask) => ask.channel)).toEqual([...update, ...update]);

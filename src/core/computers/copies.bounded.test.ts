@@ -84,7 +84,7 @@ function named(c: Case): string {
 
 /** A project where it lives, with one commit on `main`, and the home's clone of it. */
 async function project() {
-  const root = scratchDir("infinitary-copies-rule-");
+  const root = scratchDir("miko-crew-copies-rule-");
   const origin = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const seed = join(root, "seed");
@@ -244,7 +244,7 @@ describe("removing a working copy at a close or in a leftover pass deletes no wo
     await inLanes(async (lane, index) => {
       const { home } = await project();
       const workspace = new WorkspaceService(
-        appPathsFor(scratchDir("infinitary-copies-rule-home-")),
+        appPathsFor(scratchDir("miko-crew-copies-rule-home-")),
         {
           pool: false,
         },
@@ -267,7 +267,7 @@ describe("removing a working copy at a close or in a leftover pass deletes no wo
   it.concurrent("holds on a computer that runs work, for every combination of edits, commits, checkout, merge and home repository", async () => {
     await inLanes(async (lane, index) => {
       const { origin, home } = await project();
-      const dataDir = scratchDir("infinitary-copies-rule-there-");
+      const dataDir = scratchDir("miko-crew-copies-rule-there-");
       const copies = new WorkingCopies(dataDir, { pool: false });
       let n = 0;
       for (const c of lane) {

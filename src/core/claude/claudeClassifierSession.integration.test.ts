@@ -165,7 +165,7 @@ type Box = { home: string; cwd: string; configDir: string; stub: string; env: No
 
 /** One throwaway HOME with the boxed client in it. */
 function box(): Box {
-  const home = scratchDir("infinitary-claude-classifier-home-");
+  const home = scratchDir("miko-crew-claude-classifier-home-");
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
   });

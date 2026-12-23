@@ -84,7 +84,7 @@ function seedClaude(userDataDir: string) {
 
 test("an Antigravity chip shows Google's terms first, and Sign in with Google adds the account", async () => {
   test.setTimeout(2 * 60_000);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaude(userDataDir);
   const agy = standInAgy({
     // The program answers the sign-in check as a signed-out program does.
@@ -103,7 +103,7 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
       ...ANTIGRAVITY_ON,
       // Dummy credentials never reach the provider's allowance endpoint.
       INFINITARY_CLAUDE_USAGE_URL: "http://127.0.0.1:9/usage",
-      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")),
     },
   });
   try {
@@ -248,7 +248,7 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
 
 test("a folder Antigravity account checks offers with no Google page, and its row signs in with another account", async () => {
   test.setTimeout(2 * 60_000);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaude(userDataDir);
   const agy = standInAgy({
     acp: { tier: TIER, turns: [] },
@@ -264,7 +264,7 @@ test("a folder Antigravity account checks offers with no Google page, and its ro
     env: {
       ...ANTIGRAVITY_ON,
       INFINITARY_CLAUDE_USAGE_URL: "http://127.0.0.1:9/usage",
-      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")),
     },
   });
   try {

@@ -13,7 +13,7 @@ import { answerFrameRequest } from "./frameProtocol";
  * The task's ask (outside issue #623's viewer): a card's PDF, recording,
  * picture or sound draws in a frame of its own, whose policy admits only the
  * viewer's pinned scripts and that one file, a PDF's bytes reaching it only
- * through the bridge a piece at a time, each read through `inf:cards:file`
+ * through the bridge a piece at a time, each read through `miko:cards:file`
  * so a window on another computer views as it saves.
  */
 
@@ -27,7 +27,7 @@ const PINS = {
   "boot.mjs": bytesHash(Buffer.from("a card's boot")),
 };
 
-/** A card's kept files, answered as `inf:cards:file` answers a piece, and every read it was asked. */
+/** A card's kept files, answered as `miko:cards:file` answers a piece, and every read it was asked. */
 function cardFiles(files: Record<string, Buffer>, size?: Record<string, number>) {
   const reads: [string, number][] = [];
   const read = async (_card: string, file: string, offset: number): Promise<CardFilePiece> => {

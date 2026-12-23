@@ -25,7 +25,7 @@ test("guarded browser actions use real input and photograph one element", async 
 }, info) => {
   void browserName;
   test.setTimeout(120_000);
-  const dir = scratchDir("infinitary-browser-actions-");
+  const dir = scratchDir("miko-crew-browser-actions-");
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };

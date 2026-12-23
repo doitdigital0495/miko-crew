@@ -21,7 +21,7 @@ import { type LaunchedApp, launchApp } from "./launch";
  * at its new address, which the view must come back to and keep.
  */
 
-/** Another computer announcing Infinitary: TLS with a key of its own, counting every dial. */
+/** Another computer announcing Miko Crew: TLS with a key of its own, counting every dial. */
 async function anotherComputer() {
   const other = createKeyIdentity("Another computer");
   let dialed = 0;
@@ -47,7 +47,7 @@ test("a Mac controlling another finds it at its new address by its announcement,
   const opened: LaunchedApp[] = [];
   const stranger = await anotherComputer();
   const announcements = standInHomeAnnouncements();
-  const proDir = scratchDir("infinitary-home-moved-pro-");
+  const proDir = scratchDir("miko-crew-home-moved-pro-");
   try {
     const pro = await launchApp({
       userDataDir: proDir,
@@ -72,7 +72,7 @@ test("a Mac controlling another finds it at its new address by its announcement,
     const keptBefore = kept();
     expect(keptBefore?.at).toBeTruthy();
 
-    await test.step("another computer announcing Infinitary is dialed and refused while the home is away", async () => {
+    await test.step("another computer announcing Miko Crew is dialed and refused while the home is away", async () => {
       await pro.close();
       announcements.announce([{ name: "MacBook Pro", at: stranger.at }]);
       await expect(contact).not.toHaveAttribute("data-remote-control", "in-reach");

@@ -86,7 +86,7 @@ function emitsTheCompletionDecision(): void {
 
 describe("a Claude crewmate's completion decision, on the real client", () => {
   it("reaches the host with the merge declared alone, no label, and its risk whole", async () => {
-    const home = scratchDir("infinitary-claude-crew-card-");
+    const home = scratchDir("miko-crew-claude-crew-card-");
     const stub = writeMockClaudeClient(home, {
       turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
     });

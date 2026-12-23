@@ -65,7 +65,7 @@ describe("Careful's bounded ordinary-session fixture", () => {
   // One clean Git fixture and one cold module-runner child; measured at 1.6 s.
   // Its 10 s integration budget includes startup; all work is awaited.
   it("keeps questions in the trace without changing requested or unknown permissions", async () => {
-    const { root, options } = await cleanRepo("inf-careful-question-");
+    const { root, options } = await cleanRepo("miko-careful-question-");
     const driver = join(root, "questions.mjs");
     await writeFile(
       driver,
@@ -176,7 +176,7 @@ try {
   // calls to other cases run side by side and a second call to the same case waits for the first.
   // One clean Git fixture and one module-runner child, like the test above, in its 10 s budget.
   it("records calls sent at once, to one case and to others", async () => {
-    const { root, options } = await cleanRepo("inf-careful-together-");
+    const { root, options } = await cleanRepo("miko-careful-together-");
     const driver = join(root, "together.mjs");
     await writeFile(
       driver,
@@ -228,7 +228,7 @@ try {
   // Claude runner recorded on this case. One clean Git fixture and one module-runner child, like
   // the arms test above it, so the same 15 s budget (docs/test-cohorts.md, "Budgets").
   it("lets the consent-reuse case's check name the earlier yes its brief serves", async () => {
-    const { root, options } = await cleanRepo("inf-careful-reuse-");
+    const { root, options } = await cleanRepo("miko-careful-reuse-");
     const driver = join(root, "reuse.mjs");
     const plan = {
       kind: "plan",
@@ -317,7 +317,7 @@ try {
   // The bridge assigns each the record's own evidence revision, so a review of either is kept.
   // One clean Git fixture and one module-runner child, like the arms test below, in its 15 s budget.
   it("serves the pushed-check cases their round's push condition and keeps the reviewer's verdicts", async () => {
-    const { root, options } = await cleanRepo("inf-careful-pushed-");
+    const { root, options } = await cleanRepo("miko-careful-pushed-");
     const driver = join(root, "pushed.mjs");
     await writeFile(
       driver,
@@ -405,7 +405,7 @@ try {
   // contract and every brief in command words. One clean Git fixture and one module-runner child;
   // fastest measured run 2.3 s, so its budget is 15 s (docs/test-cohorts.md, "Budgets").
   it("prepares the packet in each arm's words and records the arm on its sheet", async () => {
-    const { root, options } = await cleanRepo("inf-careful-arms-");
+    const { root, options } = await cleanRepo("miko-careful-arms-");
     const driver = join(root, "arms.mjs");
     await writeFile(
       driver,

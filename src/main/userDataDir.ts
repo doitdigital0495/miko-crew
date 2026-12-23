@@ -49,7 +49,7 @@ export function chooseUserDataDir(input: UserDataInput): UserDataChoice {
 
 /**
  * Whose data folders this run opens: this build's own identity's
- * (`OWN_IDENTITY`, `@shared/codeNames`). A development run may stand in Infinitary's with
+ * (`OWN_IDENTITY`, `@shared/codeNames`). A development run may stand in Miko Crew's with
  * `INFINITARY_FOLDER_SPELLING=inf`, so it opens `infinitary` and first moves
  * `firstmate-3000` into it: the one-time move, rehearsed on a throwaway
  * home (docs/saved-data-compatibility.md, "The one-time move"). A packaged

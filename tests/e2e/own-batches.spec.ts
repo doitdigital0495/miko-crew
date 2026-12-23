@@ -80,7 +80,7 @@ const FAILED = [
  */
 test("approved changes of a batched project merge in batches of the captain's own, and a failed batch holds until Settings sends one change back by keys", async () => {
   test.setTimeout(6 * 60_000);
-  const userDataDir = scratchDir("infinitary-own-batches-");
+  const userDataDir = scratchDir("miko-crew-own-batches-");
   const { repoDir } = seedRepo(userDataDir);
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" })

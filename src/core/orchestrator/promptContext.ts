@@ -122,7 +122,7 @@ export function candidateFrameBytes(
   const pictures = refs.reduce((sum, ref) => sum + Math.ceil(ref.bytes / 3) * 4, 0);
   const images = refs.map((ref) => ({ mimeType: ref.mimeType, data: "" }));
   const frame = (
-    channel: "inf:session:prompt" | "inf:session:steer",
+    channel: "miko:session:prompt" | "miko:session:steer",
     text: string,
     order: readonly number[],
     rule: SessionCompaction | undefined,
@@ -141,7 +141,7 @@ export function candidateFrameBytes(
     ) +
     pictures +
     (bare ? 0 : (core.options.machines?.frameRoom?.(core.facts.machineOf(taskId), channel) ?? 0));
-  if (bare || steersNow(core, taskId)) return frame("inf:session:steer", lines, [id], undefined);
+  if (bare || steersNow(core, taskId)) return frame("miko:session:steer", lines, [id], undefined);
   const task = core.tasks.get(taskId);
   const leading = core.options.inbox
     .pending(taskId, core.now(), { maxAttempts: INBOX_ATTEMPT_MAX })
@@ -170,7 +170,7 @@ export function candidateFrameBytes(
     },
     true,
   );
-  return frame("inf:session:prompt", served, ids, summaryRule(core));
+  return frame("miko:session:prompt", served, ids, summaryRule(core));
 }
 
 /**

@@ -40,7 +40,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
 
 test("a task filed with a short title keeps it on the board and in its detail, and one too long is refused", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-task-short-title-");
+  const userDataDir = scratchDir("miko-crew-task-short-title-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, { id: "repo-harbour", path: repoDir, name: "harbour", key: "HAR", runsOn: null });

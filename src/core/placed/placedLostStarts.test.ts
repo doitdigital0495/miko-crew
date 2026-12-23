@@ -71,7 +71,7 @@ function dropDuring(home: Home, channel: string): string[] {
   let dropped = false;
   vi.spyOn(home.devices, "ask").mockImplementation(((deviceId, sent, args, options) => {
     const answer = ask(deviceId, sent, args, options);
-    if (sent === "inf:session:open")
+    if (sent === "miko:session:open")
       void answer.then(
         (said) => opened.push((said as { state: { sessionId: string } }).state.sessionId),
         () => {},
@@ -87,8 +87,8 @@ function dropDuring(home: Home, channel: string): string[] {
 
 describe("a start whose computer goes mid-start, over the real connection", () => {
   for (const [channel, step] of [
-    ["inf:working-copy:prepare", "working-copy"],
-    ["inf:session:open", "conversation"],
+    ["miko:working-copy:prepare", "working-copy"],
+    ["miko:session:open", "conversation"],
   ] as const) {
     it(`goes back in line when the connection goes during ${step}, and starts by itself once it is back`, async () => {
       const project = await gitProject();
@@ -202,7 +202,7 @@ describe("a task that branches from work kept here, over the real connection", (
     const { at, home, tip } = await branchingTask();
     model([{ text: "Started from the release footer." }]);
     const first = api.requests.length;
-    const opened = dropDuring(home, "inf:working-copy:source-ref");
+    const opened = dropDuring(home, "miko:working-copy:source-ref");
     await home.supervisor.starts.dispatchQueuedTask("t-next");
     expect(home.tasks.get("t-next")).toMatchObject({
       status: "open",
@@ -337,8 +337,8 @@ async function combiningTask(runsOn: "computer" | "here") {
   const project = await gitProject();
   const tips: string[] = [];
   for (const [branch, file] of [
-    ["inf/meter-cap", "meter.html"],
-    ["inf/gauge-cap", "gauge.html"],
+    ["miko/meter-cap", "meter.html"],
+    ["miko/gauge-cap", "gauge.html"],
   ] as const) {
     await git(project.home, ["checkout", "--quiet", "-b", branch, "main"]);
     writeFileSync(join(project.home, file), `<p>${file}</p>\n`);
@@ -348,10 +348,10 @@ async function combiningTask(runsOn: "computer" | "here") {
   const at = await world(() => project.forge(Buffer.alloc(0)), { runsHere: runsOn === "here" });
   const home = at.home();
   const { repo } = await adoptHere(home.repos, project.home);
-  const parts = ["inf/meter-cap", "inf/gauge-cap"].map((branch, at) =>
+  const parts = ["miko/meter-cap", "miko/gauge-cap"].map((branch, at) =>
     seedTask(home.tasks, {
       id: `t-part-${at}`,
-      title: branch === "inf/meter-cap" ? "Meter cap" : "Gauge cap",
+      title: branch === "miko/meter-cap" ? "Meter cap" : "Gauge cap",
       repoId: repo.id,
       prompt: "p",
       status: "completed",
@@ -462,7 +462,7 @@ describe("a part that combines others, over the real connection", () => {
     const brief = JSON.stringify(api.requests.at(-1)?.body);
     const commitOf = (branch: string) => git(project.home, ["rev-parse", branch]);
     expect(brief).toContain(
-      `1. ${keys[0]} \\"Meter cap\\": ${await commitOf("inf/meter-cap")}; 2. ${keys[1]} \\"website\\": ${saved}; 3. ${keys[2]} \\"Gauge cap\\": ${await commitOf("inf/gauge-cap")}.`,
+      `1. ${keys[0]} \\"Meter cap\\": ${await commitOf("miko/meter-cap")}; 2. ${keys[1]} \\"website\\": ${saved}; 3. ${keys[2]} \\"Gauge cap\\": ${await commitOf("miko/gauge-cap")}.`,
     );
     expect(home.tasks.get("t-both")?.shape?.placement_wait).toBeUndefined();
   });

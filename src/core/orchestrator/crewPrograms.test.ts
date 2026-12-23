@@ -103,7 +103,7 @@ describe("programs (INF-799 piece 2)", () => {
           }
         : programProcess,
     });
-    const dir = scratchDir("infinitary-program-");
+    const dir = scratchDir("miko-crew-program-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     if (options.remote) execFileSync("git", ["-C", dir, "remote", "add", "origin", options.remote]);
     if (options.files) {

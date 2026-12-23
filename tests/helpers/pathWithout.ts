@@ -32,7 +32,7 @@ export function pathWithout(
       const key = `${real}\0${omitKey}`;
       const cached = shadows.get(key);
       if (cached && existsSync(cached)) return cached;
-      const shadow = scratchDir("infinitary-path-without-");
+      const shadow = scratchDir("miko-crew-path-without-");
       for (const entry of readdirSync(real)) {
         if (omitted.has(entry)) continue;
         symlinkSync(join(real, entry), join(shadow, entry));

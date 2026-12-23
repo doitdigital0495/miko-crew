@@ -8,7 +8,7 @@ import { formatRefusalList } from "./refusalList";
 /**
  * The tradeoff chart (docs/card-authoring.md, "The tradeoff chart"; INF-5510's
  * plan, piece 2): a question's options weighed under a few headings, which the
- * author writes as a plain table marked `data-inf-tradeoff` and every reader -
+ * author writes as a plain table marked `data-miko-tradeoff` and every reader -
  * the window, a view of another computer and the phone - draws when it builds
  * the body's markup (`withTradeoffCharts`, from `cardBodyMarkup`). Two
  * headings draw as one scatter; three or more draw a small radar on each
@@ -19,10 +19,10 @@ import { formatRefusalList } from "./refusalList";
  *
  * The author writes:
  *
- *   <table data-inf-tradeoff>
+ *   <table data-miko-tradeoff>
  *     <tr><th>Option</th><th>User experience</th><th>Ship fast</th></tr>
- *     <tr data-inf-option="keep"><th>Keep it</th>
- *       <td data-inf-level="high">one click</td><td data-inf-level="high">now</td></tr>
+ *     <tr data-miko-option="keep"><th>Keep it</th>
+ *       <td data-miko-level="high">one click</td><td data-miko-level="high">now</td></tr>
  *   </table>
  *
  * The first row names the headings; each later row names, by its value, the
@@ -65,7 +65,7 @@ export type TradeoffTable = {
   /**
    * Where the chart stands when it takes the options' place: before the first
    * option's own row in the element holding every option, so a row laid out
-   * as a flex line, such as div.inf-row, never squeezes the chart beside it.
+   * as a flex line, such as div.miko-row, never squeezes the chart beside it.
    */
   chartAt?: number;
   headings: string[];
@@ -177,7 +177,7 @@ function readTable(table: Node, root: Node, html: string): Read {
   if (headings.length < 2) {
     return {
       // i18n-exempt: a card check refusal served to the author model, never shown
-      problem: `a <table data-inf-tradeoff> names ${headings.length} heading${headings.length === 1 ? "" : "s"} in its first row; it draws two or more: an empty first cell, then one cell per heading where the options differ.`,
+      problem: `a <table data-miko-tradeoff> names ${headings.length} heading${headings.length === 1 ? "" : "s"} in its first row; it draws two or more: an empty first cell, then one cell per heading where the options differ.`,
     };
   }
   const question = questionOf(table, root);
@@ -207,12 +207,12 @@ function readTable(table: Node, root: Node, html: string): Read {
     const shown = words(cells[0] ?? row);
     // i18n-exempt: names a row in a card check refusal served to the author model, never shown
     const name = shown || "a row";
-    // A bare data-inf-option reads as the empty value, which only a write-in
+    // A bare data-miko-option reads as the empty value, which only a write-in
     // valued "" offers: INF-8942's card drew every row as Something else.
     if (!option) {
       return {
         // i18n-exempt: a card check refusal served to the author model, never shown
-        problem: `the tradeoff row "${name}" names no option: put data-inf-option="<value>" on its <tr>, the value of the question's own radio or checkbox it stands for; a bare data-inf-option names none.${optionList}`,
+        problem: `the tradeoff row "${name}" names no option: put data-miko-option="<value>" on its <tr>, the value of the question's own radio or checkbox it stands for; a bare data-miko-option names none.${optionList}`,
       };
     }
     const offering = choices.filter((each) => (each.attribs?.value ?? "on") === option);
@@ -220,7 +220,7 @@ function readTable(table: Node, root: Node, html: string): Read {
     if (!choice) {
       return {
         // i18n-exempt: a card check refusal served to the author model, never shown
-        problem: `the tradeoff row "${name}" names the option "${option}", which its question does not offer; data-inf-option holds the value of one of the question's own radios or checkboxes.${optionList}`,
+        problem: `the tradeoff row "${name}" names the option "${option}", which its question does not offer; data-miko-option holds the value of one of the question's own radios or checkboxes.${optionList}`,
       };
     }
     if (offering.some((each) => hasHook(each.attribs, "write-in"))) {
@@ -233,7 +233,7 @@ function readTable(table: Node, root: Node, html: string): Read {
     if (earlier !== undefined) {
       return {
         // i18n-exempt: a card check refusal served to the author model, never shown
-        problem: `the tradeoff rows "${earlier}" and "${name}" both name the option "${option}"; give each option one row, its data-inf-option the value of that option's own input.`,
+        problem: `the tradeoff rows "${earlier}" and "${name}" both name the option "${option}"; give each option one row, its data-miko-option the value of that option's own input.`,
       };
     }
     named.set(option, name);
@@ -250,7 +250,7 @@ function readTable(table: Node, root: Node, html: string): Read {
       if (!TRADEOFF_LEVELS.includes(level as TradeoffLevel)) {
         return {
           // i18n-exempt: a card check refusal served to the author model, never shown
-          problem: `the tradeoff row "${name}" has a cell with no level; put data-inf-level="high", "medium" or "low" on every cell, high always the most of what its heading names.`,
+          problem: `the tradeoff row "${name}" has a cell with no level; put data-miko-level="high", "medium" or "low" on every cell, high always the most of what its heading names.`,
         };
       }
       levels.push(level as TradeoffLevel);
@@ -283,14 +283,14 @@ function readTable(table: Node, root: Node, html: string): Read {
       return {
         // i18n-exempt: a card check refusal served to the author model, never shown
         problem:
-          "a <table data-inf-tradeoff> has no row for what the code does now: give the question's option marked data-inf-current its own row, so the captain sees what each way gains or gives up against it.",
+          "a <table data-miko-tradeoff> has no row for what the code does now: give the question's option marked data-miko-current its own row, so the captain sees what each way gains or gives up against it.",
       };
     }
   } else if (descendants(question, (each) => hasHook(each.attribs, "current")).length > 0) {
     return {
       // i18n-exempt: a card check refusal served to the author model, never shown
       problem:
-        "a <table data-inf-tradeoff> sits in a question with no option marked data-inf-current: put data-inf-current on the <input> of what the code does now, never on its label, and give that option its own row.",
+        "a <table data-miko-tradeoff> sits in a question with no option marked data-miko-current: put data-miko-current on the <input> of what the code does now, never on its label, and give that option its own row.",
     };
   }
   return {
@@ -307,7 +307,7 @@ function readTable(table: Node, root: Node, html: string): Read {
 /**
  * Where the first option's row starts inside the element holding every
  * option's label: the label itself when the labels sit side by side, or the
- * row around it, such as a div.inf-row holding its control and label.
+ * row around it, such as a div.miko-row holding its control and label.
  */
 function optionsStart(labels: Node[]): number {
   const first = labels.reduce((a, b) => ((b.startIndex ?? 0) < (a.startIndex ?? 0) ? b : a));
@@ -321,7 +321,7 @@ function optionsStart(labels: Node[]): number {
 }
 
 function readAll(html: string): Read[] {
-  if (!html.includes("data-inf-tradeoff")) return [];
+  if (!html.includes("data-miko-tradeoff")) return [];
   const root = parseDocument(html, {
     decodeEntities: true,
     withStartIndices: true,
@@ -358,12 +358,12 @@ function rank(level: TradeoffLevel): number {
 
 /** The marks the frame stylesheet and the form's own script read on an option's place on the chart. */
 function pickAttributes(row: TradeoffRow): string {
-  return ` data-inf-tradeoff-pick="${escapeHtml(row.option)}"${row.current ? " data-inf-tradeoff-current" : ""}${row.recommended ? " data-inf-tradeoff-recommended" : ""}`;
+  return ` data-miko-tradeoff-pick="${escapeHtml(row.option)}"${row.current ? " data-miko-tradeoff-current" : ""}${row.recommended ? " data-miko-tradeoff-recommended" : ""}`;
 }
 
 function optionWords(row: TradeoffRow, own: boolean): string {
   const shown = own && row.placed ? row.placed.words : escapeHtml(row.words);
-  return `<i data-inf-tradeoff-ring${row.multiple ? '="box"' : ""}></i><span data-inf-tradeoff-words>${shown}</span>`;
+  return `<i data-miko-tradeoff-ring${row.multiple ? '="box"' : ""}></i><span data-miko-tradeoff-words>${shown}</span>`;
 }
 
 /** The radar's outer ring, in drawing units. */
@@ -403,25 +403,25 @@ function radarSvg(headings: string[], levels: TradeoffLevel[]): string {
   });
   const rings = [1, 2, 3]
     .map(
-      (k) => `<polygon data-inf-tradeoff-grid points="${polygon(() => (RADAR_RADIUS * k) / 3)}"/>`,
+      (k) => `<polygon data-miko-tradeoff-grid points="${polygon(() => (RADAR_RADIUS * k) / 3)}"/>`,
     )
     .join("");
   const spokes = headings
     .map((_, i) => {
       const [x, y] = point(i, RADAR_RADIUS);
-      return `<line data-inf-tradeoff-grid x1="0" y1="0" x2="${round(x)}" y2="${round(y)}"/>`;
+      return `<line data-miko-tradeoff-grid x1="0" y1="0" x2="${round(x)}" y2="${round(y)}"/>`;
     })
     .join("");
   const reach = (i: number) => (RADAR_RADIUS * rank(levels[i] ?? "low")) / 3;
   const dots = headings
     .map((_, i) => {
       const [x, y] = point(i, reach(i));
-      return `<circle data-inf-tradeoff-dot cx="${round(x)}" cy="${round(y)}" r="3"/>`;
+      return `<circle data-miko-tradeoff-dot cx="${round(x)}" cy="${round(y)}" r="3"/>`;
     })
     .join("");
   const width = maxX - minX + 4;
   const height = maxY - minY + 4;
-  return `<svg viewBox="${round(minX - 2)} ${round(minY - 2)} ${round(width)} ${round(height)}" width="${round(width)}" height="${round(height)}" aria-hidden="true">${rings}${spokes}<polygon data-inf-tradeoff-shape points="${polygon(reach)}"/>${dots}${labels.join("")}</svg>`;
+  return `<svg viewBox="${round(minX - 2)} ${round(minY - 2)} ${round(width)} ${round(height)}" width="${round(width)}" height="${round(height)}" aria-hidden="true">${rings}${spokes}<polygon data-miko-tradeoff-shape points="${polygon(reach)}"/>${dots}${labels.join("")}</svg>`;
 }
 
 function radarChart(table: TradeoffTable, own: boolean): string {
@@ -431,7 +431,7 @@ function radarChart(table: TradeoffTable, own: boolean): string {
         `<div${pickAttributes(row)}>${radarSvg(table.headings, row.levels)}<p>${optionWords(row, own)}</p></div>`,
     )
     .join("");
-  return `<div data-inf-tradeoff-chart="radar" aria-hidden="true">${tiles}</div>`;
+  return `<div data-miko-tradeoff-chart="radar" aria-hidden="true">${tiles}</div>`;
 }
 
 /**
@@ -451,15 +451,15 @@ function scatterChart(table: TradeoffTable, own: boolean): string {
         .map((row) => `<div${pickAttributes(row)}>${optionWords(row, own)}</div>`)
         .join("");
       cells.push(
-        `<div data-inf-tradeoff-cell data-inf-tradeoff-x="${x}" data-inf-tradeoff-y="${y}">${marks}</div>`,
+        `<div data-miko-tradeoff-cell data-miko-tradeoff-x="${x}" data-miko-tradeoff-y="${y}">${marks}</div>`,
       );
     }
   }
-  return `<div data-inf-tradeoff-chart="scatter" aria-hidden="true"><div data-inf-tradeoff-axis="up">${escapeHtml(up)}</div><div data-inf-tradeoff-plane>${cells.join("")}</div><div data-inf-tradeoff-axis="across">${escapeHtml(across)}</div></div>`;
+  return `<div data-miko-tradeoff-chart="scatter" aria-hidden="true"><div data-miko-tradeoff-axis="up">${escapeHtml(up)}</div><div data-miko-tradeoff-plane>${cells.join("")}</div><div data-miko-tradeoff-axis="across">${escapeHtml(across)}</div></div>`;
 }
 
 /** The mark that takes a charted option's label and control out of view. */
-const CHARTED = " data-inf-tradeoff-charted";
+const CHARTED = " data-miko-tradeoff-charted";
 
 /**
  * The markup with each sound tradeoff table drawn. When every option has a
@@ -478,7 +478,7 @@ export function withTradeoffCharts(html: string): string {
     const chart = table.headings.length === 2 ? scatterChart(table, own) : radarChart(table, own);
     const written = html.slice(table.start, table.end);
     // i18n-exempt: markup around the catalog's words, not shown as typed
-    const fold = `<details data-inf-tradeoff-table><summary>${escapeHtml(m.cardTradeoffTable())}</summary>${written}</details>`;
+    const fold = `<details data-miko-tradeoff-table><summary>${escapeHtml(m.cardTradeoffTable())}</summary>${written}</details>`;
     if (!own) {
       edits.push({ at: table.start, end: table.end, put: `${chart}${fold}` });
       continue;

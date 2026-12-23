@@ -21,7 +21,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const OLD_TITLE = "Reconcile idle answers";
 
 test("typed filter text finds eight-day-old and dropped work and opens its record", async () => {
-  const userDataDir = scratchDir("infinitary-earlier-");
+  const userDataDir = scratchDir("miko-crew-earlier-");
   const db = openDatabase(userDataDir);
   const now = Date.now();
   let clock = now - 8 * DAY - 1;
@@ -105,7 +105,7 @@ test("typed filter text finds eight-day-old and dropped work and opens its recor
 });
 
 test("typing a task key shows that task's row, even in a collapsed group", async () => {
-  const userDataDir = scratchDir("infinitary-keysearch-");
+  const userDataDir = scratchDir("miko-crew-keysearch-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   tasks.create({ id: "done-today", title: "Recover the next card", prompt: "p", repoId: null });
@@ -156,7 +156,7 @@ test("typing a task key shows that task's row, even in a collapsed group", async
 });
 
 test("a plain apostrophe or quote typed finds a title written with a curly one", async () => {
-  const userDataDir = scratchDir("infinitary-curlysearch-");
+  const userDataDir = scratchDir("miko-crew-curlysearch-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   // The startup release note's record, titled as the app writes it.

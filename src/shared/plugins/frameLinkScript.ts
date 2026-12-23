@@ -14,8 +14,8 @@
  * summary, a role=button element and a draft button among them), scripts,
  * styles and drawings - but inside a choice's label, whose click on the key
  * opens the task and leaves the choice as it was (INF-3945) - in
- * `<span data-inf-key>` holding its two parts (#311), each an
- * `<a data-inf-task data-inf-key-part>` (role link, in the tab order, named by
+ * `<span data-miko-key>` holding its two parts (#311), each an
+ * `<a data-miko-task data-miko-key-part>` (role link, in the tab order, named by
  * the whole key): the project part, `INF` of `INF-9854`, and the number
  * part, `-9854` - again whenever the document changes. It posts the one-way
  * `task` message with the key and the part: `rest` with that part's box when
@@ -23,14 +23,14 @@
  * scroll (after a press or Esc, the same part rests again only once the
  * pointer has left it), and `open` on a click or Enter. Moving between the
  * two parts of one key rests on the next part without a leave between. A
- * link the author wrote with `data-inf-task` and no part is the number
+ * link the author wrote with `data-miko-task` and no part is the number
  * part. The keyboard rests on a part as the pointer does: a part the
  * keyboard moves focus to posts `rest` once the window has brought it into
  * view, and losing focus posts `leave`. Linking moves no text, so it is not
  * a live change. The host also tells the document which of its keys a rest
  * elsewhere in the window lights - a Tasks row, a crewmate, another key
  * (INF-237) - in a `lit` message with the key or null: the bridge marks
- * `data-inf-lit` on every key with that key, again on keys it links later,
+ * `data-miko-lit` on every key with that key, again on keys it links later,
  * and the frame stylesheet draws it as the hover mark on the number part,
  * the part that is the task. Marking moves no text either.
  *
@@ -38,7 +38,7 @@
  * "References in an answer"): the host tells the document which entry ids
  * the body writes name entries the window reads - an `entries` message,
  * with the words each reference is read by and the mark its standing takes
- * - and the bridge wraps each where text writes it in `<a data-inf-entry>`
+ * - and the bridge wraps each where text writes it in `<a data-miko-entry>`
  * (role link, in the tab order), and posts the one-way `entry` message on a
  * click or Enter. A reference only opens: it has no rest.
  *
@@ -46,7 +46,7 @@
  * host's `keys` message says `addresses` (INF-7045): each https address, and
  * each http one to this computer, that src/shared/linkify.ts counts and the
  * safe opener takes, and that the bridge's `link` message can carry
- * (`ADDRESS_MAX`), becomes `<a href data-inf-address>` with the address as
+ * (`ADDRESS_MAX`), becomes `<a href data-miko-address>` with the address as
  * written for its words, its trailing punctuation left outside. An address
  * longer than that stays words, and a link the author already wrote with
  * such an address is unwrapped to its words, so a press never posts a
@@ -58,10 +58,10 @@
  * press.
  */
 export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
-    return target && target.closest ? target.closest("a[data-inf-task]") : null;
+    return target && target.closest ? target.closest("a[data-miko-task]") : null;
   }
   function entryLink(target) {
-    return target && target.closest ? target.closest("a[data-inf-entry]") : null;
+    return target && target.closest ? target.closest("a[data-miko-entry]") : null;
   }
   // The address the words start with, its trailing punctuation and any
   // closing bracket it did not open left out (linkify's trimTrailingUrlPunctuation).
@@ -108,7 +108,7 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
       if (match.index > at) rest.push(parts.appendChild(document.createTextNode(text.slice(at, match.index))));
       var link = document.createElement("a");
       link.setAttribute("href", address);
-      link.setAttribute("data-inf-address", "");
+      link.setAttribute("data-miko-address", "");
       link.textContent = address;
       parts.appendChild(link);
       at = match.index + address.length;
@@ -136,8 +136,8 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
         continue;
       }
       var link = document.createElement("a");
-      link.setAttribute("data-inf-entry", match[0]);
-      link.setAttribute("data-inf-standing", entry.tone);
+      link.setAttribute("data-miko-entry", match[0]);
+      link.setAttribute("data-miko-standing", entry.tone);
       link.setAttribute("aria-label", entry.label);
       link.setAttribute("title", entry.label);
       link.setAttribute("role", "link");
@@ -155,12 +155,12 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
   // Tab stop reads as the key; the span keeps the parts on one line.
   function keyParts(key) {
     var whole = document.createElement("span");
-    whole.setAttribute("data-inf-key", key);
+    whole.setAttribute("data-miko-key", key);
     var cut = key.indexOf("-");
     [["project", key.slice(0, cut)], ["number", key.slice(cut)]].forEach(function (pair) {
       var part = document.createElement("a");
-      part.setAttribute("data-inf-task", key);
-      part.setAttribute("data-inf-key-part", pair[0]);
+      part.setAttribute("data-miko-task", key);
+      part.setAttribute("data-miko-key-part", pair[0]);
       part.setAttribute("role", "link");
       part.setAttribute("tabindex", "0");
       part.setAttribute("aria-label", key);
@@ -173,12 +173,12 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
   function refreshEntries() {
     if (!entries.known || !document.body) return;
     var changed = false;
-    document.querySelectorAll("a[data-inf-entry]").forEach(function (link) {
-      var id = link.getAttribute("data-inf-entry");
+    document.querySelectorAll("a[data-miko-entry]").forEach(function (link) {
+      var id = link.getAttribute("data-miko-entry");
       var entry = Object.prototype.hasOwnProperty.call(entries.known, id) ? entries.known[id] : null;
       if (!entry) return;
-      if (link.getAttribute("data-inf-standing") !== entry.tone) {
-        link.setAttribute("data-inf-standing", entry.tone);
+      if (link.getAttribute("data-miko-standing") !== entry.tone) {
+        link.setAttribute("data-miko-standing", entry.tone);
         changed = true;
       }
       if (link.getAttribute("aria-label") !== entry.label) {
@@ -193,11 +193,11 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
   // The key lit by a rest elsewhere in the window (INF-237) takes the hover mark,
   // everywhere it is written: a split key, or an author's own link to it.
   function markLit() {
-    document.querySelectorAll("[data-inf-key], a[data-inf-task]:not([data-inf-key-part])").forEach(function (link) {
-      var on = keys.lit !== null && (link.getAttribute("data-inf-key") || link.getAttribute("data-inf-task")) === keys.lit;
-      if (on === link.hasAttribute("data-inf-lit")) return;
-      if (on) link.setAttribute("data-inf-lit", "");
-      else link.removeAttribute("data-inf-lit");
+    document.querySelectorAll("[data-miko-key], a[data-miko-task]:not([data-miko-key-part])").forEach(function (link) {
+      var on = keys.lit !== null && (link.getAttribute("data-miko-key") || link.getAttribute("data-miko-task")) === keys.lit;
+      if (on === link.hasAttribute("data-miko-lit")) return;
+      if (on) link.setAttribute("data-miko-lit", "");
+      else link.removeAttribute("data-miko-lit");
     });
     // A mark is not the body changing.
     sizeWatch.takeRecords();
@@ -261,11 +261,11 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
   keyWatch.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   flattenLongLinks();
   function keyOf(link) {
-    return link.getAttribute("data-inf-task");
+    return link.getAttribute("data-miko-task");
   }
   // Only the two parts the window knows; an author's own link is the number part.
   function partOf(link) {
-    return link.getAttribute("data-inf-key-part") === "project" ? "project" : "number";
+    return link.getAttribute("data-miko-key-part") === "project" ? "project" : "number";
   }
   function sameKey(one, other) {
     return !!one && !!other && one !== other && keyOf(one) === keyOf(other) && one.parentNode === other.parentNode;
@@ -274,7 +274,7 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     post({ type: "task", gesture: "open", key: keyOf(link), part: partOf(link) });
   }
   function openEntry(link) {
-    post({ type: "entry", id: link.getAttribute("data-inf-entry") });
+    post({ type: "entry", id: link.getAttribute("data-miko-entry") });
   }
   function leaveKey() {
     var link = keys.rested;

@@ -272,7 +272,7 @@ export class TaskClosing {
     const prNumber = closed.delivery?.prNumber;
     const pullRequest =
       outcome === "merged" && prUrl && prNumber !== undefined
-        ? `<p>Merged <a class="inf-mono" href="${escapeCardText(prUrl)}">PR #${prNumber}</a>.</p>`
+        ? `<p>Merged <a class="miko-mono" href="${escapeCardText(prUrl)}">PR #${prNumber}</a>.</p>`
         : "";
     this.host.cards.addFirstmateCard({
       title: closingNoteTitle(record.key || record.id, outcome),

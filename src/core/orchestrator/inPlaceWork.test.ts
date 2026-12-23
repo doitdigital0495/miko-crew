@@ -41,7 +41,7 @@ function shop(
 ) {
   const crewmate = fakeCrewmate();
   const h = setup(crewmate, options.readPull ? { readPull: options.readPull } : {});
-  const folder = options.folder ?? `${scratchDir("infinitary-shop-")}/shop`;
+  const folder = options.folder ?? `${scratchDir("miko-crew-shop-")}/shop`;
   seedProject(h.db, {
     id: "shop",
     name: "shop",
@@ -245,7 +245,7 @@ describe("the host's own work in a project's folder", () => {
       } as never;
     });
     const h = shop({
-      folder: scratchDir("infinitary-shop-here-"),
+      folder: scratchDir("miko-crew-shop-here-"),
       readPull,
     });
     const id = await pullRepair(h);
@@ -283,7 +283,7 @@ describe("the host's own work in a project's folder", () => {
   });
 
   it("leaves a pull repair alone with no way to read pull requests, and a repair closed during its read stays as it was closed", async () => {
-    const unread = shop({ folder: scratchDir("infinitary-shop-here-") });
+    const unread = shop({ folder: scratchDir("miko-crew-shop-here-") });
     const unreadId = await pullRepair(unread);
     unread.crewmate.finishPrompt();
     await tick();
@@ -293,7 +293,7 @@ describe("the host's own work in a project's folder", () => {
     // The captain drops the repair while the host reads the pull request.
     let repairId = "";
     const h = shop({
-      folder: scratchDir("infinitary-shop-here-"),
+      folder: scratchDir("miko-crew-shop-here-"),
       readPull: async () => {
         h.tasks.close(repairId, { status: "dropped", reason: "cancelled", actor: "captain" });
         return { state: "closed", merged: false } as never;
@@ -310,7 +310,7 @@ describe("the host's own work in a project's folder", () => {
   });
 
   it("a folder repair that named no branch reads the folder's own, stays open while either read fails, and closes at or past the merged version", async () => {
-    const h = shop({ folder: scratchDir("infinitary-shop-here-") });
+    const h = shop({ folder: scratchDir("miko-crew-shop-here-") });
     const reach = "d".repeat(40);
     h.supervisor.inPlaceWork.fileFolderRepair(merged(h), {
       refreshed: false,

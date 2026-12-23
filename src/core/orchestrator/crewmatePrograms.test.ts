@@ -68,7 +68,7 @@ describe("a crewmate's start_program (INF-3022)", () => {
       programProcess,
       runbooks,
     });
-    const dir = scratchDir("infinitary-crew-program-");
+    const dir = scratchDir("miko-crew-crew-program-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     const { repo } = await h.repos.setup({ kind: "adopt", path: dir, name: "meterlab" });
     const { taskId } = await h.supervisor.intake.commission({
@@ -406,7 +406,7 @@ describe("a crewmate's start_program (INF-3022)", () => {
   // INF-8592 finding 3 part 2: the personal workspace stays without programs, and says so.
   it("withholds programs from the personal workspace, and from every task while the runbook is off", async () => {
     const h = await started();
-    const personal = h.repos.ensurePersonal(scratchDir("infinitary-personal-"));
+    const personal = h.repos.ensurePersonal(scratchDir("miko-crew-personal-"));
     const on = { repos: h.repos, runbooks: bundledRunbooks() };
     expect(programsWithheld(on, { repoId: personal.id })).toBe("personal");
     expect(programsWithheld(on, { repoId: h.repo.id })).toBeUndefined();

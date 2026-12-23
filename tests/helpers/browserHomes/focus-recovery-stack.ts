@@ -8,7 +8,7 @@ const MOST = 3;
 
 /** Each note's thread, read when it shows or is prepared. */
 export const asked: HomeRead[] = Array.from({ length: MOST }, (_, i) => [
-  "inf:cards:thread",
+  "miko:cards:thread",
   [`focus-${i + 1}`],
 ]);
 

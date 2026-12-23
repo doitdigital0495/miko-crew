@@ -172,7 +172,7 @@ describe("affected phone requests", () => {
   function request(commit: string, unreadable = false, uiOnly = false) {
     const { paths, testDiff, testFiles } = change(commit);
     const reasons = phoneDecision(
-      uiOnly ? paths.filter((path) => path.includes("InfinitaryUITests/")) : paths,
+      uiOnly ? paths.filter((path) => path.includes("MikoCrewUITests/")) : paths,
     ).reasons;
     return requestedParts(
       reasons,
@@ -334,12 +334,12 @@ describe("the short Duo and iPad passes on a branch request", () => {
   it("counts a hand-written Swift file in the app's folder, never a regenerated file or translated words", () => {
     // A card's web view beside the regenerated card words and card host.
     expect(appScreenEdits(pathsOf("a6c8f4334a"))).toEqual([
-      "ios/Infinitary/InfinitaryApp/CardWebView.swift",
+      "ios/MikoCrew/MikoCrewApp/CardWebView.swift",
     ]);
     // The scene's stars, beside their regenerated scene data and an app-hosted test.
     expect(appScreenEdits(pathsOf("4d8b7b20e6"))).toEqual([
-      "ios/Infinitary/InfinitaryApp/CharacterCatalog.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneFixedStars.swift",
+      "ios/MikoCrew/MikoCrewApp/CharacterCatalog.swift",
+      "ios/MikoCrew/MikoCrewApp/PhoneFixedStars.swift",
     ]);
     // Translated words and the package's regenerated messages; regenerated hosts and Settings words alone.
     expect(appScreenEdits(pathsOf("c6212e4851"))).toEqual([]);
@@ -509,8 +509,8 @@ describe("declaration-aware phone selection", () => {
     testFiles: Record<string, string>;
     parts: PartTable;
   };
-  const waits = "ios/Infinitary/InfinitaryUITests/PhoneWaits.swift";
-  const keys = "ios/Infinitary/InfinitaryUITests/PhoneKeys.swift";
+  const waits = "ios/MikoCrew/MikoCrewUITests/PhoneWaits.swift";
+  const keys = "ios/MikoCrew/MikoCrewUITests/PhoneKeys.swift";
   const all = fixture.parts.map((part) => part.name);
   const patternParts = fixture.parts
     .filter((part) => part.name === "cards" || part.name === "rest")
@@ -579,7 +579,7 @@ describe("declaration-aware phone selection", () => {
   });
 
   it("narrows real photo enum and struct declarations to their Talk and Rest consumers", () => {
-    const path = "ios/Infinitary/InfinitaryUITests/PhoneComposerJourney.swift";
+    const path = "ios/MikoCrew/MikoCrewUITests/PhoneComposerJourney.swift";
     const parts = fixture.parts
       .filter((part) => part.name === "talk" || part.name === "rest")
       .map((part) => part.name);
@@ -719,7 +719,7 @@ describe("declaration-aware phone selection", () => {
   });
 
   it("keeps edited tests unconditional even when their names have no named part", () => {
-    const path = "ios/Infinitary/InfinitaryUITests/PhoneWaitsTests.swift";
+    const path = "ios/MikoCrew/MikoCrewUITests/PhoneWaitsTests.swift";
     const test = fixture.testFiles[path]!.split("\n").find((line) => line.includes("func test"))!;
     expect(selection([{ path, old: test, next: `${test} ` }])).toEqual(["rest"]);
   });
@@ -740,7 +740,7 @@ describe("app-hosted test changes", () => {
     const paths = [
       "docs/connection.md",
       "docs/ios.md",
-      "ios/Infinitary/InfinitaryKit/Tests/PhoneWeakLinkTests/PhoneWeakLinkTests.swift",
+      "ios/MikoCrew/MikoCrewKit/Tests/PhoneWeakLinkTests/PhoneWeakLinkTests.swift",
       "release-notes/changes/phone-slow-catch-up.json",
       "src/core/connection/connection.test.ts",
       "src/core/connection/connection.ts",
@@ -755,10 +755,10 @@ describe("app-hosted test changes", () => {
     // 9687d5ac4: catch up in one step when the app reopens.
     const paths = [
       "docs/ios.md",
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneWork.swift",
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession.swift",
-      "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneBoardTests.swift",
-      "ios/Infinitary/InfinitaryTests/PhoneCatchUpTests.swift",
+      "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneWork.swift",
+      "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession.swift",
+      "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/PhoneBoardTests.swift",
+      "ios/MikoCrew/MikoCrewTests/PhoneCatchUpTests.swift",
       "release-notes/changes/phone-reopen-one-step-catch-up.json",
       "tests/helpers/phoneHome.ts",
     ];
@@ -771,22 +771,22 @@ describe("app-hosted test changes", () => {
     // 0fb8df67c: draw the crew scene on its own render thread, which edited the shared SceneCanvas.swift.
     const paths = [
       "docs/ios.md",
-      "ios/Infinitary/InfinitaryApp/CharacterGarnish.swift",
-      "ios/Infinitary/InfinitaryApp/CharacterSky.swift",
-      "ios/Infinitary/InfinitaryApp/CharacterWarp.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneCharacter.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneCrewPainter.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneCrewScene.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneSceneRenderer.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneSceneRoster.swift",
-      "ios/Infinitary/InfinitaryApp/PhoneSceneTouches.swift",
-      "ios/Infinitary/InfinitaryApp/ScenePen.swift",
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneFrame.swift",
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession.swift",
-      "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneFrameTests.swift",
-      "ios/Infinitary/InfinitaryTests/PhoneOrbitSeatsTests.swift",
-      "ios/Infinitary/InfinitaryTests/PhoneSceneRosterTests.swift",
-      "ios/Infinitary/InfinitaryTests/SceneCanvas.swift",
+      "ios/MikoCrew/MikoCrewApp/CharacterGarnish.swift",
+      "ios/MikoCrew/MikoCrewApp/CharacterSky.swift",
+      "ios/MikoCrew/MikoCrewApp/CharacterWarp.swift",
+      "ios/MikoCrew/MikoCrewApp/PhoneCharacter.swift",
+      "ios/MikoCrew/MikoCrewApp/PhoneCrewPainter.swift",
+      "ios/MikoCrew/MikoCrewApp/PhoneCrewScene.swift",
+      "ios/MikoCrew/MikoCrewApp/PhoneSceneRenderer.swift",
+      "ios/MikoCrew/MikoCrewApp/PhoneSceneRoster.swift",
+      "ios/MikoCrew/MikoCrewApp/PhoneSceneTouches.swift",
+      "ios/MikoCrew/MikoCrewApp/ScenePen.swift",
+      "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneFrame.swift",
+      "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession.swift",
+      "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/PhoneFrameTests.swift",
+      "ios/MikoCrew/MikoCrewTests/PhoneOrbitSeatsTests.swift",
+      "ios/MikoCrew/MikoCrewTests/PhoneSceneRosterTests.swift",
+      "ios/MikoCrew/MikoCrewTests/SceneCanvas.swift",
       "release-notes/changes/phone-scene-own-thread.json",
     ];
     expect(distanceZero(paths).sort()).toEqual(["rest"]);
@@ -798,8 +798,8 @@ describe("the approved phone-check cuts", () => {
   // Secrets staging: its native approval and key-recovery checks belong to rest.
   // Regression: the new owner registry treated these real production files as unknown.
   it.for([
-    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ApprovalKey.swift",
-    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSecrets.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ApprovalKey.swift",
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneSecrets.swift",
   ])("selects the existing Secrets checks without inventing edited tests for %s", (path) => {
     const reach = partReach([path], "", [], () => undefined);
     const parts = requestedParts([path], reach).map(({ part }) => part);
@@ -899,7 +899,7 @@ describe("the approved phone-check cuts", () => {
   });
 
   it("keeps the owners of shared production files and refuses missing ownership", () => {
-    const shared = "ios/Infinitary/InfinitaryApp/PhoneStyle.swift";
+    const shared = "ios/MikoCrew/MikoCrewApp/PhoneStyle.swift";
     const file = readFileSync(shared, "utf8");
     expect(file.length).toBeGreaterThan(0);
     const reach = partReach([shared], "", [], () => undefined);
@@ -922,7 +922,7 @@ describe("the approved phone-check cuts", () => {
     const reach = partReach(recorded.paths, "", [], () => undefined);
     const parts = requestedParts(recorded.paths, reach).map(({ part }) => part);
     expect(parts).toEqual(["join-read"]);
-    const packageTest = "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/TrustTests.swift";
+    const packageTest = "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/TrustTests.swift";
     const packageReach = partReach([packageTest], "", [], () => undefined);
     expect(requestedParts([packageTest], packageReach).map(({ part }) => part)).toEqual([
       "join-read",
@@ -933,7 +933,7 @@ describe("the approved phone-check cuts", () => {
     const recorded = JSON.parse(
       readFileSync("tests/fixtures/phone-changes/declaration-consumers.json", "utf8"),
     ) as Change & { parts: PartTable };
-    const shared = "ios/Infinitary/InfinitaryUITests/PhoneWaits.swift";
+    const shared = "ios/MikoCrew/MikoCrewUITests/PhoneWaits.swift";
     const source = recorded.testFiles[shared]!;
     const line =
       source.split("\n").findIndex((line) => line.startsWith("let phoneAnsweredFormPattern")) + 1;
@@ -1006,7 +1006,7 @@ describe("the approved phone-check cuts", () => {
 
 // Approved cut 2 also covers suite-owning parts, which contain more than one XCTest method.
 it("repeats only the edited app-hosted test within the weak-link suite", () => {
-  const path = "ios/Infinitary/InfinitaryKit/Tests/PhoneWeakLinkTests/PhoneWeakLinkTests.swift";
+  const path = "ios/MikoCrew/MikoCrewKit/Tests/PhoneWeakLinkTests/PhoneWeakLinkTests.swift";
   const text = readFileSync(path, "utf8");
   const own = swiftFunctions(text)!.find(({ name }) => name.startsWith("test"))!;
   const line = text.split("\n")[own.start - 1]!;
@@ -1042,7 +1042,7 @@ describe("an edited tool test of the phone check", () => {
   const tests = `${UI_TESTS}PhoneWaitsTests.swift`;
   const waits = `${UI_TESTS}PhoneWaits.swift`;
   const name = "testSteadyTargetHoldsStillOnOnePictureOrTheSameTwoInTurn";
-  const tool = `InfinitaryUITests/PhoneWaitsTests/${name}`;
+  const tool = `MikoCrewUITests/PhoneWaitsTests/${name}`;
   const added = swiftFunctions(files[tests]!)!.find((fn) => fn.name === name)!;
   const lines = files[tests]!.split("\n");
   // The test file before the change: without the test and the blank line after it.
@@ -1129,8 +1129,8 @@ describe("an edited tool test of the phone check", () => {
   });
 
   it("runs an edited app-hosted tool test in every rest pass too", () => {
-    const hosted = PHONE_TOOL_TESTS.find((test) => test.startsWith("InfinitaryTests/"))!;
-    const path = `ios/Infinitary/InfinitaryTests/${hosted.split("/")[1]}.swift`;
+    const hosted = PHONE_TOOL_TESTS.find((test) => test.startsWith("MikoCrewTests/"))!;
+    const path = `ios/MikoCrew/MikoCrewTests/${hosted.split("/")[1]}.swift`;
     const text = readFileSync(path, "utf8");
     const own = swiftFunctions(text)!.find((fn) => fn.name === hosted.split("/")[2])!;
     const line = text.split("\n")[own.start - 1]!;
@@ -1206,12 +1206,12 @@ describe("INF-3379's recorded phone requests", () => {
     expect(own("cards-place")).toMatchObject({
       distance: 0,
       repeat: true,
-      repeatTests: ["InfinitaryUITests/PhoneJourney/testThreadKeepsItsPlace"],
+      repeatTests: ["MikoCrewUITests/PhoneJourney/testThreadKeepsItsPlace"],
     });
     expect(own("keyboard-ways-out")).toMatchObject({
       distance: 0,
       repeat: true,
-      repeatTests: ["InfinitaryUITests/PhoneJourney/testKeyboardWaysOut"],
+      repeatTests: ["MikoCrewUITests/PhoneJourney/testKeyboardWaysOut"],
     });
     // Ordinary coverage stays as broad as the shared files make it.
     expect(parts.map(({ part }) => part)).toEqual(EVERY_PART);
@@ -1339,7 +1339,7 @@ describe("INF-10719's recorded phone requests", () => {
     expect(repeats).toEqual(["cards-swipe"]);
     expect(reach.find(({ part }) => part === "cards-swipe")).toMatchObject({
       repeat: true,
-      repeatTests: ["InfinitaryUITests/PhoneJourney/testCardsSwipeToDecide"],
+      repeatTests: ["MikoCrewUITests/PhoneJourney/testCardsSwipeToDecide"],
     });
   });
 
@@ -1372,18 +1372,18 @@ describe("the generated contract and card words", () => {
     // ee8f49c1d added PhoneCardWords.contributor, read only by PhoneCardParts.swift.
     const { reaches, parts } = generated("ee8f49c1d");
     expect(reaches.get(GENERATED_CARD_WORDS)).toEqual(
-      phoneFileOwners(`ios/Infinitary/InfinitaryApp/PhoneCardParts.swift`),
+      phoneFileOwners(`ios/MikoCrew/MikoCrewApp/PhoneCardParts.swift`),
     );
-    expect(parts).toEqual(phoneFileOwners(`ios/Infinitary/InfinitaryApp/PhoneCardParts.swift`));
+    expect(parts).toEqual(phoneFileOwners(`ios/MikoCrew/MikoCrewApp/PhoneCardParts.swift`));
   });
 
   it("reaches the readers of a contract's new words and new type, and the package tests' part", () => {
     // e29423b30 added two PhoneTaskRowWords entries and the PhoneRowMoveWords type.
     const { reaches, parts } = generated("e29423b30");
     const readers = [
-      "ios/Infinitary/InfinitaryApp/PhoneTasks.swift",
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneRowMoves.swift",
-      "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneTaskListTests.swift",
+      "ios/MikoCrew/MikoCrewApp/PhoneTasks.swift",
+      "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneRowMoves.swift",
+      "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/PhoneTaskListTests.swift",
     ];
     const owners = [...new Set(readers.flatMap(phoneFileOwners))];
     expect([...reaches.get(GENERATED_CONTRACT)!].sort()).toEqual([...owners].sort());
@@ -1430,7 +1430,7 @@ describe("the phone's generated words", () => {
     expect([...reaches.values()].every((reach) => reach?.length === 0)).toBe(true);
     const reasons = phoneDecision(each.paths).reasons;
     expect(reasons.filter((path) => !reaches.has(path))).toEqual([
-      "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneWords.generated.json",
+      "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneWords.generated.json",
     ]);
     const reach = partReach(reasons, "", [], () => undefined, PHONE_PARTS, reaches);
     expect(requestedParts(reasons, reach).map(({ part }) => part)).toEqual(["join-read"]);
@@ -1440,9 +1440,9 @@ describe("the phone's generated words", () => {
     // 6719eaa70 changed the secret ask card's words, which PhoneCards.swift calls through PhoneMessages; no Swift file
     // calls its new plural messages.
     const { reaches } = words("6719eaa70");
-    const owners = phoneFileOwners("ios/Infinitary/InfinitaryApp/PhoneCards.swift");
+    const owners = phoneFileOwners("ios/MikoCrew/MikoCrewApp/PhoneCards.swift");
     const strings =
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings";
+      "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/en.lproj/Localizable.strings";
     expect(reaches.get(GENERATED_WORDS)).toEqual(owners);
     expect(reaches.get(strings)).toEqual(owners);
     expect(reaches.get(`${strings}dict`)).toEqual([]);
@@ -1451,7 +1451,7 @@ describe("the phone's generated words", () => {
   it("keeps every part for a host change outside the catalog's messages, or a change it cannot read", () => {
     // One hunk of 6b3f5ff11, which added the build identity's schema to the card host.
     const { each, reaches } = words("6b3f5ff11");
-    const host = "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js";
+    const host = "ios/MikoCrew/MikoCrewApp/CardAssets/CardHost.generated.js";
     expect(reaches.has(host) && reaches.get(host)).toBeUndefined();
     const { texts } = recorded("words", "inf-6223");
     expect(
@@ -1479,14 +1479,14 @@ describe("a phone re-run after a pass", () => {
       partReach(reasons, "", [], () => undefined),
     ).map(({ part }) => part);
   };
-  const app = "ios/Infinitary/InfinitaryApp";
-  const kit = "ios/Infinitary/InfinitaryKit";
+  const app = "ios/MikoCrew/MikoCrewApp";
+  const kit = "ios/MikoCrew/MikoCrewKit";
 
   it("reads an edit on the same base as the files it changed", () => {
     const [first, second, third] = pullRequest1598;
     expect(since(first!, second!)).toEqual([
       `${app}/CardLogView.swift`,
-      "ios/Infinitary/InfinitaryUITests/PhoneJourney+CardsMedia.swift",
+      "ios/MikoCrew/MikoCrewUITests/PhoneJourney+CardsMedia.swift",
     ]);
     expect(since(second!, third!)).toEqual([`${app}/CardLogView.swift`]);
     expect(reached(since(second!, third!))).toEqual(phoneFileOwners(`${app}/CardLogView.swift`));
@@ -1500,7 +1500,7 @@ describe("a phone re-run after a pass", () => {
     expect(at(3)).toEqual([`${app}/CardAssets/CardHost.generated.js`]);
     expect(at(4)).toEqual([`${app}/CardAssets/CardHost.generated.js`]);
     expect(at(5)).toEqual([
-      "ios/Infinitary/CardRuntime/cardHost.ts",
+      "ios/MikoCrew/CardRuntime/cardHost.ts",
       `${app}/CardAssets/CardHost.generated.js`,
     ]);
     expect(at(7)).toEqual([`${app}/CardAssets/CardHost.generated.js`]);
@@ -1520,9 +1520,9 @@ describe("a phone re-run after a pass", () => {
     const files = since(pullRequest1598[5]!, pullRequest1598[6]!);
     expect(files).toEqual([
       `${app}/CardLogView.swift`,
-      `${kit}/Sources/InfinitaryKit/PhoneMessages.generated.swift`,
-      `${kit}/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings`,
-      `${kit}/Tests/InfinitaryKitTests/Fixtures/PhoneWords.generated.json`,
+      `${kit}/Sources/MikoCrewKit/PhoneMessages.generated.swift`,
+      `${kit}/Sources/MikoCrewKit/Resources/en.lproj/Localizable.strings`,
+      `${kit}/Tests/MikoCrewKitTests/Fixtures/PhoneWords.generated.json`,
     ]);
     expect(reached(files)).toEqual(EVERY_PART);
   });
@@ -1542,7 +1542,7 @@ describe("a phone re-run after a pass", () => {
       each.includes("Localizable.strings"),
     )!;
     expect(ownEdits(texts[last!.ios]!, texts[now!.ios]!.replace(dropped, ""))).toEqual([
-      `${kit}/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings`,
+      `${kit}/Sources/MikoCrewKit/Resources/en.lproj/Localizable.strings`,
     ]);
   });
 });

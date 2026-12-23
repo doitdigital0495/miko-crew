@@ -313,7 +313,7 @@ describe("resolving a release", () => {
     };
     const body = workflow.jobs.resolve.steps.find((step) => step.id === "destination")?.run;
     if (!body) throw new Error("The source destination reader is missing");
-    const output = join(scratchDir("inf-release-source-output-"), "output");
+    const output = join(scratchDir("miko-release-source-output-"), "output");
     const result = spawnSync("bash", ["-c", body], {
       cwd: f.clone,
       encoding: "utf8",
@@ -696,7 +696,7 @@ describe("resolving a release", () => {
     expect(alpha.outputs.old_public_tag).toBe("firstmate-3000-alpha-v0.1.26-alpha.7");
     expect(resolve(clone, { CHANNEL: "stable", DRY_RUN: "true" }).outputs.old_cask).toBe("false");
     // The repository's own switch file lists alpha (step 13, INF-35) and
-    // stable (step 14, INF-36): both of Firstmate 3000's casks move to Infinitary.
+    // stable (step 14, INF-36): both of Firstmate 3000's casks move to Miko Crew.
     expect(
       JSON.parse(readFileSync(join(root, "packaging", "old-cask-switch.json"), "utf8")),
     ).toEqual({ schemaVersion: 1, channels: ["alpha", "stable"] });
@@ -779,7 +779,7 @@ describe("resolving a release", () => {
   });
 
   /**
-   * Step 7 of the Infinitary rename (FI3-1780's plan): a repository that
+   * Step 7 of the Miko Crew rename (FI3-1780's plan): a repository that
    * starts again from one parentless commit has no tag to number from, so it
    * numbers from the record of past releases, above every version either
    * channel published, until it tags a stable of its own.

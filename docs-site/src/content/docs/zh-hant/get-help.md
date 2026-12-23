@@ -11,7 +11,7 @@ source:
   "#report-a-security-issue":
     "6adb789ec362dad8"
 title: 取得協助
-description: 在哪裡詢問 Infinitary 的問題、回報問題，或回報安全性問題。
+description: 在哪裡詢問 Miko Crew 的問題、回報問題，或回報安全性問題。
 ---
 
 ## 提出疑問或回報問題 {#ask-a-question-or-report-a-problem}
@@ -24,17 +24,17 @@ description: 在哪裡詢問 Infinitary 的問題、回報問題，或回報安�
 
 ## 在 App 裡傳送意見回饋 {#send-feedback-from-the-app}
 
-你不必離開 App，就能向 Infinitary 的開發者回報問題或提出想法。
+你不必離開 App，就能向 Miko Crew 的開發者回報問題或提出想法。
 
 1. 在任何一個訊息框輸入 `/feedback` 和幾句話，然後送出。
    「說明」選單中的 **傳送意見回饋…** 和指令搜尋中的 **傳送意見回饋** 也能開始。
-2. 一位船員會為 Infinitary 在 GitHub 上的公開專案草擬一個議題，並帶一張卡片給你。
+2. 一位船員會為 Miko Crew 在 GitHub 上的公開專案草擬一個議題，並帶一張卡片給你。
    卡片上顯示的就是即將發布的議題。
 3. 讀過之後，按 **送出意見回饋**。
 
 你按下後，議題會用你自己的 GitHub 帳號公開發布，僅一次。
 在你按下之前，不會發布任何東西。
-如果 Infinitary 沒有 GitHub 登入，卡片會改成給你一個連結。
+如果 Miko Crew 沒有 GitHub 登入，卡片會改成給你一個連結。
 它會打開 GitHub 的議題表單，裡面已經填好回報內容，由你在那裡發布。
 
 回報內容不包含你的名字、資料夾、專案和登入。

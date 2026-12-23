@@ -60,7 +60,7 @@ describe("DeviceTailscaleHub", () => {
     const devices: DeviceView[] = [makeDevice({ id: "work-1", name: "Linux Box", kind: "work" })];
     const emitted: DeviceTailscale[][] = [];
     const workAsk = vi.fn(async (_id: string, channel: string, args: unknown) => {
-      if (channel === "inf:tailscale:set" && (args as [{ enabled: boolean }])[0].enabled) {
+      if (channel === "miko:tailscale:set" && (args as [{ enabled: boolean }])[0].enabled) {
         return NEEDS_LOGIN;
       }
       return OFF;
@@ -82,7 +82,7 @@ describe("DeviceTailscaleHub", () => {
 
     const started = await hub.setEnabled("work-1", true);
     expect(started).toEqual(NEEDS_LOGIN);
-    expect(workAsk).toHaveBeenCalledWith("work-1", "inf:tailscale:set", [{ enabled: true }]);
+    expect(workAsk).toHaveBeenCalledWith("work-1", "miko:tailscale:set", [{ enabled: true }]);
     expect(viewAsk).not.toHaveBeenCalled();
     expect(hub.list()).toEqual([{ deviceId: "work-1", status: NEEDS_LOGIN }]);
 
@@ -103,7 +103,7 @@ describe("DeviceTailscaleHub", () => {
     // Remote logout routes through work orders.
     const loggedOut = await hub.logout("work-1");
     expect(loggedOut).toEqual(OFF);
-    expect(workAsk).toHaveBeenCalledWith("work-1", "inf:tailscale:logout", []);
+    expect(workAsk).toHaveBeenCalledWith("work-1", "miko:tailscale:logout", []);
   });
 
   it("prefers a capable controlling window, drops its status on disconnect, and refreshes from the work helper", async () => {
@@ -113,11 +113,11 @@ describe("DeviceTailscaleHub", () => {
     ];
     let macWindowOpen = true;
     const workAsk = vi.fn(async (_id: string, channel: string) => {
-      if (channel === "inf:tailscale:status") return NEEDS_LOGIN;
+      if (channel === "miko:tailscale:status") return NEEDS_LOGIN;
       return OFF;
     });
     const viewAsk = vi.fn(async (target: { deviceId: string }, channel: string) => {
-      if (channel === "inf:devices:local-tailscale:set") {
+      if (channel === "miko:devices:local-tailscale:set") {
         return { result: target.deviceId === "mac-1" ? RUNNING : NEEDS_LOGIN };
       }
       return { result: OFF };
@@ -142,7 +142,7 @@ describe("DeviceTailscaleHub", () => {
     expect(await hub.setEnabled("view-1", true)).toEqual(NEEDS_LOGIN);
     expect(viewAsk).toHaveBeenCalledWith(
       { deviceId: "view-1", name: "Air" },
-      "inf:devices:local-tailscale:set",
+      "miko:devices:local-tailscale:set",
       [{ enabled: true }],
     );
 
@@ -152,13 +152,13 @@ describe("DeviceTailscaleHub", () => {
     hub.reportedFromWork("mac-1", OFF);
     expect(hub.list().find((entry) => entry.deviceId === "mac-1")?.status).toEqual(RUNNING);
 
-    // When the Mac's window disconnects, drop stale window status and ask the work helper inf:tailscale:status.
+    // When the Mac's window disconnects, drop stale window status and ask the work helper miko:tailscale:status.
     // The Mac's own Tailscale app address stays: it belongs to the computer, not its window.
     hub.reportedFromView("mac-1", RUNNING, { privateNetwork: true });
     macWindowOpen = false;
     hub.devicesChanged();
     await vi.waitFor(() => {
-      expect(workAsk).toHaveBeenCalledWith("mac-1", "inf:tailscale:status", []);
+      expect(workAsk).toHaveBeenCalledWith("mac-1", "miko:tailscale:status", []);
     });
     expect(hub.list().find((entry) => entry.deviceId === "mac-1")).toEqual({
       deviceId: "mac-1",
@@ -168,7 +168,7 @@ describe("DeviceTailscaleHub", () => {
 
     // Subsequent remote logout routes through the work connection.
     expect(await hub.logout("mac-1")).toEqual(OFF);
-    expect(workAsk).toHaveBeenCalledWith("mac-1", "inf:tailscale:logout", []);
+    expect(workAsk).toHaveBeenCalledWith("mac-1", "miko:tailscale:logout", []);
   });
 
   it("gates routes on computer-tailnet capability, reports older devices unavailable, refuses phones/offline, and prunes removed devices", async () => {
@@ -202,7 +202,7 @@ describe("DeviceTailscaleHub", () => {
     // Older window without computer-tailnet is skipped without calling viewWindows.ask; capable work helper handles it.
     expect(await hub.setEnabled("mac-old-window", true)).toEqual(RUNNING);
     expect(viewAsk).not.toHaveBeenCalled();
-    expect(workAsk).toHaveBeenCalledWith("mac-old-window", "inf:tailscale:set", [
+    expect(workAsk).toHaveBeenCalledWith("mac-old-window", "miko:tailscale:set", [
       { enabled: true },
     ]);
 

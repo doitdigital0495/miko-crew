@@ -93,7 +93,7 @@ it("lists a model only pi.dev's catalog holds, fetched with no key for the conne
   const asked: { path: string; authorization?: string }[] = [];
   const catalogBaseUrl = await standInCatalog(asked);
   const modelsStorePath = join(
-    scratchDir("infinitary-custom-catalog-"),
+    scratchDir("miko-crew-custom-catalog-"),
     "custom-catalog-store.json",
   );
 

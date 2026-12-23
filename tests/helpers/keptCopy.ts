@@ -6,7 +6,7 @@ import { scratchDir } from "./scratchDirs";
 
 /** A work folder as the work's copy leaves it: a whole copy, and what the home last said. */
 export function keptCopy(): string {
-  const workDir = scratchDir("infinitary-view-take-over-");
+  const workDir = scratchDir("miko-crew-view-take-over-");
   const stream = randomUUID();
   mkdirSync(join(workDir, STANDBY_DIR, "copy"), { recursive: true });
   writeFileSync(

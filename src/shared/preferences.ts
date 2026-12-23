@@ -27,7 +27,7 @@ import { usageWrappedSavedSchema } from "./wrappedPicture";
  * and written through on every change, so a value is never painted twice.
  * Since talk-to-personalize Step 1 the Firstmate writes them too, through
  * the action catalog (`app_change` theme, window-size and panel, among others), and every write is pushed to the window as the
- * `shell.preferences` read (`inf:shell:preferences`), which the host applies:
+ * `shell.preferences` read (`miko:shell:preferences`), which the host applies:
  * the theme on the body, the rail layout on the rails.
  */
 
@@ -278,7 +278,7 @@ export const appearanceSchema = z.strictObject({
   language: languageChoiceSchema.optional(),
   /**
    * The fonts the app, what the crew writes and code are written in
-   * (docs/fonts.md); missing means Infinitary's own. The core keeps them in a
+   * (docs/fonts.md); missing means Miko Crew's own. The core keeps them in a
    * row of their own, as it does the language, so an older build never meets
    * them.
    */

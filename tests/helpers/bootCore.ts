@@ -16,7 +16,7 @@ export function bootCore(booted: (core: Core, shell: ReturnType<typeof fakeHost>
   let shell: ReturnType<typeof fakeHost>;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-");
+    userDataDir = scratchDir("miko-crew-core-");
     // The same isolation e2e uses: no pi.dev catalog fetch, quota off files.
     process.env.PI_OFFLINE = "1";
     quotaFixture("infinitary-core-quota-", [

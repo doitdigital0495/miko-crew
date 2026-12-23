@@ -151,7 +151,7 @@ export function standbyCopies(
     inReach: (deviceId) => workDevices.inReach(deviceId),
     addressesChanged: () => {
       void workDevices.tellRoutes();
-      emit("inf:standby:views", views());
+      emit("miko:standby:views", views());
     },
     speaksCopy: (deviceId) => speaks(deviceId, STANDBY_CHANGE),
     speaksPacks: (deviceId) => speaks(deviceId, STANDBY_COPY_PACKS_CHANGE),
@@ -172,7 +172,7 @@ export function standbyCopies(
       return facts.read;
     },
     nameOf: (deviceId) => computer(deviceId)?.name ?? deviceId,
-    emit: () => emit("inf:standby:views", views()),
+    emit: () => emit("miko:standby:views", views()),
     log: (line) => console.warn(`[standby] ${line}`),
   });
   const speaksSecrets = (deviceId: string) => speaks(deviceId, STANDBY_SECRETS_CHANGE);
@@ -195,7 +195,7 @@ export function standbyCopies(
       return workDevices.ask(deviceId, channel, args);
     },
     listed: () => stream.listed(),
-    changed: () => emit("inf:standby:views", views()),
+    changed: () => emit("miko:standby:views", views()),
     log: (line) => console.warn(`[standby] ${line}`),
   });
   function decorated(views: StandbyView[]): StandbyView[] {
@@ -253,7 +253,7 @@ export function standbyCopies(
     stepDown: (handOver) => back.stepDown(handOver),
     twoHomes: (other) => {
       services.settledBeforeAct.hold(other !== null);
-      emit("inf:standby:views", views());
+      emit("miko:standby:views", views());
     },
     log: (line) => console.warn(`[standby] ${line}`),
   });
@@ -287,8 +287,8 @@ export function standbyCopies(
   );
   services.settledBeforeAct.follow(() => stream.settled());
   const stopHearing = subscribe((channel) => {
-    if (channel === "inf:devices") sweep();
-    if (channel === "inf:secrets:changed") void secrets.seal();
+    if (channel === "miko:devices") sweep();
+    if (channel === "miko:secrets:changed") void secrets.seal();
   });
   const missingSignIns = async (deviceId: string) => {
     const there = await services.deviceSignIns.signInsOf(deviceId).catch(() => null);

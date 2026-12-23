@@ -114,7 +114,7 @@ describe("the profile classification", () => {
 
 describe("the bundled source", () => {
   function resources(catalog: unknown): string {
-    const dir = scratchDir("infinitary-bundled-notes-");
+    const dir = scratchDir("miko-crew-bundled-notes-");
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "release-notes.json"), JSON.stringify(catalog));
     return dir;
@@ -127,7 +127,7 @@ describe("the bundled source", () => {
   });
 
   it("is null when the build carries no readable catalog", () => {
-    expect(bundledSource(scratchDir("infinitary-bundled-none-"), "0.1.28")).toBeNull();
+    expect(bundledSource(scratchDir("miko-crew-bundled-none-"), "0.1.28")).toBeNull();
     expect(bundledSource(resources("not an object"), "0.1.28")).toBeNull();
   });
 });

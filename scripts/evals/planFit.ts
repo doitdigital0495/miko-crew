@@ -63,7 +63,7 @@ const CHOICE_WORDS = "Changes left out of a batch wait hours for the next one. P
 const CHOICE_GOAL = "A plan the captain can approve for getting changes left out of a batch into a batch sooner.";
 
 const LINE_QUESTION = `<fieldset><legend>When a change is still rebuilding as a batch is due</legend>
-<label><input type="radio" name="timing" value="on-time" data-inf-recommended> Form the batch on time; the late change joins the next batch</label>
+<label><input type="radio" name="timing" value="on-time" data-miko-recommended> Form the batch on time; the late change joins the next batch</label>
 <label><input type="radio" name="timing" value="hold"> Hold the batch up to 30 minutes for the late change</label>
 </fieldset>`;
 

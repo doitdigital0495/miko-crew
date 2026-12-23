@@ -25,7 +25,7 @@ function system(
   updater = { code: 0, out: "infinitary:installed=0.9.0\n", err: "" },
   pkexecCode = 0,
 ) {
-  const dir = scratchDir("inf-root-updater-");
+  const dir = scratchDir("miko-root-updater-");
   const bin = join(dir, "bin");
   mkdirSync(bin);
   const log = join(dir, "calls.log");
@@ -113,7 +113,7 @@ describe("the package's own updater", () => {
 
   // Review of INF-12012 (F4): the read runs at each hello and status read, so a sudo that hangs ends it.
   it("reads a sudo that never answers as not allowed, within its time limit", async () => {
-    const dir = scratchDir("inf-root-updater-hangs-");
+    const dir = scratchDir("miko-root-updater-hangs-");
     const sudo = join(dir, "sudo");
     writeFileSync(sudo, "#!/bin/sh\nexec sleep 30\n");
     chmodSync(sudo, 0o755);

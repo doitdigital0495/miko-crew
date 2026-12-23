@@ -94,10 +94,10 @@ export type AppearanceSlice = {
   setLanguage: (language: string | null) => void;
   /**
    * The fonts the captain chose for the app, reading and code; a slot left
-   * out is Infinitary's own (docs/fonts.md).
+   * out is Miko Crew's own (docs/fonts.md).
    */
   fonts: FontChoices;
-  /** Chooses one slot's font, or Infinitary's own for null. */
+  /** Chooses one slot's font, or Miko Crew's own for null. */
   setFont: (slot: FontSlot, family: string | null) => void;
   /**
    * Why the last appearance write was refused, beside the control that made
@@ -402,7 +402,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       set({ language });
       saveAppearance("language", { language: language ?? undefined });
     },
-    // A look with no fonts takes Infinitary's own: the core removes the row.
+    // A look with no fonts takes Miko Crew's own: the core removes the row.
     setFont: (slot, family) => {
       const { [slot]: _was, ...others } = get().fonts;
       const fonts: FontChoices = family ? { ...others, [slot]: family } : others;

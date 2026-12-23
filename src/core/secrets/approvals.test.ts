@@ -432,15 +432,15 @@ describe("a Windows PC's decision", () => {
 
 // Intent: INF-1109's "phone's approval screen for remote decisions", built by
 // INF-1202: a decision the phone signs passes this home's own verifier. The
-// fixture is the phone's real output (InfinitaryKit's ApprovalKey and
+// fixture is the phone's real output (MikoCrewKit's ApprovalKey and
 // PhoneDecision.message) over a real challenge from SecretsSettings.approvals;
-// InfinitaryKit's ApprovalTests reads the same file.
+// MikoCrewKit's ApprovalTests reads the same file.
 describe("a decision the phone signed", () => {
   const fixture = JSON.parse(
     readFileSync(
       join(
         import.meta.dirname,
-        "../../../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/secrets.json",
+        "../../../ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/secrets.json",
       ),
       "utf8",
     ),
@@ -475,7 +475,7 @@ describe("a decision the phone signed", () => {
 
 // INF-10968's approved plan, part 2: one phone signature over a shared card's
 // rows. Fixtures/secrets-rows.json holds three real RemoteApprovals challenges
-// signed by InfinitaryKit's own signer (PhoneDecision.rowsMessage), so a byte
+// signed by MikoCrewKit's own signer (PhoneDecision.rowsMessage), so a byte
 // that differs between the phone and this home fails here and in
 // ApprovalTests.swift.
 describe("a list of uses the phone signed once", () => {
@@ -483,7 +483,7 @@ describe("a list of uses the phone signed once", () => {
     readFileSync(
       join(
         import.meta.dirname,
-        "../../../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/secrets-rows.json",
+        "../../../ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/secrets-rows.json",
       ),
       "utf8",
     ),

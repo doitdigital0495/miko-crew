@@ -39,82 +39,82 @@ describe("signInRequestForHome", () => {
   it("passes requests unchanged when the home lists computer-sign-in-channels", async () => {
     const changes = ["computer-sign-in-channels"];
     await expect(
-      signInRequestForHome("inf:accounts:custom:profiles", ["mini"], changes),
+      signInRequestForHome("miko:accounts:custom:profiles", ["mini"], changes),
     ).resolves.toEqual({
-      channel: "inf:accounts:custom:profiles",
+      channel: "miko:accounts:custom:profiles",
       args: ["mini"],
     });
     await expect(
       signInRequestForHome(
-        "inf:accounts:add",
+        "miko:accounts:add",
         ["github-copilot", "oauth", { deviceId: "mini", enterpriseHost: "acme.ghe.com" }],
         changes,
       ),
     ).resolves.toEqual({
-      channel: "inf:accounts:add",
+      channel: "miko:accounts:add",
       args: ["github-copilot", "oauth", { deviceId: "mini", enterpriseHost: "acme.ghe.com" }],
     });
   });
 
-  it("rewrites unified calls to inf:devices:* aliases for an older home", async () => {
+  it("rewrites unified calls to miko:devices:* aliases for an older home", async () => {
     await expect(
-      signInRequestForHome("inf:accounts:custom:profiles", ["mini"], []),
+      signInRequestForHome("miko:accounts:custom:profiles", ["mini"], []),
     ).resolves.toEqual({
-      channel: "inf:devices:custom:profiles",
+      channel: "miko:devices:custom:profiles",
       args: ["mini"],
     });
     await expect(
       signInRequestForHome(
-        "inf:accounts:custom:review",
+        "miko:accounts:custom:review",
         ["https://a.example", "public", null, "mini"],
         [],
       ),
     ).resolves.toEqual({
-      channel: "inf:devices:custom:review",
+      channel: "miko:devices:custom:review",
       args: ["mini", "https://a.example", "public"],
     });
     await expect(
-      signInRequestForHome("inf:accounts:add", ["openai-codex", "oauth", { deviceId: "mini" }], []),
+      signInRequestForHome("miko:accounts:add", ["openai-codex", "oauth", { deviceId: "mini" }], []),
     ).resolves.toEqual({
-      channel: "inf:devices:sign-in",
+      channel: "miko:devices:sign-in",
       args: ["mini", "openai-codex", "oauth"],
     });
     await expect(
       signInRequestForHome(
-        "inf:accounts:sign-in",
+        "miko:accounts:sign-in",
         ["acct-1", { deviceId: "mini" }],
         [],
         async () => [MINI_SIGN_INS],
       ),
     ).resolves.toEqual({
-      channel: "inf:devices:sign-in",
+      channel: "miko:devices:sign-in",
       args: ["mini", "openai-codex", "oauth", "acct-1"],
     });
     await expect(
       signInRequestForHome(
-        "inf:accounts:sign-in",
+        "miko:accounts:sign-in",
         ["acct-key", { deviceId: "mini" }],
         [],
         async () => [MINI_SIGN_INS],
       ),
     ).resolves.toEqual({
-      channel: "inf:devices:sign-in",
+      channel: "miko:devices:sign-in",
       args: ["mini", "openrouter", "api_key", "acct-key"],
     });
     await expect(
-      signInRequestForHome("inf:auth:prompt-reply", ["p1", "code", "si1"], []),
+      signInRequestForHome("miko:auth:prompt-reply", ["p1", "code", "si1"], []),
     ).resolves.toEqual({
-      channel: "inf:devices:sign-in:answer",
+      channel: "miko:devices:sign-in:answer",
       args: ["si1", "p1", "code"],
     });
-    await expect(signInRequestForHome("inf:auth:cancel", ["si1"], [])).resolves.toEqual({
-      channel: "inf:devices:sign-in:cancel",
+    await expect(signInRequestForHome("miko:auth:cancel", ["si1"], [])).resolves.toEqual({
+      channel: "miko:devices:sign-in:cancel",
       args: ["si1"],
     });
     await expect(
-      signInRequestForHome("inf:forges:sign-in", ["github.com", "mini"], []),
+      signInRequestForHome("miko:forges:sign-in", ["github.com", "mini"], []),
     ).resolves.toEqual({
-      channel: "inf:devices:forge-sign-in",
+      channel: "miko:devices:forge-sign-in",
       args: ["mini", "github.com"],
     });
   });
@@ -122,21 +122,21 @@ describe("signInRequestForHome", () => {
   it("refuses calls an older home cannot answer in words", async () => {
     await expect(
       signInRequestForHome(
-        "inf:accounts:add",
+        "miko:accounts:add",
         ["github-copilot", "oauth", { deviceId: "mini", enterpriseHost: "acme.ghe.com" }],
         [],
       ),
-    ).rejects.toThrow("Update Infinitary");
+    ).rejects.toThrow("Update Miko Crew");
     await expect(
       signInRequestForHome(
-        "inf:accounts:sign-in",
+        "miko:accounts:sign-in",
         ["missing", { deviceId: "mini" }],
         [],
         async () => [MINI_SIGN_INS],
       ),
     ).rejects.toThrow("Mac mini has no account with that id");
-    await expect(signInRequestForHome("inf:forges:cancel", ["mini"], [])).rejects.toThrow(
-      "Update Infinitary",
+    await expect(signInRequestForHome("miko:forges:cancel", ["mini"], [])).rejects.toThrow(
+      "Update Miko Crew",
     );
   });
 });

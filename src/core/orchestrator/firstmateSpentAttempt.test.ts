@@ -38,8 +38,8 @@ import {
 
 /**
  * The first mate's spent allowance when its Claude login changed where
- * Infinitary does not read it: a launcher passes the client a token for
- * another login, while the sign-in store Infinitary reads still names the
+ * Miko Crew does not read it: a launcher passes the client a token for
+ * another login, while the sign-in store Miko Crew reads still names the
  * spent one. Real parts: the Claude account backend over a stand-in store,
  * the account vault, the home's allowance readings with the client's pushed
  * refusals, the seat and its card. Stand-ins: the vendor's usage answer (the
@@ -288,7 +288,7 @@ const prompts = (run: Run) => run.sessions.flatMap((session) => session.prompts)
 const refusals = (run: Run) =>
   run.homeQuota.pushed.windowsFor(ACCOUNT).filter((window) => window.status === "rejected");
 
-describe("a spent allowance on a login Infinitary does not read", () => {
+describe("a spent allowance on a login Miko Crew does not read", () => {
   let home: string;
   let savedHome: string | undefined;
   let savedConfigDir: string | undefined;
@@ -316,7 +316,7 @@ describe("a spent allowance on a login Infinitary does not read", () => {
     const run = await boot(root, db);
     await run.agent.converse("hello");
     await refusedTurn(run);
-    // A token swapped outside the store changes nothing Infinitary reads:
+    // A token swapped outside the store changes nothing Miko Crew reads:
     // the captain writes, and the seat keeps the words.
     await run.agent.converse("are you there?");
     await tick();

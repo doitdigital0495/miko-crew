@@ -550,7 +550,7 @@ describe("the shared task facts", () => {
       detail({
         delivery: {
           mode: "queue-pr",
-          changeLabel: "inf/keep-the-batch-in-line",
+          changeLabel: "miko/keep-the-batch-in-line",
           ci: "pending",
           ciAt: Date.parse("2026-12-10T02:00:00Z"),
           ciStartedAt: started,
@@ -581,7 +581,7 @@ describe("the shared task facts", () => {
       detail({
         delivery: {
           mode: "queue-pr",
-          changeLabel: "inf/keep-the-batch-in-line",
+          changeLabel: "miko/keep-the-batch-in-line",
           ci: "pending",
           headSha: "b1c4e2a",
           checks: {

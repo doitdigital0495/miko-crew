@@ -43,17 +43,17 @@ const WEEK_QUERY =
 function weekCardBody(): string {
   const rows = TASK_TIME_LANES.map(
     (lane) =>
-      `<div class="inf-row" data-lane="${lane}"><span>${lane}</span><span data-bar style="display:inline-block;height:10px;background:var(--accent);width:0"></span><span class="inf-mono" data-minutes>0</span></div>`,
+      `<div class="miko-row" data-lane="${lane}"><span>${lane}</span><span data-bar style="display:inline-block;height:10px;background:var(--accent);width:0"></span><span class="miko-mono" data-minutes>0</span></div>`,
   ).join("");
   return (
     "<p>Tasks with kept time this week: <b data-tasks>0</b></p>" +
-    "<p class='inf-muted'>Answers: <span data-answers>0</span><span data-mount></span><span data-refused></span></p>" +
+    "<p class='miko-muted'>Answers: <span data-answers>0</span><span data-mount></span><span data-refused></span></p>" +
     `<figure aria-label="Minutes by lane">${rows}` +
     "<script>(function () {" +
     "var since = Date.now() - 7 * 24 * 60 * 60 * 1000, answers = 0;" +
     // Which mount of the frame drew it, so a redraw reads apart from a fresh mount.
     "document.querySelector('[data-mount]').dataset.mount = String(Math.random());" +
-    `inf.subscribe("sql", { sql: ${JSON.stringify(WEEK_QUERY)}, params: [since] }, function (value) {` +
+    `miko.subscribe("sql", { sql: ${JSON.stringify(WEEK_QUERY)}, params: [since] }, function (value) {` +
     // A refused read arrives as a value, `{ refused, message }`, never as an error.
     "if (value.refused) { document.querySelector('[data-refused]').textContent = value.refused; return; }" +
     "var most = 1, tasks = 0; answers += 1;" +
@@ -220,7 +220,7 @@ async function keptOf(page: Page, id: string): Promise<KeptRow[]> {
  * before keep no row, and nothing is guessed for them.
  */
 test("a task closed in the window keeps its lanes' minutes, and a card charts the week from them", async () => {
-  const userDataDir = scratchDir("infinitary-task-time-totals-");
+  const userDataDir = scratchDir("miko-crew-task-time-totals-");
   const { earlier, harbour, buoys } = seed(userDataDir);
   const launched = await launchApp({ userDataDir });
   try {

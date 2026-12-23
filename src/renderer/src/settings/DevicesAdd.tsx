@@ -474,7 +474,7 @@ export function AddingRow({ mac }: { mac: AddingMac }) {
 }
 
 /**
- * The one line that updates Infinitary's Ubuntu package by hand, for a
+ * The one line that updates Miko Crew's Ubuntu package by hand, for a
  * computer Remote Login does not reach (docs/devices.md, "Updating a package
  * over the connection"), with Copy beside it.
  */

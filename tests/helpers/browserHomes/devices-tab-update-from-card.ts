@@ -15,7 +15,7 @@ import type { HomeRead } from "../browserFreshHome";
 const DEVICE_ID = "mini";
 
 /** The card's thread, read when it shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [deviceUpdateCardId(DEVICE_ID)]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [deviceUpdateCardId(DEVICE_ID)]]];
 
 /**
  * The update card the host raises for a computer it cannot update alone

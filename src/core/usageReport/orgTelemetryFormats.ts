@@ -7,7 +7,7 @@ import {
   type UsageRole,
 } from "./usageReportFormats";
 
-const SCOPE = { name: "infinitary.org-telemetry", version: "1" };
+const SCOPE = { name: "mikocrew.org-telemetry", version: "1" };
 
 /** OTLP's severity number for ERROR. */
 const SEVERITY_ERROR = 17;
@@ -47,14 +47,14 @@ export type OrgComputer = {
 
 function computerLabels(computer: OrgComputer): Record<string, string | undefined> {
   return {
-    "infinitary.computer": computer.kind,
+    "mikocrew.computer": computer.kind,
     "host.name": computer.name || undefined,
     "user.name": computer.account || undefined,
   };
 }
 
 /**
- * The errors as `infinitary.error` log events, in Claude Code's own event
+ * The errors as `mikocrew.error` log events, in Claude Code's own event
  * shape (a body naming the event, `event.name` and `event.timestamp`), so a
  * collector reading Claude Code's events reads these beside them.
  */
@@ -76,7 +76,7 @@ export function orgErrorBodies(
       observedTimeUnixNano: otlpNanos(at),
       severityNumber: SEVERITY_ERROR,
       severityText: "ERROR",
-      body: { stringValue: "infinitary.error" },
+      body: { stringValue: "mikocrew.error" },
       attributes: otlpAttributes({
         ...options.person,
         "event.name": "error",
@@ -84,11 +84,11 @@ export function orgErrorBodies(
         ...computerLabels(options.computer),
         "error.source": error.source,
         "error.kind": error.kind,
-        "infinitary.role": error.role,
-        "infinitary.work_kind": error.workKind,
-        "infinitary.task.id": error.task?.id,
-        "infinitary.task.key": error.task?.key,
-        "infinitary.harness": error.harness,
+        "mikocrew.role": error.role,
+        "mikocrew.work_kind": error.workKind,
+        "mikocrew.task.id": error.task?.id,
+        "mikocrew.task.key": error.task?.key,
+        "mikocrew.harness": error.harness,
         provider: error.provider,
         model: error.model,
         "process.type": error.process?.type,
@@ -115,9 +115,9 @@ export function orgErrorBodies(
 }
 
 /**
- * The heartbeat as two gauges: `infinitary.heartbeat`, always 1, carrying
+ * The heartbeat as two gauges: `mikocrew.heartbeat`, always 1, carrying
  * the app's version, the policy's digest and the switches it turns on, and
- * `infinitary.report.waiting`, the batches kept for the collector.
+ * `mikocrew.report.waiting`, the batches kept for the collector.
  */
 export function orgHeartbeatBodies(options: {
   at: number;
@@ -132,7 +132,7 @@ export function orgHeartbeatBodies(options: {
   const labels = {
     ...options.person,
     ...computerLabels(options.computer),
-    "infinitary.version": options.version,
+    "mikocrew.version": options.version,
   };
   const point = (value: number, extra: Record<string, string> = {}) => ({
     attributes: otlpAttributes({ ...labels, ...extra }),
@@ -149,21 +149,21 @@ export function orgHeartbeatBodies(options: {
               scope: SCOPE,
               metrics: [
                 {
-                  name: "infinitary.heartbeat",
+                  name: "mikocrew.heartbeat",
                   unit: "1",
                   // i18n-exempt: a metric description, stored by a collector
-                  description: "Infinitary is running on this computer",
+                  description: "Miko Crew is running on this computer",
                   gauge: {
                     dataPoints: [
                       point(1, {
-                        "infinitary.policy.digest": options.policyDigest,
-                        "infinitary.policy.on": options.switchesOn.join(","),
+                        "mikocrew.policy.digest": options.policyDigest,
+                        "mikocrew.policy.on": options.switchesOn.join(","),
                       }),
                     ],
                   },
                 },
                 {
-                  name: "infinitary.report.waiting",
+                  name: "mikocrew.report.waiting",
                   unit: "{batch}",
                   // i18n-exempt: a metric description, stored by a collector
                   description: "Batches kept on this computer for the collector",

@@ -37,7 +37,7 @@ async function openClosing(app: LaunchedApp, task: { key: string; title: string 
 for (const kind of ["question", "operation"] as const) {
   // biome-ignore lint/correctness/noEmptyPattern: Playwright needs the fixture slot for testInfo; Electron owns the window.
   test(`closing ${kind} outcome`, async ({}, testInfo) => {
-    const userDataDir = scratchDir("infinitary-closing-outcome-");
+    const userDataDir = scratchDir("miko-crew-closing-outcome-");
     const db = openDatabase(userDataDir);
     const tasks = new TaskService({
       db,

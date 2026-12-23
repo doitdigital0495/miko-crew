@@ -275,7 +275,7 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
   // Seeding 287,538 events through the one writer takes about a minute;
   // commissioning six crewmates and the three measured stretches take
   // about another.
-  const userDataDir = scratchDir("infinitary-latency-check-");
+  const userDataDir = scratchDir("miko-crew-latency-check-");
   await seedCaptainSizedRecord(userDataDir);
   const recordPath = appPathsFor(userDataDir).freezeRecordPath;
   // INF-1352's plan, measure=inside-pieces: the window's start, memory and
@@ -779,7 +779,7 @@ test("the window beside the first mate in its own program, against the window ru
 
   // One program: the window runs the first mate itself.
   {
-    const userDataDir = scratchDir("infinitary-latency-one-program-");
+    const userDataDir = scratchDir("miko-crew-latency-one-program-");
     await seedCaptainSizedRecord(userDataDir);
     const launchedAt = performance.now();
     const launched = await launchApp({
@@ -801,9 +801,9 @@ test("the window beside the first mate in its own program, against the window ru
 
   // Two programs: the window starts `<app> run` and opens beside it.
   {
-    const userDataDir = scratchDir("infinitary-latency-two-programs-");
+    const userDataDir = scratchDir("miko-crew-latency-two-programs-");
     await seedCaptainSizedRecord(userDataDir);
-    const homeDir = scratchDir("infinitary-latency-two-programs-home-");
+    const homeDir = scratchDir("miko-crew-latency-two-programs-home-");
     const standIn = serviceManagerStandIn(homeDir);
     const provider = await startMockProvider({ scenarios: [writingCrew] });
     try {

@@ -332,7 +332,7 @@ describe("the delta carrier (task-system P5)", () => {
     let snapshots = 0;
     let deltas = 0;
     for (const push of carried) {
-      if (push.channel === "inf:tasks") {
+      if (push.channel === "miko:tasks") {
         board = push.payload as TaskBoard;
         snapshots += 1;
         continue;
@@ -351,7 +351,7 @@ describe("the delta carrier (task-system P5)", () => {
     const { tasks, protocol, carried, deltas, settle, tick, cards } = taskProtocolFixture();
     tasks.create({ id: "a", title: "A", prompt: "p", repoId: "r1" });
     await settle();
-    expect(carried().map((push) => push.channel)).toEqual(["inf:tasks"]);
+    expect(carried().map((push) => push.channel)).toEqual(["miko:tasks"]);
 
     // Every shape of mutation, each settling into its own push.
     const steps: (() => void)[] = [
@@ -420,7 +420,7 @@ describe("the delta carrier (task-system P5)", () => {
     expect(client.deltas).toBeGreaterThanOrEqual(steps.length - 2);
     // Rows vanished (the discard): that push was a snapshot again.
     expect(client.snapshots).toBe(2);
-    expect(carried().at(-1)?.channel).toBe("inf:tasks");
+    expect(carried().at(-1)?.channel).toBe("miko:tasks");
     for (const delta of deltas()) {
       expect(taskBoardDeltaSchema.parse(delta)).toEqual(delta);
       expect(delta.seq).toBeGreaterThan(delta.baseSeq);
@@ -428,7 +428,7 @@ describe("the delta carrier (task-system P5)", () => {
     const seqs = carried().map((push) => (push.payload as { seq: number }).seq);
     for (let index = 1; index < seqs.length; index += 1) {
       const push = carried()[index] as { channel: string; payload: unknown };
-      if (push.channel === "inf:tasks:delta") {
+      if (push.channel === "miko:tasks:delta") {
         expect((push.payload as TaskBoardDelta).baseSeq).toBe(seqs[index - 1]);
       }
     }
@@ -443,7 +443,7 @@ describe("the delta carrier (task-system P5)", () => {
     await f.settle();
     f.tasks.create({ id: "b", title: "B", prompt: "p", repoId: null });
     await f.settle();
-    expect(f.carried().map((push) => push.channel)).toEqual(["inf:tasks", "inf:tasks:delta"]);
+    expect(f.carried().map((push) => push.channel)).toEqual(["miko:tasks", "miko:tasks:delta"]);
     expect(
       f
         .deltas()
@@ -454,12 +454,12 @@ describe("the delta carrier (task-system P5)", () => {
     f.tasks.archive.purge();
     await f.settle();
     expect(f.carried().at(-1)).toMatchObject({
-      channel: "inf:tasks",
+      channel: "miko:tasks",
       payload: { tasks: [], links: [] },
     });
     f.tasks.create({ id: "c", title: "C", prompt: "p", repoId: null });
     await f.settle();
-    expect(f.carried().at(-1)?.channel).toBe("inf:tasks:delta");
+    expect(f.carried().at(-1)?.channel).toBe("miko:tasks:delta");
     expect(followed(f.carried()).board).toEqual(f.protocol.board());
   });
 

@@ -43,7 +43,7 @@ test.afterEach(async () => {
 });
 
 function projectWithBranches(): string {
-  const root = scratchDir("infinitary-e2e-task-own-branch-");
+  const root = scratchDir("miko-crew-e2e-task-own-branch-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -196,7 +196,7 @@ function mergeCard(taskId: string, title: string): Card {
 }
 
 test("a merge card's fact strip names the branch its change goes into", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-task-own-branch-strip-");
+  const userDataDir = scratchDir("miko-crew-e2e-task-own-branch-strip-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   const cards = [

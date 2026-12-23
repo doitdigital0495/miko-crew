@@ -31,7 +31,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const OLD_TITLE = "Retire the lighthouse page";
 
 function seeded(): string {
-  const userDataDir = scratchDir("infinitary-now-pin-");
+  const userDataDir = scratchDir("miko-crew-now-pin-");
   const db = openDatabase(userDataDir);
   const now = Date.now();
   let clock = now - 9 * DAY;

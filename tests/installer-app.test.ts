@@ -32,25 +32,25 @@ const helper = (name: string) => `${app}/Contents/Frameworks/${name}.app/Content
 const programs = [
   `    1     0 10-01:00:18 Ss   /sbin/launchd`,
   ` 1514     1       00:03 S    ${app}/Contents/MacOS/Infinitary`,
-  ` 1520  1514       00:03 S    ${helper("Infinitary Helper (GPU)")}`,
-  ` 1522  1514       00:03 S    ${helper("Infinitary Helper")}`,
-  ` 1530  1514       00:02 S    ${helper("Infinitary Helper (Renderer)")}`,
+  ` 1520  1514       00:03 S    ${helper("Miko Crew Helper (GPU)")}`,
+  ` 1522  1514       00:03 S    ${helper("Miko Crew Helper")}`,
+  ` 1530  1514       00:02 S    ${helper("Miko Crew Helper (Renderer)")}`,
   ` 1541  1514       00:02 S    ${app}/Contents/Resources/git/darwin-arm64/bin/git`,
   ` 1544  1514       00:01 S    ${app}/Contents/MacOS/Infinitary`,
   ` 1605     1       00:09 S    ${app}/Contents/Frameworks/Squirrel.framework/Resources/ShipIt`,
-  ` 1188     1       00:40 U    ${helper("Infinitary Helper (GPU)")}`,
+  ` 1188     1       00:40 U    ${helper("Miko Crew Helper (GPU)")}`,
   ` 7001  6990 01:12:00 S    /Applications/Other.app/Contents/Frameworks/Other Helper (Renderer).app/Contents/MacOS/Other Helper (Renderer)`,
 ].join("\n");
 const commands = [
   `    1 /sbin/launchd`,
   ` 1514 ${app}/Contents/MacOS/Infinitary --remote-debugging-port=0 --enable-logging --log-level=1 --disable-gpu`,
-  ` 1520 ${helper("Infinitary Helper (GPU)")} --type=gpu-process --user-data-dir=/x --gpu-preferences=AAA`,
-  ` 1522 ${helper("Infinitary Helper")} --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US`,
-  ` 1530 ${helper("Infinitary Helper (Renderer)")} --type=renderer --app-path=${app}/Contents/Resources/app.asar`,
+  ` 1520 ${helper("Miko Crew Helper (GPU)")} --type=gpu-process --user-data-dir=/x --gpu-preferences=AAA`,
+  ` 1522 ${helper("Miko Crew Helper")} --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US`,
+  ` 1530 ${helper("Miko Crew Helper (Renderer)")} --type=renderer --app-path=${app}/Contents/Resources/app.asar`,
   ` 1541 ${app}/Contents/Resources/git/darwin-arm64/bin/git status --porcelain`,
   ` 1544 ${app}/Contents/MacOS/Infinitary /tmp/axi.js`,
   ` 1605 ${app}/Contents/Frameworks/Squirrel.framework/Resources/ShipIt com.getinfinitary.infinitary.ShipIt /x/ShipItState.plist`,
-  ` 1188 ${helper("Infinitary Helper (GPU)")} --type=gpu-process --user-data-dir=/x`,
+  ` 1188 ${helper("Miko Crew Helper (GPU)")} --type=gpu-process --user-data-dir=/x`,
   ` 7001 /Applications/Other.app/Contents/Frameworks/Other Helper (Renderer).app/Contents/MacOS/Other Helper (Renderer) --type=renderer`,
 ].join("\n");
 
@@ -59,26 +59,26 @@ it("reads every process from the app's bundle with its kind, and nothing from an
   expect(
     processes.map(({ pid, ppid, program, kind, state }) => ({ pid, ppid, program, kind, state })),
   ).toEqual([
-    { pid: 1514, ppid: 1, program: "Infinitary", kind: "main", state: "S" },
-    { pid: 1520, ppid: 1514, program: "Infinitary Helper (GPU)", kind: "gpu-process", state: "S" },
+    { pid: 1514, ppid: 1, program: "Miko Crew", kind: "main", state: "S" },
+    { pid: 1520, ppid: 1514, program: "Miko Crew Helper (GPU)", kind: "gpu-process", state: "S" },
     {
       pid: 1522,
       ppid: 1514,
-      program: "Infinitary Helper",
+      program: "Miko Crew Helper",
       kind: "utility network.mojom.NetworkService",
       state: "S",
     },
     {
       pid: 1530,
       ppid: 1514,
-      program: "Infinitary Helper (Renderer)",
+      program: "Miko Crew Helper (Renderer)",
       kind: "renderer",
       state: "S",
     },
     { pid: 1541, ppid: 1514, program: "git", kind: "git", state: "S" },
-    { pid: 1544, ppid: 1514, program: "Infinitary", kind: "child", state: "S" },
+    { pid: 1544, ppid: 1514, program: "Miko Crew", kind: "child", state: "S" },
     { pid: 1605, ppid: 1, program: "ShipIt", kind: "ShipIt", state: "S" },
-    { pid: 1188, ppid: 1, program: "Infinitary Helper (GPU)", kind: "gpu-process", state: "U" },
+    { pid: 1188, ppid: 1, program: "Miko Crew Helper (GPU)", kind: "gpu-process", state: "U" },
   ]);
   // A bundle reached through a link is listed under the path the system resolved.
   expect(parseAppProcesses(programs, commands, ["/Users/x/Infinitary.app", app])).toHaveLength(8);
@@ -101,14 +101,14 @@ it("names every process but ShipIt as one that must end before the next launch",
   const left = lingering(parseAppProcesses(programs, commands, [app]));
   expect(left.map(({ pid }) => pid)).toEqual([1514, 1520, 1522, 1530, 1541, 1544, 1188]);
   expect(describeProcesses(left.filter(({ pid }) => pid === 1188))).toBe(
-    "Infinitary Helper (GPU) (gpu-process) 1188 of 1, up 00:40, U",
+    "Miko Crew Helper (GPU) (gpu-process) 1188 of 1, up 00:40, U",
   );
   expect(describeProcesses([])).toBe("none");
 });
 
 // The call graph `sample` writes, trimmed: the main thread spent all 2,450 samples under
 // a window's creation, then split between two frames below it.
-const report = `Analysis of sampling Infinitary (pid 1514) every 1 millisecond
+const report = `Analysis of sampling Miko Crew (pid 1514) every 1 millisecond
 Call graph:
     2450 Thread_9610   DispatchQueue_1: com.apple.main-thread  (serial)
     + 2450 start  (in dyld) + 6652  [0x18f5a4d7c]
@@ -128,7 +128,7 @@ it("names the deepest frame a sampled main thread stayed in for every sample", (
     "CA::Context::commit_transaction(CA::Transaction*, double, double*) (in QuartzCore)",
   );
   expect(
-    mainThreadFrame("Analysis of sampling Infinitary (pid 1514)\nCall graph:\n"),
+    mainThreadFrame("Analysis of sampling Miko Crew (pid 1514)\nCall graph:\n"),
   ).toBeUndefined();
 });
 

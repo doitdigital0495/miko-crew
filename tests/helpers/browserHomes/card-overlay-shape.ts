@@ -6,8 +6,8 @@ type Input = { titles: string[] };
 
 /** Each card's thread, read when it shows or is prepared. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", ["overlay-1"]],
-  ["inf:cards:thread", ["overlay-2"]],
+  ["miko:cards:thread", ["overlay-1"]],
+  ["miko:cards:thread", ["overlay-2"]],
 ];
 
 /** Two unseen notes from the first mate, so the pager shows under the first. */

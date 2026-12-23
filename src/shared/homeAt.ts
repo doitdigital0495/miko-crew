@@ -15,12 +15,12 @@ import {
  * Setting the first mate up on another computer over SSH, from the welcome
  * screen's Another computer (docs/first-launch.md, "Setting it up from
  * here"). Seven steps: read its SSH key, sign in, check its system, send
- * Infinitary, start the first mate there with the copy's own
+ * Miko Crew, start the first mate there with the copy's own
  * `start-at-boot`, connect from here as Join by its address does, and
  * connect a subscription for it, which is the view's own first launch. The
- * first five are one request of the first mate here (`inf:devices:home-at`),
+ * first five are one request of the first mate here (`miko:devices:home-at`),
  * asked again with each answer as Join by its address asks; the window then
- * joins with `inf:devices:join-at` and `inf:devices:join-held`.
+ * joins with `miko:devices:join-at` and `miko:devices:join-held`.
  */
 
 /** What the person agreed to on the way. */
@@ -42,7 +42,7 @@ export type HomeAtOptions = z.infer<typeof homeAtOptionsSchema>;
  * - `root`: a root sign-in on a Mac, where no account is made for it.
  * - `no-systemd`: a Linux computer with no systemd, which starts nothing at boot.
  * - `no-curl`: a Linux computer with no curl, which this computer asks for a link with.
- * - `controls`: the Infinitary open there controls a first mate on another computer.
+ * - `controls`: the Miko Crew open there controls a first mate on another computer.
  * - `no-link`: something there answered the link request but made no link, so one may run there.
  * - `not-started`: the copy's `start-at-boot` did not start it there.
  * - `cancelled`: the person pressed Cancel; it stopped at the next step.
@@ -81,7 +81,7 @@ const linuxInstallsSchema: z.ZodType<LinuxInstalls> = z.strictObject({
 
 /**
  * One answer: the key line, the password once, the question before making
- * an account, the offer to connect where Infinitary already runs, a stop at
+ * an account, the offer to connect where Miko Crew already runs, a stop at
  * a step, or the first mate started there with what the screen says of it.
  */
 export const homeAtAnswerSchema = z.union([
@@ -97,7 +97,7 @@ export const homeAtAnswerSchema = z.union([
     name: z.string().min(1).max(255),
   }),
   z.strictObject({
-    /** Infinitary already runs for that account there: connect to it instead. */
+    /** Miko Crew already runs for that account there: connect to it instead. */
     asks: z.literal("runs"),
     address: z.string().min(1).max(255),
     name: z.string().min(1).max(255),

@@ -194,13 +194,13 @@ export function followSceneBrowsing(input: {
     e.preventDefault();
     e.stopImmediatePropagation();
   };
-  window.addEventListener("inf:browse-crew", browse);
+  window.addEventListener("miko:browse-crew", browse);
   window.addEventListener("focusin", onBrowseFocus);
   window.addEventListener("keydown", browseKey, true);
   window.addEventListener("blur", stopBrowsing);
   return () => {
     stopBrowsing();
-    window.removeEventListener("inf:browse-crew", browse);
+    window.removeEventListener("miko:browse-crew", browse);
     window.removeEventListener("focusin", onBrowseFocus);
     window.removeEventListener("keydown", browseKey, true);
     window.removeEventListener("blur", stopBrowsing);

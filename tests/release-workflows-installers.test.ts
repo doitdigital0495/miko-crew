@@ -142,8 +142,8 @@ describe("the cask republication workflow", () => {
     expect(ranSteps("refs/heads/a-branch", { dry_run: false })).toBeNull();
     expect(ranSteps("refs/heads/a-branch", {})).toBeNull();
     // Nor does a push to the Firstmate 3000 repository's main, before it is
-    // archived (FI3-1780 step 11): only Infinitary's own repository writes
-    // Infinitary's tap, and Firstmate 3000's casks move only with a release.
+    // archived (FI3-1780 step 11): only Miko Crew's own repository writes
+    // Miko Crew's tap, and Firstmate 3000's casks move only with a release.
     expect(ranSteps("refs/heads/main", {}, "kunchenguid/firstmate-3000")).toBeNull();
     expect(
       names(ranSteps("refs/heads/main", { dry_run: true }, "kunchenguid/firstmate-3000")),
@@ -175,7 +175,7 @@ it("selects only the complete installed checks for reuse, without a signing job"
   expect(checks(installer.jobs.installed)).toHaveLength(1);
   for (const reuse of ["", "reviewed declaration"]) {
     const inputs = { reuse };
-    const github = { repository: "infinitary-labs/infinitary", ref: "refs/heads/inf/rehearsal" };
+    const github = { repository: "infinitary-labs/infinitary", ref: "refs/heads/miko/rehearsal" };
     expect(selected(installer.jobs.build, { inputs, github })).toBe(!reuse);
     expect(
       selected(installer.jobs.installed, {
@@ -199,11 +199,11 @@ it("selects only the complete installed checks for reuse, without a signing job"
   };
   expect(selected(installer.jobs.build, { github, inputs: { reuse: "", ref: source } })).toBe(true);
   expect(
-    selected(installer.jobs.build, { github, inputs: { reuse: "", ref: "inf/rehearsal" } }),
+    selected(installer.jobs.build, { github, inputs: { reuse: "", ref: "miko/rehearsal" } }),
   ).toBe(false);
   expect(
     selected(installer.jobs.build, {
-      github: { ...github, ref: "refs/heads/inf/rehearsal" },
+      github: { ...github, ref: "refs/heads/miko/rehearsal" },
       inputs: { reuse: "", ref: source },
     }),
   ).toBe(false);
@@ -531,7 +531,7 @@ it("selects Homebrew/Linux-only for a stable before storage setup, refuses an al
   if (!command) throw new Error("Missing download activation command");
   for (const channel of ["stable", "alpha"])
     for (const configuration of ["absent", "complete", "partial"]) {
-      const folder = scratchDir("infinitary-r2-activation-");
+      const folder = scratchDir("miko-crew-r2-activation-");
       const output = join(folder, "output");
       const result = spawnSync("bash", ["-e", "-c", command], {
         encoding: "utf8",

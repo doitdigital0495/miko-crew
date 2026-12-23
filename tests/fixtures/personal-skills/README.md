@@ -14,4 +14,4 @@ skill teaches something that actually compiles and renders:
 
 In the repo `@firstmate/ui` and `@firstmate/contracts` resolve through the
 build's aliases; in the Personal workspace the compiler and the generated
-`infinitary-env.d.ts` resolve the same two specifiers to the same places.
+`miko-crew-env.d.ts` resolve the same two specifiers to the same places.

@@ -178,7 +178,7 @@ const signInSchema = z
     token: z.string().min(1).max(2048),
     /** Where a key is revoked, when the sign-in offers it. */
     revoke: z.string().min(1).max(2048).optional(),
-    /** The client Infinitary registered there for this sign-in. */
+    /** The client Miko Crew registered there for this sign-in. */
     clientId: z.string().min(1).max(1024),
     /** How the client shows itself when it renews: by its id alone, or with its own key. */
     clientAuth: z.enum(["none", "client_secret_post", "client_secret_basic"]),

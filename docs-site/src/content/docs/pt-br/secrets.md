@@ -83,15 +83,15 @@ Esquecer o remove do computador onde vive seu imediato, mas não desativa a chav
 ### Quando um tripulante precisa de um que você não guardou {#when-a-crewmate-needs-one-you-have-not-kept}
 
 Um tripulante que precisa de um segredo que você não guardou o pede pelo nome, nunca pelo valor.
-O Infinitary então mostra um cartão próprio, como “Adicionar Publicação do site a Segredos?”, com o motivo do tripulante nas palavras dele.
+O Miko Crew então mostra um cartão próprio, como “Adicionar Publicação do site a Segredos?”, com o motivo do tripulante nas palavras dele.
 Quando você precisa criar ou encontrar o segredo por conta própria, o cartão também mostra **Como obter**: os passos, nomes ou lugares que o tripulante organizou para este caso, e uma linha dizendo quem os escreveu.
 Confira cada endereço que ele mostra antes de entrar nele.
 
-Digite ou cole cada valor no campo oculto que o Infinitary desenha no cartão e escolha **Salvar segredo**.
+Digite ou cole cada valor no campo oculto que o Miko Crew desenha no cartão e escolha **Salvar segredo**.
 **Não salvar** não salva nada.
 O tripulante recebe o nome do segredo, nunca o valor, e cada uso continua pedindo sua permissão.
 
-Digite um segredo só em um campo que o Infinitary desenha, nunca no campo de resposta de um cartão nem na sua caixa de mensagem.
+Digite um segredo só em um campo que o Miko Crew desenha, nunca no campo de resposta de um cartão nem na sua caixa de mensagem.
 
 ## Copiar um valor {#copy-a-value}
 
@@ -104,7 +104,7 @@ No Mac e no Windows, ele não passa para seus outros dispositivos.
 No Linux, uma ferramenta de histórico da área de transferência ainda pode guardá-lo, e a linha avisa isso.
 
 A linha então diz “Copiado. Ele sai da área de transferência às” e um horário, 90 segundos depois da cópia.
-O Infinitary tira o valor de lá nesse horário, ou quando você escolhe **Limpar agora**, ou quando você encerra o Infinitary.
+O Miko Crew tira o valor de lá nesse horário, ou quando você escolhe **Limpar agora**, ou quando você encerra o Miko Crew.
 Se você copiou outra coisa nesse meio-tempo, ele não mexe na sua área de transferência.
 
 No computador do imediato, a linha do segredo e o [Histórico de uso](#use-history-and-backups) mostram **Copiado por você**. Em um Mac vinculado, a linha mostra quando você autorizou a cópia, e o histórico identifica o Mac que a autorizou, sem confirmar se o valor chegou à área de transferência dele.
@@ -115,19 +115,19 @@ Peça um a ele, e ele traz um cartão, como “Abrir Publicação do site em Seg
 
 ## Permitir um uso {#allow-a-use}
 
-Quando um tripulante quer usar um segredo, o Infinitary mostra um cartão, como “Dar a chave do App Store Connect a python3?”, com a tarefa que pediu acima do título.
+Quando um tripulante quer usar um segredo, o Miko Crew mostra um cartão, como “Dar a chave do App Store Connect a python3?”, com a tarefa que pediu acima do título.
 O cartão diz exatamente o que o receberia:
 
 - **Segredo**: cada segredo, e o nome com que o programa o recebe.
 - **Executa**: o comando exato.
 - **Motivo do tripulante**: o motivo do tripulante, com as próprias palavras.
 
-**Tudo o que foi verificado** lista o que o Infinitary verificou sobre o programa, e o que não conseguiu verificar.
+**Tudo o que foi verificado** lista o que o Miko Crew verificou sobre o programa, e o que não conseguiu verificar.
 Depois escolha:
 
 - **Só desta vez** dá o segredo só para esta execução.
 - **Permitir nesta tarefa** dá o segredo para esta execução e deixa o mesmo programa, como o python3, usar o mesmo segredo de novo nessa tarefa, com quaisquer argumentos ou script.
-  Isso vale até a tarefa fechar, o Infinitary reiniciar, você substituir o segredo ou clicar em **Encerrar acesso** na linha do segredo em Ajustes → Segredos.
+  Isso vale até a tarefa fechar, o Miko Crew reiniciar, você substituir o segredo ou clicar em **Encerrar acesso** na linha do segredo em Ajustes → Segredos.
   Só aparece para a tarefa de um tripulante, e nunca para um segredo configurado para perguntar toda vez.
   Você também pode escolhê-lo em um celular, Mac ou PC com Windows que aprova usos de segredos, para que uma série de execuções de um mesmo script numa tarefa pergunte a você uma vez só.
   Quando o programa roda em outro computador que executa trabalho, vale só para as execuções desse programa a partir dessa tarefa nesse computador, e a linha ao lado do botão diz o nome do computador.
@@ -147,9 +147,9 @@ O que recebe um segredo pode guardá-lo.
 Permitir nunca aprova uma ação separada, como implantar ou enviar algo.
 O tripulante fica sabendo quando o programa começa, para seguir trabalhando, e se a execução terminou, nunca o que ela imprimiu.
 Um pedido espera por você enquanto a tarefa dele estiver aberta, então você pode respondê-lo horas depois.
-Se algo que ele usaria mudou nesse meio-tempo, como o programa ou o segredo, o Infinitary não executa nada e o tripulante pergunta de novo.
+Se algo que ele usaria mudou nesse meio-tempo, como o programa ou o segredo, o Miko Crew não executa nada e o tripulante pergunta de novo.
 Um tripulante que pede de novo o mesmo programa com os mesmos segredos atualiza a execução que aguarda em vez de adicionar outra.
-Se o Infinitary fechar enquanto um pedido aguarda ou o programa dele roda, o tripulante fica sabendo como terminou quando o Infinitary abrir de novo.
+Se o Miko Crew fechar enquanto um pedido aguarda ou o programa dele roda, o tripulante fica sabendo como terminou quando o Miko Crew abrir de novo.
 
 Enquanto um pedido aguarda, Ajustes → Segredos o mostra no topo, com **Revisar pedido** para abrir o cartão dele.
 
@@ -160,9 +160,9 @@ Cada linha já vem marcada, e o número acima dos botões diz quantas você est�
 Uma só confirmação permite cada execução marcada, cada uma exatamente como a linha dela mostra, e uma execução desmarcada é recusada, e o tripulante dela fica sabendo.
 **Permitir em cada tarefa** e **Sempre permitir** aparecem só quando todas as execuções do cartão poderiam recebê-los, e cada execução fica com o seu.
 Uma execução que pede enquanto o cartão está aberto entra nele, e tocar no cartão como ele era antes não faz nada; leia de novo e escolha.
-Um pedido que o Infinitary faz para si mesmo, e não para um tripulante, fica com um cartão próprio.
+Um pedido que o Miko Crew faz para si mesmo, e não para um tripulante, fica com um cartão próprio.
 Um celular, Mac ou PC com Windows que aprova por este computador permite todas as execuções marcadas com um toque e uma confirmação nele, como Face ID, Touch ID ou Windows Hello, desta vez ou em cada tarefa.
-Um aparelho com uma versão mais antiga do Infinitary permite uma execução marcada a cada toque.
+Um aparelho com uma versão mais antiga do Miko Crew permite uma execução marcada a cada toque.
 
 ## Decisões salvas {#saved-decisions}
 
@@ -193,7 +193,7 @@ O **histórico de uso** marca uma execução assim como sempre permitida naquele
 Você pode permitir um uso pelo seu iPhone ou iPad quando estiver longe do computador.
 
 1. Em Ajustes → **Dispositivos**, ative **Aprova usos de segredos** na linha do seu celular.
-2. Abra o Infinitary no celular, que então mostra o código dele.
+2. Abra o Miko Crew no celular, que então mostra o código dele.
 3. Escolha **Comparar códigos** e verifique se o código no cartão do seu computador é igual ao dos Ajustes do celular.
 4. Escolha **Confirmar e permitir** no seu computador, que pede que você confirme.
 
@@ -215,25 +215,25 @@ Se você guarda segredos em outra ferramenta, como o Automic Vault, um arquivo .
 3. O tripulante mostra um cartão, como “Trazer 3 segredos do Automic Vault?”, que diz o comando que ele executa ou o arquivo que ele lê, e por quê.
 4. Marque cada segredo que deseja guardar e escolha **Trazer para Segredos**, ou **Não trazer**.
 
-O Infinitary executa o comando ou lê o arquivo por conta própria, e guarda só o que você marcar.
+O Miko Crew executa o comando ou lê o arquivo por conta própria, e guarda só o que você marcar.
 Para um arquivo como um arquivo .env, **Ler** primeiro lista os nomes que ele contém.
 O tripulante recebe nomes, nunca um valor, e a cópia na outra ferramenta continua como está.
-Você pode escolhê-los na janela do Infinitary no computador onde seu imediato mora, ou no cartão do seu iPhone ou iPad.
+Você pode escolhê-los na janela do Miko Crew no computador onde seu imediato mora, ou no cartão do seu iPhone ou iPad.
 Quando o comando precisa de uma chave que o Segredos guarda, como a chave de desbloqueio do seu cofre, **Trazer para Segredos** pede que você confirme onde escolher, como uma permissão: um telefone, Mac ou PC com Windows precisa ter **Aprova usos de segredos** ativado antes.
 
 Se a ferramenta está em outro dos seus computadores que executam trabalho, diga o nome desse computador no seu pedido, e um tripulante que trabalha lá traz os segredos dele.
 O cartão continua aparecendo no computador onde seu imediato mora, com uma linha **No computador** que diz o nome do computador onde o comando é executado.
 Quando você escolhe **Trazer para Segredos**, esse computador executa o comando e envia só os segredos que você marcou, uma vez, pela conexão entre seus computadores.
 **Ler** envia uma vez cada valor que o arquivo contém, para que o cartão possa listar os nomes, e Segredos continua guardando só o que você marcar.
-Quando esse comando precisa de uma chave que o Segredos guarda, você confirma do mesmo jeito, e o Infinitary envia a chave para esse computador só para essa execução.
+Quando esse comando precisa de uma chave que o Segredos guarda, você confirma do mesmo jeito, e o Miko Crew envia a chave para esse computador só para essa execução.
 
 ## Chaves das suas integrações {#keys-for-your-integrations}
 
-Quando você faz login no Google ou em um servidor MCP, ou adiciona um servidor MCP com chaves, em Ajustes → **Integrações**, o Infinitary guarda essas chaves em Segredos.
+Quando você faz login no Google ou em um servidor MCP, ou adiciona um servidor MCP com chaves, em Ajustes → **Integrações**, o Miko Crew guarda essas chaves em Segredos.
 Ele também guarda a chave secreta do cliente do Google que você configura lá.
 Segredos as lista com **Gerenciar em Integrações** no lugar de Substituir e Esquecer.
 A chave de um servidor também oferece **Copiar valor**; a entrada de um login, não.
-O Infinitary as usa sem perguntar, porque fazer login, ou adicionar o servidor com as chaves dele, foi o seu consentimento.
+O Miko Crew as usa sem perguntar, porque fazer login, ou adicionar o servidor com as chaves dele, foi o seu consentimento.
 Sua tripulação não pode vê-las nem pedir para usá-las.
 Saia da conta, ou remova o servidor, em Integrações para esquecê-las.
 Veja [Integrações](/pt-br/integrations/).
@@ -282,7 +282,7 @@ Se esse armazenamento for o GNOME Keyring, abra **Ajustes** e depois **Segredos*
 A senha vai uma única vez para o computador sem tela e não fica guardada em lugar nenhum.
 Com outro armazenamento de segredos, Segredos diz que só a própria tela daquele computador o abre.
 
-Se o Infinitary não conseguir mais ler o que guardou, Segredos mostra **Recuperação necessária** e não permite nenhum uso.
+Se o Miko Crew não conseguir mais ler o que guardou, Segredos mostra **Recuperação necessária** e não permite nenhum uso.
 **Opções de recuperação** abre **Backup e restauração**, para restaurar de um backup.
 **Começar do zero** apaga seus segredos guardados, as decisões salvas, as aprovações pelo celular e os acessos temporários, e não pode ser desfeito.
 Em um computador que não consegue confirmar que é você, **Restaurar do backup** e **Começar do zero** ficam desativados, e o aviso diz o que mudar para que esse computador consiga confirmar você.
@@ -314,14 +314,14 @@ Veja também [Seus outros computadores](/pt-br/your-other-computers/#move-your-f
 
 ## Vincular do 1Password {#link-from-1password}
 
-Depois de conectar o 1Password em **Configurações**, depois **Integrações**, com uma conta de serviço, você pode vincular itens direto do 1Password sem copiar os valores para o Infinitary.
+Depois de conectar o 1Password em **Configurações**, depois **Integrações**, com uma conta de serviço, você pode vincular itens direto do 1Password sem copiar os valores para o Miko Crew.
 
 1. Escolha **Vincular do 1Password** em **Configurações** → **Segredos**, ou **Escolher do 1Password** no cartão de solicitação de um membro da equipe.
 2. Escolha o cofre, o item e o campo pelo nome, ou cole uma referência secreta do 1Password (`op://Vault/Item/field`).
 3. Dê um **Nome** e um **Local** opcional, depois escolha **Vincular credencial**.
 
 Novos vínculos começam em **Pergunta a você**.
-Sempre que você aprovar uma execução, o Infinitary lê o valor atual ao vivo no 1Password, entrega-o apenas ao programa aprovado e limpa a memória sem cache.
+Sempre que você aprovar uma execução, o Miko Crew lê o valor atual ao vivo no 1Password, entrega-o apenas ao programa aprovado e limpa a memória sem cache.
 O **Histórico de uso** registra os nomes do cofre e do item, seus IDs e a data da última edição do item.
 Abra uma linha vinculada e escolha **Parar de compartilhar** para remover o vínculo; o item permanece no 1Password.
 Seus vínculos fazem parte do backup criptografado e vão junto quando seu imediato muda de computador ou começa a partir de uma cópia que guarda seus segredos; os valores vinculados ficam no 1Password.

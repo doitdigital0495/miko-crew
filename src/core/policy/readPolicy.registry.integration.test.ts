@@ -34,16 +34,16 @@ let root: string | undefined;
 
 /** A throwaway `SOFTWARE\<root>\Policies` under this account, and the key in it. */
 function throwawayKey(): { parent: string; key: string; location: string } {
-  root = `SOFTWARE\\InfinitaryPolicyCheck-${randomUUID()}`;
+  root = `SOFTWARE\\MikoCrewPolicyCheck-${randomUUID()}`;
   const parent = `${root}\\Policies`;
   execFileSync(REG, ["add", `HKCU\\${parent}`, "/f", "/reg:64"]);
-  const key = `${parent}\\Infinitary`;
+  const key = `${parent}\\Miko Crew`;
   return { parent, key, location: `HKEY_CURRENT_USER\\${key}` };
 }
 
 /** A throwaway `SOFTWARE\<root>` under this account with no Policies key, and the key that would be in it. */
 function noPoliciesKey(): string {
-  root = `SOFTWARE\\InfinitaryPolicyCheck-${randomUUID()}`;
+  root = `SOFTWARE\\MikoCrewPolicyCheck-${randomUUID()}`;
   execFileSync(REG, ["add", `HKCU\\${root}`, "/f", "/reg:64"]);
   return `${root}\\Policies\\Infinitary`;
 }
@@ -173,7 +173,7 @@ const placesFor = (key: string): PolicyPlaces => ({ registry: { key, hives: ["HK
  * fallback read no key at all.
  */
 function fakeModules(): string {
-  const folder = scratchDir("infinitary-fake-modules-");
+  const folder = scratchDir("miko-crew-fake-modules-");
   const modules: Record<string, string> = {
     "Microsoft.PowerShell.Management":
       "function Get-ChildItem { } ; function Get-Item { } ; Export-ModuleMember -Function *",
@@ -222,7 +222,7 @@ describe.runIf(process.platform === "win32")("a Windows policy key", () => {
   // second to over five, past a test's own limit, so the reader's script runs
   // once here, against a key that is not there, under a limit of its own.
   beforeAll(async () => {
-    const missing = `SOFTWARE\\InfinitaryPolicyCheck-${randomUUID()}\\Policies\\Infinitary`;
+    const missing = `SOFTWARE\\MikoCrewPolicyCheck-${randomUUID()}\\Policies\\Infinitary`;
     await readPolicySources(placesFor(missing), regRefusedIo("FullLanguage"));
   }, 60_000);
 

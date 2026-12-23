@@ -238,7 +238,7 @@ function windowMethods(file: string, text: string): Map<string, Part> {
 
 function channelsOf(part: Part): string[] {
   return [
-    ...new Set([...part.code.matchAll(/["'`](inf:[^"'`\s]+)["'`]/g)].map((match) => match[1] ?? "")),
+    ...new Set([...part.code.matchAll(/["'`](miko:[^"'`\s]+)["'`]/g)].map((match) => match[1] ?? "")),
   ];
 }
 

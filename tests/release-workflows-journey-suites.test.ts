@@ -86,7 +86,7 @@ describe("budgeted pull-request journey workflow (INF-658)", () => {
   it.each(["parallel", "desktop"])(
     "runs the %s affected and full files through their lane",
     (lane) => {
-      const dir = scratchDir("infinitary-journey-placement-");
+      const dir = scratchDir("miko-crew-journey-placement-");
       const bin = join(dir, "bin");
       mkdirSync(bin);
       const commands: Record<string, string> = {
@@ -156,7 +156,7 @@ describe("budgeted pull-request journey workflow (INF-658)", () => {
   it.each([1, 2, 3, 4].map((shard) => ({ suite: "alone", shard })))(
     "runs fresh-state share $shard in $suite and keeps its distinct result",
     ({ suite, shard }) => {
-      const dir = scratchDir("infinitary-journey-alone-");
+      const dir = scratchDir("miko-crew-journey-alone-");
       const bin = join(dir, "bin");
       mkdirSync(bin);
       const commands: Record<string, string> = {
@@ -387,7 +387,7 @@ describe("explicit manual verification scope (INF-2374)", () => {
     encoding: "utf8",
   }).trim();
   function runRequest(step: Step, context: Record<string, unknown>) {
-    const dir = scratchDir("infinitary-request-scope-");
+    const dir = scratchDir("miko-crew-request-scope-");
     const summary = join(dir, "summary");
     const result = spawnSync("bash", ["--noprofile", "--norc", "-e", "-c", step.run ?? ""], {
       cwd: root,
@@ -478,8 +478,8 @@ describe("explicit manual verification scope (INF-2374)", () => {
 
   it("refuses an invalid fresh installer request instead of silently skipping the signer", () => {
     for (const [ref, source] of [
-      ["refs/heads/inf/rehearsal", head],
-      ["refs/heads/main", "inf/rehearsal"],
+      ["refs/heads/miko/rehearsal", head],
+      ["refs/heads/main", "miko/rehearsal"],
     ]) {
       const result = runRequest(request!, {
         github: { ...github, ref },
@@ -491,7 +491,7 @@ describe("explicit manual verification scope (INF-2374)", () => {
     const legacy = {
       ...github,
       repository: "infinitary-labs/infinitary",
-      ref: "refs/heads/inf/rehearsal",
+      ref: "refs/heads/miko/rehearsal",
     };
     expect(
       runRequest(request!, { github: legacy, inputs: { installer_only: true, ref: head } }).status,
@@ -519,7 +519,7 @@ describe("explicit manual verification scope (INF-2374)", () => {
   });
 
   it("propagates a failed Linux journey command instead of reporting success", () => {
-    const dir = scratchDir("infinitary-full-linux-failure-");
+    const dir = scratchDir("miko-crew-full-linux-failure-");
     const bin = join(dir, "bin");
     mkdirSync(bin);
     // The virtual display's child fails as a real failed journey would.

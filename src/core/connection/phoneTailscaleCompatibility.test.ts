@@ -20,7 +20,7 @@ it("leaves a phone's own Tailscale out of the list for a view without the change
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:list") return [iphone];
+      if (channel === "miko:devices:list") return [iphone];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -29,12 +29,12 @@ it("leaves a phone's own Tailscale out of the list for a view without the change
   const current = await connectClient(grant, { changes: ["phone-tailscale"] });
   const olderList = z.array(deviceViewSchema.omit({ phoneTailscale: true }));
   const { phoneTailscale: _said, ...without } = iphone;
-  expect(olderList.parse(await older.invoke("inf:devices:list", []))).toEqual([without]);
-  expect(await current.invoke("inf:devices:list", [])).toEqual([iphone]);
-  at.events.emit("inf:devices", [iphone]);
-  const pushed = await older.push((push) => push.channel === "inf:devices");
+  expect(olderList.parse(await older.invoke("miko:devices:list", []))).toEqual([without]);
+  expect(await current.invoke("miko:devices:list", [])).toEqual([iphone]);
+  at.events.emit("miko:devices", [iphone]);
+  const pushed = await older.push((push) => push.channel === "miko:devices");
   expect(olderList.parse(pushed.payload)).toEqual([without]);
-  expect((await current.push((push) => push.channel === "inf:devices")).payload).toEqual([iphone]);
+  expect((await current.push((push) => push.channel === "miko:devices")).payload).toEqual([iphone]);
   await older.close();
   await current.close();
 });

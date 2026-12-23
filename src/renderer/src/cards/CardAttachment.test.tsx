@@ -96,7 +96,7 @@ describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () =
           onOpen={() => {}}
         />,
       ),
-    ).not.toContain("data-inf-action");
+    ).not.toContain("data-miko-action");
   });
 
   it("says what stopped the card's browser while it is still the task's", () => {
@@ -170,7 +170,7 @@ describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () =
     expect(buttons(plain).map(textOf)).toEqual(["Try it"]);
   });
 
-  it('says a browser open at Infinitary\'s quit stopped when it quit (docs/task-browser.md, "After a restart")', () => {
+  it('says a browser open at Miko Crew\'s quit stopped when it quit (docs/task-browser.md, "After a restart")', () => {
     const quit = {
       ...OPEN,
       state: "stopped" as const,
@@ -180,7 +180,7 @@ describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () =
     };
     expect(
       textOf(marked(strip(attachmentReading(ATTACHMENT, detail(quit))), "data-attachment-line")),
-    ).toBe("localhost:5173 · stopped when Infinitary quit");
+    ).toBe("localhost:5173 · stopped when Miko Crew quit");
   });
 
   it("opens a stopped browser again on the press only while it may be opened again", () => {

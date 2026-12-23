@@ -34,7 +34,7 @@ import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
  * settings.
  */
 test("the captain sets the app's cost limit by keys and sees which recent tasks it would ask about", async () => {
-  const userDataDir = scratchDir("infinitary-cost-limit-");
+  const userDataDir = scratchDir("miko-crew-cost-limit-");
   seedUsageLedger(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -83,7 +83,7 @@ test("the captain sets the app's cost limit by keys and sees which recent tasks 
  * implementation it reviews; no provider, account or external service.
  */
 test("the captain sets a project's cost limit by keys and reads family spend in its task record", async () => {
-  const userDataDir = scratchDir("infinitary-project-cost-");
+  const userDataDir = scratchDir("miko-crew-project-cost-");
   seedUsageLedger(userDataDir);
   const db = openDatabase(userDataDir);
   seedHostedOrigins(db, userDataDir);

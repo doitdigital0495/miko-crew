@@ -44,7 +44,7 @@ export function useFontsDrawn(): number {
   return useSyncExternalStore(onFontsChange, readDrawn, readDrawn);
 }
 
-/** The key hint's room per glyph when Infinitary's own code font draws it (`Button`). */
+/** The key hint's room per glyph when Miko Crew's own code font draws it (`Button`). */
 const KEY_GLYPH_TOKEN = "--key-glyph";
 
 /**

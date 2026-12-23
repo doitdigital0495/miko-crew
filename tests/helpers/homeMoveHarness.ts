@@ -50,7 +50,7 @@ export function sh(cwd: string, ...args: string[]): string {
  * with a branch and a remote, and a conversation file of a crewmate's.
  */
 export function oldHome() {
-  const root = scratchDir("infinitary-home-move-old-");
+  const root = scratchDir("miko-crew-home-move-old-");
   const userData = join(root, "data");
   const homeDir = join(root, "home");
   const project = join(root, "code", "website");
@@ -90,7 +90,7 @@ export function destination(
   /** The work service whose work the arrive hands over, given the destination's data folder. */
   handOver?: (homeData: string) => HandOverHost,
 ) {
-  const root = scratchDir("infinitary-home-move-new-");
+  const root = scratchDir("miko-crew-home-move-new-");
   const homeData = join(root, "data");
   const homeDir = join(root, "home");
   mkdirSync(join(homeData, "work"), { recursive: true });

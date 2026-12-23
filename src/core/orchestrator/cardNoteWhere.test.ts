@@ -66,7 +66,7 @@ function runCardBody(): Card {
 
 /**
  * A note as the frame makes it on the nth match of `words` in the part's drawn text: the part by
- * its `data-inf-target`, the characters counted over the drawn markup's text as a Range counts them.
+ * its `data-miko-target`, the characters counted over the drawn markup's text as a Range counts them.
  */
 function noteOn(card: Card, partIndex: number, words: string, nth: number): CardNote {
   const part = cardNavigationParts(card.body)[partIndex];
@@ -74,7 +74,7 @@ function noteOn(card: Card, partIndex: number, words: string, nth: number): Card
   const drawn = parseDocument(cardBodyMarkup(card.body).html);
   const find = (nodes: ReturnType<typeof parseDocument>["children"]): unknown => {
     for (const node of nodes) {
-      if ("attribs" in node && node.attribs["data-inf-target"] === String(part.start)) return node;
+      if ("attribs" in node && node.attribs["data-miko-target"] === String(part.start)) return node;
       if ("children" in node) {
         const found = find(node.children);
         if (found) return found;
@@ -103,7 +103,7 @@ describe("a note names its place in words (INF-11399 part note-place-words)", ()
   it("names the label, the question and the run card row of one word picked in a row", () => {
     const card = runCardBody();
     const rowPart = cardNavigationParts(card.body).findIndex((part) =>
-      part.key.includes("data-inf-run-row"),
+      part.key.includes("data-miko-run-row"),
     );
     // "plan" in #406's "Start a plan now": the row's text names "plan" earlier in its lead and in
     // each question, so the third "Start a plan now" is found by those words, then "plan" inside them.
@@ -271,7 +271,7 @@ describe("a note names its place in words (INF-11399 part note-place-words)", ()
       expect(sentence).not.toBe(inLanguage("en", () => m.cardConsentGuidanceOnly()));
       const shown = { ...card, body: wordSaidBody(body).body };
       const index = cardNavigationParts(shown.body).findIndex((part) =>
-        part.key.includes("inf-grants-note"),
+        part.key.includes("miko-grants-note"),
       );
       const word = sentence.split(" ").find((piece) => piece.length > 4) ?? sentence;
       // The window keeps the note's start in the saved body's places.

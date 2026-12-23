@@ -15,7 +15,7 @@ import {
  * computer that keeps a copy"): a custody item under a name of its own, apart
  * from this computer's own Secrets, and this computer's own confirmation of
  * the person - Touch ID or the password - which alone makes or hands the lock
- * to a home for a copy. A move's lock is the exception: `inf:home:lock` makes
+ * to a home for a copy. A move's lock is the exception: `miko:home:lock` makes
  * and hands it with no confirmation here, since the captain confirms the move
  * on the old home (docs/devices.md, "Secrets in a move").
  */

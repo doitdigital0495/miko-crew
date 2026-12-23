@@ -166,7 +166,7 @@ export const loadEndedRunSchema = z.object({
 export type LoadEndedRun = z.infer<typeof loadEndedRunSchema>;
 
 export { LOAD_COMMAND } from "./loadCommand.ts";
-export const LOAD_ORDER = "inf:computer:load";
+export const LOAD_ORDER = "miko:computer:load";
 /**
  * The authenticated home carries only overrides already recorded on its tasks,
  * the tasks whose move off that computer waits (`load-moving.md`), and the

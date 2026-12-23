@@ -199,7 +199,7 @@ function episodesIn(out: string): Episode[] {
 
 describe("corpus export - the human-supervision view", () => {
   it("writes one episode per lifecycle, naming the offer the captain chose from", () => {
-    const dir = scratchDir("infinitary-hs-");
+    const dir = scratchDir("miko-crew-hs-");
     const { first, revisedTitle } = buildUserData(dir);
     const out = join(dir, "pack");
     exported(exportInto(dir, out));
@@ -264,7 +264,7 @@ describe("corpus export - the human-supervision view", () => {
   });
 
   it("reconstructs a card from before the capture without inventing a click or a shown version", () => {
-    const dir = scratchDir("infinitary-hs-legacy-");
+    const dir = scratchDir("miko-crew-hs-legacy-");
     buildUserData(dir);
     const out = join(dir, "pack");
     exported(exportInto(dir, out));
@@ -290,7 +290,7 @@ describe("corpus export - the human-supervision view", () => {
   });
 
   it("ships the pictures an offer shows, names the one it cannot find, and checksums the pack", () => {
-    const dir = scratchDir("infinitary-hs-assets-");
+    const dir = scratchDir("miko-crew-hs-assets-");
     buildUserData(dir);
     const out = join(dir, "pack");
     const result = exported(exportInto(dir, out));
@@ -339,7 +339,7 @@ describe("corpus export - the human-supervision view", () => {
   });
 
   it("produces the same records and checksums from the same cutoff", () => {
-    const dir = scratchDir("infinitary-hs-repeat-");
+    const dir = scratchDir("miko-crew-hs-repeat-");
     buildUserData(dir);
     const one = exported(exportInto(dir, join(dir, "one")));
     const two = exported(exportInto(dir, join(dir, "two")));
@@ -351,7 +351,7 @@ describe("corpus export - the human-supervision view", () => {
   });
 
   it("scrubs credential shapes and says so, without calling the pack anonymous", () => {
-    const dir = scratchDir("infinitary-hs-redact-");
+    const dir = scratchDir("miko-crew-hs-redact-");
     buildUserData(dir);
     const out = join(dir, "pack");
     exported(exportInto(dir, out));
@@ -364,7 +364,7 @@ describe("corpus export - the human-supervision view", () => {
   });
 
   it("refuses a destination that already holds anything, and leaves it and its folder as they were", () => {
-    const dir = scratchDir("infinitary-hs-refuse-");
+    const dir = scratchDir("miko-crew-hs-refuse-");
     buildUserData(dir);
     const out = join(dir, "pack");
     mkdirSync(out);
@@ -380,7 +380,7 @@ describe("corpus export - the human-supervision view", () => {
   });
 
   it("excludes an observation it cannot read, naming why, and exports the rest", () => {
-    const dir = scratchDir("infinitary-hs-exclude-");
+    const dir = scratchDir("miko-crew-hs-exclude-");
     buildUserData(dir);
     const db: AppDatabase = openDatabase(dir);
     db.prepare(
@@ -404,7 +404,7 @@ describe("corpus export - the human-supervision view", () => {
   });
 
   it("reads nothing and writes nothing through the CLI while the gate is shut, and prints no bodies", () => {
-    const dir = scratchDir("infinitary-hs-cli-");
+    const dir = scratchDir("miko-crew-hs-cli-");
     buildUserData(dir);
     const out = join(dir, "pack");
     const said: string[] = [];

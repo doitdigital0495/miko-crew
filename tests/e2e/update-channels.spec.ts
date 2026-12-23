@@ -412,7 +412,7 @@ test("a deb copy on an old alpha chooses Stable in Settings and is offered the s
     .toMatchObject({ channel: "stable", latestVersion: "0.8.13" });
 });
 
-// INF-8407: the reported PC was a window controlling Infinitary on another
+// INF-8407: the reported PC was a window controlling Miko Crew on another
 // computer. Its Update channel row belongs to its own copy: the choice saves
 // in its own data folder and leaves the computer it controls alone.
 test("a deb window controlling another computer chooses its own channel", async () => {

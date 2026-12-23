@@ -125,7 +125,7 @@ sealed class PhoneCardFileRefusal(message: String) : Exception(message) {
 }
 
 /**
- * Opening a card's file: it is read from the computer a piece of 1 MB at a time (`inf:cards:file`, the read the desktop's
+ * Opening a card's file: it is read from the computer a piece of 1 MB at a time (`miko:cards:file`, the read the desktop's
  * Save makes), each piece checked against the card's reference, into a part file in a folder of its own; only once its
  * sha256 matches does it take its name. A refusal, a mismatch or Cancel leaves nothing behind.
  */
@@ -208,7 +208,7 @@ class PhoneCardFileOpening(private val store: PhoneCardFileStore, private val sc
     /** The running read, for a test to await. */
     val pending: Job? get() = fetch
 
-    /** [read] asks the computer for the piece of [file] at an offset (`inf:cards:file`). */
+    /** [read] asks the computer for the piece of [file] at an offset (`miko:cards:file`). */
     fun start(file: PhoneCardFile, read: suspend (Int) -> JsonElement) {
         fetch?.cancel()
         _state.value.shown?.let(store::remove)
@@ -222,7 +222,7 @@ class PhoneCardFileOpening(private val store: PhoneCardFileStore, private val sc
 
     /**
      * A panel's `files.show` (docs/android.md, "Files a panel shows"): [read] asks the computer for the piece of the kept
-     * file [id] at an offset (`inf:plugins:kept-file`). From the press the strip waits with Cancel, since a read waits for
+     * file [id] at an offset (`miko:plugins:kept-file`). From the press the strip waits with Cancel, since a read waits for
      * the computer to be in reach; the first piece names the file, and the read goes on from it as a card's does. [answer]
      * hears true once that piece names the file asked for, and false when one already reads or shows, or Cancel, the page
      * going, a refusal or a piece that is not that file stopped it first.

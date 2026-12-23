@@ -155,7 +155,7 @@ async function reviewedBuilder(options: { card?: boolean; ask?: boolean } = {}) 
     showMergeCard: async () => {
       await bindTool(EMIT_CARD_TOOL, specs[0] as CrewmateSpec).run({
         title: "The repair set merges at the reviewed version",
-        body: `<h3>Why</h3><p>The held batch needs one repair set.</p><h3>What changed</h3><p>The fixes travel together.</p><h3>Before</h3><p>Each fix went alone.</p><h3>After</h3><p>One set carries them.</p><p data-inf-no-picture>Nothing on screen changes.</p>`,
+        body: `<h3>Why</h3><p>The held batch needs one repair set.</p><h3>What changed</h3><p>The fixes travel together.</p><h3>Before</h3><p>Each fix went alone.</p><h3>After</h3><p>One set carries them.</p><p data-miko-no-picture>Nothing on screen changes.</p>`,
         actions: [{ id: "merge", default: true, effect: { kind: "merge", after: "close" } }],
         risk: Object.fromEntries(
           ["blast", "behavior", "undo", "evidence", "sensitivity", "novelty", "deps"].map(

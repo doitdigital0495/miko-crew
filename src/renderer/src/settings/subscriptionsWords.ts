@@ -95,7 +95,7 @@ export const PERSONAL_RESOURCES_WORDS = {
 
 /**
  * Where each provider's credits are switched on, bought and limited: the
- * place the row points to, since Infinitary changes none of it.
+ * place the row points to, since Miko Crew changes none of it.
  */
 export const CREDITS_SITE: Record<string, string> = {
   claude: "claude.ai",
@@ -127,7 +127,7 @@ export function creditsLine(
 
 /**
  * The row's one line about saved resets (docs/quota.md, "Saved resets"):
- * how many the account holds and where they are used, since Infinitary
+ * how many the account holds and where they are used, since Miko Crew
  * uses none. An unknown count, or none, says nothing.
  */
 export function savedResetsLine(provider: string, savedResets: QuotaSavedResetsView | undefined) {

@@ -1,6 +1,6 @@
 /** The commit status the check sets. */
 export const STATUS: string;
-/** no-mistakes' signature line, which Infinitary's record carries. */
+/** no-mistakes' signature line, which Miko Crew's record carries. */
 export const SIGNATURE: string;
 /** The start of a v1 record. */
 export const RECORD_PREFIX: string;

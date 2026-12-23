@@ -41,7 +41,7 @@ describe("RepoRegistry adding back a removed project", () => {
 
   /** A remote with one commit, whose clone is named `name`. */
   async function remote(name = "field-notes"): Promise<string> {
-    const origin = join(scratchDir("infinitary-origin-"), name);
+    const origin = join(scratchDir("miko-crew-origin-"), name);
     mkdirSync(origin);
     await git(origin, ["init", "-q", "-b", "main"]);
     await git(origin, [...APP_GIT_IDENTITY, "commit", "-q", "--allow-empty", "-m", "chore: init"]);
@@ -49,11 +49,11 @@ describe("RepoRegistry adding back a removed project", () => {
   }
 
   beforeEach(() => {
-    vi.stubEnv("HOME", scratchDir("infinitary-git-home-"));
+    vi.stubEnv("HOME", scratchDir("miko-crew-git-home-"));
     vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
     db = openInMemoryDatabase();
-    appData = realpathSync(scratchDir("infinitary-app-data-"));
+    appData = realpathSync(scratchDir("miko-crew-app-data-"));
     fleetRoot = join(appData, "fleet");
   });
 
@@ -161,7 +161,7 @@ describe("RepoRegistry adding back a removed project", () => {
 
   it("links the folder left in a chosen projects folder, and links it from the fleet root again", async () => {
     const registry = registryOn();
-    const chosen = realpathSync(scratchDir("infinitary-projects-"));
+    const chosen = realpathSync(scratchDir("miko-crew-projects-"));
     registry.setProjectsFolder(chosen);
     const origin = await remote();
     const first = await registry.setup({ kind: "clone", origin });
@@ -181,7 +181,7 @@ describe("RepoRegistry adding back a removed project", () => {
     const origin = await remote();
     const first = await registry.setup({ kind: "clone", origin });
     registry.unregister(first.repo.id);
-    const chosen = realpathSync(scratchDir("infinitary-projects-"));
+    const chosen = realpathSync(scratchDir("miko-crew-projects-"));
     registry.setProjectsFolder(chosen);
 
     const again = await registry.setup({ kind: "clone", origin });
@@ -232,7 +232,7 @@ describe("RepoRegistry adding back a removed project", () => {
 
   it("still refuses a link, a folder inside a project and the personal workspace in the fleet root", async () => {
     const registry = registryOn();
-    const elsewhere = scratchDir("infinitary-elsewhere-");
+    const elsewhere = scratchDir("miko-crew-elsewhere-");
     mkdirSync(fleetRoot, { recursive: true });
     symlinkSync(elsewhere, join(fleetRoot, "pointer"));
     const origin = await remote();

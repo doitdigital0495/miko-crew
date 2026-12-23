@@ -206,7 +206,7 @@ describe("the cleanup looks' process reads", () => {
   const outputs: Output[] = [];
 
   beforeAll(async () => {
-    const root = scratchDir("infinitary-cleanup-reads-");
+    const root = scratchDir("miko-crew-cleanup-reads-");
     const random = generator(SEED);
     for (let at = 0; at < PROGRAMS; at += 1) planted.push(await plant(root, random));
     const reads = namedReads();

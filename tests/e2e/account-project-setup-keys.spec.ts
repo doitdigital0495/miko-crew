@@ -15,7 +15,7 @@ const logins = [
 ] as const;
 
 async function launchWithClaude(existing: readonly (typeof logins)[number][] = []) {
-  const userDataDir = scratchDir("infinitary-account-project-setup-");
+  const userDataDir = scratchDir("miko-crew-account-project-setup-");
   seedAccountRoot(userDataDir);
   for (const { id } of existing) seedAccountStore(userDataDir, CLAUDE_PROVIDER_ID, id);
   seedAccountRegistry(

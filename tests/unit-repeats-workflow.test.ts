@@ -11,7 +11,7 @@ const needs = { "code-checks": { outputs: { "reach-parts": "" } } };
 // An internal pull request of a task branch: the head repository is this one, not a batch.
 const internalPull = {
   repository: "infinitary-labs/infinitary-apps",
-  head_ref: "inf/ordinary",
+  head_ref: "miko/ordinary",
   base_ref: "main",
   event: {
     repository: { default_branch: "main" },

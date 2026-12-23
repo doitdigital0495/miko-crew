@@ -51,7 +51,7 @@ let mainHead: string;
 test.describe.configure({ mode: "serial" });
 
 test.beforeAll(async () => {
-  const userDataDir = scratchDir("infinitary-firstmate-gap-card-");
+  const userDataDir = scratchDir("miko-crew-firstmate-gap-card-");
   const repo = seedRepo(userDataDir);
   mainHead = repo.branchHead("main");
   github = await startGitHubStub();
@@ -112,7 +112,7 @@ test("the first mate's card bound to a task's gaps accepts exactly the ticked on
   await expect(shownCard(page, FM_GAP_CARD)).toBeVisible({ timeout: 60_000 });
   await showCard(page, FM_GAP_CARD);
   const frame = cardBody(page, FM_GAP_CARD);
-  await expect(frame.locator('input[name="inf-accepted-gaps"]')).toHaveCount(SWITCH_CHECKS.length);
+  await expect(frame.locator('input[name="miko-accepted-gaps"]')).toHaveCount(SWITCH_CHECKS.length);
   for (const [, action] of SWITCH_CHECKS) await expect(frame.getByLabel(action)).not.toBeChecked();
 
   const [ticked, held] = SWITCH_CHECKS;

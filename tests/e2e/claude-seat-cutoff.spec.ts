@@ -229,7 +229,7 @@ test("a message the paused seat keeps after its card is put away says it is save
 test("a lost sign-in pauses the seat, and signing in again on this Mac answers the kept words", async () => {
   const mock = await startMockProvider();
   mockProvider = mock;
-  const homeDir = scratchDir("infinitary-home-");
+  const homeDir = scratchDir("miko-crew-home-");
   launched = await launchClaudeSeat({ mockProvider: mock, homeDir });
   const { page, userDataDir } = launched;
   mock.cutClaudeSeat({ class: "signed_out" });
@@ -275,7 +275,7 @@ test("a reply under the paused seat's card is kept, and the card stays until the
   const title = firstmatePauseTitle("signed_out", "Claude");
   const mock = await startMockProvider({ scenarios: [downCardReply(title)] });
   mockProvider = mock;
-  const homeDir = scratchDir("infinitary-home-");
+  const homeDir = scratchDir("miko-crew-home-");
   launched = await launchClaudeSeat({ mockProvider: mock, homeDir });
   const { page, userDataDir } = launched;
   mock.cutClaudeSeat({ class: "signed_out" });
@@ -377,7 +377,7 @@ test("a spent allowance pauses with its reset, asks to move to Codex, and tries 
 test("a spent allowance's Recheck allowance, by key, keeps the card on one login, and a reading after a switch answers the kept words once", async () => {
   const mock = await startMockProvider();
   mockProvider = mock;
-  const homeDir = scratchDir("infinitary-home-");
+  const homeDir = scratchDir("miko-crew-home-");
   let remaining = 80;
   const resetsAt = new Date(Date.now() + 2 * 3600_000).toISOString();
   usageServer = createServer((_request, response) => {

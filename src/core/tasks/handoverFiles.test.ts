@@ -27,7 +27,7 @@ import { TaskTempFiles } from "./taskTemp";
 const SECRET = `client_secret=${createHash("sha256").update("INF-992").digest("hex")}`;
 
 function clientFile(): string {
-  const file = join(scratchDir("infinitary-handover-source-"), "client secret.json");
+  const file = join(scratchDir("miko-crew-handover-source-"), "client secret.json");
   writeFileSync(file, `{"installed":{"${SECRET}"}}\n`);
   return file;
 }
@@ -35,7 +35,7 @@ function clientFile(): string {
 describe("files one task hands another", () => {
   it("keeps a verified private copy of a reported file and delivers it into a hand-over folder", async () => {
     const source = clientFile();
-    const out = join(scratchDir("infinitary-handover-out-"), "handover-out");
+    const out = join(scratchDir("miko-crew-handover-out-"), "handover-out");
     const [kept] = await keepHandoverFiles([source], out);
     const sha256 = createHash("sha256").update(readFileSync(source)).digest("hex");
     expect(kept).toEqual({
@@ -50,7 +50,7 @@ describe("files one task hands another", () => {
     await expect(verifyHandoverFiles(out, kept ? [kept] : [])).resolves.toBeUndefined();
 
     const [listed] = await keptHandoverFiles(out);
-    const into = join(scratchDir("infinitary-handover-in-"), "temp", "handover");
+    const into = join(scratchDir("miko-crew-handover-in-"), "temp", "handover");
     const delivered = await deliverHandoverFile(listed?.path ?? "", into, listed?.file ?? "");
     expect(delivered).toBe(join(into, kept?.file ?? ""));
     expect(readFileSync(delivered)).toEqual(readFileSync(source));
@@ -63,7 +63,7 @@ describe("files one task hands another", () => {
     const source = clientFile();
     const recorded = createHash("sha256").update(readFileSync(source)).digest("hex");
     writeFileSync(source, "changed after the message kept it\n");
-    const into = join(scratchDir("infinitary-handover-in-"), "temp", "handover");
+    const into = join(scratchDir("miko-crew-handover-in-"), "temp", "handover");
     const file = `${recorded.slice(0, 16)}-client_secret.json`;
     await expect(deliverHandoverFile(source, into, file, recorded)).rejects.toThrow(
       "A handed file changed while it was copied; report it again.",
@@ -73,8 +73,8 @@ describe("files one task hands another", () => {
 
   it("refuses what is not one whole file, naming the path and never the content", async () => {
     const source = clientFile();
-    const out = join(scratchDir("infinitary-handover-out-"), "handover-out");
-    const empty = join(scratchDir("infinitary-handover-empty-"), "empty.txt");
+    const out = join(scratchDir("miko-crew-handover-out-"), "handover-out");
+    const empty = join(scratchDir("miko-crew-handover-empty-"), "empty.txt");
     writeFileSync(empty, "");
     const refusals = await Promise.all(
       [["client secret.json"], [join(source, "..")], [`${source}.gone`], [empty]].map((paths) =>
@@ -103,7 +103,7 @@ describe("files one task hands another", () => {
     // The session audit's finding: 3 of 10 hand-overs in a day were lost,
     // because the source task closed before the first mate's steer handed
     // its files on. A hand-over after the close must still arrive.
-    const paths = appPathsFor(scratchDir("infinitary-handover-close-"));
+    const paths = appPathsFor(scratchDir("miko-crew-handover-close-"));
     let now = 1;
     const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => now, strict: true });
     seedTask(tasks, { id: "t-here", title: "Find the W-9", status: "cancelled" });
@@ -132,7 +132,7 @@ describe("files one task hands another", () => {
       expect(await keptHandoverFiles(crewmateHandoverDir(paths, id))).toHaveLength(1);
 
     const [listed] = await keptHandoverFiles(crewmateHandoverDir(paths, "t-here"));
-    const into = join(scratchDir("infinitary-handover-in-"), "temp", "handover");
+    const into = join(scratchDir("miko-crew-handover-in-"), "temp", "handover");
     const delivered = await deliverHandoverFile(listed?.path ?? "", into, listed?.file ?? "");
     expect(readFileSync(delivered)).toEqual(readFileSync(source));
 

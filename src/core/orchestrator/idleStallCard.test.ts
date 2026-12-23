@@ -23,7 +23,7 @@ function stalledTask(pullRequest?: { prNumber: number; prUrl: string }) {
   const record = seedTask(tasks, {
     id: "chart",
     title: "Draw the chart's legend",
-    branch: "inf/draw-chart-legend",
+    branch: "miko/draw-chart-legend",
     status: "idle",
     createdAt: T0,
   });
@@ -56,7 +56,7 @@ describe("the host's stall card", () => {
   it("links the pull request the task's record names", () => {
     const [card] = stalledTask({ prNumber: 412, prUrl: PR_URL });
     expect(card?.body).toContain(
-      `<p>Its pull request is <a class="inf-mono" href="${PR_URL}">PR #412</a>.</p>`,
+      `<p>Its pull request is <a class="miko-mono" href="${PR_URL}">PR #412</a>.</p>`,
     );
   });
 

@@ -28,7 +28,7 @@ export type AppProcess = {
   elapsed: string;
   /** `ps`'s state letters: S sleeping, R running, U waiting uninterruptibly, T stopped, Z ended and not yet reaped. */
   state: string;
-  /** Its program's name, such as Infinitary or Infinitary Helper (GPU). */
+  /** Its program's name, such as Miko Crew or Miko Crew Helper (GPU). */
   program: string;
   /**
    * `main` for the app's own process; `child` for the app's program started by another of

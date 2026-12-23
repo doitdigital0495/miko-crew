@@ -14,7 +14,7 @@ import { BATCH_WORDS } from "./batches";
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "inf/parser-dates",
+  branch: "miko/parser-dates",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -22,7 +22,7 @@ const PARSER: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "inf/export-csv",
+  branch: "miko/export-csv",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",
@@ -30,7 +30,7 @@ const EXPORT: BatchChange = {
 };
 const LEGEND: BatchChange = {
   taskId: "t-legend",
-  branch: "inf/chart-legend",
+  branch: "miko/chart-legend",
   head: "0f9e8d7c6b5a49382716f5e4d3c2b1a009182736",
   title: "fix(chart): keep the legend inside the chart",
   body: "- The legend no longer overlaps the bars.",

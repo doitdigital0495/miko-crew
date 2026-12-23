@@ -93,12 +93,12 @@ describe("the reader's approval card with an offer row", () => {
   it("draws the row whole with its choice set to Start now, outside the ticked writes", () => {
     const card = readerApprovalCard([WRITE, BUILD], { id: "reader", title: "Triage the issues" });
     const doc = parse(card.body ?? "");
-    const [row] = all(doc, (node) => node.attribs?.["data-inf-build-row"] === BUILD.id);
-    expect(textOf(all(row, hasClass("inf-ask-name"))[0])).toBe(BUILD.title);
+    const [row] = all(doc, (node) => node.attribs?.["data-miko-build-row"] === BUILD.id);
+    expect(textOf(all(row, hasClass("miko-ask-name"))[0])).toBe(BUILD.title);
     const [link] = all(row, (node) => node.name === "a");
     expect(link?.attribs?.href).toBe(BUILD.issueUrl);
     expect(textOf(link)).toBe("Issue #7");
-    expect(textOf(all(row, hasClass("inf-build-facts"))[0])).toBe("Issue #7 · Reproduce first");
+    expect(textOf(all(row, hasClass("miko-build-facts"))[0])).toBe("Issue #7 · Reproduce first");
     expect(all(row, (node) => node.name === "dd").map(textOf)).toEqual([BUILD.goal, BUILD.why]);
     const radios = all(row, (node) => node.attribs?.type === "radio");
     expect(
@@ -108,9 +108,9 @@ describe("the reader's approval card with an offer row", () => {
         "checked" in (radio.attribs ?? {}),
       ]),
     ).toEqual([
-      [`inf-build-${BUILD.id}`, "start", true],
-      [`inf-build-${BUILD.id}`, "later", false],
-      [`inf-build-${BUILD.id}`, "skip", false],
+      [`miko-build-${BUILD.id}`, "start", true],
+      [`miko-build-${BUILD.id}`, "later", false],
+      [`miko-build-${BUILD.id}`, "skip", false],
     ]);
     expect(all(row, (node) => node.name === "label").map((label) => textOf(label).trim())).toEqual([
       "Start now",
@@ -118,9 +118,9 @@ describe("the reader's approval card with an offer row", () => {
       "Don't file",
     ]);
     // The write keeps its tick and the tally counts it alone.
-    expect(all(doc, hasClass("inf-ask"))).toHaveLength(1);
+    expect(all(doc, hasClass("miko-ask"))).toHaveLength(1);
     expect(card.title).toBe("Allow writes on GitHub?");
-    const buttons = all(doc, hasClass("inf-asks-buttons")).at(-1);
+    const buttons = all(doc, hasClass("miko-asks-buttons")).at(-1);
     expect((buttons?.children ?? []).filter((node) => node.name === "dt").map(textOf)).toEqual([
       "Only this time",
       "Not now",
@@ -130,7 +130,7 @@ describe("the reader's approval card with an offer row", () => {
   it("says once under the rows what each choice does, in the runbook's words", () => {
     const card = readerApprovalCard([BUILD, IDEA], { id: "reader", title: "Triage the issues" });
     const doc = parse(card.body ?? "");
-    const [help] = all(doc, (node) => node.attribs?.["data-inf-offer-help"] !== undefined);
+    const [help] = all(doc, (node) => node.attribs?.["data-miko-offer-help"] !== undefined);
     expect(all(help, (node) => node.name === "dt").map(textOf)).toEqual([
       "Start now",
       "Keep for later",
@@ -138,8 +138,8 @@ describe("the reader's approval card with an offer row", () => {
       "Welcome a pull request",
     ]);
     expect(all(help, (node) => node.name === "dd").map(textOf)).toContain("Files nothing.");
-    const [idea] = all(doc, (node) => node.attribs?.["data-inf-build-row"] === IDEA.id);
-    expect(textOf(all(idea, hasClass("inf-build-facts"))[0])).toBe("Issue #7 · Plan first");
+    const [idea] = all(doc, (node) => node.attribs?.["data-miko-build-row"] === IDEA.id);
+    expect(textOf(all(idea, hasClass("miko-build-facts"))[0])).toBe("Issue #7 · Plan first");
     expect(
       all(idea, (node) => node.attribs?.type === "radio").map((radio) => radio.attribs?.value),
     ).toEqual(["start", "later", "welcome", "skip"]);
@@ -150,23 +150,23 @@ describe("the reader's approval card with an offer row", () => {
     const card = readerApprovalCard([unread], { id: "reader", title: "Triage the issues" });
     const doc = parse(card.body ?? "");
     expect(all(doc, (node) => node.attribs?.type === "radio")).toEqual([]);
-    expect(all(doc, (node) => node.attribs?.["data-inf-offer-help"] !== undefined)).toEqual([]);
+    expect(all(doc, (node) => node.attribs?.["data-miko-offer-help"] !== undefined)).toEqual([]);
   });
 
   it("names the card for offer rows when it holds no write", () => {
     const card = readerApprovalCard([BUILD], { id: "reader", title: "Triage the issues" });
     expect(card.title).toBe("File tasks from GitHub issues?");
     const doc = parse(card.body ?? "");
-    expect(all(doc, hasClass("inf-asks-tally"))).toEqual([]);
+    expect(all(doc, hasClass("miko-asks-tally"))).toEqual([]);
     // No row has a tick, so the legend keeps only Not now's line.
-    const buttons = all(doc, hasClass("inf-asks-buttons")).at(-1);
+    const buttons = all(doc, hasClass("miko-asks-buttons")).at(-1);
     expect((buttons?.children ?? []).filter((node) => node.name === "dt").map(textOf)).toEqual([
       "Not now",
     ]);
   });
 
   it("reads each row's pick from the click, and Start now where it carries none", () => {
-    const field = `inf-build-${BUILD.id}`;
+    const field = `miko-build-${BUILD.id}`;
     const offer = BUILD.offer ?? offerOf("reproduce", BUILD);
     const pick = (answers: Parameters<typeof buildRowChoiceOf>[0]) =>
       buildRowChoiceOf(answers, BUILD.id, offer)?.id;
@@ -189,7 +189,7 @@ describe("an offer row's From now on", () => {
       { id: "reader", title: "Triage the issues" },
       { rule: "Outside intake" },
     );
-    const boxes = all(parse(card.body ?? ""), hasClass("inf-build-always"));
+    const boxes = all(parse(card.body ?? ""), hasClass("miko-build-always"));
     expect(boxes.map((label) => textOf(label).trim())).toEqual([
       "From now on, file every bug “Outside intake” asks to reproduce this way, with no card",
       "From now on, file every idea “Outside intake” asks to plan this way, with no card",
@@ -197,7 +197,7 @@ describe("an offer row's From now on", () => {
     const [input] = all(boxes[0], (node) => node.name === "input");
     expect(input?.attribs).toMatchObject({
       type: "checkbox",
-      name: `inf-build-always-${BUILD.id}`,
+      name: `miko-build-always-${BUILD.id}`,
       value: "always",
     });
     expect("checked" in (input?.attribs ?? {})).toBe(false);
@@ -205,13 +205,13 @@ describe("an offer row's From now on", () => {
 
   it("is not drawn on a reader no turned-on rule started", () => {
     const card = readerApprovalCard([BUILD], { id: "reader", title: "Triage the issues" });
-    expect(all(parse(card.body ?? ""), hasClass("inf-build-always"))).toEqual([]);
+    expect(all(parse(card.body ?? ""), hasClass("miko-build-always"))).toEqual([]);
   });
 
   it("reads ticked only when the click carries it", () => {
-    const field = `inf-build-always-${BUILD.id}`;
+    const field = `miko-build-always-${BUILD.id}`;
     expect(buildRowAlwaysOf([{ name: field, values: ["always"] }], BUILD.id)).toBe(true);
-    expect(buildRowAlwaysOf([{ name: `inf-build-${BUILD.id}`, values: ["later"] }], BUILD.id)).toBe(
+    expect(buildRowAlwaysOf([{ name: `miko-build-${BUILD.id}`, values: ["later"] }], BUILD.id)).toBe(
       false,
     );
     expect(buildRowAlwaysOf(undefined, BUILD.id)).toBe(false);

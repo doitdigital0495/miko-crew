@@ -11,12 +11,12 @@ it. Everything below exists to make that automatic.
 
 This file is the one copy of how a panel is built: its shape, what the compiler
 admits, the store, actions, cards, presence, what it should look like, and the
-checks before you report. Look up a type you use in `infinitary-env.d.ts` beside the workspace
-instructions (the `@infinitary/contracts` module). Do not read that file from
+checks before you report. Look up a type you use in `miko-crew-env.d.ts` beside the workspace
+instructions (the `@mikocrew/contracts` module). Do not read that file from
 top to bottom.
 
 The visual rules a panel needs are in this file. The design skill next to this
-one (`.claude/skills/infinitary-design/`) is the same skill the crewmates
+one (`.claude/skills/miko-crew-design/`) is the same skill the crewmates
 who build the app follow. Open `tokens/` when you need a token, and the
 component file for a component you are unsure of. Do not read `readme.md`
 unless the panel draws the character, the crew, or the first launch.
@@ -48,12 +48,12 @@ An extension is one directory `<id>/` (kebab-case: `open-prs`, `tokyo-clock`) ho
 
 The host compiles every file on save and refuses anything off this list, naming the file:
 
-- `panel.tsx` and the files it reaches: `react`, `react/jsx-runtime`, `@infinitary/ui`
+- `panel.tsx` and the files it reaches: `react`, `react/jsx-runtime`, `@mikocrew/ui`
   (the app's own component library), local files inside the extension directory, and a
   local stylesheet as text: `import styles from "./board.css"`, then `<style>{styles}</style>`.
 - `server.ts` and the files it reaches: `node:*` built-ins, local files inside the
   extension directory.
-- Either: `import type { ... } from "@infinitary/contracts"` - types only.
+- Either: `import type { ... } from "@mikocrew/contracts"` - types only.
 
 No npm packages, no path outside the extension directory (a `..` or a symlink is the same
 escape), no dynamic `import()`. A refused file leaves the panel absent until it compiles.
@@ -161,7 +161,7 @@ gets on a schedule - with each one's state and next run). In the panel, `reads.s
 `reads.subscribe("tasks.detail", { id }, listener)`, `reads.subscribe("tasks.search", { query },
 listener)` - delivers the current value at once and
 again on every change, and returns the unsubscribe; a name the manifest did not declare
-throws. Values are read-only and typed in `infinitary-env.d.ts` (`PanelReadValue`). A server
+throws. Values are read-only and typed in `miko-crew-env.d.ts` (`PanelReadValue`). A server
 module has no reads.
 
 `settings.current` reads the captain's app settings a panel may show, by name: declare it in `reads`, then call `reads.subscribe("settings.current", { names: ["ambient-music", "theme"] }, listener)`.
@@ -289,7 +289,7 @@ beside a command that would open it. With neither, the panel shows whenever it c
 
 The panel title, the collapse control, the attribution mark, the rail width and placement
 are the host's; a rail holds any number of panels. A panel styles only its own body, from the
-design tokens (`var(--fg-1)`, `var(--space-2)`, ...) and `@infinitary/ui`.
+design tokens (`var(--fg-1)`, `var(--space-2)`, ...) and `@mikocrew/ui`.
 
 ## What a panel is
 
@@ -325,7 +325,7 @@ empty one.
 
 ## The library
 
-`@infinitary/ui` is the app's own components - literally the modules the app
+`@mikocrew/ui` is the app's own components - literally the modules the app
 renders with, served from the host - so a panel cannot drift from the app even
 by a pixel. Build from these before you write your own markup:
 
@@ -358,8 +358,8 @@ stage's furniture. They are exported because the library is one barrel; they
 are not panel material, and a panel that renders one looks broken.
 
 ```tsx
-import type { PanelProps } from "@infinitary/contracts";
-import { Empty, MicroLabel, Row } from "@infinitary/ui";
+import type { PanelProps } from "@mikocrew/contracts";
+import { Empty, MicroLabel, Row } from "@mikocrew/ui";
 import { useEffect, useState } from "react";
 
 export default function Panel({ store }: PanelProps) {

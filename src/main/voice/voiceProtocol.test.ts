@@ -10,7 +10,7 @@ import type { VoiceModelService } from "./voiceModelService";
 import { handleVoiceModelProtocol } from "./voiceProtocol";
 
 it("gives Chromium a scoped file with content and CORS headers, and refuses invalid paths", async () => {
-  const file = join(scratchDir("infinitary-voice-protocol-"), "config.json");
+  const file = join(scratchDir("miko-crew-voice-protocol-"), "config.json");
   const contents = '{"model_type":"whisper"}';
   writeFileSync(file, contents);
   const resolveModelFile = vi.fn((path: string) => {

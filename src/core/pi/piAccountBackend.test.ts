@@ -120,7 +120,7 @@ function turn(): Promise<void> {
 }
 
 function vault(idleMs = 30, totalMs = OUT_OF_PLAY_MS) {
-  const paths = appPathsFor(scratchDir("infinitary-pi-login-"));
+  const paths = appPathsFor(scratchDir("miko-crew-pi-login-"));
   return AccountVault.create(paths, {
     pi: new PiAccountBackend({ loginIdleTimeoutMs: idleMs, loginTimeoutMs: totalMs }),
   });
@@ -197,7 +197,7 @@ describe("PiAccountBackend login hang", () => {
       release = resolve;
     });
     fakes.beforeCreate = () => held;
-    const paths = appPathsFor(scratchDir("infinitary-pi-login-"));
+    const paths = appPathsFor(scratchDir("miko-crew-pi-login-"));
     const v = AccountVault.create(paths, {
       pi: new PiAccountBackend({ loginIdleTimeoutMs: 500, loginTimeoutMs: 30 }),
     });
@@ -370,7 +370,7 @@ describe("PiAccountBackend Copilot account name (INF-838)", () => {
   }
 
   function namingVault(http: QuotaHttp) {
-    return AccountVault.create(appPathsFor(scratchDir("infinitary-pi-name-")), {
+    return AccountVault.create(appPathsFor(scratchDir("miko-crew-pi-name-")), {
       pi: new PiAccountBackend({ http }),
     });
   }
@@ -423,7 +423,7 @@ describe("PiAccountBackend health/renew", () => {
     const ref = {
       providerId: "openai-codex",
       accountId: "acct_x",
-      dir: appPathsFor(scratchDir("infinitary-pi-health-")).accountsDir,
+      dir: appPathsFor(scratchDir("miko-crew-pi-health-")).accountsDir,
     };
     const health = await backend.health(ref);
     expect(health.state).toBe("degraded");

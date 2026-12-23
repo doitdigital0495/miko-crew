@@ -777,7 +777,7 @@ describe("the standing list", () => {
     const VERSION = "c85a434".padEnd(40, "0");
     const inLine = (taskId: string, at: number, extra: Partial<BatchChange> = {}): BatchChange => ({
       taskId,
-      branch: `inf/${taskId}`,
+      branch: `miko/${taskId}`,
       head: VERSION,
       title: "feat(phone): show where a task's time went",
       body: "Shows where a task's time went.",
@@ -951,7 +951,7 @@ describe("the standing list", () => {
       });
     const change = (taskId: string, at: number, after?: string): BatchChange => ({
       taskId,
-      branch: `inf/${taskId}`,
+      branch: `miko/${taskId}`,
       head: taskId.padEnd(40, "0"),
       title: `feat(android): ${taskId}`,
       body: "Android work.",
@@ -968,7 +968,7 @@ describe("the standing list", () => {
       kept: MergeAuthorization,
       delivery: Partial<TaskDelivery> = {},
     ) => {
-      const branch = `inf/${id}`;
+      const branch = `miko/${id}`;
       const task = seedTask(f.tasks, {
         id,
         title: id,
@@ -1109,7 +1109,7 @@ describe("the standing list", () => {
         head: "8".repeat(40),
         at: STOPPED,
       });
-      approved(f, "alone", { ...elsewhere, target: { ...elsewhere.target, branch: "inf/other" } });
+      approved(f, "alone", { ...elsewhere, target: { ...elsewhere.target, branch: "miko/other" } });
       let ids = f.read().rows.map((row) => row.taskId);
       expect(ids).not.toContain("repaired");
       expect(ids).not.toContain("alone");

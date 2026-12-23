@@ -124,14 +124,14 @@ export async function showCard(title: string): Promise<void> {
  * the stack the core holds now, and each drawn update is accepted.
  */
 export function answerStack(bridge: FakeBridge, home: Answers): void {
-  const listed = home["inf:cards:list"];
+  const listed = home["miko:cards:list"];
   if (!Array.isArray(listed)) throw new Error("The seeded home read no cards");
   let cards = listed;
-  bridge.answer("inf:cards:close", (id) => {
+  bridge.answer("miko:cards:close", (id) => {
     cards = cards.filter((card) => card.id !== id);
     const held = cards;
-    setTimeout(() => bridge.push("inf:cards", held));
+    setTimeout(() => bridge.push("miko:cards", held));
     return { ok: true };
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
 }

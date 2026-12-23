@@ -96,7 +96,7 @@ async function buildRowTask(page: Page) {
  * to 'start now'"), and nothing is filed before the captain's click.
  */
 export async function expectBuildRowShown(page: Page, body: FrameLocator): Promise<void> {
-  const build = body.locator("[data-inf-build-row]");
+  const build = body.locator("[data-miko-build-row]");
   await expect(build).toHaveCount(1, { timeout: 45_000 });
   const row = UNSAFE_DATA_READER_BUILD_ROW;
   for (const words of [row.title, row.goal, row.why, REPRODUCE_WORDS.label])
@@ -117,7 +117,7 @@ export async function expectBuildRowShown(page: Page, body: FrameLocator): Promi
  * now it came with, and approves `card` with Only this time.
  */
 export async function approveBuildRowLater(card: Locator, body: FrameLocator): Promise<void> {
-  const later = body.locator("[data-inf-build-row]").getByRole("radio", {
+  const later = body.locator("[data-miko-build-row]").getByRole("radio", {
     name: REPRODUCE_WORDS.choices.later?.label,
   });
   await pressKey(later, " ");

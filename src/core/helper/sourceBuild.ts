@@ -42,7 +42,7 @@ import {
 /**
  * Building the home's source here (docs/helper.md, "Building the home's
  * source"): a home run from source asks a Mac that runs work for it to run
- * the same commit (`inf:source:build`). This computer gets the home's
+ * the same commit (`miko:source:build`). This computer gets the home's
  * committed tree at that commit with its own key (`FETCH_SOURCE_PATH`),
  * unpacks it in a private folder of its work folder, installs its packages
  * with its own pnpm, builds it, and writes what it built beside it

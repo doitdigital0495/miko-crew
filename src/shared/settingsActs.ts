@@ -63,8 +63,8 @@ export const settingsActs = {
     fields: ["stable", "alpha"],
     area: "general",
     tier: "asked",
-    change: "inf:update:channel",
-    current: "inf:update:status",
+    change: "miko:update:channel",
+    current: "miko:update:status",
     value: z.strictObject({ channel: updateChannelSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Which releases this app updates to, stable or alpha, when asked: alpha brings new things sooner and less tested. Only where this app chooses its own channel (choosable true).",
@@ -78,8 +78,8 @@ export const settingsActs = {
   "update-check": {
     area: "general",
     tier: "asked",
-    change: "inf:update:check",
-    current: "inf:update:status",
+    change: "miko:update:check",
+    current: "miko:update:status",
     value: z.strictObject({}),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Check for updates now, as Settings' Check for updates does, when asked: answers the newest version and whether it is newer than this one.",
@@ -112,8 +112,8 @@ export const settingsActs = {
   "models-check": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:models:check",
-    current: "inf:accounts:list",
+    change: "miko:models:check",
+    current: "miko:accounts:list",
     value: z.strictObject({ accountId: idSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Check one account for new models now, as its row's Check for new models does, when asked: reads that account's model list with no model turn and answers how it ended (checked, busy, signed-out, timed-out, missing, failed, or none when the account offers no check).",
@@ -139,24 +139,24 @@ export const settingsActs = {
   "inbox-link": {
     area: "integrations",
     tier: "asked",
-    change: "inf:integrations:inbox-link",
-    current: "inf:integrations:list",
+    change: "miko:integrations:inbox-link",
+    current: "miko:integrations:list",
     value: z.strictObject({}),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Make the Infinitary command's short name, as Settings → Integrations' link button does, when asked: only while its link is offered.",
+    line: "Make the Miko Crew command's short name, as Settings → Integrations' link button does, when asked: only while its link is offered.",
     toRequest: () => [],
     readValue: (current) => ({
       link:
         (current as IntegrationsView).integrations.find((entry) => entry.door)?.door?.link.state ??
         null,
     }),
-    done: (v) => `Infinitary command link ${v.link ?? "not offered"}`,
+    done: (v) => `Miko Crew command link ${v.link ?? "not offered"}`,
   },
   "panel-retry": {
     area: "panels",
     tier: "own-words",
-    change: "inf:plugins:retry",
-    current: "inf:plugins:personal:list",
+    change: "miko:plugins:retry",
+    current: "miko:plugins:personal:list",
     value: z.strictObject({ surface: idSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Start a panel's background work again after the app stopped it, as its Retry does, in the captain's own words: name the panel by its id from this action's current value.",
@@ -173,8 +173,8 @@ export const settingsActs = {
   "panel-ask-again": {
     area: "panels",
     tier: "asked",
-    change: "inf:plugins:ask-again",
-    current: "inf:plugins:personal:list",
+    change: "miko:plugins:ask-again",
+    current: "miko:plugins:personal:list",
     value: z.strictObject({
       surface: idSchema,
       integration: z.string().min(1).max(200),
@@ -202,8 +202,8 @@ export const settingsActs = {
     fields: ["id", "on"],
     area: "intelligence",
     tier: "asked",
-    change: "inf:decisions:use:set",
-    current: "inf:settings:decisions",
+    change: "miko:decisions:use:set",
+    current: "miko:settings:decisions",
     value: z.strictObject({ use: z.string().min(1).max(200) }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Turn off one way the app asks a decision model, by its use id, when asked. Turning one on stays with the captain in Settings, since it may need the captain's approval.",
@@ -229,8 +229,8 @@ export const settingsActs = {
   "private-site-remove": {
     area: "integrations",
     tier: "own-words",
-    change: "inf:browser:private-sites:remove",
-    current: "inf:browser:private-sites",
+    change: "miko:browser:private-sites:remove",
+    current: "miko:browser:private-sites",
     value: z.strictObject({ site: z.string().min(1).max(2_048) }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Take a private site off Settings → Integrations → Private sites, in the captain's own words: task browsers stop reaching it.",
@@ -253,8 +253,8 @@ export const settingsActs = {
     fields: ["kind", "kind=end-read", "id"],
     area: "general",
     tier: "own-words",
-    change: "inf:secrets:action",
-    current: "inf:secrets:view",
+    change: "miko:secrets:action",
+    current: "miko:secrets:view",
     value: z.strictObject({ id: z.string().min(1).max(200) }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "End a temporary permission to read secrets before it runs out, as its End now does, in the captain's own words: name it by its id from this action's current value.",
@@ -287,8 +287,8 @@ export const settingsActs = {
   "device-rename": {
     area: "general",
     tier: "asked",
-    change: "inf:devices:rename",
-    current: "inf:devices:list",
+    change: "miko:devices:rename",
+    current: "miko:devices:list",
     value: z.strictObject({
       deviceId: z.string().min(1).max(64),
       name: z.string().max(64).nullable(),
@@ -320,8 +320,8 @@ export const settingsActs = {
   "device-keep": {
     area: "general",
     tier: "asked",
-    change: "inf:devices:keep",
-    current: "inf:devices:list",
+    change: "miko:devices:keep",
+    current: "miko:devices:list",
     value: z.strictObject({ deviceId: idSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Keep a computer that waits to be removed once it is back (removal when-back), as its Keep it does, when asked: it stays on the list.",
@@ -334,8 +334,8 @@ export const settingsActs = {
   "home-move-cancel": {
     area: "general",
     tier: "asked",
-    change: "inf:home-move:cancel",
-    current: "inf:app:healthcheck",
+    change: "miko:home-move:cancel",
+    current: "miko:app:healthcheck",
     value: z.strictObject({}),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Cancel moving the first mate to another computer while the move runs, as its Cancel does, when asked: answers whether it stopped and what stays where.",
@@ -348,8 +348,8 @@ export const settingsActs = {
   "copy-stop": {
     area: "general",
     tier: "asked",
-    change: "inf:standby:name",
-    current: "inf:standby:list",
+    change: "miko:standby:name",
+    current: "miko:standby:list",
     value: z.strictObject({ deviceId: idSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Stop keeping a copy of the record on a computer, as turning off its Can run your first mate does, when asked. A computer whose Can control and Can take work are both off keeps its copy: removing it is device-remove. Starting one stays with the captain in Settings.",
@@ -376,8 +376,8 @@ export const settingsActs = {
   "device-fix-work": {
     area: "general",
     tier: "asked",
-    change: "inf:devices:fix-work",
-    current: "inf:devices:list",
+    change: "miko:devices:fix-work",
+    current: "miko:devices:list",
     value: z.strictObject({ deviceId: idSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Ask a Mac whose work has not finished setting up (workSetup) to set it up again, as its Fix it does, when asked: only while its window is connected.",
@@ -393,8 +393,8 @@ export const settingsActs = {
   "device-try-again": {
     area: "general",
     tier: "asked",
-    change: "inf:devices:try-again",
-    current: "inf:devices:list",
+    change: "miko:devices:try-again",
+    current: "miko:devices:list",
     value: z.strictObject({ deviceId: idSchema.optional() }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Try this computer's own SSH connection to a computer added by its address again now, as its Try again does, when asked; with no deviceId, every one it stopped trying.",
@@ -410,11 +410,11 @@ export const settingsActs = {
   "device-restart": {
     area: "general",
     tier: "asked",
-    change: "inf:devices:restart",
-    current: "inf:devices:list",
+    change: "miko:devices:restart",
+    current: "miko:devices:list",
     value: z.strictObject({ deviceId: idSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Restart Infinitary on a computer that runs work, as its Restart Infinitary does, when asked: its crew's work is saved first for at most a minute, then it restarts over this computer's SSH (restartBy ssh) or by an order over its connection (restartBy connection), and the answer comes once it is back or three minutes pass. restartNot says why one cannot be restarted now: busy (an update, a move, a removal or a restart settles it), other-firstmate, out-of-reach, or no-work (it runs no work). An Infinitary too old to restart this way is refused as update-instead: updating starts it again.",
+    line: "Restart Miko Crew on a computer that runs work, as its Restart Miko Crew does, when asked: its crew's work is saved first for at most a minute, then it restarts over this computer's SSH (restartBy ssh) or by an order over its connection (restartBy connection), and the answer comes once it is back or three minutes pass. restartNot says why one cannot be restarted now: busy (an update, a move, a removal or a restart settles it), other-firstmate, out-of-reach, or no-work (it runs no work). A Miko Crew too old to restart this way is refused as update-instead: updating starts it again.",
     toRequest: (v) => [v.deviceId],
     readValue: (current) => ({
       devices: (current as DeviceView[]).map((device) => {
@@ -443,8 +443,8 @@ export const settingsActs = {
   "kept-job-check": {
     area: "automation",
     tier: "asked",
-    change: "inf:automation:kept-check",
-    current: "inf:automation:kept",
+    change: "miko:automation:kept-check",
+    current: "miko:automation:kept",
     value: z.strictObject({ id: z.string().trim().min(1).max(256) }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Check that one job kept running past its task's close still runs, by id, when asked: its recorded check runs on the computer it runs on.",

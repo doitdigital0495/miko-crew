@@ -7,7 +7,7 @@ export const PHONE_LIVE_CARD_TITLE = "Tasks on the record, live";
 export const PHONE_BESIDE_CARD_TITLE = "Tasks on the record, beside";
 
 /**
- * INF-5531 piece 2's phone part (ios/Infinitary/InfinitaryUITests/PhoneJourney+CardsReads.swift): the computer's side.
+ * INF-5531 piece 2's phone part (ios/MikoCrew/MikoCrewUITests/PhoneJourney+CardsReads.swift): the computer's side.
  * A crewmate's open card declares the board and the record's tasks view, and its own script reads the record's task
  * count through the `sql` read, the board through `tasks.board`, and tries a read and a view it did not declare, each
  * line its script fills read on the phone as text. Data: the test home's real core and its record; a task added here
@@ -44,14 +44,14 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
     "<p data-undeclared>undeclared: waiting</p><p data-view>view: waiting</p><p data-stopped>stopped: open</p>" +
     "<script>(function () {" +
     "function put(name, text) { document.querySelector('[data-' + name + ']').textContent = name + ': ' + text; }" +
-    "inf.subscribe('sql', { sql: 'SELECT COUNT(*) AS n FROM v_tasks_v1' }, function (value) { put('count', value.rows[0].n); }," +
+    "miko.subscribe('sql', { sql: 'SELECT COUNT(*) AS n FROM v_tasks_v1' }, function (value) { put('count', value.rows[0].n); }," +
     " function (error) { put('stopped', error.code); })" +
     // A refusal at the start (a past card's) only rejects `ready`, so it fills the same line.
     ".ready.catch(function (error) { put('stopped', error.code); });" +
-    "inf.subscribe('tasks.board', {}, function () { put('board', 'live'); });" +
-    "inf.subscribe('quota.snapshot', {}, function () { put('undeclared', 'answered'); })" +
+    "miko.subscribe('tasks.board', {}, function () { put('board', 'live'); });" +
+    "miko.subscribe('quota.snapshot', {}, function () { put('undeclared', 'answered'); })" +
     ".ready.catch(function (error) { put('undeclared', error.code); });" +
-    "inf.subscribe('sql', { sql: 'SELECT COUNT(*) AS n FROM v_usage_v1' }, function (value) {" +
+    "miko.subscribe('sql', { sql: 'SELECT COUNT(*) AS n FROM v_usage_v1' }, function (value) {" +
     " put('view', value.refused || 'answered'); });" +
     "})();</script>";
 
@@ -59,7 +59,7 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
   const count = async () =>
     Number(
       (
-        (await core.dispatch("inf:sql:query", [
+        (await core.dispatch("miko:sql:query", [
           { sql: "SELECT COUNT(*) AS n FROM v_tasks_v1", views: ["v_tasks_v1"] },
         ])) as {
           rows?: { n?: unknown }[];
@@ -100,7 +100,7 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
     if (!cardId) throw new Error(`The ${which} live card was never put up`);
     cards.close(cardId, { kind: "crewmate", taskId }, "done");
     cards.flushBroadcast();
-    const ended = (await core.dispatch("inf:cards:list", [])).find(
+    const ended = (await core.dispatch("miko:cards:list", [])).find(
       (card) => card.id === cardId,
     )?.ended;
     if (!ended) throw new Error(`The ${which} live card did not stay on the stage as ended`);
@@ -111,9 +111,9 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
     /** Puts up the live card as the one card on the stage, with every other card put away. */
     async card() {
       await queries();
-      for (const card of await core.dispatch("inf:cards:list", []))
+      for (const card of await core.dispatch("miko:cards:list", []))
         await core.dispatch(
-          card.noteDone && !card.noteDone.closesTask ? "inf:cards:note-done" : "inf:cards:close",
+          card.noteDone && !card.noteDone.closesTask ? "miko:cards:note-done" : "miko:cards:close",
           [card.id],
         );
       return putUp("first");
@@ -133,9 +133,9 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
     async past() {
       const cardId = live.first.cardId;
       if (!cardId) throw new Error("The live card was never put up");
-      for (const card of await core.dispatch("inf:cards:list", []))
-        await core.dispatch("inf:cards:close", [card.id]);
-      await core.dispatch("inf:cards:show-past", [cardId]);
+      for (const card of await core.dispatch("miko:cards:list", []))
+        await core.dispatch("miko:cards:close", [card.id]);
+      await core.dispatch("miko:cards:show-past", [cardId]);
       return { title: live.first.title };
     },
   };

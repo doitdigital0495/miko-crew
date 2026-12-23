@@ -32,7 +32,7 @@ let work: string;
 let saved: SavedHooks;
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), "inf-hooks-"));
+  root = mkdtempSync(join(tmpdir(), "miko-hooks-"));
   home = join(root, "home");
   work = join(root, "work");
   mkdirSync(join(home, ".claude", "hooks"), { recursive: true });

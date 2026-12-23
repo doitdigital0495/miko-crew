@@ -213,7 +213,7 @@ test("saves every file of a folded card into one new Downloads folder named for 
 /**
  * INF-9315 part 1: after closing a card with files, opening it again as a past
  * card still draws its file rows (folding at five with Show all and Save all),
- * and bytes move to Downloads only on Save / Save all through `inf:cards:file`.
+ * and bytes move to Downloads only on Save / Save all through `miko:cards:file`.
  */
 test("saves and opens files from a closed past card by keys", async () => {
   const launched = await launchApp({ scenarios: [cardFilesPack], withMockProvider: true });

@@ -3,11 +3,11 @@ import type { ResetAnswer } from "@shared/reset";
 import { commandWords } from "../workCommand";
 
 /**
- * `<app> reset` (docs/reset.md, "The reset command"): Reset Infinitary on
+ * `<app> reset` (docs/reset.md, "The reset command"): Reset Miko Crew on
  * this computer from a terminal, for a computer whose window never opens. It
  * asks the system's own confirmation of the person at this computer and
  * refuses where the system has none to ask, so a shell an agent drives can
- * never pass it; it refuses while Infinitary runs on the folder, whose own
+ * never pass it; it refuses while Miko Crew runs on the folder, whose own
  * Settings row resets it.
  */
 export function resetCommand(argv: readonly string[], defaultApp: boolean): string[] | null {
@@ -22,7 +22,7 @@ export const RESET_USAGE = "Usage: infinitary reset";
 export type ResetCommandSeams = {
   /** Whether the system can ask the person at this computer to confirm; asked holding the folder. */
   canConfirm: () => Promise<boolean>;
-  /** Takes the folder's own lock; false while Infinitary runs on it. */
+  /** Takes the folder's own lock; false while Miko Crew runs on it. */
   holdFolder: () => boolean;
   /** Lets the lock go, before the wipe renames the folder. */
   releaseFolder: () => void;
@@ -40,7 +40,7 @@ export async function answerResetCommand(
 ): Promise<CommandAnswer> {
   const refuse = (line: string, code = 1): CommandAnswer => ({ code, out: "", error: `${line}\n` });
   if (words.length > 0) return refuse(RESET_USAGE, 2);
-  // The lock first: while Infinitary runs on the folder, nothing else starts on it.
+  // The lock first: while Miko Crew runs on the folder, nothing else starts on it.
   if (!seams.holdFolder()) return refuse(m.resetCommandRunning());
   let answer: ResetAnswer;
   try {

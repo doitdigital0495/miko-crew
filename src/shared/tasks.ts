@@ -33,10 +33,10 @@ import { workPostureSchema } from "./workPosture";
  * The task protocol's wire surface (task-system design section 9, P3).
  *
  * Everything a client learns about tasks crosses in these shapes: the
- * board (`inf:tasks` push, `inf:tasks:board` invoke) is the bounded LIVE set
+ * board (`miko:tasks` push, `miko:tasks:board` invoke) is the bounded LIVE set
  * rebuilt from SQLite after every commit and pushed, coalesced, as what
- * changed (`inf:tasks:delta`) after its first push;
- * `inf:tasks:detail` is one record in full; `inf:projects:list` is the
+ * changed (`miko:tasks:delta`) after its first push;
+ * `miko:tasks:detail` is one record in full; `miko:projects:list` is the
  * project index with counts. Two FmEvents ride beside them
  * (`src/shared/events.ts`): `task_changed` for per-task invalidation and
  * `task_event` as the feed's source.
@@ -569,7 +569,7 @@ const taskViewShape = {
   /**
    * Open, underway or dropped work: which lifecycle moves (`TASK_LIFECYCLE_OPS`)
    * it allows now, and why not, by the task record's own rule
-   * (`taskMovesOf`, src/shared/taskMoves.ts). `inf:task:run` checks again.
+   * (`taskMovesOf`, src/shared/taskMoves.ts). `miko:task:run` checks again.
    */
   moves: z
     .object({
@@ -752,7 +752,7 @@ export const taskBoardSchema = z.object({
   links: z.array(taskLinkViewSchema),
   /**
    * Present when this board was read without the closed rows
-   * (`inf:tasks:board` with `{ closed: false }`, `boardWithoutClosed`): it
+   * (`miko:tasks:board` with `{ closed: false }`, `boardWithoutClosed`): it
    * left out every closed row that is not pinned, not a parent of a row it
    * keeps, not a part of live work and not the task of a card on the stack.
    * `done` lists the ids of the rows it left out that Tasks shows under Done,
@@ -765,7 +765,7 @@ export const taskBoardSchema = z.object({
 export type TaskBoard = z.infer<typeof taskBoardSchema>;
 
 /**
- * How a client asks for the board (`inf:tasks:board`): `closed: false` reads it
+ * How a client asks for the board (`miko:tasks:board`): `closed: false` reads it
  * without the closed rows, the first read a view makes when it comes back, so
  * a week of closed work never holds up its catch-up; no argument reads it whole.
  */
@@ -1090,12 +1090,12 @@ export const taskDetailSchema: z.ZodType<TaskDetail> = taskDetailObject;
 
 /**
  * What changed between two boards: every board push after the first, at any
- * size, rides `inf:tasks:delta`; the first push and the first after rows
- * vanish ride `inf:tasks` whole. No size keeps a board whole: a whole board
+ * size, rides `miko:tasks:delta`; the first push and the first after rows
+ * vanish ride `miko:tasks` whole. No size keeps a board whole: a whole board
  * of thirty rows is about 30 KiB, and a view on a slow link that takes it on
  * every write has its clicks wait behind it (#356). `baseSeq` is the seq of the board
  * the delta applies to; a client whose board carries any other seq has
- * missed a push and resyncs from `inf:tasks:board`. `projects` ride whole:
+ * missed a push and resyncs from `miko:tasks:board`. `projects` ride whole:
  * the index is one row per managed repo, and its counts move on most writes.
  */
 export const taskBoardDeltaSchema = z.object({

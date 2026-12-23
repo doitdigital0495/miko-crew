@@ -95,7 +95,7 @@ test("pictures pasted and dropped into a message reach the crewmate the message 
   const title = "fix the layout shown in these pictures";
 
   await pastePictures(promptInput(page), [{ name: "pasted.png" }]);
-  const dropped = join(scratchDir("infinitary-task-pictures-files-"), "dropped.png");
+  const dropped = join(scratchDir("miko-crew-task-pictures-files-"), "dropped.png");
   writeFileSync(dropped, DROPPED_PNG);
   await dropFiles(page, shell(page), [dropped]);
   await expect(shell(page).locator("[data-voice-input-attachment]")).toHaveCount(2);
@@ -157,7 +157,7 @@ test("a message of nine pictures rides four to the first mate and hands its crew
   const { page } = launched;
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   const title = "match the spacing across all of these screens";
-  const folder = scratchDir("infinitary-task-pictures-set-");
+  const folder = scratchDir("miko-crew-task-pictures-set-");
   const nine = Array.from({ length: 9 }, (_, i) => {
     const png = encodePng(12, 12, () => [20 * i, 120, 255 - 20 * i]);
     const path = join(folder, `screen-${i + 1}.png`);

@@ -34,7 +34,7 @@ Per-task notes are not yet counted by `tests/crewmate-fixed-context.test.ts` (IN
    - Before: A step that needs an administrator, such as a system-wide unit or letting a job run while the captain is logged out, is one required action naming its one command, never a password asked for.
    - Mark: moved (`src/core/axi/stopCommands.ts`, `commands.keep.description`, verbatim).
 8. `CREWMATE_SECRETS_LINE`
-   - Before: When the work needs a secret the captain has not kept, run `ask` with a short name and your reason, or `--replace` with the reference of one that stopped working: Infinitary draws its own field for the captain, and you hear once which reference was kept, never the value.
+   - Before: When the work needs a secret the captain has not kept, run `ask` with a short name and your reason, or `--replace` with the reference of one that stopped working: Miko Crew draws its own field for the captain, and you hear once which reference was kept, never the value.
    - Mark: moved (`src/core/axi/secretsCommands.ts`, `COMMANDS.ask.description`, verbatim).
 9. `CREWMATE_SECRETS_LINE`
    - Before: A place is only a short label such as staging that tells two secrets of one name apart.

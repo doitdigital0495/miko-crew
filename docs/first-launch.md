@@ -12,7 +12,7 @@ See `docs/saved-data-compatibility.md` for the guard.
 
 ## What a fresh install shows
 
-The null state is unchanged - the character greets, the pill sits below - except for one caption under the character while **no model can answer the first mate**: "Welcome aboard Infinitary, Captain", then the first mate's own line.
+The null state is unchanged - the character greets, the pill sits below - except for one caption under the character while **no model can answer the first mate**: "Welcome aboard Miko Crew, Captain", then the first mate's own line.
 That line reads "I'm your first mate.
 I'll help you manage the rest of the crew."
 Under it the first mate asks where it lives before anything opens (the captain's approval of INF-6207, "ask first"): "Where should I live?
@@ -45,10 +45,10 @@ An account connected while the gate is up - one that cannot answer yet - shows i
 
 When the gate is up only because the custom connection the first mate was chosen on needs one fresh check, the caption asks for that check instead of a subscription.
 That happens after an upgrade whose check profile is new, which makes every saved check an earlier version's (`docs/custom-api.md`, "Protocol and storage profile").
-The core says so as `freshCheck` on `inf:app:first-run`: the enabled connection holding the first mate's chosen model, and its models whose saved check no longer counts.
+The core says so as `freshCheck` on `miko:app:first-run`: the enabled connection holding the first mate's chosen model, and its models whose saved check no longer counts.
 The caption names the connection ("Check Operator gateway again to begin"), then one sentence on the models the check covers and that checking may use billable tokens, then a primary **Check again**.
 The words live in `src/renderer/src/app/firstRunGateWords.ts`, and the input reads "check your connection first" (`GATED_CHECK_PLACEHOLDER`).
-**Check again** runs the check right there (`inf:accounts:custom:recheck`); a failure takes the sentence's place above the button, and a passing check closes the gate without a restart.
+**Check again** runs the check right there (`miko:accounts:custom:recheck`); a failure takes the sentence's place above the button, and a passing check closes the gate without a restart.
 A short window keeps that sentence, since it says what the check may cost before it is pressed, and the band scrolls.
 The provider chips stay below it for a person who would rather connect a subscription, and a Mac that controls another's first mate runs the same check there.
 
@@ -60,14 +60,14 @@ The routing ladder it reads walks only the providers that can answer the first m
 It is true on a fresh install, false the moment an account that can serve the first mate signs in - Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in (or a custom provider in the app's `models.json` exists, which is how dev and every other e2e run, or the dev-only local seat of `docs/local-orchestrator.md` is set) - and true again if the last such account is ever removed or cannot run (a Claude login with no Claude Code, which the stage names).
 A provider outside the catalog counts only when the app's `models.json` defines it or the app's auth file saves its key (`PiAuthService.customProviderModels`): Pi also serves a built-in provider whose key it finds in the process environment, such as `OPENAI_API_KEY`, and a Windows app keeps its whole environment (`hostEnv.ts`), so such a key, which outlives an uninstall and a data wipe, never closes the gate on its own.
 A seat that is only paused - its account refused, signed out or out of allowance by a typed cut-off the vault holds (`Flagship.standsOnCutOff`) - keeps the gate down: the pause card speaks for it, the input stays open, and the captain's words wait on the inbox (`docs/architecture.md` §16.8).
-The renderer reads it over `inf:app:first-run` (a core channel on the frozen `app` namespace; `window.infinitary.app.firstRun`), at boot, on every quota push (one follows each account change), on every model change, and after the gate's own sign-in or fresh check; `FirstRunGate` (`src/renderer/src/app/FirstRunGate.tsx`) draws it and dissolves over `--dur-slow` when it closes.
+The renderer reads it over `miko:app:first-run` (a core channel on the frozen `app` namespace; `window.infinitary.app.firstRun`), at boot, on every quota push (one follows each account change), on every model change, and after the gate's own sign-in or fresh check; `FirstRunGate` (`src/renderer/src/app/FirstRunGate.tsx`) draws it and dissolves over `--dur-slow` when it closes.
 
 ## Joining the first mate on another Mac
 
 One already running opens a group, a hairline apart, that offers the other way in: `YOUR FIRST MATE IS ON ANOTHER COMPUTER` with "+ Paste its link" and "+ Join by its address", which join the first mate on a computer the person already has instead (`docs/view.md`, "Joining").
 On a Mac or an x64 or ARM64 Linux computer "+ Set up from your first mate's computer" leads them, with the three chips on their own line: its aside shows this computer's address, private network first, whether Remote Login is on, and the line to compare, and waits for that computer to add this one (`docs/view.md`, "Set up from your first mate's computer").
 Once it does, this window opens that first mate by itself, with no relaunch, while nothing was done on this computer yet: no sign-in, connection, project or turn (`docs/view.md`, "Following along").
-Another computer's "Set it up with commands", under its address form and on each of its stops, sets the first mate up there by commands instead (`docs/run.md`), in numbered steps under "Set me up on another computer with commands": install Infinitary there; start it, with `infinitary start-at-boot` ("Starting at boot"); make a link for this computer, with `infinitary link` ("A link by command"); and paste the link it prints here.
+Another computer's "Set it up with commands", under its address form and on each of its stops, sets the first mate up there by commands instead (`docs/run.md`), in numbered steps under "Set me up on another computer with commands": install Miko Crew there; start it, with `infinitary start-at-boot` ("Starting at boot"); make a link for this computer, with `infinitary link` ("A link by command"); and paste the link it prints here.
 Each command sits in a mono box with its own Copy, and a line under the steps says a Mac types `/Applications/Infinitary.app/Contents/MacOS/Infinitary` in place of `infinitary`.
 The last step's "Paste its link" opens One already running at its paste box, so the link joins as any pasted link does; its Cancel leaves One already running's chips.
 When a connected subscription still cannot answer, the first mate's line keeps "Pick a computer that stays on.
@@ -82,20 +82,20 @@ Another computer opens "Set me up on another computer" (the captain's approval o
 Continue runs seven steps in a list under "Setting up your first mate on studio", the one under way lit, each done step with what it found beside it:
 
 1. **Read its SSH key** - the key line to compare, asked once before any sign-in, as Join by its address asks it; the step names the port where one was typed, and its stop names the port the person's SSH settings resolve.
-2. **Sign in with your SSH key** - the person's own SSH, or that account's password once where the computer did not let the key in, which lets Infinitary's own key in.
+2. **Sign in with your SSH key** - the person's own SSH, or that account's password once where the computer did not let the key in, which lets Miko Crew's own key in.
 3. **Check its system** - what it is, what it lacks, whether a Linux computer has systemd to start it at every restart, and who signed in.
    An account that already runs work for another first mate, or whose closed window joined one, stops with "studio already runs work for another first mate.", checked again as `infinitary` after a root sign-in, so two first mates never share that account's record.
    A root sign-in on Linux asks once whether to make an ordinary account named `infinitary` there; a yes makes it with root's SSH keys and linger on, and the setup goes on as that account, whose system is checked again as that account; the Ubuntu package still goes in over root's sign-in, since the new account may not install software.
-   Infinitary open there already for that account stops the setup with "Infinitary already runs on studio." and **Connect to it instead**, which opens Join by its address with that address.
-   Only an account where no Infinitary is open goes on: one that controls another computer, or an answer with no link, stops the setup, so a second copy never starts beside it.
-4. **Send Infinitary** - the Ubuntu package where it applies (24.04 and 26.04), otherwise the copy for its system, kept in that account's own `~/Applications`, with the megabytes sent beside the step.
+   Miko Crew open there already for that account stops the setup with "Miko Crew already runs on studio." and **Connect to it instead**, which opens Join by its address with that address.
+   Only an account where no Miko Crew is open goes on: one that controls another computer, or an answer with no link, stops the setup, so a second copy never starts beside it.
+4. **Send Miko Crew** - the Ubuntu package where it applies (24.04 and 26.04), otherwise the copy for its system, kept in that account's own `~/Applications`, with the megabytes sent beside the step.
 5. **Start your first mate there** - the kept copy's own `start-at-boot` (`docs/run.md`, "Starting at boot"), which starts the record that account already has, never a new one in its place.
 6. **Connect from here** - port 47623: Join by its address's two requests, asked again every two seconds for up to a minute while the first mate there opens, or for as long as a Mac account that is not logged in waits for its login, which a line says.
    Its key line was said yes to at step 1, so it joins without asking again.
 7. **Connect a subscription for it** - joined, the window starts over as that computer's, whose own first launch signs in from here.
    This computer joined it from its own first launch as a Mac that runs work, and that first mate's "Finish setting up" card for this computer (`docs/devices.md`) waits while no subscription answers it, so the subscription step shows first; once one answers, the stage greeting is recorded and the card follows it.
 
-The first five are one core request, `inf:devices:home-at`, asked again with each answer as Join by its address asks (`src/core/devices/homeAt.ts`, `docs/devices.md`, "Setting the first mate up from a first launch").
+The first five are one core request, `miko:devices:home-at`, asked again with each answer as Join by its address asks (`src/core/devices/homeAt.ts`, `docs/devices.md`, "Setting the first mate up from a first launch").
 A stop marks its step and says what stopped it and what to try (`homeAtRefusalLines`, `src/shared/homeAt.ts`), with **Ask again**, **Set it up with commands** and **Back** (to the address form, its fields kept), and a footer such as "4 more steps not started · nothing changed on studio", or that the first mate keeps running there once it started; once an account was made or the Ubuntu package went in, neither the footer nor the stop's own words say nothing changed, and the stop ends with Ask again or the commands instead.
 The Ubuntu package's install asks for that account's password with the install question, as Settings' add does; the `infinitary` account made after a root sign-in has no password, so a password question there stops as the key not taken.
 After it started, connecting is always tried, and Ask again tries it again; when it fails, a computer with no private-network address, a firewall that may keep it out, or a port that did not answer says so, with the one command to run there where there is one; a Linux account that does not linger shows the administrator's `loginctl enable-linger` line with its Copy.
@@ -118,14 +118,14 @@ The first-run steps themselves (the gate shown, the first sign-in, the first tur
 The captain's approved plan on INF-9573 (2026-12-05) replaces the five-page “How we work” welcome card for new profiles with an empty-stage greeting, so a new person's first card is the answer to their own ask rather than arriving behind a welcome card.
 On an eligible new profile, the host commits no How we work card: when a usable model closes the gate, `FirstRunService` records `welcomeState: "consumed"`, `welcomedAt`, and `greetingState: "stage"` (`src/shared/firstRun.ts`).
 
-While the gate is closed, `greetingState` is `"stage"`, no captain message has been accepted (`firstTurnAt === null`), and no card is up (`showsStageGreeting`), the empty stage shows the greeting in the gate caption's place under the first mate (`StageGreeting`, `src/renderer/src/app/StageGreeting.tsx`), and on iPhone and iPad on the empty Home stage (`PhoneStageGreeting`, `ios/Infinitary/InfinitaryApp/PhoneStageGreeting.swift`):
+While the gate is closed, `greetingState` is `"stage"`, no captain message has been accepted (`firstTurnAt === null`), and no card is up (`showsStageGreeting`), the empty stage shows the greeting in the gate caption's place under the first mate (`StageGreeting`, `src/renderer/src/app/StageGreeting.tsx`), and on iPhone and iPad on the empty Home stage (`PhoneStageGreeting`, `ios/MikoCrew/MikoCrewApp/PhoneStageGreeting.swift`):
 
 - Heading: “What should we work on first?”
 - Line: “Tell me in the message box.”
   (Under the captain's `lesson: note` answer, how a crewmate works is taught in the first crewmate's note alone.)
 - Starters lead: “Or start with one:” and four outcome starters:
   - **Build something new** drafts “Build me ” in the message box.
-  - **Work in a folder on my computer** on the first mate's own computer opens the system's folder picker (`inf:app:choose-folder`), adds the chosen folder as a project (`pickProjectFolder`, `src/renderer/src/app/projectFolder.ts`), and drafts “In `<project>`, ” in the message box; Cancel changes nothing, and a refusal shows on the greeting's error line.
+  - **Work in a folder on my computer** on the first mate's own computer opens the system's folder picker (`miko:app:choose-folder`), adds the chosen folder as a project (`pickProjectFolder`, `src/renderer/src/app/projectFolder.ts`), and drafts “In `<project>`, ” in the message box; Cancel changes nothing, and a refusal shows on the greeting's error line.
     In a view (`docs/view.md`) or on iPhone/iPad it drafts “Work in the folder ” instead.
   - **Clone a project** drafts “Clone the project at ” in the message box.
   - **Find something out** drafts “Find out ” in the message box.
@@ -202,7 +202,7 @@ The clock runs only while the crew can be seen (`figuresSeen` in `character/moti
   A crewmate idle for an instant before it is closed shows nothing and teaches nothing.
   The two words are independent.
 - **Record.**
-  `workingWordAt` and `idleWordAt` join `firstTurnAt` in the first-run record (`src/shared/firstRun.ts`), written through the core (`inf:app:first-run:crew-word`, `FirstRunService.noteCrewWord`) only when a showing completes, never overwritten.
+  `workingWordAt` and `idleWordAt` join `firstTurnAt` in the first-run record (`src/shared/firstRun.ts`), written through the core (`miko:app:first-run:crew-word`, `FirstRunService.noteCrewWord`) only when a showing completes, never overwritten.
   The first read of the record marks both as taught when the profile already has crew history (a `work` task on the board), so the decision is made at boot, before a new profile's first crewmate exists; an absent value reads as taught on the stage.
 - **Reduced motion.**
   The fade is opacity alone over `--dur-fade`; with no blend to wait for, state alone settles a crewmate.
@@ -231,7 +231,7 @@ It promises no system notification, and follows the standing notification rule l
   On the first `task_started` the app broadcasts, of any kind of work, after the event reached every window (`createEventSeam`'s `attachFirstLaunch`, `FirstRunService.noteCrewmateStarted`).
 - **Who.**
   Only a profile greeted by the stage or an earlier welcome (`welcomeState` `consumed`) that never started a crewmate.
-  The first read of the record decides `firstCrewmateAt` with the crewmate state words: a profile that already has crew history is stamped as past it, so people already using Infinitary never see the note; a skipped profile gets its first start stamped and no note.
+  The first read of the record decides `firstCrewmateAt` with the crewmate state words: a profile that already has crew history is stamped as past it, so people already using Miko Crew never see the note; a skipped profile gets its first start stamped and no note.
 - **Once.**
   `firstCrewmateAt`, `firstCrewmateNoteId` and `firstCrewmateTaskId` join the first-run record (`src/shared/firstRun.ts`), written in the same commit as the note; `firstCrewmateTaskId` is cleared from the record once that crewmate's first on-stage card is decided, while `firstCrewmateAt` and `firstCrewmateNoteId` stay.
   Putting it away, a restart, an update and reconnection never show it again; a failed commit leaves the stamp unwritten, so the next start tries again.

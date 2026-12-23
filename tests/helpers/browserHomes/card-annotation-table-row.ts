@@ -4,7 +4,7 @@ import { openDatabase } from "../../../src/core/storage/db";
 import type { HomeRead } from "../browserFreshHome";
 
 const ID = "card-annotation-table-row";
-export const asked: HomeRead[] = [["inf:cards:thread", [ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [ID]]];
 
 /** One first mate decision card whose body holds a paragraph, a table and a list, as #1099's card did. */
 export default function seed(

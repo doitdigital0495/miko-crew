@@ -37,7 +37,7 @@ Discovery is global: every task's command lists the same secrets the captain add
 Bare invocation and `list` return that metadata and current receipts; `show <reference>` describes one entry.
 A listed secret carries its environment label when it has one, as context beside its name, never as a filter.
 Listing or naming a reference grants no access: each use still needs that entry to be agent-visible and an exact approval or Allow rule.
-A task on another computer lists and shows the same catalog: its command there asks the home over the authenticated work route (`inf:work:secrets`), whose answer holds each secret's reference, name, version and environment label and nothing else.
+A task on another computer lists and shows the same catalog: its command there asks the home over the authenticated work route (`miko:work:secrets`), whose answer holds each secret's reference, name, version and environment label and nothing else.
 On a computer whose app lists the contract change `secret-uses-elsewhere`, the same command also checks and asks for uses ("On a computer that runs work").
 One that also lists `secret-asks-elsewhere` asks the home to keep a secret too, and its crewmate reads the same line as one here; one without it reads `CREWMATE_SECRETS_THERE_LINE`: the same words without the ask to keep a secret, which that command does not offer.
 On an older one, `inject`, `status` and `cancel` answer `unavailable` with a fixed explanation, no value, receipt, approval or custody reaches it, and its crewmate reads `CREWMATE_SECRETS_CATALOG_LINE`.
@@ -63,7 +63,7 @@ An unknown and a hidden secret answer alike, and an answer names no value.
 It journals, approves, keeps and runs nothing, and removes the private copies it made while checking.
 The channel adds the host's words for the answer (`SECRETS_CHECK_WORDS`, `commandWords.ts`): what failed and what to change, or whether asking raises a card, runs at once under a saved decision or the task's allowance, or is refused under a saved Never.
 An `inject` that failed its checks still raises no card and answers `unavailable`, now with words that say so and point to `check`; its intent stays spent, so the next request takes a new `--id`.
-The older `inf:secrets:rehearse` request evaluates the same way for Settings, which no longer calls it; it goes with the contract's next major.
+The older `miko:secrets:rehearse` request evaluates the same way for Settings, which no longer calls it; it goes with the contract's next major.
 
 ## Native custody
 
@@ -75,7 +75,7 @@ Each app flavor uses its own custody name, so the local dev bundle and an isolat
 `pnpm dev` on the person's own data folder is the release flavor for its folders and reads the release root, as the installed app does (`docs/saved-data-compatibility.md`, "A run from source").
 On a Mac every Electron signed with the local development identity shares one designated requirement, so an Always Allow the person gives `pnpm dev` on the release root lets every such build on that Mac read it.
 Every adapter reports what the platform answered (`value`, `absent`, `locked` or `unavailable`) and never falls back to a file, an environment variable or another store.
-Each adapter can also remove a slot's item, which only Reset Infinitary asks (`docs/reset.md`), answering `removed`, `absent`, `locked` or `unavailable`.
+Each adapter can also remove a slot's item, which only Reset Miko Crew asks (`docs/reset.md`), answering `removed`, `absent`, `locked` or `unavailable`.
 The standby lock's custody, under its own name, uses a third slot, `post-quantum`, for its ML-KEM half (`docs/devices.md`, "The post-quantum half").
 
 On macOS, [`../src/main/host/darwinSecretCustody.ts`](../src/main/host/darwinSecretCustody.ts) keeps each slot as a generic password item in one keychain file it opens by its path, through Security.framework in the app's own process.
@@ -99,18 +99,18 @@ The native probe (`linuxSecretCustody.test.ts`) drives a real gnome-keyring on a
 Live locked-store verification requires the prepared disposable Linux desktop, a private session bus and a scratch keyring; it never uses the person's store.
 The [Secret Service specification](https://specifications.freedesktop.org/secret-service/latest/ch10.html) does not require per-program access control; implementations may add it, and its [unlocking contract](https://specifications.freedesktop.org/secret-service/latest/unlocking.html) allows either per-client or shared unlocking.
 The GNOME Keyring backend used by the Linux proof trusts the user's session: while the collection is unlocked, another same-user program can read these items, an agent's ordinary shell included.
-With the root and the sealed files, such a program can read every value and bypass Infinitary's approval path.
+With the root and the sealed files, such a program can read every value and bypass Miko Crew's approval path.
 Other providers differ: KeePassXC's Secret Service integration offers selected-group exposure and optional access-confirmation dialogs, but this adapter does not establish a portable app-bound custody guarantee from them.
-Linux custody therefore protects the sealed files and mediates requests through Infinitary, without promising to stop an unrestricted same-user program that directly reaches an unlocked GNOME Keyring.
-A stronger boundary needs a separately proven custody design; a sandboxed app's per-application Secret portal alone does not isolate Infinitary's unrestricted crew shells.
+Linux custody therefore protects the sealed files and mediates requests through Miko Crew, without promising to stop an unrestricted same-user program that directly reaches an unlocked GNOME Keyring.
+A stronger boundary needs a separately proven custody design; a sandboxed app's per-application Secret portal alone does not isolate Miko Crew's unrestricted crew shells.
 The app composes Linux custody with this boundary ("In the app").
 
-On Windows, [`../src/main/host/windowsSecretCustody.ts`](../src/main/host/windowsSecretCustody.ts) keeps each slot as a generic credential in Windows Credential Manager, named for the flavor's custody name and the slot (`Infinitary Secrets/root`, `Infinitary Secrets/authority-head`), through advapi32 in the app's own process.
+On Windows, [`../src/main/host/windowsSecretCustody.ts`](../src/main/host/windowsSecretCustody.ts) keeps each slot as a generic credential in Windows Credential Manager, named for the flavor's custody name and the slot (`Miko Crew Secrets/root`, `Miko Crew Secrets/authority-head`), through advapi32 in the app's own process.
 Each is kept for this person on this PC alone (`CRED_PERSIST_LOCAL_MACHINE`), so a roaming profile never carries the root to another PC.
 Credential Manager opens with the person's Windows session and has no lock of its own: it never asks the person anything, and there is no Unlock gesture.
 A credential that is not there reads `absent`; any other refusal, such as a run outside a signed-in session where Windows keeps no credentials, reads `unavailable`, never `lost`.
-Credential Manager trusts the person's session as GNOME Keyring does: any program running as this Windows user can read these credentials, an agent's ordinary shell included, and with the root and the sealed files read every value and bypass Infinitary's approval path.
-Windows custody therefore protects the sealed files and mediates requests through Infinitary, as Linux custody does, without promising to stop an unrestricted same-user program.
+Credential Manager trusts the person's session as GNOME Keyring does: any program running as this Windows user can read these credentials, an agent's ordinary shell included, and with the root and the sealed files read every value and bypass Miko Crew's approval path.
+Windows custody therefore protects the sealed files and mediates requests through Miko Crew, as Linux custody does, without promising to stop an unrestricted same-user program.
 
 #### When the store needs setting up
 
@@ -152,7 +152,7 @@ A missing root beside sealed records is `lost`, never silently replaced; only a 
 
 [`../src/main/host/nativeSecrets.ts`](../src/main/host/nativeSecrets.ts) composes the capability the app hands its core (`startApp`, `src/main/app.ts`).
 Only a run on the person's own data folder gets it: a run on an isolated folder (`INFINITARY_USER_DATA_DIR`) or a folder Chromium was given (`--user-data-dir`) gets none, so no check opens a native store unless it injects its own capability.
-The custody name is one per flavor (`SECRETS_CUSTODY_NAMES`): `Infinitary Secrets` for the release and for `pnpm dev` on the person's own data, and `Infinitary Secrets (development)` for the local dev bundle and every isolated run from source.
+The custody name is one per flavor (`SECRETS_CUSTODY_NAMES`): `Miko Crew Secrets` for the release and for `pnpm dev` on the person's own data, and `Miko Crew Secrets (development)` for the local dev bundle and every isolated run from source.
 Renaming one loses every secret that flavor kept, because its sealed files then sit beside no root.
 On macOS the app composes the Keychain custody on the account's own login keychain, LocalAuthentication and an Unlock gesture in two parts.
 First a silent Keychain process reads that file's lock, and when it is locked, or its lock cannot be read, a fresh one unlocks that same file by its path with macOS's own dialog: the app's own process touched the store silently first, so it can never show that dialog itself ([architecture](architecture.md), "The latch").
@@ -173,7 +173,7 @@ On Windows it composes the Credential Manager custody and Windows Hello with the
 Where the platform's native store cannot load (no Security framework, no libsecret, or no Credential Manager), the app supplies no capability rather than a tab that cannot open.
 The custody opens the login keychain by its path under the home folder the account's user record names, never the default keychain, because a run outside the logged-in session, such as a system job, can get the Mac's System Keychain as its default.
 That path ignores `HOME`, so a check that injects this composition reaches the account's real login keychain even under a throwaway home folder; only the data-folder rule above keeps end-to-end launches off it, and a check names a scratch keychain file instead.
-A data folder removed while its flavor's custody items remain opens as `tampered` (Reset Infinitary removes those items with the folder, `docs/reset.md`), the same reading as a rolled-back rules record, and offers a restore from recovery files or Start over ("Starting over").
+A data folder removed while its flavor's custody items remain opens as `tampered` (Reset Miko Crew removes those items with the folder, `docs/reset.md`), the same reading as a rolled-back rules record, and offers a restore from recovery files or Start over ("Starting over").
 
 ## The vault
 
@@ -232,7 +232,7 @@ The core dispatcher composes its routes from `src/core/secrets/handlers.ts`, ret
 Its channels serve its metadata and captain controls to every window that controls the first mate, and the controller checks which window asked for each action ("From a window on another computer"); the native export dialog writes metadata history through the private-file owner on the computer the window is on.
 Settings → Secrets is built around keeping a secret; deciding a use happens on the exact-use card.
 The Protected secrets section counts the secrets when storage is available, and a badge appears only when storage is locked, unavailable or needs recovery.
-Where storage needs recovery, the notice says Infinitary can no longer read what this computer keeps and offers Recovery options, which opens Backup and restore, and Start over ("Starting over").
+Where storage needs recovery, the notice says Miko Crew can no longer read what this computer keeps and offers Recovery options, which opens Backup and restore, and Start over ("Starting over").
 A line under its buttons says what Start over clears and that it cannot be undone, because a platform's own confirmation may not say: Linux's polkit shows only the installed policy's message.
 A waiting request shows as one line naming its secrets, with Review request, which brings the exact-use card forward in that window alone without replacing its live choices, and Cancel request, which cancels that use.
 While confirmation is in progress, Review request does not open another card.
@@ -240,8 +240,8 @@ Searchable rows lead with each secret's name and its place (the optional environ
 The view's `lastTask` carries that task's title: the controller reads it from the task its own coordinator saw, or from the task a crewmate's intent names in the history (`taskIntent`), so it survives a restart; a request no task made, or by a task the home no longer knows, names only when.
 A reference appears only when another secret has the same name and place.
 Opening a row offers Copy value, Replace, Forget and that secret's saved decisions; a temporary read shows on the row as Reading until a time, beside End access.
-A hidden entry's row (the view's `kept`, "App sign-ins") instead says Infinitary keeps it for a sign-in made in Integrations and offers Manage in Integrations; the controller refuses Replace and Forget on it.
-A server's key (the view's `kept` with `forProgram`, "Programs that keep running") says Infinitary keeps it for a server added in Integrations and gives it to the server each time it starts, without asking, and offers Copy value and Manage in Integrations with no saved decisions; the controller refuses Replace and Forget on it too.
+A hidden entry's row (the view's `kept`, "App sign-ins") instead says Miko Crew keeps it for a sign-in made in Integrations and offers Manage in Integrations; the controller refuses Replace and Forget on it.
+A server's key (the view's `kept` with `forProgram`, "Programs that keep running") says Miko Crew keeps it for a server added in Integrations and gives it to the server each time it starts, without asking, and offers Copy value and Manage in Integrations with no saved decisions; the controller refuses Replace and Forget on it too.
 Secure entry asks for a name, the masked value and an optional place, never a reference: the controller makes one from the name when saving.
 Both places that take a value, secure entry and an ask's fields, draw it in `SecretField` (`src/renderer/src/design/core/SecretField.tsx`): a password input that holds the value itself, so a pasted key or certificate keeps its line breaks, which a plain password input drops, while the value stays as hidden from accessibility as any password field.
 The form locates the returned entry through the controller's `saved` receipt; replacements keep their existing reference and exact-record checks.
@@ -254,10 +254,10 @@ A decision is saved only from an approval card: Always allow saves an Allow for 
 A Never or Ask an earlier version saved keeps applying and is listed with Remove, but nothing makes a new one.
 The exact-use card's title names the secrets and the program that receives them, such as "Give the App Store Connect key to python3?", and the task that asked stays in the line above the title; a service's use names the secrets and, in quotes, the task that asked.
 Its body is labelled rows, one fact each, at one width of at most 44rem (`secretApprovalBody` in `approvalCard.ts`, words in `SECRET_APPROVAL_CARD_WORDS`).
-The rows are Secret (each secret's name and the variable it goes in as), Runs (the command as a shell reads it, in single quotes and never with backslashes) for a program, with the working folder in the fold, or Sends to and Request for a service, then Crewmate's reason in quotes, or, when no task asked, Its reason with a line saying Infinitary itself asked (INF-7339's approved card).
+The rows are Secret (each secret's name and the variable it goes in as), Runs (the command as a shell reads it, in single quotes and never with backslashes) for a program, with the working folder in the fold, or Sends to and Request for a service, then Crewmate's reason in quotes, or, when no task asked, Its reason with a line saying Miko Crew itself asked (INF-7339's approved card).
 On a narrow card, 480 pixels and under, each label sits above its value.
 Every checked fact, reference and version folds under one disclosure, what is not checked among them, ending with the sentence that allowing approves no separate action.
-Last, just above the footer, one line beside each allow button's name says how far it reaches (the design skill's choice line, `inf-asks-buttons`): Only this time "This run", Allow for this task "python3 with this secret, running any script", and Always allow "This exact run, from any task, until removed in Settings", or, for a run inside the asking task's working copy, here or on a computer that runs work, "This exact run in this project, on any of your computers, from any task, until removed in Settings" (`alwaysProject`), and for any other run on a computer that runs work "This exact run on <computer>, from any task, until removed in Settings" (`alwaysOn`); then one muted line says what receives a secret can keep it and each yes asks for the person's fingerprint or password.
+Last, just above the footer, one line beside each allow button's name says how far it reaches (the design skill's choice line, `miko-asks-buttons`): Only this time "This run", Allow for this task "python3 with this secret, running any script", and Always allow "This exact run, from any task, until removed in Settings", or, for a run inside the asking task's working copy, here or on a computer that runs work, "This exact run in this project, on any of your computers, from any task, until removed in Settings" (`alwaysProject`), and for any other run on a computer that runs work "This exact run on <computer>, from any task, until removed in Settings" (`alwaysOn`); then one muted line says what receives a secret can keep it and each yes asks for the person's fingerprint or password.
 Each line carries `data-secret-allow`, `once` or `lasting`, so a window that offers fewer answers leaves the others' lines out.
 A failed or unavailable confirmation's status stays the body's first line.
 That disclosure, Everything that was checked, says each check in words, one line each (`checkedFacts` in `approvalCard.ts`, words in `SECRET_CHECKED_WORDS`): the program, its interpreter and each file argument by path, whether each runs from a private copy or where nothing the person runs can change it, and the first characters of its fingerprint; the arguments as a shell reads them; the working folder; which variable gets which secret; that output stays private; and what is not checked.
@@ -311,7 +311,7 @@ Forget on a secret's row, Remove on a saved decision, Stop approvals on an appro
 The row's buttons turn into the question: its title, its sentences, Keep and the danger answer, as Remove project asks in Settings → Projects (`SecretQuestion.tsx`).
 Keep takes focus once the answers are ready, even if a change notification shows the question before the request finishes, so Enter never confirms by default.
 The controller still makes a one-time pass for each answer, as it does for a card, and carries the open question on the view (`question`, `secretQuestionSchema`): what it is about, its words and both passes.
-The page answers with the `answer` action on `inf:secrets:action`, naming the pass; the controller spends it once and runs that answer, checking the secret's exact version and revision, or the authority revision, as the card did.
+The page answers with the `answer` action on `miko:secrets:action`, naming the pass; the controller spends it once and runs that answer, checking the secret's exact version and revision, or the authority revision, as the card did.
 A pass the controller did not make, one already spent, one from before a restore, Start over or restart, and a card's offer sent as an answer do nothing; a question's pass sent as card chrome does nothing either.
 One question is open at a time in each window: starting another Secrets action there drops it and its passes, and so does closing its row or area or leaving Settings, which answers Keep.
 Remove and Stop approvals ask the system to confirm after the answer and save nothing when it is cancelled or fails; Forget and Delete history never ask it.
@@ -324,9 +324,9 @@ A paired phone never sees these questions: it has no Secrets page.
 ### From a window on another computer
 
 Settings → Secrets opens in every window that controls the first mate, at the same bar as on the first mate's computer: the list and its search, Add secret, Replace, Forget, End access, Review request and Cancel request on a waiting request, Use history, Delete history, and Export history, which saves on the computer the window is on.
-`inf:secrets:shown`, `inf:secrets:view`, `inf:secrets:entry`, `inf:secrets:action` and `inf:secrets:history` reach views (the contract change `secrets-from-a-view`), and `SecretsSettings` checks which window asked through the connection's `askingView`, never a value the window sends.
+`miko:secrets:shown`, `miko:secrets:view`, `miko:secrets:entry`, `miko:secrets:action` and `miko:secrets:history` reach views (the contract change `secrets-from-a-view`), and `SecretsSettings` checks which window asked through the connection's `askingView`, never a value the window sends.
 The connection answers those five only to a computer's window that lists the change: a phone keeps its own approval requests and is refused them, as an older window is.
-The window hears `inf:secrets:changed` as the first mate's computer does, and reads the page again each time its link comes back, since a change made while the link was down sends nothing.
+The window hears `miko:secrets:changed` as the first mate's computer does, and reads the page again each time its link comes back, since a change made while the link was down sends nothing.
 The controller refuses, from another window, what only the first mate's own window does (`ONLY_IN_ITS_OWN_WINDOW`): unsigned Copy value and Clear now, which otherwise use that computer's clipboard; Backup, Restore and Start over; and a phone's Approves secret uses, which can add authority, except while the first mate's computer cannot confirm the person ("Setting up from a computer that controls it").
 Each answers with one status line naming the first mate's computer and changes nothing, and the window's page shows those buttons off with the same line.
 Unlock and Set up keyring from another window never run the store's prompt, which shows only on that computer's screen.
@@ -337,16 +337,16 @@ Add secret from another window never sets storage up: setting it up asks that co
 Typed values cross only inside the request, as on the first mate's computer, and nothing logs them.
 The question open on a row and the status line under the list are kept for each window, so a Forget asked in one window never shows, or answers, in another.
 Each secret or use-history change a window on another computer makes - adding, replacing or forgetting a secret, ending access, cancelling a waiting use and deleting history - adds one feed line naming that computer and the secret (`secretChangeLine`), and End access from there writes no Activity line of its own beside it; a change from the first mate's own window adds no such line.
-A window whose first mate's computer does not list the change shows the Secrets tab with one line saying to update Infinitary there and sends none of the five requests (`secretsNeedUpdateThere`, `viewBackend.ts`).
+A window whose first mate's computer does not list the change shows the Secrets tab with one line saying to update Miko Crew there and sends none of the five requests (`secretsNeedUpdateThere`, `viewBackend.ts`).
 The first mate's card for a page or a row of Secrets opens it in the window it was pressed in; an older window still refuses it there.
 
 ### Asking to keep a secret
 
-An agent that needs a secret the captain has not kept asks for it by name, place and reason, never a value, and Infinitary draws its own masked field for the captain to type it (INF-4239, the captain's direction A).
+An agent that needs a secret the captain has not kept asks for it by name, place and reason, never a value, and Miko Crew draws its own masked field for the captain to type it (INF-4239, the captain's direction A).
 A crewmate runs `infinitary-secrets-axi ask --name '<name>' [--place '<place>'] [--how '<HTML>'] --reason '<why>' --id <ask>`; `--replace <reference>` names a kept secret that stopped working, and `--secrets '<JSON list>'` asks for several on one card.
 The name is short, and a place is only a label that tells two secrets of one name apart, such as staging, never where to get it.
 When the captain must make or find the secret, `--how` says how ("How to get it" below).
-A crewmate on a computer that runs work asks the same way (INF-4239's piece 2): its command sends the ask, or the withdrawal of a waiting one, to the home with one work request, `inf:work:secret-ask`, which carries names, places, references, a reason, the ask's id and its how-to, and never a value (`placedSecretAskInputSchema`, `workSecrets.ts`).
+A crewmate on a computer that runs work asks the same way (INF-4239's piece 2): its command sends the ask, or the withdrawal of a waiting one, to the home with one work request, `miko:work:secret-ask`, which carries names, places, references, a reason, the ask's id and its how-to, and never a value (`placedSecretAskInputSchema`, `workSecrets.ts`).
 The home must take such asks (`takesSecretAsks`: the computer takes uses and lists `secret-asks-elsewhere`), and the task's spec then carries `secretAsks`; `SecretsSettings.askElsewhere` answers it as the same ask as one here, for the task the work route names, never the request's words, so the card goes up on the home, the captain types the value there or wherever the card is answered, and the task hears the outcome once through its inbox.
 A home that does not list the contract change `secret-ask-how` gets the ask without its how-to (`offerAsks`, `secretUses.ts`), and the ask's answer says so (`without: "how"`), so the crewmate puts the steps in its report.
 A computer without the change keeps its `ask` answering `unavailable` with words telling it to name the secret and its place in its report, so the first mate can ask with `ask_secret`.
@@ -359,14 +359,14 @@ A task on a computer that runs work reads it from the home with the work route's
 A waiting ask is kept in `<userData>/secret-asks.json`, which holds names, places, reasons, how-tos and references and never a value (`SecretAskBook`, `asks.ts`); after a restart each comes back with new passes, and a closed task's ask ends.
 `SecretsSettings` answers each ask through `SecretAsks` (`askToKeep.ts`), which raises the ask's card and spends its Save with the controller's own passes and protected owner.
 
-The card is Infinitary's own (`askCard.ts`, INF-5516's plan), one column at one measure.
+The card is Miko Crew's own (`askCard.ts`, INF-5516's plan), one column at one measure.
 Its title names one or two secrets short, or counts more, and says Replace when every secret on it replaces a saved one.
 Its body is the asker's reason in quotes with who wrote it, then, when the asker gave one, the "How to get it" part.
 Its answers are Don't save, an ordinary one-time pass, and Save secret (Save secrets for several), a host effect `secrets-keep` whose argument names the fields (`SecretKeepOffer`) and whose id is a pass only `keep` spends.
 The window draws one masked field per secret below the body, at the body's measure and left edge (`SecretAskFields.tsx`), outside the card's frame, so the body's own script never reads it.
 Each field's name sits above it, with its place and, for a replacement, the version it replaces, and one line under the fields says where the values go.
 Tab reaches each field, Enter moves to the next, and Enter in the last saves.
-Save sends the values with the pass in their own request, `inf:secrets:keep`, never as a card choice, so a value never reaches a card answer, its thread, the task record or a log; a Save sent as a card choice does nothing.
+Save sends the values with the pass in their own request, `miko:secrets:keep`, never as a card choice, so a value never reaches a card answer, its thread, the task record or a log; a Save sent as a card choice does nothing.
 The controller spends the pass before it writes, puts each value straight into the protected owner as Add secret does, zero-fills its copy and records nothing of it.
 A missing value, a spent or stale pass, or a closed task's ask keeps nothing.
 A Save that cannot finish leaves the card up with new passes, and the window or phone that pressed it says why once, outside the card's body (a window above the body, the phone beside the card's buttons, kept through the card's new passes), while a card a restore changed says why above its rows: storage that needs recovery points to Settings, and a replaced secret that changed since the card asked names its current version.
@@ -381,13 +381,13 @@ When the ask ends, its asker hears once, through its inbox (`secrets-ask-ended`)
 
 When the captain must make or find a secret themselves, the asker says how in an HTML fragment it designs for that case (the captain's write-in on INF-5516's plan: freeform, guided by instructions, never one form for every case).
 Numbered steps suit a sign-in and a few presses, a grid of exact names in `<code>` suits scopes to tick, a table suits several places, and `<details>` folds what most people need not read; the command's help and `ask_secret`'s `how` parameter say so.
-`secretAskHow` (`askHow.ts`) checks closed facts about it and draws it again from its parsed elements, never the asker's own string: only text, headings, paragraphs, lists, tables, details, figures, code, kbd, mark and links; a class only from the frame's layout classes (`inf-mono`, `inf-muted`, `inf-row`, `inf-grid`, `inf-panel`); no script, style, field, picture, id, `data-` or `on` attribute; and every link a safe address (`isSafeCardHref`) holding only text, which is that address with or without its `https://`, so the captain sees where a link goes before signing in there; and no list `start`, since the card numbers each list's steps from one.
+`secretAskHow` (`askHow.ts`) checks closed facts about it and draws it again from its parsed elements, never the asker's own string: only text, headings, paragraphs, lists, tables, details, figures, code, kbd, mark and links; a class only from the frame's layout classes (`miko-mono`, `miko-muted`, `miko-row`, `miko-grid`, `miko-panel`); no script, style, field, picture, id, `data-` or `on` attribute; and every link a safe address (`isSafeCardHref`) holding only text, which is that address with or without its `https://`, so the captain sees where a link goes before signing in there; and no list `start`, since the card numbers each list's steps from one.
 A refused how-to asks nothing, and the asker hears why in words it can act on.
 The card draws it under the heading How to get it, with steps numbered in circles, and a line under it says who wrote it and to check each address.
 The masked fields stay outside the frame, so nothing in the how-to can read them.
 
 Another Mac's window and the phone answer the same card: each lists the contract change `secrets-ask` in its hello and sends Save through the same request over the connection.
-A view that does not list it gets the card without Keep in Secrets (`frameWithoutUnreadActions`, `taskAllow.ts`) and shows the card's line saying where to answer it, which a view that draws the fields hides (`data-inf-secret-elsewhere`); its Don't save still works.
+A view that does not list it gets the card without Keep in Secrets (`frameWithoutUnreadActions`, `taskAllow.ts`) and shows the card's line saying where to answer it, which a view that draws the fields hides (`data-miko-secret-elsewhere`); its Don't save still works.
 The card lint refuses an agent's own card that holds a password field and points the agent to the ask (`PASSWORD_FIELD_REFUSAL`, `cardLint.ts`).
 
 ### Bringing secrets from another tool
@@ -398,35 +398,35 @@ The source is a program to run, `{"run": [argv], "folder"?}`, or a file to read,
 `reads` says how the output holds them: `value` is one secret (exactly one named), `lines` is `NAME=value` lines as a `.env` file writes them, and `env0` is entries ended by a zero byte, as `/usr/bin/env -0` prints; `trim: "newline"` drops one line end from a `value`.
 `json` reads exact, case-sensitive field names in one top-level object; it never discovers names from the output, follows paths or coerces non-string fields.
 A missing field is `not-found`, a non-string field is `not-text`, and malformed JSON or a repeated requested field keeps nothing.
-Each named secret may take another name (`as`) and a place, or replace a kept secret by its reference; `lines` may leave the names out, and Infinitary then reads the source first and lists every name it found before anything is kept.
+Each named secret may take another name (`as`) and a place, or replace a kept secret by its reference; `lines` may leave the names out, and Miko Crew then reads the source first and lists every name it found before anything is kept.
 A shape with any other field is refused, and the command answers at once: `waiting` while the card asks, or `unavailable` with words, and `status` and `cancel` take the bring's id.
 
 The command binds its source before the card goes up (`bindSource`, `bringSource.ts`): a program by its real path and digest, found from the folder (the shell's own when none is named) or on the search path, the interpreter its `#!` line names by path and digest, and the folder by its real path; a file by its real path and digest.
 Without `uses`, unlike `inject`, the program runs where it is installed, never from a private copy, because a tool often works only from its own place and a system program such as `/usr/bin/env` will not start from a copy at all.
 Just before it runs, the press checks every digest again; a program, interpreter, folder or file that changed ends the bring `changed` with nothing run or kept.
 
-The card is Infinitary's own (`bringCard.ts`): its title names how many secrets and the tool, and its body the tool in the asker's word, the exact command line or file, the folder, the asker's reason in quotes, and what the press does and never does.
+The card is Miko Crew's own (`bringCard.ts`): its title names how many secrets and the tool, and its body the tool in the asker's word, the exact command line or file, the folder, the asker's reason in quotes, and what the press does and never does.
 The window draws one tick box per secret between the body and the buttons (`SecretBringPicks.tsx`), from the Bring into Secrets button's host effect `secrets-bring`, whose argument names the rows (`SecretBringOffer`) and never a value.
 A name Secrets already keeps under that place arrives unticked and says which version it would replace; a value the source holds as empty, larger than 1 MiB or not UTF-8 text arrives unticked and cannot be ticked.
 Tab reaches the rows, the arrows move between them, Space ticks and Enter brings.
-Bring into Secrets sends the pass and the ids of the ticked rows in their own request, `inf:secrets:bring`, never as a card choice; Don't bring, and Read it for a `lines` source with no names, are ordinary one-time passes (`secrets-decision`).
+Bring into Secrets sends the pass and the ids of the ticked rows in their own request, `miko:secrets:bring`, never as a card choice; Don't bring, and Read it for a `lines` source with no names, are ordinary one-time passes (`secrets-decision`).
 The phone draws the same rows on the card's face, between the body and the buttons, outside the card's web view (`PhoneSecretBring.swift`, `PhoneCardBring.swift`): Bring into Secrets stays on the face, never under the thread's field, waits for a tick, and sends only the pass and the ticked ids through the same request.
 A Bring the home refuses, such as one while storage is locked, leaves the card up with its ticks, and the phone says why beside the buttons; the words stay if the home raises the card again with new passes, as a Save's do.
 The phone presses Don't bring and Read it as it presses any choice, since they hand nothing out; the other Secrets cards' one-time choices, except an ask's Don't save, still wait for the computer (`PhoneSecretBring.isDecision`, by the bring card's id).
 An iPad's keyboard reaches the rows as the window's does: Tab reaches them, the arrows move between them, Space ticks and Return brings.
 A bring that hands kept keys to its program (`uses`) is approved where Bring into Secrets is pressed: a phone, Mac or Windows PC set up to approve signs the press as it signs an Only this time ("Remote decisions"), and the first mate's computer confirms only a press made in its own window.
 
-On the press the controller spends the pass, journals the bring, and runs the program with only the recipient's base variables and none of Infinitary's secrets by default; it discards error output and reads standard output through a pipe into this process's memory, never a file (`readSource`).
+On the press the controller spends the pass, journals the bring, and runs the program with only the recipient's base variables and none of Miko Crew's secrets by default; it discards error output and reads standard output through a pipe into this process's memory, never a file (`readSource`).
 For a trusted command that needs an unlock key, `uses` maps environment variable names to discoverable kept references, for example `{"VAULT_SESSION":"vault-session"}`.
 This requires explicit names to keep; it is not allowed on a file source or for commands with file arguments.
 The card names each reference, version and receiving variable, and the system separately confirms delivery for this run only.
-A press from a paired view carries that view's signed decision in `inf:secrets:bring` (`decision`), which the home checks as it checks a use's Allow, in place of its own confirmation; a press from a paired view with no decision, such as a phone not set up or one from before this, is refused with words and runs nothing, and a decision that does not pass ends the bring `failed` with nothing run or kept.
+A press from a paired view carries that view's signed decision in `miko:secrets:bring` (`decision`), which the home checks as it checks a use's Allow, in place of its own confirmation; a press from a paired view with no decision, such as a phone not set up or one from before this, is refused with words and runs nothing, and a decision that does not pass ends the bring `failed` with nothing run or kept.
 The same protected recipient checks, snapshots, version checks and saved Never decisions as `inject` apply; a saved Allow does not skip confirmation, and a bring never creates a saved rule.
 Only the named command receives the supplied keys; it is not sandboxed and must be trusted to handle them.
 The key-use journal names the approved program and the input references, not values.
 A source that prints more than 8 MiB is stopped and keeps nothing, and one that ends with an error ends the bring `failed` with only its exit code or signal.
 The readers (`bringReaders.ts`) parse the output's bytes, and each ticked value goes straight into the protected owner as Add secret does, checking a replaced secret's exact version.
-Every Infinitary buffer that held output or a value is filled with zeros once the press ends; a read held for the captain's picks is filled with zeros on Don't bring, at expiry or when the bring ends any other way, and nothing is held across a restart.
+Every Miko Crew buffer that held output or a value is filled with zeros once the press ends; a read held for the captain's picks is filled with zeros on Don't bring, at expiry or when the bring ends any other way, and nothing is held across a restart.
 A waiting bring is kept in `<userData>/secret-brings.json`, which holds the bound source, names, places and the reason and never a value, so a restart ends it `expired` and tells its asker.
 A bring waits the request lifetime from its card, and again after a read.
 
@@ -436,12 +436,12 @@ The journal records each run or read of a bring's source, Read it included, as a
 #### A tool on a computer that runs work
 
 A crewmate on a computer that runs work brings from a tool there the same way (INF-4718's plan, piece 4): the source is bound there, by that computer's command (`SecretBringsThere`, `src/core/helper/secretBrings.ts`), and the card goes up on the home.
-The home must take such brings (`takesSecretBrings`: the computer takes uses and lists `secret-brings-elsewhere`), and the task's spec then carries `secretBrings`; every step rides one work request, `inf:work:secret-bring`, for the task and computer the work route names, never the request's words (`SecretBrings.elsewhere`).
+The home must take such brings (`takesSecretBrings`: the computer takes uses and lists `secret-brings-elsewhere`), and the task's spec then carries `secretBrings`; every step rides one work request, `miko:work:secret-bring`, for the task and computer the work route names, never the request's words (`SecretBrings.elsewhere`).
 `bring` sends the bound source, names, places and the reason, and the home's card adds the computer's name ("On computer") above the command, and the journal names it on the bring's use.
 That computer then waits with `next`, which answers once the captain presses: the source exactly as the card showed it, how to read it and which names to read, the ticked rows' names for Bring into Secrets or every name for Read it.
 It checks every digest again, runs or reads the source as a bring here does, reads only those names, fills every buffer with zeros, and sends them once with `deliver`, each value in base64, or how the source ended (`failed` with its exit code or signal, `changed`, too large or invalid JSON).
 The home judges each value again (empty, larger than 1 MiB or not text), seals the ticked ones and tells the asker as it does for a bring here; a delivery for another run, computer or a bring that ended keeps nothing.
-The values cross only the authenticated work route, as base64 strings that JavaScript cannot fill with zeros, and the home answers `inf:work:secret-bring` outside the call ledger, so no delivery is kept there.
+The values cross only the authenticated work route, as base64 strings that JavaScript cannot fill with zeros, and the home answers `miko:work:secret-bring` outside the call ledger, so no delivery is kept there.
 A press waits at most the request lifetime for the delivery and then ends the bring `failed` with words saying the computer did not send it; once the home hears that the task's conversation there closed or restarted, each of its waiting brings ends `withdrawn`.
 A bring with `uses` works there too when the home lists `secret-bring-uses-elsewhere` (INF-11366's plan, part 7): that computer binds the program as a bring here binds one, from private copies in its app's `secret-runs` folder with its output captured and no file argument, and sends the bound recipient with `bring` (`unlock`), whose `env` is the mapping.
 The home prepares the same one-time use with those facts (`ProtectedSecrets.prepareBringElsewhere`): the same card rows, saved Never decisions on that computer's run, a saved Allow that never skips the confirmation, and the same approval where Bring into Secrets is pressed.
@@ -450,7 +450,7 @@ That computer starts only the program it bound, with the keys in its environment
 The home journals the keys' use as ended by what was delivered, as a bring here records it: read output as exit 0, a failed run by its code or signal, a changed program as invalidated, and a bring that ended after the keys left with nothing delivered as unknown.
 A computer whose home does not list the change refuses a bring with `uses` before anything is asked, and a home sends `keys` only for a bring that came with `unlock`, so an older computer never receives them.
 A computer whose app or home does not list the change keeps its `bring` answering `unavailable` with words telling it to name the tool and secrets in its report.
-Another Mac's window and the phone list the contract change `secrets-bring` to draw the rows and send Bring; a view that does not, such as a phone from before it, gets the card without Bring into Secrets, and with a line, hidden in the card's body until the host leaves the button out for that view, saying to pick in Infinitary's window on the first mate's computer.
+Another Mac's window and the phone list the contract change `secrets-bring` to draw the rows and send Bring; a view that does not, such as a phone from before it, gets the card without Bring into Secrets, and with a line, hidden in the card's body until the host leaves the button out for that view, saying to pick in Miko Crew's window on the first mate's computer.
 
 #### How a move starts
 
@@ -466,7 +466,7 @@ The approval card's answers are Only this time, Allow for this task (for a task'
 A computer that cannot confirm the person (`canConfirm` false, such as a headless start, a Linux install without the polkit action, or a Linux session polkit refuses or that has no polkit authentication agent) offers no allow it cannot carry out, read when the card goes up (`SecretAllowsWhere` in `approvalCard.ts`).
 With an enrolled phone, Mac or Windows PC, the card keeps Only this time, Not now and, for a task's ask no saved rule covers, Allow for this task, because that device signs those from the card's own actions, and its fine print says to allow from those devices, each named by its label (`secretApprovers`), so the person knows which one the use waits on; a press of Only this time or Allow for this task in this computer's own window asks the system nothing and brings the card back with that same line.
 An enrolled Mac or Windows PC whose Can control your first mate is off is left out of that list and of the count `SecretAllowsWhere` reads (`ProtectedSecrets.approvers`, which asks `approvesSecretUses` of each key's paired device), because its window is refused; a computer whose only enrolled device is such a computer reads as one no device can allow.
-While this computer cannot confirm the person, `inf:secrets:approvals` sends the same labels as `approvers` (`secret-approvers.md`), so another Mac's window and the phone name those devices under the card too, and never send the person to this computer or to an approver setup it would refuse; with no enrolled device they add nothing, since the card already says so.
+While this computer cannot confirm the person, `miko:secrets:approvals` sends the same labels as `approvers` (`secret-approvers.md`), so another Mac's window and the phone name those devices under the card too, and never send the person to this computer or to an approver setup it would refuse; with no enrolled device they add nothing, since the card already says so.
 With no enrolled device, a fresh use raises no card at all ("On a computer that cannot confirm you"); a card already up when the computer stops confirming offers only Not now, and a line in place of the allows says this computer cannot confirm the person and that on Linux the .deb or .rpm package installs that confirmation where an AppImage cannot.
 `LocalApprovals.confirmEach` itself never asks the system to confirm while it answers that it cannot.
 Always allow asks the system once for two proofs (`LocalApprovals.confirmEach`): one for the shown use and one for the next authority revision with an Allow rule naming that use's operation key for each of its secrets.
@@ -507,7 +507,7 @@ When a task closes, each use still waiting that only closed tasks asked for ends
 Crew uses waiting on this computer at the same time share one Secrets card, whatever task asked (INF-10968's plan, part 1, for the outside request #901, and its answer that the card is shared by every task).
 A crew use that finds a card of crew uses up joins it as a row; a use no task asked for, such as an app service's, keeps a card of its own, and so does a crew use while a press on that card is still being answered (`UseCards.joinable`).
 One card lists at most `SECRET_CARD_ROWS` (8) rows; a use that finds every card full raises its own, which later uses join.
-A card with one row is the one-use card above; with more, it draws the integration-ask shape (`secretRowsBody` in `approvalCard.ts`, the `inf-asks` frame classes): a numbered row per use naming its program, its secrets, the reason in the requester's words, its task and this computer, a box named `inf-secret-allow-<request>` that comes ticked, and a tally counting the ticked rows.
+A card with one row is the one-use card above; with more, it draws the integration-ask shape (`secretRowsBody` in `approvalCard.ts`, the `miko-asks` frame classes): a numbered row per use naming its program, its secrets, the reason in the requester's words, its task and this computer, a box named `miko-secret-allow-<request>` that comes ticked, and a tally counting the ticked rows.
 The card belongs to its task while one task asked every row, and to no task otherwise; then every task it lists waits on the captain while it is up (`ListedTasks` in `src/core/tasks/listedTasks.ts`, which `asksAbout` reads for every reader of the cards about a task: the idle ladder's captain gate, a report's wait on the captain, and the merge and close holds), so no listed task's crewmate is woken as idle, no listed task merges or closes past its waiting use, and the card files no operation row of its own; the card's every exit, an answer included, releases them.
 
 A press answers exactly the rows its drawing listed (`answersForRows` in `answersForRows.ts`).
@@ -570,7 +570,7 @@ The card's Always allow line says how far a project key reaches (`SECRET_APPROVA
 ## Always allowed
 
 Always allowed is a switch on every crew-visible Secrets row, linked or kept, between Asks you (the default) and Always allowed (INA-7's plan, part 3, the captain's answer "Any program the crew runs inside the projects you pick").
-It widens the recorded rule that a lasting Allow names one exact run: an Always allowed secret goes to any program the crew runs inside the working copy of a task of a picked project, on a picked computer, with no Infinitary card and no confirmation per run; 1Password's own prompt for an own-account connection still applies, since it is 1Password's, not Infinitary's.
+It widens the recorded rule that a lasting Allow names one exact run: an Always allowed secret goes to any program the crew runs inside the working copy of a task of a picked project, on a picked computer, with no Miko Crew card and no confirmation per run; 1Password's own prompt for an own-account connection still applies, since it is 1Password's, not Miko Crew's.
 Only a project the person picks counts: a grant names at least one project, by its key, and no grant covers every project, so a run from a task of no picked project asks as before.
 A run is covered by the host's own records, never by the request: the project is the key of the project the asking task belongs to (`projectOf` in `ProtectedSecretsOptions`, from the task record), and the computer is the first mate's own (`home`) or the id of the computer that runs work the program runs on (`UseComputer.id`).
 The person ticks each computer apart, and the first mate's computer starts ticked; a grant names at least one.
@@ -648,15 +648,15 @@ Signing out where the sign-in was made withdraws the consent: the service forget
 A saved decision naming a sign-in's hidden entry no longer applies and is not listed, and the next decision the captain confirms leaves it out of the record (`withoutKept` in `settings.ts`), since every authority write needs a fresh confirmation and none is made silently.
 Settings → Secrets keeps listing a sign-in's hidden entry, with no Replace, Forget or decisions: it is replaced by signing in again and removed by signing out, in Settings → Integrations.
 A header the person saves on the reporting connection is the same consent: its `usage-report` broker declares `signIn`, sends only to the saved address, and the connection's Remove forgets the entry.
-Its hidden entry carries the typed `consumer` `usage-report`, so its row says Infinitary keeps it for the reporting connection and offers Manage in Intelligence instead of Integrations.
+Its hidden entry carries the typed `consumer` `usage-report`, so its row says Miko Crew keeps it for the reporting connection and offers Manage in Intelligence instead of Integrations.
 The broker also names which entries the connection still uses (`keeps`); a marked entry it no longer names, left by a save that could not forget the old header, shows the view's `unnamed`, says no connection uses it, and offers Forget, which the controller allows on such an entry alone.
 When the protected owner opens, or the broker joins an open one, `SecretAppServices` forgets each such leftover; a connection file that cannot be read names nothing for certain, so nothing is forgotten until it reads again.
 A search service's key the person adds to Web search is the same consent: its `web-search` broker declares `signIn`, sends only to that service's own address, and the service's Remove forgets the entry.
-Its hidden entry carries the typed `consumer` `web-search`, so its row says Infinitary keeps it for a search service and offers Manage in Intelligence, and the broker's `keeps` names the entries the saved list still uses.
+Its hidden entry carries the typed `consumer` `web-search`, so its row says Miko Crew keeps it for a search service and offers Manage in Intelligence, and the broker's `keeps` names the entries the saved list still uses.
 A key the person gives a native decision model, Jev or Gemini Decision 1, when turning it on in Settings → Intelligence is the same consent: its `decision-models` broker declares `signIn`, sends only to that model's own address, and the model's Remove forgets the entry, so each decision asks nothing, and Use history counts it ("History").
-Its hidden entry carries the typed `consumer` `decision-models`, so its row says Infinitary keeps it for a decision model and offers Manage in Intelligence, which opens the Decisions row's menu, and the broker's `keeps` names the entries the saved `decision-keys` setting still uses.
+Its hidden entry carries the typed `consumer` `decision-models`, so its row says Miko Crew keeps it for a decision model and offers Manage in Intelligence, which opens the Decisions row's menu, and the broker's `keeps` names the entries the saved `decision-keys` setting still uses.
 
-A website login the person keeps under Settings → Secrets → Signed-in sites is the same consent: its two hidden entries carry the typed `consumer` `web-login`, its `web-login` broker declares `signIn` and returns the two values only to the task browser's `signin`, which types them into the site's sign-in form and never shows a crewmate (`docs/task-browser.md`, "A kept login"), and its row says Infinitary keeps it for a website login and offers Manage in Signed-in sites.
+A website login the person keeps under Settings → Secrets → Signed-in sites is the same consent: its two hidden entries carry the typed `consumer` `web-login`, its `web-login` broker declares `signIn` and returns the two values only to the task browser's `signin`, which types them into the site's sign-in form and never shows a crewmate (`docs/task-browser.md`, "A kept login"), and its row says Miko Crew keeps it for a website login and offers Manage in Signed-in sites.
 The broker's `keeps` names the logins the saved sites list still holds, and Remove on the site forgets both entries.
 
 ### Programs that keep running
@@ -707,10 +707,10 @@ A computer that keeps Secrets but cannot confirm the person, with no phone, Mac 
 Such a computer is a Linux AppImage install, a NixOS install only in a user profile, a Linux system without polkit, a Linux package install whose app runs in a session polkit refuses (a remote desktop, an SSH start or a session in the background) or in one with no polkit authentication agent (a console, or a desktop that runs none), or a start outside the logged-in session; the typed fact is `secretAllowsWhere` (`approvalCard.ts`), which answers `nowhere`, `elsewhere` with an enrolled phone, Mac or Windows PC, or `here`.
 Secrets stays on there, because its storage also keeps the app's own sign-ins, which need no confirmation ("App sign-ins"); only the crew's part turns off, and each answer reads the fact when it is asked.
 
-- Settings -> Secrets leads with a notice that no new secret use can be allowed on this computer, that saved Allows still run, and the way out, chosen by how the app was installed (`install` on the view, `secretsInstall` in `wiring.ts`): an AppImage or an install Infinitary cannot name names the .deb, .rpm and Arch packages, a NixOS user profile names the system configuration, a deb, rpm or Arch install says to start it from the desktop session at that computer, where polkit can ask, and where it already runs there to start polkit and the desktop's polkit authentication agent or reinstall it, and any other run says to start from the person's own desktop session.
+- Settings -> Secrets leads with a notice that no new secret use can be allowed on this computer, that saved Allows still run, and the way out, chosen by how the app was installed (`install` on the view, `secretsInstall` in `wiring.ts`): an AppImage or an install Miko Crew cannot name names the .deb, .rpm and Arch packages, a NixOS user profile names the system configuration, a deb, rpm or Arch install says to start it from the desktop session at that computer, where polkit can ask, and where it already runs there to start polkit and the desktop's polkit authentication agent or reinstall it, and any other run says to start from the person's own desktop session.
   A deb, rpm or Arch install whose own desktop polkit cannot reach names the route that works there instead (`desktop` on the view, read only for this notice by `linuxDesktop` in `linuxFreshAuthentication.ts`, from logind without a prompt): where no seat can show a desktop (`none`), setting up a phone, Mac or Windows PC to approve secret uses from a computer that controls the first mate ("Setting up from a computer that controls it"); where the session polkit asks for the app is remote (`remote`), as an SSH login or a remote desktop is, logging in to the desktop at that computer's own screen or that same setup.
   It reads `CanGraphical` on each of logind's seats and `Remote` on its `auto` session, the session the agent check also reads; a reading logind does not answer keeps the install's own words.
-  Add secret and Move from another tool, in Settings and as a command (`secretsMoveRefusal`; the window's store reads the fact from `inf:secrets:shown`'s `crewOff`, again on each Secrets change), are off with a note, the controller keeps no new secret (`put`), and the custody line says what is kept is for the sign-ins in Integrations; replacing and forgetting a kept secret still work.
+  Add secret and Move from another tool, in Settings and as a command (`secretsMoveRefusal`; the window's store reads the fact from `miko:secrets:shown`'s `crewOff`, again on each Secrets change), are off with a note, the controller keeps no new secret (`put`), and the custody line says what is kept is for the sign-ins in Integrations; replacing and forgetting a kept secret still work.
 - The crew's `check` answers `confirmation` for a run only the captain's card could allow (`ProtectedSecrets.check`, given the asking task, refuses exactly what `CrewUses.offerUse` would); a run a saved decision allows still answers `allow` and runs, and one the task's own allowance covers, matched by `allowanceFor` against the checked program's digest, answers as before.
   `prepare` refuses such a use with the typed `UseRefused`, so `inject` answers `unavailable` with `reason: "confirmation"` on its receipt, the crew hears the same reason, and no card goes up.
   A computer that runs work and lists `secret-use-confirmation` hears the same `confirmation` problem and receipt reason; an older one hears `unavailable` with no reason (`usesForComputer` in `crewToolHooks.ts` asks what that computer listed, and `forOlderComputer` in `elsewhere.ts` writes the older answer).
@@ -729,12 +729,12 @@ The use card that offers only Not now ("Saved decisions") remains for a computer
 
 A crewmate on a computer that runs work asks for a use as one here does, and Secrets on the home decides it (INF-4207's plan, piece 6).
 The home must take such uses (`takesSecretUses`: the computer takes secrets and lists `secret-uses-elsewhere`), and the task's spec then carries `secretUses`, which grants that computer's command `SecretUsesThere` (`src/core/helper/secretUses.ts`).
-It binds the recipient there, where the program runs, in a private folder of that computer's app (`secret-runs`), and sends the bound facts to the home with `inf:work:secret-use`: `check`, `inject`, `status`, `cancel` and how a run `ended`.
+It binds the recipient there, where the program runs, in a private folder of that computer's app (`secret-runs`), and sends the bound facts to the home with `miko:work:secret-use`: `check`, `inject`, `status`, `cancel` and how a run `ended`.
 The home answers through `SecretsSettings.elsewhere`, served by `SecretUsesElsewhere` (`elsewhere.ts`), for the task and computer the work route names, never the request's words.
 `ProtectedSecrets.prepareElsewhere` makes the same checks, journal lines, card, saved decisions and history as a use here, and the card and history name the computer ("On computer", `computer` on a history use).
 A run inside the task's working copy there has two keys (`elsewhereOperations`): its project key first, which Always allow saves and which follows the project to every computer ("A decision that follows the project"), and the computer-bound key second, so a decision saved before keeps matching.
 Any other run has only the computer-bound key, the digest of the computer and the bound facts, so a decision saved for it never covers the same program on another computer, and its intent names the task and that computer (`placedIntent`), in the journal too, so a restarted home knows whose use it ended.
-Once the use starts, the home's last authorization check hands its values to `SecretHandoffs`, and the computer takes them once with `inf:work:secret-take`: the take checks the saved decisions again at that moment, answers the values once, and answers `taken` to any other call after that.
+Once the use starts, the home's last authorization check hands its values to `SecretHandoffs`, and the computer takes them once with `miko:work:secret-take`: the take checks the saved decisions again at that moment, answers the values once, and answers `taken` to any other call after that.
 The work route asks a call cut off by a dropped connection again under the same call id, so that one call receives the same values again until the use ends or its lifetime passes.
 A call still waiting at the home after the connection it came on closed takes nothing, even once that computer is back on a new one, since its answer would reach nobody and a use whose values count as taken never ends as uncollected; the same call, asked again once that computer is back, takes them within the request's lifetime.
 The home learns of a connection that died without closing at its next missed heartbeat, so an Allow before that still marks the values taken, and the use ends once the home hears from that computer again.
@@ -760,7 +760,7 @@ A computer without the change hears no `inPlace` and keeps today's card.
 The journal (`<userData>/secrets/history.jsonl`) records each use's request, approval, consumption and end, one line per event, synced before the call returns.
 Each line carries a check chained to the line before it, so a forged or edited line ends what is read.
 Consumption is written before the recipient starts; a journal that cannot be written refuses the launch.
-Quitting Infinitary neither waits for a running recipient nor stops it: the program goes on with its values until it ends by itself, so the quit ends as promptly as one with nothing running (the restart journey in `tests/e2e/secrets-crew.spec.ts` quits during a run and asserts it).
+Quitting Miko Crew neither waits for a running recipient nor stops it: the program goes on with its values until it ends by itself, so the quit ends as promptly as one with nothing running (the restart journey in `tests/e2e/secrets-crew.spec.ts` quits during a run and asserts it).
 At the next start, a use consumed with no recorded end is `unknown`, because its effect may have happened, and a use still waiting is `invalidated`.
 The app opens Secrets once as it starts (`SecretsSettings.resumeUses`), as the Settings page does, which reads custody without any dialog; the uses that opening ended (`UseJournal.cutOff`) are told to their tasks then, each once, rather than at the task's next Secrets read.
 A Settings refresh reads the journal history once and uses that snapshot to supply details for restored receipts.
@@ -786,7 +786,7 @@ Only a use the person allowed gets it: one the journal holds as approved here or
 A use that ended `unknown` gets none, because its program may have run.
 
 The uses an Allow pressed on this computer answers are marked in `<userData>/secret-presses.json` from the press until its answer is done (`SecretPresses`, request ids only, never a value), which for Only this time and Allow for this task on a one-use card is when the program ends.
-When Infinitary closes meanwhile, the next opening puts up one note, "Infinitary closed before what you allowed could start" (`tellCutOffPresses`), for each marked use, and each use its journal holds as approved, that this restart ended `invalidated`.
+When Miko Crew closes meanwhile, the next opening puts up one note, "Miko Crew closed before what you allowed could start" (`tellCutOffPresses`), for each marked use, and each use its journal holds as approved, that this restart ended `invalidated`.
 A use that ended before the restart is not on it, and one that had started ends `unknown`, which the note never claims ran nothing.
 A use nobody pressed ends with no note, since its card comes down as the restart's other cards do.
 
@@ -811,7 +811,7 @@ A prompt ends with its confirmation's window, 300 seconds at most, since a later
 The macOS and Windows adapters cannot close their dialog, so there the window's end only counts the answer as none.
 While a use card's answer waits on the prompt, a card says "Waiting for your password on" that computer (`SecretPrompts`).
 It takes the pressed card's place on the stage (`holdsPlace`).
-The prompt also ends once none of the card's uses it answers still waits, as after a cancel, and when Infinitary quits, which leaves the press marked for the note below; a process that is killed cannot end its prompt.
+The prompt also ends once none of the card's uses it answers still waits, as after a cancel, and when Miko Crew quits, which leaves the press marked for the note below; a process that is killed cannot end its prompt.
 A prompt that ends unconfirmed brings the use card back.
 An Allow that reaches the pass from another computer's window spends nothing and puts the same card back.
 The trusted app card names the exact use; the native dialog uses the installed policy's fixed message because polkit refuses request details from an ordinary app process.
@@ -836,30 +836,30 @@ Racing decisions spend the nonce once, and challenges live in memory only.
 
 The signed bytes are `decisionMessage` in `src/core/secrets/approvals.ts`: the format line, one `binding:value` line per entry of `DECISION_BINDINGS` in order, then `decision:allow`, joined by newlines.
 The signature is ECDSA P-256 over SHA-256, DER, or for a Windows Hello key RSASSA-PKCS1-v1_5 over SHA-256, the only scheme Windows Hello signs with, in base64, checked by `verifyDecision`.
-The phone builds the same bytes from `PhoneDecision`, which `scripts/generate-phone-contract.ts` writes from those constants, and InfinitaryKit's `Fixtures/secrets.json` holds a real challenge the phone signed, which `approvals.test.ts` checks with the home's verifier.
+The phone builds the same bytes from `PhoneDecision`, which `scripts/generate-phone-contract.ts` writes from those constants, and MikoCrewKit's `Fixtures/secrets.json` holds a real challenge the phone signed, which `approvals.test.ts` checks with the home's verifier.
 A refusal is never signed: any paired view that may change things can deny a waiting use.
 
 One signature can allow several rows of one shared card ("Uses that wait together").
 Its bytes are `rowsDecisionMessage`: the line `infinitary-secrets-decision/2`, the `home`, `device` and `generation` lines, a `uses:<count>` line, then for each use in the card's order its `request`, `digest`, `nonce` and `expires` lines, then `decision:allow`, or `decision:allow-task` for Allow for this task, checked by `verifyRowsDecision` with the same two schemes.
-The home lists the format in `formats` on its approvals answer, and `infinitary-secrets-decision/2:allow-task` beside it when it reads the task kind (`ROWS_DECISION_TASK`); the device sends it as `allow-rows` on `inf:secrets:decide`: the card, the Only this time or Allow for this task pass pressed with `allows: "task"` for the latter, the device and generation, each signed use's request and nonce, the requests read unticked, and the signature.
+The home lists the format in `formats` on its approvals answer, and `infinitary-secrets-decision/2:allow-task` beside it when it reads the task kind (`ROWS_DECISION_TASK`); the device sends it as `allow-rows` on `miko:secrets:decide`: the card, the Only this time or Allow for this task pass pressed with `allows: "task"` for the latter, the device and generation, each signed use's request and nonce, the requests read unticked, and the signature.
 The home allows it only while that pass is still the card's current Only this time, or Allow for this task for a task yes, which every row must offer, so a press on a drawing that a later row joined allows nothing, as a press on the home does; the device reads the waiting rows after the press, and a row with no box in the press would otherwise count as ticked.
 It also needs the signed and unticked requests together to name exactly the rows still waiting on that card, each once; it rechecks every signed row (`SecretRequests.recheck`), then `RemoteApprovals.consumeRows` checks every nonce, the expiry and the signature and spends every listed nonce at once or none.
 Each signed use then gets its own proof, bound to its request and digest and spent once inside its own 300-second window, as Only this time (`RemoteApprovals.spend`) or, for a task yes, only as the grant of that use's task allowance (`RemoteApprovals.spendTask`); a use outside the list, a changed list, a reused signature or a signature of the other kind allows nothing.
 The rows start together as a press on the card starts them, and every unticked row ends `denied`.
-InfinitaryKit's `Fixtures/secrets-rows.json` holds three real home challenges the phone signed once, which `approvals.test.ts` checks with the home's verifier, and `approvals.rows.test.ts` runs every signed list and every sent list of up to three uses through the real `RemoteApprovals`.
+MikoCrewKit's `Fixtures/secrets-rows.json` holds three real home challenges the phone signed once, which `approvals.test.ts` checks with the home's verifier, and `approvals.rows.test.ts` runs every signed list and every sent list of up to three uses through the real `RemoteApprovals`.
 
-A paired view reaches this through three channels, answered in `SecretsSettings` by `SecretRemoteDecisions` (`remoteDecisions.ts`), except `inf:secrets:enroll`, which `SecretEnrollments` (`enrollments.ts`) answers with `inf:secrets:enroll-confirm`, and signs a bring that hands kept keys to its program through a fourth, `inf:secrets:bring` ("Bringing secrets from another tool"):
+A paired view reaches this through three channels, answered in `SecretsSettings` by `SecretRemoteDecisions` (`remoteDecisions.ts`), except `miko:secrets:enroll`, which `SecretEnrollments` (`enrollments.ts`) answers with `miko:secrets:enroll-confirm`, and signs a bring that hands kept keys to its program through a fourth, `miko:secrets:bring` ("Bringing secrets from another tool"):
 
-- `inf:secrets:approvals` reads one device's enrollment and the uses waiting now, described as their approval cards describe them; a use's challenge goes only to an enrolled device.
+- `miko:secrets:approvals` reads one device's enrollment and the uses waiting now, described as their approval cards describe them; a use's challenge goes only to an enrolled device.
   It also lists each waiting bring that hands kept keys to its program (`brings`): its card, pass, prepared request, digest, expiry, program and the kept keys it gives, with its challenge only for an enrolled device; an older home sends none.
   Each requested secret comes with its name, environment label, reference and version as the use prepared them, never its value, so two secrets with the same name stay apart.
-- `inf:secrets:enroll` offers a device's key.
+- `miko:secrets:enroll` offers a device's key.
   A Windows PC asked to approve whose Windows Hello is not set up sends `cannot: "windows-hello"` instead of a key (`secret-approver-windows-hello.md`), and its waiting row then says to set Windows Hello up on it.
   It raises a host card only while Secrets is set up and open and the key is one the home reads that it does not already hold for that device, or the key it holds offered from a paired phone it has not linked that key to.
-- `inf:secrets:decide` carries one signed Allow, one signed list of a shared card's rows (`allow-rows`), or one Deny.
+- `miko:secrets:decide` carries one signed Allow, one signed list of a shared card's rows (`allow-rows`), or one Deny.
   A signed Allow that moves the use to executing closes its approval card on every view without waiting for the program to finish.
 
-A computer that controls a first mate asks these three, `inf:secrets:bring` with the picked rows and any signed decision ("Bringing secrets from another tool"), `inf:secrets:keep`, which carries the values typed on an ask's card with its one-time pass ("Asking to keep a secret"), and Settings → Secrets' own requests ("From a window on another computer"); a use's rehearsal stays on the home (`docs/view.md`, "What the window asks").
+A computer that controls a first mate asks these three, `miko:secrets:bring` with the picked rows and any signed decision ("Bringing secrets from another tool"), `miko:secrets:keep`, which carries the values typed on an ask's card with its one-time pass ("Asking to keep a secret"), and Settings → Secrets' own requests ("From a window on another computer"); a use's rehearsal stays on the home (`docs/view.md`, "What the window asks").
 Recovery and Start over stay on the home, and so does Unlock, except a GNOME Keyring's password typed in a window ("From a window on another computer"), and enrolling new approvers, except while the home cannot confirm the person ("Setting up from a computer that controls it").
 
 ### Signed removals
@@ -878,7 +878,7 @@ The proposal can remove one decision or device, never add or edit one; stale or 
 
 Enrollment is the captain's on this computer, or, while it cannot confirm the person, on a computer that controls it ("Setting up from a computer that controls it").
 It is set up where the phone is listed: Settings → Devices shows a switch, Approves secret uses, on each paired phone's row while Secrets are set up and open (`PhoneApprovals.tsx`).
-Turning it on (`ask-phone`) asks that phone, and only that one, to offer its key: its next `inf:secrets:approvals` answers `asked`, and the phone offers its key by itself.
+Turning it on (`ask-phone`) asks that phone, and only that one, to offer its key: its next `miko:secrets:approvals` answers `asked`, and the phone offers its key by itself.
 The row then says it waits for the phone, then that the phone offered its key, with Compare codes, which shows the card.
 Turning it off before the card is confirmed (`cancel-phone`) stops asking and takes the card down; turning it off once the phone approves asks Stop approvals under the switch ("Asking in place").
 The asking is process-local, like the cards it leads to, and enrolls nothing by itself.
@@ -893,7 +893,7 @@ A change of devices moves the authority revision; a program use already waiting 
 A waiting service use ends with any saved change.
 A restore from a recovery backup keeps no enrolled device ("Recovery boundary"), so each phone sets up approvals again.
 A move of the first mate that seals the Secrets for its destination keeps them: the new home starts with every device that approved on the old one, at the same generation, and the old computer approves there with its own key (`docs/devices.md`, "Approving devices in a move"); a move to a computer that already keeps the Secrets with its copy starts with none.
-The signed home is the new home's id, which a phone and the old computer read in each `inf:secrets:approvals` answer, so their next Allow binds it.
+The signed home is the new home's id, which a phone and the old computer read in each `miko:secrets:approvals` answer, so their next Allow binds it.
 
 ### Setting up from a computer that controls it
 
@@ -901,8 +901,8 @@ While the first mate's computer cannot confirm the person (`canConfirm` false, a
 A Mac, Windows PC or Linux window that controls the first mate turns Approves secret uses on for a paired phone's, Mac's or Windows PC's row in Settings → Devices while its own confirmation is available; its own program says so on the Secrets view (`setUpHere`, `viewBackend.ts`), and Stop approvals stays the home's.
 The home answers `ask-phone` and `cancel-phone` from a window only then, and only from a paired computer that controls it and lists `secret-approver-from-controller` (`controller` in `src/core/secrets/homeSecrets.ts`), never a phone or a computer that only runs work; otherwise both answer with the line naming the first mate's computer.
 The asked device offers its key as before, and the home raises the same code card, whose last line says the first mate's computer cannot confirm the person and names the computer to confirm on; on the home and every other surface the card offers only Not now.
-The home keeps the card's one-time pass for the window that turned the switch on (`SecretEnrollments`), and `inf:secrets:approvals` answers it to that window alone, as `confirmHere` with the card and the label of the device it sets up.
-That window's program (`MacApprover`, in its main process) adds Confirm and allow to the card there; a press asks that computer's own confirmation, naming the device and the first mate's computer, and only once the person confirms does it send the pass with `inf:secrets:enroll-confirm`.
+The home keeps the card's one-time pass for the window that turned the switch on (`SecretEnrollments`), and `miko:secrets:approvals` answers it to that window alone, as `confirmHere` with the card and the label of the device it sets up.
+That window's program (`MacApprover`, in its main process) adds Confirm and allow to the card there; a press asks that computer's own confirmation, naming the device and the first mate's computer, and only once the person confirms does it send the pass with `miko:secrets:enroll-confirm`.
 That channel is program-only (`PROGRAM_ONLY_CHANNELS`): neither the page nor `infinitary-axi` reaches it, and a phone has no program that sends it.
 The home checks through `askingView` that the window it kept the pass for sends it, that its computer still controls the first mate, and that the first mate's computer still cannot confirm the person; it spends the pass once, and `ProtectedSecrets.saveEnrollmentConfirmedOn` saves only a revision that adds or replaces that one device at its next generation with every rule and every other device unchanged (`ProtectedAuthority.enrollment`).
 The saved device records the paired id of the computer that confirmed it (`confirmedOn`), and the feed adds one line naming that computer and the device (`secretsWindowApprover`), worded on every surface.
@@ -944,7 +944,7 @@ Settings → Devices shows Approves secret uses on a paired Mac's row too (`appr
 Its key lives in that Mac's login Keychain under its own name (`SECRET_APPROVER_NAMES`, apart from that Mac's own Secrets), only on the person's own data folder, and its public half is all that leaves.
 The home's enrollment card shows in that Mac's window with the code that Mac computes from its own key added beneath, and the captain confirms on the home, or, while the home cannot confirm the person, in that Mac's window with its own confirmation.
 Each use card's action passes name their answer (`allow-once:`, `deny:`, `allow-short:`, `allow-always:`, `allow-task:`, `secretUseAnswerOf`), a fact the home declares, so the Mac knows which press is an Allow.
-An Only this time pressed in that Mac's window never reaches the home as a press: the Mac reads the use's challenge, asks its own LocalAuthentication (Touch ID or its password), signs, and sends `inf:secrets:decide`.
+An Only this time pressed in that Mac's window never reaches the home as a press: the Mac reads the use's challenge, asks its own LocalAuthentication (Touch ID or its password), signs, and sends `miko:secrets:decide`.
 Allow for this task goes the same way as a task yes over the card's rows, offered only by a home whose `formats` lists the task kind; an older home's card shows only Only this time and Not now there.
 A Bring into Secrets on a bring that hands kept keys to its program goes the same way: the Mac reads that bring's challenge, confirms, signs and sends its decision with the Bring (`MacApprover.bring`), and while it does not approve, that bring's card says where to set it up, as a use card's does, or, while the home cannot confirm the person, names the devices that can allow, and adds nothing when there are none.
 A Mac never set up, or one whose key the home does not hold, refuses with where to set it up, or, while the home cannot confirm the person, with the devices that can allow; Always allow and Allow for 10 minutes are refused with words that send the captain to the home, and Not now goes to the home as pressed.
@@ -1006,12 +1006,12 @@ Fresh human authentication, a 300-second window on each confirmation and one-use
 The optional 600-second/20-use permission applies only to supported brokered reads through the protected owner, not unrestricted commands or renewal.
 Settings → Secrets exposes searchable metadata with each secret's last use, saved decisions, phone approvals, history and recovery, trusted Add/Replace, End access and export/storage display through the host seam, which the app fills on macOS, Linux and Windows.
 Without that capability, Settings offers no Secrets tab and command search no Open Secrets: nothing a person can open and not use.
-The window asks `inf:secrets:shown` at start and again on each Secrets change.
+The window asks `miko:secrets:shown` at start and again on each Secrets change.
 `shown` answers from the host seam without opening storage.
-Where Secrets is offered, `crewOff` opens it as Infinitary's start does, with no dialog, and keeps no store that reads locked or unavailable (`SecretsSettings.crewOff`).
+Where Secrets is offered, `crewOff` opens it as Miko Crew's start does, with no dialog, and keeps no store that reads locked or unavailable (`SecretsSettings.crewOff`).
 Asked to show a page of Manage, the first mate's `secrets-page` offers a card whose Open Secrets opens Settings → Secrets on that page (`item` `decisions`, `phone`, `history` or `copy`); every act there stays the captain's, and no value reaches the first mate.
 Asked to read a saved value back, it names the secret instead: the card opens that secret's row (`item` `secret:` and its name or reference), where Copy value stays the captain's press.
-Copy value is the only way a value comes back out ("Copying a value"): there is no reveal or partial-value display, and an agent never draws a field for a secret: it asks, and Infinitary draws the field ("Asking to keep a secret").
+Copy value is the only way a value comes back out ("Copying a value"): there is no reveal or partial-value display, and an agent never draws a field for a secret: it asks, and Miko Crew draws the field ("Asking to keep a secret").
 
 ## Consumer register
 
@@ -1023,7 +1023,7 @@ Public certificates, host pins, fingerprints, token counts and non-secret metada
 | Area | Current entry points | Adapter and required preservation |
 | --- | --- | --- |
 | Google sign-in (migrated) | `src/core/integrations/secrets.ts`; `providers/google/{googleIntegration,movedKeys,store}.ts` | The lasting key is a hidden entry used through the `google-sign-in` broker ("App services"); the access key stays in memory, one renewer at a time replaces the entry in place, and an earlier version's key file moves once and is removed. A person's own Google client keeps its secret as a second hidden entry, labelled Google client, which the same broker adds to the sign-in's code exchange, each renewal and the renewal to revoke; removing the connection forgets both. |
-| 1Password service account (migrated) | `src/core/integrations/providers/onepassword/{onepasswordIntegration,sdkClient,store}.ts`; `src/core/secrets/{links,linkedSource}.ts` | The service account token (or, for the person's own account, only its account name) is a hidden entry typed only into `SecretField` and used only by the `onepassword-service-account` (or `onepassword-desktop`) `signIn` broker inside Infinitary's own process (`@1password/sdk`); linked items are sealed in `links/` by 1Password ID, read live after `consumed` with zero-filled buffers and no caching, and Disconnect forgets the token and removes every link for that connection. |
+| 1Password service account (migrated) | `src/core/integrations/providers/onepassword/{onepasswordIntegration,sdkClient,store}.ts`; `src/core/secrets/{links,linkedSource}.ts` | The service account token (or, for the person's own account, only its account name) is a hidden entry typed only into `SecretField` and used only by the `onepassword-service-account` (or `onepassword-desktop`) `signIn` broker inside Miko Crew's own process (`@1password/sdk`); linked items are sealed in `links/` by 1Password ID, read live after `consumed` with zero-filled buffers and no caching, and Disconnect forgets the token and removes every link for that connection. |
 | MCP server sign-ins (migrated) | `src/core/integrations/providers/mcp/{signIn,store,mcpIntegration}.ts` | The lasting key, and any key the sign-in gave the app or the secret of the person's own app, are hidden entries used through the `mcp-sign-in` broker ("App sign-ins") to renew and revoke, and to trade a sign-in again's code for keys with the person's own app's secret; the access key stays in memory, one renewer per server replaces the lasting key in place, and removal forgets both. |
 | Outlook local connector (migrated) | `src/core/integrations/providers/mcp/{outlookBridge,outlookSignIn,outlookStore}.ts` | Each Outlook connection's rotating refresh token is a hidden entry used through the `outlook-sign-in` broker ("App sign-ins") to renew in place against the saved single-tenant or `/consumers` token endpoint; no client secret is stored, access tokens stay in memory only and never reach the MCP child process, and removal stops the child and forgets the Secrets entry. |
 | Connected programs (migrated) | `src/core/integrations/providers/mcp/{runs,store,mcpIntegration}.ts`; `src/core/secrets/programBroker.ts` | Each `NAME=value` on a server's Runs line but `PATH` is a hidden `forProgram` entry the line names as `NAME={secret:REF}`, handed to the server's program at each start, with no question, through the `mcp-server-keys` broker ("Programs that keep running"); an earlier version's line moves once at launch, and a computer without Secrets keeps the values on the line as before. |
@@ -1125,7 +1125,7 @@ Rejoining ends the link's waiting approvals and task allowances, and leaves a li
 
 ### Starting over
 
-A data folder removed while its flavor's custody items remain opens as `tampered` (Reset Infinitary removes those items with the folder, `docs/reset.md`), the same reading as a rolled-back rules record: the owner cannot tell a removed folder from an agent hiding one, so it never treats leftover items as a fresh start.
+A data folder removed while its flavor's custody items remain opens as `tampered` (Reset Miko Crew removes those items with the folder, `docs/reset.md`), the same reading as a rolled-back rules record: the owner cannot tell a removed folder from an agent hiding one, so it never treats leftover items as a fresh start.
 A root missing beside sealed records opens as `lost`, and a damaged rules record as `tampered`, with the same way out.
 `ProtectedSecrets.startOver` is that way out when no recovery backup exists: Settings → Secrets offers Start over only where storage reads `lost` or `tampered`, and an available, uninitialized, locked or unavailable store is left as it is without asking anything.
 An owner that opened without its records keeps that opening's reading, so the Settings controller opens the store again before asking, as Unlock does: a data folder or root item that came back while the app ran is used, never replaced.

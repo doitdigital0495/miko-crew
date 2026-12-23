@@ -194,7 +194,7 @@ describe("a check requested by hand", () => {
     const versions: Record<string, string> = {};
 
     beforeAll(() => {
-      server = scratchDir("infinitary-requested-version-");
+      server = scratchDir("miko-crew-requested-version-");
       const origin = join(server, "origin.git");
       const work = join(server, "work");
       git(server, "init", "--quiet", "--bare", origin);
@@ -235,7 +235,7 @@ describe("a check requested by hand", () => {
     });
 
     function request(ref: string) {
-      const temp = scratchDir("infinitary-requested-version-run-");
+      const temp = scratchDir("miko-crew-requested-version-run-");
       const result = spawnSync(
         "bash",
         ["--noprofile", "--norc", "-eo", "pipefail", "-c", step.run ?? ""],
@@ -306,7 +306,7 @@ describe("a check requested by hand", () => {
       }
 
       // GitHub would have handed it out: a fetch that names it gets it.
-      const fetcher = scratchDir("infinitary-requested-version-fetch-");
+      const fetcher = scratchDir("miko-crew-requested-version-fetch-");
       git(fetcher, "init", "--quiet");
       git(fetcher, "fetch", "--quiet", join(server, "origin.git"), versions.pull ?? "");
       expect(git(fetcher, "cat-file", "-t", versions.pull ?? "")).toBe("commit");

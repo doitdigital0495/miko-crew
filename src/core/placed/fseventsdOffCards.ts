@@ -126,9 +126,9 @@ export class FseventsdOffCards {
       this.options.raise(
         {
           id: card.id,
-          meta: "Infinitary",
+          meta: "Miko Crew",
           title: m.fseventsdTurnedOffTitle({ computer: card.name }),
-          body: `<p class="inf-panel">${escapeHtml(m.fseventsdTurnedOff({ computer: card.name }))}</p>`,
+          body: `<p class="miko-panel">${escapeHtml(m.fseventsdTurnedOff({ computer: card.name }))}</p>`,
           actions: [],
         },
         { note: true },
@@ -160,7 +160,7 @@ export class FseventsdOffCards {
     this.options.raise(
       {
         id,
-        meta: "Infinitary",
+        meta: "Miko Crew",
         title: m.fseventsdStillOnTitle({ computer: name }),
         body: `<p>${text(m.fseventsdStillOn({ computer: name }))}</p>${status ? `<p role="status">${text(status)}</p>` : ""}${asking ? "" : offLine(name)}`,
         actions: asking

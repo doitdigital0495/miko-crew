@@ -32,7 +32,7 @@ import kotlinx.serialization.Serializable
 
 /**
  * Joining a computer by the address its person typed (docs/android.md, "Joining by its address"), as the iPhone's
- * `SSHJoin` does: the phone signs in over SSH, runs one fixed command there that asks the open Infinitary for a one-use
+ * `SSHJoin` does: the phone signs in over SSH, runs one fixed command there that asks the open Miko Crew for a one-use
  * phone link, and joins with that link as with a scanned code. SSH carries only the joining; every connection after it
  * is the pinned connection. The commands are the home's own text (`PhoneSSHCommand`, generated from
  * src/shared/phoneLink.ts).
@@ -167,7 +167,7 @@ object SshJoin {
     }
 
     /**
-     * Asks the open Infinitary there for a one-use phone link, signed in with the phone's key. The link is never shown;
+     * Asks the open Miko Crew there for a one-use phone link, signed in with the phone's key. The link is never shown;
      * the phone tries the typed address first, at the link's port.
      */
     suspend fun link(address: SshAddress, trusted: SshHostKey?, key: PhoneSshKey): JoinLink {

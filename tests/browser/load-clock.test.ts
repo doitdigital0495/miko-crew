@@ -127,6 +127,6 @@ test("the page's clock counts the time a test runs, so its limit still ends it",
   async () => {
     await commands.holdBootLine(5_000);
     const home = await seededHome();
-    expect(home["inf:tasks:board"]).toBeDefined();
+    expect(home["miko:tasks:board"]).toBeDefined();
   },
 );

@@ -306,7 +306,7 @@ export function useAnnotationBridge(
             const s = useShellStore.getState();
             if (s.annotationPick?.cardId === cardId && sameNote(s.annotationPick.note, note)) {
               document
-                .querySelector<HTMLTextAreaElement>(".inf-annotation-popover textarea")
+                .querySelector<HTMLTextAreaElement>(".miko-annotation-popover textarea")
                 ?.focus();
               return;
             }

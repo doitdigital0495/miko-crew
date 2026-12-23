@@ -7,7 +7,7 @@ import { scratchDir } from "./scratchDirs";
 /** The real record reader entry, bundled as shipped, with the installed SQLite module. */
 export async function bundleRecordProcess(): Promise<string> {
   const root = resolve(__dirname, "../..");
-  const outDir = scratchDir("infinitary-record-process-");
+  const outDir = scratchDir("miko-crew-record-process-");
   const sqlite = pathToFileURL(
     createRequire(join(root, "package.json")).resolve("better-sqlite3"),
   ).href;

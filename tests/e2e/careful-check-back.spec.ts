@@ -120,7 +120,7 @@ function servedToFirstmate(): string[] {
 }
 
 test.beforeAll(async () => {
-  userDataDir = scratchDir("infinitary-careful-check-back-");
+  userDataDir = scratchDir("miko-crew-careful-check-back-");
   const repo = seedRepo(userDataDir);
   repoDir = repo.repoDir;
   github = await startGitHubStub();

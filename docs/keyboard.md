@@ -13,15 +13,15 @@ The captain chose complete keyboard access with conventional controls and custom
 | Where the keys are kept | `ShellPreferencesService.keymap` (the `keyboard` settings row) on the Mac that holds the first mate, `ViewLook.keymap` on one that controls it, switched by the shell's `SwitchablePreferences` (`src/main/shell.ts`) |
 | The size commands' handlers | `src/main/windowSize.ts` (`sizeCommands`), held once by `src/main/shell.ts` (`Shell.size`) |
 | The app menu: the app's name in About, Hide and Quit, the size items, Check for Updates…, Settings…, Keyboard Settings…, Reset All Keys… and the Help menu's What’s New | `src/main/appMenu.ts` (`nameAppMenu`, `installAppMenu`, `resetAllKeysAfterAsking`) |
-| The shell's window commands: told to the page by id | `src/main/keyboard.ts` (`shellCommands`), the `inf:keyboard:command` push (`src/shared/ipc.ts`) |
-| The next-keys hint: the pairs that may finish a first key, told to the page and drawn at the window's bottom | `src/main/keyboard.ts` (`followWindowCommands`), the `inf:keyboard:next` push, `nextKeys` (`src/shared/keyboard.ts`), drawn by `src/renderer/src/app/NextKeysHint.tsx`; the design skill's `components/core/NextKeysHint.prompt.md` |
-| A key the window took, told to the page without the key | `src/main/keyboard.ts` (`followWindowCommands`), the `inf:keyboard:taken` push, read by the dictation key (`src/renderer/src/app/dictationKey.ts`) |
+| The shell's window commands: told to the page by id | `src/main/keyboard.ts` (`shellCommands`), the `miko:keyboard:command` push (`src/shared/ipc.ts`) |
+| The next-keys hint: the pairs that may finish a first key, told to the page and drawn at the window's bottom | `src/main/keyboard.ts` (`followWindowCommands`), the `miko:keyboard:next` push, `nextKeys` (`src/shared/keyboard.ts`), drawn by `src/renderer/src/app/NextKeysHint.tsx`; the design skill's `components/core/NextKeysHint.prompt.md` |
+| A key the window took, told to the page without the key | `src/main/keyboard.ts` (`followWindowCommands`), the `miko:keyboard:taken` push, read by the dictation key (`src/renderer/src/app/dictationKey.ts`) |
 | The shell's window commands' handlers | `src/renderer/src/app/shellCommands.ts` (`followShellCommands`, `runWindowCommand`) |
 | Why a window command cannot run now | `src/renderer/src/app/commandRefusals.ts` (`commandRefusal`) |
 | Command search | `src/renderer/src/app/CommandSearch.tsx`, its lists `commandRows.ts`, `cardSearchRows.ts` and `settingSearchRows.ts`; the design skill's `components/core/CommandSearch.prompt.md` |
-| A main-process command chosen by name | the `inf:keyboard:run` request (`src/shared/channels/shell.ts`, `src/main/ipc/index.ts`) |
+| A main-process command chosen by name | the `miko:keyboard:run` request (`src/shared/channels/shell.ts`, `src/main/ipc/index.ts`) |
 | A control's key hint | `src/renderer/src/app/keyHints.ts` (`useCommandKeys`), drawn by `IconButton`'s label |
-| The installed map in the page | `src/renderer/src/design/core/installedKeys.ts`, read before the first render (`hydratePreferences`) and followed through the `inf:keyboard:keymap` push |
+| The installed map in the page | `src/renderer/src/design/core/installedKeys.ts`, read before the first render (`hydratePreferences`) and followed through the `miko:keyboard:keymap` push |
 | Keyboard settings | `src/renderer/src/settings/KeyboardTab.tsx`, its recorder `keyRecorder.ts`; the design skill's `components/core/KeyboardSettings.prompt.md` |
 | The shown card's paging, close and size, lent to the commands | `src/renderer/src/app/cardStage.ts`, lent by the card layer in `stage/CardLayer.tsx` |
 | The window's parts F6 moves between | `src/renderer/src/app/regions.ts` (`moveToRegion`), each part's root marked `data-window-region` by the code that draws it |
@@ -38,7 +38,7 @@ The captain chose complete keyboard access with conventional controls and custom
 | A card pointed at takes focus once it appears, unless a press began since | `src/renderer/src/app/presses.ts` (`countPresses`, `pressesSoFar`), read by `focusCard` (`stackActions.ts`) and the stage's focus in `stage/CardLayer.tsx`; the frame's side is the bridge's `pressed` |
 | A held key presses a control once | `src/renderer/src/app/heldKeys.ts` (`guardHeldPresses`) and `enterAction`'s repeat (`composerKeys.ts`) |
 | A message field's commands | `src/renderer/src/design/core/composerKeys.ts` (`messageKey`), run by `ComposerField` |
-| A panel's commands: told to the window, run and refused | `src/renderer/src/plugins/panelCommands.ts` (`startPanelCommands`, `runPanelCommand`, `panelCommandRefusal`), the `inf:keyboard:panels` request; their keys in `src/shared/keyboard.ts` (`PanelCommand`, `panelCommandFor`) and `src/shared/keymap.ts` (`resolveBindings`) |
+| A panel's commands: told to the window, run and refused | `src/renderer/src/plugins/panelCommands.ts` (`startPanelCommands`, `runPanelCommand`, `panelCommandRefusal`), the `miko:keyboard:panels` request; their keys in `src/shared/keyboard.ts` (`PanelCommand`, `panelCommandFor`) and `src/shared/keymap.ts` (`resolveBindings`) |
 | A DOM keydown as a press | `src/renderer/src/design/core/composing.ts` (`keyPress`) |
 
 ## A new feature
@@ -187,9 +187,9 @@ Each is a window command the shell page runs, `panel:<panel>/<command>`, that ne
 A focus move still waiting for the card to draw is forgotten once command search opens or the stage has shown that card and then shows another entry, even if the first card returns before it draws.
 The id is how a key a person gives it is kept: a saved key whose panel is not here now is listed under the commands this window does not know, runs nothing, survives Reset all keys, and works again when the panel comes back.
 
-The page tells the window its panels' commands whenever the panels change (`startPanelCommands`, the `inf:keyboard:panels` request), and the window installs them with the catalog's (`InstalledKeymap.setPanels`).
+The page tells the window its panels' commands whenever the panels change (`startPanelCommands`, the `miko:keyboard:panels` request), and the window installs them with the catalog's (`InstalledKeymap.setPanels`).
 `resolveBindings` places a panel command's keys after the catalog's at each step: a key a person gave it with the other changed commands, and the key its panel suggests last of all, in the order the panels were added, so a suggestion is taken only where no other command already uses it and the first panel to ask keeps it.
-The main process runs a panel command's key once no catalog command took the press (`panelCommandFor`, `secondKeyPanelCommand`) and tells the page its id on the same `inf:keyboard:command` push.
+The main process runs a panel command's key once no catalog command took the press (`panelCommandFor`, `secondKeyPanelCommand`) and tells the page its id on the same `miko:keyboard:command` push.
 
 Command search lists the panels' commands after the catalog's, each panel's under its title, found by its words, its panel's title or the other words its manifest names (`words`); Keyboard settings lists them in the same list, saying where each works as "<panel title> · anywhere in the window", with Record, Remove and Reset like any row.
 The app's own panels' commands read as the window's own, as the app's own panels carry no maker's name (`PanelCommand.own`): both lists show them among the catalog's, before Open Settings (`APP_PANEL_COMMANDS_BEFORE`, `allCommandIds`), under no title, found by their words alone, and Keyboard settings says only where they work.
@@ -214,9 +214,9 @@ The app's own Tasks panel is an ordinary panel folder (`docs/ui-plugins.md`, "Th
 | `panel:now/board-done`, Show done tasks | the board, its Done · 7d list shown with focus on its rows | none: chosen by name |
 | `panel:now/board-dropped`, Show dropped tasks | the board, its Dropped · 7d list shown with focus on its rows | none: chosen by name |
 | `panel:now/board-move`, Move the selected task | the board, the selected tile's ⋯ menu open with focus on its first entry | none: chosen by name |
-| `panel:now/collapse-parts`, Collapse all parts | asks the panel to collapse every task with parts listed under it (`.claude/skills/infinitary-design/components/now/NowPanel.prompt.md`, "Parts"); focus on a hidden part goes to its task's row | none: chosen by name (fold, subtasks, children and hide find it too) |
+| `panel:now/collapse-parts`, Collapse all parts | asks the panel to collapse every task with parts listed under it (`.claude/skills/miko-crew-design/components/now/NowPanel.prompt.md`, "Parts"); focus on a hidden part goes to its task's row | none: chosen by name (fold, subtasks, children and hide find it too) |
 | `panel:now/expand-parts`, Expand all parts | asks the panel to expand every collapsed task | none: chosen by name (unfold, subtasks, children and show find it too) |
-| `panel:now/tag-filter`, Filter tasks by tag | asks the panel to open its search with focus on the tag row (`.claude/skills/infinitary-design/components/now/NowPanel.prompt.md`, "Tags"); while no tag row shows it refuses, saying why | none: chosen by name (tags and label find it too) |
+| `panel:now/tag-filter`, Filter tasks by tag | asks the panel to open its search with focus on the tag row (`.claude/skills/miko-crew-design/components/now/NowPanel.prompt.md`, "Tags"); while no tag row shows it refuses, saying why | none: chosen by name (tags and label find it too) |
 | `panel:now/group`, Group tasks | presses the header's Group tasks: its menu opens with focus on the current choice, By status, By tag or By priority | none: chosen by name (sort, tags and order find it too) |
 | `panel:now/board-tags`, Show tasks by tag | the board, its By tag view shown with focus on its rows; while no tags apply it refuses, saying why | none: chosen by name (tags and label find it too) |
 
@@ -264,14 +264,14 @@ The dictation key is right Ctrl on Linux by default, read as "right Ctrl" (`dict
 
 A scope says where a command works, and the listener that hears a key says where it was pressed (`KeyContext`):
 
-- `window`: anywhere in the focused Infinitary window, card and panel frames included.
+- `window`: anywhere in the focused Miko Crew window, card and panel frames included.
   `followWindowCommands` hears these keys in the main process through `before-input-event`, before the page or any frame: Chromium hands the window a key typed into any of its frames, a sandboxed card's or a panel's served at a host of its own, before that frame sees it.
   A window command's key is the window's, held or not: `followWindowCommands` cancels it, so neither the page, a frame nor the menu sees it, and the command runs once.
   A held key runs the command again only when it repeats; otherwise the repeats are cancelled and run nothing.
 - `message-field`: in the main message or a card's reply; `ComposerField` hears these, told by its host which field it is (`messageField`).
 - `main-message`: in the main message only.
 
-App-wide means the focused Infinitary window and nothing else: the app watches no keys while another app is active.
+App-wide means the focused Miko Crew window and nothing else: the app watches no keys while another app is active.
 Its one system-wide shortcut is the card overlay's, on a Mac and on Windows, registered with the system only while a person has turned it on in Settings → Keyboard (`docs/card-overlay.md`).
 
 ## Resolving a press
@@ -297,10 +297,10 @@ A message field's commands run inside `ComposerField`, which still decides wheth
 ### Who runs a window command
 
 A window command whose handler owns main-process state runs there (`runs: "main"`, the size commands), and so does one that presses a key where focus is, which only the main process knows (the movement commands and Cancel).
-One that moves focus or changes what the shell shows runs in the shell page (`runs: "shell"`): its main-process handler, from `shellCommands`, sends the page the command's id on the `inf:keyboard:command` push.
+One that moves focus or changes what the shell shows runs in the shell page (`runs: "shell"`): its main-process handler, from `shellCommands`, sends the page the command's id on the `miko:keyboard:command` push.
 For a single-letter shortcut, the push also carries `letter: true` so the shell can acknowledge that the command ran.
 The key, and anything typed, never leaves the main process, and only the page's own preload listens on that channel, so no card or panel frame hears the command.
-For every key the window takes, the page is also told that it took one, never which (`inf:keyboard:taken`): after a key the window took, Chromium holds back every key's release until the next key goes down, so without it the dictation key would never learn that it was pressed with another (`docs/composer.md`, "Voice").
+For every key the window takes, the page is also told that it took one, never which (`miko:keyboard:taken`): after a key the window took, Chromium holds back every key's release until the next key goes down, so without it the dictation key would never learn that it was pressed with another (`docs/composer.md`, "Voice").
 The page decides whether the command may run now, against the window as it is when the command arrives (`followShellCommands`): a key held by a refused command does nothing.
 The key of a command the shell runs does nothing before the shell follows the commands, so the shell marks the document once it does (`data-window-keys="commands"`, `windowKeysMark.ts`), after one round trip to the main process, which by then holds every panel's keys the page told it before it drew.
 While Keyboard settings records a key the mark reads `recording`, from the main process's answer to starting it until its answer to stopping it.
@@ -391,7 +391,7 @@ The main process's own commands, the size keys, are never refused by the page.
   It refuses where this window is the first mate's own, or the first mate there does not answer its update from here.
 - `whats-new.show`, Show what's new, goes home and asks the core's What's new door for the newest release note that listed changes: an open note comes to the front of the stack, a closed one comes back read-only (`showReleaseNote`, `docs/release-notes.md` "Reading a note again").
   It works from Settings too, and refuses until a note was shown ("No release notes yet").
-  The Help menu's What’s New in Infinitary tells the page the same command.
+  The Help menu's What’s New in Miko Crew tells the page the same command.
 - `feedback.start`, Send feedback, goes home and starts `/feedback ` in the main message box with the caret after it, for the person's words (`docs/feedback.md`).
   It refuses, as Go to the main message does, while the box is held.
   The Help menu's Send Feedback… tells the page the same command.
@@ -488,7 +488,7 @@ They have no keys in Legacy, so nothing changes until a person gives them some.
 The main process runs them, because only it knows which document holds focus (`pressMoveKey` in `src/main/keyboard.ts`):
 
 - focus in the window's own page: the main process presses the key itself there (`sendInputEvent`), so it does there all the key does, a text field's caret included, and the page cannot tell it from the key pressed;
-- focus in a card's or a panel's frame: Electron presses keys only into the window's own page, so the main process names the frame that holds focus (its trusted UUID name, the top frame inside the window's page) on `inf:keyboard:move`, the page hands the key to that frame's bridge only while that frame still holds focus (`moveInFrame`, `FrameController.move`), and the bridge presses it where focus is inside the frame.
+- focus in a card's or a panel's frame: Electron presses keys only into the window's own page, so the main process names the frame that holds focus (its trusted UUID name, the top frame inside the window's page) on `miko:keyboard:move`, the page hands the key to that frame's bridge only while that frame still holds focus (`moveInFrame`, `FrameController.move`), and the bridge presses it where focus is inside the frame.
 
 In a frame the bridge dispatches the key to the frame's own handlers as an untrusted key press; a handler that takes it (calls `preventDefault`) has the key.
 Otherwise the bridge does the browser's own job for the key: it steps a radio group's checked option and a menu list's choice, moves a text field's caret, and scrolls the nearest scrolling box, or the page, a line, a screen or to an end.
@@ -575,7 +575,7 @@ The task record's body is a page of its own, which the window's label cannot rea
 - A side panel's busy dot, while its work runs.
 - A collapsed panel's summary while any of its parts is left out, named by every part whole (`SaidParts.tsx`).
 - The Batches panel: a left-out row's next step in a sentence and why it was left out (`docs/forge.md`, "The Batches panel").
-- A card's button that opens a place in Settings: the place, such as Settings › Integrations › Infinitary command (`src/renderer/src/settings/placeWords.ts`).
+- A card's button that opens a place in Settings: the place, such as Settings › Integrations › Miko Crew command (`src/renderer/src/settings/placeWords.ts`).
 - A panel's status mark, named by its most urgent line; Enter or Space opens its details, and Esc closes them with focus back on the mark (`docs/personal-panels.md`, "The status mark").
 
 A dot inside a control, or one whose words are already written beside it, stays out of the Tab order: an Activity line's kind dot is such a dot, because the line's own words say what its color does, so it shows nothing on rest.
@@ -665,7 +665,7 @@ A preview's unnamed controls, hidden fields and staged settings are not steps; a
 - ⌘J goes to the next question and ⇧⌘J to the previous one, from anywhere in the window while a card whose body asks questions is shown; each preset adds its own keys beside them ("Presets").
   Focus lands on the question's picked option, else its Recommended option, else its first control, and landing picks nothing.
   The question comes into view, inside an opened `<details>` if it sat in a closed one, and its box shows the revision highlight for a moment.
-  A plan card's careful review ticks are one question spread over the strip's part rows, so its box is the focused tick's row (`[data-inf-plan-part]`), never the whole strip.
+  A plan card's careful review ticks are one question spread over the strip's part rows, so its box is the focused tick's row (`[data-miko-plan-part]`), never the whole strip.
 - Next past the last question puts focus on the card's default button, which nothing presses; next from the card's buttons starts again at the first question, and previous from them at the last.
   Previous from the first question stays there.
 - Go to the next unanswered question goes on to the next question with no answer, going round past the last; it has no key of its own and is the footer count's click.
@@ -687,7 +687,7 @@ The body's own Enter or Shift+Enter on a question answers no request, so its `qu
 Only the person's own press sends.
 The bridge hears the send key at capture, before the body's script, and offers it back after every handler (`send` in `bridge.ts`, `frameQuestionScript.ts`), saying whether it asks to send: from a named question still open, a key nothing used, not composed and not repeated.
 It offers every trusted press, asking or not, so the main process takes each native press back once and none waits for an offer the body makes up.
-The main process keeps a witness of each native send key pressed while a card's frame held the window's focus (`followWindowCommands` in `src/main/keyboard.ts`), and the window's offer (`inf:keyboard:send`) sends only against an unspent witness of that frame, while that frame still holds focus, and spends it whether it sends or not (`sendQuestionKey`).
+The main process keeps a witness of each native send key pressed while a card's frame held the window's focus (`followWindowCommands` in `src/main/keyboard.ts`), and the window's offer (`miko:keyboard:send`) sends only against an unspent witness of that frame, while that frame still holds focus, and spends it whether it sends or not (`sendQuestionKey`).
 A blur, a frame's navigation, a key recording, a composing key and another key pressed in another frame drop the witnesses.
 A card's script therefore cannot send by dispatching the key, by calling the offer with no press behind it, or by offering an earlier press again; what it can still do, in the moment of the person's own send key in its frame, is offer that press first as asking from wherever focus rests in its body.
 The window then sends what Chat would send (`sendFromQuestion` in `src/renderer/src/cards/questionSend.ts`), and the store's `sendReply` takes the answers alone when the field is empty.
@@ -695,7 +695,7 @@ The phone apps leave the send key out: their cards take no ⌘Enter from a quest
 
 On the iPhone and iPad the footer's count is the same stepper, drawn by the phone's own card (`PhoneCards.swift`, `docs/ios.md` "Cards on the phone"): every step goes round past either end, since the phone's choices hold no keyboard focus to rest on, and ⌘J and ⇧⌘J from a keyboard give the body focus so its bridge's keys answer the question.
 The Android app draws the same stepper (`CardAnswers.kt`, `docs/android.md` "Home"), with Ctrl+J and Ctrl+Shift+J, or the Meta key in their place, from a hardware keyboard.
-The phone asks through its card page's `question` (`ios/Infinitary/CardRuntime/cardHost.ts`), and the card's one scroller brings the question's box into view, as it does a body's own Enter or Shift+Enter.
+The phone asks through its card page's `question` (`ios/MikoCrew/CardRuntime/cardHost.ts`), and the card's one scroller brings the question's box into view, as it does a body's own Enter or Shift+Enter.
 A question's radio and checkbox options are not typing ("Keys used when not typing"), so a digit there would reach a person's own bare digit key; the bridge takes the digit first when it names one of the question's options, and the body's key is then its own, while a digit past the last option still reaches the person's key.
 
 ## Finding in the shown card
@@ -798,9 +798,9 @@ Select a new result or change the query to continue.
 
 With any words typed, the same search lists matching Settings rows under **Settings**, after the open cards (`settingSearchRows.ts`).
 They are the rows the shared list names (`src/shared/settingsPlaces.ts`), in Settings' own order, each with its title and its section on a second line.
-Each word can match the title, the section's name or the other words the list gives a row whose title lacks them, such as inbox for Infinitary command; in another language the English title, section and words find it too.
+Each word can match the title, the section's name or the other words the list gives a row whose title lacks them, such as inbox for Miko Crew command; in another language the English title, section and words find it too.
 A row this window does not draw is not listed: Show in dock off a Mac, Window wash where the window cannot be the system's material, Prefix outside tmux, Group crew animation by project with one project and grouping off, Pause when you’re away where presence is not watched, and Start at login, Show in dock, Dictation and Your panels on a computer that controls another (`drawnOn`), nor a row of a section the window does not show or that waits for an update on the first mate's computer.
-A row Settings draws only while something it reads holds, such as Delete Infinitary Inbox notes once the inbox is on, the update channel where a choice is offered, or the cards overlay where this computer supports it, is never listed, since no window knows that before Settings draws.
+A row Settings draws only while something it reads holds, such as Delete Miko Crew Inbox notes once the inbox is on, the update channel where a choice is offered, or the cards overlay where this computer supports it, is never listed, since no window knows that before Settings draws.
 Enter or a click closes search and opens Settings at that row as a card's Settings button does: in view, its control ringed and the row marked (`settingsPlaceState`, `docs/card-authoring.md`, "Actions and effects"); turning the control stays the person's own press.
 **Find a setting** opens the same dialog as **Search settings**, with every listed row and nothing else before you type, as Go to a card opens it on cards alone; it has no default key.
 While it is open its keys reach nothing underneath, and the window's other commands refuse ("Command search is open").
@@ -809,7 +809,7 @@ Closing gives focus back at once to what had it (`closeCommandSearch`), and only
 When focus was inside a card's or a panel's frame, the field inside it gets it back with its caret, as when the picture viewer closes ("Cards and frames"), unless the chosen command moves focus on.
 When nothing had focus, focus lands by the rule in "Where focus lands": the main message while the person was typing, unless the chosen command puts focus somewhere itself in the same render (`focusMainMessage`'s `yields`, `focusTakenElsewhere`), and otherwise the shown card, or the main message when no card is left.
 Each opening starts with an empty field and the first row chosen, also when search opens again while its last closing still fades out; only the search field over Settings' section list opens it with words, the ones typed there.
-A main-process command chosen there (a size step) is asked of the main process by its id on `inf:keyboard:run`, which runs the same handler its key runs.
+A main-process command chosen there (a size step) is asked of the main process by its id on `miko:keyboard:run`, which runs the same handler its key runs.
 
 ## Two-key shortcuts
 
@@ -817,7 +817,7 @@ A window command may answer to two keys pressed one after the other, `⌘K S`: a
 Its first key holds ⌘ or ⌃, or is a plain key with `when: "not-typing"` (`G T`), so typing never starts one; only a window command takes two keys, because only the main process waits between them.
 The second key may be an arrow, held or not (`⌘K ⌘→`, `G ↓`), because the window takes a listed second key before anything else hears it.
 `followWindowCommands` takes a first key that starts one (`startsTwoKeys`) for the window, heard before the page or offered by a document outside typing ("Keys used when not typing"), and waits for the second with no time limit.
-While it waits, the page is told each pair that may follow (`nextKeys`, the `inf:keyboard:next` push) and shows the next-keys hint, a quiet strip at the window's bottom listing each next key and its command's words; the push says null once the wait ends.
+While it waits, the page is told each pair that may follow (`nextKeys`, the `miko:keyboard:next` push) and shows the next-keys hint, a quiet strip at the window's bottom listing each next key and its command's words; the push says null once the wait ends.
 The window hears the second key in `before-input-event`, whichever place the first was in: a listed key runs its pair once (`secondKeyCommand`) and reaches nothing else, and any other key ends the wait and acts as it would have, so a mismatch never swallows input.
 A key pressed after a not-typing first key but before that key's offer landed reached its document before the wait began, so the wait hears it at its own offer instead, the same way.
 Such a key that is also an anywhere key, as Emacs on Linux's Ctrl+B after Ctrl+X, reaches the document too when it is one of the pairs that first key starts, so the pair runs at its offer instead of the anywhere command running at its press; right after a Ctrl+X cut in a text field, it therefore does nothing there.
@@ -865,13 +865,13 @@ It also holds tmux's prefix (`prefix`) once a person changed it from ⌃B, kept 
 A saved `version: 1` value, from before presets, reads as Legacy with its changes; nothing saved reads as a new profile's preset.
 An updated profile's first launch saves an empty `version: 1` value when it has none (the last migration in `src/core/storage/migrations.ts`, which a new profile's fresh database skips), so it reads as Legacy too.
 Saving a command's preset keys is no change at all.
-An id this version does not know is kept as saved, listed under the commands as "Not in this version of Infinitary", runs nothing, and survives Reset all, so a downgrade and an upgrade lose nothing.
+An id this version does not know is kept as saved, listed under the commands as "Not in this version of Miko Crew", runs nothing, and survives Reset all, so a downgrade and an upgrade lose nothing.
 A saved value that cannot be read is Legacy's keys, said so above the list, and stays as it was until the next change saves over it.
 
 The keys belong to the Mac whose keyboard pressed them.
 On the Mac that holds the first mate they are the `keyboard` row of its settings (`ShellPreferencesService.keymap`), outside the `shell.preferences` read, so no paired device reads them; on a Mac that controls another they are kept with that Mac's own look (`ViewLook`, `docs/view.md`), starting on a new profile's preset, or on Legacy for a look kept from before presets.
-The window asks the main process for them on host channels (`inf:keyboard:keymap`, `inf:keyboard:save`, `inf:keyboard:record`).
-One pair of core requests carries them, on the first mate's own computer only: the window opened beside a first mate a command started reads that first mate's keys at each welcome and saves a change there (`inf:settings:keys:get`, `inf:settings:keys:set`, `reach: "home"`, so no view on another computer is answered them), and keeps a copy with its own look so its keys work before the first mate answers (`docs/run.md`, "The window opened beside it").
+The window asks the main process for them on host channels (`miko:keyboard:keymap`, `miko:keyboard:save`, `miko:keyboard:record`).
+One pair of core requests carries them, on the first mate's own computer only: the window opened beside a first mate a command started reads that first mate's keys at each welcome and saves a change there (`miko:settings:keys:get`, `miko:settings:keys:set`, `reach: "home"`, so no view on another computer is answered them), and keeps a copy with its own look so its keys work before the first mate answers (`docs/run.md`, "The window opened beside it").
 
 ### Which keys a command may take
 
@@ -899,7 +899,7 @@ Nothing is replaced silently.
 
 ### Recording a key
 
-Record turns on the window's recording (`inf:keyboard:record`): until it stops, `followWindowCommands` runs nothing and sends each key but a lone modifier and a held repeat to the page alone, as `before-input-event` reported it (`inf:keyboard:recorded`), so the menu, the page's own listeners and the dictation key's listener hear nothing and what is recorded is what the window will match.
+Record turns on the window's recording (`miko:keyboard:record`): until it stops, `followWindowCommands` runs nothing and sends each key but a lone modifier and a held repeat to the page alone, as `before-input-event` reported it (`miko:keyboard:recorded`), so the menu, the page's own listeners and the dictation key's listener hear nothing and what is recorded is what the window will match.
 While it records, the shell store's `recordingKeys` holds every shell command.
 Enter saves the keys in place of the command's others, ⇧Enter adds them beside the others, Escape stops without saving; the recorder's Save, Add beside the others and Cancel buttons do the same for a pointer.
 A window command's key that holds ⌘ or ⌃, or a plain key that works when not typing, waits for a second key, which makes it two keys; another key after two starts over.
@@ -911,7 +911,7 @@ Recording stops when the window loses focus, the page navigates, the row is save
 
 `InstalledKeymap` (`src/main/keyboard.ts`, `Shell.keymap`) is the one map every reader reads: `followWindowCommands`, the app menu, and in the page the message fields (`messageKey`), every hint (`useCommandKeys`), command search and Keyboard settings.
 `resolveBindings` makes it from what is saved: the changed commands first, in the catalog's order, then every other command's keys in the chosen preset, leaving out a key that cannot be a shortcut or that clashes with one already placed, so a key resolves one way only, and a key a newer version gives a command stays with the person's command that already holds it; a panel's command a preset gives keys takes them in place of its panel's suggested key.
-Each install is numbered (`KeymapSnapshot.version`) and pushed whole (`inf:keyboard:keymap`); the page keeps the newest it has seen.
+Each install is numbered (`KeymapSnapshot.version`) and pushed whole (`miko:keyboard:keymap`); the page keeps the newest it has seen.
 A change is installed whole or refused whole (`keymapRefusal`): every key it names must be one its command may take and must survive the resolve, and no catalog key may leave its command unless the change says so; a refused or failed save leaves the installed map as it was, and the reason shows beside the row.
 Switching to or from a view of another Mac installs that Mac's own keys.
 The first mate reads it too, through its `keyboard.keys` read (`src/core/pi/appReads.ts`): the core is handed the window's map (`HostCapabilities.installedKeys`), asked at each read, and with no main window open (`mainWindowOpen`, `src/main/windows.ts`), as in a run or after the last one closed, it reads the saved keys resolved for the catalog's commands alone and says so (`source: "saved"`).
@@ -920,14 +920,14 @@ The first mate reads it too, through its `keyboard.keys` read (`src/core/pi/appR
 
 A desktop with no menu bar (Linux) has no app menu: `src/main/app.ts` sets none, so no window carries Electron's default menu or its keys, and what the menu holds is reached elsewhere - Settings by its gear and Ctrl+,, Keyboard settings, Reset all keys and What's new in Settings and command search, and Quit and closing the window by Ctrl+Q and Ctrl+W ("Keys on each system").
 On a Mac, `installAppMenu` builds Electron's menu again at every install: the View menu's zoom items run the size commands, and after About the app menu has Check for Updates…, then Settings…, Keyboard Settings… and Reset All Keys…, in the platform's title case.
-Electron words the app menu's title, About, Hide and Quit with `app.name`, the package's lowercase name, so every Mac process that may show a menu, the window or a run macOS brings forward, first puts the bundle's name there (`nameAppMenu`): About Infinitary, Hide Infinitary and Quit Infinitary, or Infinitary Dev for a development build.
-Check for Updates… runs `updates.check` and is greyed out on a copy that cannot check, one whose installation the app could not confirm (`checksUpdates`, read once from `inf:update:status`).
-Electron's own menu has no Help menu, so the app adds one (`role: "help"`, where the Mac puts its menu search) holding What’s New in Infinitary, which runs `whats-new.show`, and Send Feedback…, which runs `feedback.start`; What’s New is greyed out until a release note was shown, and the menu is built again when the core pushes the first one (`inf:release-notes`).
+Electron words the app menu's title, About, Hide and Quit with `app.name`, the package's lowercase name, so every Mac process that may show a menu, the window or a run macOS brings forward, first puts the bundle's name there (`nameAppMenu`): About Miko Crew, Hide Miko Crew and Quit Miko Crew, or Infinitary Dev for a development build.
+Check for Updates… runs `updates.check` and is greyed out on a copy that cannot check, one whose installation the app could not confirm (`checksUpdates`, read once from `miko:update:status`).
+Electron's own menu has no Help menu, so the app adds one (`role: "help"`, where the Mac puts its menu search) holding What’s New in Miko Crew, which runs `whats-new.show`, and Send Feedback…, which runs `feedback.start`; What’s New is greyed out until a release note was shown, and the menu is built again when the core pushes the first one (`miko:release-notes`).
 Each shows its command's first single key from the installed map; the window takes a command's key before the menu does, so an accelerator only shows it.
 Keyboard Settings…, Reset All Keys… and What’s New stay whatever keys a person removes; Reset All Keys… asks first, naming the chosen preset (`resetAllKeysAfterAsking`).
 Quit, close the window and the editing items keep the platform's own.
 The release omits Reload, Force Reload and Toggle Developer Tools, and its main windows disable developer tools.
-This follows `packagedFlavor`, not `app.isPackaged` alone: unpackaged development runs and packages stamped `infinitaryBuildFlavor: "dev"` (or the older `fm3000BuildFlavor`) keep all three items and developer tools.
+This follows `packagedFlavor`, not `app.isPackaged` alone: unpackaged development runs and packages stamped `mikoCrewBuildFlavor: "dev"` (or the older `fm3000BuildFlavor`) keep all three items and developer tools.
 In every build, `followRendererRecovery` reloads a crashed main page (crash, out-of-memory or abnormal exit) at most once per minute, measured with a monotonic clock.
 A second crash within that minute stays stopped rather than looping; deliberate exits and failed launches do not trigger recovery.
 Recovery restarts the page and loses unsent reply drafts, but keeps a card's picks, the core and saved state running.
@@ -976,12 +976,12 @@ A command's own key, pressed once, stops its reminder: the main process hears th
 Pressing any of ⌘1 to ⌘4 stops all four, which teach one thing.
 Changing the command's keys, or picking another preset, lets its reminder show again, because its keys no longer match what was kept (`remindsOf`).
 Settings → Keyboard has one switch, "Show an action's key after I click it", on for a new profile; off, no reminder shows from the next click on.
-The switch and the keys pressed belong to this computer, whichever first mate its window follows, in one file of the window's own profile that `KeyReminderStore` (`src/main/keyReminders.ts`) alone writes, on host channels (`inf:keyboard:reminders`, `inf:keyboard:reminders:set`) outside the published contract.
+The switch and the keys pressed belong to this computer, whichever first mate its window follows, in one file of the window's own profile that `KeyReminderStore` (`src/main/keyReminders.ts`) alone writes, on host channels (`miko:keyboard:reminders`, `miko:keyboard:reminders:set`) outside the published contract.
 The first mate switches it when asked through the catalog's `key-reminders` line, which asks the named computer's window, or this computer's (docs/view.md, "What the first mate asks of a window").
 
 ### The card overlay's key
 
-On a Mac and on Windows, Settings → Keyboard has a row under the key reminder, "Show cards over other apps": a switch, off for a new profile, the key (Control+Shift+O until changed) and Change key, which records one press through the window's recording (`inf:keyboard:record`) and saves the first that may summon.
+On a Mac and on Windows, Settings → Keyboard has a row under the key reminder, "Show cards over other apps": a switch, off for a new profile, the key (Control+Shift+O until changed) and Change key, which records one press through the window's recording (`miko:keyboard:record`) and saves the first that may summon.
 It is the only key the app registers with the system; what it does, which keys it takes and how a refused key reads are in `docs/card-overlay.md`.
 
 ## Tests
@@ -1033,7 +1033,7 @@ Keyboard settings automatically records a bare key with this place, and shows "W
 A saved key held with ⌘, ⌃ or ⌥, or a function key, has an Anywhere / When not typing selector beside it, outside the recorder so Tab and the arrows reach it normally.
 A key without Command or Control may bind a close-risk command, including card answer 1–4, Done and Decline.
 When recording a key without Command or Control for one of these commands, Keyboard settings shows the non-blocking warning "One press of this key can answer or close a card.
-This can also happen while typing inside a card if Infinitary does not recognize its text field." while keeping the normal verdict and valid save controls available.
+This can also happen while typing inside a card if Miko Crew does not recognize its text field." while keeping the normal verdict and valid save controls available.
 The warning adds no confirmation when the command runs, and previously saved function keys remain active without blocking unrelated key changes.
 Command+1 through Command+4 remain the default answer keys.
 Space, Enter, Tab, Escape and the arrows keep their existing jobs.
@@ -1045,7 +1045,7 @@ The target path is read during dispatch, before the browser clears it.
 So is whether a frame held the window page's focus: a key the page heard then is that frame's, and the page never offers it, even when focus came back to the page before the offer.
 Every text field, the Crewmate prompt and the recorder therefore keep their letters; a controlled task browser consumes and forwards its keys before an offer, and its hidden page has no offering bridge.
 A frame's `key` message carries the key, not a command; `FrameController` accepts only the current document and `FrameMount` forwards only the frame that holds focus, with no focus grace.
-The host-only `inf:keyboard:offer` request resolves only installed not-typing bindings against the same native key, modifiers and focused frame, once.
+The host-only `miko:keyboard:offer` request resolves only installed not-typing bindings against the same native key, modifiers and focused frame, once.
 The trusted mount gives its frame a UUID name at element creation, before the first navigation, which the main process checks against Electron's focused frame at both the press and the offer; a shell offer must come from the native main frame.
 The main process keeps every such witness until its document offers it back, because a fast typist presses the next key before the last one's offer lands.
 An offer uses the oldest witness of the same key, modifiers and focused frame under the current map, once.

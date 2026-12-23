@@ -116,7 +116,7 @@ function setup(
 /** INF-2394 measure 1: the one seed must satisfy both the client and the product's real store reader. */
 describe("a signed-in Claude home", () => {
   it("is signed in through both consumers, with private files and no real Keychain", async () => {
-    const home = scratchDir("infinitary-claude-home-");
+    const home = scratchDir("miko-crew-claude-home-");
     const stub = writeMockClaudeClient(join(home, "bin"));
     signedInClaudeHome(home);
     const status = await runStub(stub, ["auth", "status", "--json"], {
@@ -142,7 +142,7 @@ describe("a signed-in Claude home", () => {
   });
 
   it("keeps a journey's renewed credential on a seat relaunch", async () => {
-    const home = scratchDir("infinitary-claude-home-");
+    const home = scratchDir("miko-crew-claude-home-");
     signedInClaudeHome(home, {
       credentials: {
         accessToken: "renewed-token",
@@ -176,7 +176,7 @@ describe("owned quota-client fixtures", () => {
   };
 
   it("renews through the installed-client protocol and the product reads the replacement token", async () => {
-    const home = scratchDir("infinitary-owned-renewal-");
+    const home = scratchDir("miko-crew-owned-renewal-");
     const bin = join(home, "bin");
     const client = writeMockClaudeClient(bin);
     const requests = join(home, "refresh-requests.jsonl");
@@ -219,7 +219,7 @@ describe("owned quota-client fixtures", () => {
   });
 
   it("keeps a refused renewal distinct from the new token written by client login", async () => {
-    const home = scratchDir("infinitary-owned-login-");
+    const home = scratchDir("miko-crew-owned-login-");
     const bin = join(home, "bin");
     const client = writeMockClaudeClient(bin);
     claudeHomeWithCredential("refused-token", Date.now() + 3600_000)(home);
@@ -301,7 +301,7 @@ describe("the e2e Claude stub in turn mode", () => {
 
   it("refuses an unconfigured HOME rather than borrowing another test's options", async () => {
     const { stub, env, recorded } = setup();
-    const other = scratchDir("infinitary-claude-unconfigured-home-");
+    const other = scratchDir("miko-crew-claude-unconfigured-home-");
     expect((await runStub(stub, SESSION_ARGS, { ...env, HOME: other })).code).toBe(2);
     expect(recorded()).toBeUndefined();
     expect(mockClaudeKeychainLookups(other)).toEqual([]);
@@ -373,7 +373,7 @@ describe("the e2e Claude stub in turn mode", () => {
     );
     expect(recorded()?.env.CLAUDE_CODE_TMPDIR).toBe(taskTemp);
 
-    const outside = scratchDir("infinitary-claude-scratch-outside-");
+    const outside = scratchDir("miko-crew-claude-scratch-outside-");
     expect((await runStub(stub, SESSION_ARGS, { ...env, CLAUDE_CODE_TMPDIR: outside })).code).toBe(
       7,
     );
@@ -438,8 +438,8 @@ describe("the e2e Claude stub in turn mode", () => {
 
 describe("the e2e Claude stub without turn mode", () => {
   it("never starts a client for a session", async () => {
-    const dir = scratchDir("infinitary-claude-stub-test-");
-    const home = scratchDir("infinitary-claude-stub-home-");
+    const dir = scratchDir("miko-crew-claude-stub-test-");
+    const home = scratchDir("miko-crew-claude-stub-home-");
     const stub = writeMockClaudeClient(dir);
     const run = await runStub(stub, SESSION_ARGS, { PATH: process.env.PATH ?? "", HOME: home });
     // Today's stub: a session is not answered, it reads as a signed-out status.

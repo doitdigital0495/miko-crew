@@ -42,7 +42,7 @@ async function runtime(
   }),
 ): Promise<{ runtime: ModelRuntime; sent: Sent[]; model: Model<string> }> {
   service = await startCodexStandIn(answer);
-  const root = scratchDir("infinitary-pi-summary-limit-");
+  const root = scratchDir("miko-crew-pi-summary-limit-");
   const real = await codexStandInRuntime(service.url, join(root, "store"), PROVIDER, MODEL);
   const sent: Sent[] = [];
   const recorded = new Proxy(real, {

@@ -17,16 +17,16 @@ import { prefersReducedMotion } from "../reducedMotion";
 // model (../crew/orbit), small, inside the app's own first-run cards. The
 // generator bundles this file into the app part `stage`
 // (scripts/generate-runbook-parts.ts), which every reader puts in place of
-// `<script data-inf-part="stage"></script>`; only the app's own cards may
+// `<script data-miko-part="stage"></script>`; only the app's own cards may
 // name it (`appPartProblem`).
 //
 // A body marks where the stage draws, and the part fills each mark with
 // canvases sized to the mark's width:
-// - `data-inf-stage="firstmate"`: the first mate, the mark's width square.
-// - `data-inf-stage="crewmate"`: one working crewmate turning in place.
-// - `data-inf-stage="sendoff"`: the first mate sending one crewmate out to its
+// - `data-miko-stage="firstmate"`: the first mate, the mark's width square.
+// - `data-miko-stage="crewmate"`: one working crewmate turning in place.
+// - `data-miko-stage="sendoff"`: the first mate sending one crewmate out to its
 //   orbit, once, as the center does when work starts; the crewmate then orbits.
-// Elements marked `data-inf-stage-still` are the drawings a reader without
+// Elements marked `data-miko-stage-still` are the drawings a reader without
 // the part shows instead, and the part hides them; a mark that is `hidden`
 // until then is shown.
 //
@@ -308,16 +308,16 @@ function shown(host: HTMLElement): boolean {
 
 /** Fills every stage mark in the document and runs them until the card goes. */
 export function mountCardStage(doc: Document = document): void {
-  const hosts = [...doc.querySelectorAll<HTMLElement>("[data-inf-stage]")];
+  const hosts = [...doc.querySelectorAll<HTMLElement>("[data-miko-stage]")];
   if (!hosts.length) return;
-  for (const still of doc.querySelectorAll<HTMLElement>("[data-inf-stage-still]")) {
+  for (const still of doc.querySelectorAll<HTMLElement>("[data-miko-stage-still]")) {
     still.style.display = "none";
   }
   const settledAtStart = prefersReducedMotion();
   const marks: Mark[] = [];
   for (const host of hosts) {
     host.hidden = false;
-    const kind = host.dataset.infStage;
+    const kind = host.dataset.mikoStage;
     if (kind === "firstmate") marks.push(firstmateMark(host));
     else if (kind === "crewmate") marks.push(crewmateMark(host));
     else if (kind === "sendoff") marks.push(sendoffMark(host, settledAtStart));

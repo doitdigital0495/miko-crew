@@ -128,7 +128,7 @@ test("a crewmate is spawned through spawn_crewmate from the Claude seat", async 
   await expect.poll(() => cardTitles(page), { timeout: 45_000 }).toContain(MOCK_CLAUDE_CARD_TITLE);
   expect(
     claudeSeatRequests(mockProvider).some(
-      (body) => body.includes("mcp__infinitary__spawn_crewmate") && body.includes('"tool_use_id"'),
+      (body) => body.includes("mcp__mikocrew__spawn_crewmate") && body.includes('"tool_use_id"'),
     ),
   ).toBe(true);
 });

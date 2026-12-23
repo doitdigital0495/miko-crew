@@ -20,7 +20,7 @@ const CARDS = [
 ] as const;
 
 /** The cards' threads, which the window reads as each card shows. */
-export const asked: HomeRead[] = CARDS.map(({ id }) => ["inf:cards:thread", [id]]);
+export const asked: HomeRead[] = CARDS.map(({ id }) => ["miko:cards:thread", [id]]);
 
 /**
  * A saved story with two views of real release-note pictures, two per state

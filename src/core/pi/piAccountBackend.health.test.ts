@@ -30,7 +30,7 @@ describe("PiAccountBackend health on a real runtime", () => {
   it("reads a key its store holds as signed in before the runtime's availability pass has seen it", async () => {
     // Offline: no pi.dev catalog request for the key's provider.
     vi.stubEnv("PI_OFFLINE", "1");
-    const dir = join(scratchDir("infinitary-pi-health-"), "xai", "acct_health");
+    const dir = join(scratchDir("miko-crew-pi-health-"), "xai", "acct_health");
     const account = { providerId: "xai", accountId: "acct_health", dir };
     const reader = new PiAccountBackend();
     const runtime = await reader.runtimeFor(account);

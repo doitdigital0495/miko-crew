@@ -225,7 +225,7 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     createSetAsideProcessSpawner(
       join(mainDir, "linuxPolkitProcess.js"),
       // i18n-exempt: Electron utility process service name
-      "Infinitary Confirmation Check",
+      "Miko Crew Confirmation Check",
     ),
   );
   const standbyLock = isolated

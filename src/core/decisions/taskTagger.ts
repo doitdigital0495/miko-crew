@@ -305,7 +305,7 @@ export class TaskTagger {
     };
   }
 
-  /** Start or stop a project's check (`inf:projects:tag-check`). */
+  /** Start or stop a project's check (`miko:projects:tag-check`). */
   change(change: TagCheckChange): TagCheckView {
     const project = this.options.tasks.projects.get(change.projectId);
     // i18n-exempt: a refusal served to the first mate; Settings offers only what it can start

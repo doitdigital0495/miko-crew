@@ -109,7 +109,7 @@ const savedChoice = (userDataDir: string) =>
   readSavedData(userDataDir, (db) => new SettingsStore(db).getImageGeneration());
 
 test("the Image generation list shows a connected Codex plan after Web search, and its switch turned off by keyboard stays off", async () => {
-  const userDataDir = scratchDir("infinitary-image-generation-list-");
+  const userDataDir = scratchDir("miko-crew-image-generation-list-");
   seedCodex(userDataDir);
   launched = await launchApp({ userDataDir, withMockProvider: true });
   const { homeDir } = launched;
@@ -153,7 +153,7 @@ test("with no Codex account the Image generation list is not there", async () =>
 });
 
 test("a connected Grok subscription shows its row after Codex, on, and its switch turned off by keyboard stays off", async () => {
-  const userDataDir = scratchDir("infinitary-image-generation-grok-");
+  const userDataDir = scratchDir("miko-crew-image-generation-grok-");
   seedCodex(userDataDir);
   const grok = seedGrok(userDataDir, "subscription_oauth");
   seedAccountRegistry(userDataDir, [
@@ -194,7 +194,7 @@ test("a connected Grok subscription shows its row after Codex, on, and its switc
 });
 
 test("a Grok API key alone shows no Image generation list", async () => {
-  const userDataDir = scratchDir("infinitary-image-generation-grok-key-");
+  const userDataDir = scratchDir("miko-crew-image-generation-grok-key-");
   seedAccountRoot(userDataDir);
   seedAccountRegistry(userDataDir, [seedGrok(userDataDir, "api_key")]);
   launched = await launchApp({ userDataDir, withMockProvider: true });

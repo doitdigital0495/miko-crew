@@ -483,7 +483,7 @@ function DictationRow() {
 }
 
 /**
- * Stop, beside Infinitary started by a command (docs/run.md, "Quit and
+ * Stop, beside Miko Crew started by a command (docs/run.md, "Quit and
  * Stop"): quitting closes only the window, so this row is where the person
  * ends the first mate and crew. A first press arms it, as Purge does.
  */

@@ -7,7 +7,7 @@ const CARD_ID = "fm-thread-card";
 type Input = { title: string; actions: { id: string; label: string; default?: true }[] };
 
 /** The card's thread, empty until the captain replies, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /**
  * The first mate's own decision about how to phrase the welcome, with a

@@ -30,8 +30,8 @@ A project's view (`projectViewSchema`, `src/shared/tasks.ts`) carries its tags i
   Remove turns its row into one question with Cancel focused, so Enter never removes.
   The form refuses an empty name, an empty description and a name the project already has in the person's own words before anything is sent.
 - **The first mate.**
-  The `project-tags` line of the action catalog (`src/shared/tagActions.ts`) sends the same request Settings sends, `inf:projects:tags`, on the captain's ask; its current value lists every project's tags with their descriptions and how many tasks carry each.
-  The `project-tag-check` line starts or stops Check existing tasks, `inf:projects:tag-check`, on the captain's ask; its current value is every project's check as `inf:projects:tag-checks` reads it.
+  The `project-tags` line of the action catalog (`src/shared/tagActions.ts`) sends the same request Settings sends, `miko:projects:tags`, on the captain's ask; its current value lists every project's tags with their descriptions and how many tasks carry each.
+  The `project-tag-check` line starts or stops Check existing tasks, `miko:projects:tag-check`, on the captain's ask; its current value is every project's check as `miko:projects:tag-checks` reads it.
 
 ## The tags a task carries
 
@@ -65,7 +65,7 @@ Until any task carries a tag, building a row's view reads only one row of `task_
 
 - **The record.**
   The Info tab's Tags row follows Project once the project has tags or the task carries one: the tags it carries, then Edit tags, a menu of the project's tags with each ticked on or off (`RecordTags`, `src/renderer/src/cards/RecordTags.tsx`).
-  A tick saves at once, by `inf:task:tags` with every tag the task should carry, and leaves the menu open.
+  A tick saves at once, by `miko:task:tags` with every tag the task should carry, and leaves the menu open.
   Edit tags in command search (`task.edit-tags`) opens the same menu from the shown card or any of a task's tabs, turning its record to the Info tab first.
 - **The first mate.** create_task and update_task take `tags`, the project's tag names the task carries, exactly; an empty list clears them.
   On update_task they apply after the call's other edits, so a move to another project comes first.
@@ -128,7 +128,7 @@ While the use is on, Check existing tasks follows: which tasks (open; open and d
 While a check runs, the same place counts the tasks checked of the tasks it set out to check, with Stop.
 After a tag is added or its description changed, the box offers to check that tag alone; Not now returns it to every tag.
 
-`inf:projects:tag-check` starts or stops a check, and `inf:projects:tag-checks` reads one project's view or every project with tags (`src/shared/tagCheck.ts`).
+`miko:projects:tag-check` starts or stops a check, and `miko:projects:tag-checks` reads one project's view or every project with tags (`src/shared/tagCheck.ts`).
 A check asks every task in its reach filed before it started that has a tag with no row, or a row the decision model set at another description or none.
 New tasks go first; the check takes the turns left.
 One check runs at a time across every project, kept in the `tag-check` settings row, so a restart resumes it; Stop keeps every answer recorded so far.
@@ -140,7 +140,7 @@ While a project has no tags and no form is open, Suggest tags, a small primary b
 It is a Tab stop like any button and has no window command, since a person presses it once per project.
 While the main message refuses (`mainMessageRefusal`, `src/renderer/src/app/composer.ts`), the button is held and the quiet line says why.
 
-The press sends `inf:projects:suggest-tags` (`src/shared/tagSuggestion.ts`) with the project and the words "Suggest tags for <project>" in the person's language, and the window goes home, where the words show as the person's own message.
+The press sends `miko:projects:suggest-tags` (`src/shared/tagSuggestion.ts`) with the project and the words "Suggest tags for <project>" in the person's language, and the window goes home, where the words show as the person's own message.
 Any window may press it, a view on another computer included, and the press counts as the captain's input like a message (`CAPTAIN_INPUT_CHANNELS`, `docs/devices.md`, "Where the captain is"); it names no project focus, since the note names the project.
 The home refuses an unknown or removed project, one that already has a tag, and a start before tagging is ready, answering the reason; the window says it under the button, and nothing is sent.
 The first mate's turn carries the words and one note, `[tag suggestion request]` (`tagSuggestionNote`, `src/core/orchestrator/tagSuggestionNote.ts`), which the press adds and the words never do.

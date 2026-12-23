@@ -23,16 +23,16 @@ source:
   "#later-launches":
     "929dc9f5544022f1"
 title: Primeira abertura
-description: O que o Infinitary mostra na primeira vez que você o abre, como escolher onde seu imediato mora, como conectar uma assinatura e como adicionar seu primeiro projeto.
+description: O que o Miko Crew mostra na primeira vez que você o abre, como escolher onde seu imediato mora, como conectar uma assinatura e como adicionar seu primeiro projeto.
 ---
 
 Antes de começar, confira [do que você precisa](/pt-br/install/).
-Esta página mostra a primeira vez que você abre o Infinitary e o que muda depois disso.
+Esta página mostra a primeira vez que você abre o Miko Crew e o que muda depois disso.
 
 ## O que a janela mostra {#what-the-window-shows}
 
-Na primeira vez que você abre o Infinitary, seu imediato recebe você no meio da janela.
-Abaixo dele aparece **Bem-vindo a bordo do Infinitary, capitão**, com uma fala do seu imediato:
+Na primeira vez que você abre o Miko Crew, seu imediato recebe você no meio da janela.
+Abaixo dele aparece **Bem-vindo a bordo do Miko Crew, capitão**, com uma fala do seu imediato:
 
 > Sou seu imediato.
 > Vou ajudar você a comandar o resto da tripulação.
@@ -75,7 +75,7 @@ Aparece um botão para cada provedor que seu imediato pode usar: Codex, Grok, Cl
 3. Aguarde enquanto a janela diz que está conectando.
    Quando a assinatura consegue responder, a tela de boas-vindas desaparece e a caixa de mensagem se abre.
 
-Se você usa o Claude, o Infinitary usa o Claude Code que você instalou neste computador.
+Se você usa o Claude, o Miko Crew usa o Claude Code que você instalou neste computador.
 Sem ele, o botão do Claude diz para instalar o Claude Code primeiro.
 
 Se uma assinatura estiver conectada mas ainda não conseguir responder, a janela mostra **Configure seu imediato neste computador**, abre em Este computador e diz o que ainda falta.
@@ -90,21 +90,21 @@ A janela mostra **Me configure em outro computador**.
    Os computadores da mesma rede aparecem em **Nesta rede**, para você escolher um.
 2. Pressione **Continuar**.
 
-Então o Infinitary configura seu imediato lá, um passo de cada vez, abaixo de “Configurando seu imediato em” seguido do nome daquele computador:
+Então o Miko Crew configura seu imediato lá, um passo de cada vez, abaixo de “Configurando seu imediato em” seguido do nome daquele computador:
 
 1. **Ler a chave SSH dele**: mostra a linha da chave do computador e pede que você a confirme antes de fazer login.
 2. **Entrar com sua chave SSH**: se o computador não aceitar sua chave, pede uma vez a senha daquela conta.
 3. **Verificar o sistema dele**.
-4. **Enviar o Infinitary**.
+4. **Enviar o Miko Crew**.
 5. **Iniciar seu imediato lá**, para que ele inicie de novo depois de cada reinicialização.
 6. **Conectar daqui**.
 7. **Conectar uma assinatura para ele**.
 
 Cada passo concluído diz o que encontrou.
 Se um passo parar, ele diz o que o fez parar e o que tentar, com **Pedir de novo**, **Configurar com comandos** e **Voltar**.
-Se o Infinitary já roda lá, ele oferece **Conectar a ele**.
-Quando um computador Linux faz você entrar como root, o Infinitary oferece uma conta comum chamada `infinitary` para o seu imediato, já que ele não roda como root.
-**Cancelar** para no próximo passo; se seu imediato ainda não tiver iniciado lá, a cópia do Infinitary que foi enviada é apagada.
+Se o Miko Crew já roda lá, ele oferece **Conectar a ele**.
+Quando um computador Linux faz você entrar como root, o Miko Crew oferece uma conta comum chamada `infinitary` para o seu imediato, já que ele não roda como root.
+**Cancelar** para no próximo passo; se seu imediato ainda não tiver iniciado lá, a cópia do Miko Crew que foi enviada é apagada.
 
 Assim que ele se conecta, esta janela mostra o imediato daquele computador.
 Ela diz **Conecte uma assinatura para começar**: escolha um provedor e faça login daqui, como em [Conectar uma assinatura](#connect-a-subscription).
@@ -113,7 +113,7 @@ Ela diz **Conecte uma assinatura para começar**: escolha um provedor e faça lo
 
 **Configurar com comandos** mostra a mesma configuração como comandos para rodar no outro computador:
 
-1. Instale o Infinitary lá.
+1. Instale o Miko Crew lá.
 2. Inicie seu imediato lá:
 
    ```sh
@@ -142,13 +142,13 @@ Um grupo diz “Seu imediato está em outro computador” e oferece estes jeitos
   Assim que aquele computador adicionar este, esta janela abre seu imediato sozinha, desde que nada tenha sido configurado nela ainda, como um login ou um projeto.
 - **Colar o link dele**: cole um link criado no computador onde seu imediato mora, em Ajustes → Dispositivos ou pedindo ao seu imediato, e depois pressione **Continuar**.
 - **Entrar pelo endereço**: digite o endereço que você usa para fazer login naquele computador por SSH.
-  Se o Infinitary não estiver aberto lá, **Configurar daqui** configura seu imediato nele, como em [Configurar em outro computador](#set-it-up-on-another-computer).
+  Se o Miko Crew não estiver aberto lá, **Configurar daqui** configura seu imediato nele, como em [Configurar em outro computador](#set-it-up-on-another-computer).
 
-O Infinitary pergunta uma vez se você quer controlar seu imediato de lá; pressione **Controlar daqui**.
+O Miko Crew pergunta uma vez se você quer controlar seu imediato de lá; pressione **Controlar daqui**.
 
 Uma janela em que você já configurou algo mantém o próprio imediato: use **Colar o link dele** ou **Entrar pelo endereço** para controlar daqui aquele imediato.
-Se o Infinitary estava fechado quando aquele computador adicionou este, ele abre seu imediato na próxima vez que iniciar, seja o que for que tenha sido configurado nele.
-Uma janela ao lado de um Infinitary que você mesmo iniciou pelo Terminal mantém o imediato dele e não oferece nenhum dos dois jeitos; encerre esse Infinitary primeiro para usá-los.
+Se o Miko Crew estava fechado quando aquele computador adicionou este, ele abre seu imediato na próxima vez que iniciar, seja o que for que tenha sido configurado nele.
+Uma janela ao lado de um Miko Crew que você mesmo iniciou pelo Terminal mantém o imediato dele e não oferece nenhum dos dois jeitos; encerre esse Miko Crew primeiro para usá-los.
 Um PC com Windows mostra só **Colar o link dele** e **Entrar pelo endereço**.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
 
@@ -212,15 +212,15 @@ Veja [Projetos](/pt-br/projects/) para as escolhas que aparecem lá.
 
 ## Aberturas seguintes {#later-launches}
 
-Quando uma assinatura consegue responder, o Infinitary abre direto na caixa de mensagem.
+Quando uma assinatura consegue responder, o Miko Crew abre direto na caixa de mensagem.
 Seus cartões, tarefas e tripulação estão onde você os deixou.
 
-Depois que o Infinitary se atualiza, um cartão mostra a nova versão e o que mudou.
+Depois que o Miko Crew se atualiza, um cartão mostra a nova versão e o que mudou.
 Você pode lê-lo de novo depois em [Ajustes → Geral](/pt-br/settings/#general), em Versão.
-No Mac, a opção **Novidades do Infinitary** do menu Ajuda também o abre.
+No Mac, a opção **Novidades do Miko Crew** do menu Ajuda também o abre.
 
 Se sua última assinatura parar de funcionar, por exemplo porque você saiu da conta, a tela de boas-vindas volta até que uma consiga responder de novo.
 Se a franquia do seu plano acabar, seu imediato mostra um cartão avisando isso, e guarda suas mensagens até conseguir responder.
 Veja [Assinaturas e franquia](/pt-br/subscriptions-and-quota/).
 
-Para abrir o Infinitary quando você faz login no computador, ative **Abrir ao fazer login** em Ajustes → Geral.
+Para abrir o Miko Crew quando você faz login no computador, ative **Abrir ao fazer login** em Ajustes → Geral.

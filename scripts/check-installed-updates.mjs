@@ -27,7 +27,7 @@ const home = join(work, "home");
 const data = join(home, "Library/Application Support", userDataFolderOf("inf", "release"));
 const legacy = join(home, "Library/Application Support", userDataFolderOf("fm", "release"));
 const installed = "/Applications/Infinitary.app";
-assert(!existsSync(installed), "The disposable Mac must have no Infinitary installation");
+assert(!existsSync(installed), "The disposable Mac must have no Miko Crew installation");
 mkdirSync(join(home, "Library", "Preferences"), { recursive: true, mode: 0o700 });
 mkdirSync(evidence, { recursive: true });
 const versions = JSON.parse(readFileSync(join(fixtures, "versions.json"), "utf8"));
@@ -230,7 +230,7 @@ try {
   }
   // A private local CA, trusted only on this disposable Mac. No production provider override
   // or weakened signature/checksum check enters the application build.
-  writeFileSync(join(work, "openssl.cnf"), "[req]\ndistinguished_name=dn\nx509_extensions=ext\nprompt=no\n[dn]\nCN=Infinitary isolated installer verification\n[ext]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,digitalSignature\nsubjectAltName=DNS:downloads.getinfinitary.com,DNS:github.com,DNS:raw.githubusercontent.com,IP:127.0.0.1\n");
+  writeFileSync(join(work, "openssl.cnf"), "[req]\ndistinguished_name=dn\nx509_extensions=ext\nprompt=no\n[dn]\nCN=Miko Crew isolated installer verification\n[ext]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,digitalSignature\nsubjectAltName=DNS:downloads.getinfinitary.com,DNS:github.com,DNS:raw.githubusercontent.com,IP:127.0.0.1\n");
   run("/usr/bin/openssl", ["req", "-x509", "-nodes", "-newkey", "rsa:2048", "-days", "1", "-config", join(work, "openssl.cnf"), "-keyout", key, "-out", certificate]);
   chmodSync(key, 0o600);
   // Empty password: disposable public trust material, no signing secret in this keychain.
@@ -242,7 +242,7 @@ try {
   fixtureSha1 = new X509Certificate(readFileSync(certificate)).fingerprint.replaceAll(":", "");
   run("/usr/bin/sudo", ["/usr/bin/security", "add-trusted-cert", "-d", "-r", "trustRoot", "-k", systemKeychain, certificate]);
   // security's successful dump, including certificate labels, is written to stdout.
-  assert(run("/usr/bin/security", ["dump-trust-settings", "-d"]).includes("Infinitary isolated installer verification"), "Chromium's admin trust listing must include the fixture root");
+  assert(run("/usr/bin/security", ["dump-trust-settings", "-d"]).includes("Miko Crew isolated installer verification"), "Chromium's admin trust listing must include the fixture root");
   const rerouted = ["downloads.getinfinitary.com", "github.com", "raw.githubusercontent.com"];
   routeHostsHere(rerouted, work, run, () => { hostsChanged = true; });
   await expect.poll(() => resolverAnswers(rerouted), { timeout: 60_000, message: "The system resolver must answer every rerouted address with this Mac before a feed is read" }).toEqual(answeredHere(rerouted));

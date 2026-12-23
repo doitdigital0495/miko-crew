@@ -75,7 +75,7 @@ async function policyEntries(page: Page): Promise<string[]> {
 }
 
 test("adds runbooks and panels only from places the organization's policy allows, and blocks those added from elsewhere", async () => {
-  const root = scratchDir("inf-install-sources-");
+  const root = scratchDir("miko-install-sources-");
   const approved = join(root, "approved");
   const elsewhere = join(root, "elsewhere");
   const studio = runbookFolder(
@@ -101,7 +101,7 @@ test("adds runbooks and panels only from places the organization's policy allows
     join(panel, "manifest.json"),
     JSON.stringify({ ...panelManifest, name: "Acme", version: "1.0.0", title: "Token meter" }),
   );
-  const policyDir = scratchDir("inf-install-sources-policy-");
+  const policyDir = scratchDir("miko-install-sources-policy-");
   const allowed = `folder:${approved}`;
   writePolicy(policyDir, [allowed]);
 

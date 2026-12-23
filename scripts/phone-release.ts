@@ -12,7 +12,7 @@ import { pathToFileURL } from "node:url";
 import { readPhoneReleaseArchive } from "./phone-release-archive.ts";
 
 export const PHONE = {
-  name: "Infinitary",
+  name: "Miko Crew",
   bundle: "com.getinfinitary.app",
   team: "Y44V95NP6K",
 } as const;
@@ -135,9 +135,9 @@ export async function findPhoneApp(read: AppleRead): Promise<string> {
     .filter((app) => app.attributes?.bundleId === PHONE.bundle);
   const app = apps[0];
   if (apps.length !== 1 || !app) {
-    throw new Error(`Create the Infinitary iOS app record in App Store Connect for ${PHONE.bundle}, or grant this key access to it.`);
+    throw new Error(`Create the Miko Crew iOS app record in App Store Connect for ${PHONE.bundle}, or grant this key access to it.`);
   }
-  if (app.attributes?.name !== PHONE.name) throw new Error('Rename the App Store Connect app to "Infinitary" before uploading.');
+  if (app.attributes?.name !== PHONE.name) throw new Error('Rename the App Store Connect app to "Miko Crew" before uploading.');
   if (!/^\d+$/.test(app.id)) throw new Error("Apple returned an unexpected app identifier.");
   return app.id;
 }
@@ -159,7 +159,7 @@ export async function checkReady(read: AppleRead) {
     if (testers.some((tester) => ["NOT_INVITED", "INVITED", "ACCEPTED", "INSTALLED"].includes(String(tester.attributes?.state)))) readyGroups++;
   }
   if (!readyGroups) {
-    throw new Error("In Infinitary's TestFlight tab, create an internal group with automatic distribution and add yourself. Apple sends the invitation when a build is available.");
+    throw new Error("In Miko Crew's TestFlight tab, create an internal group with automatic distribution and add yourself. Apple sends the invitation when a build is available.");
   }
   return { app, readyGroups };
 }
@@ -285,7 +285,7 @@ export async function shareExternally(read: AppleRead, write: AppleWrite, app: s
   const ready = await readBuild(read, app, version, build);
   if (ready.state !== "ready") throw new Error("Apple has not confirmed internal testing for this build, so it does not join external testing yet.");
   const groups = (await all(read, `/v1/apps/${app}/betaGroups?limit=200`)).filter((group) => group.attributes?.isInternalGroup === false);
-  if (!groups.length) return ["Infinitary has no external TestFlight group, so this build went to internal testers only."];
+  if (!groups.length) return ["Miko Crew has no external TestFlight group, so this build went to internal testers only."];
   const lines: string[] = [];
   // A refusal still says what Apple already took, so nobody adds it again by hand.
   const send = async (path: string, body: unknown) => {
@@ -425,17 +425,17 @@ async function main() {
     const ready = await checkReady(read);
     const existing = await readBuild(read, ready.app, release.version, release.build_number);
     if (existing.state !== "absent") throw new Error("This build is already in App Store Connect. Use check_build instead of uploading it again.");
-    console.log(`Infinitary's app record and ${ready.readyGroups} internal tester group(s) are ready. Signing authority is checked by Xcode, not inferred from these reads.`);
+    console.log(`Miko Crew's app record and ${ready.readyGroups} internal tester group(s) are ready. Signing authority is checked by Xcode, not inferred from these reads.`);
   } else if (command === "status") {
     const app = await findPhoneApp(read);
     const result = await waitForBuild(read, app, release.version, release.build_number);
-    const message = `Infinitary ${release.version} (${release.build_number}): ${result.reason}. This is not confirmation of installation on a physical phone.`;
+    const message = `Miko Crew ${release.version} (${release.build_number}): ${result.reason}. This is not confirmation of installation on a physical phone.`;
     console.log(message);
     if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, `${message}\n`);
   } else if (command === "external") {
     const app = await findPhoneApp(read);
     const lines = await shareExternally(read, appleWriter(env), app, release.version, release.build_number);
-    const message = `Infinitary ${release.version} (${release.build_number}): ${lines.join(" ")}`;
+    const message = `Miko Crew ${release.version} (${release.build_number}): ${lines.join(" ")}`;
     console.log(message);
     if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, `${message}\n`);
   } else throw new Error("Use resolve, preflight, prepare-key, receipt, status, external or tag.");

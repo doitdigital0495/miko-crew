@@ -24,7 +24,7 @@ describe("the frame realm's library", () => {
   // before the main build builds the library, which carries React's
   // production runtime, where jsxDEV is undefined.
   it("compiles production JSX calls when built under pnpm dev's NODE_ENV", async () => {
-    const out = scratchDir("infinitary-frame-lib-");
+    const out = scratchDir("miko-crew-frame-lib-");
     const before = process.env.NODE_ENV;
     process.env.NODE_ENV = "development";
     try {

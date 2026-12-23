@@ -4,7 +4,7 @@ import type { BashOutcome } from "../jobs/jobManager";
 import { backgroundJobReceipt } from "./bashWords";
 
 /**
- * The event-driven bash tool (R2): Infinitary-owned, replacing blocking bash.
+ * The event-driven bash tool (R2): Miko Crew-owned, replacing blocking bash.
  * A command that finishes within the 3-second cap returns its output like
  * ordinary bash; anything longer continues as a background job whose EXIT
  * wakes the owning session - the Firstmate agent through the durable inbox,

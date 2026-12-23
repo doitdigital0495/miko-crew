@@ -17,7 +17,7 @@ export function readPhoneReleaseArchive(repository: string | undefined): PhoneRe
   const current = (JSON.parse(readFileSync(source, "utf8")) as { repository: string }).repository;
   // Before the cutover the original repository numbers its own live builds as before.
   if (repository === current && current === "infinitary-labs/infinitary") return null;
-  if (repository !== current) throw new Error("Only the configured source repository can release Infinitary.");
+  if (repository !== current) throw new Error("Only the configured source repository can release Miko Crew.");
   if (!existsSync(file)) throw new Error("Pin the archived phone runs before releasing from this repository.");
   const value = JSON.parse(readFileSync(file, "utf8")) as PhoneReleaseArchive;
   if (

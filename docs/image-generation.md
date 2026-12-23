@@ -12,7 +12,7 @@ The Image generation list in Settings > Intelligence, after Web search, names wh
 
 Each row starts on.
 `SettingsStore` is the one writer of the choice (`getImageGeneration`, `setImageGenerationRow`) under the key `image-generation`, which keeps only a row the person switched; a row never switched is on, and a row a newer build added is kept as it is.
-The renderer reads and writes it through `inf:settings:image-generation:get` and `inf:settings:image-generation:set` (`src/shared/channels/settings.ts`), and the list is drawn by `ImageGenerationSection.tsx`, read again whenever the accounts or allowance readings here or on a computer that runs work change.
+The renderer reads and writes it through `miko:settings:image-generation:get` and `miko:settings:image-generation:set` (`src/shared/channels/settings.ts`), and the list is drawn by `ImageGenerationSection.tsx`, read again whenever the accounts or allowance readings here or on a computer that runs work change.
 The rows shown and their switches are one function, `imageGenerationView` (`src/shared/imageGeneration.ts`); with no row the list takes no room.
 Each row is a Settings row with a switch, so Tab reaches it and Space turns it on or off.
 A view from before the `grok-pictures` change (`src/shared/contract-changes/grok-pictures.md`) reads the row ids as a closed set, so it gets the list without the Grok row (`grokPicturesFor`, `src/core/connection/grokPicturesCompatibility.ts`).
@@ -86,6 +86,6 @@ Its Activity line reads `Made a picture: <path>` once the call's answer says the
 A picture is made on the crewmate's own computer, on that computer's own Codex accounts and Grok subscriptions, in its own folders; the switches are always the home's.
 For a crewmate here the home makes it (`HomeImages`, `src/core/image/homeImages.ts`).
 On a computer that runs work it is made there, beside the crewmate (`conversationImages`, `src/core/helper/besideImages.ts`), only when the home named `generate_image` among the session's tools.
-That computer asks its home `inf:work:image-choice` before each call and again before each later account, which answers every row's switch and the Codex model to use, since only the home knows which models work may use; a home from before `grok-pictures` leaves the Grok switch out, which reads as off; an unanswered ask sends nothing, and the crewmate reads that the home could not be asked.
+That computer asks its home `miko:work:image-choice` before each call and again before each later account, which answers every row's switch and the Codex model to use, since only the home knows which models work may use; a home from before `grok-pictures` leaves the Grok switch out, which reads as off; an unanswered ask sends nothing, and the crewmate reads that the home could not be asked.
 That computer keeps the plan refusals of its own accounts.
-What a picture spent there is booked at the home with `inf:work:image-usage`, on the account and model it ran on there.
+What a picture spent there is booked at the home with `miko:work:image-usage`, on the account and model it ran on there.

@@ -28,7 +28,7 @@ async function refusalIn(words: AppToolWordsMode): Promise<unknown> {
     ledger: { begin: () => {} } as unknown as CallingTask["ledger"],
     live: async () => session,
   };
-  return answerCall(reach, placed, "inf:work:card", { card: { title: "Footer" } });
+  return answerCall(reach, placed, "miko:work:card", { card: { title: "Footer" } });
 }
 
 it("words a card refusal for a crewmate there in its task's words", async () => {

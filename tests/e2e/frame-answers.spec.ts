@@ -70,7 +70,7 @@ async function release(app: ElectronApplication, channel: string, fail: boolean)
 }
 
 test("an answer to a replaced card page never settles the request of the page that replaced it", async () => {
-  const userDataDir = scratchDir("infinitary-frame-answers-");
+  const userDataDir = scratchDir("miko-crew-frame-answers-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "tide-check",
@@ -93,12 +93,12 @@ test("an answer to a replaced card page never settles the request of the page th
           settled.appendChild(item);
         }
         document.getElementById('choose').onclick = function () {
-          inf.action('choose').then(
+          miko.action('choose').then(
             function () { note('choice answered'); },
             function (error) { note('choice ' + error.code); });
         };
         document.getElementById('lookup').onclick = function () {
-          inf.fetch('tides', { path: '/today' }).then(
+          miko.fetch('tides', { path: '/today' }).then(
             function () { note('lookup answered'); },
             function (error) { note('lookup ' + error.code); });
         };
@@ -125,9 +125,9 @@ test("an answer to a replaced card page never settles the request of the page th
 
     await test.step("the first page's choice waits on the app", async () => {
       await expect(frame.getByRole("button", { name: "Choose in the card" })).toBeVisible();
-      await hold(app, "inf:cards:act");
+      await hold(app, "miko:cards:act");
       await press("Choose in the card");
-      await expect.poll(() => heldCalls(app, "inf:cards:act")).toBe(1);
+      await expect.poll(() => heldCalls(app, "miko:cards:act")).toBe(1);
       await expect(page.getByRole("button", { name: "Working...", exact: true })).toBeDisabled();
     });
 
@@ -143,9 +143,9 @@ test("an answer to a replaced card page never settles the request of the page th
     });
 
     await test.step("the new page's own lookup is its first request", async () => {
-      await hold(app, "inf:plugins:fetch");
+      await hold(app, "miko:plugins:fetch");
       await press("Look up the tide");
-      await expect.poll(() => heldCalls(app, "inf:plugins:fetch")).toBe(1);
+      await expect.poll(() => heldCalls(app, "miko:plugins:fetch")).toBe(1);
       await expect(settled).toHaveCount(0);
     });
 
@@ -162,7 +162,7 @@ test("an answer to a replaced card page never settles the request of the page th
     });
 
     await test.step("the first page's late answer settles nothing on the new page", async () => {
-      await release(app, "inf:cards:act", true);
+      await release(app, "miko:cards:act", true);
       // The app has taken the refused choice back: its own button works again.
       await expect(choose).toBeEnabled();
       transcript.push(
@@ -172,7 +172,7 @@ test("an answer to a replaced card page never settles the request of the page th
     });
 
     await test.step("the new page's lookup is settled by its own answer", async () => {
-      await release(app, "inf:plugins:fetch", false);
+      await release(app, "miko:plugins:fetch", false);
       // The app's own answer: a card frame holds no fetch grant.
       await expect(settled).toHaveText(["lookup capability_not_granted"]);
     });

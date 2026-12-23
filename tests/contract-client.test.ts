@@ -12,7 +12,7 @@ import type { TaskBoard, TaskView } from "../src/shared/tasks.ts";
  */
 const contract = JSON.parse(readFileSync("docs/contract.json", "utf8"));
 const ajv = new Ajv2020({ strict: true, strictTuples: false, validateFormats: false });
-const validate = ajv.compile(contract.pushes["inf:tasks"].payload);
+const validate = ajv.compile(contract.pushes["miko:tasks"].payload);
 const openLists = contract.versionRule.openLists;
 
 const row = (id: string, kind: string, status = "active") =>

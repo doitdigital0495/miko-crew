@@ -49,7 +49,7 @@ async function addMacByLink(page: Page) {
   await scrollToAdd(page);
   await page.locator('[data-device-add="mac"]').click();
   await page
-    .getByRole("button", { name: "Paste a link into Infinitary there", exact: true })
+    .getByRole("button", { name: "Paste a link into Miko Crew there", exact: true })
     .click();
   await expectPanelRevealed(
     page,

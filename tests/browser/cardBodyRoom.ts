@@ -10,50 +10,50 @@ export const TITLE = "Eight outside ideas wait for your pick on a plan step";
 export const TASK_TITLE = "Outside intake round";
 export const BODY = `<p>Eight outside ideas need your pick on a plan step. Their first replies already wait with the send task, so only the plan step is yours to choose.</p>
 
-<p class="inf-muted">Each plan would be an app change, exposed to everyone who uses Infinitary.</p>
+<p class="miko-muted">Each plan would be an app change, exposed to everyone who uses Miko Crew.</p>
 
 <section>
-<h3><span class="inf-mono">#380</span> Outside events to the task that needs them</h3>
+<h3><span class="miko-mono">#380</span> Outside events to the task that needs them</h3>
 <p>The reporter wants events, such as notes from their own program, to reach a task as they arrive, filtered by source, without a watch that ends.</p>
 <p>Today each event goes to the first mate. Program notes cannot be filtered, and a task held for an event resumes once, at the first one.</p>
-<p class="inf-muted">I recommend start: the gap is clear, and the plan can build on the existing event rules.</p>
+<p class="miko-muted">I recommend start: the gap is clear, and the plan can build on the existing event rules.</p>
 <fieldset>
 <legend>Plan step for #380</legend>
-<label><input type="radio" name="o380" value="start" required data-inf-recommended> Start: plan it now</label>
+<label><input type="radio" name="o380" value="start" required data-miko-recommended> Start: plan it now</label>
 <label><input type="radio" name="o380" value="later"> Later: file it, start when you choose</label>
 <label><input type="radio" name="o380" value="skip"> Skip: reply that it is declined</label>
 <label><input type="radio" name="o380" value="welcome"> Welcome: reply that a pull request is welcome</label>
-<label><input type="radio" name="o380" value="" data-inf-write-in> Something else</label>
+<label><input type="radio" name="o380" value="" data-miko-write-in> Something else</label>
 </fieldset>
 </section>
 
 <section>
-<h3><span class="inf-mono">#597</span> A card whose subject was settled elsewhere</h3>
+<h3><span class="miko-mono">#597</span> A card whose subject was settled elsewhere</h3>
 <p>The reporter wants to remove a decision card that no longer applies without picking a stale answer, and to free the work waiting on it.</p>
 <p>Today a reply under the card lets its author withdraw it, which frees the work. Decline answers no to every choice.</p>
-<p class="inf-muted">I recommend later: replying already works, and the project decided cards get no Dismiss button.</p>
+<p class="miko-muted">I recommend later: replying already works, and the project decided cards get no Dismiss button.</p>
 <fieldset>
 <legend>Plan step for #597</legend>
 <label><input type="radio" name="o597" value="start" required> Start: plan it now</label>
-<label><input type="radio" name="o597" value="later" data-inf-recommended> Later: file it, start when you choose</label>
+<label><input type="radio" name="o597" value="later" data-miko-recommended> Later: file it, start when you choose</label>
 <label><input type="radio" name="o597" value="skip"> Skip: reply that it is declined</label>
 <label><input type="radio" name="o597" value="welcome"> Welcome: reply that a pull request is welcome</label>
-<label><input type="radio" name="o597" value="" data-inf-write-in> Something else</label>
+<label><input type="radio" name="o597" value="" data-miko-write-in> Something else</label>
 </fieldset>
 </section>
 
 <section>
-<h3><span class="inf-mono">#614</span> Published packages for ARM64 Linux</h3>
+<h3><span class="miko-mono">#614</span> Published packages for ARM64 Linux</h3>
 <p>The reporter wants an installable ARM64 Linux package for an Asahi Mac running Omarchy, and possibly the Arch recipe.</p>
 <p>That work is already under way, with the Arch and Nix recipes waiting behind it.</p>
-<p class="inf-muted">I recommend start: it plans nothing new and only gives #614 a waiting task tied to that work.</p>
+<p class="miko-muted">I recommend start: it plans nothing new and only gives #614 a waiting task tied to that work.</p>
 <fieldset>
 <legend>Plan step for #614</legend>
-<label><input type="radio" name="o614" value="start" required data-inf-recommended> Start: tie it to the running work now</label>
+<label><input type="radio" name="o614" value="start" required data-miko-recommended> Start: tie it to the running work now</label>
 <label><input type="radio" name="o614" value="later"> Later: file it, start when you choose</label>
 <label><input type="radio" name="o614" value="skip"> Skip: reply that it is declined</label>
 <label><input type="radio" name="o614" value="welcome"> Welcome: reply that a pull request is welcome</label>
-<label><input type="radio" name="o614" value="" data-inf-write-in> Something else</label>
+<label><input type="radio" name="o614" value="" data-miko-write-in> Something else</label>
 </fieldset>
 </section>
 

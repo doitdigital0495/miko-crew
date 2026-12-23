@@ -176,7 +176,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   const { dataDir, say } = options;
   const joinedHome = new JoinedHome(dataDir, () => {});
   if (!joinedHome.read()) {
-    // Saved by a newer Infinitary: named, and never read as not joined.
+    // Saved by a newer Miko Crew: named, and never read as not joined.
     if (joinedHome.savedByNewer()) {
       say([m.devicesWorkSavedByNewer()]);
       return { ok: false, reason: "newer" };
@@ -385,7 +385,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   const sayTailscale = (status: TailscaleStatus) => {
     void link
       .invoke(
-        "inf:work:tailscale",
+        "miko:work:tailscale",
         tailscaleReport(status, link.state().homeChanges, privateNetwork),
       )
       .catch(() => undefined);
@@ -496,7 +496,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       return askTakeOver(dataDir, id, { look: () => takeOver?.look() });
     },
   });
-  // The home said its computer is going to sleep (`inf:home:goodbye`), until it answers again.
+  // The home said its computer is going to sleep (`miko:home:goodbye`), until it answers again.
   let homeSlept = false;
   const ownAddresses = (): string[] =>
     options.homeAddresses?.() ??
@@ -946,11 +946,11 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       if (isTailscaleOrderChannel(channel)) {
         if (!options.tailscale)
           throw new Error("Built-in Tailscale is not available on this computer.");
-        if (channel === "inf:tailscale:status") {
+        if (channel === "miko:tailscale:status") {
           tailscaleOrders[channel].request.parse(args);
           return options.tailscale.status();
         }
-        if (channel === "inf:tailscale:set") {
+        if (channel === "miko:tailscale:set") {
           remoteSignal?.throwIfAborted();
           const [{ enabled }] = tailscaleOrders[channel].request.parse(args);
           return options.tailscale.setEnabled(enabled);
@@ -961,7 +961,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       if (isFileOrderChannel(channel)) return files.answer(channel, args);
       if (isBrowserOrderChannel(channel)) {
         const held = await holding();
-        if (channel === "inf:task-browser:policy" && !held.browsers) {
+        if (channel === "miko:task-browser:policy" && !held.browsers) {
           browserOrders[channel].request.parse(args);
           return { ok: true };
         }
@@ -1137,7 +1137,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       void orgTelemetry?.start();
       policyReport = reportPolicy(owner, {
         say: (policy) =>
-          link.invoke("inf:work:policy", [policyForHome(link.state().homeChanges, policy)]),
+          link.invoke("miko:work:policy", [policyForHome(link.state().homeChanges, policy)]),
         heard: () =>
           !stopped &&
           link.state().contact === "in-reach" &&

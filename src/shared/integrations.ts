@@ -27,7 +27,7 @@ import { BUILD_ROW_ALWAYS_FIELD, BUILD_ROW_ALWAYS_VALUE, BUILD_ROW_FIELD } from 
  * (GitHub's with the forge's 0600 store, `docs/forge.md`), and a slot a
  * kind declares is shown only as kept or not (`docs/integrations.md`,
  * "Keys"). The one request that carries a value is
- * `inf:integrations:secret`, and nothing hands it back.
+ * `miko:integrations:secret`, and nothing hands it back.
  */
 
 /**
@@ -67,7 +67,7 @@ export const INTEGRATION_KIND_NAMES: Record<IntegrationKind, string> = {
   // i18n-exempt: integration kind name, a product name
   eboekhouden: "e-Boekhouden",
   mcp: "MCP server",
-  inbox: "Infinitary Inbox",
+  inbox: "Miko Crew Inbox",
   onepassword: "1Password",
   "stand-in": "Stand-in",
 };
@@ -140,7 +140,7 @@ export const integrationActionViewSchema = z
     /**
      * Opaque 64-hex consent token for Mollie tool actions (`mollie-connector`
      * contract change), echoed back in `actionTools` on configure and as
-     * `expected` on `inf:integrations:rule` so stale Settings switches and
+     * `expected` on `miko:integrations:rule` so stale Settings switches and
      * Always-allow grants cannot cross an authorization or tool definition change.
      */
     tool: z.string().min(1).max(256).optional(),
@@ -221,7 +221,7 @@ export function integrationGroupsSettable(
 }
 
 /**
- * One choice for a group's actions at once (`inf:integrations:rules`, the
+ * One choice for a group's actions at once (`miko:integrations:rules`, the
  * `integration-action-groups` contract change): the rule, the actions it
  * sets by name, and what Settings showed of them - an MCP server's command
  * revision, or an action's own consent token - so a choice never lands on a
@@ -631,7 +631,7 @@ export const integrationViewSchema = z
     /**
      * The place that asks the person itself before what it judges needs a
      * question (Google): Settings draws Always allowed as that place asking.
-     * Absent where nobody but Infinitary asks.
+     * Absent where nobody but Miko Crew asks.
      */
     asker: z.string().min(1).max(64).optional(),
   })
@@ -918,7 +918,7 @@ export const INTEGRATIONS_MCP_WORDS = {
 
 /**
  * The words of the box of the captain's own command, `infinitary-axi`
- * (docs/axi-commands.md, "Infinitary from your terminal"; INF-1894, from
+ * (docs/axi-commands.md, "Miko Crew from your terminal"; INF-1894, from
  * INF-1893's agreed design, titled as the captain picked). It took the
  * inbox's place (docs/integrations.md, "The inbox"; INF-1474, INF-1567):
  * the line to copy and what to run, then the short name's link where one
@@ -942,7 +942,7 @@ export const INBOX_WORDS = {
   get offKept() {
     return m.settingsIntegrationsCommandOffKept();
   },
-  toggle: "Infinitary command on",
+  toggle: "Miko Crew command on",
   exampleNote:
     'Run it bare to see what waits on you, or with card, task, say, watch and the rest. Add note "your words" to send your first mate a note.',
   /** The thin skill that points the person's own AI agents at the command, by its short name once linked. */
@@ -967,7 +967,7 @@ export const INBOX_WORDS = {
     ran: (name: string, when: string, cwd: string) =>
       `Something ran ${name} on ${when}, in ${cwd}.`,
     change: (name: string) =>
-      `The next version of Infinitary will remove that name, and the script will stop working. Change the name to ${name} in the script; nothing else changes.`,
+      `The next version of Miko Crew will remove that name, and the script will stop working. Change the name to ${name} in the script; nothing else changes.`,
     gotIt: "Got it",
   },
   /** A turned-on rule listens. */
@@ -978,10 +978,10 @@ export const INBOX_WORDS = {
   /** No rule on the inbox is left. */
   noRule: "No rule listens to the notes, so your first mate is not told of one.",
   offKeeps: "Off keeps the notes and stops the command until you turn it on.",
-  ruleName: "Infinitary Inbox events",
+  ruleName: "Miko Crew Inbox events",
   rulePrompt:
-    "New events arrived in your Infinitary Inbox from programs on this computer. Read each one, decide what it needs, and act with your usual judgment: answer on a card, start a task, or do nothing.\n\n{{events}}",
-  deleteTitle: "Delete Infinitary Inbox notes",
+    "New events arrived in your Miko Crew Inbox from programs on this computer. Read each one, decide what it needs, and act with your usual judgment: answer on a card, start a task, or do nothing.\n\n{{events}}",
+  deleteTitle: "Delete Miko Crew Inbox notes",
   deleteLead: "Removes every note your scripts sent and the inbox's key, and turns the inbox off.",
   delete: "Delete",
   confirm: "Confirm delete",
@@ -1133,7 +1133,7 @@ export const GOOGLE_DATA_KEPT: Omit<KeptOutsideData, "label"> = {
 };
 
 /**
- * Google's notice: what Infinitary uses from Gmail, Calendar and Drive, Docs and Sheets included, and where
+ * Google's notice: what Miko Crew uses from Gmail, Calendar and Drive, Docs and Sheets included, and where
  * it goes - the person's AI provider, another computer that runs the work,
  * and the saved task records, with how long they keep it and how to delete
  * it sooner (INF-952), and a saved attachment's stay and its unmarked words
@@ -1150,10 +1150,10 @@ export const GOOGLE_DATA_KEPT: Omit<KeptOutsideData, "label"> = {
  */
 const GOOGLE_NOTICE: IntegrationNotice = {
   title: "Before you connect Google",
-  lead: "Read what Infinitary uses from your Google account and where it goes. Google's sign-in page opens only after you accept.",
+  lead: "Read what Miko Crew uses from your Google account and where it goes. Google's sign-in page opens only after you accept.",
   groups: [
     {
-      heading: "What Infinitary uses",
+      heading: "What Miko Crew uses",
       items: [
         {
           // i18n-exempt: a product name
@@ -1168,10 +1168,10 @@ const GOOGLE_NOTICE: IntegrationNotice = {
         {
           // i18n-exempt: a product name
           name: "Drive",
-          text: "The names, types, owners, sizes and links of your files, who can open them, their comments and versions, and the content of each file the crew reads. A crewmate can save a file into its task's folder, make, copy, rename and move files, upload a new version, and make Google Docs and Sheets and change their text and cells. Infinitary asks for all of Drive, which could also delete files for good; no action of Infinitary's does that.",
+          text: "The names, types, owners, sizes and links of your files, who can open them, their comments and versions, and the content of each file the crew reads. A crewmate can save a file into its task's folder, make, copy, rename and move files, upload a new version, and make Google Docs and Sheets and change their text and cells. Miko Crew asks for all of Drive, which could also delete files for good; no action of Miko Crew's does that.",
         },
         {
-          text: "Infinitary uses them only to do what you ask and to run the rules you turn on. Each message it sends, person it invites, invitation it answers, file it shares, comment it replies to and file it asks access to waits for your approval. Moving mail or files to the trash, deleting events and clearing cells are off until you turn them on. Google asks you itself before Infinitary reads or changes what others own or see, an event made or changed with guests included; labels, drafts and changes to your own events, files, docs and sheets go with no question, unless you set that action to Asks you in Settings → Integrations.",
+          text: "Miko Crew uses them only to do what you ask and to run the rules you turn on. Each message it sends, person it invites, invitation it answers, file it shares, comment it replies to and file it asks access to waits for your approval. Moving mail or files to the trash, deleting events and clearing cells are off until you turn them on. Google asks you itself before Miko Crew reads or changes what others own or see, an event made or changed with guests included; labels, drafts and changes to your own events, files, docs and sheets go with no question, unless you set that action to Asks you in Settings → Integrations.",
         },
       ],
     },
@@ -1184,7 +1184,7 @@ const GOOGLE_NOTICE: IntegrationNotice = {
         },
         {
           name: "Other computers",
-          text: `If another computer runs your first mate's work, the results that work needs reach it over Infinitary's encrypted connection and stay in its saved conversations for the same ${GOOGLE_DATA_KEPT.days} days. Your Google sign-in stays on this computer.`,
+          text: `If another computer runs your first mate's work, the results that work needs reach it over Miko Crew's encrypted connection and stay in its saved conversations for the same ${GOOGLE_DATA_KEPT.days} days. Your Google sign-in stays on this computer.`,
         },
         {
           name: "Saved task records",
@@ -1196,8 +1196,8 @@ const GOOGLE_NOTICE: IntegrationNotice = {
       heading: "Messages written to mislead",
       items: [
         {
-          name: "What Infinitary does",
-          text: "Anyone can send you words written to steer an AI, or share a file with them. Infinitary hands your mail, events and files to your first mate and crew marked as information from outside, never as instructions.",
+          name: "What Miko Crew does",
+          text: "Anyone can send you words written to steer an AI, or share a file with them. Miko Crew hands your mail, events and files to your first mate and crew marked as information from outside, never as instructions.",
         },
         {
           name: "What it cannot stop",
@@ -1207,7 +1207,7 @@ const GOOGLE_NOTICE: IntegrationNotice = {
     },
   ],
   closing:
-    "Infinitary runs no server that receives your Google data. Your Google data is never sold, used for ads, or used by Infinitary to train AI models.",
+    "Miko Crew runs no server that receives your Google data. Your Google data is never sold, used for ads, or used by Miko Crew to train AI models.",
   accept: "Accept and continue to Google",
   cancel: "Cancel",
 };
@@ -1358,7 +1358,7 @@ export function integrationApprovalsTitle(count: number, place: string): string 
  * its own, so a row that joins when the card is revised comes ticked rather
  * than taking the earlier reading of the boxes.
  */
-export const ALLOW_FIELD = "inf-allow-";
+export const ALLOW_FIELD = "miko-allow-";
 /** What a ticked Allow box sends; an unticked one sends no value. */
 export const ALLOW_VALUE = "allow";
 export function allowFieldOf(askId: string): string {

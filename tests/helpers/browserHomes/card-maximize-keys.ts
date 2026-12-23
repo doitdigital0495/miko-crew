@@ -7,7 +7,7 @@ const CARD_IDS = ["maximize-plan", "maximize-window"] as const;
 type Input = { titles: [string, string] };
 
 /** Each card's thread, read when it shows or is prepared. */
-export const asked: HomeRead[] = CARD_IDS.map((id) => ["inf:cards:thread", [id]]);
+export const asked: HomeRead[] = CARD_IDS.map((id) => ["miko:cards:thread", [id]]);
 
 /**
  * Two of the first mate's decisions, as its turn writes them, so the stack

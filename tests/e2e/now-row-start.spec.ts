@@ -28,7 +28,7 @@ import { focusedRegion, focusOn, regionAfter } from "./windowKeys";
  */
 
 function seeded(): string {
-  const userDataDir = scratchDir("infinitary-now-row-start-");
+  const userDataDir = scratchDir("miko-crew-now-row-start-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   let at = Date.now() - 60_000;

@@ -66,7 +66,7 @@ export async function windowComputer(
   dispatch: CoreDispatch,
   computer: string,
 ): Promise<{ deviceId: string; name: string }> {
-  const macs = (await dispatch("inf:devices:list", [])).filter(
+  const macs = (await dispatch("miko:devices:list", [])).filter(
     (device) => device.kind === "mac" || device.kind === "view",
   );
   const wanted = computer.trim().toLowerCase();
@@ -126,7 +126,7 @@ const OFFERED_ROWS = 100;
 async function offeredModels(dispatch: CoreDispatch, args: unknown): Promise<unknown> {
   const { text } = offeredArgs.parse(args);
   const words = (text ?? "").toLowerCase().split(/\s+/).filter(Boolean);
-  const rows = offModelsOf(await dispatch("inf:models:slots", [])).filter((row) => {
+  const rows = offModelsOf(await dispatch("miko:models:slots", [])).filter((row) => {
     const haystack = `${row.provider}/${row.id} ${row.label} ${row.providerLabel}`.toLowerCase();
     return words.every((word) => haystack.includes(word));
   });
@@ -160,7 +160,7 @@ async function keyboardKeys(dispatch: CoreDispatch, host: ReadHost): Promise<unk
   let bindings: Bindings;
   if (installed) ({ saved, unreadable, bindings } = installed);
   else {
-    const read: SavedKeymapRead = await dispatch("inf:settings:keys:get", []);
+    const read: SavedKeymapRead = await dispatch("miko:settings:keys:get", []);
     ({ saved, unreadable } = read);
     bindings = resolveBindings(saved, [], system);
   }
@@ -196,7 +196,7 @@ export const APP_READS = {
     args: ruleArgs,
     run: async (dispatch, args) => {
       const { id } = ruleArgs.parse(args);
-      const list = await dispatch("inf:automation:list", []);
+      const list = await dispatch("miko:automation:list", []);
       const rule = list.rules.find((entry) => entry.id === id);
       if (rule) return rule;
       // An unreadable list keeps only the rules last read, so a rule missing
@@ -216,7 +216,7 @@ export const APP_READS = {
   "computers.resources": fromCatalog("computers.resources"),
   "automation.preview": overChannel(
     "The next dates a schedule would run, for a spec shaped as automation-edit's.",
-    "inf:automation:preview",
+    "miko:automation:preview",
     z.strictObject({ spec: automationSpecSchema }),
     (args: { spec: z.infer<typeof automationSpecSchema> }) => [args.spec],
   ),
@@ -227,7 +227,7 @@ export const APP_READS = {
     args: ownStyleArgs,
     run: async (dispatch, args) => {
       const { name } = ownStyleArgs.parse(args);
-      const saved = (await dispatch("inf:settings:own-list:get", [])).styles;
+      const saved = (await dispatch("miko:settings:own-list:get", [])).styles;
       const style = findOwnStyle(saved, name);
       if (!style) throw new Error(noOwnStyle(name, saved));
       return style;
@@ -240,7 +240,7 @@ export const APP_READS = {
     args: ownStyleArgs,
     run: async (dispatch, args) => {
       const { name } = ownStyleArgs.parse(args);
-      const saved = (await dispatch("inf:settings:own-list:get", [])).themes;
+      const saved = (await dispatch("miko:settings:own-list:get", [])).themes;
       const theme = findOwnTheme(saved, name);
       if (!theme) throw new Error(noOwnTheme(name, saved));
       return theme;
@@ -289,19 +289,19 @@ export const APP_READS = {
   },
   "devices.copies": overChannel(
     "Where each computer's copy of the record stands, and another first mate answering with this one's number.",
-    "inf:standby:list",
+    "miko:standby:list",
     z.strictObject({}),
     () => [],
   ),
   "devices.copy-ready": overChannel(
     "What taking over on a computer that keeps a copy lacks, by its deviceId.",
-    "inf:standby:ready",
+    "miko:standby:ready",
     deviceArgs,
     (args: { id: string }) => [args.id],
   ),
   "devices.move-ready": overChannel(
     "What moving the first mate to a computer lacks, by its deviceId.",
-    "inf:home-move:ready",
+    "miko:home-move:ready",
     deviceArgs,
     (args: { id: string }) => [args.id],
   ),

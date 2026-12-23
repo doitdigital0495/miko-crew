@@ -8,7 +8,7 @@ import { CONVERSE_TEXT_MAX_CHARS } from "./cards";
  * mate's turn because of the press, never because of the words.
  */
 
-/** The press (`inf:projects:suggest-tags`): the project, and the words shown as the person's message. */
+/** The press (`miko:projects:suggest-tags`): the project, and the words shown as the person's message. */
 export const tagSuggestionRequestSchema = z.strictObject({
   projectId: z.string().min(1),
   words: z.string().trim().min(1).max(CONVERSE_TEXT_MAX_CHARS),

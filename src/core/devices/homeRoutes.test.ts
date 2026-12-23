@@ -37,9 +37,9 @@ afterEach(async () => {
  * one started on another's devices folder shows the same key, as a home that
  * took over from a copy of the record does.
  */
-async function home(dir = join(scratchDir("infinitary-routes-home-"), "devices")) {
+async function home(dir = join(scratchDir("miko-crew-routes-home-"), "devices")) {
   const dispatch = (async (channel) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "miko:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -131,7 +131,7 @@ async function anotherComputer(): Promise<{ at: string; dialed: () => number }> 
 }
 
 function follow(grant: DeviceGrant, find?: () => Promise<readonly string[]>) {
-  const dir = scratchDir("infinitary-routes-joined-");
+  const dir = scratchDir("miko-crew-routes-joined-");
   const joined = new JoinedHome(dir, () => {});
   joined.join(grant, 1);
   const states: HomeLinkState[] = [];

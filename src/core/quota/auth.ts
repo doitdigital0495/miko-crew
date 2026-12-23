@@ -2,7 +2,7 @@ import { servedProviderOf } from "@shared/quota";
 import type { ProviderOutcome } from "./outcome";
 
 /**
- * Auth the quota sensor needs: Infinitary-managed credentials only, resolved
+ * Auth the quota sensor needs: Miko Crew-managed credentials only, resolved
  * per account through that account's own Pi ModelRuntime.getAuth (which
  * refreshes OAuth inside the account's store). Never ambient machine keys.
  * Re-keyed from providerId to accountId in broker phase 2: each vault

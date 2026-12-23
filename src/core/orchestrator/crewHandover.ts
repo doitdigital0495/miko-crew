@@ -69,7 +69,7 @@ export class CrewHandover {
     if (machine === LOCAL_MACHINE_ID) return undefined;
     const machines = this.core.options.machines;
     if (machines?.sourceFile && machines.takesOutsideFiles?.(machine)) return undefined;
-    return `update Infinitary on ${machines?.nameOf(machine) ?? `the other ${COMPUTER.one}`} before a file from outside can be saved into this task's folder there.`;
+    return `update Miko Crew on ${machines?.nameOf(machine) ?? `the other ${COMPUTER.one}`} before a file from outside can be saved into this task's folder there.`;
   }
 
   /**
@@ -84,7 +84,7 @@ export class CrewHandover {
   ): Promise<{ file: string; path: string }> {
     const refusal = this.calls.outsideFileRefusal(taskId);
     if (refusal) throw new Error(refusal);
-    const staging = await mkdtemp(join(tmpdir(), "infinitary-outside-"));
+    const staging = await mkdtemp(join(tmpdir(), "miko-crew-outside-"));
     try {
       const path = join(staging, "file");
       await writeFile(path, bytes, { mode: 0o600 });
@@ -118,7 +118,7 @@ export class CrewHandover {
     const machines = this.core.options.machines;
     if (machine && !machines?.takesHandover?.(machine))
       throw new Error(
-        `${handle(to)} runs on ${machines?.nameOf(machine) ?? `another ${COMPUTER.one}`}, which needs an update to Infinitary before it can take handed files.`,
+        `${handle(to)} runs on ${machines?.nameOf(machine) ?? `another ${COMPUTER.one}`}, which needs an update to Miko Crew before it can take handed files.`,
       );
     return {
       files: kept.length,

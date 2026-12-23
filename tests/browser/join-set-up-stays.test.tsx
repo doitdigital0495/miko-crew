@@ -29,7 +29,7 @@ test("beside a first mate started outside the window, an untouched first launch 
     outside: boolean;
   }>();
   const bridge = fakeBridge(home);
-  bridge.answer("inf:devices:follow-added", () => first.promise);
+  bridge.answer("miko:devices:follow-added", () => first.promise);
   await openSize();
   await openWindow(bridge);
   await chooseAtWelcome("running");
@@ -58,7 +58,7 @@ test("beside a first mate started outside the window, an untouched first launch 
     await userEvent.click(button(aside, m.devicesJoinCancel()));
   }
   // The shell runs beside a command this window did not start: it neither follows nor joins.
-  bridge.answer("inf:devices:follow-added", {
+  bridge.answer("miko:devices:follow-added", {
     followed: false,
     follows: false,
     joins: false,
@@ -86,7 +86,7 @@ test("beside a first mate started outside the window, an untouched first launch 
   await userEvent.click(button(aside, m.devicesJoinCancel()));
   // An answer where Paste its link works but Join by its address does not, as the shell gives while
   // no command runs: the chips follow each flag apart, and no line says this computer stays.
-  bridge.answer("inf:devices:follow-added", {
+  bridge.answer("miko:devices:follow-added", {
     followed: false,
     follows: false,
     joins: false,
@@ -97,7 +97,7 @@ test("beside a first mate started outside the window, an untouched first launch 
   expect(document.querySelector("[data-join-stays]")).toBeNull();
   // The command beside it ended and the window's own took its place: the shell's next answer
   // offers both joins again, from the keyboard too.
-  bridge.answer("inf:devices:follow-added", {
+  bridge.answer("miko:devices:follow-added", {
     followed: false,
     follows: true,
     joins: true,

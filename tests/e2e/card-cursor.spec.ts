@@ -23,7 +23,7 @@ const COMMENT = "Keep this cadence";
 
 test("card cursor moves, selects and annotates words, then answers two questions by keys", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-cursor-");
+  const userDataDir = scratchDir("miko-crew-card-cursor-");
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert({
@@ -35,8 +35,8 @@ test("card cursor moves, selects and annotates words, then answers two questions
         `<p>The nightly export now writes one file per project.</p>` +
         `<fieldset><legend>How often should the export run?</legend>` +
         `<label><input type="radio" name="cadence" value="night" required> Every night</label>` +
-        `<label><input type="radio" name="cadence" value="week" required data-inf-recommended> Every week</label>` +
-        `<label><input type="radio" name="cadence" value="other" data-inf-write-in> Something else</label>` +
+        `<label><input type="radio" name="cadence" value="week" required data-miko-recommended> Every week</label>` +
+        `<label><input type="radio" name="cadence" value="other" data-miko-write-in> Something else</label>` +
         `</fieldset>` +
         `<fieldset><legend>What should each file list?</legend>` +
         `<label><input type="checkbox" name="fields" value="titles"> Task titles</label>` +
@@ -64,10 +64,10 @@ test("card cursor moves, selects and annotates words, then answers two questions
     await test.step("move key, v, e and Enter annotate the selected word", async () => {
       await focusOn(shownEntry(page));
       await pressWindowKey(app, "w");
-      await expect(frame.locator("[data-inf-cursor]")).toBeVisible();
+      await expect(frame.locator("[data-miko-cursor]")).toBeVisible();
       await expect(page.locator('[data-visual-keys="cursor"]')).toBeVisible();
       await pressWindowKey(app, "v");
-      await expect(frame.locator("[data-inf-visual-caret]")).toBeVisible();
+      await expect(frame.locator("[data-miko-visual-caret]")).toBeVisible();
       await frameHoldsWindowFocus(frame.locator("body"));
       await page.keyboard.press("e");
       await page.keyboard.press("Enter");
@@ -80,13 +80,13 @@ test("card cursor moves, selects and annotates words, then answers two questions
       await expect(thread).toContainText(COMMENT);
       await expect(thread).toContainText(SELECTED_WORD);
       // After Queue, cursor returns to the end of those words on the card.
-      await expect(frame.locator("[data-inf-cursor]")).toBeVisible();
+      await expect(frame.locator("[data-miko-cursor]")).toBeVisible();
     });
 
     await test.step("answer two questions with }, Space and Enter", async () => {
       await focusOn(shownEntry(page));
       await pressWindowKey(app, "}", ["shift"]);
-      await expect(frame.locator("[data-inf-cursor]")).toBeVisible();
+      await expect(frame.locator("[data-miko-cursor]")).toBeVisible();
       await expect(page.locator('[data-visual-keys="cursor"]')).toContainText(
         m.shellCursorPickNext(),
       );

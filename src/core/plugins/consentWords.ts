@@ -14,7 +14,7 @@ import { READ_WORDS, viewWords } from "@shared/vocabulary";
 /**
  * The consent cards' bodies (`pluginInstaller.ts`, A2a): a runbook's add
  * card and a panel's own card say what is added in the same labeled rows
- * (`dl.inf-grants`), one quiet line of what holds for every panel, and the
+ * (`dl.miko-grants`), one quiet line of what holds for every panel, and the
  * exact names, each integration's rule and reason, the moves and settings
  * fine print and what a panel keeps under Full details. Every word is a catalog message
  * placed with `saidMark`, so each reader words it in its own language.
@@ -58,7 +58,7 @@ export function runbookConsentBody(input: {
       ? [
           row(
             said("cardConsentTurnsOff"),
-            `<dd><b>${escapeHtml(input.replacement)}</b> ${saidMark(said("cardConsentTurnBackOn"), "span", 'class="inf-grants-quiet"')}</dd>`,
+            `<dd><b>${escapeHtml(input.replacement)}</b> ${saidMark(said("cardConsentTurnBackOn"), "span", 'class="miko-grants-quiet"')}</dd>`,
           ),
         ]
       : []),
@@ -67,7 +67,7 @@ export function runbookConsentBody(input: {
           `${saidMark(said("cardConsentShowsPanels", { count }), "dt")}${panels
             .map(
               (panel) =>
-                `<dd><b>${escapeHtml(panel.title)}</b><span class="inf-grants-lines">${permissionLines(panel.summary).join("")}</span></dd>`,
+                `<dd><b>${escapeHtml(panel.title)}</b><span class="miko-grants-lines">${permissionLines(panel.summary).join("")}</span></dd>`,
             )
             .join("")}`,
         ]
@@ -81,8 +81,8 @@ export function runbookConsentBody(input: {
         : said("cardConsentRunbookPanels", { count, here: PLACE_SAID.this });
   return (
     (input.description.trim() ? `<p>${escapeHtml(input.description)}</p>` : "") +
-    `<dl class="inf-grants">${rows.join("")}</dl>` +
-    saidMark(note, "p", 'class="inf-grants-note"') +
+    `<dl class="miko-grants">${rows.join("")}</dl>` +
+    saidMark(note, "p", 'class="miko-grants-note"') +
     (count > 0
       ? fullDetails(
           panels
@@ -143,8 +143,8 @@ export function panelConsentBody(input: {
     (input.update
       ? `<p>A new version of <b>${escapeHtml(input.update.title)}</b>, a panel by ${escapeHtml(input.source.author)}, asks for something different from what you agreed to. Version ${escapeHtml(input.update.version)}.</p>`
       : "") +
-    `<dl class="inf-grants">${rows.join("")}</dl>` +
-    saidMark(note, "p", 'class="inf-grants-note"') +
+    `<dl class="miko-grants">${rows.join("")}</dl>` +
+    saidMark(note, "p", 'class="miko-grants-note"') +
     fullDetails(detailRows(summary))
   );
 }
@@ -158,7 +158,7 @@ function fromRow(source: ConsentSource): string {
       : escapeHtml(source.spec);
   return row(
     said("cardConsentFrom"),
-    `<dd><b>${escapeHtml(source.author)}</b> <code class="inf-grants-source">${spec}</code></dd>`,
+    `<dd><b>${escapeHtml(source.author)}</b> <code class="miko-grants-source">${spec}</code></dd>`,
   );
 }
 
@@ -263,11 +263,11 @@ function detailRows(summary: ConsentSummary): string {
       ),
     ),
   ];
-  return `<dl class="inf-grants">${rows.join("")}</dl>`;
+  return `<dl class="miko-grants">${rows.join("")}</dl>`;
 }
 
 function fullDetails(inner: string): string {
-  return `<details class="inf-grants-more">${saidMark(said("cardConsentFullDetails"), "summary")}${inner}</details>`;
+  return `<details class="miko-grants-more">${saidMark(said("cardConsentFullDetails"), "summary")}${inner}</details>`;
 }
 
 function codes(names: readonly string[]): string {

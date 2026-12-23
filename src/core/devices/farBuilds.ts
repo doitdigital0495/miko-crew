@@ -14,7 +14,7 @@ import {
 
 /**
  * Which Firstmate another computer gets from this one (docs/devices.md,
- * "Infinitary for another system"): this computer's own, when that computer
+ * "Miko Crew for another system"): this computer's own, when that computer
  * runs the same system and chip - a Mac's universal bundle for any Mac, an
  * AppImage for Linux on its chip - or else the Firstmate published for that
  * system at this computer's version, checked against its SHA-256
@@ -125,7 +125,7 @@ export class FarBuilds {
     } catch (error) {
       if (error instanceof PublishedBuildError && error.reason === "mismatch")
         return { refusal: "build-unverified" };
-      console.warn("[devices] could not get a published Infinitary:", error);
+      console.warn("[devices] could not get a published Miko Crew:", error);
       return { refusal: "no-build" };
     }
   }
@@ -156,7 +156,7 @@ export function copyStream(build: FarBuild): {
     const ended = new Promise<void>((resolve, reject) => {
       tar.once("error", reject);
       tar.once("close", (code) =>
-        code === 0 ? resolve() : reject(new Error(`Packing Infinitary stopped (${code}).`)),
+        code === 0 ? resolve() : reject(new Error(`Packing Miko Crew stopped (${code}).`)),
       );
     });
     return {

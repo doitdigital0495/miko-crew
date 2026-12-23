@@ -57,26 +57,26 @@ import { commandWords } from "./workCommand";
 export const BOOT_WORDS = {
   usage: [
     "Usage: infinitary start-at-boot [--settings <file>] | --off",
-    "Starts Infinitary with no window whenever this computer starts, as this user.",
+    "Starts Miko Crew with no window whenever this computer starts, as this user.",
     "With --settings, that run reads the file (infinitary help run). --off undoes it.",
   ],
   set: (user: string, lingers: boolean) =>
     lingers
-      ? [`Infinitary now starts whenever ${HERE.this} starts, as ${user}, before anyone logs in.`]
+      ? [`Miko Crew now starts whenever ${HERE.this} starts, as ${user}, before anyone logs in.`]
       : [
-          `Infinitary now starts whenever ${user} logs in.`,
+          `Miko Crew now starts whenever ${user} logs in.`,
           `To start it whenever ${HERE.this} starts, before anyone logs in, an administrator runs this once:`,
           `sudo loginctl enable-linger ${user}`,
         ],
   startedNow: "It is starting now.",
   openNow: [
-    "Infinitary is open here now, so it starts the next time instead.",
-    "To start it sooner, quit Infinitary, then run this again.",
+    "Miko Crew is open here now, so it starts the next time instead.",
+    "To start it sooner, quit Miko Crew, then run this again.",
   ],
   log: (label: string) => `What it says: journalctl --user -u ${label}`,
   macLog: (file: string) => `What it says: ${file}`,
-  off: (user: string) => [`Infinitary no longer starts at boot as ${user}.`],
-  wasOff: (user: string) => [`Infinitary was not set to start at boot as ${user}.`],
+  off: (user: string) => [`Miko Crew no longer starts at boot as ${user}.`],
+  wasOff: (user: string) => [`Miko Crew was not set to start at boot as ${user}.`],
   /** Linux's --off: the service and its link are gone, and systemd would not stop the run going now. */
   linuxStopRefused: (user: string, reason: string) => [
     m.bootOffStopRefusedLinux({ user, reason }),
@@ -89,16 +89,16 @@ export const BOOT_WORDS = {
   ],
   /** No systemctl to ask, or systemd does not run here: nothing can start the service. */
   noSystemd: [
-    `${HERE.This} has no systemd for this user, so Infinitary cannot start at boot here.`,
+    `${HERE.This} has no systemd for this user, so Miko Crew cannot start at boot here.`,
     "infinitary help run lists other ways to start it.",
   ],
   /** Whether systemd runs here could not be read, so nothing was set up. */
   systemdUnknown: (user: string) => [
-    `Infinitary could not check whether systemd runs on ${HERE.this}, so it set nothing up.`,
+    `Miko Crew could not check whether systemd runs on ${HERE.this}, so it set nothing up.`,
     `Run this again where ${user} is logged in, such as over SSH, or see infinitary help run for other ways to start it.`,
   ],
   macSet: (user: string) => [
-    `Infinitary now starts whenever ${user} logs in.`,
+    `Miko Crew now starts whenever ${user} logs in.`,
     `It stops when ${user} logs out, and nothing runs while ${HERE.this} waits at its login window.`,
     `To start it whenever ${HERE.this} starts, turn on automatic log in for ${user} in System Settings > Users & Groups.`,
     `macOS offers automatic log in only with FileVault off; with FileVault on, the password typed when ${HERE.this} starts logs ${user} in.`,
@@ -107,36 +107,36 @@ export const BOOT_WORDS = {
   macNextLogIn: (user: string) => `It starts the next time ${user} logs in.`,
   /** The login agent an earlier `infinitary help run` showed how to save by hand, which starts it too. */
   macHandAgent: (file: string) =>
-    `A login agent saved by hand, ${file}, also starts Infinitary; remove that file so only this one does.`,
+    `A login agent saved by hand, ${file}, also starts Miko Crew; remove that file so only this one does.`,
   /** That agent, left after --off, which still starts it. */
   macHandAgentOff: (file: string) =>
-    `A login agent saved by hand, ${file}, still starts Infinitary; remove that file to stop it.`,
+    `A login agent saved by hand, ${file}, still starts Miko Crew; remove that file to stop it.`,
   /** The system job an administrator put in place earlier, which still starts first, and the one line that takes it away. */
   macEarlier: (line: string) => [
-    "An administrator set Infinitary up earlier to start before anyone logs in. That run cannot use the Keychain, and it keeps this one from starting.",
+    "An administrator set Miko Crew up earlier to start before anyone logs in. That run cannot use the Keychain, and it keeps this one from starting.",
     "To take it away, an administrator runs this once:",
     line,
   ],
   /** The system job an administrator put in place earlier, and the one line that takes it away. */
   macOff: (user: string, line: string) => [
-    `To stop Infinitary starting at boot as ${user}, an administrator runs this once:`,
+    `To stop Miko Crew starting at boot as ${user}, an administrator runs this once:`,
     line,
   ],
-  couldNot: (reason: string) => [`Infinitary could not set up its start at boot: ${reason}`],
+  couldNot: (reason: string) => [`Miko Crew could not set up its start at boot: ${reason}`],
   windowsSet: (user: string) => [
-    `Infinitary now starts whenever ${user} signs in to Windows.`,
+    `Miko Crew now starts whenever ${user} signs in to Windows.`,
     `It stops when ${user} signs out, and nothing runs while ${HERE.this} waits at its sign-in screen.`,
-    `If it stops on its own, it starts again the next time ${user} signs in, or when Infinitary's window opens.`,
+    `If it stops on its own, it starts again the next time ${user} signs in, or when Miko Crew's window opens.`,
   ],
   /** Windows' task, not started now: Task Scheduler refused to start it. */
   windowsNextSignIn: (user: string) => `It starts the next time ${user} signs in.`,
   /** Windows' task, taken away while a run it started may still be going. */
   windowsOff: (user: string) => [
-    `Infinitary no longer starts when ${user} signs in.`,
+    `Miko Crew no longer starts when ${user} signs in.`,
     "A run going now keeps going until it is stopped.",
   ],
   noTaskScheduler: [
-    `${HERE.This} has no Task Scheduler for this user, so Infinitary cannot start at sign-in here.`,
+    `${HERE.This} has no Task Scheduler for this user, so Miko Crew cannot start at sign-in here.`,
     "infinitary help run lists other ways to start it.",
   ],
 } as const;
@@ -175,7 +175,7 @@ export type BootContext = {
   label: string;
   /** How this app starts itself (`appLauncher`). */
   launcher: Launcher;
-  /** The data folder `run` opens, whose lock says whether Infinitary is open now. */
+  /** The data folder `run` opens, whose lock says whether Miko Crew is open now. */
   dataDir: string;
   /** What the service carries of this process's environment: a development run's stand-ins alone. */
   env: Readonly<Record<string, string>>;
@@ -300,7 +300,7 @@ export async function runStartAtBoot(asked: BootAsked, context: BootContext): Pr
   const on = lingers || (await lingerOn(context));
   const lines: string[] = [...BOOT_WORDS.set(context.user, on)];
   // Its user's systemd reads the file again. A run of this service restarts
-  // with the new file; any other Infinitary open here keeps the folder, so
+  // with the new file; any other Miko Crew open here keeps the folder, so
   // the service waits for the next start rather than failing beside it.
   if (await systemd.reload()) {
     const holder = lockHolder(context.dataDir);
@@ -342,7 +342,7 @@ function settingsOf(asked: BootAsked, context: BootContext): string | undefined 
  * and one an administrator put in place gets the one line that takes it away,
  * since it starts first and holds the data folder where the keychain stays
  * locked. It starts the agent now when this user is logged in, unless another
- * Infinitary holds the data folder, as on Linux.
+ * Miko Crew holds the data folder, as on Linux.
  */
 async function macStartAtBoot(asked: BootAsked, context: BootContext): Promise<BootResult> {
   const name = `${context.label}.plist`;
@@ -419,7 +419,7 @@ async function macStartAtBoot(asked: BootAsked, context: BootContext): Promise<B
 /**
  * Starts the login agent now when this user is logged in, so launchd reads
  * the new file: a run of the agent itself starts again with it. Any other
- * Infinitary open here keeps the folder, so the agent waits for the next log
+ * Miko Crew open here keeps the folder, so the agent waits for the next log
  * in rather than failing beside it. launchd knows this user's session only
  * while they are logged in, so asking for it tells whether there is one.
  */
@@ -446,8 +446,8 @@ async function macStartNow(context: BootContext, agent: string, domain: string):
  * It is the task the window's own starter registers too, so the window's
  * Start at login reads it as on. Task Scheduler never starts the run again
  * after it ends, so the next sign-in or the window starts it. It starts the
- * task now unless an Infinitary holds the data folder already, as on a Mac
- * and Linux; that Infinitary may be the task's own run, which Task
+ * task now unless a Miko Crew holds the data folder already, as on a Mac
+ * and Linux; that Miko Crew may be the task's own run, which Task
  * Scheduler can end only with no clean stop, so the new task waits for the
  * next start.
  */
@@ -573,7 +573,7 @@ export function helpWords(
     };
   const usage = [
     "Usage: infinitary <command>",
-    "  run              Starts Infinitary here with no window, until it is stopped.",
+    "  run              Starts Miko Crew here with no window, until it is stopped.",
     "  status           Says whether it runs, and why it last stopped.",
     "  link             Prints a link for another computer, or a code for a phone.",
     "  start-at-boot    Starts it with no window whenever this computer starts.",

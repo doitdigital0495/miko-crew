@@ -17,11 +17,11 @@ import {
 import { sentenceLines } from "./sentence-lines.mjs";
 
 // The app's own icon, read from the design system rather than copied into this folder.
-const APP_ICON = new URL("../.claude/skills/infinitary-design/assets/app-icon.svg", import.meta.url);
+const APP_ICON = new URL("../.claude/skills/miko-crew-design/assets/app-icon.svg", import.meta.url);
 
 function appIcon() {
   return {
-    name: "infinitary-app-icon",
+    name: "miko-crew-app-icon",
     hooks: {
       "astro:build:done": async ({ dir }) => {
         await copyFile(APP_ICON, new URL("favicon.svg", dir));
@@ -55,7 +55,7 @@ async function htmlFiles(dir) {
  */
 function securityHeaders() {
   return {
-    name: "infinitary-security-headers",
+    name: "miko-crew-security-headers",
     hooks: {
       "astro:build:done": async ({ dir }) => {
         const hashes = new Set();
@@ -114,7 +114,7 @@ function securityHeaders() {
  */
 function languageRedirects() {
   return {
-    name: "infinitary-language-redirects",
+    name: "miko-crew-language-redirects",
     hooks: {
       "astro:build:done": async ({ dir }) => {
         await writeFile(new URL("_redirects", dir), `${catalogRedirects().join("\n")}\n`);
@@ -131,7 +131,7 @@ function languageRedirects() {
  */
 function sitemapDefault() {
   const after = {
-    name: "infinitary-sitemap-default",
+    name: "miko-crew-sitemap-default",
     hooks: {
       "astro:build:done": async ({ dir }) => {
         const english = `hreflang="${SOURCE_LANGUAGE}" href="`;
@@ -150,7 +150,7 @@ function sitemapDefault() {
     },
   };
   return {
-    name: "infinitary-sitemap-default-setup",
+    name: "miko-crew-sitemap-default-setup",
     hooks: { "astro:config:setup": ({ updateConfig }) => updateConfig({ integrations: [after] }) },
   };
 }
@@ -162,7 +162,7 @@ function sitemapDefault() {
  */
 function headingIds() {
   return {
-    name: "infinitary-heading-ids",
+    name: "miko-crew-heading-ids",
     hooks: {
       "astro:config:setup": ({ config }) => {
         config.markdown.processor.options.features.headingAttributes = true;
@@ -178,7 +178,7 @@ function headingIds() {
  */
 function joinedSentenceLines() {
   return {
-    name: "infinitary-sentence-lines",
+    name: "miko-crew-sentence-lines",
     hooks: {
       "astro:config:setup": ({ config }) => {
         config.markdown.processor.options.mdastPlugins.push(sentenceLines);
@@ -193,11 +193,11 @@ export default defineConfig({
   site: SITE_ORIGIN,
   integrations: [
     starlight({
-      title: "Infinitary",
+      title: "Miko Crew",
       // English at the root, each shipped language under its tag in lowercase.
       defaultLocale: "root",
       locales: starlightLocales(),
-      description: "How to use Infinitary, your own AI studio.",
+      description: "How to use Miko Crew, your own AI studio.",
       favicon: "/favicon.svg",
       customCss: ["./src/styles/infinitary.css"],
       components: {

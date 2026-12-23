@@ -20,7 +20,7 @@ export const VIEW_TAKE_OVER_WORDS = {
   noConfirm:
     "This Mac cannot confirm it is you, with Touch ID or your password, so it cannot take over.",
   notConfirmed: "Nothing was taken over.",
-  /** Follows macOS's own "Infinitary is trying to" in its dialog. */
+  /** Follows macOS's own "Miko Crew is trying to" in its dialog. */
   reason: (name: string) => `run your first mate here instead of on ${name}`,
   stoppedWaiting:
     "This window stopped waiting before this Mac answered. Taking over may still go on, and its answer shows here.",
@@ -100,7 +100,7 @@ export class ViewTakeOver {
     this.reachTimer.unref?.();
   }
 
-  /** The first mate's computer said it is going to sleep (`inf:home:goodbye`). */
+  /** The first mate's computer said it is going to sleep (`miko:home:goodbye`). */
   heardGoodbye(): void {
     this.goodbye = "sleep";
     this.options.changed();

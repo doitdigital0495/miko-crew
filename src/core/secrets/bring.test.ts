@@ -15,8 +15,8 @@ import { SecretRequests } from "./requests";
 // who have secrets stored in automic vault to easily migrate secrets into
 // infinitary... using agents is allowed but we need to handle secrets safely
 // not leaking it in plain text into unintended places". A crewmate names the
-// tool's command or file and the names; Infinitary's own card asks; on the
-// captain's press Infinitary runs or reads it itself and keeps only the
+// tool's command or file and the names; Miko Crew's own card asks; on the
+// captain's press Miko Crew runs or reads it itself and keeps only the
 // ticked values. The asker hears names, references and outcomes, never a
 // value. Stand-in programs print invented markers in each shape the plan
 // reads; custody is the disposable stand-in, the programs are real.

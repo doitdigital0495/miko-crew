@@ -40,23 +40,23 @@ test("a refreshed merge card keeps the repeated occurrence through selection, qu
   const readHighlights = () =>
     inCardBody(ANNOTATION_TITLE, () =>
       Object.fromEntries(
-        ["inf-point", "inf-point-queued", "inf-point-reveal"].map((name) => [
+        ["miko-point", "miko-point-queued", "miko-point-reveal"].map((name) => [
           name,
           Array.from(
-            (name === "inf-point-reveal"
+            (name === "miko-point-reveal"
               ? (window as { revealLit?: Highlight }).revealLit
               : CSS.highlights.get(name)) ?? [],
           ).map((range) => ({
             text: range.toString(),
             first: Number(
               range.startContainer.parentElement
-                ?.closest("[data-inf-target]")
-                ?.getAttribute("data-inf-target"),
+                ?.closest("[data-miko-target]")
+                ?.getAttribute("data-miko-target"),
             ),
             last: Number(
               range.endContainer.parentElement
-                ?.closest("[data-inf-target]")
-                ?.getAttribute("data-inf-target"),
+                ?.closest("[data-miko-target]")
+                ?.getAttribute("data-miko-target"),
             ),
           })),
         ]),
@@ -89,18 +89,18 @@ test("a refreshed merge card keeps the repeated occurrence through selection, qu
   };
   await select();
   const exact = [{ text: ANNOTATION_RANGE, first: renderedStart.start, last: renderedStart.start }];
-  await expect.poll(async () => (await readHighlights())["inf-point"]).toEqual(exact);
+  await expect.poll(async () => (await readHighlights())["miko-point"]).toEqual(exact);
   expect(useShellStore.getState().annotationPick?.note.start).toBe(start.start);
   await expect.poll(() => document.activeElement === comment.element()).toBe(true);
   await userEvent.keyboard("{Enter}");
-  await expect.poll(async () => (await readHighlights())["inf-point-queued"]).toEqual(exact);
+  await expect.poll(async () => (await readHighlights())["miko-point-queued"]).toEqual(exact);
   await userEvent.click(page.getByRole("button", { name: NOTE_EDIT, exact: true }));
   await expect.element(comment).toBeVisible();
-  await expect.poll(async () => (await readHighlights())["inf-point"]).toEqual(exact);
+  await expect.poll(async () => (await readHighlights())["miko-point"]).toEqual(exact);
   await userEvent.fill(comment, ANNOTATION_COMMENT);
   await userEvent.keyboard("{Enter}");
   const anchor = document.querySelector<HTMLButtonElement>(
-    ".inf-queued-note .inf-note-anchor button",
+    ".miko-queued-note .miko-note-anchor button",
   );
   if (!anchor) throw new Error("missing actual queued anchor");
   // A read from outside the frame can miss that second on a busy computer, so
@@ -109,19 +109,19 @@ test("a refreshed merge card keeps the repeated occurrence through selection, qu
     const registry = CSS.highlights;
     const set = registry.set.bind(registry);
     registry.set = (name: string, highlight: Highlight) => {
-      if (name === "inf-point-reveal") Object.assign(window, { revealLit: highlight });
+      if (name === "miko-point-reveal") Object.assign(window, { revealLit: highlight });
       return set(name, highlight);
     };
   });
   await userEvent.click(anchor);
-  await expect.poll(async () => (await readHighlights())["inf-point-reveal"]).toEqual(exact);
+  await expect.poll(async () => (await readHighlights())["miko-point-reveal"]).toEqual(exact);
 
   await select(true);
   const selected = await inCardBody(ANNOTATION_TITLE, () =>
     window.getSelection()?.getRangeAt(0).toString(),
   );
   await expect
-    .poll(async () => (await readHighlights())["inf-point"])
+    .poll(async () => (await readHighlights())["miko-point"])
     .toEqual([{ text: selected, first: renderedStart.start, last: renderedEnd.start }]);
   await expect.poll(() => document.activeElement === comment.element()).toBe(true);
   await userEvent.keyboard("{Enter}");
@@ -133,6 +133,6 @@ test("a refreshed merge card keeps the repeated occurrence through selection, qu
     endKey: end.key,
   });
   await expect
-    .poll(async () => (await readHighlights())["inf-point-queued"])
+    .poll(async () => (await readHighlights())["miko-point-queued"])
     .toEqual([...exact, { text: selected, first: renderedStart.start, last: renderedEnd.start }]);
 });

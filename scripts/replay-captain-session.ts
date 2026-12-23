@@ -446,7 +446,7 @@ export function parseArgs(argv: string[]): CliArgs {
   return { source, fixtures, baseline, writeBaseline, exportFixture: exportTo, out, help };
 }
 
-const USAGE = `Replay recorded Infinitary captain sessions against the current code and score them
+const USAGE = `Replay recorded Miko Crew captain sessions against the current code and score them
 (interaction P3, WI-19; docs/replay-harness.md).
 
   pnpm replay:captain [options]      (or: node scripts/replay-captain-session.ts)

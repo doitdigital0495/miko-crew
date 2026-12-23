@@ -100,7 +100,7 @@ async function waitInATool(
 ): Promise<string> {
   const api = await startStubApi();
   stubs.push(api);
-  const home = scratchDir("infinitary-claude-tool-wait-");
+  const home = scratchDir("miko-crew-claude-tool-wait-");
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
   });

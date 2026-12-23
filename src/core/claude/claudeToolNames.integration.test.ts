@@ -39,7 +39,7 @@ import { createClaudeSessionFactory } from "./session";
  * INF-2835: across one day's sessions, ten calls of `note_progress`,
  * `report`, `tasks` and `read_workflow` came back as the client's bare "No
  * such tool available", and half of those crewmates moved on without the
- * call. The client serves each app tool as `mcp__infinitary__<name>`, so the
+ * call. The client serves each app tool as `mcp__mikocrew__<name>`, so the
  * refusal must carry that full name for the next call to be the right one.
  */
 
@@ -114,7 +114,7 @@ it.each([
 ])(
   "answers a call of an app tool by its own name with the full name, and the next call reaches the tool, %s",
   async (_, hooks) => {
-    const home = scratchDir("infinitary-claude-tool-names-home-");
+    const home = scratchDir("miko-crew-claude-tool-names-home-");
     const stub = writeMockClaudeClient(home, {
       turns: {
         baseUrl: api.url,
@@ -130,7 +130,7 @@ it.each([
       `---\nname: release-notes\ndescription: How a change adds its release note.\n${hooks}---\nAdd one note per change.\n`,
     );
     execFileSync("git", ["init", "-q", cwd]);
-    const paths = appPathsFor(scratchDir("infinitary-claude-tool-names-app-"));
+    const paths = appPathsFor(scratchDir("miko-crew-claude-tool-names-app-"));
     const store = new SessionRecordStore(crewmateSessionsDir(paths, "task-1"));
     stores.push(store);
     const factory = createClaudeSessionFactory({

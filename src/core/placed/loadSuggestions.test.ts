@@ -459,7 +459,7 @@ describe("SQLite kept load runs and offline SuggestionCache", () => {
   });
 
   it("caches last received suggestions on disk for workLoadLine when home is unreachable", () => {
-    const dir = scratchDir("infinitary-suggestions-cache-");
+    const dir = scratchDir("miko-crew-suggestions-cache-");
     const stateFile = join(dir, "holds.json");
     const suggestionsFile = join(dir, "suggestions.json");
     const observation: ResourceObservation = {
@@ -518,7 +518,7 @@ describe("SQLite kept load runs and offline SuggestionCache", () => {
   });
 
   it("replaces stale worker cache on empty catalog and rejects inherited Object prototype kinds", async () => {
-    const dir = scratchDir("infinitary-cache-replace-");
+    const dir = scratchDir("miko-crew-cache-replace-");
     const stateFile = join(dir, "holds.json");
     const suggestionsFile = join(dir, "suggestions.json");
     const worker = workLoadLine({ stateFile, suggestionsFile });
@@ -574,7 +574,7 @@ describe("SQLite kept load runs and offline SuggestionCache", () => {
   });
 
   it("holds cold-start suggested claims until capacity is known, preserves overrun floors across restarts, and marks only the stopped job cancelled via withJobStop", async () => {
-    const dir = scratchDir("infinitary-line-guards-");
+    const dir = scratchDir("miko-crew-line-guards-");
     const stateFile = join(dir, "holds.json");
     let moving = true;
     let currentRows = [

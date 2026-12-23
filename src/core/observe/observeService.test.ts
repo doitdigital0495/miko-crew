@@ -90,7 +90,7 @@ function claudeJsonl(sessionId: string, cwd: string): string {
 describe("ObserveService", () => {
   // INA-450: the memory reading sizes the parsed sessions Observe holds and must read nothing.
   it("hands the memory reading its parsed sessions, reading nothing the session gained since", async () => {
-    const root = scratchDir("infinitary-observe-held-");
+    const root = scratchDir("miko-crew-observe-held-");
     const file = join(root, "session.jsonl");
     writeFileSync(file, claudeJsonl("5a1d2c3e-0f00-4bcd-8e11-2a6f0c9d7b10", root));
     const db = openInMemoryDatabase();
@@ -119,7 +119,7 @@ describe("ObserveService", () => {
   // INA-484: the list read the first mate's whole transcript as one string, and
   // the app stopped when its memory had no unbroken room for a second one.
   it("lists a long first mate session without holding its text in the heap", async () => {
-    const root = scratchDir("infinitary-observe-long-");
+    const root = scratchDir("miko-crew-observe-long-");
     const file = join(root, "session.jsonl");
     writeFileSync(file, longSession(60));
     const db = openInMemoryDatabase();
@@ -154,7 +154,7 @@ describe("ObserveService", () => {
   });
 
   it("lists the orchestrator and every crewmate with usage totals from usage_events", async () => {
-    const root = scratchDir("infinitary-observe-");
+    const root = scratchDir("miko-crew-observe-");
     const fmDir = join(root, "firstmate", "sessions");
     const crewDir = join(root, "crewmates", "ab12", "sessions");
     mkdirSync(fmDir, { recursive: true });
@@ -279,7 +279,7 @@ describe("ObserveService", () => {
   });
 
   it("keeps the transcript model separate from tied and later supporting usage models", async () => {
-    const root = scratchDir("infinitary-observe-models-");
+    const root = scratchDir("miko-crew-observe-models-");
     const file = join(root, "session.jsonl");
     writeFileSync(
       file,
@@ -361,7 +361,7 @@ describe("ObserveService", () => {
   });
 
   it("marks auth failures from the session transcript", async () => {
-    const root = scratchDir("infinitary-observe-auth-");
+    const root = scratchDir("miko-crew-observe-auth-");
     const crewDir = join(root, "sessions");
     mkdirSync(crewDir, { recursive: true });
     const crewFile = join(crewDir, "session.jsonl");
@@ -411,7 +411,7 @@ describe("ObserveService", () => {
   });
 
   it("excludes the retired session from list/detail without deleting its evidence", async () => {
-    const root = scratchDir("infinitary-observe-sup-");
+    const root = scratchDir("miko-crew-observe-sup-");
     const fmFile = join(root, "firstmate.jsonl");
     const supFile = join(root, "supervision.jsonl");
     writeFileSync(
@@ -518,10 +518,10 @@ describe("ObserveService", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     // The Pi seat's rolling file is still recorded; the attached seat is Claude's.
-    const piFile = join(scratchDir("infinitary-observe-fm-claude-"), "pi.jsonl");
+    const piFile = join(scratchDir("miko-crew-observe-fm-claude-"), "pi.jsonl");
     writeFileSync(piFile, jsonl([{ type: "session", id: "pi-1" }]));
     settings.setFirstmateSessionFile(piFile);
-    const claudeFile = join(scratchDir("infinitary-observe-fm-claude-"), "c1.jsonl");
+    const claudeFile = join(scratchDir("miko-crew-observe-fm-claude-"), "c1.jsonl");
     writeFileSync(claudeFile, claudeJsonl("c1", "/app/firstmate/home"));
     let attached: string | null = claudeFile;
     const service = new ObserveService({
@@ -712,7 +712,7 @@ describe("ObserveService", () => {
 
   describe("crewmates on non-Pi backends", () => {
     function fixture() {
-      const root = scratchDir("infinitary-observe-backends-");
+      const root = scratchDir("miko-crew-observe-backends-");
       const db = openInMemoryDatabase();
       const tasks = new TaskService({ db, strict: true });
       const accounts: Record<string, { backend: BackendId; dir: string }> = {
@@ -943,7 +943,7 @@ describe("ObserveService", () => {
   });
 
   it("opens a closed task's kept session (D2) and parses it once until the file changes (P5)", async () => {
-    const root = scratchDir("infinitary-observe-closed-");
+    const root = scratchDir("miko-crew-observe-closed-");
     const crewDir = join(root, "crewmates", "done1", "sessions");
     mkdirSync(crewDir, { recursive: true });
     const crewFile = join(crewDir, "session.jsonl");
@@ -1019,7 +1019,7 @@ describe("ObserveService", () => {
   it.each(["main", "live crew"])(
     "caches unchanged %s files and invalidates append, truncate, replace, disappearance and rotation",
     async (kind) => {
-      const root = scratchDir("infinitary-observe-cache-");
+      const root = scratchDir("miko-crew-observe-cache-");
       const file = join(root, "session.jsonl");
       const message = (text: string) =>
         jsonl([

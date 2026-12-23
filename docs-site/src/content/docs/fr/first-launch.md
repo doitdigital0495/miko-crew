@@ -23,16 +23,16 @@ source:
   "#later-launches":
     "929dc9f5544022f1"
 title: Premier lancement
-description: Ce qu’Infinitary affiche la première fois que vous l’ouvrez, comment choisir où vit votre second, comment connecter un abonnement et comment ajouter votre premier projet.
+description: Ce que Miko Crew affiche la première fois que vous l’ouvrez, comment choisir où vit votre second, comment connecter un abonnement et comment ajouter votre premier projet.
 ---
 
 Avant de commencer, vérifiez [ce dont vous avez besoin](/fr/install/).
-Cette page décrit la première ouverture d’Infinitary, et ce qui change ensuite.
+Cette page décrit la première ouverture de Miko Crew, et ce qui change ensuite.
 
 ## Ce qu’affiche la fenêtre {#what-the-window-shows}
 
-La première fois que vous ouvrez Infinitary, votre second vous accueille au milieu de la fenêtre.
-En dessous s’affiche **Bienvenue à bord d’Infinitary, capitaine**, avec quelques mots de votre second :
+La première fois que vous ouvrez Miko Crew, votre second vous accueille au milieu de la fenêtre.
+En dessous s’affiche **Bienvenue à bord de Miko Crew, capitaine**, avec quelques mots de votre second :
 
 > Je suis votre second.
 > Je vous aide à diriger le reste de l’équipage.
@@ -75,7 +75,7 @@ Un bouton apparaît pour chaque fournisseur que votre second peut utiliser : Co
 3. Patientez pendant que la fenêtre indique la connexion en cours.
    Quand l’abonnement peut répondre, l’écran de bienvenue s’efface et la zone de message s’ouvre.
 
-Si vous utilisez Claude, Infinitary utilise le Claude Code que vous avez installé sur cet ordinateur.
+Si vous utilisez Claude, Miko Crew utilise le Claude Code que vous avez installé sur cet ordinateur.
 Sans lui, le bouton Claude vous invite à installer d’abord Claude Code.
 
 Si un abonnement est connecté mais ne peut toujours pas répondre, la fenêtre affiche **Configurez votre second sur cet ordinateur**, s’ouvre sur Cet ordinateur et indique ce qui manque encore.
@@ -90,21 +90,21 @@ La fenêtre affiche **Installez-moi sur un autre ordinateur**.
    Les ordinateurs du même réseau sont listés sous **Sur ce réseau**, pour que vous puissiez en choisir un.
 2. Appuyez sur **Continuer**.
 
-Infinitary y installe alors votre second, une étape à la fois, sous « Installation de votre second sur » suivi du nom de cet ordinateur :
+Miko Crew y installe alors votre second, une étape à la fois, sous « Installation de votre second sur » suivi du nom de cet ordinateur :
 
 1. **Lire sa clé SSH** : il affiche la ligne de clé de l’ordinateur et vous demande de la confirmer avant de vous connecter.
 2. **Se connecter avec votre clé SSH** : si l’ordinateur n’accepte pas votre clé, il demande une seule fois le mot de passe de ce compte.
 3. **Vérifier son système**.
-4. **Envoyer Infinitary**.
+4. **Envoyer Miko Crew**.
 5. **Lancer votre second là-bas**, pour qu’il se relance après chaque redémarrage.
 6. **Se connecter d'ici**.
 7. **Connecter un abonnement pour lui**.
 
 Chaque étape terminée indique ce qu’elle a trouvé.
 Si une étape s’arrête, elle indique ce qui l’a arrêtée et ce qu’il faut essayer, avec **Redemander**, **L'installer avec des commandes** et **Retour**.
-Si Infinitary tourne déjà là-bas, il propose **S'y connecter à la place**.
-Pour un ordinateur Linux qui vous connecte en tant que root, Infinitary propose pour votre second un compte ordinaire nommé `infinitary`, puisqu’Infinitary ne tourne pas en tant que root.
-**Annuler** s’arrête à l’étape suivante ; si votre second n’a pas encore démarré là-bas, la copie d’Infinitary envoyée est supprimée.
+Si Miko Crew tourne déjà là-bas, il propose **S'y connecter à la place**.
+Pour un ordinateur Linux qui vous connecte en tant que root, Miko Crew propose pour votre second un compte ordinaire nommé `infinitary`, puisque Miko Crew ne tourne pas en tant que root.
+**Annuler** s’arrête à l’étape suivante ; si votre second n’a pas encore démarré là-bas, la copie de Miko Crew envoyée est supprimée.
 
 Une fois la connexion établie, cette fenêtre affiche le second de l’autre ordinateur.
 Elle indique **Connectez un abonnement pour commencer** : choisissez un fournisseur et connectez-vous d’ici, comme dans [Connecter un abonnement](#connect-a-subscription).
@@ -113,7 +113,7 @@ Elle indique **Connectez un abonnement pour commencer** : choisissez un fournis
 
 **L'installer avec des commandes** présente la même installation sous forme de commandes à exécuter sur l’autre ordinateur :
 
-1. Installez Infinitary là-bas.
+1. Installez Miko Crew là-bas.
 2. Démarrez votre second là-bas :
 
    ```sh
@@ -142,13 +142,13 @@ Un groupe indique « Votre second est sur un autre ordinateur » et propose ce
   Une fois que cet ordinateur a ajouté celui-ci, cette fenêtre ouvre votre second d’elle-même, tant que rien n’y a encore été configuré, comme une connexion ou un projet.
 - **Coller son lien** : collez un lien créé sur l’ordinateur où vit votre second, dans Réglages → Appareils ou en le demandant à votre second, puis appuyez sur **Continuer**.
 - **Rejoindre par son adresse** : tapez l’adresse avec laquelle vous vous connectez à cet ordinateur par SSH.
-  Si Infinitary n’y est pas ouvert, **L'installer d'ici** y installe plutôt votre second, comme dans [L’installer sur un autre ordinateur](#set-it-up-on-another-computer).
+  Si Miko Crew n’y est pas ouvert, **L'installer d'ici** y installe plutôt votre second, comme dans [L’installer sur un autre ordinateur](#set-it-up-on-another-computer).
 
-Infinitary demande une fois s’il faut piloter votre second depuis cet ordinateur ; appuyez sur **Le contrôler d’ici**.
+Miko Crew demande une fois s’il faut piloter votre second depuis cet ordinateur ; appuyez sur **Le contrôler d’ici**.
 
 Une fenêtre où vous avez déjà configuré quelque chose garde son propre second : utilisez plutôt **Coller son lien** ou **Rejoindre par son adresse** pour piloter ce second d’ici.
-Si Infinitary était fermé quand cet ordinateur a ajouté celui-ci, il ouvre votre second au prochain lancement, quoi qu’on y ait configuré.
-Une fenêtre à côté d’un Infinitary que vous avez lancé vous-même depuis Terminal garde le second de celui-ci et ne propose aucune de ces deux façons ; arrêtez d’abord cet Infinitary pour les utiliser.
+Si Miko Crew était fermé quand cet ordinateur a ajouté celui-ci, il ouvre votre second au prochain lancement, quoi qu’on y ait configuré.
+Une fenêtre à côté d’un Miko Crew que vous avez lancé vous-même depuis Terminal garde le second de celui-ci et ne propose aucune de ces deux façons ; arrêtez d’abord cet Miko Crew pour les utiliser.
 Un PC Windows n’affiche que **Coller son lien** et **Rejoindre par son adresse**.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 
@@ -212,15 +212,15 @@ Voir [Projets](/fr/projects/) pour les choix proposés.
 
 ## Les lancements suivants {#later-launches}
 
-Quand un abonnement peut répondre, Infinitary s’ouvre directement sur la zone de message.
+Quand un abonnement peut répondre, Miko Crew s’ouvre directement sur la zone de message.
 Vos cartes, vos tâches et votre équipage sont là où vous les avez laissés.
 
-Après une mise à jour d’Infinitary, une carte nomme la nouvelle version et ce qui a changé.
+Après une mise à jour de Miko Crew, une carte nomme la nouvelle version et ce qui a changé.
 Vous pourrez la relire plus tard depuis [Réglages → Général](/fr/settings/#general), sous Version.
-Sur un Mac, l’élément **Nouveautés d’Infinitary** du menu Aide l’ouvre aussi.
+Sur un Mac, l’élément **Nouveautés de Miko Crew** du menu Aide l’ouvre aussi.
 
 Si votre dernier abonnement cesse de fonctionner, par exemple parce que vous vous êtes déconnecté, l’écran de bienvenue revient jusqu’à ce qu’un abonnement puisse de nouveau répondre.
 Si l’allocation de votre forfait est épuisée, votre second affiche plutôt une carte qui le dit, et garde vos messages jusqu’à ce qu’il puisse répondre.
 Voir [Abonnements et allocation](/fr/subscriptions-and-quota/).
 
-Pour ouvrir Infinitary quand vous vous connectez à votre ordinateur, activez **Ouvrir à la connexion** dans Réglages → Général.
+Pour ouvrir Miko Crew quand vous vous connectez à votre ordinateur, activez **Ouvrir à la connexion** dans Réglages → Général.

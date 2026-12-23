@@ -122,12 +122,12 @@ async function catalogedOpus(app: LaunchedApp): Promise<SlotModelView> {
 }
 
 test("independent model reasoning persists, restores inherited defaults and recovers a refused save by keyboard", async () => {
-  const userDataDir = scratchDir("infinitary-reasoning-");
+  const userDataDir = scratchDir("miko-crew-reasoning-");
   seedAccounts(userDataDir);
   const env = {
     // Dummy credentials never reach the provider's allowance endpoint.
     INFINITARY_CLAUDE_USAGE_URL: "http://127.0.0.1:9/usage",
-    INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-stub-")),
+    INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-stub-")),
   };
   const launch = () =>
     launchSignedInClaude(CLAUDE_PERSONAL, {
@@ -161,7 +161,7 @@ test("independent model reasoning persists, restores inherited defaults and reco
       high: { chosen: "high", effective: { level: "high" } },
       medium: { chosen: "low", effective: { level: "low" } },
     });
-    await refuseNext(app.app, "inf:models:reasoning:set");
+    await refuseNext(app.app, "miko:models:reasoning:set");
     await high.selectOption("low");
     await expect(modelPill(board, "high", key).locator("..").getByRole("alert")).toBeVisible();
     await expect(high).toHaveValue("high");

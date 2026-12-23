@@ -6,7 +6,7 @@ import { userEvent } from "vitest/browser";
 import { Input } from "../../src/renderer/src/design/core/Input";
 import { TextArea } from "../../src/renderer/src/design/core/TextArea";
 
-// Intent: #429's approved plan, part panel-field-send. @infinitary/ui's
+// Intent: #429's approved plan, part panel-field-send. @mikocrew/ui's
 // Input calls onSend on Enter or ⌘Enter (Ctrl+Enter on Linux and Windows);
 // TextArea calls it on ⌘Enter while Enter adds a line; neither calls it
 // during an input method's composition or on a held key's repeats. Real key

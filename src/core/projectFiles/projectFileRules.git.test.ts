@@ -40,7 +40,7 @@ function git(dir: string, ...args: string[]): string {
 
 /** A repository on main with one empty commit, and the merges the captain clicked in it. */
 function repository(id: string) {
-  const dir = scratchDir(`infinitary-project-files-${id}-`);
+  const dir = scratchDir(`miko-crew-project-files-${id}-`);
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init", "--initial-branch=main");
   git(dir, "commit", "--allow-empty", "-m", "init");

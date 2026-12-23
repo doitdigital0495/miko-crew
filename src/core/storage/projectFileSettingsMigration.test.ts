@@ -30,7 +30,7 @@ it("keeps a repository's saved settings beneath what its file sets", () => {
   older.close();
 
   const db = openDatabase(dir);
-  const registry = new RepoRegistry(db, scratchDir("infinitary-fleet-"));
+  const registry = new RepoRegistry(db, scratchDir("miko-crew-fleet-"));
   expect(registry.get("repo-harbour")).toMatchObject({ scope: "Tide tables.", rigor: "quick" });
   expect(registry.get("repo-harbour")?.fileSettings).toBeUndefined();
   registry.applyFileSettings("repo-harbour", "a".repeat(40), { rigor: "reviewed" });

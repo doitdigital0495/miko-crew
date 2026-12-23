@@ -263,7 +263,7 @@ describe("an earlier workflow run's checks", () => {
         },
       }),
     });
-    const branch = "inf/repo-rule-android-journey-harness-and-phase-1-bd1b";
+    const branch = "miko/repo-rule-android-journey-harness-and-phase-1-bd1b";
     const read = async () => {
       const facts = await forge.checks({ url: null, branch, headSha: head });
       return checkSnapshotSummary({ headSha: head, ...facts, absenceDeclared: false });
@@ -396,7 +396,7 @@ describe("a branch's own checks beside a closed pull request (INF-11140)", () =>
     // request of its own by mistake and closed it: the branch's push run passed,
     // and the closed request's run failed one check at the same version.
     const head = "7a6132ac59bf042c6f7a77204e9ca0c3d286e62e";
-    const branch = "inf/app-change-the-ready-list-takes-another-address-07f0";
+    const branch = "miko/app-change-the-ready-list-takes-another-address-07f0";
     const repo = { id: 1464393445, full_name: "octo/meter" };
     const run = (id: number, name: string, event: string, conclusion: string, suite: number) => ({
       id,

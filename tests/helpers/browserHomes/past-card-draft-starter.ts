@@ -5,8 +5,8 @@ import type { HomeRead } from "../browserFreshHome";
 type Input = { id: string; title: string; body: string };
 
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", ["past-draft-starter"]],
-  ["inf:cards:past", ["past-draft-starter"]],
+  ["miko:cards:thread", ["past-draft-starter"]],
+  ["miko:cards:past", ["past-draft-starter"]],
 ];
 
 /** One decision card the captain answered, whose body holds a draft starter and an action button. */

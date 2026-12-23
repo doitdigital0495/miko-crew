@@ -1,4 +1,4 @@
-Android 版 Infinitary 让你随时与电脑上的 Infinitary 保持联系。在电脑上，大副和一队 AI 智能体船员用你自己的模型订阅处理你的项目。
+Android 版 Miko Crew 让你随时与电脑上的 Miko Crew 保持联系。在电脑上，大副和一队 AI 智能体船员用你自己的模型订阅处理你的项目。
 
 在手机上，你可以:
 - 回答大副摆在你面前的卡片: 一个选择、一份待批准的计划、一项待合并的更改。
@@ -7,4 +7,4 @@ Android 版 Infinitary 让你随时与电脑上的 Infinitary 保持联系。在
 
 你的工作始终属于你。你的消息和回答只发送到你自己的电脑，所用的加密连接只信任你电脑的密钥。它不向任何 AI 提供商发送内容，无需账号，也没有广告。
 
-开始使用: 从 getinfinitary.com 在你的 Mac、Windows 或 Linux 电脑上安装 Infinitary，然后打开 设置、设备、一部手机，用本应用扫描二维码。
+开始使用: 从 getinfinitary.com 在你的 Mac、Windows 或 Linux 电脑上安装 Miko Crew，然后打开 设置、设备、一部手机，用本应用扫描二维码。

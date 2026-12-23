@@ -10,9 +10,9 @@ import { placedTaskIdSchema } from "./workIdentity";
 export const UPDATE_RETURN_MS = 3 * 60_000;
 
 /** Saves the crew's work on a computer before its home updates it (`work-update-saving.md`). */
-export const WORK_SAVE_ORDER = "inf:session:save-for-update";
+export const WORK_SAVE_ORDER = "miko:session:save-for-update";
 /** Lets that save go, after an update that did not replace the copy or Update later. */
-export const WORK_RELEASE_ORDER = "inf:session:release-update";
+export const WORK_RELEASE_ORDER = "miko:session:release-update";
 
 /** What either order answers: each task whose turn the save stopped there. */
 const savedTurnsSchema = z.object({ stopped: z.array(placedTaskIdSchema) });
@@ -235,7 +235,7 @@ export const SOURCE_BUILDS_CHANGE = "source-builds";
  * runs, the progress order says `fetching`, `installing` or `building`.
  */
 export const sourceOrders = {
-  "inf:source:build": {
+  "miko:source:build": {
     effect: "change",
     request: z.tuple([z.object({ commit: z.string().regex(/^[a-f0-9]{40,64}$/) })]),
     response: z.union([
@@ -248,14 +248,14 @@ export const sourceOrders = {
     ]),
   },
 } as const satisfies Record<
-  `inf:${string}`,
+  `miko:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 
 export type SourceOrderChannel = keyof typeof sourceOrders;
 export const SOURCE_ORDER_CHANNELS = Object.keys(sourceOrders) as SourceOrderChannel[];
 /** The source build order's channel. */
-export const WORK_SOURCE_ORDER = "inf:source:build" satisfies SourceOrderChannel;
+export const WORK_SOURCE_ORDER = "miko:source:build" satisfies SourceOrderChannel;
 export type WorkSourceAnswer = z.infer<(typeof sourceOrders)[typeof WORK_SOURCE_ORDER]["response"]>;
 
 /** The contract change that brings `packageKind` in the hello and the package install order. */
@@ -292,7 +292,7 @@ export const PACKAGE_INSTALL_STEPS = ["fetch", "mismatch", "install"] as const;
 export const PACKAGE_ORDER_PASSWORD_MAX = 1024;
 
 export const packageOrders = {
-  "inf:package:install": {
+  "miko:package:install": {
     effect: "change",
     request: z.tuple([
       z.strictObject({
@@ -310,20 +310,20 @@ export const packageOrders = {
     ]),
   },
 } as const satisfies Record<
-  `inf:${string}`,
+  `miko:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 
 export type PackageOrderChannel = keyof typeof packageOrders;
 export const PACKAGE_ORDER_CHANNELS = Object.keys(packageOrders) as PackageOrderChannel[];
 /** The package install order's channel. */
-export const WORK_PACKAGE_ORDER = "inf:package:install" satisfies PackageOrderChannel;
+export const WORK_PACKAGE_ORDER = "miko:package:install" satisfies PackageOrderChannel;
 export type WorkPackageAnswer = z.infer<
   (typeof packageOrders)[typeof WORK_PACKAGE_ORDER]["response"]
 >;
 
 export const PACKAGE_KEPT_COPY_CHANGE = "package-kept-copy";
-export const WORK_PACKAGE_COPY_CHECK = "inf:package:copy-check";
+export const WORK_PACKAGE_COPY_CHECK = "miko:package:copy-check";
 export const packageCopyCheck = {
   effect: "read",
   request: z.tuple([]),

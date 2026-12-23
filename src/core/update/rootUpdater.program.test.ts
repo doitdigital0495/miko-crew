@@ -32,7 +32,7 @@ const BASE: string = JSON.parse(
 
 /** The program as the package build renders it, for one installed version. */
 function rendered(version: string): string {
-  const path = join(scratchDir("inf-updater-program-"), "infinitary-update");
+  const path = join(scratchDir("miko-updater-program-"), "infinitary-update");
   writeFileSync(
     path,
     renderUpdater(readFileSync(join(ROOT, "packaging/linux/updater/infinitary-update"), "utf8"), {
@@ -69,7 +69,7 @@ const HARNESS_MS = waitCap(BUDGET_MS);
 function runCases(program: string, cases: Case[]): Answer[] {
   const ran = spawnSync(
     "python3",
-    ["-I", "-B", join(ROOT, "tests/fixtures/updater-harness.py"), program, scratchDir("inf-up-")],
+    ["-I", "-B", join(ROOT, "tests/fixtures/updater-harness.py"), program, scratchDir("miko-up-")],
     {
       input: JSON.stringify(cases),
       encoding: "utf8",

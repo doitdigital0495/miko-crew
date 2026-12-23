@@ -161,7 +161,7 @@ export type StackedCardProps = {
    * INF-1919 note); its fact strip stays at the card's foot.
    */
   choicesIn?: HTMLElement | null;
-  /** Settles with the request's outcome: a body's own `inf.action` rejects with its refusal. */
+  /** Settles with the request's outcome: a body's own `miko.action` rejects with its refusal. */
   onAction: (
     actionId: string,
     source?: CardActionSource,
@@ -210,7 +210,7 @@ export function StackedCard({
   const refusedLink = refusedState?.cardId === card.id ? refusedState.href : null;
   const noteRefusedLink = (href: string) => setRefusedState({ cardId: card.id, href });
   const clearRefusedLink = () => setRefusedState(null);
-  // Infinitary's own ask to keep a secret draws its masked fields here (docs/secrets.md).
+  // Miko Crew's own ask to keep a secret draws its masked fields here (docs/secrets.md).
   const secretAsk = useMemo(() => secretKeepFields(card), [card]);
   // Its bring card draws one tick box per secret the source named (docs/secrets.md).
   const secretBring = useMemo(() => secretBringRows(card), [card]);
@@ -644,7 +644,7 @@ export function StackedCard({
           </span>
         )}
         {notesFirst && (
-          <span className="inf-annotation-count" data-card-note-count="" aria-live="polite">
+          <span className="miko-annotation-count" data-card-note-count="" aria-live="polite">
             {queuedNotesWords(noteCount)}
           </span>
         )}

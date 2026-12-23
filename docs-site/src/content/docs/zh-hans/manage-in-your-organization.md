@@ -16,7 +16,7 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "f4eca0dd4a180786"
-  "#the-addresses-of-infinitarys-own-mcp-connections":
+  "#the-addresses-of-miko-crews-own-mcp-connections":
     "4c5abda72eb12768"
   "#mcp-servers-on-this-computer":
     "b192c7f15c4bcc97"
@@ -66,18 +66,18 @@ source:
     "bab1f76afa9a90de"
   "#what-the-audit-log-leaves-out":
     "b8c39dcd133b423f"
-  "#infinitary-is-its-own-harness":
+  "#miko-crew-is-its-own-harness":
     "d9d106eb6360d399"
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
-title: 在你的组织中管理 Infinitary
+title: 在你的组织中管理 Miko Crew
 description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略或策略文件，在你管理的电脑上关闭船员的浏览器、远程访问、诊断以及个人自己的用量报告，限制船员的浏览器打开的网站和登录的账户，在其他设备操作某台电脑之前先征得许可，限制船员自行处理的范围，在船员的每项操作之前运行你自己的钩子，限制船员连接的 MCP 服务器、读取的技能以及操作手册和面板的来源，并把用量、错误和审计日志发送到你自己的收集器。
 ---
 
-本页面向运行 Infinitary 的电脑的管理员。
-你设置的策略会在你管理的电脑上关闭 Infinitary 的部分功能，使用这台电脑的人和它所处理的项目都无法重新开启它们。
+本页面向运行 Miko Crew 的电脑的管理员。
+你设置的策略会在你管理的电脑上关闭 Miko Crew 的部分功能，使用这台电脑的人和它所处理的项目都无法重新开启它们。
 这不需要任何账户，也不需要我们的服务器：每台电脑都从只有管理员才能写入的位置读取策略。
 
 ## 你可以关闭什么 {#what-you-can-turn-off}
@@ -88,14 +88,14 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 | --- | --- |
 | `disableBrowser` | 船员的浏览器。任何任务都不会在自己的浏览器中打开网页，任务也没有“**浏览器**”标签页。已经打开的浏览器会关闭。 |
 | `disableRemoteAccess` | 与其他设备之间的所有连接。手机、平板电脑和其他电脑都无法配对或连接，内置的 Tailscale、通过 SSH 的连接、保存在另一台电脑上的大副副本和手机通知都会停止。只有这台电脑自己的窗口和命令行能连到它的大副。 |
-| `disableDiagnostics` | 诊断。Infinitary 不会保留或发送来自这台电脑或与它配对的手机的诊断，并会忘记它的安装 ID 和等待发送的事件。 |
+| `disableDiagnostics` | 诊断。Miko Crew 不会保留或发送来自这台电脑或与它配对的手机的诊断，并会忘记它的安装 ID 和等待发送的事件。 |
 | `disableUsageConnection` | 个人自己的用量报告。无法在设置中添加或编辑报告连接，已保存的连接不再发送任何内容，但仍提供“**移除**”。Claude Code 托管设置中的公司报告设置不属于这种连接，会继续报告。 |
 
 每台电脑读取自己的策略。
 任务在这个人的另一台电脑上运行时，会遵循两台电脑的策略中更严格的那一个，所以大副所在电脑上的策略，对它发往别处的工作同样有效。
 诊断和用量报告连接只从大副所在的电脑发送，所以 `disableDiagnostics` 和 `disableUsageConnection` 在那台电脑上生效。
 
-不认识某个键的 Infinitary 版本会在设置中列出它，但不会因它关闭任何内容。
+不认识某个键的 Miko Crew 版本会在设置中列出它，但不会因它关闭任何内容。
 
 ## 只允许部分类型的远程连接 {#allow-only-some-kinds-of-remote-connection}
 
@@ -123,18 +123,18 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 ## 在其他设备操作电脑之前先询问那里的人 {#ask-the-person-before-another-device-drives-a-computer}
 
 另一个开关 `requireLocalApproval` 会保持远程访问开启，但会先询问。
-在自己的策略把它设为 `true` 的电脑上，在那台电脑前的人同意之前，其他设备都不能在那里操作 Infinitary：
+在自己的策略把它设为 `true` 的电脑上，在那台电脑前的人同意之前，其他设备都不能在那里操作 Miko Crew：
 
-- 另一台电脑上的大副在那里打开船员对话、给它发消息、从那里复制文件，或在那里更新 Infinitary；
+- 另一台电脑上的大副在那里打开船员对话、给它发消息、从那里复制文件，或在那里更新 Miko Crew；
 - 另一台电脑上的窗口，或手机、平板电脑，操作住在那里的大副。
 
-那个人可以在那台电脑上的 Infinitary 窗口里回答，也可以在带有“**允许**”和“**暂不**”的系统通知中回答；在没有屏幕的电脑上，则在终端中用 `work allow` 和 `work end` 回答。
+那个人可以在那台电脑上的 Miko Crew 窗口里回答，也可以在带有“**允许**”和“**暂不**”的系统通知中回答；在没有屏幕的电脑上，则在终端中用 `work allow` 和 `work end` 回答。
 船员启动的程序无法回答。
 许可会写明提出请求的设备，持续 8 小时，除非那个人提前在设置中或用 `work end` 结束它。
 更新每次都会询问，并写明那里的版本和将要更新到的版本。
 在终端中，`work allow --update` 只允许这一次更新。
 电脑等待期间，另一台设备上的任务会显示“**正在等待许可**”，并写明那台电脑。
-选择“**暂不**”后，Infinitary 自动安排的任务会换到另一台电脑，你放到那台电脑上的任务会在待办列表中等待，直到你开始它。
+选择“**暂不**”后，Miko Crew 自动安排的任务会换到另一台电脑，你放到那台电脑上的任务会在待办列表中等待，直到你开始它。
 
 ## 审批模式和自动审查 {#approval-modes-and-automatic-review}
 
@@ -204,13 +204,13 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 ```
 
 每个事件包含若干钩子组，每组的 `matcher` 指明它在每个模型上涵盖的操作，例如 `Bash` 表示 shell 命令，`Edit|Write` 表示编辑和新文件。
-Infinitary 在操作之前的 `PreToolUse` 和操作之后的 `PostToolUse` 运行 `command` 钩子；其他事件或类型的钩子，设置会列为不运行。
+Miko Crew 在操作之前的 `PreToolUse` 和操作之后的 `PostToolUse` 运行 `command` 钩子；其他事件或类型的钩子，设置会列为不运行。
 钩子的回答方式与 Claude Code 中相同：在操作之前，退出代码 2 或 `deny` 会停止操作，`ask` 会让它等待这个人的许可；在操作之后，退出代码 2 或 `block` 会把它的结果判为失败。
 无法启动的钩子，或运行时间超过其 `timeout` 秒数（省略时为 60）的钩子，会停止这项操作，或在操作之后把它的结果判为失败。
 
 请把钩子运行的每个程序安装在绝对路径下、只有管理员可以写入的文件夹中，因为谁能更改这个程序，谁就能决定钩子做什么。
-Infinitary 无法按所写内容运行的钩子会停止它涵盖的每项操作，因此出错时绝不会放过任何操作：没有写出绝对路径的程序或脚本、来自项目文件夹的文件、不是正则表达式的 `matcher`，或不在 1 到 600 秒之间的 `timeout`。
-Infinitary 不读取 Claude Code 的 `if` 过滤条件，所以带有这种条件的钩子会在其 `matcher` 涵盖的每项操作上运行。
+Miko Crew 无法按所写内容运行的钩子会停止它涵盖的每项操作，因此出错时绝不会放过任何操作：没有写出绝对路径的程序或脚本、来自项目文件夹的文件、不是正则表达式的 `matcher`，或不在 1 到 600 秒之间的 `timeout`。
+Miko Crew 不读取 Claude Code 的 `if` 过滤条件，所以带有这种条件的钩子会在其 `matcher` 涵盖的每项操作上运行。
 
 所有位置的钩子会合并在一起，无论有多少个位置列出同一个钩子，它都只运行一次。
 无法读取的位置不会添加任何钩子，并会打开 `allowManagedHooksOnly`。
@@ -244,16 +244,16 @@ Infinitary 不读取 Claude Code 的 `if` 过滤条件，所以带有这种条�
 任何位置拒绝的工具都会被拒绝。
 工具名也可以带 `*`，所以 `delete_*` 会拒绝名称以 `delete_` 开头的每个工具。
 Notion、Linear、Atlassian、Slack 和 Google 的服务也通过 MCP 服务器连接，按 `https://mcp.slack.com/mcp`、`https://gmailmcp.googleapis.com/mcp/v1` 这样的地址匹配。
-Outlook 则按它的命令匹配，而不是按地址：工作或学校账号为 `["infinitary-outlook-mcp", "--tenant", "contoso.com"]`（租户与输入时一致），个人账号为 `["infinitary-outlook-mcp", "--personal"]`。
+Outlook 则按它的命令匹配，而不是按地址：工作或学校账号为 `["miko-crew-outlook-mcp", "--tenant", "contoso.com"]`（租户与输入时一致），个人账号为 `["miko-crew-outlook-mcp", "--personal"]`。
 设置了 `allowedMcpServers` 时，会拒绝设置 `PATH` 或加载其他代码的变量（例如 `NODE_OPTIONS`、`LD_PRELOAD` 或 `DYLD_INSERT_LIBRARIES`）的命令，这样列表中的命令只运行它自己的程序。
 列表之外的服务器无法添加，之前添加的服务器会停止并显示 **已被你的组织阻止**，它的密钥和登录会保留，直到那个人移除它或你允许它。
 列表不允许 Google 的任何服务时，Google 那一行显示 **已被你的组织阻止**，登录会保留；列表只允许其中一部分时，团队对其余服务的操作会被拒绝。
 在 Windows 上，把每个条目写成 JSON 文本，每行一个，例如 `{"serverUrl":"https://mcp.notion.com/*"}`。
-Infinitary 只读取这些键：Claude Code 托管设置中的 `allowedMcpServers` 和 `deniedMcpServers` 限制的是 Claude Code，而不是 Infinitary。
+Miko Crew 只读取这些键：Claude Code 托管设置中的 `allowedMcpServers` 和 `deniedMcpServers` 限制的是 Claude Code，而不是 Miko Crew。
 每个示例都带有这两个列表：在 Mac 描述文件中，删除它们前后那两行注释，其中每个条目是 `<array>` 中的一个 `<dict>`；在 Windows 上，启用“**Allow only some MCP servers**”和“**Block some MCP tools**”；使用文件时，把 `mcp-servers.json` 添加到 `managed-policy.d`。
 请把示例的条目换成你自己的，因为在你换掉之前，这个列表只允许它列出的服务器。
 
-### Infinitary 自己的 MCP 连接的地址 {#the-addresses-of-infinitarys-own-mcp-connections}
+### Miko Crew 自己的 MCP 连接的地址 {#the-addresses-of-miko-crews-own-mcp-connections}
 
 Slack、Google 的服务，以及设置中可选的 Notion、Linear 和 Atlassian 都连接到下面这些地址，所以只有当某个条目与其地址匹配时，列表才会允许它：
 
@@ -278,8 +278,8 @@ Slack、Google 的服务，以及设置中可选的 Notion、Linear 和 Atlassia
 这台电脑上地址的其他任何写法都会在连接之前被拒绝：`[::1]`、其他 `127.` 地址、`0.0.0.0`、这台电脑的其他名称、没有端口的地址，以及低于 1024 的端口。
 之前在这类地址上添加的服务器仍会带着“**移除**”留在列表中，但不会启动，已经在运行的会停止，直到这个人移除它或这个键被删除。
 服务器指定的这台电脑上的登录页面也遵守同样的规则。
-Infinitary 以程序方式启动的服务器不通过地址连接，所以这个键不影响它；限制它的是 `allowedMcpServers`。
-Infinitary 自己在这台电脑上的监听端，例如登录完成后返回的那个，不是 MCP 服务器，保持不变。
+Miko Crew 以程序方式启动的服务器不通过地址连接，所以这个键不影响它；限制它的是 `allowedMcpServers`。
+Miko Crew 自己在这台电脑上的监听端，例如登录完成后返回的那个，不是 MCP 服务器，保持不变。
 
 ## 关闭技能和这个人自己的资源 {#turn-off-skills-and-the-persons-own-resources}
 
@@ -289,7 +289,7 @@ Infinitary 自己在这台电脑上的监听端，例如登录完成后返回的
 | --- | --- |
 | `disablePersonalResources` | 这个人自己的全局说明和技能，以及他们自己的操作手册，包括内置操作手册的副本。被副本替换的内置操作手册会重新在原处提供，复制内置操作手册也会被拒绝。 |
 | `disableClaudePluginSkills` | 这个人打开的 Claude Code 插件中的技能。 |
-| `disableRepositorySkills` | 项目自己文件夹中的技能，适用于所有模型。项目的 `AGENTS.md`，或在没有它时的 `CLAUDE.md`，仍会加载，Infinitary 提供的操作手册也是如此。 |
+| `disableRepositorySkills` | 项目自己文件夹中的技能，适用于所有模型。项目的 `AGENTS.md`，或在没有它时的 `CLAUDE.md`，仍会加载，Miko Crew 提供的操作手册也是如此。 |
 
 船员的对话在打开时读取这些键，所以更改从任务下一次启动时生效，已经打开的对话保留它读到的内容。
 任务在它运行的每台电脑上都遵守这些键，在 `disablePersonalResources` 下运行工作的电脑不读取这个人的任何资源，无论是从大副所在电脑发来的副本，还是它自己的。
@@ -387,7 +387,7 @@ Dropbox 的网络控制属于其商业版套餐，而且 Dropbox 会把请求头
 
 空列表不允许任何地方，无法读取的地方也不允许任何地方。
 当多个地方设置了这个列表时，来源必须在每一个里都匹配一个条目。
-Infinitary 在获取任何内容之前检查来源，并在这个人按下“**添加**”时再检查一次。
+Miko Crew 在获取任何内容之前检查来源，并在这个人按下“**添加**”时再检查一次。
 以前从列表之外的地方添加的操作手册或面板会停止工作，设置中会显示“**已被你的组织阻止**”和“**移除**”。
 内置操作手册照常工作，这个人自己做的操作手册和面板也是。
 每个示例都带有这个列表：在 Mac 描述文件中，删除列表前后那两行注释；在 Windows 上，启用“**Allow runbooks and panels only from some places**”，每行填写一个条目；使用文件时，把 `install-sources.json` 添加到 `managed-policy.d`。
@@ -405,8 +405,8 @@ Infinitary 在获取任何内容之前检查来源，并在这个人按下“**�
 
 ## 策略存放的位置 {#where-the-policy-lives}
 
-Infinitary 会读取下面每个存有策略的位置，每次启动时读取一次，位置发生变化后 30 秒内再读取一次，无需重新启动。
-这个人主文件夹中的任何内容，以及 Infinitary 自己的数据，都不会被当作策略读取。
+Miko Crew 会读取下面每个存有策略的位置，每次启动时读取一次，位置发生变化后 30 秒内再读取一次，无需重新启动。
+这个人主文件夹中的任何内容，以及 Miko Crew 自己的数据，都不会被当作策略读取。
 
 | 电脑 | 位置 | 由谁写入 |
 | --- | --- | --- |
@@ -428,7 +428,7 @@ Infinitary 会读取下面每个存有策略的位置，每次启动时读取一
 ### 在 Windows 上 {#on-windows}
 
 把 `Infinitary.admx` 复制到 `C:\Windows\PolicyDefinitions`，把 `Infinitary.adml` 复制到 `C:\Windows\PolicyDefinitions\en-US`，或者复制到你所在域的中央存储。
-这些策略随后会出现在“**管理模板**”→“**Infinitary**”下，“计算机配置”和“用户配置”中都有。
+这些策略随后会出现在“**管理模板**”→“**Miko Crew**”下，“计算机配置”和“用户配置”中都有。
 “**已启用**”会写入值 `1`，关闭对应的部分；“**已禁用**”会写入 `0`，不关闭任何内容。
 “**Limit the crew's approval modes**”每行填写一个允许的模式，“**Automatic review rules**”每行填写各列表的一条规则，“**Run your organization's hooks**”按其说明把钩子写成一行 JSON 文本。
 如果不用这些模板，也可以在任一策略注册表项下，自己把每个开关设为值为 `1` 的 `REG_DWORD`，把 `allowedApprovalModes` 设为由模式组成的 `REG_MULTI_SZ`，把 `autoReview` 设为一个子项，其中每个列表各有一个以列表命名、由规则组成的 `REG_MULTI_SZ`，并把 `hooks` 设为包含钩子 JSON 文本的 `REG_SZ`。
@@ -495,7 +495,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 
 ### 每台电脑如何读取 {#how-each-computer-reads-it}
 
-每台电脑在 Infinitary 启动时读取这个地址，之后每隔 `policyRefreshMinutes` 读取一次，请求中不含任何能指明这台电脑或这个人的信息。
+每台电脑在 Miko Crew 启动时读取这个地址，之后每隔 `policyRefreshMinutes` 读取一次，请求中不含任何能指明这台电脑或这个人的信息。
 它直接连接，不经过代理，也不跟随重定向。
 只有当某个固定的密钥验证了副本的签名、其序列号不低于上次应用的序列号且尚未过期时，它才会应用这个副本；它会保留最后一个有效副本，在地址无法访问时继续生效，直到其 `expires`。
 在第一个有效副本到来之前，以及应答签名不对、较旧或已过期时，这个地址都被视为无法读取，也就是关闭了每个部分。
@@ -508,8 +508,8 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 这里的任何内容都无法在应用中更改。
 无法读取的位置，以及这个版本不认识的键或值，都会各自占一行。
 
-<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="设置的“通用”，“由你的组织设置”位于“重置 Infinitary”和“共享”之间：“任务浏览器”和“来自其他设备的连接”都显示“关闭”，来自配置描述文件。" width="984" height="492" />
-<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="设置的“通用”，“由你的组织设置”位于“重置 Infinitary”和“共享”之间：“任务浏览器”和“来自其他设备的连接”都显示“关闭”，来自配置描述文件。" width="984" height="492" />
+<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="设置的“通用”，“由你的组织设置”位于“重置 Miko Crew”和“共享”之间：“任务浏览器”和“来自其他设备的连接”都显示“关闭”，来自配置描述文件。" width="984" height="492" />
+<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="设置的“通用”，“由你的组织设置”位于“重置 Miko Crew”和“共享”之间：“任务浏览器”和“来自其他设备的连接”都显示“关闭”，来自配置描述文件。" width="984" height="492" />
 
 - 船员的浏览器关闭后，任务没有“**浏览器**”标签页，请求浏览器的船员会被告知你的组织已关闭它。
   之前保留的网站登录仍会列在设置中，并且仍提供“**移除**”。
@@ -540,13 +540,13 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 - iPhone 和 iPad 应用不读取自己的策略：它会把远程访问已关闭的电脑显示为无法联系，但不会提到策略。
 - 远程访问关闭后，这台电脑仍会连接你使用的 AI 提供商和项目托管处，也仍会检查更新。
 - 打开 `disableRepositorySkills` 后，项目的 `AGENTS.md` 或 `CLAUDE.md` 仍会完整地送到每个船员，船员的 shell 仍然可以读取项目中的任何文件，包括技能的文件。
-- `allowedMcpServers` 和 `deniedMcpTools` 只限制 MCP 连接：GitHub、GitLab、GitHub Enterprise、Bitbucket 和 Infinitary 命令都不是 MCP 连接，保持不变。
+- `allowedMcpServers` 和 `deniedMcpTools` 只限制 MCP 连接：GitHub、GitLab、GitHub Enterprise、Bitbucket 和 Miko Crew 命令都不是 MCP 连接，保持不变。
 - 船员的 shell 可以运行其审批模式允许的任何程序，包括 MCP 客户端或服务器自己的程序，任何 MCP 键都看不到它；限制 shell 运行内容的是 `allowedApprovalModes`、`autoReview` 和 `hooks`。
 - 无论策略怎么写，Claude 船员都不会加载项目的 `.mcp.json`、这个人的 claude.ai 连接器，或其 Claude Code 插件的 MCP 服务器。
 
 ## 把用量、错误和审计日志发送到你的收集器 {#send-usage-errors-and-an-audit-log-to-your-collector}
 
-Infinitary 会向你的组织的 OpenTelemetry 收集器发送在许多电脑上运行它所需的信息：每个 AI 服务商的用量、错误、心跳，以及船员在这个人的项目之外所做操作的审计日志。
+Miko Crew 会向你的组织的 OpenTelemetry 收集器发送在许多电脑上运行它所需的信息：每个 AI 服务商的用量、错误、心跳，以及船员在这个人的项目之外所做操作的审计日志。
 它没有为此单独设置的选项：它读取 Claude Code 托管设置中的报告设置，也就是管理员已经用来收集 Claude Code 自身报告的那个文件。
 它自己读取这个文件，所以即使一台电脑上没有人使用或登录 Claude Code，这台电脑也会报告。
 这个人自己的设置中的任何内容都不能覆盖它，这个人也无法在应用中移除它。
@@ -565,7 +565,7 @@ Infinitary 会向你的组织的 OpenTelemetry 收集器发送在许多电脑上
 | Windows | `C:\Program Files\ClaudeCode\managed-settings.json` |
 | Linux | `/etc/claude-code/managed-settings.json` |
 
-当你的设备管理服务通过 Claude Code 会读取的其他方式下发这些设置时，例如针对 `com.anthropic.claudecode` 的 Mac 配置描述文件或 Windows 注册表，Infinitary 也会读取同样的设置。
+当你的设备管理服务通过 Claude Code 会读取的其他方式下发这些设置时，例如针对 `com.anthropic.claudecode` 的 Mac 配置描述文件或 Windows 注册表，Miko Crew 也会读取同样的设置。
 下载一个示例作为起点：
 
 - [适用于 Mac 或 Linux 的托管设置](/policy/claude-code/managed-settings.json)（`claude-code/managed-settings.json`）
@@ -598,24 +598,24 @@ Infinitary 会向你的组织的 OpenTelemetry 收集器发送在许多电脑上
 | `otelHeadersHelper` | 一个命令，输出你的收集器要求的请求头，例如令牌。 |
 
 Claude Code 自己的客户端会读取同一个文件并发送它自己的报告，所以每个服务商的工作都以相同的名称到达。
-使用 `policyHelper` 的托管设置文件不会让 Infinitary 发送任何内容，因为 Infinitary 永远无法知道这个辅助程序的决定。
+使用 `policyHelper` 的托管设置文件不会让 Miko Crew 发送任何内容，因为 Miko Crew 永远无法知道这个辅助程序的决定。
 
 ### 不要把收集器的令牌写进文件 {#keep-the-collectors-token-out-of-the-file}
 
 托管设置文件必须让使用这台电脑的每个账户都能读取，所以写在其中的令牌，例如写在 `OTEL_EXPORTER_OTLP_HEADERS` 中的令牌，每个本地账户都能读到。
 请改用 `otelHeadersHelper`：一个输出请求头 JSON 对象的命令，例如 `{"Authorization": "Bearer …"}`。
-Infinitary 会像 Claude Code 一样运行它：首次发送时运行一次，之后每 29 分钟再运行一次，所以它可以发放短期有效的令牌。
+Miko Crew 会像 Claude Code 一样运行它：首次发送时运行一次，之后每 29 分钟再运行一次，所以它可以发放短期有效的令牌。
 请让这个命令从只有相应账户才能读取的位置获取令牌，例如你的设备管理服务或这台电脑自己的证书，而不是从每个账户都能读取的文件中获取。
 Claude Code 只在 `http/protobuf` 和 `http/json` 下使用这个命令的请求头，所以如果你使用这个命令，请保留示例中的协议。
 
 ### 会收到什么 {#what-arrives}
 
-每条记录都带有 `infinitary.computer`（大副所在的电脑为 `home`，运行其任务的电脑为 `work`）、作为 `host.name` 的电脑名称、作为 `user.name` 的 Infinitary 运行所用的账户，以及在有的情况下作为 `user.email` 的这个人的 Claude Code 登录邮箱。
+每条记录都带有 `mikocrew.computer`（大副所在的电脑为 `home`，运行其任务的电脑为 `work`）、作为 `host.name` 的电脑名称、作为 `user.name` 的 Miko Crew 运行所用的账户，以及在有的情况下作为 `user.email` 的这个人的 Claude Code 登录邮箱。
 
 - **用量**：指标 `claude_code.cost.usage` 和 `claude_code.token.usage`，以及每次 AI 调用的一条 `claude_code.api_request` 日志记录，每条都带有其 `provider`，与 Claude Code 为自己命名的方式相同。
-- **错误**：大副或船员每个失败的步骤、每个以失败结束的任务，以及 Infinitary 自身进程的每次崩溃，都会产生一条 `infinitary.error` 日志记录，带有 `error.source`、`error.kind`、角色、服务商和模型。
+- **错误**：大副或船员每个失败的步骤、每个以失败结束的任务，以及 Miko Crew 自身进程的每次崩溃，都会产生一条 `mikocrew.error` 日志记录，带有 `error.source`、`error.kind`、角色、服务商和模型。
   开启 `OTEL_LOG_TOOL_DETAILS` 后，它会加入错误的 `message`，其中的密钥会被隐藏，并截断到 1,000 个字符。
-- **心跳**：每 5 分钟一次的指标 `infinitary.heartbeat`，以及 `infinitary.report.waiting`（见下文“发现停止报告的电脑”）。
+- **心跳**：每 5 分钟一次的指标 `mikocrew.heartbeat`，以及 `mikocrew.report.waiting`（见下文“发现停止报告的电脑”）。
 - **审计事件**：下面列出的日志记录。
 
 ### 审计事件 {#the-audit-events}
@@ -625,30 +625,30 @@ Claude Code 只在 `http/protobuf` 和 `http/json` 下使用这个命令的请�
 
 | 字段 | 内容 |
 | --- | --- |
-| `infinitary.audit.id` | 每个事件一个 ID，在它到达的每个收集器上都相同，因此可以丢弃重复项。 |
-| `infinitary.task.id`、`infinitary.task.key` | 它所属的任务。 |
-| `infinitary.role` | `firstmate` 或 `crewmate`。 |
-| `infinitary.harness` | `pi`、`claude` 或 `antigravity`。 |
+| `mikocrew.audit.id` | 每个事件一个 ID，在它到达的每个收集器上都相同，因此可以丢弃重复项。 |
+| `mikocrew.task.id`、`mikocrew.task.key` | 它所属的任务。 |
+| `mikocrew.role` | `firstmate` 或 `crewmate`。 |
+| `mikocrew.harness` | `pi`、`claude` 或 `antigravity`。 |
 
 各事件及其自身的字段，以及 `OTEL_LOG_TOOL_DETAILS` 为每个事件加入的内容：
 
-- `infinitary.browser.page`：船员的浏览器打开或被拒绝打开的每个网页。
+- `mikocrew.browser.page`：船员的浏览器打开或被拒绝打开的每个网页。
   它带有作为 `url.domain` 的网站、`browser.outcome`（`opened` 或 `refused`），被拒绝时还有作为 `browser.refusal` 的原因。
   这个开关会加入作为 `url.full` 的完整地址。
-- `infinitary.browser.download`：每次下载，在开始和结束时各一条（`download.phase`）。
+- `mikocrew.browser.download`：每次下载，在开始和结束时各一条（`download.phase`）。
   它带有 `url.domain`、`file.size`、`download.outcome`（`completed`、`cancelled`、`interrupted` 或 `not-saved`），已完成的下载在结束时还有作为 `file.hash.sha256` 的文件 SHA-256。
   这个开关会加入 `url.full`，以及作为 `file.name` 的文件名。
-- `infinitary.integration.call`：每次集成调用。
+- `mikocrew.integration.call`：每次集成调用。
   它带有 `integration.kind`、`integration.connection`、`integration.action`、`integration.effect`（`reads`、`changes` 或 `sends`）、`integration.caller`、作为 `integration.approval` 的允许它运行的那次同意，以及 `integration.outcome`（`ran`、`refused`、`unknown` 或 `asked`）。
   这个开关会加入作为 `integration.input` 的调用输入，截断到 2,000 个字符。
 - `tool_name` 为 `Bash` 的 `claude_code.tool_result`：大副或船员要求运行的每个 shell 命令，与 Claude Code 发送它自己的命令时相同。
-  它带有 `tool_use_id`、`success`、`duration_ms`、以 `bash_command` 记录程序名称的 `tool_parameters`，以及在已知时作为 `infinitary.shell.exit_code` 的退出码。
-  这个开关会把完整命令及其说明作为 `full_command` 和 `description` 加入 `tool_parameters`，`tool_input` 中也是如此，并加入作为 `infinitary.shell.folder` 的相对于项目的文件夹；命令截断到 2,000 个字符。
-- `infinitary.shell.job_end`：在后台持续运行的命令退出时。
-  它带有 `tool_use_id`、`infinitary.shell.job_id`、`infinitary.shell.exit_code`、`success` 和 `duration_ms`。
+  它带有 `tool_use_id`、`success`、`duration_ms`、以 `bash_command` 记录程序名称的 `tool_parameters`，以及在已知时作为 `mikocrew.shell.exit_code` 的退出码。
+  这个开关会把完整命令及其说明作为 `full_command` 和 `description` 加入 `tool_parameters`，`tool_input` 中也是如此，并加入作为 `mikocrew.shell.folder` 的相对于项目的文件夹；命令截断到 2,000 个字符。
+- `mikocrew.shell.job_end`：在后台持续运行的命令退出时。
+  它带有 `tool_use_id`、`mikocrew.shell.job_id`、`mikocrew.shell.exit_code`、`success` 和 `duration_ms`。
 
-Infinitary 识别出的密钥、令牌和密码会在任何截断之前被隐藏，地址中的用户名和密码会被删除。
-在 Claude 上进行的对话不会发送 Infinitary 的 `claude_code.tool_result`：Claude Code 自己的客户端会根据同一个 `OTEL_LOG_TOOL_DETAILS`，为它的每个命令发送一条。
+Miko Crew 识别出的密钥、令牌和密码会在任何截断之前被隐藏，地址中的用户名和密码会被删除。
+在 Claude 上进行的对话不会发送 Miko Crew 的 `claude_code.tool_result`：Claude Code 自己的客户端会根据同一个 `OTEL_LOG_TOOL_DETAILS`，为它的每个命令发送一条。
 
 ### 把审计事件转发到你的 SIEM {#forward-audit-events-to-your-siem}
 
@@ -662,11 +662,11 @@ processors:
     logs:
       log_record:
         - >-
-          not (body == "infinitary.browser.page"
-          or body == "infinitary.browser.download"
-          or body == "infinitary.integration.call"
+          not (body == "mikocrew.browser.page"
+          or body == "mikocrew.browser.download"
+          or body == "mikocrew.integration.call"
           or body == "claude_code.tool_result"
-          or body == "infinitary.shell.job_end")
+          or body == "mikocrew.shell.job_end")
 
 service:
   pipelines:
@@ -682,11 +682,11 @@ service:
 
 ### 发现停止报告的电脑 {#notice-a-computer-that-stops-reporting}
 
-每台电脑在 Infinitary 启动时以及之后每 5 分钟发送一次 `infinitary.heartbeat`，带有 `host.name`、`user.name`、作为 `infinitary.version` 的版本、作为 `infinitary.policy.digest` 的所读策略的摘要，以及作为 `infinitary.policy.on` 的策略关闭的部分。
+每台电脑在 Miko Crew 启动时以及之后每 5 分钟发送一次 `mikocrew.heartbeat`，带有 `host.name`、`user.name`、作为 `mikocrew.version` 的版本、作为 `mikocrew.policy.digest` 的所读策略的摘要，以及作为 `mikocrew.policy.on` 的策略关闭的部分。
 如果一台电脑的心跳中断的时间超过你预期它处于睡眠或关机状态的时长，请发出警报；如果一个摘要与同组其他电脑的不同，也请发出警报，这说明有人更改或删除了策略。
 
-当无法访问你的收集器时，Infinitary 会把要发送的内容保留在这台电脑上，最多 7 天或 100 MB，等收集器应答后再发送，然后发送一条 `error.kind` 为 `report_dropped` 的 `infinitary.error`，统计它不得不丢弃的内容。
-`infinitary.report.waiting` 统计正在等待的批次，所以一段空白之后紧跟着一阵集中发送，意味着发生了中断，而不是某台电脑不再报告。
+当无法访问你的收集器时，Miko Crew 会把要发送的内容保留在这台电脑上，最多 7 天或 100 MB，等收集器应答后再发送，然后发送一条 `error.kind` 为 `report_dropped` 的 `mikocrew.error`，统计它不得不丢弃的内容。
+`mikocrew.report.waiting` 统计正在等待的批次，所以一段空白之后紧跟着一阵集中发送，意味着发生了中断，而不是某台电脑不再报告。
 发送失败持续一分钟后，设置 → “**用量**”会告诉这个人，报告没有送达你的收集器。
 
 ### 审计日志不涵盖的内容 {#what-the-audit-log-leaves-out}
@@ -700,10 +700,10 @@ service:
 - 任务结束时被停止的后台命令的退出。
 - 机密的使用和合并：“机密”会保留自己的使用历史。
 
-## Infinitary 就是它自己的运行环境 {#infinitary-is-its-own-harness}
+## Miko Crew 就是它自己的运行环境 {#miko-crew-is-its-own-harness}
 
-Infinitary 是它的大副和船员运行所在的运行环境。
-它通过其他程序运行模型——Infinitary 内置的 Pi，以及这个人安装的 Claude Code 和 Antigravity 程序——但不会把船员交给每个程序自己的策略去管。
+Miko Crew 是它的大副和船员运行所在的运行环境。
+它通过其他程序运行模型——Miko Crew 内置的 Pi，以及这个人安装的 Claude Code 和 Antigravity 程序——但不会把船员交给每个程序自己的策略去管。
 你在一个地方设置船员的规则，也就是本页的策略，无论任务在哪个模型或服务商上运行，都遵循同样的规则。
 
 ### 沿用 Claude Code 或 Codex 的策略 {#carry-over-a-claude-code-or-codex-policy}
@@ -711,69 +711,69 @@ Infinitary 是它的大副和船员运行所在的运行环境。
 下面每个控制项都对应它旁边的 Claude Code 或 Codex 设置，所以现有的策略可以在这里重新写一遍。
 
 - **在哪里设置规则**
-  - Infinitary：本页的策略，形式可以是 Mac 配置描述文件、Windows 组策略、策略文件或策略地址。
+  - Miko Crew：本页的策略，形式可以是 Mac 配置描述文件、Windows 组策略、策略文件或策略地址。
   - Claude Code：托管设置，形式可以是 `managed-settings.json`、设备管理描述文件、Windows 注册表或服务器托管设置。
   - Codex：`requirements.toml` 和托管配置。
 - **各个位置如何组合**
-  - Infinitary：所有位置中最严格的值生效，无法读取的位置算作最严格。
+  - Miko Crew：所有位置中最严格的值生效，无法读取的位置算作最严格。
   - Claude Code：托管层级高于其他所有设置层级。
   - Codex：要求会限制配置可以选择的内容。
 - **允许哪些审批模式**
-  - Infinitary：`allowedApprovalModes`。
+  - Miko Crew：`allowedApprovalModes`。
   - Claude Code：`permissions.disableBypassPermissionsMode` 和 `permissions.disableAutoMode`。
   - Codex：`allowed_approval_policies` 和 `allowed_approvals_reviewers`。
 - **船员何时询问人**
-  - Infinitary：“**船员操作**”，即“**完全访问**”“**自动审查**”和“**先询问**”之一；任何敏感或有费用的事都会发一张卡片；每次合并都要由人点击。
+  - Miko Crew：“**船员操作**”，即“**完全访问**”“**自动审查**”和“**先询问**”之一；任何敏感或有费用的事都会发一张卡片；每次合并都要由人点击。
   - Claude Code：权限模式（`defaultMode`）和 `ask` 规则。
   - Codex：`approval_policy`。
 - **自动审查者的规则**
-  - Infinitary：`autoReview`。
+  - Miko Crew：`autoReview`。
   - Claude Code：`autoMode`，使用同样的四个列表。
   - Codex：Auto-review 的 `guardian_policy_config`。
 - **船员执行的每项操作**
-  - Infinitary：在每个模型上，每项操作前都有一次检查，船员自己副本中的读取和编辑会运行，其余由审批模式决定。
+  - Miko Crew：在每个模型上，每项操作前都有一次检查，船员自己副本中的读取和编辑会运行，其余由审批模式决定。
   - Claude Code：`PreToolUse` 钩子和权限规则（`permissions.allow`、`ask` 和 `deny`）。
   - Codex：审批策略和沙盒。
 - **检查每项操作的钩子**
-  - Infinitary：Claude Code 格式的 `hooks`，以及 `allowManagedHooksOnly`，适用于每个模型。
+  - Miko Crew：Claude Code 格式的 `hooks`，以及 `allowManagedHooksOnly`，适用于每个模型。
   - Claude Code：托管设置中的 `hooks` 和 `allowManagedHooksOnly`。
   - Codex：没有对应的设置。
 - **船员可以触及什么**
-  - Infinitary：每个船员都在自己的项目副本中工作，Infinitary 没有自己的沙盒。
+  - Miko Crew：每个船员都在自己的项目副本中工作，Miko Crew 没有自己的沙盒。
   - Claude Code：`sandbox` 和权限规则。
   - Codex：`allowed_permission_profiles` 或 `allowed_sandbox_modes`。
 - **可以连接哪些外部工具**
-  - Infinitary：集成，每项操作可以始终允许、在一个任务中允许、允许一次，或每次都询问。
+  - Miko Crew：集成，每项操作可以始终允许、在一个任务中允许、允许一次，或每次都询问。
   - Claude Code：`allowedMcpServers` 和 `deniedMcpServers`。
   - Codex：`mcp_servers`。
 - **船员的浏览器和来自其他设备的连接**
-  - Infinitary：`disableBrowser` 和 `disableRemoteAccess`。
+  - Miko Crew：`disableBrowser` 和 `disableRemoteAccess`。
   - Claude Code 和 Codex：没有对应的设置。
 - **运行哪个模型**
-  - Infinitary：这个人连接的账户，以及 Infinitary 在其中挑选的模型。
+  - Miko Crew：这个人连接的账户，以及 Miko Crew 在其中挑选的模型。
   - Claude Code：`model` 和 `availableModels`。
   - Codex：`model`。
 - **给你公司的用量记录**
-  - Infinitary：托管设置中的 Claude Code 报告设置会继续报告，`disableUsageConnection` 会关闭这个人自己的报告。
+  - Miko Crew：托管设置中的 Claude Code 报告设置会继续报告，`disableUsageConnection` 会关闭这个人自己的报告。
   - Claude Code：`env` 报告键和 `otelHeadersHelper`。
   - Codex：`otel`。
 
-Codex 的要求不会被读取：Codex 模型通过 Pi 在 Infinitary 中运行，在那里本页的策略是唯一的策略。
+Codex 的要求不会被读取：Codex 模型通过 Pi 在 Miko Crew 中运行，在那里本页的策略是唯一的策略。
 请在这里重新写出现有的 Codex 策略；在你这样做之前，Codex 模型只遵循本页的策略。
 
 ### Claude Code 和 Antigravity 仍会执行的规则 {#what-claude-code-and-antigravity-still-enforce}
 
-Infinitary 用来运行模型的程序中，有两个是完整的程序，带有自己的公司策略，无论 Infinitary 提出什么要求，它们都会在每个会话中执行这些策略。
+Miko Crew 用来运行模型的程序中，有两个是完整的程序，带有自己的公司策略，无论 Miko Crew 提出什么要求，它们都会在每个会话中执行这些策略。
 在这两个程序上运行的模型要遵循两份策略，即本页的策略和它所在程序的策略；通过 Pi 运行的模型只遵循本页的策略。
 
 - **Claude Code** 在每个会话中都会读取它的托管设置：它的 `deny` 和 `ask` 规则、钩子、沙盒、MCP 服务器列表、自动模式的 `autoMode` 规则，以及它接受的权限模式。
-  Infinitary 只会向它请求这些设置允许的模式：允许时使用权限绕过，否则使用自动模式，再否则使用先询问模式；在先询问模式下，除了在船员自己副本中的读取或编辑，每项操作都要等这个人在卡片上同意。
+  Miko Crew 只会向它请求这些设置允许的模式：允许时使用权限绕过，否则使用自动模式，再否则使用先询问模式；在先询问模式下，除了在船员自己副本中的读取或编辑，每项操作都要等这个人在卡片上同意。
   服务器托管设置可能在 Claude Code 启动后才送达：当它们关闭权限绕过时，船员的 Claude Code 会切换到它们允许的模式，船员继续工作。
   Claude Code 留给人决定的操作，只有在这个人在卡片上同意后才会运行。
-  当你的 Claude Code 策略强制使用自动模式时，由 Claude 自己的审查者决定每项操作，你的 `autoReview` 规则会作为它的 `autoMode` 设置传给它，Infinitary 的审查者不会再被询问，所以两次审查永远不会叠加。
+  当你的 Claude Code 策略强制使用自动模式时，由 Claude 自己的审查者决定每项操作，你的 `autoReview` 规则会作为它的 `autoMode` 设置传给它，Miko Crew 的审查者不会再被询问，所以两次审查永远不会叠加。
   设置 → “**通用**”会指出关闭了权限绕过的 Claude Code 策略，并说明 Claude 船员以哪种模式工作。
 - **Antigravity** 在这个人的 Google 账户和 Google 的条款下运行它自己的智能体循环。
-  它在每项操作前都会询问 Infinitary，Infinitary 用与其他所有模型相同的检查来答复每一项，在“**自动审查**”下使用自己的审查者。
+  它在每项操作前都会询问 Miko Crew，Miko Crew 用与其他所有模型相同的检查来答复每一项，在“**自动审查**”下使用自己的审查者。
   Antigravity 自己拒绝的操作仍会被拒绝。
 
-Infinitary 永远不会放宽任一程序的策略：它不会传递任何削弱策略的设置，也绝不会换一种方式运行被拒绝的操作。
+Miko Crew 永远不会放宽任一程序的策略：它不会传递任何削弱策略的设置，也绝不会换一种方式运行被拒绝的操作。

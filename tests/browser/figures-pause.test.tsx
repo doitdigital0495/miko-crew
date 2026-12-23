@@ -90,11 +90,11 @@ const label = () => characters()[0]?.getAttribute("aria-label");
 
 test("the figures draw while they can be seen and run no frames while the page is hidden, nobody is present or a card covers them", async () => {
   const home = await seededHome({ title: TITLE });
-  const saved = home["inf:cards:list"] as Card[];
-  const bridge = fakeBridge(subscribed({ ...home, "inf:cards:list": [] }));
-  answerStack(bridge, { ...home, "inf:cards:list": saved });
+  const saved = home["miko:cards:list"] as Card[];
+  const bridge = fakeBridge(subscribed({ ...home, "miko:cards:list": [] }));
+  answerStack(bridge, { ...home, "miko:cards:list": saved });
   // A computer that tells presence is asked how long nobody has touched it.
-  bridge.answer("inf:window:idle", { seconds: 0 });
+  bridge.answer("miko:window:idle", { seconds: 0 });
   await openSize();
   await openWindow(bridge);
   await firstmateIdle();
@@ -110,26 +110,26 @@ test("the figures draw while they can be seen and run no frames while the page i
   await bothDraw("once the page shows again");
 
   // Section: nobody present, as main reports a locked screen or a sleeping display.
-  bridge.push("inf:window:presence", { away: true, watched: true });
+  bridge.push("miko:window:presence", { away: true, watched: true });
   await noFrames("while nobody is present");
-  bridge.push("inf:window:presence", { away: false, watched: true });
+  bridge.push("miko:window:presence", { away: false, watched: true });
   await bothDraw("once someone is back");
 
   // Section: a card on the stack; once the figures have faded behind it, no frames.
-  bridge.push("inf:cards", saved);
+  bridge.push("miko:cards", saved);
   await expect.poll(() => shownEntry()).not.toBeNull();
   await stageAtRest();
   await noFrames("behind the card stack");
 
   // Behind the stack the state name still follows the first mate's turn.
-  bridge.push("inf:events", [{ type: "firstmate_state", busy: true }]);
+  bridge.push("miko:events", [{ type: "firstmate_state", busy: true }]);
   await expect
     .poll(label, { message: "a turn starts behind the stack" })
     .toBe("First mate - working");
-  bridge.push("inf:events", [{ type: "firstmate_state", busy: false }]);
+  bridge.push("miko:events", [{ type: "firstmate_state", busy: false }]);
   await expect.poll(label, { message: "the turn ends behind the stack" }).toBe("First mate - idle");
   // An emote plays out on its own clock: its name shows, then idle once its time is up.
-  bridge.push("inf:events", [{ type: "firstmate_emote", emote: "celebrate" }]);
+  bridge.push("miko:events", [{ type: "firstmate_emote", emote: "celebrate" }]);
   await expect
     .poll(label, { message: "an emote starts behind the stack" })
     .toBe("First mate - celebrate");
@@ -154,7 +154,7 @@ test("the figures draw while they can be seen and run no frames while the page i
   await noFrames("behind the stack after coming back from Settings");
 
   // Section: the card leaves and both figures draw again.
-  bridge.push("inf:cards", []);
+  bridge.push("miko:cards", []);
   await expect.poll(() => shownEntry()).toBeNull();
   await bothDraw("once the card leaves");
   expect([...new Set(bridge.unanswered)]).toEqual([]);

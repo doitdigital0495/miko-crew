@@ -7,7 +7,7 @@ import { revisionLineWords } from "./revisionLine";
  * card read "revised: <title>", whatever it changed).
  */
 
-const question = `<fieldset><legend>What should happen with the finding?</legend><label><input type="radio" name="finding" value="fix" data-inf-recommended> Fix it before merging</label><label><input type="radio" name="finding" value="later"> File it for later</label><label><input type="radio" name="finding" value="other" data-inf-write-in> Something else</label></fieldset>`;
+const question = `<fieldset><legend>What should happen with the finding?</legend><label><input type="radio" name="finding" value="fix" data-miko-recommended> Fix it before merging</label><label><input type="radio" name="finding" value="later"> File it for later</label><label><input type="radio" name="finding" value="other" data-miko-write-in> Something else</label></fieldset>`;
 const review = (findings: string, checked: string, asked = question) =>
   `<p>One finding is left before this change can merge.</p><h2>Findings</h2><p>${findings}</p><h2>Checked</h2><p>${checked}</p>${asked}`;
 const actions = [

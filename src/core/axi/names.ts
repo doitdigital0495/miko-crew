@@ -2,7 +2,7 @@
  * A task command's name (docs/axi-commands.md, "The launcher"): every
  * `infinitary-<tool>-axi` in `resources/axi-bin` is a copy of the one
  * launcher, and so is the `fm-<tool>-axi` name Firstmate 3000 gave it,
- * kept for a crewmate whose instructions predate the Infinitary rename. The
+ * kept for a crewmate whose instructions predate the Miko Crew rename. The
  * name it ran as says which command it is.
  */
 export const TASK_COMMAND_NAME = /^(infinitary|fm)-[a-z][a-z0-9-]*-axi$/;

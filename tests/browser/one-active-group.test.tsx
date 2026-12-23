@@ -34,7 +34,7 @@ test("a hollow stop asks before switching, and only the question's Make active s
   expect(question()?.textContent).toContain(
     "Tasks on Personal move to Work and start a new conversation.",
   );
-  expect(bridge.requests("inf:accounts:pin")).toEqual([]);
+  expect(bridge.requests("miko:accounts:pin")).toEqual([]);
   await userEvent.click(
     page.getByRole("group", { name: "Switch the active Antigravity account" }).getByRole("button", {
       name: m.settingsSubscriptionsResetSlotsCancel(),
@@ -52,7 +52,7 @@ test("a hollow stop asks before switching, and only the question's Make active s
   await expect.element(stop).toHaveFocus();
   // Escape answered the question alone: Settings is still open.
   await expect.element(page.getByRole("tab", { name: "Intelligence", exact: true })).toBeVisible();
-  expect(bridge.requests("inf:accounts:pin")).toEqual([]);
+  expect(bridge.requests("miko:accounts:pin")).toEqual([]);
 
   // The row menu's Make active names what it replaces and asks the same question.
   await userEvent.click(page.getByRole("button", { name: "Work actions", exact: true }));
@@ -61,7 +61,7 @@ test("a hollow stop asks before switching, and only the question's Make active s
   await userEvent.click(menuMake);
   await expect.poll(question).not.toBeNull();
   await expect.element(make).toHaveFocus();
-  expect(bridge.requests("inf:accounts:pin")).toEqual([]);
+  expect(bridge.requests("miko:accounts:pin")).toEqual([]);
   await userEvent.keyboard("{Escape}");
   await expect.poll(question).toBeNull();
   await expect.element(stop).toHaveFocus();
@@ -69,6 +69,6 @@ test("a hollow stop asks before switching, and only the question's Make active s
   await userEvent.keyboard(" ");
   await expect.poll(question).not.toBeNull();
   await userEvent.click(make);
-  expect(bridge.requests("inf:accounts:pin")).toEqual([[ANTIGRAVITY_PROVIDER_ID, "acct_agy_work"]]);
+  expect(bridge.requests("miko:accounts:pin")).toEqual([[ANTIGRAVITY_PROVIDER_ID, "acct_agy_work"]]);
   await expect.poll(question).toBeNull();
 });

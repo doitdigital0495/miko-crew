@@ -265,7 +265,7 @@ describe("the Claude crewmate's coding session", () => {
   });
 
   it("resumes a session the client has recorded", async () => {
-    const configDir = scratchDir("infinitary-claude-coding-");
+    const configDir = scratchDir("miko-crew-claude-coding-");
     const recorded = "0b7e3a52-5f1c-4c7e-9d3a-2f6b8e1c4a90";
     const project = join(configDir, "projects", encodeClaudeProjectDir(baseSpec.cwd));
     mkdirSync(project, { recursive: true });
@@ -439,7 +439,7 @@ describe("the Claude crewmate's coding session", () => {
     });
 
     it("resumes on the model the client swapped out, never the one it swapped in", async () => {
-      const configDir = scratchDir("infinitary-claude-coding-");
+      const configDir = scratchDir("miko-crew-claude-coding-");
       const project = join(configDir, "projects", encodeClaudeProjectDir(baseSpec.cwd));
       mkdirSync(project, { recursive: true });
       const swapped = "0b7e3a52-5f1c-4c7e-9d3a-2f6b8e1c4a90";
@@ -577,7 +577,7 @@ describe("the Claude crewmate's coding session", () => {
   it("speaks its own tools by their bare names", async () => {
     const { factory } = scriptedQuery({
       onInput: answering(() => [
-        says.toolCall("call-1", "mcp__infinitary__note_progress"),
+        says.toolCall("call-1", "mcp__mikocrew__note_progress"),
         says.toolResult("call-1"),
         result({ cost: 0.01, input: 10, output: 2 }),
       ]),
@@ -1002,7 +1002,7 @@ describe("the Claude crewmate's coding session", () => {
     // The vault account is bookkeeping: whichever Claude account binds a
     // crewmate, the client runs on the machine's default login, never an
     // account dir of the app's.
-    const store = scratchDir("infinitary-claude-default-");
+    const store = scratchDir("miko-crew-claude-default-");
     const factory = scriptedClaudeFactory({
       configDir: store,
       query: scriptedQuery({

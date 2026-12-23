@@ -15,9 +15,9 @@ describe("a line break between Chinese or Japanese sentences draws nothing", () 
   it("joins Chinese sentences, as on the Simplified Chinese home page", () => {
     assert.deepEqual(
       joinSentenceLines([
-        "Infinitary 是你自己的 AI 工作室。\n它是一款适用于 macOS 和 Linux 的桌面应用。\n你只与一位大副交谈，由一队 AI 船员完成工作。",
+        "Miko Crew 是你自己的 AI 工作室。\n它是一款适用于 macOS 和 Linux 的桌面应用。\n你只与一位大副交谈，由一队 AI 船员完成工作。",
       ]),
-      ["Infinitary 是你自己的 AI 工作室。它是一款适用于 macOS 和 Linux 的桌面应用。你只与一位大副交谈，由一队 AI 船员完成工作。"],
+      ["Miko Crew 是你自己的 AI 工作室。它是一款适用于 macOS 和 Linux 的桌面应用。你只与一位大副交谈，由一队 AI 船员完成工作。"],
     );
   });
 
@@ -71,8 +71,8 @@ describe("a line break between Chinese or Japanese sentences draws nothing", () 
       ["パネルには、各自動化の状態と次の実行が一覧表示されます。1 つをクリックすると、設定でそれが開きます。"],
     );
     assert.deepEqual(
-      joinSentenceLines(["次に起動したときに一等航海士を開きます。\n「ターミナル」から自分で起動した Infinitary の横にあるウインドウ"]),
-      ["次に起動したときに一等航海士を開きます。「ターミナル」から自分で起動した Infinitary の横にあるウインドウ"],
+      joinSentenceLines(["次に起動したときに一等航海士を開きます。\n「ターミナル」から自分で起動した Miko Crew の横にあるウインドウ"]),
+      ["次に起動したときに一等航海士を開きます。「ターミナル」から自分で起動した Miko Crew の横にあるウインドウ"],
     );
     assert.deepEqual(
       joinSentenceLines([
@@ -94,7 +94,7 @@ describe("every other language keeps its space between sentence lines", () => {
   });
 
   it("keeps English's space", () => {
-    const english = "Infinitary is your own AI studio.\nIt is a desktop app for macOS and Linux.\nYou talk to one first mate, and a crew of AI crewmates does the work.";
+    const english = "Miko Crew is your own AI studio.\nIt is a desktop app for macOS and Linux.\nYou talk to one first mate, and a crew of AI crewmates does the work.";
     assert.deepEqual(joinSentenceLines([english]), [english]);
   });
 

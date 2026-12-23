@@ -18,7 +18,7 @@ import { pressKey } from "./windowKeys";
  * no accounts or shared resources.
  */
 test("Done counts the week's closed work before reading it, and lists it once opened", async () => {
-  const userDataDir = scratchDir("infinitary-board-closed-");
+  const userDataDir = scratchDir("miko-crew-board-closed-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   seedTask(tasks, {

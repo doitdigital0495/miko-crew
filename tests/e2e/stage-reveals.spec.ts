@@ -59,7 +59,7 @@ function seededCard(
 }
 
 async function launchWithCards(cards: ReturnType<typeof seededCard>[]) {
-  const userDataDir = scratchDir("infinitary-next-card-");
+  const userDataDir = scratchDir("miko-crew-next-card-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   for (const card of cards) store.upsert(card);
@@ -141,7 +141,7 @@ test("under reduced motion a new reply arrives without moving, and stays after a
 // INF-3155, the captain: "when all the cards are already read, dismissing the
 // current card should reveal the next one, not going back to the first".
 test("with every card read, a close reveals the next card or at the last the one before it, and hiding a record the oldest card", async () => {
-  const userDataDir = scratchDir("infinitary-reveal-first-");
+  const userDataDir = scratchDir("miko-crew-reveal-first-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const records = ["harbour", "tides"].map((id) =>
@@ -354,7 +354,7 @@ test("a reply under a lone card keeps its body as the captain left it", async ()
 
 for (const held of ["record", "past"] as const) {
   test(`Hide on a ${held} reuses the prepared first live card despite an unread arrival`, async () => {
-    const userDataDir = scratchDir("infinitary-hide-successor-");
+    const userDataDir = scratchDir("miko-crew-hide-successor-");
     const db = openDatabase(userDataDir);
     const tasks = new TaskService({ db, strict: true });
     const task = seedTask(tasks, {

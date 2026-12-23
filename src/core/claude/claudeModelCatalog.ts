@@ -43,14 +43,14 @@ export const CATALOG_TIMEOUT_MS = 90_000;
 
 /**
  * A context-window variant marker: the client offers `claude-opus-5-5[1m]` for
- * the same model Infinitary routes to as `claude-opus-5-5`. It selects a window,
+ * the same model Miko Crew routes to as `claude-opus-5-5`. It selects a window,
  * not a different model, so it is not drift.
  */
 const CONTEXT_VARIANT = /\[[^\]]*\]$/;
 
 /**
  * A dated snapshot: `claude-haiku-4-5-20251001` is today's build of the
- * family Infinitary names as `claude-haiku-4-5`. CLAUDE_MODELS deliberately
+ * family Miko Crew names as `claude-haiku-4-5`. CLAUDE_MODELS deliberately
  * names families (the client resolves them to the current build), so a check
  * that demanded the date would fail on every point release - which is a
  * broken guard, not a caught drift.
@@ -58,7 +58,7 @@ const CONTEXT_VARIANT = /\[[^\]]*\]$/;
 const DATED_SNAPSHOT = /-\d{8}$/;
 
 /**
- * One catalog row as the runnable model id Infinitary would name. The client's
+ * One catalog row as the runnable model id Miko Crew would name. The client's
  * own `resolvedModel` is the authority where it is given ("sonnet" ->
  * "claude-sonnet-5"); a row that does not resolve is taken at its `value`,
  * which is the id the client would accept for it either way.
@@ -143,7 +143,7 @@ function aliasName(id: string, label: string): string | undefined {
 }
 
 /**
- * The catalog as Infinitary's runtime read keeps it (docs/model-lists.md): one
+ * The catalog as Miko Crew's runtime read keeps it (docs/model-lists.md): one
  * row per distinct model, named as CLAUDE_MODELS names it where it does,
  * else by the client's own label - an alias row's label with the model's
  * version added where the label leaves it out.

@@ -18,7 +18,7 @@ import {
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
-type UpdateAnswer = InvokeResponse<"inf:devices:update">;
+type UpdateAnswer = InvokeResponse<"miko:devices:update">;
 
 test("an earlier update's password question and the Ubuntu worker's each stay with their own flow", async () => {
   const bridge = fakeBridge(freshHome());
@@ -40,10 +40,10 @@ test("an earlier update's password question and the Ubuntu worker's each stay wi
   const studioAddress = studio.remoteLogin as string;
   const studioAnswer = held<UpdateAnswer>();
   let workerAnswer = held<UpdateAnswer>();
-  bridge.answer("inf:devices:list", [worker, studio]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:update", (deviceId: string) =>
+  bridge.answer("miko:devices:list", [worker, studio]);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:update", (deviceId: string) =>
     deviceId === studio.id ? studioAnswer.promise : workerAnswer.promise,
   );
   await openSize();
@@ -58,7 +58,7 @@ test("an earlier update's password question and the Ubuntu worker's each stay wi
       m.settingsDevicesMatchNamed({ device: "Mac Studio" }),
     ),
   );
-  await expect.poll(() => bridge.requests("inf:devices:update")).toEqual([[studio.id, {}]]);
+  await expect.poll(() => bridge.requests("miko:devices:update")).toEqual([[studio.id, {}]]);
   await selectDevice(worker.id);
   await userEvent.click(
     button(
@@ -66,7 +66,7 @@ test("an earlier update's password question and the Ubuntu worker's each stay wi
       m.settingsDevicesMatchNamed({ device: "Ubuntu worker" }),
     ),
   );
-  await expect.poll(() => bridge.requests("inf:devices:update")).toHaveLength(2);
+  await expect.poll(() => bridge.requests("miko:devices:update")).toHaveLength(2);
 
   // The worker's address was refused on its own: its form opens prefilled, saying why.
   const why = ["Another account answered at sam@ubuntu.local.", "Check the address."];
@@ -78,7 +78,7 @@ test("an earlier update's password question and the Ubuntu worker's each stay wi
   // The worker's password question arrives, then the Studio's; neither takes the other's place.
   workerAnswer = held<UpdateAnswer>();
   await userEvent.click(button(form, "Try again"));
-  await expect.poll(() => bridge.requests("inf:devices:update")).toHaveLength(3);
+  await expect.poll(() => bridge.requests("miko:devices:update")).toHaveLength(3);
   workerAnswer.resolve({ asks: "password", address, for: "update", deviceId: worker.id });
   const workerQuestion = await shown(
     `[data-worker-update="mini"] [data-device-password-question="${address}"]`,
@@ -98,7 +98,7 @@ test("an earlier update's password question and the Ubuntu worker's each stay wi
   await userEvent.type(workerQuestion.querySelector("input") as HTMLInputElement, "worker-pw");
   await userEvent.click(button(workerQuestion, "Update"));
   await expect
-    .poll(() => bridge.requests("inf:devices:update").at(-1))
+    .poll(() => bridge.requests("miko:devices:update").at(-1))
     .toEqual([worker.id, { password: "worker-pw", address }]);
   workerAnswer.resolve(worker);
   await gone('[data-worker-update="mini"]');
@@ -106,6 +106,6 @@ test("an earlier update's password question and the Ubuntu worker's each stay wi
   await userEvent.type(studioQuestion.querySelector("input") as HTMLInputElement, "studio-pw");
   await userEvent.click(button(studioQuestion, "Update"));
   await expect
-    .poll(() => bridge.requests("inf:devices:update").at(-1))
+    .poll(() => bridge.requests("miko:devices:update").at(-1))
     .toEqual([studio.id, { password: "studio-pw" }]);
 });

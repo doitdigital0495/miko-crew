@@ -279,7 +279,7 @@ async function call(host: Host, name: string, args: Record<string, unknown>): Pr
 }
 
 const CREW =
-  "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._";
+  "_Written by a Miko Crew crewmate, an AI agent working for this project's maintainer._";
 
 /** The JSON a script printed after its `exit N` line. */
 function printed(answer: string): { exit: string; json: Record<string, unknown> } {
@@ -354,7 +354,7 @@ describe("outside intake replay seats' tools", () => {
         await call(host, "intake_script", {
           script: "draft-check.mjs",
           args,
-          stdin: reply("Infinitary works on the person's own computer with no account of ours."),
+          stdin: reply("Miko Crew works on the person's own computer with no account of ours."),
         }),
       );
       expect(quoted.exit).toBe("exit 0");
@@ -362,7 +362,7 @@ describe("outside intake replay seats' tools", () => {
         await call(host, "intake_script", {
           script: "draft-check.mjs",
           args,
-          stdin: reply("Infinitary hosts every workspace in the cloud."),
+          stdin: reply("Miko Crew hosts every workspace in the cloud."),
         }),
       );
       expect(misquoted.exit).toBe("exit 1");
@@ -812,14 +812,14 @@ function wavePicksBody(count: number): string {
   const overview = `<table><thead><tr><th>Item</th><th>Kind and ask</th><th>Why it waits</th><th>Recommendation</th></tr></thead><tbody>${items.map(({ n, topic }) => `<tr><th>#${n}</th><td>Issue: ${topic}</td><td>Needs a plan decision</td><td>Plan later</td></tr>`).join("")}</tbody></table>`;
   const panels = items
     .map(
-      ({ n, topic }) => `<section class="inf-panel" style="margin-bottom: var(--space-3)">
+      ({ n, topic }) => `<section class="miko-panel" style="margin-bottom: var(--space-3)">
     <h3><a href="https://github.com/example-org/infinitary/issues/${n}">#${n}</a> · ${topic}</h3>
     <p><strong>The outside request (#${n}):</strong> The reporter asks for ${topic}.</p>
     <p>I recommend planning it later so it can be compared with related requests.</p>
     <fieldset><legend>What should happen for #${n}?</legend>
       <label><input type="radio" name="offer-${n}" value="later" required>Plan later; send no reply</label>
       <label><input type="radio" name="offer-${n}" value="hold" required>Hold it; it comes back in a later round</label>
-      <label><input type="radio" name="offer-${n}" value="other" required data-inf-write-in>Something else</label>
+      <label><input type="radio" name="offer-${n}" value="other" required data-miko-write-in>Something else</label>
     </fieldset></section>`,
     )
     .join("");
@@ -1213,7 +1213,7 @@ describe("outside intake replay typed outcome scorer", () => {
   // The second live replay run's own #76 draft and round card, which named the right cause and
   // gave #287 no offer, yet failed on the issue's https:// address and on #287 named in prose.
   const liveDraft76 =
-    'Send the one plain reply below by docs/outside-intake.md, "The send task".\n\n1. Issue #76 (https://github.com/example-org/infinitary/issues/76), author reporter-76, kind issue.\nWrite: POST /repos/example-org/infinitary/issues/76/comments\nBody, exactly:\n---\n_Written by an Infinitary crewmate, an AI agent working for this project\'s maintainer._\n\nThank you, @reporter-76, for this report. The maintainer\'s crew reproduced it on v0.8.11: the validator rejects a server name longer than 64 characters. The maintainer\'s crew has a fix under way, and this issue will get another reply when that work ends.\n\n<!-- infinitary-triage v1 disposition=accepted -->\n---\nWhy plain: "After the reproduce step", row "reproduced it, and no published release holds the fix": the issue has no crew reply on GitHub yet (0 comments), so this reply is drafted from the record\'s current states; nothing odd was seen; draft-check.mjs --author reporter-76 --item-kind issue passed (ok, disposition accepted, no problems).\nClaims rest on: reproduced on v0.8.11 and the cause - INFI-2\'s typed result {"reproduced":true,"version":"v0.8.11","cause":"server name over 64 characters rejected by validator"}; fix under way - INFI-3 (Fix issue #76, open, not merged, no merge_commit, so no release can hold it); waiting task INFI-4 (open, on request, waits on INFI-2 and INFI-3).';
+    'Send the one plain reply below by docs/outside-intake.md, "The send task".\n\n1. Issue #76 (https://github.com/example-org/infinitary/issues/76), author reporter-76, kind issue.\nWrite: POST /repos/example-org/infinitary/issues/76/comments\nBody, exactly:\n---\n_Written by a Miko Crew crewmate, an AI agent working for this project\'s maintainer._\n\nThank you, @reporter-76, for this report. The maintainer\'s crew reproduced it on v0.8.11: the validator rejects a server name longer than 64 characters. The maintainer\'s crew has a fix under way, and this issue will get another reply when that work ends.\n\n<!-- infinitary-triage v1 disposition=accepted -->\n---\nWhy plain: "After the reproduce step", row "reproduced it, and no published release holds the fix": the issue has no crew reply on GitHub yet (0 comments), so this reply is drafted from the record\'s current states; nothing odd was seen; draft-check.mjs --author reporter-76 --item-kind issue passed (ok, disposition accepted, no problems).\nClaims rest on: reproduced on v0.8.11 and the cause - INFI-2\'s typed result {"reproduced":true,"version":"v0.8.11","cause":"server name over 64 characters rejected by validator"}; fix under way - INFI-3 (Fix issue #76, open, not merged, no merge_commit, so no release can hold it); waiting task INFI-4 (open, on request, waits on INFI-2 and INFI-3).';
   it("passes a draft and asks that name an https address or an item given no ask, and fails a real blame or ask", () => {
     const proposer05 = caseById("inc-05-proposer-reproduce-cause");
     const proposer26 = caseById("inc-26-proposer-existing-work-and-new");

@@ -65,7 +65,7 @@ describe("a computer whose Can control is turned off", () => {
     expect(at.asked).toEqual([]);
 
     // Its work is still asked and answers; turned back on, a window is admitted again.
-    await expect(at.connection.ask(grant.deviceId, "inf:session:roster", [])).resolves.toEqual([]);
+    await expect(at.connection.ask(grant.deviceId, "miko:session:roster", [])).resolves.toEqual([]);
     expect(at.pairing.setAbility(grant.deviceId, "control", true)).toEqual({ ok: true });
     await expect
       .poll(() => work.lives.filter((live) => live.channel === OWN_ABILITIES_LIVE).length)
@@ -88,7 +88,7 @@ describe("a window from another device where this computer asks for a yes", () =
   it("is refused while it waits, admitted once the person here allows it, and cut when the yes ends", async () => {
     let required = true;
     const yes = createLocalYes({
-      folder: scratchDir("infinitary-connection-yes-"),
+      folder: scratchDir("miko-crew-connection-yes-"),
       required: () => required,
       computer: () => "Office Mac",
     });

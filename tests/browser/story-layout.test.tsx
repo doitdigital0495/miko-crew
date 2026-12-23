@@ -51,7 +51,7 @@ async function picturesDecoded(title: string): Promise<number> {
 
 test("a saved story pairs the states of each view and preserves the old drawing", async () => {
   const bridge = fakeBridge(await seededHome({ legacy: LEGACY, table: TABLE, views: VIEWS }));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await page.viewport(1280, 1800);
   await openWindow(bridge);
 

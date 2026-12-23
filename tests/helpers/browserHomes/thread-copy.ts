@@ -7,7 +7,7 @@ const CARD_ID = "thread-copy";
 type Input = { title: string; reply: string; answer: string };
 
 /** The card's thread, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /**
  * A step only the captain can do, with the captain's question under it and

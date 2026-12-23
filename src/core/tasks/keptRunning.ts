@@ -20,7 +20,7 @@ import { runStop, STOP_TIME_MS } from "./leftoverPrograms";
  * approved plan, piece 2): the jobs the captain asked to keep past their
  * task's close, as the home records them (`KeptJobs`), and each one's own
  * check and remove, run on the computer the job runs on - here as a close
- * runs a stop, or there through `inf:computer:kept-job`. A remove that ran
+ * runs a stop, or there through `miko:computer:kept-job`. A remove that ran
  * cleanly takes the job off the record and its kept folder with it; one
  * that did not finish keeps the job listed with how it went.
  */
@@ -211,7 +211,7 @@ function runKeptCommand(
 }
 
 /**
- * A computer that runs work's answer to `inf:computer:kept-job`: the
+ * A computer that runs work's answer to `miko:computer:kept-job`: the
  * command the home sent, run in the job's kept folder, which must be one
  * folder directly in this computer's own kept folder. A remove that ran
  * cleanly takes the folder with it.

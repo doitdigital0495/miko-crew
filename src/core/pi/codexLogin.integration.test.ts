@@ -21,7 +21,7 @@ describe("Codex oauth login", () => {
 
   it("asks for a login method instead of hanging with no follow-up", async () => {
     process.env.PI_OFFLINE = "1";
-    const dir = scratchDir("infinitary-codex-login-");
+    const dir = scratchDir("miko-crew-codex-login-");
     const runtime = await createModelRuntime({
       authPath: join(dir, "auth.json"),
       modelsPath: join(dir, "models.json"),

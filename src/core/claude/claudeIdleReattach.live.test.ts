@@ -134,7 +134,7 @@ function cached({ usage, requests }: { usage: Usage; requests: number }): string
 
 describe.runIf(LIVE)("a crewmate's Claude client let go while it waits, on this login", () => {
   it("reattaches with its conversation, cache, files, folder and background work intact", async () => {
-    const home = scratchDir("infinitary-claude-reattach-live-");
+    const home = scratchDir("miko-crew-claude-reattach-live-");
     const folder = join(home, "worktree");
     mkdirSync(folder, { recursive: true });
     const cwd = realpathSync(folder);
@@ -155,7 +155,7 @@ describe.runIf(LIVE)("a crewmate's Claude client let go while it waits, on this 
     });
     const crewmate = (folder: string) =>
       crewmateSessionSpec(
-        appPathsFor(scratchDir("infinitary-claude-reattach-live-app-")),
+        appPathsFor(scratchDir("miko-crew-claude-reattach-live-app-")),
         {
           ...crewmateToolDelegate(),
           machineId: LOCAL_MACHINE_ID,

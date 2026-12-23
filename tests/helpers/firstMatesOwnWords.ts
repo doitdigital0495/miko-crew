@@ -60,7 +60,7 @@ export const CAPTAIN = captainLine(`Keep the harbour site on ${HERE.this}.`);
 /** A project's move back to the first mate's computer, which says it and here as places (INF-3676). */
 export const RUNS_HERE = runsOnSaid("harbour-site", null, true);
 
-/** A computer on an older Infinitary, whose update card the first mate's computer writes itself. */
+/** A computer on an older Miko Crew, whose update card the first mate's computer writes itself. */
 const OLDER: DeviceUpdateNudgeFacts = {
   deviceId: "old-studio",
   name: "Mac Studio",
@@ -179,25 +179,25 @@ function captainLine(text: string): Omit<FeedLine, "at"> {
 
 /** A core's answer in its own words to a request that has one, or undefined. */
 export function answerInOwnWords(channel: string): unknown {
-  if (channel === "inf:feed:recent")
+  if (channel === "miko:feed:recent")
     return [
       { kind: "info", text: SAID.note, at: 1, taskKey: "HAR-1", event: "note", saidHere: true },
       { ...CAPTAIN, at: 2 },
     ] satisfies FeedLine[];
-  if (channel === "inf:tasks:detail") return ownRecord();
-  if (channel === "inf:cards:list") return ownCards();
-  if (channel === "inf:cards:show") return ownCards()[0];
-  if (channel === "inf:cards:show-past") return pastUpdateCard();
-  if (channel === "inf:cards:open-page") return { refusal: SAID.openPage };
-  if (channel === "inf:browser:reopen") return { ok: false, text: SAID.reopen };
-  if (channel === "inf:browser:stop") throw new Error(SAID.stop);
+  if (channel === "miko:tasks:detail") return ownRecord();
+  if (channel === "miko:cards:list") return ownCards();
+  if (channel === "miko:cards:show") return ownCards()[0];
+  if (channel === "miko:cards:show-past") return pastUpdateCard();
+  if (channel === "miko:cards:open-page") return { refusal: SAID.openPage };
+  if (channel === "miko:browser:reopen") return { ok: false, text: SAID.reopen };
+  if (channel === "miko:browser:stop") throw new Error(SAID.stop);
   return undefined;
 }
 
 /** The reads that carry a task's record and the cards the first mate's computer wrote itself. */
 export const OWN_READS = [
-  ["inf:tasks:detail", ["harbour"]],
-  ["inf:cards:list", []],
-  ["inf:cards:show", ["card-device-update"]],
-  ["inf:cards:show-past", ["card-device-update"]],
+  ["miko:tasks:detail", ["harbour"]],
+  ["miko:cards:list", []],
+  ["miko:cards:show", ["card-device-update"]],
+  ["miko:cards:show-past", ["card-device-update"]],
 ] as const;

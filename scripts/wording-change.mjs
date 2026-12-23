@@ -121,7 +121,7 @@ function drawLine(runs, mark) {
 }
 
 function drawSide(lines, mark, absent) {
-  if (lines.length === 0) return `<p class="inf-muted" style="margin:0">${absent}</p>`;
+  if (lines.length === 0) return `<p class="miko-muted" style="margin:0">${absent}</p>`;
   return lines.map((runs) => `<p style="margin:0 0 var(--space-1)">${drawLine(runs, mark)}</p>`).join("");
 }
 
@@ -134,7 +134,7 @@ export function drawCard(passages) {
   const rows = passages
     .map(
       (passage) =>
-        `<p class="inf-mono inf-muted" style="grid-column:1 / -1;margin:var(--space-2) 0 0;font-size:11px">${escape(where(passage))}</p>` +
+        `<p class="miko-mono miko-muted" style="grid-column:1 / -1;margin:var(--space-2) 0 0;font-size:11px">${escape(where(passage))}</p>` +
         `<div style="${cell}">${drawSide(passage.before, "del", "Not there before")}</div>` +
         `<div style="${cell}">${drawSide(passage.after, "ins", "Removed")}</div>`,
     )
@@ -142,7 +142,7 @@ export function drawCard(passages) {
   return [
     `<figure aria-label="${TITLE}, removed words struck through and added words highlighted" style="margin:0">`,
     `<div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-1) var(--space-4)">`,
-    `<p class="inf-muted" style="margin:0">Before</p><p class="inf-muted" style="margin:0">After</p>`,
+    `<p class="miko-muted" style="margin:0">Before</p><p class="miko-muted" style="margin:0">After</p>`,
     rows,
     `</div>`,
     `</figure>`,

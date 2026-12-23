@@ -28,7 +28,7 @@ import {
 const SYSTEM_PATH = "/usr/bin:/bin:/usr/sbin:/sbin";
 
 function scratch(): string {
-  return scratchDir("infinitary-hostenv-");
+  return scratchDir("miko-crew-hostenv-");
 }
 
 function runAsChild(command: string): Promise<string> {

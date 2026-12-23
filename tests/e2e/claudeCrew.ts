@@ -115,7 +115,7 @@ function writeQuotaFixture(
   allowance: ClaudeAllowance = { percentRemaining: 80 },
   other?: OtherClaude,
 ): string {
-  const dir = scratchDir("infinitary-quota-fixture-");
+  const dir = scratchDir("miko-crew-quota-fixture-");
   if (catalog)
     writeFileSync(
       join(dir, "models.json"),
@@ -202,7 +202,7 @@ export async function launchClaudeCrew(
     otherClaude?: OtherClaude;
   } = {},
 ): Promise<LaunchedApp> {
-  const userDataDir = options.userDataDir ?? scratchDir("infinitary-e2e-");
+  const userDataDir = options.userDataDir ?? scratchDir("miko-crew-e2e-");
   const relaunch = existsSync(join(userDataDir, "accounts", "registry.json"));
   if (!relaunch) seedAccounts(userDataDir, options.otherClaude);
   const launched = await launchSignedInClaude(CLAUDE_CREW_ACCOUNT, {

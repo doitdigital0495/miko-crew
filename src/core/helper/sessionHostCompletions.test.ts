@@ -58,7 +58,7 @@ function computer(dir: string, writer?: OutboxTransportFactory) {
     bind: async () => ({ backend: "pi", runtime }),
     log: () => {},
     ask: async (channel, args) => {
-      if (channel !== "inf:work:events") return { text: `${channel} done` };
+      if (channel !== "miko:work:events") return { text: `${channel} done` };
       const [{ events }] = args as [{ events: PlacedEventRecord[] }];
       for (const { event } of events)
         if (event.type === "tool_observation" && event.fact.kind === "completed")
@@ -68,7 +68,7 @@ function computer(dir: string, writer?: OutboxTransportFactory) {
     },
   });
   host.reached();
-  const open = () => host.answer("inf:session:open", [{ orderId: "open:1", task: TASK, spec }]);
+  const open = () => host.answer("miko:session:open", [{ orderId: "open:1", task: TASK, spec }]);
   return { host, open, sent };
 }
 
@@ -76,14 +76,14 @@ function computer(dir: string, writer?: OutboxTransportFactory) {
 // completion's hand-over to the outbox writer and that writer's sync left its
 // number in no file, and the home read the next one as a gap.
 it("still holds a completion the app was killed over before the disk had it, and sends it under its own number", async () => {
-  const dir = scratchDir("infinitary-completion-kill-");
-  const killed = scratchDir("infinitary-completion-killed-");
+  const dir = scratchDir("miko-crew-completion-kill-");
+  const killed = scratchDir("miko-crew-completion-killed-");
   const disk = stallsAtCompletion();
   const before = computer(dir, disk.factory);
   try {
     await before.open();
     model([{ tools: [{ name: "report", args: { text: "The header is done." } }] }]);
-    await before.host.answer("inf:session:prompt", [
+    await before.host.answer("miko:session:prompt", [
       { orderId: "rows:5", task: TASK, text: "Go." },
     ]);
     await expect.poll(disk.stalled).toBe(true);

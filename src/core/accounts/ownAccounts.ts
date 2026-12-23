@@ -350,7 +350,7 @@ export function ownAllowance(
 
   // A Claude account's usage credential is the login in its own config
   // folder, read by that folder's exact Keychain name (`keychainServiceFor`).
-  // Every other sensed account resolves through its Pi runtime. Infinitary
+  // Every other sensed account resolves through its Pi runtime. Miko Crew
   // never mints Anthropic OAuth.
   const resolve = async (
     accountId: string,

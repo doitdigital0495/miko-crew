@@ -45,16 +45,16 @@ test("a first reply that opens the thread beside a full card leaves it following
     messages.push({ id: messages.length + 1, cardId: CARD_ID, who, text, at: Date.now() });
   // The core records the captain's reply and answers with the thread; the
   // first mate's acknowledgement comes a push later.
-  bridge.answer("inf:cards:reply", (_cardId, reply) => {
+  bridge.answer("miko:cards:reply", (_cardId, reply) => {
     add("captain", typeof reply === "string" ? reply : (reply.text ?? ""));
     void (async () => {
       await later();
       add("firstmate", ACK);
-      bridge.push("inf:cards:thread", thread());
+      bridge.push("miko:cards:thread", thread());
     })();
     return thread();
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();

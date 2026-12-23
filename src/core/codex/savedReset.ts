@@ -11,7 +11,7 @@ import type { CodexCliCheck } from "./codexCli";
  * Using one of a Codex account's saved resets (docs/codex-client.md): the
  * installed Codex CLI's app-server, with its home in the account's own
  * folder, signs in as that ChatGPT account with Codex's own sign-in the
- * first time, checks it is the same account Infinitary's sign-in names,
+ * first time, checks it is the same account Miko Crew's sign-in names,
  * and uses the saved reset that expires first.
  *
  * A used reset cannot be given back, so each attempt's key is saved before
@@ -26,7 +26,7 @@ const ANSWER_WITHIN_MS = 60_000;
 /** How long a sign-in waits for the browser when nothing stops it sooner. */
 const SIGN_IN_WITHIN_MS = 15 * 60_000;
 
-/** Where a person uses a saved reset without Infinitary. */
+/** Where a person uses a saved reset without Miko Crew. */
 const RESET_SITE = "chatgpt.com";
 
 /** One attempt to use a reset, kept on the account until Codex answers it clearly. */
@@ -37,14 +37,14 @@ export type SavedResetReach = {
   check: () => Promise<CodexCliCheck>;
   /** The account's Codex home, created if it is missing; only the account's store writes it. */
   home: (accountId: string) => string;
-  /** The ChatGPT account id Infinitary's own sign-in for this account names, when it can say. */
+  /** The ChatGPT account id Miko Crew's own sign-in for this account names, when it can say. */
   ownAccountId: (accountId: string) => Promise<string | undefined>;
   attempt: {
     read: (accountId: string) => SavedResetAttempt | undefined;
     save: (accountId: string, attempt: SavedResetAttempt) => void;
     clear: (accountId: string) => void;
   };
-  /** Infinitary's own version, as it greets Codex. */
+  /** Miko Crew's own version, as it greets Codex. */
   version: string;
   start?: StartCodexProcess;
 };
@@ -132,7 +132,7 @@ async function inHome<T>(
 
 /**
  * Starts Codex in the account's home, signed in as the same ChatGPT account
- * Infinitary's own sign-in names, with its allowance as Codex read it. The
+ * Miko Crew's own sign-in names, with its allowance as Codex read it. The
  * caller closes the server; a refusal closes it here.
  */
 async function openVerified(

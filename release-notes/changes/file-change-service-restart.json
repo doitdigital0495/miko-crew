@@ -4,7 +4,7 @@
       "id": "file-change-service-restart",
       "kind": "feature",
       "title": "Find and reclaim memory used by a Mac’s file change service",
-      "body": "Infinitary tells you when a Mac’s file change service uses more than 1 GB of memory. You can restart it from the card with macOS administrator approval. Infinitary saves a diagnostic first, then checks how much memory the service gave back.",
+      "body": "Miko Crew tells you when a Mac’s file change service uses more than 1 GB of memory. You can restart it from the card with macOS administrator approval. Miko Crew saves a diagnostic first, then checks how much memory the service gave back.",
       "area": "devices",
       "picture": {
         "dark": "file-change-service-restart-dark.webp",

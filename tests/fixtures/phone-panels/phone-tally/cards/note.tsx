@@ -1,5 +1,5 @@
-import type { PanelProps, StoreValue } from "@infinitary/contracts";
-import { Button, Input } from "@infinitary/ui";
+import type { PanelProps, StoreValue } from "@mikocrew/contracts";
+import { Button, Input } from "@mikocrew/ui";
 import { useEffect, useState } from "react";
 
 /**

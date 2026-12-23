@@ -16,7 +16,7 @@ describe("the remotes a move carries", () => {
   // A move that read `git remote get-url` carried the rewritten https address,
   // so the new home asked to change a project saved with its SSH address.
   it("carries each remote's saved address, not the one an insteadOf rule rewrites it to", async () => {
-    const repo = join(scratchDir("infinitary-move-remotes-"), "infra");
+    const repo = join(scratchDir("miko-crew-move-remotes-"), "infra");
     execFileSync("git", ["init", "--initial-branch=main", repo], { stdio: "pipe" });
     run(repo, "config", "url.https://github.com/.insteadOf", "git@github.com:");
     run(repo, "remote", "add", "origin", "git@github.com:o/infra.git");

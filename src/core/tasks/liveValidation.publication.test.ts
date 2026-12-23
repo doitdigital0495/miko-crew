@@ -14,7 +14,7 @@ import { decideValidation, earlyPublication, recordValidation } from "./liveVali
 const first = "4365027177a119085e76c23eafed3da2dc70430f";
 const second = "14bad1988fae5a2f2a78b7cb3d0fdd12cde9b7e8";
 const third = "3851c9710cf926b09aea44ad4a2f30ce6606678f";
-const branch = { repoId: "b3483155", branch: "inf/managed-remote-access-narrow-d71d" };
+const branch = { repoId: "b3483155", branch: "miko/managed-remote-access-narrow-d71d" };
 const scenario: ValidationScenario = {
   id: "local-only-start",
   source: "Turning on the managed switch stops every remote connection.",
@@ -33,7 +33,7 @@ const publish = {
   scenario: scenario.id,
   action: "Publish the reviewed narrow branch so its desktop journey runs on the exact source",
   destination:
-    "GitHub repository infinitary-labs/infinitary-apps, branch inf/managed-remote-access-narrow-d71d",
+    "GitHub repository infinitary-labs/infinitary-apps, branch miko/managed-remote-access-narrow-d71d",
   audience: "People who can read the public repository, branch and its ordinary checks",
   visibility: "others" as const,
   persistent: true,
@@ -162,7 +162,7 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
 
   it("asks again for another branch, project, destination or audience", () => {
     const cleared = clear(published(), second);
-    const moved = { repoId: branch.repoId, branch: "inf/managed-remote-access-wider-d71d" };
+    const moved = { repoId: branch.repoId, branch: "miko/managed-remote-access-wider-d71d" };
     expect(() => recordValidation(cleared, start(), at(second, moved))).toThrow(
       "Another branch or project asks with a new request",
     );
@@ -195,7 +195,7 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
     // still names the branch it started on; the covering refusal and the
     // start both read the branch the version is published from.
     const cleared = clear(published(), second);
-    const elsewhere = { repoId: branch.repoId, branch: "inf/managed-remote-access-wider-d71d" };
+    const elsewhere = { repoId: branch.repoId, branch: "miko/managed-remote-access-wider-d71d" };
     const asked = { ...publish, id: "another-publication", head: second };
     expect(
       recordValidation(
@@ -245,7 +245,7 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
     expect(earlyPublication(cleared, second, false, branch)?.request.id).toBe(publish.id);
     expect(earlyPublication(cleared, second, false)).toBeUndefined();
     expect(
-      earlyPublication(cleared, second, false, { ...branch, branch: "inf/another-branch" }),
+      earlyPublication(cleared, second, false, { ...branch, branch: "miko/another-branch" }),
     ).toBeUndefined();
     // Once the branch was published, a change with nothing open, such as one
     // that merges in a batch, keeps its own route instead of opening a draft.
@@ -296,7 +296,7 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
                 if (!cleared && version === first) shaped.reviews = [];
                 const context = at(version, {
                   repoId: sameProject ? branch.repoId : "a0000001",
-                  branch: sameBranch ? branch.branch : "inf/another-branch",
+                  branch: sameBranch ? branch.branch : "miko/another-branch",
                 });
                 const usable =
                   version === first

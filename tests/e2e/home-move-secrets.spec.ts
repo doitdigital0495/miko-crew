@@ -80,7 +80,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   test.setTimeout(300_000);
   const TOKEN = "ya29.invented-moved-calendar";
   const SECRET = { ref: "planning-calendar", label: "Planning calendar", environment: "Personal" };
-  const proDir = scratchDir("infinitary-home-move-secrets-pro-");
+  const proDir = scratchDir("miko-crew-home-move-secrets-pro-");
   const approvalKey = () => {
     const pair = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
     const key = pair.publicKey.export({ format: "der", type: "spki" }).toString("base64");
@@ -232,7 +232,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   );
   await expect(enrollment).toHaveCount(0);
 
-  const miniRoot = scratchDir("infinitary-home-move-secrets-mini-");
+  const miniRoot = scratchDir("miko-crew-home-move-secrets-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
   const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));

@@ -445,7 +445,7 @@ export async function approvalHost(
   const appActions = test.appActions ?? [];
   const connected = [
     ...(knowledge
-      ? ["inf:knowledge:directions", "inf:knowledge:direction", "inf:knowledge:direction:set"]
+      ? ["miko:knowledge:directions", "miko:knowledge:direction", "miko:knowledge:direction:set"]
       : []),
     ...appActions.flatMap((action) => [ACTIONS[action].change, ACTIONS[action].current]),
   ].filter((channel): channel is string => typeof channel === "string");
@@ -955,5 +955,5 @@ export async function approvalHost(
 
 /** A card's body without the host's plan strips (`placePlanStrips`), which sit inside the author's words. */
 function withoutPlanStrips(body: string): string {
-  return body.replace(/<section class="inf-plan-(?:parts|steps)" data-inf-plan-(?:parts|steps)>.*?<\/section>/gs, "");
+  return body.replace(/<section class="miko-plan-(?:parts|steps)" data-miko-plan-(?:parts|steps)>.*?<\/section>/gs, "");
 }

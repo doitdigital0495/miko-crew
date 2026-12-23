@@ -31,7 +31,7 @@ function signIns(reply: Reply) {
   const pushed: ForgesView[] = [];
   const asked: { url: string; body: string }[] = [];
   const service = new ForgeSignIns({
-    store: new ForgeSignInStore(join(scratchDir("infinitary-gitlab-oauth-"), "forges")),
+    store: new ForgeSignInStore(join(scratchDir("miko-crew-gitlab-oauth-"), "forges")),
     providers: [],
     servers: [
       createGitLabServer({

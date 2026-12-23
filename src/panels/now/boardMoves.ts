@@ -3,7 +3,7 @@ import type {
   PanelTaskDetail,
   PanelTaskMove,
   PanelTaskRow,
-} from "@infinitary/contracts";
+} from "@mikocrew/contracts";
 import {
   DROP_TASK_LABEL,
   dropConfirmLead,
@@ -13,7 +13,7 @@ import {
   dropWaitingLine,
   PIN_WORDS,
   taskStatusOf,
-} from "@infinitary/ui";
+} from "@mikocrew/ui";
 import type { BoardColumn, BoardLane } from "./boardTiles";
 import * as m from "./messages.generated";
 import { isCardOnly } from "./rows";

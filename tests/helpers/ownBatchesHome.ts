@@ -74,7 +74,7 @@ export function home(
 ) {
   const db = freshDatabase();
   const tasks = new TaskService({ db, strict: true });
-  const repos = new RepoRegistry(db, join(scratchDir("infinitary-own-batches-"), "fleet"));
+  const repos = new RepoRegistry(db, join(scratchDir("miko-crew-own-batches-"), "fleet"));
   seedProject(db, {
     id: REPO,
     name: "meter",

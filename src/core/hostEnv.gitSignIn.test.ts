@@ -29,7 +29,7 @@ let tls: { key: string; cert: string };
 let server: Server | undefined;
 
 beforeAll(() => {
-  const dir = scratchDir("infinitary-git-tls-");
+  const dir = scratchDir("miko-crew-git-tls-");
   execFileSync(
     "openssl",
     [
@@ -76,7 +76,7 @@ async function challengingHost(): Promise<{ port: number; auths: string[] }> {
 }
 
 function setup(signedIn: boolean, port: number) {
-  const home = scratchDir("infinitary-git-home-");
+  const home = scratchDir("miko-crew-git-home-");
   const store = new ForgeSignInStore(join(home, "forges"));
   if (signedIn) {
     store.write("127.0.0.1", { token: "gho_app_sign_in", scopes: [], login: "o", createdAt: 1 });

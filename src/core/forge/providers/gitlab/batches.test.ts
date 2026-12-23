@@ -396,7 +396,7 @@ it.each(["write", "unmerged-write", "fallback", "unreadable"] as const)(
     const home = setup({ merge: true, rebase: false, squash: false });
     const change = {
       taskId: "date-parser",
-      branch: "inf/date-parser",
+      branch: "miko/date-parser",
       head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
       title: "fix(parser): read dates with a time zone",
       body: "Read the written time zone.",

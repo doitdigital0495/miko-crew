@@ -124,15 +124,15 @@ export const computerForgesSchema = z.object({
   ),
   /**
    * The kinds of server it signs in to by an address there, with a key or,
-   * for GitLab, a browser code (`inf:sign-ins:forge-key`,
-   * `inf:sign-ins:forge-browser`): GitHub Enterprise and GitLab. Absent from
+   * for GitLab, a browser code (`miko:sign-ins:forge-key`,
+   * `miko:sign-ins:forge-browser`): GitHub Enterprise and GitLab. Absent from
    * a computer without `computer-forge-servers`, which signs in to
    * github.com alone.
    */
   servers: z.array(forgeServerViewSchema).optional(),
   /**
    * GitHub CLI is installed there, so its GitHub row offers "Use GitHub CLI"
-   * (`inf:sign-ins:forge-cli`). An older computer that leaves it out
+   * (`miko:sign-ins:forge-cli`). An older computer that leaves it out
    * offers the code alone; major 15 includes this capability.
    */
   githubCli: z.boolean().optional(),
@@ -286,7 +286,7 @@ export const signInStepSchema = z.discriminatedUnion("kind", [
     accountId: z.string().optional(),
     /**
      * What using one of the account's saved Codex resets came to
-     * (`inf:sign-ins:use-saved-reset`), on a use that ended with a clear
+     * (`miko:sign-ins:use-saved-reset`), on a use that ended with a clear
      * answer; its outcome is then `signed-in`, which an older view reads as
      * a flow that ended as asked.
      */
@@ -299,7 +299,7 @@ export type SignInStep = z.infer<typeof signInStepSchema>;
 
 /** The orders a home asks a computer that runs work about its sign-ins. */
 export const signInOrders = {
-  "inf:sign-ins:list": {
+  "miko:sign-ins:list": {
     effect: "read",
     request: z.tuple([]),
     response: computerSignInsSchema,
@@ -308,9 +308,9 @@ export const signInOrders = {
    * Starts a sign-in there: a new account, or `accountId` again, with
    * `another` with another account of its provider's
    * (`computer-sign-in-another.md`). It answers
-   * once it has started; its steps and its end come as `inf:work:sign-in`.
+   * once it has started; its steps and its end come as `miko:work:sign-in`.
    */
-  "inf:sign-ins:start": {
+  "miko:sign-ins:start": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -325,7 +325,7 @@ export const signInOrders = {
     response: okSchema,
   },
   /** What the captain typed or chose for one prompt, sent once; `null` stops the sign-in. */
-  "inf:sign-ins:answer": {
+  "miko:sign-ins:answer": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -336,7 +336,7 @@ export const signInOrders = {
     ]),
     response: okSchema,
   },
-  "inf:sign-ins:cancel": {
+  "miko:sign-ins:cancel": {
     effect: "change",
     request: z.tuple([z.object({ signInId: signInIdSchema })]),
     response: okSchema,
@@ -348,7 +348,7 @@ export const signInOrders = {
    * pasted code, kept when it did not. A computer older than this answers
    * without it.
    */
-  "inf:sign-ins:remove": {
+  "miko:sign-ins:remove": {
     effect: "change",
     request: z.tuple([z.object({ accountId: z.string().min(1).max(256) })]),
     response: okSchema.extend({ login: machineLoginOutcomeSchema.optional() }),
@@ -357,9 +357,9 @@ export const signInOrders = {
    * Starts the computer's own sign-in where projects live (GitHub's device
    * flow), there, from `FORGE_SIGN_INS_SINCE`. Its code to read comes as a
    * `notice` step and its end as `ended`; nothing is typed, and
-   * `inf:sign-ins:cancel` stops it.
+   * `miko:sign-ins:cancel` stops it.
    */
-  "inf:sign-ins:forge": {
+  "miko:sign-ins:forge": {
     effect: "change",
     request: z.tuple([z.object({ signInId: signInIdSchema, host: forgeHostSchema })]),
     response: okSchema,
@@ -371,7 +371,7 @@ export const signInOrders = {
    * program's path. No token crosses; the answer says only whether it was
    * kept. Offered where its forges say `githubCli`.
    */
-  "inf:sign-ins:forge-cli": {
+  "miko:sign-ins:forge-cli": {
     effect: "change",
     request: z.tuple([z.object({ host: forgeHostSchema })]),
     response: forgeCliSignInResultSchema,
@@ -383,7 +383,7 @@ export const signInOrders = {
    * in that computer's store; the answer says whether the host answered for
    * it, never the key.
    */
-  "inf:sign-ins:forge-key": {
+  "miko:sign-ins:forge-key": {
     effect: "change",
     request: z.tuple([forgeKeySignInSchema]),
     response: forgeKeySignInResultSchema,
@@ -392,20 +392,20 @@ export const signInOrders = {
    * Starts GitLab's browser code sign-in there with a public application the
    * person registered on that host, from `computer-forge-servers`. Its code
    * to read comes as a `notice` step and its end as `ended`, as
-   * `inf:sign-ins:forge`'s do.
+   * `miko:sign-ins:forge`'s do.
    */
-  "inf:sign-ins:forge-browser": {
+  "miko:sign-ins:forge-browser": {
     effect: "change",
     request: z.tuple([forgeBrowserSignInSchema.extend({ signInId: signInIdSchema })]),
     response: okSchema,
   },
-  "inf:sign-ins:commit-identity": {
+  "miko:sign-ins:commit-identity": {
     effect: "change",
     request: z.tuple([forgeHostSchema, commitIdentitySchema.nullable(), z.string().length(64)]),
     response: okSchema,
   },
   /** Signs that computer out where a project lives: its sign-in there is deleted. */
-  "inf:sign-ins:forge-out": {
+  "miko:sign-ins:forge-out": {
     effect: "change",
     request: z.tuple([z.object({ host: forgeHostSchema })]),
     response: okSchema,
@@ -415,19 +415,19 @@ export const signInOrders = {
    * from `CUSTOM_API_SIGN_INS_SINCE`. The address is read here, so localhost
    * is this computer. The key and headers ride once inside `custom-connect`
    * and are kept only in this computer's store. Disconnect reuses
-   * `inf:sign-ins:remove`.
+   * `miko:sign-ins:remove`.
    */
-  "inf:sign-ins:custom-address": {
+  "miko:sign-ins:custom-address": {
     effect: "read",
     request: z.tuple([z.string().max(4096)]),
     response: customApiAddressSchema,
   },
-  "inf:sign-ins:custom-profiles": {
+  "miko:sign-ins:custom-profiles": {
     effect: "read",
     request: z.tuple([]),
     response: z.array(customCapabilityProfileSchema),
   },
-  "inf:sign-ins:custom-review": {
+  "miko:sign-ins:custom-review": {
     effect: "read",
     request: z.tuple([
       z.string().max(4096),
@@ -436,32 +436,32 @@ export const signInOrders = {
     ]),
     response: customApiReviewSchema,
   },
-  "inf:sign-ins:custom-connect": {
+  "miko:sign-ins:custom-connect": {
     effect: "change",
     request: z.tuple([customApiConnectInputSchema]),
     response: customApiConnectResultSchema,
   },
-  "inf:sign-ins:custom-check": {
+  "miko:sign-ins:custom-check": {
     effect: "change",
     request: z.tuple([z.string().min(1).max(128), z.string().min(1).max(256)]),
     response: customApiViewSchema,
   },
-  "inf:sign-ins:custom-discover": {
+  "miko:sign-ins:custom-discover": {
     effect: "change",
     request: z.tuple([z.string().min(1).max(128)]),
     response: z.array(customListedModelSchema),
   },
-  "inf:sign-ins:custom-cancel": {
+  "miko:sign-ins:custom-cancel": {
     effect: "change",
     request: z.tuple([z.string().min(1).max(128)]),
     response: okSchema,
   },
-  "inf:sign-ins:custom-save": {
+  "miko:sign-ins:custom-save": {
     effect: "change",
     request: z.tuple([z.string().min(1).max(128), z.boolean()]),
     response: customApiViewSchema,
   },
-  "inf:sign-ins:custom-recheck": {
+  "miko:sign-ins:custom-recheck": {
     effect: "change",
     request: z.tuple([z.string().min(1).max(256)]),
     response: customApiViewSchema,
@@ -472,7 +472,7 @@ export const signInOrders = {
    * `custom-connection-from-home`: whole each time, so one left out is gone
    * from the home. No key or secret header value crosses.
    */
-  "inf:sign-ins:custom-definitions": {
+  "miko:sign-ins:custom-definitions": {
     effect: "change",
     request: z.tuple([z.array(customHomeDefinitionSchema).max(32)]),
     response: okSchema,
@@ -483,7 +483,7 @@ export const signInOrders = {
    * `computer-keep-going`. Only the account id and the switch cross; its
    * rows reach the home as that computer's sign-ins, whole.
    */
-  "inf:sign-ins:keep-going": {
+  "miko:sign-ins:keep-going": {
     effect: "change",
     request: z.tuple([z.object({ accountId: z.string().min(1).max(256), on: z.boolean() })]),
     response: okSchema,
@@ -495,7 +495,7 @@ export const signInOrders = {
    * the person's Save, and its rows reach the home as that computer's
    * sign-ins, whole.
    */
-  "inf:sign-ins:allowance-reader": {
+  "miko:sign-ins:allowance-reader": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -512,7 +512,7 @@ export const signInOrders = {
    * projects. Its rows reach the home as that computer's sign-ins, whole,
    * and the home's routing reads the limit from them.
    */
-  "inf:sign-ins:use-on": {
+  "miko:sign-ins:use-on": {
     effect: "change",
     request: z.tuple([
       z.object({ accountId: z.string().min(1).max(256), projects: useOnSchema.nullable() }),
@@ -526,13 +526,13 @@ export const signInOrders = {
    * crewmate's report as its provider's refusal. Its rows reach the home as
    * that computer's sign-ins, whole, so the home routes no crew work there.
    */
-  "inf:sign-ins:hold-refused": {
+  "miko:sign-ins:hold-refused": {
     effect: "change",
     request: z.tuple([z.object({ accountId: z.string().min(1).max(256) })]),
     response: okSchema,
   },
   /** Ends a refusal on one of that computer's own accounts on the captain's word (`AccountVault.tryAgain`). */
-  "inf:sign-ins:try-again": {
+  "miko:sign-ins:try-again": {
     effect: "change",
     request: z.tuple([z.object({ accountId: z.string().min(1).max(256) })]),
     response: okSchema,
@@ -542,13 +542,13 @@ export const signInOrders = {
    * own accounts: runs the command once there and answers what it read,
    * saving nothing (the contract change `allowance-reader`).
    */
-  "inf:sign-ins:allowance-reader-check": {
+  "miko:sign-ins:allowance-reader-check": {
     effect: "change",
     request: z.tuple([z.object({ command: allowanceReaderCommandSchema })]),
     response: allowanceReaderCheckSchema,
   },
   /** Extends a limited account’s list on its own computer (`project-setup-account-choices`). */
-  "inf:sign-ins:allow-new-project": {
+  "miko:sign-ins:allow-new-project": {
     effect: "change",
     request: z.tuple([
       z.strictObject({
@@ -564,7 +564,7 @@ export const signInOrders = {
    * `computer-account-settings`. Its rows reach the home as that computer's
    * sign-ins, whole, so its routing there reads the same switch and pin.
    */
-  "inf:sign-ins:rename": {
+  "miko:sign-ins:rename": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -574,13 +574,13 @@ export const signInOrders = {
     ]),
     response: okSchema,
   },
-  "inf:sign-ins:set-enabled": {
+  "miko:sign-ins:set-enabled": {
     effect: "change",
     request: z.tuple([z.object({ accountId: z.string().min(1).max(256), enabled: z.boolean() })]),
     response: okSchema,
   },
   /** One account per provider crew work prefers there; null clears it. */
-  "inf:sign-ins:pin": {
+  "miko:sign-ins:pin": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -594,10 +594,10 @@ export const signInOrders = {
    * Uses one of that computer's own Codex accounts' saved resets there
    * (docs/codex-client.md), from the contract change `use-saved-reset`. It
    * answers once it has started; with `signIn`, Codex may sign in to the
-   * account, its link and paste-back prompt coming as `inf:work:sign-in`
+   * account, its link and paste-back prompt coming as `miko:work:sign-in`
    * steps, and the end is a `signed-in` step carrying `savedReset`.
    */
-  "inf:sign-ins:use-saved-reset": {
+  "miko:sign-ins:use-saved-reset": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -613,10 +613,10 @@ export const signInOrders = {
    * on or off there (docs/quota.md, "Saved resets on their own"), from the
    * contract change `auto-saved-resets`. It answers once it has started;
    * turning it on with `signIn` lets Codex sign in to the account first, its
-   * link and paste-back prompt coming as `inf:work:sign-in` steps, and the
+   * link and paste-back prompt coming as `miko:work:sign-in` steps, and the
    * end is a `signed-in` step once the switch is saved.
    */
-  "inf:sign-ins:use-saved-resets": {
+  "miko:sign-ins:use-saved-resets": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -633,13 +633,13 @@ export const signInOrders = {
    * tick (`computer-account-settings`); the reading reaches the home as
    * that computer's sign-ins, whole, and this answers once it is read.
    */
-  "inf:sign-ins:read-allowance": {
+  "miko:sign-ins:read-allowance": {
     effect: "change",
     request: z.tuple([]),
     response: okSchema,
   },
 } as const satisfies Record<
-  `inf:sign-ins:${string}`,
+  `miko:sign-ins:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 
@@ -661,24 +661,24 @@ export function isSignInOrderChannel(channel: string): channel is SignInOrderCha
  * into `invokeContract` (src/shared/channels/work.ts) with `reach: "work"`.
  */
 export const signInWorkRequests = {
-  "inf:work:sign-in": {
+  "miko:work:sign-in": {
     effect: "change",
     request: z.tuple([z.object({ signInId: signInIdSchema, step: signInStepSchema })]),
     response: okSchema,
   },
-  "inf:work:sign-ins": {
+  "miko:work:sign-ins": {
     effect: "change",
     request: z.tuple([computerSignInsSchema]),
     response: okSchema,
   },
 } as const satisfies Record<
-  `inf:work:${string}`,
+  `miko:work:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 
 /** A view never starts a sign-in whose older home cannot publish its current state. */
 export const REMOTE_SIGN_IN_UPDATE_NOTE =
-  "Update Infinitary where your first mate lives to sign in here.";
+  "Update Miko Crew where your first mate lives to sign in here.";
 
 /** A remote sign-in's complete public state, owned by the home, never a typed answer. */
 export const deviceSignInFlowSchema = z
@@ -951,17 +951,17 @@ export function deviceSignedOutLine(event: {
     case "signed-out":
       return {
         kind: "info",
-        text: `Infinitary signed ${who} out of the ${provider} login it made.`,
+        text: `Miko Crew signed ${who} out of the ${provider} login it made.`,
       };
     case "kept":
       return {
         kind: "info",
-        text: `Infinitary stopped using ${who}'s ${provider} login. It stays, since Infinitary did not make it.`,
+        text: `Miko Crew stopped using ${who}'s ${provider} login. It stays, since Miko Crew did not make it.`,
       };
     case "not-signed-out":
       return {
         kind: "warn",
-        text: `Infinitary stopped using ${who}'s ${provider} login, but could not sign it out.`,
+        text: `Miko Crew stopped using ${who}'s ${provider} login, but could not sign it out.`,
       };
     default:
       return { kind: "info", text: `${who} is signed out of ${provider}.` };

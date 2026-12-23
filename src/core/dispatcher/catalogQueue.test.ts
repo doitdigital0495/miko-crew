@@ -53,7 +53,7 @@ describe("catalogQueue", () => {
     let stuckSettled = false;
     void queue
       .enqueue(
-        "inf:repos:configure",
+        "miko:repos:configure",
         { kind: "firstmate", wake: "captain", action: "project-settings" },
         () => new Promise<string>(() => {}),
       )
@@ -62,7 +62,7 @@ describe("catalogQueue", () => {
       });
 
     let laterRan = false;
-    const later = queue.enqueue("inf:settings:notifications:set", { kind: "captain" }, async () => {
+    const later = queue.enqueue("miko:settings:notifications:set", { kind: "captain" }, async () => {
       laterRan = true;
       return "applied";
     });
@@ -70,7 +70,7 @@ describe("catalogQueue", () => {
     await vi.advanceTimersByTimeAsync(250);
     expect(laterRan).toBe(false);
     expect(logs).toHaveLength(1);
-    expect(logs[0]).toContain("inf:repos:configure");
+    expect(logs[0]).toContain("miko:repos:configure");
     expect(logs[0]).toContain("firstmate (project-settings, wake: captain)");
 
     await vi.advanceTimersByTimeAsync(750);
@@ -90,7 +90,7 @@ describe("catalogQueue", () => {
 
     let finishSignIn!: (value: string) => void;
     const signIn = queue.enqueue(
-      "inf:accounts:sign-in",
+      "miko:accounts:sign-in",
       { kind: "captain" },
       () =>
         new Promise<string>((resolve) => {
@@ -98,7 +98,7 @@ describe("catalogQueue", () => {
         }),
     );
 
-    const later = queue.enqueue("inf:settings:notifications:set", { kind: "captain" }, async () => {
+    const later = queue.enqueue("miko:settings:notifications:set", { kind: "captain" }, async () => {
       return "applied";
     });
 
@@ -110,14 +110,14 @@ describe("catalogQueue", () => {
 
     let failSignIn!: (error: Error) => void;
     const failingLong = queue.enqueue(
-      "inf:accounts:add",
+      "miko:accounts:add",
       { kind: "captain" },
       () =>
         new Promise<string>((_resolve, reject) => {
           failSignIn = reject;
         }),
     );
-    const afterFailing = queue.enqueue("inf:settings:notifications:set", undefined, () => "ok");
+    const afterFailing = queue.enqueue("miko:settings:notifications:set", undefined, () => "ok");
 
     await vi.advanceTimersByTimeAsync(1_000);
     await expect(afterFailing).resolves.toBe("ok");
@@ -125,7 +125,7 @@ describe("catalogQueue", () => {
     failSignIn(new Error("sign-in cancelled"));
     await expect(failingLong).rejects.toThrow("sign-in cancelled");
     expect(
-      logs.some((line) => line.includes("inf:accounts:sign-in") && line.includes("captain")),
+      logs.some((line) => line.includes("miko:accounts:sign-in") && line.includes("captain")),
     ).toBe(true);
   });
 
@@ -139,7 +139,7 @@ describe("catalogQueue", () => {
     });
 
     const first = queue.enqueue(
-      "inf:repos:configure",
+      "miko:repos:configure",
       { kind: "captain" },
       () =>
         new Promise<string>((resolve) => {
@@ -147,7 +147,7 @@ describe("catalogQueue", () => {
         }),
     );
     const second = queue.enqueue(
-      "inf:automation:save",
+      "miko:automation:save",
       { kind: "firstmate", wake: "captain", action: "automation-edit" },
       () =>
         new Promise<string>((resolve) => {
@@ -173,7 +173,7 @@ describe("catalogQueue", () => {
     });
 
     const value = await queue.enqueue(
-      "inf:settings:notifications:set",
+      "miko:settings:notifications:set",
       undefined,
       async () => true,
     );
@@ -253,7 +253,7 @@ describe("createCoreDispatcher catalogTail queue bounds", () => {
       },
     });
 
-    const slowChange = dispatch("inf:repos:configure", ["r1", { autonomy: true }], {
+    const slowChange = dispatch("miko:repos:configure", ["r1", { autonomy: true }], {
       kind: "firstmate",
       wake: "captain",
       action: "project-settings",
@@ -261,14 +261,14 @@ describe("createCoreDispatcher catalogTail queue bounds", () => {
       projectWords: true,
     });
 
-    const next = dispatch("inf:settings:notifications:set", [true], { kind: "captain" });
+    const next = dispatch("miko:settings:notifications:set", [true], { kind: "captain" });
 
     await vi.advanceTimersByTimeAsync(250);
     expect(notificationsEnabled).toBe(false);
     expect(
       logs.some(
         (line) =>
-          line.includes("inf:repos:configure") &&
+          line.includes("miko:repos:configure") &&
           line.includes("firstmate (project-settings, wake: captain)") &&
           line.includes("still holding the queue"),
       ),
@@ -280,7 +280,7 @@ describe("createCoreDispatcher catalogTail queue bounds", () => {
     expect(
       logs.some(
         (line) =>
-          line.includes("inf:repos:configure") && line.includes("exceeded the 1s queue time limit"),
+          line.includes("miko:repos:configure") && line.includes("exceeded the 1s queue time limit"),
       ),
     ).toBe(true);
 

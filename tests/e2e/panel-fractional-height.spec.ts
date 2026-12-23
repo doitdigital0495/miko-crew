@@ -15,7 +15,7 @@ const PANEL = `[data-side-panel="${PANEL_ID}"]`;
 const SCROLLER = `${PANEL} [data-side-panel-body]`;
 
 function drawingSource(size: "content" | "fill"): string {
-  const source = join(scratchDir("infinitary-panel-fractional-source-"), "fractional-drawing");
+  const source = join(scratchDir("miko-crew-panel-fractional-source-"), "fractional-drawing");
   cpSync(join(process.cwd(), "tests/fixtures/frame-realm/fractional"), source, { recursive: true });
   const path = join(source, "manifest.json");
   writeFileSync(path, JSON.stringify({ ...JSON.parse(readFileSync(path, "utf8")), size }));

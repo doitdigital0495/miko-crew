@@ -7,7 +7,7 @@ import type { HomeRead } from "../browserFreshHome";
 const CARD_ID = "card-head-narrow-review-1";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /** What the card-head-narrow test's story reads back. */
 type Words = { title: string; card: string; model: string };

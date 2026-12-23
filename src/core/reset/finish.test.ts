@@ -17,14 +17,14 @@ import {
 
 /**
  * Finishing a reset at the next start (docs/reset.md, "At the next start"):
- * the captain's ask that Reset Infinitary takes the app back to how it was
+ * the captain's ask that Reset Miko Crew takes the app back to how it was
  * just installed "no matter what", so a start cut off at any step carries on
  * at the next and a fresh folder is never wiped by an old mark.
  */
 
 function place() {
-  const parent = scratchDir("inf-reset-finish-");
-  const dataDir = join(parent, "Infinitary");
+  const parent = scratchDir("miko-reset-finish-");
+  const dataDir = join(parent, "Miko Crew");
   mkdirSync(join(dataDir, "crewmates"), { recursive: true });
   writeFileSync(join(dataDir, "crewmates", "work.txt"), "saved\n");
   return { parent, dataDir };
@@ -152,7 +152,7 @@ describe("finishing a reset at the next start", () => {
     expect(readResetMark(dataDir)).toMatchObject({ stage: "moved", asideTries: 2 });
     expect(await finishReset(dataDir, seams())).toEqual({ kind: "done", left: [] });
     expect(existsSync(resetMarkPath(dataDir))).toBe(false);
-    expect(readdirSync(parent)).toEqual(["Infinitary"]);
+    expect(readdirSync(parent)).toEqual(["Miko Crew"]);
     expect(existsSync(join(dataDir, "fresh.txt"))).toBe(true);
   });
 

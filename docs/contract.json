@@ -1,5 +1,5 @@
 {
-  "title": "Infinitary client contract",
+  "title": "Miko Crew client contract",
   "generated": "Generated from src/shared/ipc.ts, src/shared/work.ts and src/shared/connection.ts by scripts/generate-contract.ts. Do not edit; run pnpm generate:contract.",
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "protocolVersion": "16.0.0",
@@ -1112,7 +1112,7 @@
     }
   },
   "requests": {
-    "inf:app:healthcheck": {
+    "miko:app:healthcheck": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -1161,7 +1161,7 @@
         ]
       }
     },
-    "inf:converse": {
+    "miko:converse": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -1342,7 +1342,7 @@
         ]
       }
     },
-    "inf:conversation:take-back": {
+    "miko:conversation:take-back": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -1429,7 +1429,7 @@
         ]
       }
     },
-    "inf:conversation:state": {
+    "miko:conversation:state": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -1449,7 +1449,7 @@
         ]
       }
     },
-    "inf:conversation:last-turn": {
+    "miko:conversation:last-turn": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -1652,7 +1652,7 @@
         ]
       }
     },
-    "inf:conversation:thread": {
+    "miko:conversation:thread": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -2403,7 +2403,7 @@
         ]
       }
     },
-    "inf:pictures:sent": {
+    "miko:pictures:sent": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -2554,7 +2554,7 @@
         ]
       }
     },
-    "inf:task:abort": {
+    "miko:task:abort": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -2581,7 +2581,7 @@
         ]
       }
     },
-    "inf:task:delete": {
+    "miko:task:delete": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -2608,7 +2608,7 @@
         ]
       }
     },
-    "inf:task:steer": {
+    "miko:task:steer": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -3046,7 +3046,7 @@
         ]
       }
     },
-    "inf:task:interrupt": {
+    "miko:task:interrupt": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -3095,7 +3095,7 @@
         ]
       }
     },
-    "inf:task:run": {
+    "miko:task:run": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -3218,7 +3218,7 @@
         ]
       }
     },
-    "inf:task:close-done": {
+    "miko:task:close-done": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -3251,7 +3251,7 @@
         ]
       }
     },
-    "inf:task:pin": {
+    "miko:task:pin": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -3318,7 +3318,7 @@
         ]
       }
     },
-    "inf:task:tags": {
+    "miko:task:tags": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -3376,7 +3376,7 @@
         ]
       }
     },
-    "inf:task:move-options": {
+    "miko:task:move-options": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -3455,7 +3455,7 @@
         ]
       }
     },
-    "inf:task:move": {
+    "miko:task:move": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -3530,7 +3530,7 @@
         ]
       }
     },
-    "inf:task:switch-options": {
+    "miko:task:switch-options": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -3674,7 +3674,7 @@
         ]
       }
     },
-    "inf:task:switch-model": {
+    "miko:task:switch-model": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -3775,7 +3775,7 @@
         ]
       }
     },
-    "inf:repos:list": {
+    "miko:repos:list": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -6191,7 +6191,7 @@
         }
       }
     },
-    "inf:repos:setup": {
+    "miko:repos:setup": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -8765,7 +8765,7 @@
         ]
       }
     },
-    "inf:repos:offer-folder": {
+    "miko:repos:offer-folder": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -8820,7 +8820,7 @@
         ]
       }
     },
-    "inf:repos:removal": {
+    "miko:repos:removal": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -8870,7 +8870,7 @@
         ]
       }
     },
-    "inf:repos:remove": {
+    "miko:repos:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -8901,7 +8901,7 @@
         ]
       }
     },
-    "inf:repos:move": {
+    "miko:repos:move": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -9002,7 +9002,7 @@
         ]
       }
     },
-    "inf:repos:configure": {
+    "miko:repos:configure": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -11632,7 +11632,7 @@
         ]
       }
     },
-    "inf:repos:apply-file-settings": {
+    "miko:repos:apply-file-settings": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -14056,7 +14056,7 @@
         ]
       }
     },
-    "inf:repos:batch-answer": {
+    "miko:repos:batch-answer": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -14144,7 +14144,7 @@
         ]
       }
     },
-    "inf:repos:batch-control": {
+    "miko:repos:batch-control": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -14229,7 +14229,7 @@
         ]
       }
     },
-    "inf:batches:list": {
+    "miko:batches:list": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -14960,7 +14960,7 @@
         ]
       }
     },
-    "inf:repos:folder": {
+    "miko:repos:folder": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -14984,7 +14984,7 @@
         ]
       }
     },
-    "inf:repos:folder:set": {
+    "miko:repos:folder:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -15023,7 +15023,7 @@
         ]
       }
     },
-    "inf:computers:presence": {
+    "miko:computers:presence": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -15058,7 +15058,7 @@
         }
       }
     },
-    "inf:computers:resources": {
+    "miko:computers:resources": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -15923,7 +15923,7 @@
         ]
       }
     },
-    "inf:devices:list": {
+    "miko:devices:list": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -16448,7 +16448,7 @@
         }
       }
     },
-    "inf:devices:invite": {
+    "miko:devices:invite": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -16562,7 +16562,7 @@
         ]
       }
     },
-    "inf:devices:add": {
+    "miko:devices:add": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -17228,7 +17228,7 @@
         ]
       }
     },
-    "inf:devices:home-at": {
+    "miko:devices:home-at": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -17615,7 +17615,7 @@
         ]
       }
     },
-    "inf:devices:home-at-cancel": {
+    "miko:devices:home-at-cancel": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -17645,7 +17645,7 @@
         ]
       }
     },
-    "inf:devices:nearby": {
+    "miko:devices:nearby": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -17713,7 +17713,7 @@
         ]
       }
     },
-    "inf:devices:update": {
+    "miko:devices:update": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -18449,7 +18449,7 @@
         ]
       }
     },
-    "inf:home-move:ready": {
+    "miko:home-move:ready": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -18658,7 +18658,7 @@
         ]
       }
     },
-    "inf:home-move:start": {
+    "miko:home-move:start": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -18711,7 +18711,7 @@
         ]
       }
     },
-    "inf:home-move:now": {
+    "miko:home-move:now": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -18890,7 +18890,7 @@
         ]
       }
     },
-    "inf:home-move:cancel": {
+    "miko:home-move:cancel": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -18916,7 +18916,7 @@
         ]
       }
     },
-    "inf:home-move:start-here": {
+    "miko:home-move:start-here": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -18942,7 +18942,7 @@
         ]
       }
     },
-    "inf:home-move:look-for-space": {
+    "miko:home-move:look-for-space": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -18983,7 +18983,7 @@
         ]
       }
     },
-    "inf:standby:list": {
+    "miko:standby:list": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -19083,7 +19083,7 @@
         ]
       }
     },
-    "inf:standby:saved-addresses": {
+    "miko:standby:saved-addresses": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -19130,7 +19130,7 @@
         }
       }
     },
-    "inf:standby:name": {
+    "miko:standby:name": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -19167,7 +19167,7 @@
         ]
       }
     },
-    "inf:standby:keep-secrets": {
+    "miko:standby:keep-secrets": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -19201,7 +19201,7 @@
         ]
       }
     },
-    "inf:standby:ready": {
+    "miko:standby:ready": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -19379,7 +19379,7 @@
         ]
       }
     },
-    "inf:standby:keep-home": {
+    "miko:standby:keep-home": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -19413,7 +19413,7 @@
         ]
       }
     },
-    "inf:standby:other-home": {
+    "miko:standby:other-home": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -19484,7 +19484,7 @@
         ]
       }
     },
-    "inf:devices:rename": {
+    "miko:devices:rename": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -19524,7 +19524,7 @@
         ]
       }
     },
-    "inf:devices:set-ability": {
+    "miko:devices:set-ability": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -19589,7 +19589,7 @@
         ]
       }
     },
-    "inf:devices:own-name": {
+    "miko:devices:own-name": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -19617,7 +19617,7 @@
         ]
       }
     },
-    "inf:devices:tailscale:get": {
+    "miko:devices:tailscale:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -19703,7 +19703,7 @@
         ]
       }
     },
-    "inf:devices:tailscale:devices": {
+    "miko:devices:tailscale:devices": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -19814,7 +19814,7 @@
         }
       }
     },
-    "inf:devices:tailscale:set": {
+    "miko:devices:tailscale:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -19920,7 +19920,7 @@
         ]
       }
     },
-    "inf:devices:tailscale:logout": {
+    "miko:devices:tailscale:logout": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -20022,7 +20022,7 @@
         ]
       }
     },
-    "inf:work:tailscale": {
+    "miko:work:tailscale": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -20136,7 +20136,7 @@
         ]
       }
     },
-    "inf:work:policy": {
+    "miko:work:policy": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -21056,7 +21056,7 @@
         ]
       }
     },
-    "inf:view:tailscale": {
+    "miko:view:tailscale": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -21170,7 +21170,7 @@
         ]
       }
     },
-    "inf:devices:phone-tailscale": {
+    "miko:devices:phone-tailscale": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -21210,7 +21210,7 @@
         ]
       }
     },
-    "inf:devices:remove": {
+    "miko:devices:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -21747,7 +21747,7 @@
         ]
       }
     },
-    "inf:devices:push": {
+    "miko:devices:push": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -21857,7 +21857,7 @@
         ]
       }
     },
-    "inf:devices:fold": {
+    "miko:devices:fold": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -22408,7 +22408,7 @@
         ]
       }
     },
-    "inf:devices:carry-on": {
+    "miko:devices:carry-on": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -22453,7 +22453,7 @@
         ]
       }
     },
-    "inf:devices:keep": {
+    "miko:devices:keep": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -22983,7 +22983,7 @@
         ]
       }
     },
-    "inf:devices:update-later": {
+    "miko:devices:update-later": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -23003,7 +23003,7 @@
         "type": "boolean"
       }
     },
-    "inf:devices:restart": {
+    "miko:devices:restart": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -23088,7 +23088,7 @@
         ]
       }
     },
-    "inf:devices:try-again": {
+    "miko:devices:try-again": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -23117,7 +23117,7 @@
         ]
       }
     },
-    "inf:view:answer": {
+    "miko:view:answer": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -23185,7 +23185,7 @@
         ]
       }
     },
-    "inf:devices:work-setup": {
+    "miko:devices:work-setup": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -23244,7 +23244,7 @@
         ]
       }
     },
-    "inf:devices:fix-work": {
+    "miko:devices:fix-work": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -23272,7 +23272,7 @@
         ]
       }
     },
-    "inf:devices:app-follow": {
+    "miko:devices:app-follow": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -23346,7 +23346,7 @@
         ]
       }
     },
-    "inf:devices:update-app": {
+    "miko:devices:update-app": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -23374,7 +23374,7 @@
         ]
       }
     },
-    "inf:devices:change-address": {
+    "miko:devices:change-address": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -23970,7 +23970,7 @@
         ]
       }
     },
-    "inf:devices:shown": {
+    "miko:devices:shown": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -23990,7 +23990,7 @@
         ]
       }
     },
-    "inf:devices:stop": {
+    "miko:devices:stop": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -24019,7 +24019,7 @@
         ]
       }
     },
-    "inf:devices:addresses": {
+    "miko:devices:addresses": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -24195,7 +24195,7 @@
         ]
       }
     },
-    "inf:devices:address:set": {
+    "miko:devices:address:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -24386,189 +24386,7 @@
         ]
       }
     },
-    "inf:devices:added-address:add": {
-      "effect": "change",
-      "reach": "views",
-      "request": {
-        "type": "array",
-        "prefixItems": [
-          {
-            "type": "string"
-          }
-        ],
-        "items": false,
-        "minItems": 1,
-        "maxItems": 1
-      },
-      "response": {
-        "type": "object",
-        "properties": {
-          "addresses": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "address": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 64
-                },
-                "network": {
-                  "type": "string",
-                  "enum": [
-                    "local",
-                    "private"
-                  ]
-                }
-              },
-              "required": [
-                "address",
-                "network"
-              ]
-            }
-          },
-          "chosen": {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 64
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "current": {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 64
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "name": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 253
-          },
-          "firewall": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string",
-                "enum": [
-                  "ufw",
-                  "firewalld",
-                  "nixos"
-                ]
-              },
-              "port": {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 65535
-              }
-            },
-            "required": [
-              "name",
-              "port"
-            ]
-          },
-          "windowsFirewall": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string",
-                "const": "windows"
-              },
-              "port": {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 65535
-              },
-              "program": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 1024
-              },
-              "profiles": {
-                "minItems": 1,
-                "maxItems": 3,
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "enum": [
-                    "domain",
-                    "private",
-                    "public"
-                  ]
-                }
-              },
-              "blockRule": {
-                "type": "boolean"
-              },
-              "blockAll": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "name",
-              "port",
-              "program",
-              "profiles",
-              "blockRule",
-              "blockAll"
-            ]
-          },
-          "addsByAddress": {
-            "type": "boolean",
-            "const": false
-          },
-          "added": {
-            "maxItems": 2,
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "address": {
-                  "type": "string"
-                },
-                "by": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 64
-                },
-                "byName": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 128
-                },
-                "at": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 9007199254740991
-                }
-              },
-              "required": [
-                "address",
-                "by",
-                "at"
-              ]
-            }
-          }
-        },
-        "required": [
-          "addresses",
-          "chosen",
-          "current"
-        ]
-      }
-    },
-    "inf:devices:added-address:remove": {
+    "miko:devices:added-address:add": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -24750,7 +24568,189 @@
         ]
       }
     },
-    "inf:devices:runs-on": {
+    "miko:devices:added-address:remove": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "network": {
+                  "type": "string",
+                  "enum": [
+                    "local",
+                    "private"
+                  ]
+                }
+              },
+              "required": [
+                "address",
+                "network"
+              ]
+            }
+          },
+          "chosen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "firewall": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "ufw",
+                  "firewalld",
+                  "nixos"
+                ]
+              },
+              "port": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              }
+            },
+            "required": [
+              "name",
+              "port"
+            ]
+          },
+          "windowsFirewall": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "const": "windows"
+              },
+              "port": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "program": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "profiles": {
+                "minItems": 1,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "domain",
+                    "private",
+                    "public"
+                  ]
+                }
+              },
+              "blockRule": {
+                "type": "boolean"
+              },
+              "blockAll": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "port",
+              "program",
+              "profiles",
+              "blockRule",
+              "blockAll"
+            ]
+          },
+          "addsByAddress": {
+            "type": "boolean",
+            "const": false
+          },
+          "added": {
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string"
+                },
+                "by": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "byName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "at": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "address",
+                "by",
+                "at"
+              ]
+            }
+          }
+        },
+        "required": [
+          "addresses",
+          "chosen",
+          "current"
+        ]
+      }
+    },
+    "miko:devices:runs-on": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -27182,7 +27182,7 @@
         ]
       }
     },
-    "inf:devices:sign-ins": {
+    "miko:devices:sign-ins": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -29089,7 +29089,7 @@
         }
       }
     },
-    "inf:devices:sign-in": {
+    "miko:devices:sign-in": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -29135,7 +29135,7 @@
         ]
       }
     },
-    "inf:devices:sign-in:answer": {
+    "miko:devices:sign-in:answer": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -29179,7 +29179,7 @@
         ]
       }
     },
-    "inf:devices:sign-in:cancel": {
+    "miko:devices:sign-in:cancel": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -29207,7 +29207,7 @@
         ]
       }
     },
-    "inf:devices:sign-out": {
+    "miko:devices:sign-out": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -29241,7 +29241,7 @@
         ]
       }
     },
-    "inf:devices:forge-sign-in": {
+    "miko:devices:forge-sign-in": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -29276,7 +29276,7 @@
         ]
       }
     },
-    "inf:devices:forge-sign-in-cli": {
+    "miko:devices:forge-sign-in-cli": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -29357,7 +29357,7 @@
         ]
       }
     },
-    "inf:devices:forge-sign-in-key": {
+    "miko:devices:forge-sign-in-key": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -29458,7 +29458,7 @@
         ]
       }
     },
-    "inf:devices:forge-sign-in-browser": {
+    "miko:devices:forge-sign-in-browser": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -29512,7 +29512,7 @@
         ]
       }
     },
-    "inf:devices:forge-sign-out": {
+    "miko:devices:forge-sign-out": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -29547,7 +29547,7 @@
         ]
       }
     },
-    "inf:devices:custom:address": {
+    "miko:devices:custom:address": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -29642,7 +29642,7 @@
         }
       }
     },
-    "inf:devices:custom:profiles": {
+    "miko:devices:custom:profiles": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -29717,7 +29717,7 @@
         }
       }
     },
-    "inf:devices:custom:review": {
+    "miko:devices:custom:review": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -29834,7 +29834,7 @@
         ]
       }
     },
-    "inf:devices:custom:connect": {
+    "miko:devices:custom:connect": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -31176,7 +31176,7 @@
         }
       }
     },
-    "inf:devices:custom:check": {
+    "miko:devices:custom:check": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -31765,7 +31765,7 @@
         }
       }
     },
-    "inf:devices:custom:discover": {
+    "miko:devices:custom:discover": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -31833,7 +31833,7 @@
         }
       }
     },
-    "inf:devices:custom:cancel": {
+    "miko:devices:custom:cancel": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -31867,7 +31867,7 @@
         ]
       }
     },
-    "inf:devices:custom:save": {
+    "miko:devices:custom:save": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -32454,7 +32454,7 @@
         }
       }
     },
-    "inf:devices:custom:recheck": {
+    "miko:devices:custom:recheck": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -33038,7 +33038,7 @@
         }
       }
     },
-    "inf:devices:link-at": {
+    "miko:devices:link-at": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -33291,7 +33291,7 @@
         ]
       }
     },
-    "inf:cards:list": {
+    "miko:cards:list": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -34825,7 +34825,7 @@
         }
       }
     },
-    "inf:cards:sync": {
+    "miko:cards:sync": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -34857,7 +34857,7 @@
         ]
       }
     },
-    "inf:cards:act": {
+    "miko:cards:act": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -35082,7 +35082,7 @@
         }
       }
     },
-    "inf:cards:minimize": {
+    "miko:cards:minimize": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -35117,7 +35117,7 @@
         ]
       }
     },
-    "inf:cards:show": {
+    "miko:cards:show": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -38576,7 +38576,7 @@
         ]
       }
     },
-    "inf:cards:close": {
+    "miko:cards:close": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -38609,7 +38609,7 @@
         ]
       }
     },
-    "inf:cards:note-done": {
+    "miko:cards:note-done": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -38638,7 +38638,7 @@
         ]
       }
     },
-    "inf:cards:seen": {
+    "miko:cards:seen": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -38670,7 +38670,7 @@
         ]
       }
     },
-    "inf:cards:seen-update": {
+    "miko:cards:seen-update": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -38706,7 +38706,7 @@
         ]
       }
     },
-    "inf:cards:thread": {
+    "miko:cards:thread": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -39404,7 +39404,7 @@
         ]
       }
     },
-    "inf:cards:drafts": {
+    "miko:cards:drafts": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -39768,7 +39768,7 @@
         }
       }
     },
-    "inf:cards:draft": {
+    "miko:cards:draft": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -40531,7 +40531,7 @@
         ]
       }
     },
-    "inf:cards:picture": {
+    "miko:cards:picture": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -40568,7 +40568,7 @@
         ]
       }
     },
-    "inf:cards:typeface": {
+    "miko:cards:typeface": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -40606,7 +40606,7 @@
         ]
       }
     },
-    "inf:cards:data": {
+    "miko:cards:data": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -40639,7 +40639,7 @@
         ]
       }
     },
-    "inf:cards:log": {
+    "miko:cards:log": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -40675,7 +40675,7 @@
         ]
       }
     },
-    "inf:cards:media": {
+    "miko:cards:media": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -40730,7 +40730,7 @@
         ]
       }
     },
-    "inf:cards:file": {
+    "miko:cards:file": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -40789,7 +40789,7 @@
         ]
       }
     },
-    "inf:cards:past": {
+    "miko:cards:past": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -42729,7 +42729,7 @@
         ]
       }
     },
-    "inf:cards:show-past": {
+    "miko:cards:show-past": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -44664,7 +44664,7 @@
         ]
       }
     },
-    "inf:cards:open-page": {
+    "miko:cards:open-page": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -44708,7 +44708,7 @@
         }
       }
     },
-    "inf:cards:reply": {
+    "miko:cards:reply": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -45867,7 +45867,7 @@
         ]
       }
     },
-    "inf:auth:providers": {
+    "miko:auth:providers": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -45970,7 +45970,7 @@
         }
       }
     },
-    "inf:auth:prompt-reply": {
+    "miko:auth:prompt-reply": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -46011,7 +46011,7 @@
         ]
       }
     },
-    "inf:auth:cancel": {
+    "miko:auth:cancel": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -46038,7 +46038,7 @@
         ]
       }
     },
-    "inf:accounts:custom:profiles": {
+    "miko:accounts:custom:profiles": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -46112,7 +46112,7 @@
         }
       }
     },
-    "inf:accounts:custom:review": {
+    "miko:accounts:custom:review": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -46234,7 +46234,7 @@
         ]
       }
     },
-    "inf:accounts:custom:address": {
+    "miko:accounts:custom:address": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -46329,7 +46329,7 @@
         }
       }
     },
-    "inf:accounts:custom:connect": {
+    "miko:accounts:custom:connect": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -47671,7 +47671,7 @@
         }
       }
     },
-    "inf:accounts:custom:prepare": {
+    "miko:accounts:custom:prepare": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -48680,7 +48680,7 @@
         }
       }
     },
-    "inf:accounts:custom:check": {
+    "miko:accounts:custom:check": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -49265,7 +49265,7 @@
         }
       }
     },
-    "inf:accounts:custom:discover": {
+    "miko:accounts:custom:discover": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -49331,7 +49331,7 @@
         }
       }
     },
-    "inf:accounts:custom:cancel": {
+    "miko:accounts:custom:cancel": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -49363,7 +49363,7 @@
         ]
       }
     },
-    "inf:accounts:custom:save": {
+    "miko:accounts:custom:save": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -49948,7 +49948,7 @@
         }
       }
     },
-    "inf:accounts:custom:recheck": {
+    "miko:accounts:custom:recheck": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -50530,7 +50530,7 @@
         }
       }
     },
-    "inf:accounts:custom:file": {
+    "miko:accounts:custom:file": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -50953,7 +50953,7 @@
         }
       }
     },
-    "inf:accounts:custom:file:set": {
+    "miko:accounts:custom:file:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -51391,7 +51391,7 @@
         }
       }
     },
-    "inf:accounts:custom:list": {
+    "miko:accounts:custom:list": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -51965,7 +51965,7 @@
         }
       }
     },
-    "inf:accounts:list": {
+    "miko:accounts:list": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -52165,7 +52165,7 @@
         }
       }
     },
-    "inf:accounts:add": {
+    "miko:accounts:add": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -52407,7 +52407,7 @@
         ]
       }
     },
-    "inf:accounts:sign-in": {
+    "miko:accounts:sign-in": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -52641,7 +52641,7 @@
         ]
       }
     },
-    "inf:accounts:remove": {
+    "miko:accounts:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -52673,7 +52673,7 @@
         ]
       }
     },
-    "inf:accounts:rename": {
+    "miko:accounts:rename": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -52710,42 +52710,7 @@
         ]
       }
     },
-    "inf:accounts:set-enabled": {
-      "effect": "change",
-      "reach": "views",
-      "request": {
-        "type": "array",
-        "prefixItems": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 64
-          }
-        ],
-        "items": false,
-        "minItems": 2,
-        "maxItems": 3
-      },
-      "response": {
-        "type": "object",
-        "properties": {
-          "ok": {
-            "type": "boolean",
-            "const": true
-          }
-        },
-        "required": [
-          "ok"
-        ]
-      }
-    },
-    "inf:accounts:keep-going": {
+    "miko:accounts:set-enabled": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -52780,7 +52745,42 @@
         ]
       }
     },
-    "inf:accounts:allowance-reader": {
+    "miko:accounts:keep-going": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 3
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
+    "miko:accounts:allowance-reader": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -52824,7 +52824,7 @@
         ]
       }
     },
-    "inf:accounts:budget": {
+    "miko:accounts:budget": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -52881,7 +52881,7 @@
         ]
       }
     },
-    "inf:accounts:allowance-reader-check": {
+    "miko:accounts:allowance-reader-check": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -52986,7 +52986,7 @@
         ]
       }
     },
-    "inf:accounts:use-on": {
+    "miko:accounts:use-on": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -53035,7 +53035,7 @@
         ]
       }
     },
-    "inf:accounts:allowance-reader-offers": {
+    "miko:accounts:allowance-reader-offers": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -53070,7 +53070,7 @@
         }
       }
     },
-    "inf:accounts:allowance-reader-offer": {
+    "miko:accounts:allowance-reader-offer": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -53107,7 +53107,7 @@
         ]
       }
     },
-    "inf:spent-starts": {
+    "miko:spent-starts": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -53175,7 +53175,7 @@
         }
       }
     },
-    "inf:spent-starts:answer": {
+    "miko:spent-starts:answer": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -53218,7 +53218,7 @@
         ]
       }
     },
-    "inf:accounts:use-saved-reset": {
+    "miko:accounts:use-saved-reset": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -53268,7 +53268,7 @@
         ]
       }
     },
-    "inf:accounts:use-saved-resets": {
+    "miko:accounts:use-saved-resets": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -53312,7 +53312,7 @@
         ]
       }
     },
-    "inf:accounts:pin": {
+    "miko:accounts:pin": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -53354,7 +53354,7 @@
         ]
       }
     },
-    "inf:forges:list": {
+    "miko:forges:list": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -53647,7 +53647,7 @@
         ]
       }
     },
-    "inf:forges:projects": {
+    "miko:forges:projects": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -53708,7 +53708,7 @@
         }
       }
     },
-    "inf:forges:projects-listed": {
+    "miko:forges:projects-listed": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -53781,7 +53781,7 @@
         ]
       }
     },
-    "inf:forges:sign-in": {
+    "miko:forges:sign-in": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -53849,7 +53849,7 @@
         ]
       }
     },
-    "inf:forges:sign-in-browser": {
+    "miko:forges:sign-in-browser": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -53937,7 +53937,7 @@
         ]
       }
     },
-    "inf:forges:sign-in-key": {
+    "miko:forges:sign-in-key": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -54038,7 +54038,7 @@
         ]
       }
     },
-    "inf:forges:sign-in-cli": {
+    "miko:forges:sign-in-cli": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -54118,7 +54118,7 @@
         ]
       }
     },
-    "inf:forges:cancel": {
+    "miko:forges:cancel": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -54418,7 +54418,7 @@
         ]
       }
     },
-    "inf:forges:commit-identity": {
+    "miko:forges:commit-identity": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -54758,7 +54758,7 @@
         ]
       }
     },
-    "inf:forges:sign-out": {
+    "miko:forges:sign-out": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -55064,7 +55064,7 @@
         ]
       }
     },
-    "inf:forges:changes": {
+    "miko:forges:changes": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -55158,7 +55158,7 @@
         ]
       }
     },
-    "inf:integrations:list": {
+    "miko:integrations:list": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -55979,7 +55979,7 @@
         ]
       }
     },
-    "inf:integrations:configure": {
+    "miko:integrations:configure": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -56873,7 +56873,7 @@
         ]
       }
     },
-    "inf:integrations:rule": {
+    "miko:integrations:rule": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -57713,7 +57713,7 @@
         ]
       }
     },
-    "inf:integrations:rules": {
+    "miko:integrations:rules": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -58585,7 +58585,7 @@
         ]
       }
     },
-    "inf:integrations:places": {
+    "miko:integrations:places": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -58751,7 +58751,7 @@
         ]
       }
     },
-    "inf:integrations:forget-place": {
+    "miko:integrations:forget-place": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -58932,7 +58932,7 @@
         ]
       }
     },
-    "inf:integrations:remove": {
+    "miko:integrations:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -59760,7 +59760,7 @@
         ]
       }
     },
-    "inf:integrations:check": {
+    "miko:integrations:check": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -60588,7 +60588,7 @@
         ]
       }
     },
-    "inf:integrations:secret": {
+    "miko:integrations:secret": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -61432,7 +61432,7 @@
         ]
       }
     },
-    "inf:integrations:client": {
+    "miko:integrations:client": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -62278,7 +62278,7 @@
         ]
       }
     },
-    "inf:integrations:clickup:connect": {
+    "miko:integrations:clickup:connect": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -63116,7 +63116,7 @@
         ]
       }
     },
-    "inf:integrations:onepassword:connect": {
+    "miko:integrations:onepassword:connect": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -63975,7 +63975,7 @@
         ]
       }
     },
-    "inf:integrations:onepassword:desktop": {
+    "miko:integrations:onepassword:desktop": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -64006,7 +64006,7 @@
         ]
       }
     },
-    "inf:integrations:onepassword:vaults": {
+    "miko:integrations:onepassword:vaults": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -64035,7 +64035,7 @@
         }
       }
     },
-    "inf:integrations:onepassword:items": {
+    "miko:integrations:onepassword:items": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -64086,7 +64086,7 @@
         }
       }
     },
-    "inf:integrations:onepassword:fields": {
+    "miko:integrations:onepassword:fields": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -64176,7 +64176,7 @@
         ]
       }
     },
-    "inf:integrations:onepassword:resolve": {
+    "miko:integrations:onepassword:resolve": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -64250,7 +64250,7 @@
         ]
       }
     },
-    "inf:integrations:add": {
+    "miko:integrations:add": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -65144,7 +65144,7 @@
         ]
       }
     },
-    "inf:integrations:sign-in-again": {
+    "miko:integrations:sign-in-again": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -65972,7 +65972,7 @@
         ]
       }
     },
-    "inf:integrations:sign-in-page": {
+    "miko:integrations:sign-in-page": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -66809,7 +66809,7 @@
         ]
       }
     },
-    "inf:integrations:sign-in": {
+    "miko:integrations:sign-in": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -67676,7 +67676,7 @@
         ]
       }
     },
-    "inf:integrations:sign-in-return": {
+    "miko:integrations:sign-in-return": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -67726,7 +67726,7 @@
         ]
       }
     },
-    "inf:integrations:sign-in-cancel": {
+    "miko:integrations:sign-in-cancel": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -68563,7 +68563,7 @@
         ]
       }
     },
-    "inf:integrations:inbox-link": {
+    "miko:integrations:inbox-link": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -69384,7 +69384,7 @@
         ]
       }
     },
-    "inf:integrations:bank:prepare": {
+    "miko:integrations:bank:prepare": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -69417,7 +69417,7 @@
         ]
       }
     },
-    "inf:integrations:bank:app": {
+    "miko:integrations:bank:app": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -70260,7 +70260,7 @@
         ]
       }
     },
-    "inf:integrations:bank:aspsps": {
+    "miko:integrations:bank:aspsps": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -70328,7 +70328,7 @@
         ]
       }
     },
-    "inf:integrations:bank:link-start": {
+    "miko:integrations:bank:link-start": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -70396,7 +70396,7 @@
         ]
       }
     },
-    "inf:integrations:bank:link-finish": {
+    "miko:integrations:bank:link-finish": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -71253,7 +71253,7 @@
         ]
       }
     },
-    "inf:integrations:bank:link-cancel": {
+    "miko:integrations:bank:link-cancel": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -72087,7 +72087,7 @@
         ]
       }
     },
-    "inf:integrations:eboekhouden:connect": {
+    "miko:integrations:eboekhouden:connect": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -72930,7 +72930,7 @@
         ]
       }
     },
-    "inf:settings:firstmate-account:get": {
+    "miko:settings:firstmate-account:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -72949,7 +72949,7 @@
         ]
       }
     },
-    "inf:settings:firstmate-account:set": {
+    "miko:settings:firstmate-account:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -72981,7 +72981,7 @@
         ]
       }
     },
-    "inf:quota:snapshot": {
+    "miko:quota:snapshot": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -73269,7 +73269,7 @@
         ]
       }
     },
-    "inf:quota:refresh": {
+    "miko:quota:refresh": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -73557,7 +73557,7 @@
         ]
       }
     },
-    "inf:quota:opened": {
+    "miko:quota:opened": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -73845,7 +73845,7 @@
         ]
       }
     },
-    "inf:models:check": {
+    "miko:models:check": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -73882,7 +73882,7 @@
         ]
       }
     },
-    "inf:quota:models": {
+    "miko:quota:models": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -73953,7 +73953,7 @@
         ]
       }
     },
-    "inf:settings:routing:get": {
+    "miko:settings:routing:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -74010,7 +74010,7 @@
         ]
       }
     },
-    "inf:settings:routing:set": {
+    "miko:settings:routing:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -74118,7 +74118,7 @@
         ]
       }
     },
-    "inf:settings:firstmate-model:get": {
+    "miko:settings:firstmate-model:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -74149,7 +74149,7 @@
         ]
       }
     },
-    "inf:settings:firstmate-model:set": {
+    "miko:settings:firstmate-model:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -74205,7 +74205,7 @@
         ]
       }
     },
-    "inf:settings:local-orchestrator:get": {
+    "miko:settings:local-orchestrator:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -74287,7 +74287,7 @@
         ]
       }
     },
-    "inf:settings:local-orchestrator:set": {
+    "miko:settings:local-orchestrator:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -74392,7 +74392,7 @@
         ]
       }
     },
-    "inf:models:available": {
+    "miko:models:available": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -74419,7 +74419,7 @@
         }
       }
     },
-    "inf:models:slots": {
+    "miko:models:slots": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -74740,7 +74740,7 @@
         ]
       }
     },
-    "inf:models:slots:set": {
+    "miko:models:slots:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -75079,7 +75079,7 @@
         ]
       }
     },
-    "inf:models:speed:set": {
+    "miko:models:speed:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -75414,7 +75414,7 @@
         ]
       }
     },
-    "inf:models:reasoning:set": {
+    "miko:models:reasoning:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -75767,7 +75767,7 @@
         ]
       }
     },
-    "inf:models:slots:reset": {
+    "miko:models:slots:reset": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -76103,7 +76103,7 @@
         ]
       }
     },
-    "inf:settings:decisions": {
+    "miko:settings:decisions": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -76654,7 +76654,7 @@
         ]
       }
     },
-    "inf:settings:decisions:set": {
+    "miko:settings:decisions:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -77339,7 +77339,7 @@
         ]
       }
     },
-    "inf:decisions:key:set": {
+    "miko:decisions:key:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -77904,7 +77904,7 @@
         ]
       }
     },
-    "inf:decisions:key:remove": {
+    "miko:decisions:key:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -78465,7 +78465,7 @@
         ]
       }
     },
-    "inf:decisions:use:set": {
+    "miko:decisions:use:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -79046,7 +79046,7 @@
         ]
       }
     },
-    "inf:update:status": {
+    "miko:update:status": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -79260,7 +79260,7 @@
         ]
       }
     },
-    "inf:update:check": {
+    "miko:update:check": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -79474,7 +79474,7 @@
         ]
       }
     },
-    "inf:update:channel": {
+    "miko:update:channel": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -79698,7 +79698,7 @@
         ]
       }
     },
-    "inf:update:open-release": {
+    "miko:update:open-release": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -79719,7 +79719,7 @@
         ]
       }
     },
-    "inf:update:install": {
+    "miko:update:install": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -79780,7 +79780,7 @@
         ]
       }
     },
-    "inf:update:password-free-off": {
+    "miko:update:password-free-off": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -79994,7 +79994,7 @@
         ]
       }
     },
-    "inf:update:later": {
+    "miko:update:later": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -80208,7 +80208,7 @@
         ]
       }
     },
-    "inf:home-update:status": {
+    "miko:home-update:status": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -80311,7 +80311,7 @@
         ]
       }
     },
-    "inf:home-update:install": {
+    "miko:home-update:install": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -80430,7 +80430,7 @@
         ]
       }
     },
-    "inf:home-update:later": {
+    "miko:home-update:later": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -80533,7 +80533,7 @@
         ]
       }
     },
-    "inf:release-notes:list": {
+    "miko:release-notes:list": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -80588,7 +80588,7 @@
         ]
       }
     },
-    "inf:release-notes:show": {
+    "miko:release-notes:show": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -80643,7 +80643,7 @@
         ]
       }
     },
-    "inf:presence:get": {
+    "miko:presence:get": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -80667,7 +80667,7 @@
         ]
       }
     },
-    "inf:presence:set": {
+    "miko:presence:set": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -80709,7 +80709,7 @@
         ]
       }
     },
-    "inf:app:reset-scope": {
+    "miko:app:reset-scope": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -80731,7 +80731,7 @@
         ]
       }
     },
-    "inf:app:reset-prepare": {
+    "miko:app:reset-prepare": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -80752,7 +80752,7 @@
         ]
       }
     },
-    "inf:home-reset:start": {
+    "miko:home-reset:start": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -80773,7 +80773,7 @@
         ]
       }
     },
-    "inf:retention:purge": {
+    "miko:retention:purge": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -80793,7 +80793,7 @@
         ]
       }
     },
-    "inf:retention:scope": {
+    "miko:retention:scope": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -80841,7 +80841,7 @@
         ]
       }
     },
-    "inf:retention:delete-outside": {
+    "miko:retention:delete-outside": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -80900,7 +80900,7 @@
         ]
       }
     },
-    "inf:retention:kept-files:get": {
+    "miko:retention:kept-files:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -80977,7 +80977,7 @@
         ]
       }
     },
-    "inf:retention:kept-files:set": {
+    "miko:retention:kept-files:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -81067,7 +81067,7 @@
         ]
       }
     },
-    "inf:retention:kept-files:remove": {
+    "miko:retention:kept-files:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -81144,7 +81144,7 @@
         ]
       }
     },
-    "inf:retention:kept-files:computers": {
+    "miko:retention:kept-files:computers": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -81185,7 +81185,7 @@
         }
       }
     },
-    "inf:knowledge:enabled": {
+    "miko:knowledge:enabled": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -81209,7 +81209,7 @@
         ]
       }
     },
-    "inf:knowledge:collections": {
+    "miko:knowledge:collections": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -81292,7 +81292,7 @@
         ]
       }
     },
-    "inf:knowledge:graph": {
+    "miko:knowledge:graph": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -81545,7 +81545,7 @@
         ]
       }
     },
-    "inf:knowledge:concepts": {
+    "miko:knowledge:concepts": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -81666,7 +81666,7 @@
         ]
       }
     },
-    "inf:knowledge:findings": {
+    "miko:knowledge:findings": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -81936,7 +81936,7 @@
         ]
       }
     },
-    "inf:knowledge:entry": {
+    "miko:knowledge:entry": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -83029,7 +83029,7 @@
         ]
       }
     },
-    "inf:knowledge:directions": {
+    "miko:knowledge:directions": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -83218,7 +83218,7 @@
         ]
       }
     },
-    "inf:knowledge:direction": {
+    "miko:knowledge:direction": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -83512,7 +83512,7 @@
         ]
       }
     },
-    "inf:knowledge:direction:set": {
+    "miko:knowledge:direction:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -83901,7 +83901,7 @@
         ]
       }
     },
-    "inf:knowledge:refs": {
+    "miko:knowledge:refs": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -84025,7 +84025,7 @@
         ]
       }
     },
-    "inf:knowledge:uses": {
+    "miko:knowledge:uses": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -84169,7 +84169,7 @@
         ]
       }
     },
-    "inf:feed:recent": {
+    "miko:feed:recent": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -84341,7 +84341,7 @@
         }
       }
     },
-    "inf:crew:counts": {
+    "miko:crew:counts": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -84369,7 +84369,7 @@
         ]
       }
     },
-    "inf:tasks:board": {
+    "miko:tasks:board": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -86822,7 +86822,7 @@
         ]
       }
     },
-    "inf:tasks:show": {
+    "miko:tasks:show": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -86858,7 +86858,7 @@
         ]
       }
     },
-    "inf:tasks:detail": {
+    "miko:tasks:detail": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -95075,7 +95075,7 @@
         ]
       }
     },
-    "inf:tasks:crewmate": {
+    "miko:tasks:crewmate": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -96365,7 +96365,7 @@
         ]
       }
     },
-    "inf:tasks:crewmate:live": {
+    "miko:tasks:crewmate:live": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -96408,7 +96408,7 @@
         ]
       }
     },
-    "inf:tasks:crewmate:result": {
+    "miko:tasks:crewmate:result": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -96454,7 +96454,7 @@
         ]
       }
     },
-    "inf:tasks:crewmate:picture": {
+    "miko:tasks:crewmate:picture": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -96498,7 +96498,7 @@
         ]
       }
     },
-    "inf:tasks:search": {
+    "miko:tasks:search": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -98716,7 +98716,7 @@
         }
       }
     },
-    "inf:tasks:keys": {
+    "miko:tasks:keys": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -100940,7 +100940,7 @@
         }
       }
     },
-    "inf:tasks:opened": {
+    "miko:tasks:opened": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -100968,7 +100968,7 @@
         ]
       }
     },
-    "inf:browser:watch": {
+    "miko:browser:watch": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -100996,7 +100996,7 @@
         ]
       }
     },
-    "inf:browser:unwatch": {
+    "miko:browser:unwatch": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -101025,7 +101025,7 @@
         ]
       }
     },
-    "inf:browser:size": {
+    "miko:browser:size": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -101080,7 +101080,7 @@
         ]
       }
     },
-    "inf:window:front": {
+    "miko:window:front": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -101107,7 +101107,7 @@
         ]
       }
     },
-    "inf:window:someone-here": {
+    "miko:window:someone-here": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -101134,7 +101134,7 @@
         ]
       }
     },
-    "inf:browser:input": {
+    "miko:browser:input": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -101433,7 +101433,7 @@
         ]
       }
     },
-    "inf:browser:places": {
+    "miko:browser:places": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -101546,7 +101546,7 @@
         ]
       }
     },
-    "inf:browser:stop": {
+    "miko:browser:stop": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -101598,7 +101598,7 @@
         ]
       }
     },
-    "inf:browser:reopen": {
+    "miko:browser:reopen": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -101650,7 +101650,7 @@
         ]
       }
     },
-    "inf:browser:take": {
+    "miko:browser:take": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -101721,7 +101721,7 @@
         ]
       }
     },
-    "inf:browser:ask": {
+    "miko:browser:ask": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -101805,7 +101805,7 @@
         ]
       }
     },
-    "inf:browser:return": {
+    "miko:browser:return": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -101897,7 +101897,7 @@
         ]
       }
     },
-    "inf:browser:sign-ins": {
+    "miko:browser:sign-ins": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -102001,7 +102001,7 @@
         ]
       }
     },
-    "inf:browser:sign-ins:automatic": {
+    "miko:browser:sign-ins:automatic": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -102065,7 +102065,7 @@
         ]
       }
     },
-    "inf:browser:sign-ins:add-login": {
+    "miko:browser:sign-ins:add-login": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -102130,7 +102130,7 @@
         ]
       }
     },
-    "inf:browser:sign-ins:remove": {
+    "miko:browser:sign-ins:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -102187,7 +102187,7 @@
         ]
       }
     },
-    "inf:browser:sign-ins:remove-all": {
+    "miko:browser:sign-ins:remove-all": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -102238,7 +102238,7 @@
         ]
       }
     },
-    "inf:browser:private-sites": {
+    "miko:browser:private-sites": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -102267,7 +102267,7 @@
         ]
       }
     },
-    "inf:browser:private-sites:add": {
+    "miko:browser:private-sites:add": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -102325,7 +102325,7 @@
         ]
       }
     },
-    "inf:browser:private-sites:remove": {
+    "miko:browser:private-sites:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -102383,7 +102383,7 @@
         ]
       }
     },
-    "inf:policy:get": {
+    "miko:policy:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -103323,7 +103323,7 @@
         ]
       }
     },
-    "inf:claude-policy:get": {
+    "miko:claude-policy:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -103365,7 +103365,7 @@
         ]
       }
     },
-    "inf:projects:list": {
+    "miko:projects:list": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -103537,7 +103537,7 @@
         }
       }
     },
-    "inf:projects:rename": {
+    "miko:projects:rename": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -103576,7 +103576,7 @@
         ]
       }
     },
-    "inf:projects:tags": {
+    "miko:projects:tags": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -103736,7 +103736,7 @@
         ]
       }
     },
-    "inf:projects:suggest-tags": {
+    "miko:projects:suggest-tags": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -103805,7 +103805,7 @@
         ]
       }
     },
-    "inf:projects:tag-checks": {
+    "miko:projects:tag-checks": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -103929,7 +103929,7 @@
         }
       }
     },
-    "inf:projects:tag-check": {
+    "miko:projects:tag-check": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -104087,7 +104087,7 @@
         ]
       }
     },
-    "inf:settings:show": {
+    "miko:settings:show": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -104131,7 +104131,7 @@
         ]
       }
     },
-    "inf:settings:appearance:get": {
+    "miko:settings:appearance:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -106104,7 +106104,7 @@
         ]
       }
     },
-    "inf:settings:own-themes:get": {
+    "miko:settings:own-themes:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -106161,7 +106161,7 @@
         ]
       }
     },
-    "inf:settings:own-list:get": {
+    "miko:settings:own-list:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -107949,7 +107949,7 @@
         ]
       }
     },
-    "inf:settings:own-list:set": {
+    "miko:settings:own-list:set": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -111543,7 +111543,7 @@
         ]
       }
     },
-    "inf:settings:own-list:remove": {
+    "miko:settings:own-list:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -113356,7 +113356,7 @@
         ]
       }
     },
-    "inf:settings:own-list:join": {
+    "miko:settings:own-list:join": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -116990,7 +116990,7 @@
         ]
       }
     },
-    "inf:settings:appearance:set": {
+    "miko:settings:appearance:set": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -120960,7 +120960,7 @@
         ]
       }
     },
-    "inf:settings:crew-grouping:get": {
+    "miko:settings:crew-grouping:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -120984,7 +120984,7 @@
         ]
       }
     },
-    "inf:settings:crew-grouping:set": {
+    "miko:settings:crew-grouping:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -121027,7 +121027,7 @@
         ]
       }
     },
-    "inf:settings:current": {
+    "miko:settings:current": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -121074,7 +121074,7 @@
         }
       }
     },
-    "inf:settings:layout:get": {
+    "miko:settings:layout:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -121243,7 +121243,7 @@
         ]
       }
     },
-    "inf:settings:layout:set": {
+    "miko:settings:layout:set": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -121592,7 +121592,7 @@
         ]
       }
     },
-    "inf:settings:panels:set": {
+    "miko:settings:panels:set": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -121633,7 +121633,7 @@
         ]
       }
     },
-    "inf:shell:preferences": {
+    "miko:shell:preferences": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -123806,7 +123806,7 @@
         ]
       }
     },
-    "inf:settings:sharing:get": {
+    "miko:settings:sharing:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -124043,7 +124043,7 @@
         ]
       }
     },
-    "inf:settings:sharing:set": {
+    "miko:settings:sharing:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -124293,7 +124293,7 @@
         ]
       }
     },
-    "inf:settings:sharing:viewed": {
+    "miko:settings:sharing:viewed": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -124540,7 +124540,7 @@
         ]
       }
     },
-    "inf:settings:sharing:preview": {
+    "miko:settings:sharing:preview": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -124641,7 +124641,7 @@
         ]
       }
     },
-    "inf:settings:sharing:ask": {
+    "miko:settings:sharing:ask": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -124888,7 +124888,7 @@
         ]
       }
     },
-    "inf:settings:sharing:phone": {
+    "miko:settings:sharing:phone": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -124962,7 +124962,7 @@
         "type": "null"
       }
     },
-    "inf:settings:dictation:get": {
+    "miko:settings:dictation:get": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -124991,7 +124991,7 @@
         ]
       }
     },
-    "inf:settings:dictation:set": {
+    "miko:settings:dictation:set": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -125043,7 +125043,7 @@
         ]
       }
     },
-    "inf:settings:runbooks:get": {
+    "miko:settings:runbooks:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -125125,7 +125125,7 @@
         }
       }
     },
-    "inf:settings:runbooks:copy": {
+    "miko:settings:runbooks:copy": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -125220,7 +125220,7 @@
         }
       }
     },
-    "inf:settings:runbooks:set": {
+    "miko:settings:runbooks:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -125311,7 +125311,7 @@
         }
       }
     },
-    "inf:settings:runbooks:remove": {
+    "miko:settings:runbooks:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -125399,7 +125399,7 @@
         }
       }
     },
-    "inf:settings:crew-actions:get": {
+    "miko:settings:crew-actions:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -125447,7 +125447,7 @@
         ]
       }
     },
-    "inf:settings:crew-actions:set": {
+    "miko:settings:crew-actions:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -125506,7 +125506,7 @@
         ]
       }
     },
-    "inf:settings:hooks:get": {
+    "miko:settings:hooks:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -125977,7 +125977,7 @@
         ]
       }
     },
-    "inf:settings:hooks:file": {
+    "miko:settings:hooks:file": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -126021,7 +126021,7 @@
         ]
       }
     },
-    "inf:settings:hooks:change": {
+    "miko:settings:hooks:change": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -126615,7 +126615,7 @@
         ]
       }
     },
-    "inf:settings:summary-point:get": {
+    "miko:settings:summary-point:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -126684,7 +126684,7 @@
         ]
       }
     },
-    "inf:settings:summary-point:set": {
+    "miko:settings:summary-point:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -126784,7 +126784,7 @@
         ]
       }
     },
-    "inf:settings:web-search:get": {
+    "miko:settings:web-search:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -126840,7 +126840,7 @@
         ]
       }
     },
-    "inf:settings:web-search:set": {
+    "miko:settings:web-search:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -126912,7 +126912,7 @@
         ]
       }
     },
-    "inf:settings:image-generation:get": {
+    "miko:settings:image-generation:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -126951,7 +126951,7 @@
         ]
       }
     },
-    "inf:settings:image-generation:set": {
+    "miko:settings:image-generation:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -127003,7 +127003,7 @@
         ]
       }
     },
-    "inf:settings:web-search:add": {
+    "miko:settings:web-search:add": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -127111,7 +127111,7 @@
         ]
       }
     },
-    "inf:settings:web-search:remove": {
+    "miko:settings:web-search:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -127177,7 +127177,7 @@
         ]
       }
     },
-    "inf:settings:personal-resources:get": {
+    "miko:settings:personal-resources:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -127189,7 +127189,7 @@
         "type": "boolean"
       }
     },
-    "inf:settings:personal-resources:set": {
+    "miko:settings:personal-resources:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -127207,7 +127207,7 @@
         "type": "boolean"
       }
     },
-    "inf:settings:cost-limit:get": {
+    "miko:settings:cost-limit:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -127278,7 +127278,7 @@
         ]
       }
     },
-    "inf:settings:cost-limit:set": {
+    "miko:settings:cost-limit:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -127382,7 +127382,7 @@
         ]
       }
     },
-    "inf:settings:usage-connection:get": {
+    "miko:settings:usage-connection:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -127442,7 +127442,7 @@
         ]
       }
     },
-    "inf:settings:usage-connection:save": {
+    "miko:settings:usage-connection:save": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -127599,7 +127599,7 @@
         ]
       }
     },
-    "inf:settings:usage-connection:remove": {
+    "miko:settings:usage-connection:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -127659,7 +127659,7 @@
         ]
       }
     },
-    "inf:settings:notifications:get": {
+    "miko:settings:notifications:get": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -127671,7 +127671,7 @@
         "type": "boolean"
       }
     },
-    "inf:settings:notifications:set": {
+    "miko:settings:notifications:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -127689,7 +127689,7 @@
         "type": "boolean"
       }
     },
-    "inf:secrets:approvals": {
+    "miko:secrets:approvals": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -127980,7 +127980,7 @@
         ]
       }
     },
-    "inf:secrets:enroll": {
+    "miko:secrets:enroll": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -128288,7 +128288,7 @@
         ]
       }
     },
-    "inf:secrets:enroll-confirm": {
+    "miko:secrets:enroll-confirm": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -128325,7 +128325,7 @@
         ]
       }
     },
-    "inf:secrets:decide": {
+    "miko:secrets:decide": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -128498,7 +128498,7 @@
         ]
       }
     },
-    "inf:secrets:keep": {
+    "miko:secrets:keep": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -128610,7 +128610,7 @@
         ]
       }
     },
-    "inf:secrets:bring": {
+    "miko:secrets:bring": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -128691,7 +128691,7 @@
         ]
       }
     },
-    "inf:secrets:shown": {
+    "miko:secrets:shown": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -128714,7 +128714,7 @@
         ]
       }
     },
-    "inf:secrets:view": {
+    "miko:secrets:view": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -129716,7 +129716,7 @@
         ]
       }
     },
-    "inf:secrets:entry": {
+    "miko:secrets:entry": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -130765,7 +130765,7 @@
         ]
       }
     },
-    "inf:secrets:link": {
+    "miko:secrets:link": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -131837,7 +131837,7 @@
         ]
       }
     },
-    "inf:secrets:paired-copy": {
+    "miko:secrets:paired-copy": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -131986,7 +131986,7 @@
         ]
       }
     },
-    "inf:secrets:action": {
+    "miko:secrets:action": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -133436,7 +133436,7 @@
         ]
       }
     },
-    "inf:secrets:rehearse": {
+    "miko:secrets:rehearse": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -133533,7 +133533,7 @@
         ]
       }
     },
-    "inf:secrets:history": {
+    "miko:secrets:history": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -133552,7 +133552,7 @@
         ]
       }
     },
-    "inf:app:first-run": {
+    "miko:app:first-run": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -133680,7 +133680,7 @@
         ]
       }
     },
-    "inf:app:first-run:crew-word": {
+    "miko:app:first-run:crew-word": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -133818,7 +133818,7 @@
         ]
       }
     },
-    "inf:voice:status": {
+    "miko:voice:status": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -133842,7 +133842,7 @@
         ]
       }
     },
-    "inf:voice:ensure-model": {
+    "miko:voice:ensure-model": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -133863,7 +133863,7 @@
         ]
       }
     },
-    "inf:observe:enabled": {
+    "miko:observe:enabled": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -133883,7 +133883,7 @@
         ]
       }
     },
-    "inf:observe:sessions": {
+    "miko:observe:sessions": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -134293,7 +134293,7 @@
         }
       }
     },
-    "inf:observe:detail": {
+    "miko:observe:detail": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -135942,7 +135942,7 @@
         ]
       }
     },
-    "inf:observe:live": {
+    "miko:observe:live": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -135994,7 +135994,7 @@
         ]
       }
     },
-    "inf:automation:list": {
+    "miko:automation:list": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -137737,7 +137737,7 @@
         ]
       }
     },
-    "inf:automation:history": {
+    "miko:automation:history": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -137889,7 +137889,7 @@
         }
       }
     },
-    "inf:automation:preview": {
+    "miko:automation:preview": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -138128,7 +138128,7 @@
         ]
       }
     },
-    "inf:automation:save": {
+    "miko:automation:save": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -138943,7 +138943,7 @@
         ]
       }
     },
-    "inf:automation:apply": {
+    "miko:automation:apply": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -139529,7 +139529,7 @@
         ]
       }
     },
-    "inf:automation:state": {
+    "miko:automation:state": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -140111,7 +140111,7 @@
         ]
       }
     },
-    "inf:automation:notes": {
+    "miko:automation:notes": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -140191,7 +140191,7 @@
         }
       }
     },
-    "inf:automation:notes-save": {
+    "miko:automation:notes-save": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -140271,7 +140271,7 @@
         ]
       }
     },
-    "inf:automation:labels": {
+    "miko:automation:labels": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -140852,7 +140852,7 @@
         ]
       }
     },
-    "inf:automation:pause-all": {
+    "miko:automation:pause-all": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -140874,7 +140874,7 @@
         ]
       }
     },
-    "inf:automation:delete": {
+    "miko:automation:delete": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -140901,7 +140901,7 @@
         ]
       }
     },
-    "inf:automation:kept": {
+    "miko:automation:kept": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -141030,7 +141030,7 @@
         ]
       }
     },
-    "inf:automation:kept-check": {
+    "miko:automation:kept-check": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -141156,7 +141156,7 @@
         ]
       }
     },
-    "inf:automation:kept-remove": {
+    "miko:automation:kept-remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -141297,7 +141297,7 @@
         ]
       }
     },
-    "inf:automation:kept-forget": {
+    "miko:automation:kept-forget": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -141325,7 +141325,7 @@
         ]
       }
     },
-    "inf:usage:summary": {
+    "miko:usage:summary": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -143524,7 +143524,7 @@
         ]
       }
     },
-    "inf:usage:tasks": {
+    "miko:usage:tasks": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -143851,7 +143851,7 @@
         ]
       }
     },
-    "inf:usage:task-costs": {
+    "miko:usage:task-costs": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -144001,7 +144001,7 @@
         ]
       }
     },
-    "inf:usage:wrapped": {
+    "miko:usage:wrapped": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -144205,7 +144205,7 @@
         ]
       }
     },
-    "inf:usage:reporting": {
+    "miko:usage:reporting": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -144271,7 +144271,7 @@
         ]
       }
     },
-    "inf:plugins:fetch": {
+    "miko:plugins:fetch": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -144432,7 +144432,7 @@
         ]
       }
     },
-    "inf:sql:query": {
+    "miko:sql:query": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -144554,7 +144554,7 @@
         ]
       }
     },
-    "inf:plugins:personal:list": {
+    "miko:plugins:personal:list": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -146016,7 +146016,7 @@
         }
       }
     },
-    "inf:plugins:files": {
+    "miko:plugins:files": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -146101,7 +146101,7 @@
         ]
       }
     },
-    "inf:plugins:library": {
+    "miko:plugins:library": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -146173,7 +146173,7 @@
         ]
       }
     },
-    "inf:plugins:app-panels": {
+    "miko:plugins:app-panels": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -146521,7 +146521,7 @@
         }
       }
     },
-    "inf:plugins:app-panel-files": {
+    "miko:plugins:app-panel-files": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -146599,7 +146599,7 @@
         ]
       }
     },
-    "inf:plugins:personal:mounts": {
+    "miko:plugins:personal:mounts": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -146723,7 +146723,7 @@
         ]
       }
     },
-    "inf:plugins:invoke": {
+    "miko:plugins:invoke": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -146790,7 +146790,7 @@
         ]
       }
     },
-    "inf:plugins:db": {
+    "miko:plugins:db": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -147020,7 +147020,7 @@
         }
       }
     },
-    "inf:plugins:retry": {
+    "miko:plugins:retry": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -147050,7 +147050,7 @@
         "type": "boolean"
       }
     },
-    "inf:plugins:update": {
+    "miko:plugins:update": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -147071,7 +147071,7 @@
         "type": "boolean"
       }
     },
-    "inf:plugins:off-panels": {
+    "miko:plugins:off-panels": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -147133,7 +147133,7 @@
         }
       }
     },
-    "inf:plugins:remove": {
+    "miko:plugins:remove": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -147306,7 +147306,7 @@
         ]
       }
     },
-    "inf:plugins:ask-firstmate": {
+    "miko:plugins:ask-firstmate": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -147327,7 +147327,7 @@
         "type": "boolean"
       }
     },
-    "inf:plugins:kept-file": {
+    "miko:plugins:kept-file": {
       "effect": "read",
       "reach": "views",
       "request": {
@@ -147386,7 +147386,7 @@
         ]
       }
     },
-    "inf:plugins:integrations": {
+    "miko:plugins:integrations": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -147516,7 +147516,7 @@
         ]
       }
     },
-    "inf:plugins:settings:change": {
+    "miko:plugins:settings:change": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -147580,7 +147580,7 @@
         ]
       }
     },
-    "inf:plugins:ask-again": {
+    "miko:plugins:ask-again": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -147611,7 +147611,7 @@
         "type": "boolean"
       }
     },
-    "inf:own-window:here": {
+    "miko:own-window:here": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -147632,7 +147632,7 @@
         ]
       }
     },
-    "inf:own-window:answer": {
+    "miko:own-window:answer": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -147992,7 +147992,7 @@
         ]
       }
     },
-    "inf:own-window:focused": {
+    "miko:own-window:focused": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -148013,7 +148013,7 @@
         ]
       }
     },
-    "inf:voice:primed": {
+    "miko:voice:primed": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -148034,7 +148034,7 @@
         ]
       }
     },
-    "inf:settings:keys:get": {
+    "miko:settings:keys:get": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -148245,7 +148245,7 @@
         ]
       }
     },
-    "inf:settings:keys:set": {
+    "miko:settings:keys:set": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -148465,7 +148465,7 @@
         ]
       }
     },
-    "inf:runbooks:folder": {
+    "miko:runbooks:folder": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -148516,7 +148516,7 @@
         "minLength": 1
       }
     },
-    "inf:update:hold": {
+    "miko:update:hold": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -148602,7 +148602,7 @@
         ]
       }
     },
-    "inf:local-yes:get": {
+    "miko:local-yes:get": {
       "effect": "read",
       "reach": "home",
       "request": {
@@ -148722,7 +148722,7 @@
         ]
       }
     },
-    "inf:local-yes:answer": {
+    "miko:local-yes:answer": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -148857,7 +148857,7 @@
         ]
       }
     },
-    "inf:local-yes:end": {
+    "miko:local-yes:end": {
       "effect": "change",
       "reach": "home",
       "request": {
@@ -148984,7 +148984,7 @@
         ]
       }
     },
-    "inf:work:card": {
+    "miko:work:card": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -150546,7 +150546,7 @@
         ]
       }
     },
-    "inf:work:close-card": {
+    "miko:work:close-card": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -150594,7 +150594,7 @@
         ]
       }
     },
-    "inf:work:followup": {
+    "miko:work:followup": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -150682,7 +150682,7 @@
         ]
       }
     },
-    "inf:work:start-program": {
+    "miko:work:start-program": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -150751,7 +150751,7 @@
         ]
       }
     },
-    "inf:work:progress": {
+    "miko:work:progress": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -150824,7 +150824,7 @@
         ]
       }
     },
-    "inf:work:report": {
+    "miko:work:report": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -151883,7 +151883,7 @@
         ]
       }
     },
-    "inf:work:reply": {
+    "miko:work:reply": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -151974,7 +151974,7 @@
         ]
       }
     },
-    "inf:work:revise-required-action": {
+    "miko:work:revise-required-action": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -152094,7 +152094,7 @@
         ]
       }
     },
-    "inf:work:read-card": {
+    "miko:work:read-card": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -152140,7 +152140,7 @@
         ]
       }
     },
-    "inf:work:tasks": {
+    "miko:work:tasks": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -152299,7 +152299,7 @@
         ]
       }
     },
-    "inf:work:read-workflow": {
+    "miko:work:read-workflow": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -152369,7 +152369,7 @@
         ]
       }
     },
-    "inf:work:github-read": {
+    "miko:work:github-read": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -152435,7 +152435,7 @@
         ]
       }
     },
-    "inf:work:github-write": {
+    "miko:work:github-write": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -152510,7 +152510,7 @@
         ]
       }
     },
-    "inf:work:prepare-change": {
+    "miko:work:prepare-change": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -153795,7 +153795,7 @@
         ]
       }
     },
-    "inf:work:open-change": {
+    "miko:work:open-change": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -153933,7 +153933,7 @@
         ]
       }
     },
-    "inf:work:show-merge-card": {
+    "miko:work:show-merge-card": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -155261,7 +155261,7 @@
         ]
       }
     },
-    "inf:work:check-change": {
+    "miko:work:check-change": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -155594,7 +155594,7 @@
         ]
       }
     },
-    "inf:work:download-artifact": {
+    "miko:work:download-artifact": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -155676,7 +155676,7 @@
         ]
       }
     },
-    "inf:work:knowledge": {
+    "miko:work:knowledge": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -155758,7 +155758,7 @@
         ]
       }
     },
-    "inf:work:record-knowledge": {
+    "miko:work:record-knowledge": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -156075,7 +156075,7 @@
         ]
       }
     },
-    "inf:work:reader-integrations": {
+    "miko:work:reader-integrations": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -156132,7 +156132,7 @@
         ]
       }
     },
-    "inf:work:reader-use-integration": {
+    "miko:work:reader-use-integration": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -156201,7 +156201,7 @@
         ]
       }
     },
-    "inf:work:web-read": {
+    "miko:work:web-read": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -156259,7 +156259,7 @@
         ]
       }
     },
-    "inf:work:card-refused": {
+    "miko:work:card-refused": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -156328,7 +156328,7 @@
         ]
       }
     },
-    "inf:work:speed-note": {
+    "miko:work:speed-note": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -156420,7 +156420,7 @@
         ]
       }
     },
-    "inf:work:speed": {
+    "miko:work:speed": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -156476,7 +156476,7 @@
         ]
       }
     },
-    "inf:work:task-command-facts": {
+    "miko:work:task-command-facts": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -156527,7 +156527,7 @@
         ]
       }
     },
-    "inf:work:web-search-choice": {
+    "miko:work:web-search-choice": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -156635,7 +156635,7 @@
         ]
       }
     },
-    "inf:work:web-search-service": {
+    "miko:work:web-search-service": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -156729,7 +156729,7 @@
         ]
       }
     },
-    "inf:work:web-search-usage": {
+    "miko:work:web-search-usage": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -157051,7 +157051,7 @@
         ]
       }
     },
-    "inf:work:image-choice": {
+    "miko:work:image-choice": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -157117,7 +157117,7 @@
         ]
       }
     },
-    "inf:work:image-usage": {
+    "miko:work:image-usage": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -157441,7 +157441,7 @@
         ]
       }
     },
-    "inf:work:action-gate": {
+    "miko:work:action-gate": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -157651,7 +157651,7 @@
         ]
       }
     },
-    "inf:work:integrations": {
+    "miko:work:integrations": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -157719,7 +157719,7 @@
         }
       }
     },
-    "inf:work:use-integration": {
+    "miko:work:use-integration": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -157792,7 +157792,7 @@
         }
       }
     },
-    "inf:work:ask-integrations-ahead": {
+    "miko:work:ask-integrations-ahead": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -157854,7 +157854,7 @@
         }
       }
     },
-    "inf:work:files": {
+    "miko:work:files": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -157941,7 +157941,7 @@
         }
       }
     },
-    "inf:work:copy-file": {
+    "miko:work:copy-file": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -158007,7 +158007,7 @@
         }
       }
     },
-    "inf:work:secrets": {
+    "miko:work:secrets": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -158076,7 +158076,7 @@
         ]
       }
     },
-    "inf:work:secret-use": {
+    "miko:work:secret-use": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -158598,7 +158598,7 @@
         ]
       }
     },
-    "inf:work:secret-take": {
+    "miko:work:secret-take": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -158684,7 +158684,7 @@
         ]
       }
     },
-    "inf:work:secret-ask": {
+    "miko:work:secret-ask": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -159027,7 +159027,7 @@
         ]
       }
     },
-    "inf:work:secret-bring": {
+    "miko:work:secret-bring": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -159971,7 +159971,7 @@
         ]
       }
     },
-    "inf:work:picture": {
+    "miko:work:picture": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -160033,7 +160033,7 @@
         ]
       }
     },
-    "inf:work:media": {
+    "miko:work:media": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -160115,7 +160115,7 @@
         ]
       }
     },
-    "inf:work:handover-file": {
+    "miko:work:handover-file": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -160185,7 +160185,7 @@
         ]
       }
     },
-    "inf:work:typeface": {
+    "miko:work:typeface": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -160248,7 +160248,7 @@
         ]
       }
     },
-    "inf:work:job-exit": {
+    "miko:work:job-exit": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -160342,7 +160342,7 @@
         ]
       }
     },
-    "inf:work:events": {
+    "miko:work:events": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -164240,7 +164240,7 @@
         ]
       }
     },
-    "inf:work:browser": {
+    "miko:work:browser": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -164575,7 +164575,7 @@
         ]
       }
     },
-    "inf:work:browser-sign-in": {
+    "miko:work:browser-sign-in": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -164752,7 +164752,7 @@
         }
       }
     },
-    "inf:work:private-sites": {
+    "miko:work:private-sites": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -164793,7 +164793,7 @@
         ]
       }
     },
-    "inf:work:browser-policy": {
+    "miko:work:browser-policy": {
       "effect": "read",
       "reach": "work",
       "request": {
@@ -164880,7 +164880,7 @@
         ]
       }
     },
-    "inf:work:browser-frame": {
+    "miko:work:browser-frame": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -164941,7 +164941,7 @@
         ]
       }
     },
-    "inf:work:browser-event": {
+    "miko:work:browser-event": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -165810,7 +165810,7 @@
         ]
       }
     },
-    "inf:work:sign-in": {
+    "miko:work:sign-in": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -166028,7 +166028,7 @@
         ]
       }
     },
-    "inf:work:sign-ins": {
+    "miko:work:sign-ins": {
       "effect": "change",
       "reach": "work",
       "request": {
@@ -167550,13 +167550,13 @@
     }
   },
   "pushes": {
-    "inf:secrets:changed": {
+    "miko:secrets:changed": {
       "payload": {
         "type": "object",
         "properties": {}
       }
     },
-    "inf:event": {
+    "miko:event": {
       "payload": {
         "oneOf": [
           {
@@ -170731,7 +170731,7 @@
         ]
       }
     },
-    "inf:cards": {
+    "miko:cards": {
       "payload": {
         "type": "array",
         "items": {
@@ -172258,7 +172258,7 @@
         }
       }
     },
-    "inf:cards:thread": {
+    "miko:cards:thread": {
       "payload": {
         "type": "object",
         "properties": {
@@ -172943,7 +172943,7 @@
         ]
       }
     },
-    "inf:cards:draft": {
+    "miko:cards:draft": {
       "payload": {
         "type": "object",
         "properties": {
@@ -173297,7 +173297,7 @@
         ]
       }
     },
-    "inf:auth:prompt": {
+    "miko:auth:prompt": {
       "payload": {
         "type": "object",
         "properties": {
@@ -173358,7 +173358,7 @@
         ]
       }
     },
-    "inf:auth:notice": {
+    "miko:auth:notice": {
       "payload": {
         "type": "object",
         "properties": {
@@ -173403,7 +173403,7 @@
         ]
       }
     },
-    "inf:quota": {
+    "miko:quota": {
       "payload": {
         "type": "object",
         "properties": {
@@ -173677,7 +173677,7 @@
         ]
       }
     },
-    "inf:models:changed": {
+    "miko:models:changed": {
       "payload": {
         "type": "object",
         "properties": {
@@ -173691,7 +173691,7 @@
         ]
       }
     },
-    "inf:tasks": {
+    "miko:tasks": {
       "payload": {
         "type": "object",
         "properties": {
@@ -176124,7 +176124,7 @@
         ]
       }
     },
-    "inf:tasks:delta": {
+    "miko:tasks:delta": {
       "payload": {
         "type": "object",
         "properties": {
@@ -178585,7 +178585,7 @@
         ]
       }
     },
-    "inf:plugins:personal": {
+    "miko:plugins:personal": {
       "payload": {
         "type": "object",
         "properties": {
@@ -180040,7 +180040,7 @@
         }
       }
     },
-    "inf:plugins:db": {
+    "miko:plugins:db": {
       "payload": {
         "type": "object",
         "properties": {
@@ -180064,7 +180064,7 @@
         ]
       }
     },
-    "inf:plugins:app-panels": {
+    "miko:plugins:app-panels": {
       "payload": {
         "type": "object",
         "properties": {
@@ -180405,7 +180405,7 @@
         }
       }
     },
-    "inf:settings:dictation": {
+    "miko:settings:dictation": {
       "payload": {
         "type": "object",
         "properties": {
@@ -180427,7 +180427,7 @@
         ]
       }
     },
-    "inf:shell:preferences": {
+    "miko:shell:preferences": {
       "payload": {
         "type": "object",
         "properties": {
@@ -182593,7 +182593,7 @@
         ]
       }
     },
-    "inf:sharing": {
+    "miko:sharing": {
       "payload": {
         "type": "object",
         "properties": {
@@ -182823,7 +182823,7 @@
         ]
       }
     },
-    "inf:release-notes": {
+    "miko:release-notes": {
       "payload": {
         "type": "object",
         "properties": {
@@ -182871,7 +182871,7 @@
         ]
       }
     },
-    "inf:forges": {
+    "miko:forges": {
       "payload": {
         "type": "object",
         "properties": {
@@ -183157,7 +183157,7 @@
         ]
       }
     },
-    "inf:integrations": {
+    "miko:integrations": {
       "payload": {
         "type": "object",
         "properties": {
@@ -183971,7 +183971,7 @@
         ]
       }
     },
-    "inf:voice:progress": {
+    "miko:voice:progress": {
       "payload": {
         "type": "object",
         "properties": {
@@ -183996,7 +183996,7 @@
         ]
       }
     },
-    "inf:computers:presence": {
+    "miko:computers:presence": {
       "payload": {
         "type": "array",
         "items": {
@@ -184024,7 +184024,7 @@
         }
       }
     },
-    "inf:devices": {
+    "miko:devices": {
       "payload": {
         "type": "array",
         "items": {
@@ -184542,7 +184542,7 @@
         }
       }
     },
-    "inf:computers:resources": {
+    "miko:computers:resources": {
       "payload": {
         "type": "object",
         "properties": {
@@ -185400,7 +185400,7 @@
         ]
       }
     },
-    "inf:devices:addresses": {
+    "miko:devices:addresses": {
       "payload": {
         "type": "object",
         "properties": {
@@ -185569,7 +185569,7 @@
         ]
       }
     },
-    "inf:devices:tailscale": {
+    "miko:devices:tailscale": {
       "payload": {
         "type": "object",
         "properties": {
@@ -185648,7 +185648,7 @@
         ]
       }
     },
-    "inf:policy": {
+    "miko:policy": {
       "payload": {
         "type": "object",
         "properties": {
@@ -186581,12 +186581,12 @@
         ]
       }
     },
-    "inf:policy:worker": {
+    "miko:policy:worker": {
       "payload": {
         "type": "null"
       }
     },
-    "inf:devices:tailscale:devices": {
+    "miko:devices:tailscale:devices": {
       "payload": {
         "type": "array",
         "items": {
@@ -186690,7 +186690,7 @@
         }
       }
     },
-    "inf:home-move:progress": {
+    "miko:home-move:progress": {
       "payload": {
         "type": "object",
         "properties": {
@@ -186855,7 +186855,7 @@
         ]
       }
     },
-    "inf:standby:views": {
+    "miko:standby:views": {
       "payload": {
         "type": "object",
         "properties": {
@@ -186948,7 +186948,7 @@
         ]
       }
     },
-    "inf:devices:nearby": {
+    "miko:devices:nearby": {
       "payload": {
         "type": "object",
         "properties": {
@@ -187003,7 +187003,7 @@
         ]
       }
     },
-    "inf:devices:sign-ins": {
+    "miko:devices:sign-ins": {
       "payload": {
         "type": "array",
         "items": {
@@ -188903,7 +188903,7 @@
         }
       }
     },
-    "inf:devices:sign-in": {
+    "miko:devices:sign-in": {
       "payload": {
         "type": "object",
         "properties": {
@@ -189113,7 +189113,7 @@
         ]
       }
     },
-    "inf:browser:frame": {
+    "miko:browser:frame": {
       "payload": {
         "type": "object",
         "properties": {
@@ -189145,7 +189145,7 @@
         ]
       }
     },
-    "inf:app:open-page": {
+    "miko:app:open-page": {
       "payload": {
         "type": "object",
         "properties": {
@@ -189160,7 +189160,7 @@
         ]
       }
     },
-    "inf:app:sign-in-page": {
+    "miko:app:sign-in-page": {
       "payload": {
         "type": "object",
         "properties": {
@@ -189187,7 +189187,7 @@
         ]
       }
     },
-    "inf:app:sign-in-ended": {
+    "miko:app:sign-in-ended": {
       "payload": {
         "type": "object",
         "properties": {
@@ -189202,13 +189202,13 @@
         ]
       }
     },
-    "inf:window:captain-on-phone": {
+    "miko:window:captain-on-phone": {
       "payload": {
         "type": "object",
         "properties": {}
       }
     },
-    "inf:local-yes": {
+    "miko:local-yes": {
       "payload": {
         "type": "object",
         "properties": {
@@ -189321,7 +189321,7 @@
         ]
       }
     },
-    "inf:own-window:ask": {
+    "miko:own-window:ask": {
       "payload": {
         "type": "object",
         "properties": {
@@ -189432,7 +189432,7 @@
         ]
       }
     },
-    "inf:presence:dock": {
+    "miko:presence:dock": {
       "payload": {
         "type": "object",
         "properties": {
@@ -189445,7 +189445,7 @@
         ]
       }
     },
-    "inf:update:asked": {
+    "miko:update:asked": {
       "payload": {
         "type": "object",
         "properties": {
@@ -189465,7 +189465,7 @@
     "since": "1.64.0",
     "seedSince": "3.1.0",
     "requests": {
-      "inf:computer:placement": {
+      "miko:computer:placement": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -191068,7 +191068,7 @@
           }
         }
       },
-      "inf:session:source-file": {
+      "miko:session:source-file": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -191198,7 +191198,7 @@
           ]
         }
       },
-      "inf:working-copy:source-ref": {
+      "miko:working-copy:source-ref": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -191264,7 +191264,7 @@
           ]
         }
       },
-      "inf:session:roster": {
+      "miko:session:roster": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -191544,7 +191544,7 @@
           ]
         }
       },
-      "inf:session:save-for-update": {
+      "miko:session:save-for-update": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -191567,7 +191567,7 @@
           ]
         }
       },
-      "inf:session:release-update": {
+      "miko:session:release-update": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -191598,7 +191598,7 @@
           ]
         }
       },
-      "inf:session:personal": {
+      "miko:session:personal": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -191679,7 +191679,7 @@
           ]
         }
       },
-      "inf:session:open": {
+      "miko:session:open": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -192338,7 +192338,7 @@
           }
         }
       },
-      "inf:session:prompt": {
+      "miko:session:prompt": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -192572,7 +192572,7 @@
           ]
         }
       },
-      "inf:session:steer": {
+      "miko:session:steer": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -192643,7 +192643,7 @@
           ]
         }
       },
-      "inf:session:abort": {
+      "miko:session:abort": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -192695,7 +192695,7 @@
           ]
         }
       },
-      "inf:session:answer-reads": {
+      "miko:session:answer-reads": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -192753,7 +192753,7 @@
           ]
         }
       },
-      "inf:session:detach": {
+      "miko:session:detach": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -192801,7 +192801,7 @@
           ]
         }
       },
-      "inf:session:close": {
+      "miko:session:close": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -193048,7 +193048,7 @@
           ]
         }
       },
-      "inf:session:clean-files": {
+      "miko:session:clean-files": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -193155,7 +193155,7 @@
           ]
         }
       },
-      "inf:session:clean-temp": {
+      "miko:session:clean-temp": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -193263,7 +193263,7 @@
           ]
         }
       },
-      "inf:session:delete-outside": {
+      "miko:session:delete-outside": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -193563,7 +193563,7 @@
           ]
         }
       },
-      "inf:session:remove": {
+      "miko:session:remove": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -193604,7 +193604,7 @@
           ]
         }
       },
-      "inf:session:copy": {
+      "miko:session:copy": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -193698,7 +193698,7 @@
           ]
         }
       },
-      "inf:working-copy:prepare": {
+      "miko:working-copy:prepare": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -193911,7 +193911,7 @@
           ]
         }
       },
-      "inf:working-copy:seed": {
+      "miko:working-copy:seed": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -193992,7 +193992,7 @@
           ]
         }
       },
-      "inf:working-copy:install": {
+      "miko:working-copy:install": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -194078,7 +194078,7 @@
           ]
         }
       },
-      "inf:working-copy:revision": {
+      "miko:working-copy:revision": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -194357,7 +194357,7 @@
           ]
         }
       },
-      "inf:working-copy:check-files": {
+      "miko:working-copy:check-files": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -194454,7 +194454,7 @@
           ]
         }
       },
-      "inf:working-copy:status": {
+      "miko:working-copy:status": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -194621,7 +194621,7 @@
           ]
         }
       },
-      "inf:working-copy:bundle": {
+      "miko:working-copy:bundle": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -194703,7 +194703,7 @@
           ]
         }
       },
-      "inf:working-copy:read": {
+      "miko:working-copy:read": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -194764,7 +194764,7 @@
           ]
         }
       },
-      "inf:working-copy:keep": {
+      "miko:working-copy:keep": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -194840,7 +194840,7 @@
           ]
         }
       },
-      "inf:working-copy:adopt-branch": {
+      "miko:working-copy:adopt-branch": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -194900,7 +194900,7 @@
           ]
         }
       },
-      "inf:working-copy:retire": {
+      "miko:working-copy:retire": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -194957,7 +194957,7 @@
           ]
         }
       },
-      "inf:working-copy:artifact": {
+      "miko:working-copy:artifact": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -195033,7 +195033,7 @@
           ]
         }
       },
-      "inf:working-copy:move-out": {
+      "miko:working-copy:move-out": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -195107,7 +195107,7 @@
           ]
         }
       },
-      "inf:working-copy:move-in": {
+      "miko:working-copy:move-in": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -195304,7 +195304,7 @@
     "forgesSince": "1.63.0",
     "customSince": "2.6.0",
     "requests": {
-      "inf:sign-ins:list": {
+      "miko:sign-ins:list": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -196808,7 +196808,7 @@
           }
         }
       },
-      "inf:sign-ins:start": {
+      "miko:sign-ins:start": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -196871,7 +196871,7 @@
           ]
         }
       },
-      "inf:sign-ins:answer": {
+      "miko:sign-ins:answer": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -196924,7 +196924,7 @@
           ]
         }
       },
-      "inf:sign-ins:cancel": {
+      "miko:sign-ins:cancel": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -196959,7 +196959,7 @@
           ]
         }
       },
-      "inf:sign-ins:remove": {
+      "miko:sign-ins:remove": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -197003,7 +197003,7 @@
           ]
         }
       },
-      "inf:sign-ins:forge": {
+      "miko:sign-ins:forge": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -197045,7 +197045,7 @@
           ]
         }
       },
-      "inf:sign-ins:forge-cli": {
+      "miko:sign-ins:forge-cli": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -197130,7 +197130,7 @@
           ]
         }
       },
-      "inf:sign-ins:forge-key": {
+      "miko:sign-ins:forge-key": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -197226,7 +197226,7 @@
           ]
         }
       },
-      "inf:sign-ins:forge-browser": {
+      "miko:sign-ins:forge-browser": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -197278,7 +197278,7 @@
           ]
         }
       },
-      "inf:sign-ins:commit-identity": {
+      "miko:sign-ins:commit-identity": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -197340,7 +197340,7 @@
           ]
         }
       },
-      "inf:sign-ins:forge-out": {
+      "miko:sign-ins:forge-out": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -197377,7 +197377,7 @@
           ]
         }
       },
-      "inf:sign-ins:custom-address": {
+      "miko:sign-ins:custom-address": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -197466,7 +197466,7 @@
           }
         }
       },
-      "inf:sign-ins:custom-profiles": {
+      "miko:sign-ins:custom-profiles": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -197532,7 +197532,7 @@
           }
         }
       },
-      "inf:sign-ins:custom-review": {
+      "miko:sign-ins:custom-review": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -197643,7 +197643,7 @@
           ]
         }
       },
-      "inf:sign-ins:custom-connect": {
+      "miko:sign-ins:custom-connect": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -198979,7 +198979,7 @@
           }
         }
       },
-      "inf:sign-ins:custom-check": {
+      "miko:sign-ins:custom-check": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -199561,7 +199561,7 @@
           }
         }
       },
-      "inf:sign-ins:custom-discover": {
+      "miko:sign-ins:custom-discover": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -199623,7 +199623,7 @@
           }
         }
       },
-      "inf:sign-ins:custom-cancel": {
+      "miko:sign-ins:custom-cancel": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -199651,7 +199651,7 @@
           ]
         }
       },
-      "inf:sign-ins:custom-save": {
+      "miko:sign-ins:custom-save": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -200231,7 +200231,7 @@
           }
         }
       },
-      "inf:sign-ins:custom-recheck": {
+      "miko:sign-ins:custom-recheck": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -200808,7 +200808,7 @@
           }
         }
       },
-      "inf:sign-ins:custom-definitions": {
+      "miko:sign-ins:custom-definitions": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201198,7 +201198,7 @@
           ]
         }
       },
-      "inf:sign-ins:keep-going": {
+      "miko:sign-ins:keep-going": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201238,7 +201238,7 @@
           ]
         }
       },
-      "inf:sign-ins:allowance-reader": {
+      "miko:sign-ins:allowance-reader": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201287,7 +201287,7 @@
           ]
         }
       },
-      "inf:sign-ins:use-on": {
+      "miko:sign-ins:use-on": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201341,7 +201341,7 @@
           ]
         }
       },
-      "inf:sign-ins:hold-refused": {
+      "miko:sign-ins:hold-refused": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201377,7 +201377,7 @@
           ]
         }
       },
-      "inf:sign-ins:try-again": {
+      "miko:sign-ins:try-again": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201413,7 +201413,7 @@
           ]
         }
       },
-      "inf:sign-ins:allowance-reader-check": {
+      "miko:sign-ins:allowance-reader-check": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201520,7 +201520,7 @@
           ]
         }
       },
-      "inf:sign-ins:allow-new-project": {
+      "miko:sign-ins:allow-new-project": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201562,7 +201562,7 @@
           ]
         }
       },
-      "inf:sign-ins:rename": {
+      "miko:sign-ins:rename": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201604,7 +201604,7 @@
           ]
         }
       },
-      "inf:sign-ins:set-enabled": {
+      "miko:sign-ins:set-enabled": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201644,7 +201644,7 @@
           ]
         }
       },
-      "inf:sign-ins:pin": {
+      "miko:sign-ins:pin": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201693,7 +201693,7 @@
           ]
         }
       },
-      "inf:sign-ins:use-saved-reset": {
+      "miko:sign-ins:use-saved-reset": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201738,7 +201738,7 @@
           ]
         }
       },
-      "inf:sign-ins:use-saved-resets": {
+      "miko:sign-ins:use-saved-resets": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201787,7 +201787,7 @@
           ]
         }
       },
-      "inf:sign-ins:read-allowance": {
+      "miko:sign-ins:read-allowance": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201812,7 +201812,7 @@
   "browserOrders": {
     "since": "4.1.0",
     "requests": {
-      "inf:task-browser:policy": {
+      "miko:task-browser:policy": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -201846,7 +201846,7 @@
           ]
         }
       },
-      "inf:task-browser:facts": {
+      "miko:task-browser:facts": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -202169,7 +202169,7 @@
           ]
         }
       },
-      "inf:task-browser:watch": {
+      "miko:task-browser:watch": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -202208,7 +202208,7 @@
           ]
         }
       },
-      "inf:task-browser:size": {
+      "miko:task-browser:size": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -202270,7 +202270,7 @@
           ]
         }
       },
-      "inf:task-browser:input": {
+      "miko:task-browser:input": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -202579,7 +202579,7 @@
           ]
         }
       },
-      "inf:task-browser:places": {
+      "miko:task-browser:places": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -202698,7 +202698,7 @@
           ]
         }
       },
-      "inf:task-browser:take": {
+      "miko:task-browser:take": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -202778,7 +202778,7 @@
           ]
         }
       },
-      "inf:task-browser:ask": {
+      "miko:task-browser:ask": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -202875,7 +202875,7 @@
           ]
         }
       },
-      "inf:task-browser:return": {
+      "miko:task-browser:return": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -203125,7 +203125,7 @@
           ]
         }
       },
-      "inf:task-browser:stop": {
+      "miko:task-browser:stop": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -203183,7 +203183,7 @@
           ]
         }
       },
-      "inf:task-browser:reopen": {
+      "miko:task-browser:reopen": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -203241,7 +203241,7 @@
           ]
         }
       },
-      "inf:task-browser:turn": {
+      "miko:task-browser:turn": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -203280,7 +203280,7 @@
           ]
         }
       },
-      "inf:task-browser:request": {
+      "miko:task-browser:request": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -203383,7 +203383,7 @@
           ]
         }
       },
-      "inf:task-browser:grant": {
+      "miko:task-browser:grant": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -203603,7 +203603,7 @@
           ]
         }
       },
-      "inf:task-browser:sign-out": {
+      "miko:task-browser:sign-out": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -203638,7 +203638,7 @@
           ]
         }
       },
-      "inf:task-browser:use-sign-in": {
+      "miko:task-browser:use-sign-in": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -203716,7 +203716,7 @@
           ]
         }
       },
-      "inf:task-browser:sign-in-failed": {
+      "miko:task-browser:sign-in-failed": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -203755,7 +203755,7 @@
           ]
         }
       },
-      "inf:task-browser:sign-ins": {
+      "miko:task-browser:sign-ins": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -203799,7 +203799,7 @@
           ]
         }
       },
-      "inf:task-browser:sign-in-rule": {
+      "miko:task-browser:sign-in-rule": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -203866,7 +203866,7 @@
           ]
         }
       },
-      "inf:task-browser:sign-in-remove": {
+      "miko:task-browser:sign-in-remove": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -203924,7 +203924,7 @@
           ]
         }
       },
-      "inf:task-browser:sign-in-remove-all": {
+      "miko:task-browser:sign-in-remove-all": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -203967,7 +203967,7 @@
           ]
         }
       },
-      "inf:task-browser:private-sites": {
+      "miko:task-browser:private-sites": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -204006,7 +204006,7 @@
           ]
         }
       },
-      "inf:task-browser:close": {
+      "miko:task-browser:close": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -204045,7 +204045,7 @@
   },
   "fileOrders": {
     "requests": {
-      "inf:files:list": {
+      "miko:files:list": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -204114,7 +204114,7 @@
           ]
         }
       },
-      "inf:files:snapshot": {
+      "miko:files:snapshot": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -204169,7 +204169,7 @@
           ]
         }
       },
-      "inf:files:read": {
+      "miko:files:read": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -204222,7 +204222,7 @@
           ]
         }
       },
-      "inf:files:release": {
+      "miko:files:release": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -204263,7 +204263,7 @@
   "homeMoveOrders": {
     "change": "home-move",
     "requests": {
-      "inf:home:ready": {
+      "miko:home:ready": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -204356,7 +204356,7 @@
           ]
         }
       },
-      "inf:home:receive": {
+      "miko:home:receive": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -204419,7 +204419,7 @@
           ]
         }
       },
-      "inf:home:pack": {
+      "miko:home:pack": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -204523,7 +204523,7 @@
           ]
         }
       },
-      "inf:home:holds": {
+      "miko:home:holds": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -204593,7 +204593,7 @@
           ]
         }
       },
-      "inf:home:arrive": {
+      "miko:home:arrive": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -204648,7 +204648,7 @@
           ]
         }
       },
-      "inf:home:reach": {
+      "miko:home:reach": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -204761,7 +204761,7 @@
           ]
         }
       },
-      "inf:home:programs": {
+      "miko:home:programs": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -204811,7 +204811,7 @@
           ]
         }
       },
-      "inf:home:dial": {
+      "miko:home:dial": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -204875,7 +204875,7 @@
           ]
         }
       },
-      "inf:home:arrive-steps": {
+      "miko:home:arrive-steps": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -204933,7 +204933,7 @@
           ]
         }
       },
-      "inf:home:lock": {
+      "miko:home:lock": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -204985,7 +204985,7 @@
           ]
         }
       },
-      "inf:home:abandon": {
+      "miko:home:abandon": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -205028,7 +205028,7 @@
   "tailscaleOrders": {
     "change": "computer-tailnet",
     "requests": {
-      "inf:tailscale:status": {
+      "miko:tailscale:status": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -205114,7 +205114,7 @@
           "additionalProperties": false
         }
       },
-      "inf:tailscale:set": {
+      "miko:tailscale:set": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -205214,7 +205214,7 @@
           "additionalProperties": false
         }
       },
-      "inf:tailscale:logout": {
+      "miko:tailscale:logout": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -205305,7 +205305,7 @@
   "standbyOrders": {
     "change": "standby-copy",
     "requests": {
-      "inf:standby:hello": {
+      "miko:standby:hello": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -205366,7 +205366,7 @@
           ]
         }
       },
-      "inf:standby:piece": {
+      "miko:standby:piece": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -205417,7 +205417,7 @@
           ]
         }
       },
-      "inf:standby:pack": {
+      "miko:standby:pack": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -205510,7 +205510,7 @@
           ]
         }
       },
-      "inf:standby:lacks": {
+      "miko:standby:lacks": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -205573,7 +205573,7 @@
           ]
         }
       },
-      "inf:standby:full": {
+      "miko:standby:full": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -205659,7 +205659,7 @@
           ]
         }
       },
-      "inf:standby:apply": {
+      "miko:standby:apply": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -205920,7 +205920,7 @@
           ]
         }
       },
-      "inf:standby:lock": {
+      "miko:standby:lock": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -205992,7 +205992,7 @@
           ]
         }
       },
-      "inf:standby:drop": {
+      "miko:standby:drop": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -206011,7 +206011,7 @@
           ]
         }
       },
-      "inf:standby:home": {
+      "miko:standby:home": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -206260,7 +206260,7 @@
   "standbyPeersOrders": {
     "change": "standby-peers",
     "requests": {
-      "inf:standby:peers": {
+      "miko:standby:peers": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -206409,7 +206409,7 @@
       ]
     },
     "requests": {
-      "inf:copy:where": {
+      "miko:copy:where": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -206462,7 +206462,7 @@
           ]
         }
       },
-      "inf:copy:files": {
+      "miko:copy:files": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -206554,7 +206554,7 @@
           ]
         }
       },
-      "inf:copy:piece": {
+      "miko:copy:piece": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -206601,7 +206601,7 @@
   "terminalStepOrders": {
     "change": "terminal-step",
     "requests": {
-      "inf:computer:terminal-step": {
+      "miko:computer:terminal-step": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -206739,7 +206739,7 @@
   "resourceOrders": {
     "since": "6.3.0",
     "requests": {
-      "inf:computer:load": {
+      "miko:computer:load": {
         "effect": "write",
         "request": {
           "type": "array",
@@ -207051,7 +207051,7 @@
           ]
         }
       },
-      "inf:computer:left-behind": {
+      "miko:computer:left-behind": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -207205,7 +207205,7 @@
           ]
         }
       },
-      "inf:computer:kept-job": {
+      "miko:computer:kept-job": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -207270,7 +207270,7 @@
           ]
         }
       },
-      "inf:computer:kept-files": {
+      "miko:computer:kept-files": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -207373,7 +207373,7 @@
           ]
         }
       },
-      "inf:computer:disk": {
+      "miko:computer:disk": {
         "effect": "read",
         "request": {
           "anyOf": [
@@ -207789,7 +207789,7 @@
           ]
         }
       },
-      "inf:computer:fseventsd-restart": {
+      "miko:computer:fseventsd-restart": {
         "effect": "change",
         "request": {
           "anyOf": [
@@ -207893,7 +207893,7 @@
           ]
         }
       },
-      "inf:computer:fseventsd-auto-off": {
+      "miko:computer:fseventsd-auto-off": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -207909,7 +207909,7 @@
           ]
         }
       },
-      "inf:computer:resources": {
+      "miko:computer:resources": {
         "effect": "read",
         "request": {
           "anyOf": [
@@ -208912,7 +208912,7 @@
   "sourceOrders": {
     "change": "source-builds",
     "requests": {
-      "inf:source:build": {
+      "miko:source:build": {
         "effect": "change",
         "request": {
           "type": "array",
@@ -208990,7 +208990,7 @@
   "packageCopyOrders": {
     "change": "package-kept-copy",
     "requests": {
-      "inf:package:copy-check": {
+      "miko:package:copy-check": {
         "effect": "read",
         "request": {
           "type": "array",
@@ -209006,7 +209006,7 @@
   "packageOrders": {
     "change": "package-install-order",
     "requests": {
-      "inf:package:install": {
+      "miko:package:install": {
         "effect": "change",
         "request": {
           "type": "array",

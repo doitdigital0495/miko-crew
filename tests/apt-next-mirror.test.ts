@@ -33,7 +33,7 @@ type Pace = { kibPerSecond: number; seconds: number; status?: number };
  * mirror heads the list, then exits with that pace's status.
  */
 async function fetchWith(mirrors: string[], paces: Record<string, Pace>) {
-  const root = scratchDir("inf-apt-next-mirror-");
+  const root = scratchDir("miko-apt-next-mirror-");
   const bin = join(root, "bin");
   const folder = join(root, "apt");
   const calls = join(root, "calls");

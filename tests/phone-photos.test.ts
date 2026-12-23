@@ -27,7 +27,7 @@ const bootQuery =
 // Attempt 1's iPad talk part, 10-xcrun.log: the message the wait listens for.
 const openedLine =
   "2026-10-22 15:45:02.828 Df assetsd[6394:d202] [com.apple.photos.backend:Syndication] Library services operation opened syndication photo library";
-const failureLog = 'process == "Infinitary" OR process == "assetsd"';
+const failureLog = 'process == "MikoCrew" OR process == "assetsd"';
 const simulator = "0B146C23-C3F9-456C-9C6C-965ED6409C77";
 
 function makeStream() {

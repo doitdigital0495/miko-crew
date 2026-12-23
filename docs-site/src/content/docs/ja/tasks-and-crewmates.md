@@ -70,7 +70,7 @@ description: タスクとは何か、バックログから完了までどう進�
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **バックログ**：あなたが **開始** を押すのを待っています。
   クルーが別のタスクの作業中に作成したタスクは、そのタスクやタスクボードのタイルにポインタを置くと、一等航海士がもう確認したかどうかを示し、確認後はなぜあなたを待っているかを示します。
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **待機中**：始められるようになると自動的に始まります。
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **開始中**：Infinitary が担当の乗組員を準備しています。
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **開始中**：Miko Crew が担当の乗組員を準備しています。
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **作業中**：乗組員が今作業しています。
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **作業中（バックグラウンドの作業）**：時間のかかるビルドやテストの実行など、担当の乗組員が始めたものがまだ動いています。
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **作業中（チェック待ち）**：担当の乗組員が、変更のチェックが終わるのを待っています。
@@ -290,9 +290,9 @@ description: タスクとは何か、バックログから完了までどう進�
 - それらのタスクがすべて変更をマージするか、マージするものなしで終わってから、はじめて開始します。
 - どれかが取りやめになると、ステップは何もせず、一等航海士があなたに知らせます。
 - 作業がリリースに含まれてからと頼んだ場合は、プロジェクトのいずれかのタグがその作業を含むまで待ちます。[自動化](/ja/automation/#when-it-runs) を参照してください。
-  Infinitary は 5 分ごとにプロジェクトのタグを自分で読むので、タグが作業を含むとすぐにステップが始まります。リリースにタグを付けないプロジェクトでは、待つ対象がありません。
+  Miko Crew は 5 分ごとにプロジェクトのタグを自分で読むので、タグが作業を含むとすぐにステップが始まります。リリースにタグを付けないプロジェクトでは、待つ対象がありません。
 
-Infinitary はマージされた変更に Issue を閉じる言葉を加えないので、Issue はそのステップ自身のタスクを通じて閉じます。
+Miko Crew はマージされた変更に Issue を閉じる言葉を加えないので、Issue はそのステップ自身のタスクを通じて閉じます。
 
 ## タスクを閉じる {#closing-a-task}
 

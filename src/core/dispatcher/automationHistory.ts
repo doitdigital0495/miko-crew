@@ -2,11 +2,11 @@ import type { InvokeResponse } from "@shared/ipc";
 import type { CoreServices } from "../coreServices";
 import { eventCounts } from "../storage/scheduleStore";
 
-/** A rule's recent runs as Settings → Automation reads them (`inf:automation:history`). */
+/** A rule's recent runs as Settings → Automation reads them (`miko:automation:history`). */
 export function automationHistoryOf(
   services: CoreServices,
   id: string,
-): InvokeResponse<"inf:automation:history"> {
+): InvokeResponse<"miko:automation:history"> {
   // What a delivery led to, as it is now: a task by its key, a card by
   // its title, and whether that card is still up.
   const shown = new Map(services.supervisor.cards.snapshot().map((card) => [card.id, card]));

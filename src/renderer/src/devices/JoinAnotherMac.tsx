@@ -50,7 +50,7 @@ import * as m from "@shared/i18n/messages.generated";
  * person confirms; it lives in this component's memory and nowhere else.
  * Join by its address: type the account and computer, with an optional
  * port, or pick a computer nearby; this computer signs in there with the
- * person's own SSH, checking its key line first, and the Infinitary open
+ * person's own SSH, checking its key line first, and the Miko Crew open
  * there makes a link the main process keeps. The same confirm question
  * follows, and the join is the pasted link's.
  */
@@ -215,12 +215,12 @@ export type JoinAnotherMacProps = {
   /**
    * Opens at Paste its link instead of the chips, where the welcome's
    * commands route ends, or at Join by its address with `address` in its
-   * field, where the welcome's setup found Infinitary already running.
+   * field, where the welcome's setup found Miko Crew already running.
    */
   opens?: "paste" | "address";
   /** The address `opens: "address"` starts with, as typed. */
   address?: string;
-  /** Infinitary is not open there: the welcome screen offers to set it up from here with this. */
+  /** Miko Crew is not open there: the welcome screen offers to set it up from here with this. */
   onSetUpFrom?: (address: string) => void;
   /**
    * Joins one more first mate, which this computer only controls, keeping
@@ -489,7 +489,7 @@ export type JoinAnotherMacViewProps = {
   onKeyCancel: () => void;
   /** That account's password, typed once. */
   onPassword: (password: string) => void;
-  /** Infinitary is not open there: Set it up from here, with the address as asked. */
+  /** Miko Crew is not open there: Set it up from here, with the address as asked. */
   onSetUpFrom?: (address: string) => void;
   /** Joins one more first mate and keeps the others (`JoinAnotherMacProps.another`). */
   another?: boolean;

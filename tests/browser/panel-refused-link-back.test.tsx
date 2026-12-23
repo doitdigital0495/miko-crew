@@ -19,9 +19,9 @@ const mounted = () => document.querySelectorAll("iframe[data-frame-mount]").leng
 test("a refused panel mounts again once the link to the first mate comes back", async () => {
   const home = subscribed(freshHome());
   const bridge = fakeBridge(home);
-  const mountAnswer = home["inf:frames:mount"];
+  const mountAnswer = home["miko:frames:mount"];
   // The first mate is on another version: the window refuses its panels.
-  bridge.answer("inf:frames:mount", () => ({ refused: "other-version" }));
+  bridge.answer("miko:frames:mount", () => ({ refused: "other-version" }));
   await openSize();
   await openWindow(bridge);
   await expect.poll(refused).toBeGreaterThan(0);
@@ -30,8 +30,8 @@ test("a refused panel mounts again once the link to the first mate comes back", 
 
   // The first mate started again on the window's version, and the link came back.
   if (typeof mountAnswer !== "function") throw new Error("the fresh home answers every mount");
-  bridge.answer("inf:frames:mount", mountAnswer);
-  bridge.push("inf:devices:this-mac", { role: "home", left: null, linkBack: 1 });
+  bridge.answer("miko:frames:mount", mountAnswer);
+  bridge.push("miko:devices:this-mac", { role: "home", left: null, linkBack: 1 });
 
   await expect.poll(refused).toBe(0);
   expect(mounted()).toBe(panels);

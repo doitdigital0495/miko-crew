@@ -17,7 +17,7 @@ const PLAN_TITLE = "How to make every view of a task consistent";
  * with no new card made; the shell's own gesture takes the same door.
  */
 test("asking Firstmate for an earlier plan shows it read-only on the stage and makes no new card", async () => {
-  const userDataDir = scratchDir("infinitary-show-card-");
+  const userDataDir = scratchDir("miko-crew-show-card-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   store.upsert({

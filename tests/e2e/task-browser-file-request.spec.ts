@@ -30,7 +30,7 @@ test("a page's file request never shows its window: the crewmate attaches from i
 }, info) => {
   void browserName;
   test.setTimeout(120_000);
-  const dir = scratchDir("infinitary-browser-files-");
+  const dir = scratchDir("miko-crew-browser-files-");
   const workingCopy = join(dir, "work");
   const elsewhere = join(dir, "elsewhere");
   mkdirSync(workingCopy);

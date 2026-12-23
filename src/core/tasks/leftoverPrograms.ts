@@ -231,7 +231,7 @@ export type PlacedTasksPart = {
 };
 
 /**
- * The close order's sweep on a computer that runs work (`inf:session:close`;
+ * The close order's sweep on a computer that runs work (`miko:session:close`;
  * docs/leftover-programs.md, "On a computer that runs work"): the same
  * guards as at the home, with the task's start time the home sent and the
  * tasks still open there as the live ones.

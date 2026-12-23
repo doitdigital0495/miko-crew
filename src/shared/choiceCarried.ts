@@ -7,8 +7,8 @@ import * as m from "./i18n/messages.generated.ts";
 import { messageFilesSchema, messagePicturesSchema } from "./pictureSets.ts";
 
 /**
- * What a footer click carries as `inf:cards:act`'s value, and a note's own
- * button as `inf:cards:note-done`'s: the answers, the card field's words among
+ * What a footer click carries as `miko:cards:act`'s value, and a note's own
+ * button as `miko:cards:note-done`'s: the answers, the card field's words among
  * them, in one envelope. With the `choice-attachments` change it also carries
  * what else waits in the field - its queued notes, pasted files and pictures,
  * marked ones drawn at the press - so they go with the choice in one request

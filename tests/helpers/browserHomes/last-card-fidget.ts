@@ -8,7 +8,7 @@ type Input = { count: number };
 const TITLES = ["The first note", "The last note"];
 
 /** Each note's thread, which the window reads when the note shows or is prepared. */
-export const asked: HomeRead[] = TITLES.map((_, i) => ["inf:cards:thread", [`fidget-${i}`]]);
+export const asked: HomeRead[] = TITLES.map((_, i) => ["miko:cards:thread", [`fidget-${i}`]]);
 
 /** Ordinary ready notes from the first mate, the first on top. */
 export default function seed(userDataDir: string, { count }: Input): void {

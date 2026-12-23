@@ -104,7 +104,7 @@ function handClock() {
 
 /** A throwaway HOME with the boxed client, Claude's factory over it, and the work computer's order handler. */
 function workComputer() {
-  const home = scratchDir("infinitary-interrupt-wedge-home-");
+  const home = scratchDir("miko-crew-interrupt-wedge-home-");
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
   });
@@ -126,10 +126,10 @@ function workComputer() {
   const homeEvents: PlacedEventRecord["event"][] = [];
   let through = 0;
   const host = new SessionHost({
-    tasks: new PlacedTasks(scratchDir("infinitary-interrupt-wedge-work-")),
+    tasks: new PlacedTasks(scratchDir("miko-crew-interrupt-wedge-work-")),
     // The home: takes each event once, in order; every other ask is done.
     ask: async (channel, args) => {
-      if (channel === "inf:work:events") {
+      if (channel === "miko:work:events") {
         const [request] = args as [{ events: PlacedEventRecord[] }];
         for (const record of request.events) {
           if (record.seq === through + 1) {
@@ -171,16 +171,16 @@ async function minuteOnceAsked(hand: ReturnType<typeof handClock>, before: numbe
 
 /** INB-9's turn up to the wedge: open, prompt, the model's request left unanswered, a steer delivered. */
 async function inb9UpToTheWedge(at: ReturnType<typeof workComputer>) {
-  await at.order("inf:session:open", { orderId: `open:${TASK}:1`, spec: at.spec });
+  await at.order("miko:session:open", { orderId: `open:${TASK}:1`, spec: at.spec });
   // The model never answers: INB-9's last request, at 1:35 PM, got no byte back.
   api.answer(() => {});
   const asked = api.nextRequest();
   expect(
-    await at.order("inf:session:prompt", { orderId: "rows:20929", text: "Find the folder." }),
+    await at.order("miko:session:prompt", { orderId: "rows:20929", text: "Find the folder." }),
   ).toEqual({ turn: 1 });
   await asked;
   expect(
-    await at.order("inf:session:steer", {
+    await at.order("miko:session:steer", {
       orderId: "rows:20945",
       text: "This is upkeep: skip the pull request and report.",
     }),
@@ -198,10 +198,10 @@ describe("an interrupt, on the computer that runs the crewmate, when its client 
 
     const answered: string[] = [];
     void at
-      .order("inf:session:abort", { orderId: "abort:e3219553" })
+      .order("miko:session:abort", { orderId: "abort:e3219553" })
       .then((answer) => answered.push(`abort ${JSON.stringify(answer)}`));
     void at
-      .order("inf:session:close", { orderId: `close:${TASK}` })
+      .order("miko:session:close", { orderId: `close:${TASK}` })
       .then((answer) => answered.push(`close ${JSON.stringify(answer)}`));
     await minuteOnceAsked(at.hand, before);
 
@@ -213,7 +213,7 @@ describe("an interrupt, on the computer that runs the crewmate, when its client 
     await expect
       .poll(() => at.homeEvents)
       .toContainEqual(expect.objectContaining({ type: "turn_ended", turn: 1, outcome: "done" }));
-    const roster = (await at.host.answer("inf:session:roster", [])) as {
+    const roster = (await at.host.answer("miko:session:roster", [])) as {
       tasks: { task: string; running?: unknown; closed: boolean }[];
     };
     expect(roster.tasks.find((entry) => entry.task === TASK)).toMatchObject({ closed: true });
@@ -229,7 +229,7 @@ describe("an interrupt, on the computer that runs the crewmate, when its client 
     const before = at.hand.reads();
 
     let answered = false;
-    void at.order("inf:session:close", { orderId: `close:${TASK}` }).then(() => {
+    void at.order("miko:session:close", { orderId: `close:${TASK}` }).then(() => {
       answered = true;
     });
     await minuteOnceAsked(at.hand, before);
@@ -252,7 +252,7 @@ describe("an interrupt, on the computer that runs the crewmate, when its client 
 
     let answer: unknown;
     void at
-      .order("inf:session:abort", {
+      .order("miko:session:abort", {
         orderId: "abort:bound",
         failure: "Request timed out after 300 seconds",
       })

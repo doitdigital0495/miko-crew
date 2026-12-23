@@ -97,7 +97,7 @@ class PhoneTakeOverTest {
         }).takeOver(standby, "7E6D5C4B-3A2F-4E1D-9C8B-7A6F5E4D3C2B")
         assertEquals(listOf("100.101.4.7:47624", "192.168.1.30:47624"), dialed)
         assertEquals(PhoneTakeOverOffer.Answer(PhoneTakeOverOffer.Asked.Started, "Mac mini started the first mate."), answer)
-        assertEquals(json(mapOf("t" to "ask", "id" to 1, "channel" to "inf:standby:take-over", "args" to listOf(mapOf("id" to "7e6d5c4b-3a2f-4e1d-9c8b-7a6f5e4d3c2b")))), link.sent.single())
+        assertEquals(json(mapOf("t" to "ask", "id" to 1, "channel" to "miko:standby:take-over", "args" to listOf(mapOf("id" to "7e6d5c4b-3a2f-4e1d-9c8b-7a6f5e4d3c2b")))), link.sent.single())
         assertTrue(link.cancelled)
 
         for ((status, expected) in listOf(404 to StandbyLinkError.NeedsUpdate, 403 to StandbyLinkError.NotListed, 401 to StandbyLinkError.NotListed)) {

@@ -31,7 +31,7 @@ import java.security.MessageDigest
  * and a new card on the computer reaches the phone as an alert with the card's own words whose tap opens that card.
  *
  * Data: the test home's real phone sender and real cards; a stand-in relay (tests/helpers/phonePushRelay.ts) stands in
- * for Infinitary's and records each message it would send through FCM. An emulator journey reaches neither FCM nor the
+ * for Miko Crew's and records each message it would send through FCM. An emulator journey reaches neither FCM nor the
  * relay, so the app takes a stand-in token, posts to the stand-in relay, and is handed each recorded message as FCM's
  * service would hand it; `PhonePushesTest` owns opening each sealed text and which alerts a withdrawal names.
  * Completion: the home keeps the phone's registration naming FCM and the phone's letter, a fresh `CardAlertStore` reads
@@ -91,7 +91,7 @@ class PushJourney : CardLayoutJourney() {
         deliver("push")
         assertEquals("No alert while Home shows the card: ${posted()}", emptyList<String>(), posted())
 
-        // Away from Infinitary, a new card on the computer arrives as an alert with its own words.
+        // Away from Miko Crew, a new card on the computer arrives as an alert with its own words.
         device.pressHome()
         waitForStop()
         val title = home("homes-card").getString("title")

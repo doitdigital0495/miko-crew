@@ -106,7 +106,7 @@ async function moveWithConversation(mockProvider: Awaited<ReturnType<typeof star
   // The person signs in once more as the same Claude login, which the
   // client records inside the new folder (`writeSignInAsClaudeClient`);
   // every turn still runs on the SDK's own client against the mock.
-  const homeDir = scratchDir("infinitary-home-");
+  const homeDir = scratchDir("miko-crew-home-");
   const turns = writeMockClaudeClient(homeDir, {
     turns: {
       baseUrl: `http://127.0.0.1:${mockProvider.port}`,
@@ -114,7 +114,7 @@ async function moveWithConversation(mockProvider: Awaited<ReturnType<typeof star
       maxRetries: 0,
     },
   });
-  const client = writeSignInAsClaudeClient(scratchDir("infinitary-claude-cli-"), turns, {
+  const client = writeSignInAsClaudeClient(scratchDir("miko-crew-claude-cli-"), turns, {
     email: CLAUDE_SEAT_LABEL,
     accountUuid: CLAUDE_SEAT_ACCOUNT,
   });

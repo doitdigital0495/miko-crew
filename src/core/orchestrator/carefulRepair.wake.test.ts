@@ -42,7 +42,7 @@ describe("a rebuilt Careful change the captain approved", () => {
     seedProject(h.db, {
       id: "meterlab",
       name: "Meterlab",
-      path: scratchDir("inf-careful-repair-wake-"),
+      path: scratchDir("miko-careful-repair-wake-"),
       origin: "https://github.com/octo/meterlab.git",
       delivery: "queue-pr",
     });

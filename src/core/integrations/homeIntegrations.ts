@@ -134,7 +134,7 @@ export function startHomeIntegrations(options: {
     };
   };
   // Google signs in as the person's own client; a packaged run names none, so
-  // a sign-in made with Infinitary's retired client cannot renew.
+  // a sign-in made with Miko Crew's retired client cannot renew.
   const google = googleSetup({ packaged: host.app.packaged });
   const slackReach = host.app.packaged ? undefined : settingFrom(process.env, "SLACK_URL")?.trim();
   const mollieReach = host.app.packaged
@@ -391,7 +391,7 @@ export function startHomeIntegrations(options: {
           : [];
       }),
     now,
-    push: (view) => options.emit("inf:integrations", view),
+    push: (view) => options.emit("miko:integrations", view),
     ruleChanged: () => options.crew().integrationAsks.redrawQuestions(),
   });
   integrationsChanged = () => integrations.changed();

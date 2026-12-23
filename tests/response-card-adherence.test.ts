@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 
 const root = resolve(__dirname, "..");
 const componentPath = resolve(root, "src/renderer/src/design/cards/ResponseCard.tsx");
-const rulePath = resolve(root, ".claude/skills/infinitary-design/_adherence.oxlintrc.json");
+const rulePath = resolve(root, ".claude/skills/miko-crew-design/_adherence.oxlintrc.json");
 
 const source = ts.createSourceFile(
   componentPath,

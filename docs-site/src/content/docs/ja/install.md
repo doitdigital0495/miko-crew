@@ -15,17 +15,17 @@ source:
   "#your-first-launch":
     "fb31037e15ecc404"
 title: インストール
-description: Mac、Linux、Windows 用の安定版 Infinitary をダウンロードするか、iPhone と iPad 用を App Store で入手します。
+description: Mac、Linux、Windows 用の安定版 Miko Crew をダウンロードするか、iPhone と iPad 用を App Store で入手します。
 ---
 
-[Mac](https://getinfinitary.com/downloads/#macos)、[Linux](https://getinfinitary.com/downloads/#linux)、[Windows](https://getinfinitary.com/downloads/#windows) 用の Infinitary 安定版をダウンロードしてください。
+[Mac](https://getinfinitary.com/downloads/#macos)、[Linux](https://getinfinitary.com/downloads/#linux)、[Windows](https://getinfinitary.com/downloads/#windows) 用の Miko Crew 安定版をダウンロードしてください。
 ダウンロードしたファイルを検証したい場合は、その SHA-256 チェックサムを、ダウンロードページでそのファイルの横に表示されているものと比べてください。
 
 ## Mac の場合 {#on-a-mac}
 
 Apple シリコン搭載の Mac 用、または Intel 搭載の Mac 用の **ディスクイメージ（.dmg）** をダウンロードします。
-それを開き、Infinitary を **アプリケーション** にドラッグします。
-代わりに **ZIP** を選んだ場合は、それを開き、展開された Infinitary アプリを **アプリケーション** に移動します。
+それを開き、Miko Crew を **アプリケーション** にドラッグします。
+代わりに **ZIP** を選んだ場合は、それを開き、展開された Miko Crew アプリを **アプリケーション** に移動します。
 
 ## Linux の場合 {#on-linux}
 
@@ -37,7 +37,7 @@ AppImage ではコンピューターがあなた本人であることを確認�
 
 ## Windows の場合 {#on-windows}
 
-Windows 版の Infinitary は試験版です。
+Windows 版の Miko Crew は試験版です。
 Intel または AMD の 64 ビットプロセッサーを搭載した Windows 11 PC 用の **インストーラー (.exe)** をダウンロードしてください。
 このインストーラーはまだ Microsoft が検証する証明書で署名されていないため、Windows は発行元を認識できず、インストール前に 2 回警告します。
 
@@ -48,13 +48,13 @@ Intel または AMD の 64 ビットプロセッサーを搭載した Windows 11
 スマート アプリ コントロールがオンの場合、Windows はこのビルドをブロックし、実行する方法を示しません。
 スマート アプリ コントロールはオンのままにして、署名済みのビルドをお待ちください。
 
-インストーラーは Infinitary をあなただけのためにインストールし、スタートメニューに追加して開きます。
-PC に Git for Windows がない場合、乗組員に必要なため、Infinitary が初回起動時にインストールを提案します。
+インストーラーは Miko Crew をあなただけのためにインストールし、スタートメニューに追加して開きます。
+PC に Git for Windows がない場合、乗組員に必要なため、Miko Crew が初回起動時にインストールを提案します。
 
 ## iPhone と iPad の場合 {#on-iphone-and-ipad}
 
-iPhone と iPad 版の Infinitary は [App Store](https://apps.apple.com/app/infinitary/id6838484382) で入手できます。
-新しいバージョンをいち早く試すには、[help@getinfinitary.com にメールして TestFlight に参加してください](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request)。
+iPhone と iPad 版の Miko Crew は [App Store](https://apps.apple.com/app/infinitary/id6838484382) で入手できます。
+新しいバージョンをいち早く試すには、[help@getinfinitary.com にメールして TestFlight に参加してください](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request)。
 コンピューターに接続する方法は、[iPhone と iPad](/ja/iphone-and-ipad/) を参照してください。
 
 ## 必要なもの {#what-you-need}
@@ -65,11 +65,11 @@ iPhone と iPad 版の Infinitary は [App Store](https://apps.apple.com/app/inf
   一等航海士には、応答できるサブスクリプションが少なくとも 1 つ必要です：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、API キーを使う OpenRouter、または AWS へのサインインを使う Amazon Bedrock。
 - **Claude を使う場合は Claude Code。**
   Claude のサブスクリプションを使う場合は、先にそのコンピューターに Claude Code をインストールしてください。
-  Infinitary は、インストールした Claude Code を使います。
+  Miko Crew は、インストールした Claude Code を使います。
 
 ## 最初の起動 {#your-first-launch}
 
-1. Infinitary を開きます。
+1. Miko Crew を開きます。
    ウインドウに歓迎のメッセージと、プロバイダーごとのボタンが表示されます。
 2. プロバイダーを選び、求められる方法でサインインします：ブラウザで行う、コードを入力する、またはキーを貼り付ける、のいずれかです。
 3. サブスクリプションが応答できるようになると、メッセージ欄が開き、一等航海士の準備が整います。
@@ -77,5 +77,5 @@ iPhone と iPad 版の Infinitary は [App Store](https://apps.apple.com/app/inf
 一等航海士は、できるだけ電源が入ったままのコンピューターにセットアップしてください。
 ほかのデバイスを使うには、一等航海士が起動している必要があります。
 
-あとで Infinitary をアップデートまたは削除するには、[Infinitary のアップデートと削除](/ja/update-and-remove/)を参照してください。
+あとで Miko Crew をアップデートまたは削除するには、[Miko Crew のアップデートと削除](/ja/update-and-remove/)を参照してください。
 うまくいかないことがあれば、[ヘルプ](/ja/get-help/)を参照してください。

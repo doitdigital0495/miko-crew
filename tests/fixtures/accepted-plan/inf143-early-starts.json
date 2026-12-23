@@ -5,7 +5,7 @@
       "name": "create_task",
       "args": {
         "title": "The phone app joins your Mac and reads it",
-        "goal": "Piece 2 per plan PLAN: Xcode project ios/Infinitary/ (Infinitary names, com.getinfinitary.infinitary, team 9T2J7MNUP9), join by link or Nearby, phone key, connection with catch-up, Mac reachability, feed, read-only cards, find Mac again, Leave and Removed, plus the test home; and, per the captain's answer (option a), the Mac's \"+ A phone\" with its code to scan ships in this piece.",
+        "goal": "Piece 2 per plan PLAN: Xcode project ios/MikoCrew/ (Miko Crew names, com.getinfinitary.infinitary, team 9T2J7MNUP9), join by link or Nearby, phone key, connection with catch-up, Mac reachability, feed, read-only cards, find Mac again, Leave and Removed, plus the test home; and, per the captain's answer (option a), the Mac's \"+ A phone\" with its code to scan ships in this piece.",
         "user_words": "Start the next step (phonecode: a: with piece 2, so you scan from your first build; people on the alpha see it before they can get the app)",
         "constraints": [
           {

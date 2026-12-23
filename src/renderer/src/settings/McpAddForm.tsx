@@ -311,7 +311,7 @@ function McpOwnAppFields({
               {m.integrationsMcpOwnAppReturn()}
             </span>
             <div>
-              <code className="inf-mono" data-integration-mcp-own-app-return="">
+              <code className="miko-mono" data-integration-mcp-own-app-return="">
                 {address}
               </code>
               <Button

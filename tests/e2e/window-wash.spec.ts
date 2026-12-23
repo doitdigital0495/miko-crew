@@ -12,7 +12,7 @@ test.skip(!THIS_DESKTOP.material, "the window wash is the Mac's");
 test("saved 0% becomes the 40% default once, and a later 0% or 20% survives relaunch", {
   tag: MAC_ONLY_TAG,
 }, async () => {
-  const userDataDir = scratchDir("infinitary-wash-migration-");
+  const userDataDir = scratchDir("miko-crew-wash-migration-");
   const db = openDatabase(userDataDir);
   const write = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)");
   write.run("appearance", JSON.stringify({ theme: "dark", washStrength: 0 }));

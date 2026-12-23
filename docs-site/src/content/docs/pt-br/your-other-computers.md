@@ -54,13 +54,13 @@ Abra os Ajustes com ⌘, (Ctrl+, no Linux e no Windows).
 ## O computador onde seu imediato mora {#the-computer-where-your-first-mate-lives}
 
 Escolha um computador que fique ligado o máximo possível.
-Seus outros computadores e seu celular precisam dele acordado, com o Infinitary aberto.
+Seus outros computadores e seu celular precisam dele acordado, com o Miko Crew aberto.
 
 Enquanto ele estiver em repouso ou fora de alcance:
 
 - Outro computador mostra a última coisa que viu e diz “As alterações estão desativadas”.
   Uma mensagem que você digita lá não é enviada, e suas palavras ficam na caixa de mensagem até aquele computador voltar.
-- As automações só rodam enquanto o Infinitary estiver aberto lá e o computador estiver acordado.
+- As automações só rodam enquanto o Miko Crew estiver aberto lá e o computador estiver acordado.
   Uma execução perdida nesse meio-tempo acontece uma vez quando ele volta.
 
 ## Adicionar um computador {#add-a-computer}
@@ -75,24 +75,24 @@ O Login Remoto precisa estar ativado lá; no Linux, o servidor SSH dele.
 Os computadores da mesma rede aparecem em **Nesta rede**, para você escolher um.
 Você também pode pedir ao seu imediato para adicionar um computador, e ele recomenda o endereço.
 
-Em um Mac novo ou em um computador Linux x64 ou ARM64 novo, a primeira abertura do Infinitary mostra o endereço a digitar: escolha **Configurar pelo computador do seu imediato**.
+Em um Mac novo ou em um computador Linux x64 ou ARM64 novo, a primeira abertura do Miko Crew mostra o endereço a digitar: escolha **Configurar pelo computador do seu imediato**.
 Ela mostra primeiro o endereço deste computador na rede privada, como o do Tailscale, e depois o endereço dele na rede local, cada um com **Copiar**.
 Assim que o computador onde seu imediato mora adicioná-lo, essa janela abre seu imediato sozinha, desde que nada tenha sido configurado nela ainda.
-Uma janela em que você já fez login, adicionou um projeto ou conversou com o imediato dela mantém o próprio imediato, e o mesmo vale para uma janela ao lado de um Infinitary que você mesmo iniciou pelo Terminal.
-Se o Infinitary estava fechado naquele computador quando ele foi adicionado, ele abre seu imediato na próxima vez que iniciar, seja o que for que tenha sido configurado nele.
+Uma janela em que você já fez login, adicionou um projeto ou conversou com o imediato dela mantém o próprio imediato, e o mesmo vale para uma janela ao lado de um Miko Crew que você mesmo iniciou pelo Terminal.
+Se o Miko Crew estava fechado naquele computador quando ele foi adicionado, ele abre seu imediato na próxima vez que iniciar, seja o que for que tenha sido configurado nele.
 Um PC com Windows entra com **Colar o link dele**.
 
 Abaixo do endereço, **Não dá para ativar o Login Remoto lá?** oferece outros dois jeitos.
 Cada um adiciona um computador que pode fazer o que dizem os interruptores acima deles (veja [Adicione um computador que só aceita trabalho](#add-a-computer-that-only-takes-work)).
 
-**Colar um link no Infinitary de lá**, quando você está naquele computador, ou quando ele é um PC com Windows.
-Copie o link e abra o Infinitary no outro computador pela primeira vez.
+**Colar um link no Miko Crew de lá**, quando você está naquele computador, ou quando ele é um PC com Windows.
+Copie o link e abra o Miko Crew no outro computador pela primeira vez.
 Em **Seu imediato está em outro computador**, escolha **Colar o link dele**, cole-o e pressione **Continuar**.
-O Infinitary pergunta uma vez se você quer controlar seu imediato de lá; pressione **Controlar daqui**.
+O Miko Crew pergunta uma vez se você quer controlar seu imediato de lá; pressione **Controlar daqui**.
 
 **Executar um comando lá**, quando você consegue digitar no Terminal de lá, mas o Login Remoto está desativado.
 Copie o comando e rode-o uma vez no Terminal do outro computador, como o usuário que deve rodar o trabalho dele.
-Ele baixa o Infinitary deste computador, então os dois precisam estar na mesma rede.
+Ele baixa o Miko Crew deste computador, então os dois precisam estar na mesma rede.
 
 Quando seu imediato mora em um PC com Windows, **+ Um computador** oferece só o link e o comando.
 
@@ -101,7 +101,7 @@ Você também pode entrar a partir do outro computador: na primeira abertura del
 
 ## Controlar seu imediato de outro computador {#control-your-first-mate-from-another-computer}
 
-Depois que um computador entra, abrir o Infinitary nele mostra seu imediato.
+Depois que um computador entra, abrir o Miko Crew nele mostra seu imediato.
 O topo da janela mostra o nome daquele computador depois de um ponto; deixe o ponteiro sobre o ponto, ou chegue até ele com Tab, para ler “Controlando” e esse nome.
 Seus cartões, tarefas e conversa ficam no computador onde seu imediato mora.
 
@@ -135,14 +135,14 @@ Ao sair do exibido, a janela mostra o que você exibia antes.
 
 Cada computador que você adiciona, seu celular e o computador onde seu imediato mora podem ter um nome escolhido por você.
 Abra o menu da linha dele, os três pontos, e escolha **Renomear**, ou peça ao seu imediato para renomeá-lo.
-Digite o nome e pressione Enter: todos os lugares do Infinitary passam a mostrá-lo, e o nome próprio dele continua selecionando-o quando você pede por ele.
+Digite o nome e pressione Enter: todos os lugares do Miko Crew passam a mostrá-lo, e o nome próprio dele continua selecionando-o quando você pede por ele.
 Deixe o nome vazio para voltar ao nome próprio dele.
 Um nome que outro dos seus dispositivos já mostra é recusado.
 
 ## Escolha o que um computador pode fazer {#choose-what-a-computer-can-do}
 
 Cada computador da sua lista tem interruptores em **O que ele pode fazer**, na linha dele em Ajustes → Dispositivos.
-**Pode controlar seu imediato**: o Infinitary aberto lá mostra seu imediato e os cartões dele.
+**Pode controlar seu imediato**: o Miko Crew aberto lá mostra seu imediato e os cartões dele.
 Desative, e as janelas desse computador são cortadas na hora; ele continua na sua lista e continua executando trabalho.
 **Pode aceitar trabalho**: novas tarefas podem começar lá.
 Desative, e as tarefas que já estão lá terminam lá, nenhuma tarefa nova começa lá, e os projetos dele rodam no computador onde seu imediato mora.
@@ -187,18 +187,18 @@ Pressione **+ Rodando como outro usuário** para criar o comando dele.
 
 Remover um computador que roda trabalho traz de volta primeiro o trabalho não mesclado dele.
 
-**Reiniciar o Infinitary** na linha de um computador inicia o Infinitary lá de novo, como fechar e abrir, sem mudar nada lá.
+**Reiniciar o Miko Crew** na linha de um computador inicia o Miko Crew lá de novo, como fechar e abrir, sem mudar nada lá.
 O trabalho da tripulação dele é salvo primeiro, por no máximo um minuto, e **Reiniciar mais tarde** desiste do reinício enquanto salva.
-Um computador que você adicionou pelo endereço reinicia pelo seu SSH, o que funciona mesmo quando o Infinitary lá está travado.
+Um computador que você adicionou pelo endereço reinicia pelo seu SSH, o que funciona mesmo quando o Miko Crew lá está travado.
 Seu imediato também pode reiniciar um quando você pede.
 
 Seu imediato sabe quais dos seus computadores ele alcança com sua chave SSH: os que você adicionou pelo endereço.
-Um computador em que o Infinitary precisou colocar a própria chave com uma senha não está entre eles.
+Um computador em que o Miko Crew precisou colocar a própria chave com uma senha não está entre eles.
 Em um deles, ele usa primeiro ações dos Ajustes, como atualizar ou reiniciar.
 Para um passo que nenhuma ação cobre, como ler um registro lá, ele inicia uma tarefa no computador onde mora, que faz só esse passo pelo seu SSH e deixa todo o resto lá como está.
 
-Um computador Linux vinculado que executa o Infinitary a partir de um pacote pode se atualizar sozinho se conseguir executar uma cópia sem desativar a sandbox.
-Em Dispositivos, ele aparece como executando sua própria cópia do Infinitary.
+Um computador Linux vinculado que executa o Miko Crew a partir de um pacote pode se atualizar sozinho se conseguir executar uma cópia sem desativar a sandbox.
+Em Dispositivos, ele aparece como executando sua própria cópia do Miko Crew.
 O pacote e o comando `infinitary` permanecem na versão instalada. Remover o computador apaga a cópia e mantém o pacote.
 Se o computador não puder manter sua própria cópia, atualizar o pacote do Ubuntu ainda exige um clique e a senha da conta.
 
@@ -207,9 +207,9 @@ Se o computador não puder manter sua própria cópia, atualizar o pacote do Ubu
 A Atividade avisa uma vez quando o disco pode ficar cheio em até duas horas ou tem menos de 20 GiB livres, mesmo quando a tripulação não está trabalhando.
 Seu imediato avisa o tripulante cuja tarefa está gravando o arquivo ou consulta você se a tripulação não puder agir.
 Um aviso não impede que novas tarefas sejam iniciadas.
-Se o espaço livre em um Mac cair abaixo de 10 GiB, o Infinitary pode pausar um programa de uma tarefa cujo arquivo continua crescendo e ocuparia todo o disco em 30 minutos.
+Se o espaço livre em um Mac cair abaixo de 10 GiB, o Miko Crew pode pausar um programa de uma tarefa cujo arquivo continua crescendo e ocuparia todo o disco em 30 minutos.
 A atividade e o registro da tarefa mostram qual programa foi pausado. As outras tarefas continuam, e nada é pausado quando o pouco espaço livre permanece estável.
-O tripulante pode encerrar ou retomar o programa. O Infinitary nunca o retoma automaticamente.
+O tripulante pode encerrar ou retomar o programa. O Miko Crew nunca o retoma automaticamente.
 
 ## Mover uma tarefa para outro computador {#move-a-task-to-another-computer}
 
@@ -233,7 +233,7 @@ Com o Tailscale integrado ligado lá, ele também escuta pelo Tailscale, e este 
 Quando nenhum responde, a lista nomeia cada endereço e o motivo, e **Mudar agora** fica desligado; se o firewall daquele computador pode bloquear seus dispositivos, a lista mostra o comando que os deixa entrar.
 Se você souber outro endereço para esse computador, como uma porta encaminhada, escolha **Informar outro endereço**, digite-o e selecione **Verificar**.
 Se o novo computador responder nesse endereço, seus dispositivos o tentam primeiro após a mudança.
-Num Mac em que o macOS não deixou o Infinitary usar sua rede local, a lista diz isso e nomeia onde permitir: Ajustes do Sistema › Privacidade e Segurança › Rede Local.
+Num Mac em que o macOS não deixou o Miko Crew usar sua rede local, a lista diz isso e nomeia onde permitir: Ajustes do Sistema › Privacidade e Segurança › Rede Local.
 Seus outros computadores, janelas e celulares conectados também o chamam, cada um pelo próprio Tailscale integrado quando ligado, e a lista nomeia os que chegaram; um que não conseguiu aparece como aviso com cada endereço que tentou, e **Mudar agora** continua disponível, já que você talvez alcance seu imediato de outro jeito depois da mudança.
 Quando ele roda lá, esse computador pode controlar e executar seu imediato.
 O computador que ele deixou continua aceitando trabalho, e mantém **Pode controlar seu imediato** e **Pode executar seu imediato** ativados, a menos que você tenha desativado um deles para começar a mudança.
@@ -276,10 +276,10 @@ Um computador que assume sabe então o que já foi feito, e não faz de novo.
 Enquanto o computador que executa seu imediato estiver fora de alcance, um computador que pode executar seu imediato pode assumir: seu imediato começa lá a partir da cópia.
 Nada assume sozinho, e nenhum cronômetro decide: só o seu clique.
 
-Abra o Infinitary em um computador que pode executar seu imediato e abra Ajustes → **Dispositivos**.
+Abra o Miko Crew em um computador que pode executar seu imediato e abra Ajustes → **Dispositivos**.
 Se esse computador não puder controlar seu imediato, **Assumir** aparece no meio da janela dele em vez disso.
 Se a janela dele mostrar outro imediato, **Assumir** aparece na linha do imediato que ele não pode controlar, no menu no topo da janela e em Ajustes → **Dispositivos**.
-Em **Controlando**, **Assumir** diz de quando é esta cópia, e se o computador do seu imediato avisou que ia entrar em repouso ou que o Infinitary foi encerrado lá.
+Em **Controlando**, **Assumir** diz de quando é esta cópia, e se o computador do seu imediato avisou que ia entrar em repouso ou que o Miko Crew foi encerrado lá.
 Ele lista também cada outra cópia, marcada com **pode ser mais recente** quando ela pode ter mais mudanças.
 Se uma cópia mais recente estiver ao alcance, este computador a traz primeiro.
 
@@ -307,7 +307,7 @@ Mesclagens, pushes e usos de um segredo esperam até você escolher, e aquele qu
 ## Como os computadores se encontram {#how-computers-find-each-other}
 
 Ajustes → **Dispositivos** mostra **Como outros dispositivos encontram este computador**: **Nesta rede** e **Na sua rede privada**.
-**Pela internet** diz “Nunca. O Infinitary não abre este computador para a internet.”
+**Pela internet** diz “Nunca. O Miko Crew não abre este computador para a internet.”
 Para controlar seu imediato de outro lugar, coloque os dois computadores na mesma rede privada.
 
 ### Alcançar seu imediato em outro endereço {#reach-your-first-mate-at-another-address}
@@ -316,17 +316,17 @@ Um computador pode passar uma de suas portas para outro, como um PC com Windows 
 Seu imediato então responde em um endereço que o próprio computador dele não conhece.
 Em um computador que o controla, enquanto ele está fora de alcance, abra Ajustes → **Dispositivos** e pressione **Alcançar … em outro endereço** abaixo da linha dele.
 Digite o endereço, ou o endereço e a porta, e pressione **Tentar**.
-O Infinitary guarda o endereço só se seu imediato responder ali com a própria chave, e então se conecta ali.
+O Miko Crew guarda o endereço só se seu imediato responder ali com a própria chave, e então se conecta ali.
 Seu imediato então oferece esse endereço aos seus outros dispositivos depois dos próprios, em **Endereços que seus dispositivos deram**, onde **Remover** o tira.
 
 ## Tailscale integrado {#built-in-tailscale}
 
-Você também pode conectar um computador com o Infinitary diretamente à sua rede Tailscale sem instalar o app separado do Tailscale nele. Abra **Ajustes → Dispositivos**, ative **Tailscale** e entre na página do Tailscale. No computador onde seu imediato mora ou em qualquer computador de controle, você também pode ativar, entrar e sair do Tailscale integrado na linha de cada computador conectado em **Ajustes → Dispositivos**.
+Você também pode conectar um computador com o Miko Crew diretamente à sua rede Tailscale sem instalar o app separado do Tailscale nele. Abra **Ajustes → Dispositivos**, ative **Tailscale** e entre na página do Tailscale. No computador onde seu imediato mora ou em qualquer computador de controle, você também pode ativar, entrar e sair do Tailscale integrado na linha de cada computador conectado em **Ajustes → Dispositivos**.
 Em um computador que controla seu imediato, o botão do próprio computador fica na linha dele em **Seus dispositivos**, com o título **Tailscale neste computador**. Ele continua ali enquanto o computador do seu imediato está fora de alcance, na linha deste computador sozinha.
 
-**Seus dispositivos** mostra quais dos seus dispositivos estão no Tailscale. Cada linha entre dois dispositivos diz **Sem Tailscale** em laranja quando uma das pontas está fora do Tailscale, e a barra conta quantos dos seus dispositivos estão nele. Um computador fora do Tailscale diz na linha dele que, de outra rede, não consegue alcançar o computador onde seu imediato mora. Um computador com o app separado do Tailscale conta como conectado. Um iPhone ou iPad diz se está no Tailscale, no Infinitary ou pelo app do Tailscale, e um que está fora diz na linha dele para ativar lá no Infinitary, em **Ajustes → Dispositivos**. Um telefone com uma versão mais antiga do Infinitary nunca avisa por conta própria.
+**Seus dispositivos** mostra quais dos seus dispositivos estão no Tailscale. Cada linha entre dois dispositivos diz **Sem Tailscale** em laranja quando uma das pontas está fora do Tailscale, e a barra conta quantos dos seus dispositivos estão nele. Um computador fora do Tailscale diz na linha dele que, de outra rede, não consegue alcançar o computador onde seu imediato mora. Um computador com o app separado do Tailscale conta como conectado. Um iPhone ou iPad diz se está no Tailscale, no Miko Crew ou pelo app do Tailscale, e um que está fora diz na linha dele para ativar lá no Miko Crew, em **Ajustes → Dispositivos**. Um telefone com uma versão mais antiga do Miko Crew nunca avisa por conta própria.
 
-Enquanto o Tailscale integrado estiver ativo, este computador aparece na sua tailnet como `infinitary-<computer>`, novos links de pareamento incluem seu endereço Tailscale e um computador de controle ou de trabalho com o Tailscale integrado ativado disca diretamente pelo seu próprio dispositivo quando os endereços locais não respondem. O acesso continua exigindo o pareamento do Infinitary e as chaves fixadas; o nome no Tailscale é exibido apenas como referência.
+Enquanto o Tailscale integrado estiver ativo, este computador aparece na sua tailnet como `infinitary-<computer>`, novos links de pareamento incluem seu endereço Tailscale e um computador de controle ou de trabalho com o Tailscale integrado ativado disca diretamente pelo seu próprio dispositivo quando os endereços locais não respondem. O acesso continua exigindo o pareamento do Miko Crew e as chaves fixadas; o nome no Tailscale é exibido apenas como referência.
 
 O Tailscale vê apenas que este computador está online na sua tailnet e retransmite pacotes WireGuard criptografados quando a conexão direta falha; ele nunca vê suas tarefas, mensagens, arquivos ou chaves, e o envio de logs do Tailscale é excluído na compilação.
 

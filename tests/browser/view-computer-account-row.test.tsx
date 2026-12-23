@@ -67,12 +67,12 @@ const IMAC: DeviceSignIns = {
 
 test("on a view, a work computer's own account row names that computer and the first mate's names the first mate's", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:this-mac", VIEW);
-  bridge.answer("inf:accounts:list", [OWN]);
-  bridge.answer("inf:devices:shown", { shown: true });
-  bridge.answer("inf:devices:sign-ins", [IMAC]);
+  bridge.answer("miko:devices:this-mac", VIEW);
+  bridge.answer("miko:accounts:list", [OWN]);
+  bridge.answer("miko:devices:shown", { shown: true });
+  bridge.answer("miko:devices:sign-ins", [IMAC]);
   // Opening Subscriptions asks the home for any allowance read only on a press; it has none new.
-  bridge.answer("inf:quota:opened", null);
+  bridge.answer("miko:quota:opened", null);
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));

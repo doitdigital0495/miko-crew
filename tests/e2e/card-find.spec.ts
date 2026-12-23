@@ -71,7 +71,7 @@ const NEIGHBOR_BODY =
   "<details><summary>More</summary><p>A nested keyboard note.</p></details>" +
   "<p hidden>A hidden keyboard note.</p>" +
   "</details>" +
-  `<div class="inf-facts" data-facts><span>${NEIGHBOR_FACTS}</span></div>`;
+  `<div class="miko-facts" data-facts><span>${NEIGHBOR_FACTS}</span></div>`;
 
 // A task whose record holds the words in its title and Activity, until the host adds another.
 const RECORD_TITLE = "Map the keyboard";
@@ -98,8 +98,8 @@ const litMatches = (element: Element) => {
     ) as Range[];
   const outside = (ranges: Range[]) =>
     ranges.filter((range) => !element.contains(range.startContainer)).length;
-  const every = named("inf-find");
-  const current = named("inf-find-current");
+  const every = named("miko-find");
+  const current = named("miko-find-current");
   return { every: every.length, current: current.length, outside: outside(every) };
 };
 
@@ -147,7 +147,7 @@ async function currentInSight(page: Page, title: string): Promise<boolean> {
   const box = await cardBody(page, title)
     .locator("body")
     .evaluate(() => {
-      const [range] = [...(CSS.highlights.get("inf-find-current") ?? [])] as Range[];
+      const [range] = [...(CSS.highlights.get("miko-find-current") ?? [])] as Range[];
       return range ? range.getBoundingClientRect().toJSON() : null;
     });
   if (!box) return false;
@@ -176,7 +176,7 @@ async function foldedWordsInSight(page: Page): Promise<boolean> {
 }
 
 test("⌘F finds words across a card's title, body, folded section and thread", async () => {
-  const userDataDir = scratchDir("infinitary-card-find-");
+  const userDataDir = scratchDir("miko-crew-card-find-");
   const db = openDatabase(userDataDir);
   try {
     const store = new CardStore(db);
@@ -395,7 +395,7 @@ async function findTotal(page: Page): Promise<number> {
 }
 
 test("a task record the host updates while Find is open is found again", async () => {
-  const userDataDir = scratchDir("infinitary-card-find-record-");
+  const userDataDir = scratchDir("miko-crew-card-find-record-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -479,7 +479,7 @@ async function pressEmacsKey(app: Parameters<typeof pressWindowKey>[0], id: AnyC
 }
 
 test("the Emacs preset's own keys open Find and step through the matches", async () => {
-  const userDataDir = scratchDir("infinitary-card-find-emacs-");
+  const userDataDir = scratchDir("miko-crew-card-find-emacs-");
   const db = openDatabase(userDataDir);
   try {
     const store = new CardStore(db);

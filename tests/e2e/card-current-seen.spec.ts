@@ -17,7 +17,7 @@ const badge = (page: Page) => page.getByRole("status").filter({ hasText: /^\d+ n
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
 test("two desktop views share drawn-update sightings while retaining their own selection through reload", async ({}, testInfo) => {
-  const userDataDir = scratchDir("infinitary-shared-seen-");
+  const userDataDir = scratchDir("miko-crew-shared-seen-");
   const db = openDatabase(userDataDir);
   seedTask(new TaskService({ db, strict: true }), {
     id: "findings",

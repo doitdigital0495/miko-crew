@@ -4,7 +4,7 @@ import type { CoreServices } from "../coreServices";
 import { resolveDirectionUntil } from "../orchestrator/directionsUntilTask";
 
 type KnowledgeHandlers = {
-  [C in Extract<CoreInvokeChannel, `inf:knowledge:${string}`>]: (
+  [C in Extract<CoreInvokeChannel, `miko:knowledge:${string}`>]: (
     ...args: InvokeRequest<C>
   ) => Promise<InvokeResponse<C>> | InvokeResponse<C>;
 };
@@ -25,21 +25,21 @@ export function knowledgeHandlers(
     // The Knowledge browser (docs/knowledge.md, "The browser") is available
     // in every build. Isolated callers without a service refuse each read
     // here, before anything opens the collection.
-    "inf:knowledge:enabled": () => ({
+    "miko:knowledge:enabled": () => ({
       enabled: services.knowledge !== undefined,
       held: services.knowledge?.held() ?? false,
     }),
-    "inf:knowledge:collections": () => knowledgeOf(services).window.collections(),
-    "inf:knowledge:graph": (args) => knowledgeOf(services).window.graph(args),
-    "inf:knowledge:concepts": (args) => knowledgeOf(services).window.concepts(args),
-    "inf:knowledge:findings": (args) => knowledgeOf(services).window.findings(args),
-    "inf:knowledge:entry": (args) => knowledgeOf(services).window.entry(args),
-    "inf:knowledge:directions": (args = { scope: "all" }) =>
+    "miko:knowledge:collections": () => knowledgeOf(services).window.collections(),
+    "miko:knowledge:graph": (args) => knowledgeOf(services).window.graph(args),
+    "miko:knowledge:concepts": (args) => knowledgeOf(services).window.concepts(args),
+    "miko:knowledge:findings": (args) => knowledgeOf(services).window.findings(args),
+    "miko:knowledge:entry": (args) => knowledgeOf(services).window.entry(args),
+    "miko:knowledge:directions": (args = { scope: "all" }) =>
       knowledgeOf(services).directions.page(args),
-    "inf:knowledge:direction": (args) => knowledgeOf(services).directions.read(args),
-    "inf:knowledge:direction:set": (change) =>
+    "miko:knowledge:direction": (args) => knowledgeOf(services).directions.read(args),
+    "miko:knowledge:direction:set": (change) =>
       knowledgeOf(services).directions.change(resolveDirectionUntil(services.tasks, change)),
-    "inf:knowledge:refs": (args) => knowledgeOf(services).window.refs(args),
-    "inf:knowledge:uses": (args) => knowledgeOf(services).window.uses(args),
+    "miko:knowledge:refs": (args) => knowledgeOf(services).window.refs(args),
+    "miko:knowledge:uses": (args) => knowledgeOf(services).window.uses(args),
   };
 }

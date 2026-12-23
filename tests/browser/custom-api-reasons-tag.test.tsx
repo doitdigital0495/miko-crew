@@ -53,7 +53,7 @@ function line(within: Element, id: string): Element {
 }
 
 function mounted(): { mount: HTMLDivElement; root: ReturnType<typeof createRoot> } {
-  const bridge = fakeBridge({ "inf:accounts:custom:profiles": [] });
+  const bridge = fakeBridge({ "miko:accounts:custom:profiles": [] });
   Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);

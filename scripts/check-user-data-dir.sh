@@ -30,7 +30,7 @@ FAKE_HOME="$(cd "$(mktemp -d "${TMPDIR:-/tmp}/infinitary-user-data-check.XXXXXX"
 APP_SUPPORT="$FAKE_HOME/Library/Application Support"
 # A fresh data folder has not checked for updates today, so its first check
 # would carry the active mark and count this check as a computer using
-# Infinitary (docs/sharing.md, "The update check's active mark"): mark today
+# Miko Crew (docs/sharing.md, "The update check's active mark"): mark today
 # already. Only the expected folder is seeded; the check reads which folder
 # opened a database, which this file does not create.
 mkdir -p "$APP_SUPPORT/$EXPECTED_FOLDER"

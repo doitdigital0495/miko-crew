@@ -19,7 +19,7 @@
       "after": [
         "Once the home holds the task's saved work, the other computer deletes the copy and its branch, and copies left behind earlier are saved again where needed and then deleted."
       ],
-      "noPicture": "This changes what Infinitary deletes on a computer that runs work, not anything a screen shows.",
+      "noPicture": "This changes what Miko Crew deletes on a computer that runs work, not anything a screen shows.",
       "checked": [
         {
           "check": "Reproduced the stuck copy before the fix, through a real home and a real computer that runs work, with a closed task whose checkout left its branch",
@@ -79,7 +79,7 @@
       "after": [
         "Once the home holds the task's saved work, the other computer resets the copy clean into its pool of ready working copies, or deletes it when the pool is full, and copies left behind earlier are saved again where needed first."
       ],
-      "noPicture": "This changes what Infinitary keeps and deletes on a computer that runs work, not anything a screen shows.",
+      "noPicture": "This changes what Miko Crew keeps and deletes on a computer that runs work, not anything a screen shows.",
       "checked": [
         {
           "check": "Reproduced the stuck copy before the fix, through a real home and a real computer that runs work, with a closed task whose checkout left its branch",

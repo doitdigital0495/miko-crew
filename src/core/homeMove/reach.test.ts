@@ -51,7 +51,7 @@ afterEach(async () => {
  * computer's loopback.
  */
 async function builtInTailscale(config: Parameters<typeof writeTailscaleStandIn>[1]) {
-  const dir = mkdtempSync(join(tmpdir(), "inf-reach-ts-"));
+  const dir = mkdtempSync(join(tmpdir(), "miko-reach-ts-"));
   dirs.push(dir);
   const tailnet = createClientTailscaleDialer({
     userDataDir: dir,

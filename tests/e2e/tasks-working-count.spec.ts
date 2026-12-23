@@ -16,7 +16,7 @@ import { dockSummaryParts, expandDock, nowFrame } from "./rails";
 // journey checks that the own-state count reaches the header the panel
 // says while collapsed, while the live tree remains visible.
 test("Tasks counts working tasks without counting their contextual tree", async () => {
-  const userDataDir = scratchDir("infinitary-working-count-");
+  const userDataDir = scratchDir("miko-crew-working-count-");
   const repo = join(userDataDir, "project");
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" });
   git("init", "--initial-branch=main", repo);

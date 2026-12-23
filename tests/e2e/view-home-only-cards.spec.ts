@@ -37,7 +37,7 @@ test("a card for the first mate's own computer stays up on a Mac that controls i
     const work = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
     const joined = await joinHome({
       text: work.link,
-      dataDir: join(scratchDir("infinitary-home-only-work-"), "work"),
+      dataDir: join(scratchDir("miko-crew-home-only-work-"), "work"),
       io: { say: () => {}, ask: async () => "yes" },
       device: { name: "Mac mini", user: BUILDER },
       timeoutMs: 5_000,

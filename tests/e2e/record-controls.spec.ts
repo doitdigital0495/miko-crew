@@ -87,7 +87,7 @@ const DECISION_TITLE = "Which channel do we sound first?";
 const NOTE_TITLE = "Harbour note";
 
 function seeded(): string {
-  const userDataDir = scratchDir("infinitary-record-controls-");
+  const userDataDir = scratchDir("miko-crew-record-controls-");
   const db = openDatabase(userDataDir);
   // A wait's time names its day only when that day is not today, and the app reads today from a
   // minute clock (useMinute) that can trail this test's by up to a minute, so around midnight the
@@ -469,7 +469,7 @@ async function openRecordFromPanel(page: Page, taskId: string): Promise<void> {
       (_body, id) =>
         (
           window as unknown as { inf: { action: (id: string, value: unknown) => Promise<unknown> } }
-        ).inf.action("point.openRecord", { taskId: id }),
+        ).miko.action("point.openRecord", { taskId: id }),
       taskId,
     );
   await expect(pane(page)).toHaveAttribute("data-task-record", taskId);
@@ -524,7 +524,7 @@ test("while a decision card waits the bar keeps Drop task, and Show the card bri
 });
 
 /**
- * Holds every mount of a record's body frame (`inf:frames:mount`) until the
+ * Holds every mount of a record's body frame (`miko:frames:mount`) until the
  * returned release, which serves them and puts the app's own handler back:
  * the record waits for its body to draw (INF-510) and, when its hold ends
  * with the body still unable to load, appears as it is (FI3-948), so a press
@@ -533,7 +533,7 @@ test("while a decision card waits the bar keeps Drop task, and Show the card bri
  */
 async function holdRecordBodies(app: ElectronApplication): Promise<() => Promise<void>> {
   await app.evaluate(({ ipcMain }) => {
-    const channel = "inf:frames:mount";
+    const channel = "miko:frames:mount";
     const handlers = (
       ipcMain as typeof ipcMain & {
         _invokeHandlers: Map<string, Parameters<typeof ipcMain.handle>[1]>;

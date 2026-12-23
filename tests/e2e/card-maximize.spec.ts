@@ -64,7 +64,7 @@ function card(id: string, title: string, priority: number): Card {
       `<fieldset><legend>Which plan should ship?</legend>` +
       `<label><input type="radio" name="plan" value="one"> Ship Tuesday</label>` +
       `<label><input type="radio" name="plan" value="two"> Wait a week</label>` +
-      `<label><input type="radio" name="plan" value="else" data-inf-write-in> Something else</label></fieldset>` +
+      `<label><input type="radio" name="plan" value="else" data-miko-write-in> Something else</label></fieldset>` +
       Array.from(
         { length: PARTS },
         (_, n) =>
@@ -127,7 +127,7 @@ async function partAtTop(page: Page, frame: FrameLocator): Promise<number> {
 
 test("a card maximizes into the window and comes back with its page, answers, reply and place", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-card-maximize-");
+  const userDataDir = scratchDir("miko-crew-card-maximize-");
   const db = openDatabase(userDataDir);
   try {
     seedTask(new TaskService({ db, strict: true }), {
@@ -280,7 +280,7 @@ test("a card maximizes into the window and comes back with its page, answers, re
  */
 test("a maximized card stands between the open side panels in a wide window, and folds them in a narrower one", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-card-maximize-panels-");
+  const userDataDir = scratchDir("miko-crew-card-maximize-panels-");
   const db = openDatabase(userDataDir);
   try {
     seedTask(new TaskService({ db, strict: true }), {
@@ -393,7 +393,7 @@ test("a maximized card stands between the open side panels in a wide window, and
 
 test("a task's record, a past card and the task board maximize too, and Escape restores before it hides", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-card-maximize-held-");
+  const userDataDir = scratchDir("miko-crew-card-maximize-held-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -471,7 +471,7 @@ test("under Vim keys, Escape on a maximized card goes to the card and stops ther
   // while one from its body only went to the card. The captain's rule: Esc
   // goes to the card and stops there; Ctrl+W O or Restore gives the size back.
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-card-maximize-vim-");
+  const userDataDir = scratchDir("miko-crew-card-maximize-vim-");
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert(card("card-read", READ, 30));
@@ -503,14 +503,14 @@ test("under Vim keys, Escape on a maximized card goes to the card and stops ther
       // INF-9440 (vim-default): j shows and moves the cursor, and the view follows at its edge.
       const frame = cardBody(page, READ);
       await pressWindowKey(app, "j");
-      await expect(frame.locator("[data-inf-cursor]")).toBeVisible();
+      await expect(frame.locator("[data-miko-cursor]")).toBeVisible();
       await expect(page.locator('[data-visual-keys="cursor"]')).toBeVisible();
       const top = await cardScroller(page).evaluate((e) => e.scrollTop);
       // G jumps the cursor to the end of the long body so the view follows it down.
       await pressWindowKey(app, "G", ["shift"]);
       await expect.poll(() => cardScroller(page).evaluate((e) => e.scrollTop)).toBeGreaterThan(top);
       await pressWindowKey(app, "Escape");
-      await expect(frame.locator("[data-inf-cursor]")).toHaveCount(0);
+      await expect(frame.locator("[data-miko-cursor]")).toHaveCount(0);
       await expect(shownEntry(page)).toBeFocused();
       await maximized();
     });
@@ -560,7 +560,7 @@ test("a maximized card whose body overflows by a few pixels stays inside the win
   // the short shell, so the surface hung past the window's foot with its
   // buttons cut off.
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-card-maximize-snug-");
+  const userDataDir = scratchDir("miko-crew-card-maximize-snug-");
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert({

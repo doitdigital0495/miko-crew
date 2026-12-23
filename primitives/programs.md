@@ -27,7 +27,7 @@ The fact on the task: `shape.program` (`{script, args?, bound}`) in [`../src/sha
 
 ## Operations and lifecycle
 
-The dialect, in Infinitary's own names (a Claude workflow script is not promised to run unchanged):
+The dialect, in Miko Crew's own names (a Claude workflow script is not promised to run unchanged):
 
 - `task(prompt, {label, schema, from, after, intelligence, model})` files one part and resolves to its checked result, its report text, or `null` when the part was dropped.
 - `intelligence` chooses a slot per part; with neither it nor `model`, ordinary routing chooses, and premium needs the captain's `premium_ask` on the program.

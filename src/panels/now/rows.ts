@@ -3,7 +3,7 @@ import type {
   PanelSummaryPart,
   PanelTaskBoard,
   PanelTaskRow,
-} from "@infinitary/contracts";
+} from "@mikocrew/contracts";
 import {
   closedPastWeek,
   foldForSearch,
@@ -20,7 +20,7 @@ import {
   type WorkingRest,
   workingCountsOf,
   workingRestOf,
-} from "@infinitary/ui";
+} from "@mikocrew/ui";
 import * as m from "./messages.generated";
 import type { NavGroup } from "./nav";
 import {

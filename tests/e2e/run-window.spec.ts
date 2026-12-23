@@ -26,7 +26,7 @@ import { showCard, shownCard } from "./stack";
 import { pressKey, pressKeyEndingApp } from "./windowKeys";
 
 /**
- * The window opened beside Infinitary started by a command (docs/run.md,
+ * The window opened beside Miko Crew started by a command (docs/run.md,
  * "The window opened beside it" and "When the command stops"): one rule
  * splits the work, the captain's answers on the plan for it. The first mate
  * keeps the settings, the records and the crew, and only this computer's
@@ -45,7 +45,7 @@ test.afterEach(endCommands);
 const RUN_CARD_TITLE = "A card the command's first mate shows";
 
 function seededDataDir(provider: MockProviderServer): string {
-  const userDataDir = scratchDir("infinitary-run-window-");
+  const userDataDir = scratchDir("miko-crew-run-window-");
   seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
   const db = openDatabase(userDataDir);
   try {
@@ -54,7 +54,7 @@ function seededDataDir(provider: MockProviderServer): string {
       author: "host",
       priority: HOST_CARD_PRIORITY,
       title: RUN_CARD_TITLE,
-      meta: "Infinitary",
+      meta: "Miko Crew",
       body: "<p>Shown by the first mate a command started.</p>",
       actions: [],
       status: "ready",
@@ -68,7 +68,7 @@ function seededDataDir(provider: MockProviderServer): string {
 
 /** A stand-in for the start entry the app wrote, in place: a file the window is told to read instead. */
 function startEntryInPlace(): string {
-  const entry = join(scratchDir("infinitary-run-window-entry-"), "start-entry");
+  const entry = join(scratchDir("miko-crew-run-window-entry-"), "start-entry");
   writeFileSync(entry, "a stand-in start entry\n");
   return entry;
 }
@@ -103,7 +103,7 @@ const ended = (opened: LaunchedApp) =>
  * the window's process ending when Start it here starts the app again,
  * which an isolated launch leaves to whoever started it.
  */
-test("Infinitary's window opened while a command runs joins it, and offers Start it here once the command is stopped", async () => {
+test("Miko Crew's window opened while a command runs joins it, and offers Start it here once the command is stopped", async () => {
   // A command and a window of it, each a launch of the built app.
   test.setTimeout(120_000);
   const provider = await startMockProvider();
@@ -220,7 +220,7 @@ test("under a start entry, the window waits for a command that ended for its upd
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider);
-    const program = join(scratchDir("infinitary-run-window-program-"), "Infinitary");
+    const program = join(scratchDir("miko-crew-run-window-program-"), "Infinitary");
     writeFileSync(program, "this version\n");
     const commandEnv = {
       INFINITARY_RUN_PROGRAM: program,
@@ -443,8 +443,8 @@ test("a look changed at the first mate reaches the window opened beside it, and 
       const drawn = page.locator("body");
       await expect(drawn).toHaveAttribute("data-theme", "dark");
       await other.ready();
-      const theirs = await other.dispatch("inf:settings:appearance:get", []);
-      await other.dispatch("inf:settings:appearance:set", [{ ...theirs, theme: "light" }]);
+      const theirs = await other.dispatch("miko:settings:appearance:get", []);
+      await other.dispatch("miko:settings:appearance:set", [{ ...theirs, theme: "light" }]);
       await expect(drawn).toHaveAttribute("data-theme", "light");
 
       await page.evaluate(async () => {
@@ -452,7 +452,7 @@ test("a look changed at the first mate reaches the window opened beside it, and 
         await window.infinitary.settings.setAppearance({ ...appearance, theme: "dark" });
       });
       await expect(drawn).toHaveAttribute("data-theme", "dark");
-      expect((await other.dispatch("inf:settings:appearance:get", [])).theme).toBe("dark");
+      expect((await other.dispatch("miko:settings:appearance:get", [])).theme).toBe("dark");
     } finally {
       other.close();
       await opened.close();

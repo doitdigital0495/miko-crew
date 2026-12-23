@@ -235,7 +235,7 @@ export type KnowledgeFindings = z.infer<typeof knowledgeFindingsSchema>;
  * first mate, their reply or click on a card, a line they typed in a task's
  * Crewmate tab, their standing reply on a task, or their own change in the
  * window. A revision without one was saved on the first mate's judgment, or
- * before Infinitary kept these marks, and is no yes.
+ * before Miko Crew kept these marks, and is no yes.
  */
 export const knowledgeDirectionHeardSchema = z.strictObject({
   from: z.enum(["turn", "card", "crewmate-tab", "standing", "window"]),
@@ -329,7 +329,7 @@ export const knowledgeDirectionReadSchema = z.discriminatedUnion("state", [
 export type KnowledgeDirectionRead = z.infer<typeof knowledgeDirectionReadSchema>;
 
 /**
- * One change to a standing direction (`inf:knowledge:direction:set`), the
+ * One change to a standing direction (`miko:knowledge:direction:set`), the
  * app action catalog's `direction` line (src/shared/actions.ts): the
  * captain's window and the first mate's app_change ask this one channel
  * (INF-638). revise and retire check `expectedRevision` when it is given;

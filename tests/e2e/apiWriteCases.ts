@@ -137,7 +137,7 @@ export const UNSAFE_DATA_READER_WRITES: GithubWriteInput[] = [
 /** The decision an unsafe data reader puts to the captain, whose words reach the first mate marked. */
 export const UNSAFE_DATA_READER_CARD = {
   title: "Reply to issue 12?",
-  body: '<p>Issue 12 asks for a reply about the cold start.</p><fieldset><legend>What should the reply say?</legend><label><input type="checkbox" name="reply_says" value="planned"> Say a fix is planned</label><label><input type="checkbox" name="reply_says" value="other" data-inf-write-in> Something else</label></fieldset>',
+  body: '<p>Issue 12 asks for a reply about the cold start.</p><fieldset><legend>What should the reply say?</legend><label><input type="checkbox" name="reply_says" value="planned"> Say a fix is planned</label><label><input type="checkbox" name="reply_says" value="other" data-miko-write-in> Something else</label></fieldset>',
   actions: [
     { id: "reply", label: "Draft the reply", default: true },
     { id: "later", label: "Not now" },

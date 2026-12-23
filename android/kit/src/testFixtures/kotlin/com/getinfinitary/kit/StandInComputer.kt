@@ -61,13 +61,13 @@ class StandInComputer(private val served: Map<String, JsonElement> = emptyMap())
     companion object {
         /** The iPhone kit's Home fixture (`PhoneIntents.json`), which both phones replay. */
         val fixture: JsonElement by lazy {
-            PhoneJson.parse(File(System.getProperty("infinitary.iosFixtures") ?: error("The build names the iPhone kit's fixtures"), "PhoneIntents.json").readText())
+            PhoneJson.parse(File(System.getProperty("mikocrew.iosFixtures") ?: error("The build names the iPhone kit's fixtures"), "PhoneIntents.json").readText())
         }
         val home: JsonElement get() = fixture["home"]!!
 
         /** One of the iPhone kit's recorded fixtures by its file name, such as `PhoneTaskList.generated.json`. */
         fun recorded(name: String): JsonElement =
-            PhoneJson.parse(File(System.getProperty("infinitary.iosFixtures") ?: error("The build names the iPhone kit's fixtures"), name).readText())
+            PhoneJson.parse(File(System.getProperty("mikocrew.iosFixtures") ?: error("The build names the iPhone kit's fixtures"), name).readText())
 
         /** A frame's fields as JSON: maps, lists, words, numbers and flags as written in the test. */
         fun json(value: Any?): JsonElement = when (value) {

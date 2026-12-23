@@ -8,7 +8,7 @@ import { pluginHost } from "../plugins/host";
  * Where a card's button opens Settings, as its label on rest and focus says
  * it before the press (docs/card-authoring.md, "Actions and effects"): the
  * section, and the row when the shared list names it, such as "Settings ›
- * Integrations › Infinitary command". Undefined for a button that opens no
+ * Integrations › Miko Crew command". Undefined for a button that opens no
  * section of its own: a bare Settings, a task's browser, Wrapped, or Choose
  * folder.
  */

@@ -75,7 +75,7 @@ test.afterEach(async () => {
 
 test("the captain moves the live first mate to a computer that runs work: the old home stops and opens as a window of the new one, and the work mode there hands its work over", async () => {
   test.setTimeout(300_000);
-  const proDir = scratchDir("infinitary-home-move-pro-");
+  const proDir = scratchDir("miko-crew-home-move-pro-");
   const pro = await launchApp({
     userDataDir: proDir,
     env: MACBOOK,
@@ -88,7 +88,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   );
 
   // The computer that runs work: its app's data folder, with the work folder inside it.
-  const miniRoot = scratchDir("infinitary-home-move-mini-");
+  const miniRoot = scratchDir("miko-crew-home-move-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
   const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
@@ -263,11 +263,11 @@ test("the captain moves the live first mate to a computer that runs work: the ol
  * Shared resources: one loopback port this journey claims.
  */
 async function reachMoveFixture() {
-  const proDir = scratchDir("infinitary-home-move-reach-pro-");
+  const proDir = scratchDir("miko-crew-home-move-reach-pro-");
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
   apps.push(pro);
 
-  const miniRoot = scratchDir("infinitary-home-move-reach-mini-");
+  const miniRoot = scratchDir("miko-crew-home-move-reach-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
   const unreachable = `172.31.254.77:${miniPort}`;
@@ -421,7 +421,7 @@ test("the Ready list checks another address and the move gives it to devices fir
     destination,
     deviceId,
   } = await reachMoveFixture();
-  const viewerDir = scratchDir("infinitary-home-move-witness-");
+  const viewerDir = scratchDir("miko-crew-home-move-witness-");
   const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
   const joined = await joinHome({
     text: invite.link,
@@ -553,7 +553,7 @@ test("the Ready list checks another address and the move gives it to devices fir
  */
 test("a window a move left out of reach reaches the new first mate at an address the captain types", async () => {
   test.setTimeout(300_000);
-  const proDir = scratchDir("infinitary-home-move-reach-pro-");
+  const proDir = scratchDir("miko-crew-home-move-reach-pro-");
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
   apps.push(pro);
   const project = projectRepository();
@@ -561,7 +561,7 @@ test("a window a move left out of reach reaches the new first mate at an address
     (path) => window.infinitary.repos.setup({ kind: "adopt", path, name: "website" }),
     project,
   );
-  const miniRoot = scratchDir("infinitary-home-move-reach-mini-");
+  const miniRoot = scratchDir("miko-crew-home-move-reach-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
   const staleAddress = `127.0.0.1:${await claimedPort()}`;
@@ -745,8 +745,8 @@ test("a window a move left out of reach reaches the new first mate at an address
  */
 test("a computer reached only over its built-in Tailscale: the Ready list says it answered over Tailscale, and the move carries that address", async () => {
   test.setTimeout(300_000);
-  const proDir = scratchDir("infinitary-home-move-tailnet-pro-");
-  const miniRoot = scratchDir("infinitary-home-move-tailnet-mini-");
+  const proDir = scratchDir("miko-crew-home-move-tailnet-pro-");
+  const miniRoot = scratchDir("miko-crew-home-move-tailnet-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
   const tailnetPort = await claimedPort();
@@ -754,7 +754,7 @@ test("a computer reached only over its built-in Tailscale: the Ready list says i
   const tailscaleAt = `100.64.0.42:${CONNECTION_PORT}`;
   const miniDnsName = "infinitary-mac-mini.tail1234.ts.net";
   writeTailscaleEnabledFile(proDir, true);
-  const proTailscale = writeTailscaleStandIn(scratchDir("infinitary-home-move-tailnet-pro-ts-"), {
+  const proTailscale = writeTailscaleStandIn(scratchDir("miko-crew-home-move-tailnet-pro-ts-"), {
     tailscaleIPs: ["100.64.0.77"],
     dnsName: "infinitary-macbook-pro.tail1234.ts.net",
     dialMap: { [tailscaleAt]: `127.0.0.1:${tailnetPort}` },
@@ -779,7 +779,7 @@ test("a computer reached only over its built-in Tailscale: the Ready list says i
   if (!joined.ok) throw new Error(joined.reason);
   const miniTailscale = createClientTailscaleDialer({
     userDataDir: miniRoot,
-    binaryPath: writeTailscaleStandIn(scratchDir("infinitary-home-move-tailnet-mini-ts-"), {
+    binaryPath: writeTailscaleStandIn(scratchDir("miko-crew-home-move-tailnet-mini-ts-"), {
       tailscaleIPs: ["100.64.0.42"],
       dnsName: miniDnsName,
       listenMap: { [String(CONNECTION_PORT)]: `127.0.0.1:${tailnetPort}` },
@@ -894,7 +894,7 @@ test("a computer reached only over its built-in Tailscale: the Ready list says i
  */
 test("a destination that drops out part way through the copy: the move waits for it, saying so, and carries on once it is back", async () => {
   test.setTimeout(300_000);
-  const proDir = scratchDir("infinitary-home-move-pause-");
+  const proDir = scratchDir("miko-crew-home-move-pause-");
   const evidence = join(proDir, "crewmates", "task-big", "evidence");
   mkdirSync(evidence, { recursive: true });
   const files = new Map<string, string>();
@@ -906,7 +906,7 @@ test("a destination that drops out part way through the copy: the move waits for
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
   apps.push(pro);
 
-  const miniRoot = scratchDir("infinitary-home-move-mini-");
+  const miniRoot = scratchDir("miko-crew-home-move-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
   const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
@@ -1032,12 +1032,12 @@ test("a destination that drops out part way through the copy: the move waits for
 test("a computer short of space for the move offers Look for space to free, which tells the first mate once, only while Computer cleanup is on", async () => {
   test.setTimeout(240_000);
   const pro = await launchApp({
-    userDataDir: scratchDir("infinitary-home-move-look-"),
+    userDataDir: scratchDir("miko-crew-home-move-look-"),
     env: MACBOOK,
     withMockProvider: true,
   });
   apps.push(pro);
-  const miniRoot = scratchDir("infinitary-home-move-look-mini-");
+  const miniRoot = scratchDir("miko-crew-home-move-look-mini-");
   const dataDir = join(miniRoot, "work");
   const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
   const joined = await joinHome({
@@ -1119,7 +1119,7 @@ test("a computer short of space for the move offers Look for space to free, whic
 // answering for nine hours. The Ready list says so before Move now and offers each sign-in there.
 test("a computer with none of the first mate's sign-ins: the Ready list warns that the first mate stops answering there, and its button lands on that computer's sign-ins", async () => {
   test.setTimeout(240_000);
-  const proDir = scratchDir("infinitary-home-move-sign-ins-");
+  const proDir = scratchDir("miko-crew-home-move-sign-ins-");
   const codex = {
     id: "acct-codex-home",
     providerId: CODEX_PROVIDER_ID,
@@ -1134,7 +1134,7 @@ test("a computer with none of the first mate's sign-ins: the Ready list warns th
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
   apps.push(pro);
   const port = await claimedPort();
-  const miniRoot = scratchDir("infinitary-home-move-sign-ins-mini-");
+  const miniRoot = scratchDir("miko-crew-home-move-sign-ins-mini-");
   const dataDir = join(miniRoot, "work");
   const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
   const joined = await joinHome({

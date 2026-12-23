@@ -56,7 +56,7 @@ let launched: LaunchedApp;
 // Made per launch, never at module load: Playwright's runner loads this file
 // too, and a directory made there outlives every worker's cleanup.
 const clients = () => ({
-  INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+  INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")),
 });
 
 async function connectThroughGate(page: Page): Promise<void> {
@@ -324,7 +324,7 @@ test("the stage greeting's starters draft by keys, and folder and firstmate star
     await expect(prompt).toHaveValue("my own words");
     expect(await projects()).toEqual(before);
 
-    const folder = scratchDir("infinitary-greeting-folder-");
+    const folder = scratchDir("miko-crew-greeting-folder-");
     await standInPicker(folder);
     await pressKey(folderButton, "Enter");
     await expect.poll(async () => (await projects()).length).toBe(before.length + 1);
@@ -345,7 +345,7 @@ test("the stage greeting's starters draft by keys, and folder and firstmate star
     await pressKey(firstmateButton, "Enter");
     await expect(prompt).toHaveValue("");
 
-    const folder = scratchDir("infinitary-greeting-firstmate-");
+    const folder = scratchDir("miko-crew-greeting-firstmate-");
     await standInPicker(folder);
     await pressKey(firstmateButton, "Enter");
     await expect(prompt).toBeFocused();
@@ -394,7 +394,7 @@ test("a Mac with only Claude: connecting it on the stage closes the gate, and th
   // (tests/e2e/claudeSeat.ts).
   const mockProvider = await startMockProvider();
   mockProvider.failFirstmate(true);
-  const quotaDir = seedQuotaFixture(scratchDir("infinitary-quota-fixture-"), {
+  const quotaDir = seedQuotaFixture(scratchDir("miko-crew-quota-fixture-"), {
     generatedAt: new Date().toISOString(),
     fetchedAt: Date.now(),
     providers: [],

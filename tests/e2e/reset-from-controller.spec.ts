@@ -7,7 +7,7 @@ import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow } from "./settings";
 
 /**
- * Reset Infinitary from a computer that controls the first mate
+ * Reset Miko Crew from a computer that controls the first mate
  * (docs/reset.md, "From a computer that controls the first mate"; the
  * captain's ask that a reset "should make the app go back to the initial
  * installed state no matter what", started from Settings on a computer that
@@ -20,7 +20,7 @@ import { settingRow } from "./settings";
 
 const HOME = "Mac mini";
 
-/** A first mate's computer and a computer that controls it, each with disposable Secrets, on the controller's Reset Infinitary row. */
+/** A first mate's computer and a computer that controls it, each with disposable Secrets, on the controller's Reset Miko Crew row. */
 async function paired(opened: LaunchedApp[]) {
   // Each system confirmation is a stand-in here, never a real prompt.
   const home = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: HOME } });
@@ -38,7 +38,7 @@ async function paired(opened: LaunchedApp[]) {
   );
   const marks = [home, studio].map((app) => `${app.userDataDir}${RESET_MARK_SUFFIX}`);
   await studio.page.getByRole("button", { name: "Settings" }).click();
-  const row = settingRow(studio.page, "reset-infinitary");
+  const row = settingRow(studio.page, "reset-miko-crew");
   await expect(row).toContainText(m.settingsGeneralResetDescriptionBoth({ home: HOME }));
   const resetButton = () =>
     row.getByRole("button", { name: m.settingsGeneralResetButton(), exact: true });

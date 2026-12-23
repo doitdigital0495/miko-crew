@@ -15,7 +15,7 @@ let scratch: string | undefined;
  */
 export function ownClaudeClientScratch(): string {
   if (scratch !== undefined) return scratch;
-  const dir = mkdtempSync(join(tmpdir(), "infinitary-claude-client-"));
+  const dir = mkdtempSync(join(tmpdir(), "miko-crew-claude-client-"));
   scratch = dir;
   process.env.CLAUDE_CODE_TMPDIR = dir;
   process.once("exit", () => rmSync(dir, { recursive: true, force: true }));

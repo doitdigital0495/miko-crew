@@ -276,7 +276,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
  * Prerequisites: the hermetic launcher. Shared resources: none; folders, servers and ports are private.
  */
 test("GitHub sign-in keeps distinct integration names and the crew reaches both", async () => {
-  const userDataDir = scratchDir("infinitary-integration-names-");
+  const userDataDir = scratchDir("miko-crew-integration-names-");
   const notes = await serveNotesHttp("modern");
   const github = await startGitHubStub();
   let launched: LaunchedApp | undefined;
@@ -528,7 +528,7 @@ async function firstmateRead(app: LaunchedApp, key: string): Promise<Record<stri
  * none.
  */
 test("a task's history an older release saved reads the same after the upgrade", async () => {
-  const userDataDir = scratchDir("infinitary-upgraded-history-");
+  const userDataDir = scratchDir("miko-crew-upgraded-history-");
   const key = seedHistory(userDataDir);
   const older = asSavedByOlderRelease(userDataDir);
   const saved = savedRows(userDataDir);
@@ -819,7 +819,7 @@ async function relationshipsAsRead(app: LaunchedApp, keys: Record<keyof typeof R
  * Shared resources: none.
  */
 test("tasks an older release related by name read the same after the upgrade", async () => {
-  const userDataDir = scratchDir("infinitary-upgraded-relationships-");
+  const userDataDir = scratchDir("miko-crew-upgraded-relationships-");
   const keys = seedRelationships(userDataDir);
   const launch = () =>
     launchApp({ withMockProvider: true, scenarios: [upgradedRelationshipsRead], userDataDir });
@@ -1141,7 +1141,7 @@ function currentConversation(read: Record<string, unknown> | undefined): unknown
  * Shared resources: none.
  */
 test("running work and policy inputs an older release saved read the same after the upgrade", async () => {
-  const userDataDir = scratchDir("infinitary-upgraded-running-work-");
+  const userDataDir = scratchDir("miko-crew-upgraded-running-work-");
   const keys = seedRunningWork(userDataDir);
   const launch = () =>
     launchApp({ withMockProvider: true, scenarios: [upgradedRelationshipsRead], userDataDir });

@@ -14,7 +14,7 @@ import type { TaskService } from "./taskService";
  * P3). A feed-worthy timeline event (`task_events.feed = 1`) becomes one
  * feed line authored HERE from the event and its record, in one place for
  * both carriers: the live `task_event` FmEvent the core emits after the
- * commit, and `inf:feed:recent`, which reads the same rows back. The few
+ * commit, and `miko:feed:recent`, which reads the same rows back. The few
  * task-less lines (the captain's own turn, a note, a fleet operation, the
  * Firstmate's failed turn) still persist through `activity_events`; the
  * two are merged by time.

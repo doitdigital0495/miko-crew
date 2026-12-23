@@ -13,7 +13,7 @@ import { leaveWorkHome, type WorkHomeSeams } from "./workHome";
  */
 
 function joinedWork() {
-  const dataDir = scratchDir("inf-reset-work-");
+  const dataDir = scratchDir("miko-reset-work-");
   const identity = createKeyIdentity("work device");
   new JoinedHome(dataDir, () => {}).join(
     {
@@ -75,7 +75,7 @@ describe("leaving the home this computer works for", () => {
   });
 
   it("dials nothing where this computer works for no home", async () => {
-    const dataDir = scratchDir("inf-reset-work-none-");
+    const dataDir = scratchDir("miko-reset-work-none-");
     const { heard, seams } = home(true);
     expect(await leaveWorkHome({ dataDir, background: null }, seams)).toBe(true);
     expect(heard).toEqual([]);

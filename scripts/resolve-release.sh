@@ -27,7 +27,7 @@
 #
 # The old-cask switch (docs/alpha.md "The old-cask switch"): when the
 # workflow commit's packaging/old-cask-switch.json lists this channel, the
-# release also publishes Infinitary under Firstmate 3000's cask on
+# release also publishes Miko Crew under Firstmate 3000's cask on
 # OLD_TAP_REPO, with OLD_TAP_TAG_PREFIX's tags, the only ones an installed
 # Firstmate 3000 accepts.
 #

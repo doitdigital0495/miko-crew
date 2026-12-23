@@ -44,22 +44,22 @@ describe("the connection's numbering", () => {
     const journal = new EventJournal();
     const push = (channel: string, payload: unknown) =>
       journal.record((seq) => JSON.stringify({ t: "push", seq, channel, payload }), channel);
-    push("inf:cards", [{ id: "card-findings" }]);
-    push("inf:tasks:delta", { baseSeq: 1, seq: 2 });
-    push("inf:cards:thread", { cardId: "card-findings", messages: [] });
-    push("inf:tasks", { seq: 3, tasks: [] });
-    push("inf:cards", [{ id: "card-findings" }, { id: "card-plan" }]);
-    push("inf:tasks:delta", { baseSeq: 3, seq: 4 });
+    push("miko:cards", [{ id: "card-findings" }]);
+    push("miko:tasks:delta", { baseSeq: 1, seq: 2 });
+    push("miko:cards:thread", { cardId: "card-findings", messages: [] });
+    push("miko:tasks", { seq: 3, tasks: [] });
+    push("miko:cards", [{ id: "card-findings" }, { id: "card-plan" }]);
+    push("miko:tasks:delta", { baseSeq: 3, seq: 4 });
     const missed = journal.since({ epoch: journal.epoch, seq: 0 }) ?? [];
     expect(
       replayOf(missed).map(({ entry, replaced }) => [entry.seq, entry.channel, replaced]),
     ).toEqual([
-      [1, "inf:cards", true],
-      [2, "inf:tasks:delta", true],
-      [3, "inf:cards:thread", false],
-      [4, "inf:tasks", false],
-      [5, "inf:cards", false],
-      [6, "inf:tasks:delta", false],
+      [1, "miko:cards", true],
+      [2, "miko:tasks:delta", true],
+      [3, "miko:cards:thread", false],
+      [4, "miko:tasks", false],
+      [5, "miko:cards", false],
+      [6, "miko:tasks:delta", false],
     ]);
   });
 });

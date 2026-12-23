@@ -58,7 +58,7 @@ const PLACES = {
       id: "work-mac-1",
       roster: "/Users/ana/Library/Application Support/Infinitary/worktrees/task-1",
       real: "/Users/ana/Library/Application Support/Infinitary/worktrees/task-1",
-      moved: "/Volumes/Work/Infinitary/worktrees/task-1",
+      moved: "/Volumes/Work/MikoCrew/worktrees/task-1",
     },
     {
       id: "work-linux-1",
@@ -76,7 +76,7 @@ const PLACES = {
     },
     {
       id: "work-pc-2",
-      roster: "D:\\Infinitary-Data/worktrees/task-7",
+      roster: "D:\\Miko-Crew-Data/worktrees/task-7",
       real: "d:\\infinitary-data\\worktrees\\task-7",
       moved: "\\\\build\\share\\worktrees\\task-7",
     },

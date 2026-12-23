@@ -1,6 +1,6 @@
 # Linux packages
 
-Infinitary is packaged for Linux on x64 and arm64 as one package for each supported system and an AppImage for every other Linux (captain's install answer on FI3-1432: "per-system packages plus AppImage"; widened to ARM64 on INF-9050).
+Miko Crew is packaged for Linux on x64 and arm64 as one package for each supported system and an AppImage for every other Linux (captain's install answer on FI3-1432: "per-system packages plus AppImage"; widened to ARM64 on INF-9050).
 This page is how the packages are made and checked.
 Every alpha and stable publishes them at the configured public destination beside the Mac ZIP and disk image, with their checksums, and installed Linux apps update from them (`docs/alpha.md` "Builds by system and chip" and "Updates on Linux").
 
@@ -23,9 +23,9 @@ The package carries no signature, so openSUSE's zypper installs it from a file o
 Every alpha and stable release publishes the arm64 Ubuntu package, Fedora package, AppImage, Arch recipe and Nix package beside the x64 files and lists them under `linux` → `arm64` in the builds file, so installed arm64 copies update inside the app or from their update notice.
 
 The app installs to `/opt/infinitary` with the command `infinitary`.
-Every package names Infinitary's website, `https://getinfinitary.com/`, as its homepage: the Ubuntu package's `Homepage` and the Fedora package's `URL` come from `extraMetadata.homepage` in `electron-builder.linux.yml`, since electron-builder otherwise names the source repository instead of the website, and the Arch recipe's `url` and the Nix package's `meta.homepage` are in their templates.
+Every package names Miko Crew's website, `https://getinfinitary.com/`, as its homepage: the Ubuntu package's `Homepage` and the Fedora package's `URL` come from `extraMetadata.homepage` in `electron-builder.linux.yml`, since electron-builder otherwise names the source repository instead of the website, and the Arch recipe's `url` and the Nix package's `meta.homepage` are in their templates.
 Each package names itself in the app's resources folder, `resources/package-type` (`deb`, `rpm`, `arch` or `nix`), which the update notice reads to know how this installation updates; the deb and rpm get theirs from `packaging/linux/package-type/` through electron-builder's `fpm` option, and the AppImage is told by its runtime instead.
-The install folder takes the package's name rather than the app's because Chromium splits a sandbox-helper path that holds a space; people read "Infinitary" in the desktop entry.
+The install folder takes the package's name rather than the app's because Chromium splits a sandbox-helper path that holds a space; people read "Miko Crew" in the desktop entry.
 The desktop entry's icon, `infinitary`, is one picture for each application size the hicolor icon theme's index lists, 16 to 512 pixels, from `packaging/build/linux-icons/`, which electron-builder installs as `/usr/share/icons/hicolor/<size>x<size>/apps/infinitary.png`.
 A desktop looks for an icon only in the size folders that index lists, and none lists 1024x1024, so a lone 1024-pixel picture leaves the dock and search with a generic icon (issue #1169).
 `scripts/render-app-linux-icons.mjs` makes the set from `packaging/build/icon.png`, and `tests/app-icon.test.ts` holds what electron-builder resolves from `linux.icon` to those sizes and to the app's own picture.
@@ -39,11 +39,11 @@ Its client, node-gyp, gives each of the server's IPv4 addresses a quarter of a s
 
 ## The old program path
 
-Infinitary's packages take the place of `firstmate-3000`, the package of Firstmate 3000, the app's earlier name.
+Miko Crew's packages take the place of `firstmate-3000`, the package of Firstmate 3000, the app's earlier name.
 The Ubuntu and Fedora packages each replace, conflict with and provide `firstmate-3000`, through electron-builder's `fpm` option in `electron-builder.linux.yml`: the Ubuntu package's `Replaces`, `Conflicts` and `Provides`, and the Fedora package's `Obsoletes`, `Conflicts` and `Provides`.
-So apt or dnf, given the Infinitary package where `firstmate-3000` is installed, takes that package away and installs this one, as an older app does with an update it offers (`src/core/update/linuxInstall.ts`).
+So apt or dnf, given the Miko Crew package where `firstmate-3000` is installed, takes that package away and installs this one, as an older app does with an update it offers (`src/core/update/linuxInstall.ts`).
 Firstmate 3000's package put its program at `/opt/firstmate-3000/firstmate-3000` and its command at `/usr/bin/firstmate-3000`, and an older app starts again from the program it ran from once it installs an update.
-So the install script leaves both paths as links to `/opt/infinitary/infinitary`: an older app that installed this package starts Infinitary, and so does what an older app set up to start at login or in the background.
+So the install script leaves both paths as links to `/opt/infinitary/infinitary`: an older app that installed this package starts Miko Crew, and so does what an older app set up to start at login or in the background.
 The install script is electron-builder's own with this step and the ones below added, and its command link and sandbox helper test changed (`packaging/linux/scripts/after-install.tpl`); this step leaves a path alone while it still leads to a program elsewhere.
 On Ubuntu dpkg runs it once the replaced package is gone, but on Fedora rpm runs it before it takes the replaced package away, which deletes both paths, so the Fedora package makes the links again in `%posttrans`, once its whole transaction is done (`packaging/linux/scripts/rpm-posttrans.sh`).
 The removal script (`packaging/linux/scripts/after-remove.tpl`) takes the links away on a removal alone, never on an upgrade, and only while they still lead into `/opt/infinitary`.
@@ -52,7 +52,7 @@ No check installs a package over Firstmate 3000's yet: each installs on a clean 
 
 ## Your own command
 
-Each package puts the person's own command on everyone's search path, so a script runs `infinitary-axi` by its short name (`docs/axi-commands.md`, "Infinitary from your terminal"), and its old name `infinitary-inbox-axi` until the captain retires it.
+Each package puts the person's own command on everyone's search path, so a script runs `infinitary-axi` by its short name (`docs/axi-commands.md`, "Miko Crew from your terminal"), and its old name `infinitary-inbox-axi` until the captain retires it.
 The Ubuntu and Fedora install script links `/usr/bin/infinitary-axi` and `/usr/bin/infinitary-inbox-axi` to the same names in `/opt/infinitary/resources/axi-bin`, leaving a path alone while it holds something not of this package's, and the removal script takes each link away on a removal alone while it still leads into `/opt/infinitary`.
 The Arch package owns the same links, and the Nix package links them in its `bin` to the commands in its `lib/infinitary/resources/axi-bin`.
 Settings reads the `/usr/bin/infinitary-axi` link as linked; the Nix link is on the person's path but Settings does not look for it, so it offers the full path.
@@ -67,12 +67,12 @@ An alpha's Arch version swaps its hyphen for an underscore, as Arch versions tak
 Each recipe takes its channel's package names, the version's own by default, and a release renders alpha's for a stable version too, for when stable is handed to alpha.
 Each writes `resources/update-channel.json` with its channel and version beside the app, so its update notice follows its own channel.
 Each Arch package provides `infinitary` and `firstmate-3000`, conflicts with `infinitary`, `firstmate-3000` and the other channel's package, and replaces `firstmate-3000` and its own channel's Firstmate 3000 package, `firstmate-3000-bin` or `firstmate-3000-alpha-bin`.
-Firstmate 3000's Arch packages provided `firstmate-3000`, so pacman asks to remove the installed one when the Infinitary package is installed; `replaces` acts only on a repository's upgrade, and these recipes install from a file.
+Firstmate 3000's Arch packages provided `firstmate-3000`, so pacman asks to remove the installed one when the Miko Crew package is installed; `replaces` acts only on a repository's upgrade, and these recipes install from a file.
 The Arch package also owns links at the old program path, `/opt/firstmate-3000/firstmate-3000` and `/usr/bin/firstmate-3000`, to its program ("The old program path").
 The Nix package's main program is `infinitary`, and its `bin` links `firstmate-3000` to it.
 NixOS has no `/bin/bash`, so a crewmate's commands (`posixBash` in `src/core/jobs/jobManager.ts`) and `infinitary-load-axi run` (`resources/axi-bin/infinitary-axi` and `scripts/load-supervisor.c`) run in `/bin/bash` where there is one and otherwise in the bash on the search path, which the person's login shell gives with the system profile; with none, a command answers that bash is needed without running.
 A Claude crewmate's crew shell also looks in NixOS's system profile and on the search path, in its own order (`docs/claude-client.md`, "A crewmate's shell").
-Nix has no way to say that one package replaces another: `nix-env` refuses to install the Infinitary package beside Firstmate 3000's, whose `firstmate-3000` command it shares, until `nix-env -e` takes the older one away.
+Nix has no way to say that one package replaces another: `nix-env` refuses to install the Miko Crew package beside Firstmate 3000's, whose `firstmate-3000` command it shares, until `nix-env -e` takes the older one away.
 Omarchy is Arch with its own desktop, so it takes the Arch recipe.
 The Nix package builds against nixpkgs' own libraries with `autoPatchelfHook`, and its wrapper puts its own git on the search path.
 Never edit a rendered copy by hand.
@@ -98,7 +98,7 @@ Secrets reads that `no` without a dialog, so an install used from a remote deskt
 A local session with no polkit authentication agent, such as a console or a desktop that runs none, counts as unable to confirm too, since polkit has no way to ask there.
 The policy adds no password-free approval and changes no system lock behavior.
 The Ubuntu, Fedora and Arch packages require polkit, and the Fedora package also names libsecret explicitly; the Nix wrapper puts libsecret and GLib on the native module’s library search path, not only the executable’s runtime dependency list.
-On NixOS, `security.polkit.enable` and Infinitary in `environment.systemPackages` make the action available through the system profile; installing only into a user profile does not register the system action.
+On NixOS, `security.polkit.enable` and Miko Crew in `environment.systemPackages` make the action available through the system profile; installing only into a user profile does not register the system action.
 An AppImage cannot install a system policy, so local Secrets confirmation stays unavailable where the action is absent.
 A desktop authentication agent is still needed to ask the person, and package contents alone do not prove a live confirmation or change the [Secrets custody boundary](secrets.md).
 The Nix installed-package journey loads `libsecret-1.so.0` through the installed package's Koffi module with the launched wrapper's library search path and resolves `void *secret_service_get_sync(int, void *, void *)` without invoking it.
@@ -339,7 +339,7 @@ A check there:
 
 ## Automatic startup for joined work
 
-Infinitary sets up automatic startup through systemd on Linux, not through every Linux startup system.
+Miko Crew sets up automatic startup through systemd on Linux, not through every Linux startup system.
 A container or another unsupported startup arrangement can keep a successful join without automatic startup.
 Devices reports that distinction without promising work at the next login; explicit startup and the kept join are described in [the helper manual](helper.md#in-the-background).
 This does not configure container startup or add an adapter for another startup system.

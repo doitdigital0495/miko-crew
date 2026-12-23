@@ -1,9 +1,9 @@
 import { beforeEach, expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import colors from "../../.claude/skills/infinitary-design/tokens/colors.css?raw";
-import effects from "../../.claude/skills/infinitary-design/tokens/effects.css?raw";
-import spacing from "../../.claude/skills/infinitary-design/tokens/spacing.css?raw";
-import typography from "../../.claude/skills/infinitary-design/tokens/typography.css?raw";
+import colors from "../../.claude/skills/miko-crew-design/tokens/colors.css?raw";
+import effects from "../../.claude/skills/miko-crew-design/tokens/effects.css?raw";
+import spacing from "../../.claude/skills/miko-crew-design/tokens/spacing.css?raw";
+import typography from "../../.claude/skills/miko-crew-design/tokens/typography.css?raw";
 import script from "../../src/renderer/src/plugins/builtin/observe/observe.frame.js?raw";
 import html from "../../src/renderer/src/plugins/builtin/observe/observe.html?raw";
 import {

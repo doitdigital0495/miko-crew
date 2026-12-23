@@ -47,7 +47,7 @@ async function commandHome(options: {
   windowEnv?: Record<string, string>;
   startHome: (miniRoot: string, dataDir: string, miniPort: number) => Promise<boolean>;
 }) {
-  const proDir = scratchDir("infinitary-home-move-run-");
+  const proDir = scratchDir("miko-crew-home-move-run-");
   writeFileSync(
     join(proDir, SESSION_AGENT_FILE),
     "the agent Start at login keeps while it is off\n",
@@ -67,7 +67,7 @@ async function commandHome(options: {
   });
   apps.push(beside);
 
-  const miniRoot = scratchDir("infinitary-home-move-mini-");
+  const miniRoot = scratchDir("miko-crew-home-move-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
   const invite = await beside.page.evaluate(() =>
@@ -212,7 +212,7 @@ test("a first mate started by a command moves from the window beside it: the com
  */
 test("a destination that never answers: Start my first mate here again from the window beside a command starts it here at the next number", async () => {
   test.setTimeout(300_000);
-  const startEntry = join(scratchDir("infinitary-home-move-entry-"), "start-entry");
+  const startEntry = join(scratchDir("miko-crew-home-move-entry-"), "start-entry");
   writeFileSync(startEntry, "a stand-in start entry\n");
   const commandEnv = { INFINITARY_HOME_MOVE_OFFER_MS: "3000" };
   let stopping: HelperRun | null = null;

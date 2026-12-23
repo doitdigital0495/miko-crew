@@ -8,7 +8,7 @@ import {
   type PhoneAsk,
   phonePanelStore,
   phoneReads,
-} from "../../../../../ios/Infinitary/CardRuntime/phoneReads";
+} from "../../../../../ios/MikoCrew/CardRuntime/phoneReads";
 import { FrameController } from "../frames/frameController";
 
 /**
@@ -53,7 +53,7 @@ describe("the phone's quota read for a panel", () => {
       { onValue: (value) => seen.push(value), onError: () => {} },
     );
     await expect.poll(() => seen.length).toBe(1);
-    expect(asked).toEqual(["inf:quota:snapshot"]);
+    expect(asked).toEqual(["miko:quota:snapshot"]);
     expect(seen[0]).toStrictEqual({
       fetchedAt: 1_795_000_000_000,
       providers: [
@@ -89,7 +89,7 @@ describe("a panel page's store on the phone", () => {
     const ask = async (channel: string, args: unknown[]) => {
       asked.push([channel, ...args]);
       const request = args[0] as PersonalStoreRequest;
-      if (channel !== "inf:plugins:db" || request.op !== "list") return {};
+      if (channel !== "miko:plugins:db" || request.op !== "list") return {};
       return {
         entries: Object.entries(rows).map(([key, value]) => ({ key, value, updatedAt: 1 })),
       };
@@ -115,13 +115,13 @@ describe("a panel page's store on the phone", () => {
     const notices = () =>
       posted.flatMap((message) => (message.type === "store" ? [message.key] : []));
     controller.receive({ fm: 2, type: "ready" });
-    reads.push("inf:plugins:db", { extensionId: "rolling-alpha", key: "now" });
+    reads.push("miko:plugins:db", { extensionId: "rolling-alpha", key: "now" });
     expect(notices()).toEqual(["now"]);
     posted.length = 0;
 
     reads.resync();
     await expect.poll(() => notices()).toEqual(["now", "ios"]);
-    expect(asked).toEqual([["inf:plugins:db", { op: "list", extensionId: "rolling-alpha" }]]);
+    expect(asked).toEqual([["miko:plugins:db", { op: "list", extensionId: "rolling-alpha" }]]);
     controller.dispose();
   });
 });
@@ -181,7 +181,7 @@ describe("a frame's feed read on the phone", () => {
         return [LINE];
       });
       await expect.poll(() => values()).toEqual([[LINE]]);
-      expect(asked, pluginId).toEqual([["inf:feed:recent", ...asks]]);
+      expect(asked, pluginId).toEqual([["miko:feed:recent", ...asks]]);
       controller.dispose();
     }
   });
@@ -190,11 +190,11 @@ describe("a frame's feed read on the phone", () => {
     const asked: unknown[][] = [];
     const { controller, values } = subscribed("personal-crew-reports", async (channel, args) => {
       asked.push([channel, ...args]);
-      if (args.length > 0) throw new Error("inf:feed:recent: too many arguments");
+      if (args.length > 0) throw new Error("miko:feed:recent: too many arguments");
       return [LINE];
     });
     await expect.poll(() => values()).toEqual([[LINE]]);
-    expect(asked).toEqual([["inf:feed:recent", { panel: true }], ["inf:feed:recent"]]);
+    expect(asked).toEqual([["miko:feed:recent", { panel: true }], ["miko:feed:recent"]]);
     controller.dispose();
   });
 });

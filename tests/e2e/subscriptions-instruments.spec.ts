@@ -145,7 +145,7 @@ function buildQuotaFixture(now: number): QuotaSnapshotView {
         status: "not_measured",
         stale: false,
         reason: "no_window_read",
-        detail: "Infinitary doesn't read usage for this sign-in yet.",
+        detail: "Miko Crew doesn't read usage for this sign-in yet.",
         windows: [],
       },
       {
@@ -354,17 +354,17 @@ let launched: LaunchedApp;
 
 test.beforeAll(async () => {
   const fixtureDir = seedQuotaFixture(
-    scratchDir("infinitary-quota-fixture-"),
+    scratchDir("miko-crew-quota-fixture-"),
     buildQuotaFixture(Date.now()),
   );
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedAccounts(userDataDir);
   launched = await launchSignedInClaude(ID.claudeMax, {
     withMockProvider: true,
     userDataDir,
     env: {
       INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir,
-      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")),
     },
   });
   await launched.page.evaluate(
@@ -519,7 +519,7 @@ test("the inline Sign in signs an existing account into its own store", async ()
   await prompt.fill("or-fake-key");
   await page.getByRole("button", { name: "Submit" }).click();
   // Same row, same label, now signed in: with no quota provider for it,
-  // the row says what Infinitary does rather than inventing a meter.
+  // the row says what Miko Crew does rather than inventing a meter.
   await expect(row(page, ID.openrouter).getByText(noReaderText("api_key"))).toBeVisible({
     timeout: 20_000,
   });
@@ -641,15 +641,15 @@ test("Subscriptions renders model-only and incomplete allowance scope projection
   ]);
   // This scope really does run out before reset, so its warning must survive.
   setWindows(ID.claudeMax, [{ ...model, percentRemaining: 10 }]);
-  const fixtureDir = seedQuotaFixture(scratchDir("infinitary-forecast-fixture-"), fixture);
-  const userDataDir = scratchDir("infinitary-forecast-");
+  const fixtureDir = seedQuotaFixture(scratchDir("miko-crew-forecast-fixture-"), fixture);
+  const userDataDir = scratchDir("miko-crew-forecast-");
   seedAccounts(userDataDir);
   const app = await launchSignedInClaude(ID.claudeMax, {
     withMockProvider: true,
     userDataDir,
     env: {
       INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir,
-      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")),
     },
   });
   try {

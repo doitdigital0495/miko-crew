@@ -7,18 +7,18 @@ This document is what keeps that durable record honest at scale: what is bounded
 
 ## What is bounded
 
-- **The board push** (`inf:tasks`) is the live set - open, active, closed within seven days, plus the parents of shown rows - and the pinned tasks, whatever their age, never other history.
+- **The board push** (`miko:tasks`) is the live set - open, active, closed within seven days, plus the parents of shown rows - and the pinned tasks, whatever their age, never other history.
   The pinned rows are the few the captain chose, read through a partial index (`tasks_pinned`), so they stay bounded by the captain's own pins.
   A row's `delivery` leaves out the change stories, the live validation record and the check repair record, which grow with each version of a change (`deliveryViewOf`, `src/core/tasks/deliveryView.ts`).
-  No view draws them from a row: a task's record reads its validation from `liveValidation` on its own read, `inf:tasks:detail`, and a change's story rides its merge card.
-  After its first push the core pushes `inf:tasks:delta` instead, at any board size: the difference between the board it just brought up to date and the one it last pushed, on the same `seq`.
+  No view draws them from a row: a task's record reads its validation from `liveValidation` on its own read, `miko:tasks:detail`, and a change's story rides its merge card.
+  After its first push the core pushes `miko:tasks:delta` instead, at any board size: the difference between the board it just brought up to date and the one it last pushed, on the same `seq`.
   No size keeps the board whole: a whole board of 30 rows is about 30 KiB on every write, which a view over a slow link waits behind, and the delta of one changed row is a few KiB (#356).
   The delta is a diff of two snapshots (`diffTaskBoards`), never a replay of the writer's bookkeeping, so a derived change with no write of its own (a blocker closing, a card leaving the stack) crosses like any other, and `applyTaskBoardDelta(prev, diff(prev, next))` equals `next` by construction (`src/shared/tasks.test.ts`, 200 seeded pairs; `taskProtocol.push.test.ts` over the real writer).
   A row the change did not reach is the same object on both boards (`docs/task-record.md`, the row cache), and the diff knows it by identity without serializing it, so the diff too costs the rows rebuilt and not the board.
-  A client whose board does not carry the delta's `baseSeq` has missed a push and resyncs from `inf:tasks:board`; the read executor does exactly that (`deltaFromPush` in `src/shared/reads.ts`), and so does the phone (`PhoneBoard.applying`).
+  A client whose board does not carry the delta's `baseSeq` has missed a push and resyncs from `miko:tasks:board`; the read executor does exactly that (`deltaFromPush` in `src/shared/reads.ts`), and so does the phone (`PhoneBoard.applying`).
   The window's project list counts against the board the window already holds, folding the same pushes, and reads the board only when it holds none or missed a push (`firstmateReadApi` in `src/renderer/src/plugins/reads/appExecutor.ts`).
   The first push, and the first push after rows vanish (a purge, a failed spawn's discard), are snapshots: a delta needs a base.
-- **A view's first board read** leaves out the week's closed rows (`inf:tasks:board` with `{ closed: false }`, `boardWithoutClosed` in `src/shared/boardWithoutClosed.ts`).
+- **A view's first board read** leaves out the week's closed rows (`miko:tasks:board` with `{ closed: false }`, `boardWithoutClosed` in `src/shared/boardWithoutClosed.ts`).
   It keeps open and active work, pinned rows, the tasks of open cards, the closed parts of live parents, any closed row some group other than Done lists, and the parents of every kept row.
   It names the Done rows it left out per project in `closedLeftOut`, so the Tasks panel, the project pills and the phone count them before reading them, and a delta that brings or removes one takes it off that list.
   A view reads the whole board once a reader needs closed rows: a Done group opened, a search typed, the task board shown, a task key that names closed work, or a personal panel.
@@ -82,7 +82,7 @@ The first pass reads every close a week old; a later one reads only the closes t
 A pass moves each leftover part, in one rename apiece, into one folder under `worktree-trash/`, writes one quiet timeline note saying what went and how many bytes (`removedFiles` and `bytes` in its data), and deletes that folder in the background below the UI (`WorkspaceService.deleteInBackground`).
 A delete a quit cut short finishes in the next start's trash sweep, and a part a quit left unmoved goes in the next pass.
 A link is moved or removed as a link and never followed, and a task folder that is itself a link is left alone.
-For a task on another computer, the home checks the same close age and live-task links, closes its conversation there, and asks `inf:session:clean-files` to remove the leftovers in `work/tasks/<task>/` through `PlacedTasks`.
+For a task on another computer, the home checks the same close age and live-task links, closes its conversation there, and asks `miko:session:clean-files` to remove the leftovers in `work/tasks/<task>/` through `PlacedTasks`.
 The computer keeps the same app-owned parts plus `state.json`, `orders.jsonl`, `outbox.jsonl` and the fallback `work/` folder; working copies remain their own writer's responsibility.
 The cleanup order refuses an open conversation, moves leftovers to that computer's trash without following links, deletes them, and remembers its answer under the order id for that close.
 Only an acknowledged answer clears the task for this run, and the home records the removed names and bytes in a quiet timeline note.
@@ -132,7 +132,7 @@ The week-long leftover pass also leaves a provisioned folder that still holds a 
 Both passes walk and delete through `src/core/plainFs.ts`, so an app's `.asar` file, such as one under `node_modules/electron`, is the file it is: Electron's own file reads show it as a folder on a device of its own, which reads as a mounted volume and stops an in-process delete.
 A successful removal notes the byte count; a pending removal does not claim the space is free.
 
-On another computer the home asks `inf:session:clean-temp` only after that computer's conversation is closed, and only when it speaks protocol 7.1 or later.
+On another computer the home asks `miko:session:clean-temp` only after that computer's conversation is closed, and only when it speaks protocol 7.1 or later.
 An acknowledged removal or an absent folder clears the task.
 A pending answer is asked again; the computer does not treat a pending answer as finished.
 An out-of-reach computer, or one that needs an update, is not reported as cleaned, and the next contact or hourly pass tries again.
@@ -166,7 +166,7 @@ Three things are never kept:
 
 The folder has one owner on every computer, `KeptFilesStore` (`src/core/tasks/keptFilesStore.ts`), the same code on the first mate's computer and on each computer that runs work.
 It keeps `kept-files/index.json`, each kept task's close, bytes and when the home's clock first kept them, so the Settings row and the expiry pass read one file; each task's `.kept.json` holds the same entry, so an unreadable index is rebuilt from them.
-A pass at start-up and once an hour runs on the first mate's own folder the same `inf:computer:kept-files` order it sends each computer that runs work (below): it deletes each task's kept folder once its close plus the chosen length has passed, through `worktree-trash/` as leftovers go, and notes on its timeline what went (`keptRemoved`).
+A pass at start-up and once an hour runs on the first mate's own folder the same `miko:computer:kept-files` order it sends each computer that runs work (below): it deletes each task's kept folder once its close plus the chosen length has passed, through `worktree-trash/` as leftovers go, and notes on its timeline what went (`keptRemoved`).
 Remove is that order with the Remove's time, so it deletes each task's kept folder the same way.
 A task closed again keeps its earlier kept files under its newest close.
 
@@ -178,7 +178,7 @@ Kept files are not part of the record: the export leaves them out, and nothing r
 ### On a computer that runs work
 
 A task on another computer keeps its files apart there, at the same moments, when that computer lists `kept-files-there` (`src/shared/contract-changes/kept-files-there.md`).
-Its `inf:session:clean-temp` at the close and its `inf:session:clean-files` after the week carry a `keep`: the task's key, title and close, when the chosen time ends, the home's clock, the person's last Remove and the hand-over files the outside-data ledger names.
+Its `miko:session:clean-temp` at the close and its `miko:session:clean-files` after the week carry a `keep`: the task's key, title and close, when the chosen time ends, the home's clock, the person's last Remove and the hand-over files the outside-data ledger names.
 That computer then moves what the order would delete into its own `kept-files/<task key>/` in its work folder, owner-only, beside the same note, through the same `KeptFilesStore` (`docs/helper.md`, "Kept working files").
 The same three things are never kept there: the task folder's own parts, what the app derives (with that computer's background job rows, `jobs.json`), and words from outside, which go first.
 A move copies the hand-over folder, so the folder a moved task left here holds the originals, and the two can go at different moments: one the app marked at the close, one without the marker a week later.
@@ -188,7 +188,7 @@ When no pass sees both, as when only that computer's folder had the marker, the 
 The timeline says what moved and until when, as for a task here, with the computer's id in the note's data.
 
 The home's clock alone ends kept files there (`KeptFilesElsewhere` in `src/core/tasks/keptFilesElsewhere.ts`).
-At start-up, once an hour, at each renewed contact, after a new choice and after Remove, it sends each computer in reach that lists the change `inf:computer:kept-files`: delete each task's kept files whose close plus the chosen length has passed, and every one kept before the last Remove.
+At start-up, once an hour, at each renewed contact, after a new choice and after Remove, it sends each computer in reach that lists the change `miko:computer:kept-files`: delete each task's kept files whose close plus the chosen length has passed, and every one kept before the last Remove.
 The home records that Remove, and a purge, in the settings table (`kept-files-removed-at`), so a computer out of reach at the time deletes them at its next contact.
 The computer answers what it keeps and what went; the home notes each removal on the task's timeline (`keptRemoved`) and keeps each computer's last answer for the Settings row, which then names each computer with its size and tasks.
 It saves those answers in the settings table (`kept-files-there`), so after a restart a computer not yet heard from still counts in the row and in what a shorter choice says goes before it asks.
@@ -196,7 +196,7 @@ While the home's list of devices is unreadable it drops no saved answer, since t
 The counts a shorter choice asks with include the files kept on other computers as their last answers said.
 
 A computer without the change gets no `keep` and keeps no files apart.
-For its tasks the home sends no `inf:session:clean-files` before the close plus the chosen length, so evidence and leftovers wait in place there, and a shorter choice frees the order at the next pass; its `inf:session:clean-temp` still goes at the close, because that folder may hold long tool answers and files the ledger names, which go at the close whatever the setting.
+For its tasks the home sends no `miko:session:clean-files` before the close plus the chosen length, so evidence and leftovers wait in place there, and a shorter choice frees the order at the next pass; its `miko:session:clean-temp` still goes at the close, because that folder may hold long tool answers and files the ledger names, which go at the close whatever the setting.
 Once that computer lists the change, the next pass sends the orders it held with a `keep`.
 
 ## The session footprint (measured, not pruned)
@@ -243,12 +243,12 @@ A scrub of closed crewmate sessions, if the captain asks for one, rewrites tool 
 What an integration hands an agent from a kind that fences its words — Google's Gmail, Calendar, Drive, Docs and Sheets (`google-data`, [Integrations](integrations.md#data-from-outside)), read-only Bank accounts (`bank-data`, [Integrations](integrations.md#banks)), ClickUp (`clickup-data`, [Integrations](integrations.md#clickup)) and e-Boekhouden (`eboekhouden-data`, [Integrations](integrations.md#e-boekhouden)) — stays in saved conversations only for the days that kind declares (`IntegrationBinding.kept`).
 All keep 30 days, the same as the Claude client's own sweep (`GOOGLE_DATA_KEPT`, `BANK_DATA_KEPT`, `CLICKUP_DATA_KEPT`, `EBOEKHOUDEN_DATA_KEPT`; the captain's INF-952, INA-105 and INA-236 answers settled Google, Bank and ClickUp, and e-Boekhouden keeps the same days).
 Once they pass, a note (`[Google content deleted]`, `[bank data deleted]`, `[ClickUp data deleted]` or `[e-Boekhouden data deleted]`, or `[Gmail and Calendar content deleted]` in an earlier version) takes the place of each passage, and the conversation stays (the captain's INF-952 answer: "Yes, replace the passage and keep the conversation").
-The Delete button in Settings → Integrations' Data section does the same at once for every kept kind read so far (`inf:retention:delete-outside`) and clears the local bank cache (while keeping 24-hour bank read-budget timestamps separate), and the captain can ask the first mate for it (`delete-outside`).
+The Delete button in Settings → Integrations' Data section does the same at once for every kept kind read so far (`miko:retention:delete-outside`) and clears the local bank cache (while keeping 24-hour bank read-budget timestamps separate), and the captain can ask the first mate for it (`delete-outside`).
 Removing Google, a bank or an e-Boekhouden row from Settings → Integrations deletes only that provider's saved conversation spans, rule runs, and hand-over files without erasing another provider's saved content (`IntegrationsServiceOptions.deleteOutside(label)`); shared panel stores cannot separate keys by provider label, so they remain under ordinary 30-day age-based retention and are cleared whole only by the global Delete button.
-Its answer says how many conversations changed, how many are cleaned once their work pauses, and how many on each computer that runs work follow once it is back in reach or Infinitary there is updated (`elsewhere`).
+Its answer says how many conversations changed, how many are cleaned once their work pauses, and how many on each computer that runs work follow once it is back in reach or Miko Crew there is updated (`elsewhere`).
 
 A file from outside saved into a task's hand-over folder, such as a Gmail attachment (`save_attachment`, [Integrations](integrations.md#google)), goes on the same clock: `OutsideReads` keeps its kept name, kind and time per task, and the pass that replaces that task's words removes each due file, or the delete removes it at once.
-On a computer that runs work the pass names the due files in `inf:session:delete-outside`'s `files`, and that computer removes them first, whatever its conversation is doing; the originals a moved task left on the first mate's computer go in the same pass.
+On a computer that runs work the pass names the due files in `miko:session:delete-outside`'s `files`, and that computer removes them first, whatever its conversation is doing; the originals a moved task left on the first mate's computer go in the same pass.
 Their names stay in `OutsideReads` until that computer has answered the order: a pass that could not ask it, such as while an open of the conversation there is unanswered, keeps them for a later one.
 The task's close removes the folder sooner.
 Words a crewmate read inside such a file are not fenced, so no pass finds them; Google's notice says so.
@@ -270,7 +270,7 @@ It reaches, on this computer:
 The app's copy of a Claude transcript is rewritten the same way as the client's, so it stays a byte prefix of the original and keeps being copied.
 A reader that follows a file by its offset starts over when the file was replaced (`SessionFollower`, `SessionRecordStore`).
 
-A crewmate's conversation on a computer that runs work is replaced there, by that computer (`inf:session:delete-outside`, `PlacedSessions.deleteOutside`; [Helper](helper.md#words-from-outside)).
+A crewmate's conversation on a computer that runs work is replaced there, by that computer (`miko:session:delete-outside`, `PlacedSessions.deleteOutside`; [Helper](helper.md#words-from-outside)).
 That computer reads its record under `tasks/<taskId>/sessions/` and its own Claude client's files for it, only between turns and with nothing of its client's own running, and answers `waiting` otherwise.
 A conversation open there is let go of before its files are written, so none of the words stays in its memory either.
 This Mac then opens it again, routed first, on a computer that can be asked to hold that open (`reattach-only-open.md`); an older one opens it again by itself from its files, so this Mac lets go of its own session for it before asking, and the next words open it through an ordinary open, checked as new.
@@ -300,7 +300,7 @@ A computer that runs work reads every file of a conversation at each visit, sinc
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- Scale, polish and retention (task-system P5, the final phase; `docs/task-retention.md`, architecture §19): the board push switches to `inf:tasks:delta` after the first push, at any board size - the delta is a DIFF of the snapshot just rebuilt against the one last pushed (`diffTaskBoards`), so `applyTaskBoardDelta(prev, delta)` equals the fresh read by construction and a derived-flag change travels like a written one; the read executor folds it (`deltaFromPush`) and re-reads on a gap; the first push, and the first after rows vanish, is a snapshot.
+- Scale, polish and retention (task-system P5, the final phase; `docs/task-retention.md`, architecture §19): the board push switches to `miko:tasks:delta` after the first push, at any board size - the delta is a DIFF of the snapshot just rebuilt against the one last pushed (`diffTaskBoards`), so `applyTaskBoardDelta(prev, delta)` equals the fresh read by construction and a derived-flag change travels like a written one; the read executor folds it (`deltaFromPush`) and re-reads on a gap; the first push, and the first after rows vanish, is a snapshot.
   `PROTOCOL_VERSION` 1.3.0; `tasks.onBoardDelta` is a sub-key, no new top-level `window.infinitary` key, no new tool.
   Ordinary timeline events fold past `TIMELINE_CAP` (500) toward `TIMELINE_KEEP` (400) into one `compacted` head that absorbs an earlier fold's counts (counts only, never content; inside the write that crossed the target); R2 provenance events are exempt, so evidence-heavy timelines may exceed the target.
   `task_changed` carries `kind`, `closedReason` and `from` (the status the emitter last saw): the character celebrates a landed/merged transition and is confused by a failed one, keyed on `from !== status` so a later write on a closed row never re-fires (`store.ts`; `task_landed` still flows for the feed and Observe).

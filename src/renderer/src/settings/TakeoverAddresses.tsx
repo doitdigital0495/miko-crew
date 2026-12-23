@@ -3,7 +3,7 @@ import type { InvokeResponse } from "@shared/ipc";
 import type { StandbyViews } from "@shared/standby";
 import { useEffect, useState } from "react";
 
-type SavedAddresses = InvokeResponse<"inf:standby:saved-addresses">;
+type SavedAddresses = InvokeResponse<"miko:standby:saved-addresses">;
 
 /** Reads the selected copy's kept record at home, never its listener or its current network. */
 export function TakeoverAddresses({

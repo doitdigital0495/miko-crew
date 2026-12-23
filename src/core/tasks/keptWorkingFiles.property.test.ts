@@ -84,7 +84,7 @@ type Planted = {
 
 async function runCase(seed: number): Promise<{ closes: number; kept: number; gone: number }> {
   const pick = random(seed);
-  const paths = appPathsFor(scratchDir("infinitary-kept-rules-"));
+  const paths = appPathsFor(scratchDir("miko-crew-kept-rules-"));
   let now = 1000 * DAY;
   let length: KeptFilesLength = KEPT_FILES_LENGTHS[
     pick(KEPT_FILES_LENGTHS.length)

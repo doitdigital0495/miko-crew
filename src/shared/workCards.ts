@@ -13,7 +13,7 @@ import { requiredActionsSchema } from "./requiredActions";
 
 /**
  * The card shapes a computer that runs work hands its home for a crewmate
- * there (`inf:work:card`), beside the work requests that carry them (`work.ts`).
+ * there (`miko:work:card`), beside the work requests that carry them (`work.ts`).
  */
 
 /**

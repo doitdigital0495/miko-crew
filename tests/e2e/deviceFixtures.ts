@@ -172,8 +172,8 @@ export async function otherMacOverSsh(
   startGate?: { when: "update" | "join"; ready: string; resume: string },
 ) {
   const sshd = await startSshServer();
-  const record = join(scratchDir("infinitary-e2e-remote-record-"), "started");
-  const them = scratchDir("infinitary-e2e-remote-user-");
+  const record = join(scratchDir("miko-crew-e2e-remote-record-"), "started");
+  const them = scratchDir("miko-crew-e2e-remote-user-");
   const work = join(them, "work");
   const ssh = sshd.ssh({
     remote: {
@@ -185,7 +185,7 @@ export async function otherMacOverSsh(
       PI_OFFLINE: "1",
     },
   });
-  const builtApp = join(scratchDir("infinitary-e2e-remote-app-"), "firstmate");
+  const builtApp = join(scratchDir("miko-crew-e2e-remote-app-"), "firstmate");
   writeFileSync(
     builtApp,
     `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,

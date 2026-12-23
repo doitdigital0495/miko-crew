@@ -18,7 +18,7 @@ describe("knowledgeIdsIn", () => {
   it("reads ids in markup and in the text around tags", () => {
     expect(
       knowledgeIdsIn(
-        '<li>Retries keep it <span class="inf-mono">f-ejtt2f</span>,<code>c-abc123</code></li>',
+        '<li>Retries keep it <span class="miko-mono">f-ejtt2f</span>,<code>c-abc123</code></li>',
       ),
     ).toEqual(["f-ejtt2f", "c-abc123"]);
   });

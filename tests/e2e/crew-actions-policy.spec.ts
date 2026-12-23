@@ -21,9 +21,9 @@ function crewActions(page: Page) {
 }
 
 test("Administrator policy: Crew actions limited to what the organization allows", async () => {
-  const policyDir = scratchDir("infinitary-crew-actions-");
+  const policyDir = scratchDir("miko-crew-crew-actions-");
   const file = join(policyDir, "managed-policy.json");
-  const userDataDir = scratchDir("infinitary-crew-actions-home-");
+  const userDataDir = scratchDir("miko-crew-crew-actions-home-");
   // A disposable API key account, so the Models board has a model that is not Claude's.
   const accountId = "acct_crew_actions_xai";
   seedAccountStore(userDataDir, "xai", accountId, { recursive: true });

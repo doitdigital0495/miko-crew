@@ -65,13 +65,13 @@ function buildGuard(env: NodeJS.ProcessEnv): Run {
 /** A fresh fixture working copy, and what its held spec reads and writes. */
 function fixtureRuns() {
   rmSync(join(fixtures, "test-results"), { recursive: true, force: true });
-  const log = join(scratchDir("infinitary-evidence-log-"), "started.log");
+  const log = join(scratchDir("miko-crew-evidence-log-"), "started.log");
   writeFileSync(log, "");
-  const release = join(scratchDir("infinitary-evidence-release-"), "go");
+  const release = join(scratchDir("miko-crew-evidence-release-"), "go");
   const env: NodeJS.ProcessEnv = {
     // No load line here: the runs start at once (tests/heavy-run-place.test.ts).
     ...withoutLoadLine(process.env),
-    TMPDIR: scratchDir("infinitary-evidence-tmp-"),
+    TMPDIR: scratchDir("miko-crew-evidence-tmp-"),
     INFINITARY_FIXTURE_LOG: log,
     INFINITARY_FIXTURE_RELEASE: release,
     // Their specs open no microphone. In a virtual Mac the global setup's

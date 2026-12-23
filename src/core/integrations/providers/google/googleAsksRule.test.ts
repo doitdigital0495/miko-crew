@@ -7,9 +7,9 @@ import { seedTask } from "../../../tasks/seedTask";
 import type { IntegrationCaller } from "../../binding";
 
 /**
- * INF-10361, the captain's answer "Reads and changes: Infinitary asks only
+ * INF-10361, the captain's answer "Reads and changes: Miko Crew asks only
  * before sends", as one rule (docs/integrations.md, "The rules"):
- * Infinitary puts its own card before a Google call exactly when the call is
+ * Miko Crew puts its own card before a Google call exactly when the call is
  * a send not set to Always allowed, a read or change the person set to Asks
  * you, a read or change not set to Always allowed while the record of Asks
  * you choices cannot be read, or any call of an unsafe data reader but a
@@ -132,7 +132,7 @@ async function observed(
   return `unexpected: asked ${asked}, reached ${reached}, ${answer.refused ?? "ran"}: ${answer.text}`;
 }
 
-describe("Infinitary's card before a Google call, over every bounded case", () => {
+describe("Miko Crew's card before a Google call, over every bounded case", () => {
   for (const choice of CHOICES)
     for (const record of RECORDS)
       it(`holds for every caller, effect and reason with the choice ${choice} and the record ${record}`, async () => {

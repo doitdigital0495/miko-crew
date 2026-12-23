@@ -56,10 +56,10 @@ describe("a terminal step's card", () => {
   it("draws the command whole in mono, escaped, with Copy, where to press, its folder and version", () => {
     const { body } = card({ kind: "terminal" });
     expect(body).toContain(
-      `<pre class="inf-mono">cd ~/nix-config\nsudo darwin-rebuild switch --flake '.#my-mac' &amp;&amp; echo &lt;done&gt;</pre>`,
+      `<pre class="miko-mono">cd ~/nix-config\nsudo darwin-rebuild switch --flake '.#my-mac' &amp;&amp; echo &lt;done&gt;</pre>`,
     );
-    expect(body).toMatch(/<button type="button" data-inf-copy [^>]*>Copy<\/button>/);
-    expect(body).toContain("Press Run in Terminal in Infinitary's window on Studio, Build box.");
+    expect(body).toMatch(/<button type="button" data-miko-copy [^>]*>Copy<\/button>/);
+    expect(body).toContain("Press Run in Terminal in Miko Crew's window on Studio, Build box.");
     expect(body).toContain("In the folder /Users/sam/nix-config");
     expect(body).toContain(`At version ${VERSION}, with nothing uncommitted`);
     expect(body).toContain("The step completes when the command exits with status 0.");

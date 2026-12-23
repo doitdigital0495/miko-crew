@@ -75,7 +75,7 @@ export function isCodeFile(path: string): boolean {
   const parts = path.split("/");
   if (parts.includes("vendor") || parts.includes("fixtures") || parts.includes("Fixtures")) return false;
   if (/\.generated\.[^/]+$/.test(path)) return false;
-  return path !== ".claude/skills/infinitary-design/_ds_bundle.js";
+  return path !== ".claude/skills/miko-crew-design/_ds_bundle.js";
 }
 
 /** The number of lines in a file's text, as `wc -l` counts them. */

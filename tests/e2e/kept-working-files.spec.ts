@@ -50,7 +50,7 @@ async function pickLength(select: Locator, steps: string[], value: string) {
 }
 
 test("choose, keep, shorten and remove kept working files from the keyboard", async () => {
-  const userDataDir = scratchDir("infinitary-kept-files-");
+  const userDataDir = scratchDir("miko-crew-kept-files-");
   const keptDir = join(userDataDir, "kept-files");
 
   // First start: 90 days, chosen from a week by keys, is saved with no question.

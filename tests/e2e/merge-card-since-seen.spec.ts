@@ -70,7 +70,7 @@ const shownAgain = (page: Page, earlier: string | undefined) =>
 
 test("a merge card that comes back opens with its crewmate's summary under the captain's last act", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-since-seen-");
+  const userDataDir = scratchDir("miko-crew-since-seen-");
   const dir = join(userDataDir, "meterlab");
   // The seed's git reads none of this computer's settings: no system, global or inherited -c ones.
   const git = (...args: string[]) =>

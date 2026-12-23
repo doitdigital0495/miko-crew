@@ -20,7 +20,7 @@ import { rootInstallScript } from "./rootInstall";
  * given code.
  */
 function installRpm(installers: Partial<Record<"dnf" | "zypper" | "rpm", number>>) {
-  const at = scratchDir("infinitary-root-rpm-");
+  const at = scratchDir("miko-crew-root-rpm-");
   const bin = join(at, "bin");
   mkdirSync(bin);
   for (const tool of ["cp", "chmod", "rm", "mktemp", "cat"]) {

@@ -205,7 +205,7 @@ export function claudeToolServer(
 
 /**
  * The line a call of one of the app's tools by its own name comes back
- * with: the name the client serves it under (`mcp__infinitary__<name>`).
+ * with: the name the client serves it under (`mcp__mikocrew__<name>`).
  */
 export function claudeFullToolNameLine(name: string): string {
   return `There is no tool named ${name}: the app's ${name} tool is ${CLAUDE_SEAT_TOOL_PREFIX}${name}, so call it by that full name.`;
@@ -215,7 +215,7 @@ export function claudeFullToolNameLine(name: string): string {
  * The full name back for a call of one of the session's own tools by its
  * own name. Every served instruction names the app's tools as Pi serves
  * them (`report`, `note_progress`), while the client serves each under the
- * app's server (`mcp__infinitary__report`), so a model that calls the name
+ * app's server (`mcp__mikocrew__report`), so a model that calls the name
  * it read gets the client's bare refusal, "No such tool available", and
  * often moves on without the call (INF-2835: ten lost in a day). The client
  * asks no per-call hook about a tool it does not have, but it does ask the

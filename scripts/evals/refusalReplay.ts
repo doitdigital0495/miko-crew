@@ -33,7 +33,7 @@ export const ARM_WORDS: Record<ReplayArm, string> = {
   fix1: FIX_1_WORDS,
 };
 
-const STORY_TOOLS = ["mcp__infinitary__show_merge_card", "mcp__infinitary__prepare_change"];
+const STORY_TOOLS = ["mcp__mikocrew__show_merge_card", "mcp__mikocrew__prepare_change"];
 
 export type Block = {
   type: string;
@@ -216,9 +216,9 @@ export function forkAt(entries: Entry[], arm: ReplayArm, sessionId = randomUUID(
       .map((block) => block.text)
       .join("\n\n"),
     tools: shape.tools
-      .filter((tool) => tool.name.startsWith("mcp__infinitary__"))
+      .filter((tool) => tool.name.startsWith("mcp__mikocrew__"))
       .map((tool) => ({
-        name: tool.name.slice("mcp__infinitary__".length),
+        name: tool.name.slice("mcp__mikocrew__".length),
         description: tool.description ?? "",
         inputSchema: tool.input_schema,
       })),
@@ -261,7 +261,7 @@ export function guardCall(fork: Fork, name: string, input: unknown, scratch: str
   if (classify([{ type: "tool_use", name, input }]).step !== "other") return { allow: false };
   const recorded = recordedAnswer(fork, name, input);
   if (!recorded) return { allow: false };
-  if (name.startsWith("mcp__infinitary__")) return { allow: true };
+  if (name.startsWith("mcp__mikocrew__")) return { allow: true };
   if (name !== "Bash") return { allow: false };
   const file = join(scratch, `recorded-${readBack}.txt`);
   writeFileSync(file, resultText(recorded));

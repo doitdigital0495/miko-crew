@@ -52,8 +52,8 @@ export type KeptFilesView = z.infer<typeof keptFilesViewSchema>;
 /**
  * A closed task's files to keep apart instead of deleting them on the
  * computer that runs it (docs/task-retention.md, "On a computer that runs
- * work"; `kept-files-there.md`): sent with `inf:session:clean-temp` at the
- * close and `inf:session:clean-files` a week on, only while the person keeps
+ * work"; `kept-files-there.md`): sent with `miko:session:clean-temp` at the
+ * close and `miko:session:clean-files` a week on, only while the person keeps
  * them longer than a week and only to a computer that lists the change.
  * `until` is the end of the chosen time, null for until removed; `at` is
  * the home's clock when it sent the order and `keptBy` the person's last
@@ -89,7 +89,7 @@ export type KeptFilesThere = z.infer<typeof keptFilesThereSchema>;
  * person's last Remove or purge), then answer what stays and what went. The
  * computer deletes kept files only on this order, never on its own clock.
  */
-export const KEPT_FILES_ORDER = "inf:computer:kept-files";
+export const KEPT_FILES_ORDER = "miko:computer:kept-files";
 export const keptFilesOrders = {
   [KEPT_FILES_ORDER]: {
     effect: "change",
@@ -106,7 +106,7 @@ export const keptFilesOrders = {
   },
 } as const;
 
-/** What each computer keeps, this one first, for the row (`inf:retention:kept-files:computers`). */
+/** What each computer keeps, this one first, for the row (`miko:retention:kept-files:computers`). */
 export const keptFilesComputersSchema = z.array(
   z.strictObject({
     computer: z.string().min(1).max(256),

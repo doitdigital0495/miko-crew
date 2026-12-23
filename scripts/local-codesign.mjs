@@ -178,7 +178,7 @@ function run(file, args, input) {
 
 /**
  * Material directory. Overridable so tests never touch the real one.
- * The folder from before the Infinitary rename, ~/.firstmate-3000/local-codesign,
+ * The folder from before the Miko Crew rename, ~/.firstmate-3000/local-codesign,
  * is never read, moved or deleted: it stays as it was, for a rollback.
  */
 export function localCodesignDir() {

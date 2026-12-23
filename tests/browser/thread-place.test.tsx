@@ -42,16 +42,16 @@ async function filledThread(): Promise<{
     messages.push({ id: messages.length + 1, cardId: CARD_ID, who, text, at: Date.now() });
   // The core records the captain's reply and answers with the thread; the
   // first mate's answer comes a push later.
-  bridge.answer("inf:cards:reply", (_cardId, reply) => {
+  bridge.answer("miko:cards:reply", (_cardId, reply) => {
     add("captain", typeof reply === "string" ? reply : (reply.text ?? ""));
     void (async () => {
       await later();
       add("firstmate", ANSWER);
-      bridge.push("inf:cards:thread", thread());
+      bridge.push("miko:cards:thread", thread());
     })();
     return thread();
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await page.viewport(1280, 800);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -70,11 +70,11 @@ async function filledThread(): Promise<{
     bridge,
     say: async (who, text) => {
       add(who, text);
-      bridge.push("inf:cards:thread", thread());
+      bridge.push("miko:cards:thread", thread());
       await later();
     },
     busy: async (busy) => {
-      bridge.push("inf:event", { type: "firstmate_state", busy });
+      bridge.push("miko:event", { type: "firstmate_state", busy });
       await later();
     },
   };
@@ -155,7 +155,7 @@ test("a thread holds the place read above, counts what arrives below, and follow
   await expect.poll(pressed).toBe(true);
   list().scrollTop = 0;
   await expect.poll(() => jump()?.textContent).toBe(threadJumpWords(0));
-  bridge.push("inf:keyboard:command", { command: "cards.thread-new" });
+  bridge.push("miko:keyboard:command", { command: "cards.thread-new" });
   await expect.poll(atFoot).toBe(true);
   await expect.poll(jump).toBeNull();
 

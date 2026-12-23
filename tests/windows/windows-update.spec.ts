@@ -76,7 +76,7 @@ import {
 } from "./windowsMachine";
 
 /**
- * Infinitary on Windows updates itself (docs/windows.md, "The update
+ * Miko Crew on Windows updates itself (docs/windows.md, "The update
  * check"; INF-4243's piece 7, as INF-5230's plan re-scoped it). windows.yml
  * built two unsigned test versions of one channel from this commit, whose
  * release source is this machine's own feed, and installed the older one
@@ -108,7 +108,7 @@ test.skip(!channel, "windows.yml's update check names the channel it checks");
 function installedVersion(): string | null {
   return ps<string | null>(`
     $entry = Get-ChildItem 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall' -ErrorAction SilentlyContinue |
-      ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DisplayName -like 'Infinitary*' } | Select-Object -First 1
+      ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DisplayName -like 'Miko Crew*' } | Select-Object -First 1
     if ($entry) { [string]$entry.DisplayVersion } else { $null }`);
 }
 
@@ -119,7 +119,7 @@ const within = async (done: () => boolean) => {
 /** The version the window's first mate says this copy is, with its update. */
 const updateStatus = (page: Page) => page.evaluate(() => window.infinitary.update.status());
 
-test("Infinitary on Windows updates itself from its channel, refusing a wrong checksum and a broken download", async () => {
+test("Miko Crew on Windows updates itself from its channel, refusing a wrong checksum and a broken download", async () => {
   test.setTimeout(50 * 60_000);
   if (!channel) return;
   const [older, newer] = UPDATE_VERSIONS[channel];
@@ -501,7 +501,7 @@ test("Infinitary on Windows updates itself from its channel, refusing a wrong ch
           Name: string;
           CommandLine: string | null;
         }>(
-          "Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(Infinitary|powershell|taskkill|Un_A|Un_B)' -or $_.Name -match 'setup' } | Select-Object ProcessId, ParentProcessId, Name, CommandLine",
+          "Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(Miko Crew|powershell|taskkill|Un_A|Un_B)' -or $_.Name -match 'setup' } | Select-Object ProcessId, ParentProcessId, Name, CommandLine",
         )) {
           const was = seen.get(p.ProcessId);
           if (was) was.last = now;
@@ -674,7 +674,7 @@ test("the Windows hand-over keeps a copy still saving, reopens a copy on its own
   const [entry] = removalEntries();
   if (!entry) throw new Error("no removal entry");
   const executable = join(dirname(uninstallerOf(entry)), "Infinitary.exe");
-  const root = scratchDir("inf-windows-hand-over-");
+  const root = scratchDir("miko-windows-hand-over-");
   const profile = join(root, "a person's other folder");
   const sibling = join(root, "a sibling folder");
   mkdirSync(profile, { recursive: true });

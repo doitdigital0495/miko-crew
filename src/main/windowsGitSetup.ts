@@ -24,13 +24,13 @@ import {
  * anything runs, installs it with no administrator rights and no question
  * (Git's own window shows the progress), and checks the version the new
  * git answers. Nothing else changes: the person's search path and Git
- * settings stay as they were, and removing Infinitary leaves Git installed.
+ * settings stay as they were, and removing Miko Crew leaves Git installed.
  */
 
 export const GIT_SETUP_WORDS = {
   ask: {
-    message: "Infinitary needs Git for Windows.",
-    detail: `Infinitary keeps each task's work apart with Git, and the crew runs its commands in Git Bash. This PC has neither. Infinitary can download Git for Windows ${GIT_FOR_WINDOWS.version} from its makers, check it, and install it for you alone. It needs no administrator rights.`,
+    message: "Miko Crew needs Git for Windows.",
+    detail: `Miko Crew keeps each task's work apart with Git, and the crew runs its commands in Git Bash. This PC has neither. Miko Crew can download Git for Windows ${GIT_FOR_WINDOWS.version} from its makers, check it, and install it for you alone. It needs no administrator rights.`,
     buttons: ["Install Git for Windows", "Quit"],
   },
   downloading: {
@@ -39,7 +39,7 @@ export const GIT_SETUP_WORDS = {
     buttons: ["Cancel"],
   },
   failed: {
-    message: "Infinitary could not install Git for Windows.",
+    message: "Miko Crew could not install Git for Windows.",
     buttons: ["Try again", "Quit"],
   },
 } as const;
@@ -87,7 +87,7 @@ export async function ensureWindowsGit(deps: GitSetupDeps): Promise<GitSetupResu
 async function installOnce(
   deps: GitSetupDeps,
 ): Promise<GitSetupResult | { readonly failed: string }> {
-  const folder = await mkdtemp(join(deps.tempDir, "infinitary-git-"));
+  const folder = await mkdtemp(join(deps.tempDir, "miko-crew-git-"));
   try {
     const file = join(folder, GIT_FOR_WINDOWS.file);
     const stop = new AbortController();
@@ -111,7 +111,7 @@ async function installOnce(
     const code = await deps.install(file);
     if (code !== 0) return { failed: `Git for Windows' installer ended with code ${code}.` };
     const git = await deps.find();
-    if (!git) return { failed: "Git for Windows installed, but Infinitary cannot find it." };
+    if (!git) return { failed: "Git for Windows installed, but Miko Crew cannot find it." };
     if (!isOfferedVersion(git.version))
       return { failed: `The installed Git answered "${git.version}".` };
     return { git };
