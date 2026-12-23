@@ -49,6 +49,16 @@ card.addEventListener('click',e=>say(e,'card'));
 wrap.addEventListener('click',()=>{});app.addEventListener('click',()=>{});
 addEventListener('message',e=>{if(e.data.type==='select-op')chosen.textContent=e.data.data});</script>`;
 
+/** A result list whose only links and buttons stand inside its headings. */
+const RESULTS = `<!doctype html><title>Search results</title>
+<style>body{font:18px sans-serif;padding:24px}</style>
+<h1>Results for lamp</h1>
+<h2><a href="/lamp?from=list">Desk lamp</a></h2><p>A lamp for a desk.</p>
+<h2><span>Floor lamp</span> <button id="save">Save</button></h2><p id="saved">Not saved</p>
+<h2>About these results</h2>
+<script>save.onclick=e=>{saved.textContent=e.isTrusted?'Saved with real input':'Imitated'}</script>`;
+const LAMP = `<!doctype html><title>Desk lamp</title><h1>Desk lamp, 40 euros</h1>`;
+
 type Act = (method: keyof CrewmateBrowser, input?: unknown) => Promise<{ text: string }>;
 type Bench = { app: ElectronApplication; url: string; evidence: string; call: Act };
 
@@ -258,6 +268,33 @@ test("clicks boxes and icons that only a click handler or a pointer cursor makes
       expect(await pageSays(app, url, "log")).toBe(`${id} met echte invoer`);
     }
     await call("capture", { name: "clickables-after" });
+    await call("close");
+  });
+});
+
+// INA-560: a crewmate could read such a list and open nothing on it.
+test("clicks the links and buttons that stand inside headings", async ({ browserName }, info) => {
+  void browserName;
+  test.setTimeout(120_000);
+  await withActions({ "/": RESULTS, "/lamp": LAMP }, info, async ({ app, url, call }) => {
+    const opened = (await call("navigate", { url })).text;
+    await call("capture", { name: "headings" });
+    const ref = (control: string) => {
+      const found = opened
+        .split("\n")
+        .find((line) => line.trimStart().startsWith(control))
+        ?.match(/\[(g\d+:e\d+)\]/)?.[1];
+      if (!found) throw new Error(`No ref for ${control}: ${opened}`);
+      return found;
+    };
+    expect(opened).toContain("→ /lamp?from=list");
+    // The link and the button, and nothing else: a plain heading has nothing to click.
+    expect(opened.match(/\[g\d+:e\d+\]/g)).toHaveLength(2);
+    await call("act", { action: "click", ref: ref('button "Save"') });
+    expect(await pageSays(app, url, "saved")).toBe("Saved with real input");
+    const followed = (await call("act", { action: "click", ref: ref('link "Desk lamp"') })).text;
+    expect(followed).toContain('heading "Desk lamp, 40 euros"');
+    await call("capture", { name: "headings-after" });
     await call("close");
   });
 });
