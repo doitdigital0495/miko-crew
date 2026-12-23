@@ -91,8 +91,7 @@ describe("RepoRegistry.setup initial history", () => {
   // on by default, that can be turned off or given another line.
   it("keeps a project's line saying a crewmate wrote it: default, own line, off, default again", async () => {
     const { repo } = await registry.setup({ kind: "init", name: "observatory" });
-    const reload = () =>
-      new RepoRegistry(db, scratchDir("miko-crew-reloaded-fleet-")).get(repo.id);
+    const reload = () => new RepoRegistry(db, scratchDir("miko-crew-reloaded-fleet-")).get(repo.id);
     expect(contributorDisclosureLine(reload())).toBe(
       "_Written by a Miko Crew crewmate, an AI agent working for this project's maintainer._",
     );
@@ -419,8 +418,7 @@ describe("RepoRegistry's record that a project's merges need a review", () => {
       delivery: "direct-pr",
     });
     const registry = new RepoRegistry(db, fleet);
-    const reload = () =>
-      new RepoRegistry(db, scratchDir("miko-crew-reloaded-fleet-")).get("meter");
+    const reload = () => new RepoRegistry(db, scratchDir("miko-crew-reloaded-fleet-")).get("meter");
     return { registry, reload };
   };
 

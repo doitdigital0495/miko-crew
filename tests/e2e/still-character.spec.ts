@@ -69,7 +69,7 @@ async function recordBusy(page: Page): Promise<void> {
   await page.evaluate(() => {
     const log: boolean[] = [];
     window.__fmBusyLog = log;
-    window.infinitary.events.on((event) => {
+    window.mikocrew.events.on((event) => {
       if (event.type === "firstmate_state") log.push(event.busy);
     });
   });
@@ -107,8 +107,8 @@ test("under reduced motion a theme switch repaints the still Firstmate in the ne
 
   // Back to dark through the same preference push: the picture it started with.
   await page.evaluate(async () => {
-    const { appearance } = await window.infinitary.settings.getPreferences();
-    await window.infinitary.settings.setAppearance({ ...appearance, theme: "dark" });
+    const { appearance } = await window.mikocrew.settings.getPreferences();
+    await window.mikocrew.settings.setAppearance({ ...appearance, theme: "dark" });
   });
   await expect.poll(() => theme(page)).toBe("dark");
   await expect.poll(() => picture(page)).toBe(dark);
@@ -117,8 +117,8 @@ test("under reduced motion a theme switch repaints the still Firstmate in the ne
 /** The size the core's appearance row holds, written as the size shortcuts write it. */
 async function setSize(launched: LaunchedApp, size: UiSize): Promise<void> {
   await launched.page.evaluate(async (size) => {
-    const { appearance } = await window.infinitary.settings.getPreferences();
-    await window.infinitary.settings.setAppearance({ ...appearance, size });
+    const { appearance } = await window.mikocrew.settings.getPreferences();
+    await window.mikocrew.settings.setAppearance({ ...appearance, size });
   }, size);
   await expect
     .poll(() =>

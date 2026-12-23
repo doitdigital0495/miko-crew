@@ -1275,9 +1275,7 @@ describe("Settings -> Devices", () => {
     expect(said(same)).not.toContain("as this computer does");
     expect(same).not.toContain("data-device-copy-versions");
     // Only its work connected, on this computer's version: the same mark.
-    expect(deviceIdentity({ ...mac, appVersion: undefined }, NOW)).toMatch(
-      / · Miko Crew 0\.8\.4$/,
-    );
+    expect(deviceIdentity({ ...mac, appVersion: undefined }, NOW)).toMatch(/ · Miko Crew 0\.8\.4$/);
 
     const split = render({ devices: [{ ...mac, appVersion: { app: "0.8.3", than: "older" } }] });
     expect(said(split)).toContain(

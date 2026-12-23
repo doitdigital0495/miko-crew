@@ -88,7 +88,7 @@ describe("refusals", () => {
     const findings = lintPanelSources([
       {
         path: "panel.tsx",
-        text: "export default function Panel() { return window.infinitary.version; }",
+        text: "export default function Panel() { return window.mikocrew.version; }",
       },
     ]);
     expect(findings.find((finding) => finding.rule === "host-bridge")?.severity).toBe("refuse");

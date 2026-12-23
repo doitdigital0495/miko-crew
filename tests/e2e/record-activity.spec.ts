@@ -177,7 +177,7 @@ test("a record's Activity folds minor events under the row they led to, opened b
   const app = await launchApp({ userDataDir });
   try {
     const { page } = app;
-    const detail: TaskDetail = await page.evaluate((id) => window.infinitary.tasks.detail(id), ID);
+    const detail: TaskDetail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), ID);
     // Nothing about the task is left out: every event but the evidence is a row or under one.
     const read = detail.activityLog.flatMap((row) => [
       row.id,
@@ -344,10 +344,7 @@ test("a record's Activity folds what the crewmate did under the row it led to, r
   const app = await launchApp({ userDataDir });
   try {
     const { page } = app;
-    const detail: TaskDetail = await page.evaluate(
-      (id) => window.infinitary.tasks.detail(id),
-      ACTED,
-    );
+    const detail: TaskDetail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), ACTED);
     // Each call but those to the app's own tools, in the line the crewmate wrote, under the
     // row it led to: the update, the report (with the update it restates), and the close.
     const under = (kind: string) =>

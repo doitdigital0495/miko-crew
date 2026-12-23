@@ -265,7 +265,7 @@ describe("action permissions and channel parity", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [{ kind: "mcp", name: "MCP server" }] };
     const offer = add.offer?.(
-      { kind: "mcp", name: "Work Outlook", runs: "miko-crew-outlook-mcp" },
+      { kind: "mcp", name: "Work Outlook", runs: "infinitary-outlook-mcp" },
       view,
       { platform: "linux" },
     );
@@ -543,7 +543,11 @@ describe("action permissions and channel parity", () => {
     expect(unaccountedChanges(changing, claimed, HOST_ACTION_EXCEPTIONS)).toEqual([]);
     // A new window request that changes something is refused until it has its ground.
     expect(
-      unaccountedChanges([...changing, "miko:window:uncatalogued"], claimed, HOST_ACTION_EXCEPTIONS),
+      unaccountedChanges(
+        [...changing, "miko:window:uncatalogued"],
+        claimed,
+        HOST_ACTION_EXCEPTIONS,
+      ),
     ).toEqual(["miko:window:uncatalogued"]);
   });
   it("names each excuse's ground from the closed set", () => {

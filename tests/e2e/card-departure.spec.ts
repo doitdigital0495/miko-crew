@@ -152,7 +152,7 @@ for (const action of [APPROVE_AND_BUILD, "Put aside", "Put aside with a draft"])
             }
           ).departureProbe,
       );
-      const stack = await page.evaluate(() => window.infinitary.cards.list());
+      const stack = await page.evaluate(() => window.mikocrew.cards.list());
       expect(stack.filter((card) => !card.minimized).map((card) => card.id)).toEqual([
         "next",
         "last",

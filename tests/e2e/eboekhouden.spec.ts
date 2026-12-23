@@ -80,7 +80,7 @@ test("e-Boekhouden: a wrong token is refused, a right one adds a row of grouped 
     // choice sets a group's own actions and never turns on a delete.
     const rules = () =>
       page.evaluate(async () => {
-        const { integrations } = await window.infinitary.integrations.list();
+        const { integrations } = await window.mikocrew.integrations.list();
         const row = integrations.find((entry) => entry.id === "eboekhouden");
         const names: Record<string, string[]> = { allow: [], ask: [], never: [] };
         for (const action of row?.actions ?? []) names[action.rule]?.push(action.name);

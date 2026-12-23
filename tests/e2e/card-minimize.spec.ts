@@ -86,7 +86,7 @@ test("minimize preserves the decision and restores it from its own task row", as
       await pressWindowKey(app, "m", ["meta", "shift"]);
 
       await expect(shownCard(page, TITLE)).toBeHidden();
-      const saved = await page.evaluate(() => window.infinitary.cards.list());
+      const saved = await page.evaluate(() => window.mikocrew.cards.list());
       expect(saved.find((card) => card.id === "minimize-choice")).toMatchObject({
         status: "ready",
         minimized: true,
@@ -113,7 +113,7 @@ test("minimize preserves the decision and restores it from its own task row", as
     await expect(cardReply(page).field).toHaveValue("Keep the review beside it.");
     await shownEntry(page).getByRole("button", { name: PUT_ASIDE_LABEL, exact: true }).click();
     expect(
-      await page.evaluate(() => window.infinitary.tasks.detail("minimize-launch")),
+      await page.evaluate(() => window.mikocrew.tasks.detail("minimize-launch")),
     ).toMatchObject({
       key,
       title: "Prepare the launch checklist",
@@ -202,13 +202,13 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
       );
     await expect(row).not.toContainText("minimized");
     expect(
-      (await page.evaluate(() => window.infinitary.tasks.detail("finished-review"))).status,
+      (await page.evaluate(() => window.mikocrew.tasks.detail("finished-review"))).status,
     ).toBe("done");
     await pressRow(page, key);
     // Restoring both notes uses the newest card, not their stack order.
     await expect(shownCard(page, "Keep Friday for the launch")).toBeVisible();
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).filter((card) => card.minimized),
+      (await page.evaluate(() => window.mikocrew.cards.list())).filter((card) => card.minimized),
     ).toEqual([]);
     await showCard(page, "Your weekly overview");
     await minimizeForLegacyView(page, "Your weekly overview");
@@ -221,7 +221,7 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
     launched = await launchApp({ userDataDir, withMockProvider: true });
     page = launched.page;
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).find(
+      (await page.evaluate(() => window.mikocrew.cards.list())).find(
         (card) => card.id === "week-note",
       )?.minimized,
     ).toBe(true);
@@ -262,13 +262,11 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
   const home = await launchApp({ userDataDir, withMockProvider: true });
   let view: Awaited<ReturnType<typeof launchApp>> | undefined;
   try {
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     view = await launchApp();
     const viewing = view.page;
     await view.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -279,7 +277,7 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
     await expect
       .poll(
         async () =>
-          (await home.page.evaluate(() => window.infinitary.cards.list())).find(
+          (await home.page.evaluate(() => window.mikocrew.cards.list())).find(
             (card) => card.id === "shared-note",
           )?.minimized,
       )
@@ -292,7 +290,7 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
     await expect
       .poll(
         async () =>
-          (await viewing.evaluate(() => window.infinitary.cards.list())).find(
+          (await viewing.evaluate(() => window.mikocrew.cards.list())).find(
             (card) => card.id === "shared-note",
           )?.minimized,
       )
@@ -399,7 +397,7 @@ test("INF-1879: one minus keeps an unanswered reply open without a warning", asy
       await putAside.click();
       await expect(shownCard(page, TITLE)).toBeHidden();
       expect(
-        (await page.evaluate(() => window.infinitary.cards.list())).find(
+        (await page.evaluate(() => window.mikocrew.cards.list())).find(
           (card) => card.id === "exits-choice",
         )?.minimized,
       ).toBe(true);
@@ -408,7 +406,7 @@ test("INF-1879: one minus keeps an unanswered reply open without a warning", asy
       await expect(shownCard(page, TITLE)).toBeVisible();
       await putAside.click();
       expect(
-        (await page.evaluate(() => window.infinitary.cards.list())).find(
+        (await page.evaluate(() => window.mikocrew.cards.list())).find(
           (card) => card.id === "exits-choice",
         )?.minimized,
       ).toBe(true);

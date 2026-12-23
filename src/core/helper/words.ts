@@ -226,10 +226,7 @@ export const helperWords = {
    */
   foundAgain: (place: HomePlace, home: string | null, user: string, background: InBackground) => {
     if (background === "unavailable" || background === "unknown")
-      return [
-        "Found Miko Crew again. This computer stays joined.",
-        ...startupGuidance(background),
-      ];
+      return ["Found Miko Crew again. This computer stays joined.", ...startupGuidance(background)];
     if (place.thisMac)
       return [
         `Found Miko Crew on ${HERE.this} again. ${userDisplayName(user)} runs its work as before.`,

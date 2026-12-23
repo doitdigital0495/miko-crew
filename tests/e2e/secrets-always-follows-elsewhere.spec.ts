@@ -86,8 +86,8 @@ test("Always allow on a computer that runs work lets a later task of the project
   expect(put).toMatchObject({ saved: ENTRY.ref });
   const { repo } = await page.evaluate(
     async ({ path, device }) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-      await window.infinitary.devices.runsOn(result.repo.id, device);
+      const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+      await window.mikocrew.devices.runsOn(result.repo.id, device);
       return result;
     },
     { path: projectWithOrigin({ "deploy.sh": deploy }), device: deviceId },

@@ -100,7 +100,7 @@ let followingTouches = false;
 /** This window's own keys and pointer, and the system's reading for every other touch. */
 const windowTouches: Touches = {
   now: () => Date.now(),
-  idleSeconds: async () => (await window.infinitary.app.idle()).seconds,
+  idleSeconds: async () => (await window.mikocrew.app.idle()).seconds,
   lastWindowTouch: () => lastWindowTouch,
   onWindowTouch: (listener) => {
     if (!followingTouches) {
@@ -176,7 +176,7 @@ async function sendSighting(
   // The healthcheck reaches the owner, not this window's build. Older homes omit changes.
   const reads: boolean =
     viewReads === null
-      ? await window.infinitary.app
+      ? await window.mikocrew.app
           .healthcheck()
           .then((home) => readsSeenUpdate(home.protocolVersion, home.changes))
       : viewReads;
@@ -189,7 +189,7 @@ async function sendSighting(
       ? useShellStore.getState().seeUpdate({ id, lifecycleId, currentUpdateId })
       : undefined;
   try {
-    await reportDrawnUpdate(card, reads, window.infinitary.cards);
+    await reportDrawnUpdate(card, reads, window.mikocrew.cards);
   } catch (error) {
     if (intent) useShellStore.getState().unseeUpdate(intent);
     throw error;

@@ -73,7 +73,7 @@ function modelIds(within: Element): HTMLInputElement[] {
 
 test("a new line takes its exact profile, and keeps the one a person or a saved line chose", async () => {
   const bridge = fakeBridge({ "miko:accounts:custom:profiles": PROFILES });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);

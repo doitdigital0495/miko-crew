@@ -1,4 +1,4 @@
-import type { Spelling } from "./codeNames";
+import type { IdentitySpelling } from "./codeNames";
 
 /**
  * Where each build keeps its state: the folder under the platform's
@@ -30,14 +30,15 @@ export const DEV_USER_DATA_FOLDER = "infinitary-dev";
  * into its own once (src/core/folderMove/); release and development move
  * apart, each into its own.
  */
-export const USER_DATA_FOLDERS: Readonly<Record<Spelling, Readonly<Record<BuildFlavor, string>>>> =
-  {
-    fm: { release: "firstmate-3000", dev: "firstmate-3000-dev" },
-    inf: { release: RELEASE_USER_DATA_FOLDER, dev: DEV_USER_DATA_FOLDER },
-  };
+export const USER_DATA_FOLDERS: Readonly<
+  Record<IdentitySpelling, Readonly<Record<BuildFlavor, string>>>
+> = {
+  fm: { release: "firstmate-3000", dev: "firstmate-3000-dev" },
+  inf: { release: RELEASE_USER_DATA_FOLDER, dev: DEV_USER_DATA_FOLDER },
+};
 
 /** The spellings in the order they were named: each one's app moves the folders before it. */
-const NAMED_IN_ORDER: readonly Spelling[] = ["fm", "inf"];
+const NAMED_IN_ORDER: readonly IdentitySpelling[] = ["fm", "inf"];
 
 /**
  * The package.json key a packaged build is stamped with when it is not the
@@ -58,7 +59,7 @@ export function userDataFolderFor(flavor: BuildFlavor): string {
   return flavor === "dev" ? DEV_USER_DATA_FOLDER : RELEASE_USER_DATA_FOLDER;
 }
 
-export function userDataFolderOf(spelling: Spelling, flavor: BuildFlavor): string {
+export function userDataFolderOf(spelling: IdentitySpelling, flavor: BuildFlavor): string {
   return USER_DATA_FOLDERS[spelling][flavor];
 }
 
@@ -67,7 +68,7 @@ export function userDataFolderOf(spelling: Spelling, flavor: BuildFlavor): strin
  * those of the spellings named before it, of the same flavor. Firstmate
  * 3000's app has none, so its move never wakes.
  */
-export function olderUserDataFolders(spelling: Spelling, flavor: BuildFlavor): string[] {
+export function olderUserDataFolders(spelling: IdentitySpelling, flavor: BuildFlavor): string[] {
   const at = NAMED_IN_ORDER.indexOf(spelling);
   return NAMED_IN_ORDER.slice(0, Math.max(0, at))
     .reverse()
@@ -84,7 +85,7 @@ export function userDataFoldersNewestFirst(flavor: BuildFlavor): string[] {
 }
 
 /** The spelling whose folder a data folder's name is, of either flavor; undefined for any other name. */
-export function spellingOfUserDataFolder(name: string): Spelling | undefined {
+export function spellingOfUserDataFolder(name: string): IdentitySpelling | undefined {
   return NAMED_IN_ORDER.find((spelling) =>
     Object.values(USER_DATA_FOLDERS[spelling]).includes(name),
   );

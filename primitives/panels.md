@@ -14,7 +14,7 @@ How a panel looks is not this page's business: visual rules stay in the design s
 Use a panel for a view that stays on screen and updates as the facts change.
 Do not add a hard-coded rail, sidebar or React-only dock for a new view: the rails draw registered side panels, and the app's own panels are ordinary panel folders under `src/panels/` or in a built-in runbook's folder.
 Do not add a new card kind, settings tab or panel by editing a switch: a contribution is a manifest entry plus a binding through `registerPlugin`.
-Do not give a panel its own fetch of app data, its own poll, or `window.infinitary`: declare reads, and use `server.ts` only for the captain's own panel's background work.
+Do not give a panel its own fetch of app data, its own poll, or `window.mikocrew`: declare reads, and use `server.ts` only for the captain's own panel's background work.
 Do not give a panel its own sign-in, key or host list for a service outside your projects: it names the integrations it uses in its manifest and reaches them through `integrations` ([integrations.md](integrations.md)).
 Do not create a second plugin shape or a second manifest for a new source: one plugin shape, one manifest (`personalManifestSchema`).
 A one-off answer the captain reads once is a card ([cards-and-consent.md](cards-and-consent.md)), not a panel.

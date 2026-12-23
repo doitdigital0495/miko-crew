@@ -434,7 +434,9 @@ describe("infinitary-axi", () => {
       .find((one) => one.card.id === cardId);
     expect(resolution).toMatchObject({ action: button.id, through: "command" });
 
-    await core.dispatch("miko:converse", [{ text: "From the window's input" }], { kind: "captain" });
+    await core.dispatch("miko:converse", [{ text: "From the window's input" }], {
+      kind: "captain",
+    });
     expect(core.services.tasks.capture.lastTurn()?.through).toBeUndefined();
     expect((await run(["say", "From my terminal too"])).exitCode).toBe(0);
     const turn = core.services.tasks.capture.lastTurn();

@@ -54,7 +54,9 @@ async function clickedMerges() {
   seedDelivery(f.tasks, task.id, {
     mergeAuthorization: {
       ...approval(first, "miko/meter-kwh-a1b2", "0f3c9a1e4b7d2c6a8e5f1b3d9c7a2e4f6b8d0c1a"),
-      queued: [approval(second, "miko/meter-help-c3d4", "7b2e9d4c1a6f3e8b5d0c2a7f9e4b1d6c3a8f5e2b")],
+      queued: [
+        approval(second, "miko/meter-help-c3d4", "7b2e9d4c1a6f3e8b5d0c2a7f9e4b1d6c3a8f5e2b"),
+      ],
     },
   });
   const call = async (tool: string, args: Record<string, unknown>) =>

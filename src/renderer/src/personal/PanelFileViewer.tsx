@@ -41,7 +41,7 @@ export async function showPanelFile(
   fileId: string,
   frame: HTMLIFrameElement | null,
 ): Promise<boolean> {
-  const view = await window.infinitary.plugins.viewKeptFile(panel, fileId);
+  const view = await window.mikocrew.plugins.viewKeptFile(panel, fileId);
   if ("refused" in view) return false;
   shown += 1;
   set({ panel, fileId, view, frame, seq: shown });
@@ -83,7 +83,7 @@ function ShownFile({ showing: current }: { showing: Showing }) {
       onSave={() => {
         if (saving) return;
         setSaving(true);
-        window.infinitary.plugins
+        window.mikocrew.plugins
           .saveKeptFile(panel, fileId)
           .then(
             (saved) => setSaveLine(cardFileSavedWords(saved.savedAs)),

@@ -831,9 +831,11 @@ describe("the publish gate on a build run's checks", () => {
     ).toEqual([
       "Build run 50304474747 attempt 1 is a workflow_dispatch run of .github/workflows/release.yml, not a dispatched run of .github/workflows/fork-release.yml.",
     ]);
-    expect(check(realBuild.jobs, { run: { ...realBuild.run, head_branch: "miko/other" } })).toEqual([
-      "Build run 50304474747 attempt 1 ran the workflow from miko/other, not the default branch main.",
-    ]);
+    expect(check(realBuild.jobs, { run: { ...realBuild.run, head_branch: "miko/other" } })).toEqual(
+      [
+        "Build run 50304474747 attempt 1 ran the workflow from miko/other, not the default branch main.",
+      ],
+    );
     expect(check(realBuild.jobs, { keptSums: null })).toEqual([
       "Build run 50304474747 attempt 1 kept no SHA256SUMS (its fork-release-sums artifact is missing or expired), so the draft cannot be matched to it.",
     ]);

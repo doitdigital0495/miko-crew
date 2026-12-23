@@ -77,7 +77,7 @@ async function homeAndComputer(): Promise<{ app: LaunchedApp; page: Page; device
   const app = await launchApp({ withMockProvider: true });
   apps.push(app);
   const { page } = app;
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const dataDir = scratchDir("miko-crew-e2e-computer-");
   const joined = await joinHome({
     text: invite.link,
@@ -99,14 +99,14 @@ async function homeAndComputer(): Promise<{ app: LaunchedApp; page: Page; device
 /** These journeys exercise explicit choices, independently of the default mode. */
 async function projectOnThisComputer(page: Page, path = projectWithOrigin()) {
   return page.evaluate(async (path) => {
-    const result = await window.infinitary.repos.setup({
+    const result = await window.mikocrew.repos.setup({
       kind: "adopt",
       path,
       name: "Fixture setup",
     });
-    await window.infinitary.devices.runsOn(result.repo.id, null);
+    await window.mikocrew.devices.runsOn(result.repo.id, null);
     // Setup's feed line cannot stand in for the later in-journey change.
-    const repo = await window.infinitary.repos.configure(result.repo.id, { name: "website" });
+    const repo = await window.mikocrew.repos.configure(result.repo.id, { name: "website" });
     return { ...result, repo };
   }, path);
 }
@@ -155,7 +155,7 @@ test("a project runs on a computer chosen in Settings or by asking, and one kept
   const website = projectWithOrigin();
   const { repo } = await projectOnThisComputer(page, website);
   const { repo: notes } = await page.evaluate(() =>
-    window.infinitary.repos.setup({ kind: "init", name: "notes" }),
+    window.mikocrew.repos.setup({ kind: "init", name: "notes" }),
   );
 
   await test.step("Settings -> Projects: choose the computer, and the line and the feed say so", async () => {
@@ -168,7 +168,7 @@ test("a project runs on a computer chosen in Settings or by asking, and one kept
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.repos.list())).find(
+          (await page.evaluate(() => window.mikocrew.repos.list())).find(
             (entry) => entry.name === "website",
           )?.runsOn,
       )
@@ -199,7 +199,7 @@ test("a project runs on a computer chosen in Settings or by asking, and one kept
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.repos.list())).find(
+          (await page.evaluate(() => window.mikocrew.repos.list())).find(
             (entry) => entry.name === "website",
           )?.runsOn,
       )
@@ -212,11 +212,11 @@ test("asking Firstmate sets where one filed task runs, its record says so, and i
   const { app, page, deviceId } = await homeAndComputer();
   const { repo } = await projectOnThisComputer(page);
   const { repo: notes } = await page.evaluate(() =>
-    window.infinitary.repos.setup({ kind: "init", name: "notes" }),
+    window.mikocrew.repos.setup({ kind: "init", name: "notes" }),
   );
   const footer = await fileTask(app, "Fix the footer", repo.id);
   const tidy = await fileTask(app, "Tidy the notes", notes.id);
-  const detail = (id: string) => page.evaluate((task) => window.infinitary.tasks.detail(task), id);
+  const detail = (id: string) => page.evaluate((task) => window.mikocrew.tasks.detail(task), id);
 
   await test.step("the record's Details says where it runs, from its project", async () => {
     await expect
@@ -250,7 +250,7 @@ test("asking Firstmate sets where one filed task runs, its record says so, and i
 
   await test.step("the project moves there and back, and the task stays where the captain put it", async () => {
     for (const where of [deviceId, null])
-      await page.evaluate(({ id, at }) => window.infinitary.devices.runsOn(id, at), {
+      await page.evaluate(({ id, at }) => window.mikocrew.devices.runsOn(id, at), {
         id: repo.id,
         at: where,
       });
@@ -332,7 +332,7 @@ test("computer names place projects, filed tasks and new work using stable devic
   ]);
   expect(projectResult).not.toContain(refusalOf(() => resolveWorkComputer("no such computer", [])));
   expect(
-    (await page.evaluate(() => window.infinitary.repos.list())).find((row) => row.id === repo.id)
+    (await page.evaluate(() => window.mikocrew.repos.list())).find((row) => row.id === repo.id)
       ?.runsOn,
   ).toBe(deviceId);
 
@@ -344,9 +344,9 @@ test("computer names place projects, filed tasks and new work using stable devic
     },
   ]);
   expect(updated).toContain("Runs on:");
-  expect(
-    (await page.evaluate((id) => window.infinitary.tasks.detail(id), footer.id)).runsOn,
-  ).toEqual({ label: PLACE.label, source: "task" });
+  expect((await page.evaluate((id) => window.mikocrew.tasks.detail(id), footer.id)).runsOn).toEqual(
+    { label: PLACE.label, source: "task" },
+  );
 
   const [spawned] = await ask(app, "Start the header on Mac mini after the footer.", [
     {
@@ -362,11 +362,11 @@ test("computer names place projects, filed tasks and new work using stable devic
     },
   ]);
   expect(spawned).not.toContain(NOTHING_SPAWNED);
-  const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+  const { tasks } = await page.evaluate(() => window.mikocrew.tasks.board());
   const header = tasks.find((task) => task.title === "Named computer header");
   expect(header).toBeDefined();
   expect(
-    (await page.evaluate((id) => window.infinitary.tasks.detail(id), header?.id as string)).runsOn,
+    (await page.evaluate((id) => window.mikocrew.tasks.detail(id), header?.id as string)).runsOn,
   ).toEqual({ label: PLACE.label, source: "task" });
   console.log(JSON.stringify({ projectResult, updated, spawned, storedProjectComputer: deviceId }));
 });

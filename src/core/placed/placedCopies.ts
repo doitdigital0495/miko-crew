@@ -488,9 +488,7 @@ export class PlacedCopies {
     const repoDir = await this.options.homeRepo(repoId);
     if (!repoDir) throw new Error("The source work has no repository here.");
     const named = ref.startsWith("refs/") ? ref : `refs/heads/${ref}`;
-    const infinitary = speaksMikoCrewNames(
-      this.options.devices.version(deviceId)?.contract ?? "",
-    );
+    const infinitary = speaksMikoCrewNames(this.options.devices.version(deviceId)?.contract ?? "");
     // A computer from before the rename takes kept work only under Firstmate
     // 3000's name, and any computer takes only a ref named in the order's
     // letters, so the bundle carries other work under a stand-in kept ref,

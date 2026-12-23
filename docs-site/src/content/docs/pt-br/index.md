@@ -1,13 +1,13 @@
 ---
 source:
   start:
-    "dd5e4d499e16b2ff"
+    "108ff08e617910a7"
   "#how-a-task-goes":
     "d7909d8012fdfc1e"
   "#your-own":
-    "f3732e6db15a8581"
+    "f11ba510fa4740db"
   "#next":
-    "f5989e32022b6bee"
+    "a3c8a6199586efae"
 title: O que é o Miko Crew
 description: O Miko Crew é o seu próprio estúdio de IA, um app para computador em que um imediato e uma tripulação de tripulantes de IA fazem o trabalho no seu próprio computador.
 ---

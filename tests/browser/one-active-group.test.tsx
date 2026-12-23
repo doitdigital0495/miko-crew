@@ -69,6 +69,8 @@ test("a hollow stop asks before switching, and only the question's Make active s
   await userEvent.keyboard(" ");
   await expect.poll(question).not.toBeNull();
   await userEvent.click(make);
-  expect(bridge.requests("miko:accounts:pin")).toEqual([[ANTIGRAVITY_PROVIDER_ID, "acct_agy_work"]]);
+  expect(bridge.requests("miko:accounts:pin")).toEqual([
+    [ANTIGRAVITY_PROVIDER_ID, "acct_agy_work"],
+  ]);
   await expect.poll(question).toBeNull();
 });

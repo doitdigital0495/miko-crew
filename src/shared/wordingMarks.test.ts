@@ -154,9 +154,10 @@ describe("withWordings", () => {
     );
     const drawn = parseDocument(html, { decodeEntities: true });
     expect(
-      DomUtils.findAll((e) => e.attribs["data-miko-wording-side"] !== undefined, drawn.children).map(
-        (side) => DomUtils.textContent(side),
-      ),
+      DomUtils.findAll(
+        (e) => e.attribs["data-miko-wording-side"] !== undefined,
+        drawn.children,
+      ).map((side) => DomUtils.textContent(side)),
     ).toEqual(["Current wordingAsk before merging.", "Proposed wordingAsk before merging docs."]);
     expect(
       DomUtils.findAll((e) => e.name === "ins", drawn.children).map((e) => DomUtils.textContent(e)),

@@ -220,7 +220,7 @@ describe("formal verification: view attached files (INF-8893 part 2)", () => {
   it("refuses sending held attachedFiles when a view's home no longer lists message-any-files", async () => {
     const send = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         conversation: { send },
         app: { firstRun: vi.fn().mockResolvedValue({ gateOpen: false }) },
       },
@@ -244,7 +244,7 @@ describe("formal verification: view attached files (INF-8893 part 2)", () => {
     const reply = vi.fn().mockResolvedValue({ cardId: "card-1", messages: [] });
     const act = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         cards: { reply, act },
         app: { firstRun: vi.fn().mockResolvedValue({ gateOpen: false }) },
       },

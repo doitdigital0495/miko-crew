@@ -37,7 +37,7 @@ test("min-height:100vh stops resizing in an emitted scripted card, and still gro
     await input.fill(`${SPAWN_PROMPT_MARKER} ${CARD_VIEWPORT_PROMPT_MARKER}`);
     await input.press("Enter");
     await expect(shownCard(page, CARD_VIEWPORT_TITLE)).toBeVisible({ timeout: 30_000 });
-    const emitted = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const emitted = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (card) => card.title === CARD_VIEWPORT_TITLE,
     );
     expect(emitted?.body).toBe(CARD_VIEWPORT_BODY);

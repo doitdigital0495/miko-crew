@@ -975,7 +975,9 @@ it("tells the first mate there when this Mac's window is in front and when it le
   });
   views.push(view);
   const said = () =>
-    invoke.mock.calls.filter(([channel]) => channel === "miko:window:front").map(([, args]) => args);
+    invoke.mock.calls
+      .filter(([channel]) => channel === "miko:window:front")
+      .map(([, args]) => args);
 
   // Before the first welcome there is nobody to tell; the welcome says it.
   view.front(true);

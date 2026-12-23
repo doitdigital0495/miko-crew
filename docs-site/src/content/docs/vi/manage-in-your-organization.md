@@ -1,41 +1,41 @@
 ---
 source:
   start:
-    "996347c04e756ac3"
+    "1d6f0ce589e3c883"
   "#what-you-can-turn-off":
-    "76b616b8e61f2914"
+    "c3cc2222332dcdb9"
   "#allow-only-some-kinds-of-remote-connection":
     "7fd06f337df30086"
   "#ask-the-person-before-another-device-drives-a-computer":
-    "afd182ab4ca0e4e3"
+    "c59de2616818d099"
   "#approval-modes-and-automatic-review":
     "66c1a478bc69b9e8"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
-    "b8d462f8e5666041"
+    "f5f489c91234926a"
   "#allow-only-some-mcp-servers":
-    "f4eca0dd4a180786"
+    "39591e9727aa6f41"
   "#the-addresses-of-miko-crews-own-mcp-connections":
-    "4c5abda72eb12768"
+    "b17270c1c624fc47"
   "#mcp-servers-on-this-computer":
-    "b192c7f15c4bcc97"
+    "0257b4e18a2e4e5c"
   "#turn-off-skills-and-the-persons-own-resources":
-    "5fe18e9916fc6466"
+    "dbbbbe90fcbffbe4"
   "#limit-what-the-crews-browser-opens":
     "4f28b2714f8f4613"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#allow-runbooks-and-panels-only-from-places-you-choose":
-    "b9786bafc9b58378"
+    "a0aaea66f52a6074"
   "#download-the-samples":
     "08f91a2323145966"
   "#where-the-policy-lives":
-    "02e77818291fbab3"
+    "8a49d09f80b59470"
   "#on-a-mac":
     "645ff194b2de3ae1"
   "#on-windows":
-    "c23dbab501f94316"
+    "a46e9f8ca7b2fde6"
   "#on-linux-or-as-a-file-on-any-computer":
     "eaa7155044bb5e4b"
   "#the-strictest-value-wins":
@@ -45,33 +45,33 @@ source:
   "#what-the-address-answers":
     "4d92d93e26ab946a"
   "#how-each-computer-reads-it":
-    "191d5d4a4676b70b"
+    "db14075d1d9f97cd"
   "#what-people-see-on-a-managed-computer":
-    "d2f56843eb094f5c"
+    "c2d41335ce563c33"
   "#what-the-keys-leave-out":
-    "cd605f70e0780c4b"
+    "7b93e2dbb48e464c"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
-    "f8a79c67f5187092"
+    "49739d0076834062"
   "#the-managed-settings-file":
-    "79c91f2078ffd095"
+    "295633f80b4121ad"
   "#keep-the-collectors-token-out-of-the-file":
-    "3e2e6bce455f7caa"
+    "93e8f3e6a9ef470d"
   "#what-arrives":
-    "89c997088b75a360"
+    "929ea7fc3de68921"
   "#the-audit-events":
-    "4fdab5b94a3bacad"
+    "8abcad66d68bd04a"
   "#forward-audit-events-to-your-siem":
-    "abc321695ed3b305"
+    "89c48ccf46b0e4fb"
   "#notice-a-computer-that-stops-reporting":
-    "bab1f76afa9a90de"
+    "75b1c3455d39dc60"
   "#what-the-audit-log-leaves-out":
     "b8c39dcd133b423f"
   "#miko-crew-is-its-own-harness":
-    "d9d106eb6360d399"
+    "c06cfa972243a2f0"
   "#carry-over-a-claude-code-or-codex-policy":
-    "574e2da20251fd52"
+    "f7f0e8d2b3d20afd"
   "#what-claude-code-and-antigravity-still-enforce":
-    "906c4068edf75cdb"
+    "dba99cbbaee5bf9e"
 title: Quản lý Miko Crew trong tổ chức của bạn
 description: Dành cho quản trị viên. Tắt trình duyệt của thủy thủ đoàn, quyền truy cập từ xa, Chẩn đoán và báo cáo mức sử dụng của riêng một người, giới hạn các trang web mà trình duyệt của thủy thủ đoàn mở và các tài khoản nó đăng nhập vào, yêu cầu sự đồng ý trước khi thiết bị khác điều khiển một máy tính, giới hạn mức thủy thủ đoàn tự làm và chạy hook của riêng bạn trước mỗi thao tác của thủy thủ đoàn, giới hạn các máy chủ MCP mà thủy thủ đoàn kết nối tới, các kỹ năng mà nó đọc và nơi lấy quy trình và bảng của nó, trên các máy tính bạn quản lý, bằng hồ sơ cấu hình Mac, Chính sách Nhóm của Windows hoặc một tệp chính sách, và gửi mức sử dụng, lỗi và nhật ký kiểm tra tới bộ thu thập của riêng bạn.
 ---
@@ -244,7 +244,7 @@ Khi nhiều nơi cùng đặt `allowedMcpServers`, một máy chủ chỉ chạy
 Công cụ bị bất kỳ nơi nào từ chối thì bị từ chối.
 Tên công cụ cũng có thể chứa `*`, nên `delete_*` từ chối mọi công cụ có tên bắt đầu bằng `delete_`.
 Notion, Linear, Atlassian, Slack và các dịch vụ của Google cũng kết nối qua máy chủ MCP, được so khớp theo những địa chỉ như `https://mcp.slack.com/mcp` và `https://gmailmcp.googleapis.com/mcp/v1`.
-Riêng Outlook được so khớp theo lệnh chứ không theo địa chỉ: `["miko-crew-outlook-mcp", "--tenant", "contoso.com"]` cho tài khoản cơ quan hoặc trường học, với đối tượng thuê đúng như đã nhập, hoặc `["miko-crew-outlook-mcp", "--personal"]` cho tài khoản cá nhân.
+Riêng Outlook được so khớp theo lệnh chứ không theo địa chỉ: `["infinitary-outlook-mcp", "--tenant", "contoso.com"]` cho tài khoản cơ quan hoặc trường học, với đối tượng thuê đúng như đã nhập, hoặc `["infinitary-outlook-mcp", "--personal"]` cho tài khoản cá nhân.
 Khi `allowedMcpServers` đang được đặt, lệnh nào đặt `PATH` hoặc một biến nạp mã khác, chẳng hạn `NODE_OPTIONS`, `LD_PRELOAD` hoặc `DYLD_INSERT_LIBRARIES`, đều bị từ chối, để lệnh trong danh sách chỉ chạy chương trình của chính nó.
 Máy chủ không có trong danh sách thì không thêm được, và máy chủ đã thêm trước đó sẽ dừng và hiện **Bị tổ chức của bạn chặn**, vẫn giữ khóa và phiên đăng nhập, cho đến khi người dùng gỡ nó hoặc bạn cho phép nó.
 Hàng của Google hiện **Bị tổ chức của bạn chặn** khi danh sách không cho phép dịch vụ nào của Google, và phiên đăng nhập vẫn được giữ; khi danh sách cho phép một số dịch vụ, các thao tác của đội trên những dịch vụ còn lại bị từ chối.

@@ -14,7 +14,8 @@ import type { PhoneDiagnosticEvent, SharingService } from "./sharing/sharingServ
  */
 export const PHONE_ASKS = {
   "miko:settings:sharing:phone": () => "A phone's usage event is handed only by a paired phone.",
-  "miko:devices:push": () => "Where a phone's cards are pushed is handed only by that paired phone.",
+  "miko:devices:push": () =>
+    "Where a phone's cards are pushed is handed only by that paired phone.",
   "miko:devices:phone-tailscale": () => m.devicesPhoneTailscaleOnlyPhone(),
 } as const;
 export type PhoneAsk = keyof typeof PHONE_ASKS;

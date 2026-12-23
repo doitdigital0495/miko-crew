@@ -101,7 +101,7 @@ test("a started crewmate idle on one blocker circles it past queued work, and it
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1280, height: 1000 });
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const row = (id: string): TaskView => {
       const task = board.tasks.find((each) => each.id === id);
       if (!task) throw new Error(`Missing fixture task ${id}`);
@@ -194,7 +194,7 @@ test("a started crewmate idle on one blocker circles it past queued work, and it
     await recordBarButton(page, "next").click();
     await expect
       .poll(async () => {
-        const now = await page.evaluate(() => window.infinitary.tasks.board());
+        const now = await page.evaluate(() => window.mikocrew.tasks.board());
         return now.tasks.find((task) => task.id === "blocker")?.status;
       })
       .toBe("dropped");

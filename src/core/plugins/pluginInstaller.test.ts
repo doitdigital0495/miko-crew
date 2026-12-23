@@ -204,7 +204,7 @@ describe("PluginInstaller", () => {
         "the lint refused it",
         {
           "manifest.json": manifest(),
-          "panel.tsx": `${PANEL}export const bridge = window.infinitary;\n`,
+          "panel.tsx": `${PANEL}export const bridge = window.mikocrew;\n`,
         },
       ],
       [

@@ -39,7 +39,7 @@ test("copy a built-in, edit it in place, replace it and restore it", async ({}, 
     await expect(
       feedLine(at.page, ACTIONS["runbook-copy"].done({ source: builtin.name, name: copy.name })),
     ).toBeVisible();
-    const entries = await at.page.evaluate(() => window.infinitary.settings.getRunbooks());
+    const entries = await at.page.evaluate(() => window.mikocrew.settings.getRunbooks());
     const personal = entries.find((book) => book.id === copy.id);
     expect(personal?.enabled).toBe(false);
     expect(personal?.path).toBe(join(userDataDir, "fleet/personal/runbooks", copy.id));
@@ -77,7 +77,7 @@ test("copy a built-in, edit it in place, replace it and restore it", async ({}, 
     await regionShot(dockRegion(at.page, "activity"), testInfo.outputPath("replacement-line.png"));
     await at.close();
     at = await launchApp({ withMockProvider: true, userDataDir, homeDir });
-    const saved = await at.page.evaluate(() => window.infinitary.settings.getRunbooks());
+    const saved = await at.page.evaluate(() => window.mikocrew.settings.getRunbooks());
     expect(saved.find((book) => book.id === copy.id)?.enabled).toBe(true);
     expect(saved.find((book) => book.id === builtin.id)?.enabled).toBe(false);
     // A harmless no-op switch ask records the actual replacement prompt at an idle boundary.
@@ -94,7 +94,7 @@ test("copy a built-in, edit it in place, replace it and restore it", async ({}, 
       ),
     ).toBe(true);
     expect(readFileSync(guidePath, "utf8")).toContain("# My workflows");
-    const final = await at.page.evaluate(() => window.infinitary.settings.getRunbooks());
+    const final = await at.page.evaluate(() => window.mikocrew.settings.getRunbooks());
     expect(final.find((book) => book.id === copy.id)?.enabled).toBe(false);
     expect(final.find((book) => book.id === builtin.id)?.enabled).toBe(true);
   } finally {

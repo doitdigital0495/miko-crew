@@ -99,7 +99,8 @@ const KEY_NAMES = new Set([
   "Process",
   "PageUp",
   "PageDown",
-  "Miko Crew",
+  // The app's name, as `readsAsWords` joins it.
+  "MikoCrew",
 ]);
 
 /** Calls whose string arguments name code, not words: selectors, attributes, events, errors and logs. */
@@ -162,7 +163,8 @@ function readsAsCode(text: string): boolean {
 }
 
 export function readsAsWords(text: string): boolean {
-  const trimmed = text.replace(/\s+/g, " ").trim();
+  // The app's name is one name, never two words.
+  const trimmed = text.replace(/\s+/g, " ").trim().replaceAll("Miko Crew", "MikoCrew");
   if (!/\p{L}/u.test(trimmed)) return false;
   if (readsAsCode(trimmed)) return false;
   if (/^(https?:|mailto:|file:|data:|[./~]|#[\w-]+$)/.test(trimmed)) return false;

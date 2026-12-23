@@ -49,7 +49,7 @@ function windowWith(
     }),
   );
   vi.stubGlobal("window", {
-    infinitary: {
+    mikocrew: {
       app: { healthcheck },
       cards: {
         drafts,

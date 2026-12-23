@@ -105,7 +105,7 @@ fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('jo
     await expect(f.commandApproval).toHaveText(command);
     expect(await saveCustomApi(page)).toBe("saved");
     await f.choose.getByRole("button", { name: "Use operator-model", exact: true }).click();
-    const account = (await page.evaluate(() => window.infinitary.accounts.custom.list()))[0];
+    const account = (await page.evaluate(() => window.mikocrew.accounts.custom.list()))[0];
     if (!account?.accountId) throw new Error("Missing saved connection");
     expect(account.tokenCommand?.command).toBe(command);
     expect(JSON.stringify(account)).not.toContain("journey-private-token");
@@ -130,10 +130,10 @@ fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('jo
     await pressKey(input, "Enter");
     await expect
       .poll(async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.mikocrew.tasks.board());
         const task = board.tasks.find((row) => row.title === "token command crew proof");
         return task
-          ? (await page.evaluate((id) => window.infinitary.tasks.detail(id), task.id)).outcome
+          ? (await page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id)).outcome
           : null;
       })
       .toBe(MOCK_COMPLETION_TEXT);
@@ -144,7 +144,7 @@ fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('jo
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.accounts.custom.list()))[0]
+          (await page.evaluate(() => window.mikocrew.accounts.custom.list()))[0]
             ?.tokenCommandFailed,
       )
       .toBe(true);

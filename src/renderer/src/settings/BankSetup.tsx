@@ -81,7 +81,7 @@ export function BankSetup({
   const openUrl = useCallback(async (url: string) => {
     setOpenFailedUrl(null);
     try {
-      const res = await window.infinitary.app.openExternal(url);
+      const res = await window.mikocrew.app.openExternal(url);
       if (!res?.ok) setOpenFailedUrl(url);
     } catch {
       setOpenFailedUrl(url);
@@ -109,7 +109,7 @@ export function BankSetup({
     let live = true;
     setBusy(true);
     setProblem("");
-    void window.infinitary.integrations.bank
+    void window.mikocrew.integrations.bank
       .prepare()
       .then((res) => {
         if (!live) return;
@@ -133,7 +133,7 @@ export function BankSetup({
     let live = true;
     setBusy(true);
     setProblem("");
-    void window.infinitary.integrations.bank
+    void window.mikocrew.integrations.bank
       .aspsps("NL")
       .then(({ banks: list }) => {
         if (!live) return;
@@ -170,7 +170,7 @@ export function BankSetup({
     let live = true;
     setBusy(true);
     setProblem("");
-    void window.infinitary.integrations.bank
+    void window.mikocrew.integrations.bank
       .linkStart({
         bank: renewBank,
         country: renewCountry,
@@ -212,7 +212,7 @@ export function BankSetup({
     setBusy(true);
     setProblem("");
     try {
-      const next = await window.infinitary.integrations.bank.saveApp({
+      const next = await window.mikocrew.integrations.bank.saveApp({
         appId: appId.trim(),
         ...(prepared?.redirectUrl ? { redirectUrl: prepared.redirectUrl } : {}),
       });
@@ -231,7 +231,7 @@ export function BankSetup({
     setBusy(true);
     setProblem("");
     try {
-      const started = await window.infinitary.integrations.bank.linkStart({
+      const started = await window.mikocrew.integrations.bank.linkStart({
         bank: currentBank.name,
         country: currentBank.country,
         psuType,
@@ -252,7 +252,7 @@ export function BankSetup({
     setBusy(true);
     setProblem("");
     try {
-      const { id, view } = await window.infinitary.integrations.bank.linkFinish({
+      const { id, view } = await window.mikocrew.integrations.bank.linkFinish({
         linkId: link.linkId,
         address: callbackAddress.trim(),
       });
@@ -267,7 +267,7 @@ export function BankSetup({
 
   const restartLink = () => {
     if (link) {
-      void window.infinitary.integrations.bank
+      void window.mikocrew.integrations.bank
         .linkCancel({ linkId: link.linkId })
         .catch(() => undefined);
     }
@@ -284,7 +284,7 @@ export function BankSetup({
 
   const cancel = () => {
     if (link) {
-      void window.infinitary.integrations.bank
+      void window.mikocrew.integrations.bank
         .linkCancel({ linkId: link.linkId })
         .catch(() => undefined);
     }

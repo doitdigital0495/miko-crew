@@ -13,7 +13,7 @@ export async function savedArrangement(page: Page): Promise<PanelArrangement> {
   let arrangement: PanelArrangement | undefined;
   await expect
     .poll(async () => {
-      arrangement = (await page.evaluate(() => window.infinitary.settings.getLayout())).arrangement;
+      arrangement = (await page.evaluate(() => window.mikocrew.settings.getLayout())).arrangement;
       return arrangement !== undefined;
     })
     .toBe(true);
@@ -32,8 +32,8 @@ export async function movePanelTo(
   fields: Partial<Omit<Layout, "arrangement">> = {},
 ): Promise<void> {
   const arrangement = movePanel(await savedArrangement(page), id, { slot });
-  const layout = await page.evaluate(() => window.infinitary.settings.getLayout());
-  await page.evaluate((next) => window.infinitary.settings.setLayout(next), {
+  const layout = await page.evaluate(() => window.mikocrew.settings.getLayout());
+  await page.evaluate((next) => window.mikocrew.settings.setLayout(next), {
     ...layout,
     ...fields,
     arrangement,

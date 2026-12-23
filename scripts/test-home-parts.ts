@@ -114,8 +114,6 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
   { paths: [
     "tests/helpers/phonePanels.ts",
     "scripts/frame-lib.ts",
-    "scripts/brand-vite.ts",
-    "scripts/brand-words.ts",
     "scripts/github-errors.ts",
   ], ...PANELS },
   // Phone generators the frame library loads: Android's check reads them for every part already.

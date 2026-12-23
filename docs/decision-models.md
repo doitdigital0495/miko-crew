@@ -187,7 +187,7 @@ Five IPC channels, all `surface: "core"`, and the split between them is the poin
 - `miko:decisions:key:set` / `miko:decisions:key:remove`
 - `miko:decisions:use:set`, one use's switch, with the approval the consent dialog just gave
 
-They hang off the frozen `window.infinitary.models` namespace; the top-level key set is unchanged.
+They hang off the frozen `window.mikocrew.models` namespace; the top-level key set is unchanged.
 
 ## The uses
 

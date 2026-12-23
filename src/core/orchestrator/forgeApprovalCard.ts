@@ -1,4 +1,5 @@
 import type { Card } from "@shared/cards";
+import { ANY_SPELLING } from "@shared/codeNames";
 import { currentLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -23,13 +24,15 @@ import { escapeCardText } from "./cardText";
 import { HOST_CARD_PRIORITY } from "./hostCards";
 import { APPROVAL_CARD_META, inputLines, moreWaitingFold } from "./integrationApprovalCard";
 
+const ASK_ROW = new RegExp(`data-${ANY_SPELLING}-(?:ask|build)-row="([^"]*)"`, "g");
+
 /**
  * The asks an approval card drew, by the row marks it carries, each with
  * the revision of its words (`askKey`); undefined on a card of one ask,
  * whose action names it.
  */
 export function offeredAsks(body: string): string[] | undefined {
-  const keys = [...body.matchAll(/data-miko-(?:ask|build)-row="([^"]*)"/g)].map((match) =>
+  const keys = [...body.matchAll(ASK_ROW)].map((match) =>
     (match[1] ?? "")
       .replace(/&quot;/g, '"')
       .replace(/&gt;/g, ">")

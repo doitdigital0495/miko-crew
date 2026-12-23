@@ -169,7 +169,8 @@ public enum StandbyLink {
                 if Task.isCancelled { throw CancellationError() }
                 continue
             }
-            let frame = try JSONSerialization.data(withJSONObject: ["t": "ask", "id": 1, "channel": channel, "args": args])
+            // A copy's link names no spellings, and every version reads the older one.
+            let frame = try JSONSerialization.data(withJSONObject: ["t": "ask", "id": 1, "channel": PhoneChannel.older(channel), "args": args])
             try await socket.send(.string(String(decoding: frame, as: UTF8.self)))
             // A takeover may take as long as its work does, so the wait has no end of its own; a computer that drops
             // off the network meanwhile is found as the session finds a quiet home: by pings it no longer answers.

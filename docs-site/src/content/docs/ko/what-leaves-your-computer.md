@@ -1,9 +1,9 @@
 ---
 source:
   start:
-    "9562339faafa13f8"
+    "0e1a6a2b36f21693"
   "#your-work-goes-to-the-provider-you-chose":
-    "d55dc74bf411fb34"
+    "d159bace9a6be618"
   "#web-searches-your-crew-makes":
     "656d04118487165f"
   "#pictures-your-crew-makes":
@@ -11,27 +11,27 @@ source:
   "#your-projects-go-where-they-live":
     "47d8b40919f72ac5"
   "#your-other-computers-and-your-phone":
-    "e58b76ef31690fec"
+    "d1c69b740b24ab1a"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
-    "5207ca13856898d0"
+    "de36c2cfc0a83ccd"
   "#your-companys-usage-reporting":
-    "d7ded540f0390558"
+    "420acc0965cc97ce"
   "#your-own-usage-reporting":
-    "d2c1673e20be1e05"
+    "aa2a3be168acf1f4"
   "#your-organizations-policy-address":
-    "6feac234b8e86d24"
+    "b304ab88b804a4af"
   "#update-checks":
-    "dc02838934dd39d1"
+    "38e2fe6339a03802"
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "725af5d6bf7195e8"
   "#feedback-you-send":
-    "76ea584a5bb6d80a"
+    "b27bcffe049b62af"
   "#secrets":
-    "26a4b6c8e6cbe564"
+    "0003fcc11dd777af"
 title: 컴퓨터 밖으로 나가는 것
 description: Miko Crew가 무엇을 보내는지, 어디로 가는지, 그리고 저희에게 무언가를 보내는 단 하나의 스위치예요.
 ---

@@ -55,8 +55,8 @@ test("an Allow the home's stop cut off says nothing ran, and the crewmate asks a
   );
   const { repo } = await first.page.evaluate(
     async ({ path, device }) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-      await window.infinitary.devices.runsOn(result.repo.id, device);
+      const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+      await window.mikocrew.devices.runsOn(result.repo.id, device);
       return result;
     },
     { path: projectWithOrigin(), device: deviceId },

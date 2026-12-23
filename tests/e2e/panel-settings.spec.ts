@@ -122,8 +122,8 @@ test("a panel shows the music and the theme as Settings changes them, and is ref
   // The window's own Settings writes, one at a time, each read back live.
   const setLook = (change: Record<string, unknown>) =>
     page.evaluate(async (next) => {
-      const look = await window.infinitary.settings.getAppearance();
-      await window.infinitary.settings.setAppearance({ ...look, ...next });
+      const look = await window.mikocrew.settings.getAppearance();
+      await window.mikocrew.settings.setAppearance({ ...look, ...next });
     }, change);
   await setLook({ ambientMusic: true, ambientPaused: false });
   await expect(

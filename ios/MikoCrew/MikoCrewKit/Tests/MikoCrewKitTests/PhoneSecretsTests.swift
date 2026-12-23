@@ -418,7 +418,7 @@ import Testing
         let secrets = Self.secrets(home, ApprovalStorageTests.Keychain())
         await secrets.read()
         let box: (String, Bool) -> PhoneJSON = { request, ticked in
-            .object(["name": .string("miko-secret-allow-\(request)"), "values": .array(ticked ? [.string("allow")] : [])])
+            .object(["name": .string("inf-secret-allow-\(request)"), "values": .array(ticked ? [.string("allow")] : [])])
         }
         #expect(secrets.use(card: "card-secrets-use-7f3a")?.request == "7f3a")
         #expect(secrets.use(card: "card-secrets-use-7f3a", answers: [box("7f3a", false), box("8c21", true)])?.request == "8c21")
@@ -454,8 +454,8 @@ import Testing
         await secrets.read()
         #expect(secrets.standing == .enrolled)
         let answers: [PhoneJSON] = [
-            .object(["name": .string("miko-secret-allow-8c21"), "values": .array([])]),
-            .object(["name": .string("miko-secret-allow-9d40"), "values": .array([.string("allow")])]),
+            .object(["name": .string("inf-secret-allow-8c21"), "values": .array([])]),
+            .object(["name": .string("inf-secret-allow-9d40"), "values": .array([.string("allow")])]),
         ]
         let use = try #require(secrets.use(card: card, answers: answers))
         let outcome = try await secrets.decide(.allow, use, card: card, pass: "allow-once:5b0e", answers: answers)

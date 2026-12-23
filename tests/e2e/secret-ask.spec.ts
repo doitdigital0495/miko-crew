@@ -183,7 +183,7 @@ test("another Mac's window keeps the first mate's ask over the connection", asyn
     await expect(shownCard(page, title)).toBeVisible();
 
     const pair = async (changes: string[]) => {
-      const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+      const { link } = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
       const grant = await claimLink(link, {
         kind: "mac",
         window: true,

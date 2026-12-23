@@ -96,7 +96,7 @@ test.afterEach(async () => {
 
 async function taskRow(match: (task: TaskView) => boolean): Promise<TaskView> {
   const find = async () =>
-    (await launched.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(match) ?? null;
+    (await launched.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(match) ?? null;
   await expect.poll(find, { timeout: 30_000 }).not.toBeNull();
   return (await find()) as TaskView;
 }
@@ -131,9 +131,8 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   // "review carefully", and a short question's bubble is a button too.
   const reviewChoice = { name: REVIEW_CAREFULLY_WORDS, exact: true };
   await expect(card.getByRole("button", reviewChoice)).toContainText("2");
-  const builderBranch = (
-    await page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id)
-  ).repo?.branch;
+  const builderBranch = (await page.evaluate((id) => window.mikocrew.tasks.detail(id), builder.id))
+    .repo?.branch;
   if (!builderBranch) throw new Error("The started builder has no branch.");
   const builderHead = execFileSync(
     "git",
@@ -157,7 +156,7 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   await untilWindowCommands(page);
   await pressWindowKey(app, "2", ["meta"]);
   await expectNoCard(page, MOCK_CAREFUL_CARD_TITLE);
-  const detail = () => page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id);
+  const detail = () => page.evaluate((id) => window.mikocrew.tasks.detail(id), builder.id);
   await expect
     .poll(detail, { timeout: 30_000 })
     .toMatchObject({ policies: { rigor: { value: "reviewed", source: "task" } } });
@@ -202,7 +201,7 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   // 5. The pass on the version already pushed brings a new merge card:
   //    Careful, the review beside the checks, and no Review carefully.
   await expect
-    .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), review.id), {
+    .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), review.id), {
       timeout: 30_000,
     })
     .toMatchObject({ status: "done" });

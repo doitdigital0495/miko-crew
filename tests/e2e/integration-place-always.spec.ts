@@ -31,7 +31,7 @@ test.afterEach(async () => {
 });
 
 const titles = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title));
+  page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.title));
 
 async function approval(page: Page, title: string) {
   await expect.poll(() => titles(page), { timeout: 60_000 }).toContain(title);
@@ -75,7 +75,7 @@ test("Always allow here on GitHub lets any task do the same there, and Remove in
 
   // A removal starts off, and only the captain turns it on.
   await page.evaluate(() =>
-    window.infinitary.integrations.configure("github", { actions: { delete_comment: true } }),
+    window.mikocrew.integrations.configure("github", { actions: { delete_comment: true } }),
   );
   await brief(page, GITHUB_ALWAYS_MARKER);
   const card = await approval(page, changeTitle);

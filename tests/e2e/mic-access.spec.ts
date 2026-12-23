@@ -96,7 +96,7 @@ test("while macOS asks, a line under the input explains, no card covers the Firs
   try {
     const { page } = launched;
     await expect(page.getByPlaceholder(STANDARD_PLACEHOLDER)).toBeVisible();
-    const cardsBefore = await page.evaluate(() => window.infinitary.cards.list());
+    const cardsBefore = await page.evaluate(() => window.mikocrew.cards.list());
     await standInForMac(page, true);
     const asking = page.locator('[data-voice-notice="mic-asking"]');
 
@@ -106,7 +106,7 @@ test("while macOS asks, a line under the input explains, no card covers the Firs
       "data-screen-label",
       "Listening",
     );
-    expect(await page.evaluate(() => window.infinitary.cards.list())).toEqual(cardsBefore);
+    expect(await page.evaluate(() => window.mikocrew.cards.list())).toEqual(cardsBefore);
 
     // Allow: the line goes by itself and listening goes on.
     await answerMac(launched, true);
@@ -115,7 +115,7 @@ test("while macOS asks, a line under the input explains, no card covers the Firs
     await page.keyboard.press("Escape");
     await page.keyboard.up("AltRight");
     await expect(page.getByRole("button", { name: "Abandon" })).toHaveCount(0);
-    expect(await page.evaluate(() => window.infinitary.cards.list())).toEqual(cardsBefore);
+    expect(await page.evaluate(() => window.mikocrew.cards.list())).toEqual(cardsBefore);
   } finally {
     await launched.close();
   }

@@ -46,7 +46,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
   const { page } = launched;
 
   await test.step("it opens on Linux with Chromium's sandbox on", async () => {
-    const health = await page.evaluate(() => window.infinitary.app.healthcheck());
+    const health = await page.evaluate(() => window.mikocrew.app.healthcheck());
     expect(health.ok).toBe(true);
     expect(health.platform).toBe("linux");
     const expected = process.env.INFINITARY_INSTALLED_VERSION?.trim();
@@ -168,7 +168,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
 
   await test.step("a crewmate takes a task on a project and reports", async () => {
     const repo = project();
-    await page.evaluate((path) => window.infinitary.repos.setup({ kind: "adopt", path }), repo);
+    await page.evaluate((path) => window.mikocrew.repos.setup({ kind: "adopt", path }), repo);
     const title = `tidy the readme in ${basename(repo)}`;
     const input = promptInput(page);
     await input.click();
@@ -180,8 +180,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
     // branch its record names.
     const id = await page.evaluate(
       async (wanted) =>
-        (await window.infinitary.tasks.board()).tasks.find((task) => task.title === wanted)?.id ??
-        "",
+        (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted)?.id ?? "",
       title,
     );
     const branch = await taskBranch(page, id);

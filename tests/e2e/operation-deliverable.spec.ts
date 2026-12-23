@@ -102,7 +102,7 @@ test("an operation makes its named effect and closes finished from reported evid
     modelsJson,
   });
   try {
-    await launched.page.evaluate(() => window.infinitary.quota.refresh());
+    await launched.page.evaluate(() => window.mikocrew.quota.refresh());
     await promptInput(launched.page).fill(OPERATION_ASK);
     await promptInput(launched.page).press("Enter");
     await expect
@@ -138,10 +138,7 @@ test("an operation makes its named effect and closes finished from reported evid
       expect(names).toContain("check_change");
       expect(names).toContain("github_write");
     }
-    const detail = await launched.page.evaluate(
-      (id) => window.infinitary.tasks.detail(id),
-      task.id,
-    );
+    const detail = await launched.page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id);
     expect(detail).toMatchObject({ deliverable: "operation", rigor: null });
     const usage = await usageSummary(launched.page, { period: "all", scope: "task" });
     expect(

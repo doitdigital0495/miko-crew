@@ -5,7 +5,7 @@ import ts from "typescript";
  * The messages between the app's window and its core that a change edits,
  * and the ways a journey reaches them (docs/testing.md, "Journeys on the
  * pull request", rule 7). A journey calls the window's interface directly -
- * `window.infinitary.retention.scope()` - so a changed answer breaks it with
+ * `window.mikocrew.retention.scope()` - so a changed answer breaks it with
  * no hook, sentence or symbol of its own changing. knowledge-gate compares
  * that answer whole, so a new field in it breaks the journey (INF-1136).
  *
@@ -17,7 +17,7 @@ import ts from "typescript";
  * module that the entry uses. A schema the contract imports is not followed: the task and card
  * schemas there change with most changes, and most journeys call a method
  * that carries them. The window reaches a message through a method of the
- * preload's `window.infinitary` object, whose own code can change too, or
+ * preload's `window.mikocrew` object, whose own code can change too, or
  * through a read named over it (`readCatalog` in `src/shared/reads.ts`, with
  * the declarations of that module). Comments and spacing are not code.
  */
@@ -190,7 +190,7 @@ function contractObjects(text: string): Map<string, Set<string>> {
 }
 
 /**
- * Every method of the preload's `window.infinitary` object, by its path
+ * Every method of the preload's `window.mikocrew` object, by its path
  * (`retention.scope`), with its code. A property whose value is an object
  * literal is a group of methods, however deep. The object is a `const api`
  * or the one `createApi` returns.
@@ -318,7 +318,7 @@ export function changedMessages(
   return messages;
 }
 
-/** The text calls the window method by its whole path: `window.infinitary.retention.scope`, not `...scopes`. */
+/** The text calls the window method by its whole path: `window.mikocrew.retention.scope`, not `...scopes`. */
 export function callsMethod(text: string, method: string): boolean {
   const path = method
     .split(".")

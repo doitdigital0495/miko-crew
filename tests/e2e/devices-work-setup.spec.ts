@@ -71,10 +71,10 @@ async function joinWithWorkRefused(scenarios?: Scenario[]) {
   });
   opened.push(air);
 
-  const { link } = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const { link } = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
   await air.page.evaluate((text) => {
     // The window starts over as the other Mac's, so the answer may never come back.
-    void window.infinitary.devices.join(text);
+    void window.mikocrew.devices.join(text);
   }, link);
   await expect(air.page.locator("[data-remote-control]")).toHaveAttribute(
     "data-remote-control",
@@ -109,7 +109,7 @@ test("a Mac whose background was refused says why on both computers, and Try aga
     .poll(async () =>
       pro.page.evaluate(
         async (id) =>
-          (await window.infinitary.devices.list()).find((device) => device.id === id)?.inReach,
+          (await window.mikocrew.devices.list()).find((device) => device.id === id)?.inReach,
         deviceId,
       ),
     )
@@ -179,7 +179,7 @@ test("setup names the work wait, and sign-in choices return after Fix it in Inte
     "Escape",
   );
   await expect(body.locator('[data-setup-row="github"]')).toBeVisible();
-  const report = (await page.evaluate(() => window.infinitary.devices.signIns())).find(
+  const report = (await page.evaluate(() => window.mikocrew.devices.signIns())).find(
     (device) => device.deviceId === deviceId,
   );
   const github = deviceSetupActions({

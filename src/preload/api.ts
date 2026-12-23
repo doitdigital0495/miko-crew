@@ -72,7 +72,7 @@ function serializedBoard(board: PushPayload<"miko:tasks">): string {
 
 /**
  * The one window API (docs/architecture.md section 4) over an IPC. The
- * preload freezes it and exposes it as `window.infinitary`.
+ * preload freezes it and exposes it as `window.mikocrew`.
  */
 export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
   const windowId = crypto.randomUUID();
@@ -239,7 +239,9 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           invoke("miko:automation:notes-save", id, text),
         ),
       setLabels: (id, labels) =>
-        readableRequest("miko:automation:labels", () => invoke("miko:automation:labels", id, labels)),
+        readableRequest("miko:automation:labels", () =>
+          invoke("miko:automation:labels", id, labels),
+        ),
       pauseAll: () => invoke("miko:automation:pause-all"),
       delete: (id) => invoke("miko:automation:delete", id),
       kept: () => invoke("miko:automation:kept"),
@@ -468,7 +470,9 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       log: (fileName) => invoke("miko:cards:log", fileName),
       picture: (name) => invoke("miko:cards:picture", name),
       saveFile: (cardId, fileId) =>
-        readableRequest("miko:cards:save-file", () => invoke("miko:cards:save-file", cardId, fileId)),
+        readableRequest("miko:cards:save-file", () =>
+          invoke("miko:cards:save-file", cardId, fileId),
+        ),
       savePicture: (name, source) => invoke("miko:cards:save-picture", name, source),
       viewFile: (cardId, fileId) => invoke("miko:cards:view-file", cardId, fileId),
       viewPiece: (viewId, offset) => invoke("miko:cards:view-piece", viewId, offset),
@@ -711,7 +715,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
             : invoke("miko:models:slots:reset", providerId),
         ),
       // Decision models hang off the frozen `settings` namespace rather than
-      // a new top-level key (S7b): the window.infinitary key set is pinned.
+      // a new top-level key (S7b): the window.mikocrew key set is pinned.
       decisions: () => invoke("miko:settings:decisions"),
       setDecisions: (decisions) =>
         readableRequest("miko:settings:decisions:set", () =>
@@ -739,7 +743,9 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         status: () => invoke("miko:home-update:status"),
         // Bare when not Update now, as every major's home reads it (`READ_ONLY_ASKS`).
         install: (options) =>
-          options ? invoke("miko:home-update:install", options) : invoke("miko:home-update:install"),
+          options
+            ? invoke("miko:home-update:install", options)
+            : invoke("miko:home-update:install"),
         later: () => invoke("miko:home-update:later"),
       },
     },

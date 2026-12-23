@@ -62,9 +62,7 @@ test("your devices check the computer the first mate moves to: the Ready list na
   const workComputer = async (name: string) => {
     const root = scratchDir("miko-crew-home-move-devices-work-");
     const dataDir = join(root, "work");
-    const invite = await pro.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "work" }),
-    );
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
     const joined = await joinHome({
       text: invite.link,
       dataDir,
@@ -123,9 +121,7 @@ test("your devices check the computer the first mate moves to: the Ready list na
 
   await workComputer("Old laptop");
 
-  const viewInvite = await pro.page.evaluate(() =>
-    window.infinitary.devices.invite({ kind: "mac" }),
-  );
+  const viewInvite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
   const air = await launchApp({
     userDataDir: scratchDir("miko-crew-home-move-devices-air-"),
     env: { INFINITARY_DEVICE_NAME: "MacBook Air" },
@@ -133,7 +129,7 @@ test("your devices check the computer the first mate moves to: the Ready list na
   apps.push(air);
   // Joining starts the window over, so its answer may never return to this page.
   await air.page.evaluate((link) => {
-    void window.infinitary.devices.join(link);
+    void window.mikocrew.devices.join(link);
   }, viewInvite.link);
   await expect(air.page.locator("[data-remote-control]")).toHaveAttribute(
     "data-remote-control",

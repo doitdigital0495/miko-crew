@@ -30,6 +30,7 @@ import {
   checksSpanOf,
   checksSpanWords,
 } from "@shared/checksSpan";
+import { ANY_SPELLING } from "@shared/codeNames";
 import { type FactDotState, factDotSvg } from "@shared/factDot";
 import { changePageUrl } from "@shared/forgeKinds";
 import { overrideCellWords, overrideWords, standingOverride } from "@shared/holds";
@@ -179,7 +180,9 @@ function reviewQuestionsLine(titles: readonly string[]): string {
 }
 
 /** The work-filed rows a merge card carries (`SettleFacts.followupNotice`): each row closes on its last span. */
-const FOLLOWUPS = /<div class="miko-followups" data-followups>[\s\S]*?<\/span><\/div><\/div>/;
+const FOLLOWUPS = new RegExp(
+  `<div class="${ANY_SPELLING}-followups" data-followups>[\\s\\S]*?</span></div></div>`,
+);
 
 /**
  * A card with the facts the record holds now: its strip replaced in place,
@@ -1029,7 +1032,11 @@ export class SettleFacts {
         const words =
           state === "deferred"
             ? {
-                word: saidMark(said("settleFollowupDeferred"), "span", 'class="miko-followup-word"'),
+                word: saidMark(
+                  said("settleFollowupDeferred"),
+                  "span",
+                  'class="miko-followup-word"',
+                ),
                 sentence: englishOf(said("settleFollowupDeferredSentence")),
               }
             : {

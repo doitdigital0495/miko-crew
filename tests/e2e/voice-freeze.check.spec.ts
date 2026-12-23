@@ -127,7 +127,7 @@ test("starting and ending voice input leaves the window thread free", {
     }));
     // The voice helper holds the model on Apple silicon; elsewhere the window does,
     // and the isolation budgets below do not apply.
-    const { where } = await page.evaluate(() => window.infinitary.voice.recognizer());
+    const { where } = await page.evaluate(() => window.mikocrew.voice.recognizer());
     const before = { renderer: footprintMB(pids.Tab), gpu: footprintMB(pids.GPU) };
     const transcribed = () =>
       expect(page.locator("[data-prompt-dock]")).toHaveAttribute(

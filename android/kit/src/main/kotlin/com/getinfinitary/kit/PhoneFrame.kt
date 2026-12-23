@@ -34,7 +34,7 @@ class PhoneFrame private constructor(
         /** `home` is the computer's name, which the board's activity lines say in the phone's words. */
         fun read(text: String, reads: Map<Int, String>, home: String? = null): PhoneFrame {
             val parsed = try { PhoneJson.parse(text) } catch (_: Exception) { throw PhoneError.InvalidReply }
-            val obj = parsed as? JsonObject ?: throw PhoneError.InvalidReply
+            val obj = PhoneChannel.own(parsed as? JsonObject ?: throw PhoneError.InvalidReply)
             val channel = when (obj["t"].text) {
                 "push" -> obj["channel"].text?.takeIf { obj.containsKey("payload") }
                 "result" -> obj["id"].whole?.let { reads[it] }?.takeIf { obj["ok"].flag && obj.containsKey("value") }

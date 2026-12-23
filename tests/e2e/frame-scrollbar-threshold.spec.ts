@@ -208,7 +208,7 @@ test("a content-sized panel stops resizing at the width-consuming scrollbar thre
     const scrollBox = await scroller.boundingBox();
     if (!endBox || !scrollBox) throw new Error("Panel scrolling endpoint is missing");
     expect(within(endBox, scrollBox), "the bottom of the drawing must be readable").toEqual([]);
-    await page.evaluate(() => window.infinitary.settings.setAppearance({ theme: "light" }));
+    await page.evaluate(() => window.mikocrew.settings.setAppearance({ theme: "light" }));
     await expect(frame.locator(":root")).toHaveAttribute("data-theme", "light");
     await content.evaluate((el) => (el as HTMLElement).style.setProperty("--drawing-ratio", "0.5"));
     const short = await expectFrameSettles(

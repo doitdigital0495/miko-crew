@@ -58,7 +58,7 @@ export async function addSigningIn({
   mcpFormAttempt = attempt;
   onSigningIn({ name: server.name.trim(), ...(attempt ? { attempt } : {}) });
   try {
-    const { id } = await window.infinitary.integrations.addMcp(server, {
+    const { id } = await window.mikocrew.integrations.addMcp(server, {
       signIn: true,
       ...(attempt ? { attempt } : {}),
       ...(app ? { app } : {}),

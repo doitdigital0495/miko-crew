@@ -18,10 +18,10 @@ test("a project's page opens, moves between its repositories and goes back by ke
   try {
     const { app, page } = launched;
     const { repo: wallet } = await page.evaluate(() =>
-      window.infinitary.repos.setup({ kind: "init", name: "wallet", key: "WAL" }),
+      window.mikocrew.repos.setup({ kind: "init", name: "wallet", key: "WAL" }),
     );
     const { repo: api } = await page.evaluate(() =>
-      window.infinitary.repos.setup({ kind: "init", name: "wallet-api", project: "WAL" }),
+      window.mikocrew.repos.setup({ kind: "init", name: "wallet-api", project: "WAL" }),
     );
 
     await pressWindowKey(app, ",", ["meta"]);

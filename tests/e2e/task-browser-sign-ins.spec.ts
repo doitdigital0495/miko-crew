@@ -85,10 +85,10 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
       await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${SAVED_SITE_VISIT}${address}`);
       await promptInput(page).press("Enter");
       const detail = async () => {
-        const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+        const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
           (task) => task.title === title,
         );
-        return task ? page.evaluate((id) => window.infinitary.tasks.detail(id), task.id) : null;
+        return task ? page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id) : null;
       };
       await expect
         .poll(async () => (await detail())?.outcome, { timeout: 60_000 })
@@ -102,7 +102,7 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
     expect(first.outcome).toContain("Signed in as Sam");
     expect(first.browser).toMatchObject({ saved: [site], kept: true });
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).filter(
+      (await page.evaluate(() => window.mikocrew.cards.list())).filter(
         (card) => card.taskId === first.id,
       ),
     ).toEqual([]);
@@ -155,11 +155,11 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
     await expect
       .poll(
         async () =>
-          (await page.evaluate((id) => window.infinitary.tasks.detail(id), first.id)).browser,
+          (await page.evaluate((id) => window.mikocrew.tasks.detail(id), first.id)).browser,
       )
       .not.toMatchObject({ saved: [site] });
-    await page.evaluate((id) => window.infinitary.browser.stop(id), first.id);
-    expect((await page.evaluate(() => window.infinitary.browser.signIns())).signIns).toEqual([]);
+    await page.evaluate((id) => window.mikocrew.browser.stop(id), first.id);
+    expect((await page.evaluate(() => window.mikocrew.browser.signIns())).signIns).toEqual([]);
   } finally {
     await launched.close();
     await closeSite(server);

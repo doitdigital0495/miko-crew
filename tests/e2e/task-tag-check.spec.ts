@@ -101,7 +101,7 @@ test("a new task is tagged in the background, and Check existing tasks tags olde
     const { app, page } = run;
     await answerDecisionsWithJev(page);
     const tagsOf = async (id: string) =>
-      ((await page.evaluate((task) => window.infinitary.tasks.detail(task), id)).tags ?? []).map(
+      ((await page.evaluate((task) => window.mikocrew.tasks.detail(task), id)).tags ?? []).map(
         (tag) => `${tag.name}:${tag.by}`,
       );
 

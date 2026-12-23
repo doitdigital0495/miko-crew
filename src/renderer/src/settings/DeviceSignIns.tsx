@@ -79,16 +79,16 @@ function computerActions(
   const { deviceId } = device;
   const stop = (flow: SignInView) => {
     const own = flowOf(flow);
-    if (own) void window.infinitary.auth.cancel(own.signInId).catch(() => {});
+    if (own) void window.mikocrew.auth.cancel(own.signInId).catch(() => {});
   };
   return {
     signIn: (account, options) =>
-      window.infinitary.accounts.signIn(account.id, { ...options, deviceId }),
-    add: (provider, type) => window.infinitary.accounts.add(provider.id, type, { deviceId }),
+      window.mikocrew.accounts.signIn(account.id, { ...options, deviceId }),
+    add: (provider, type) => window.mikocrew.accounts.add(provider.id, type, { deviceId }),
     answer: (flow, value) => {
       const own = flowOf(flow);
       if (!own?.prompt) return;
-      void window.infinitary.auth
+      void window.mikocrew.auth
         .replyPrompt(own.prompt.promptId, value, own.signInId)
         .catch(() => {});
     },
@@ -96,31 +96,31 @@ function computerActions(
     close: stop,
     newCode: (flow) =>
       flow.accountId
-        ? window.infinitary.accounts.signIn(flow.accountId, { deviceId })
-        : window.infinitary.accounts.add(flow.providerId, "oauth", { deviceId }),
-    rename: (account, label) => window.infinitary.accounts.rename(account.id, label, deviceId),
+        ? window.mikocrew.accounts.signIn(flow.accountId, { deviceId })
+        : window.mikocrew.accounts.add(flow.providerId, "oauth", { deviceId }),
+    rename: (account, label) => window.mikocrew.accounts.rename(account.id, label, deviceId),
     setEnabled: (account, enabled) =>
-      window.infinitary.accounts.setEnabled(account.id, enabled, deviceId),
+      window.mikocrew.accounts.setEnabled(account.id, enabled, deviceId),
     pin: (account: AccountView) =>
-      window.infinitary.accounts.pin(
+      window.mikocrew.accounts.pin(
         account.providerId,
         account.pinned ? null : account.id,
         deviceId,
       ),
     keepGoing: (account) =>
-      window.infinitary.accounts.keepGoing(account.id, !account.keepGoingOnCredits, deviceId),
-    remove: (account) => window.infinitary.accounts.remove(account.id, deviceId),
+      window.mikocrew.accounts.keepGoing(account.id, !account.keepGoingOnCredits, deviceId),
+    remove: (account) => window.mikocrew.accounts.remove(account.id, deviceId),
     savedReset: (account) => applySavedReset(deviceId, account.id),
     savedResets: (account) =>
       applyAutoResets(deviceId, account.id, account.useSavedResets !== true),
     offerUseOn: (account) => ({
       projects: choicesForUseOn(useOnProjects, account.useOn),
-      onSave: (projects) => window.infinitary.accounts.setUseOn(account.id, projects, deviceId),
+      onSave: (projects) => window.mikocrew.accounts.setUseOn(account.id, projects, deviceId),
       ...(device.useOn ? {} : { off: m.settingsDevicesSignInsKeepGoingUpdate() }),
     }),
-    checkReader: (command) => window.infinitary.accounts.checkAllowanceReader(command, deviceId),
+    checkReader: (command) => window.mikocrew.accounts.checkAllowanceReader(command, deviceId),
     saveReader: (account, command) =>
-      window.infinitary.accounts.setAllowanceReader(account.id, command, deviceId),
+      window.mikocrew.accounts.setAllowanceReader(account.id, command, deviceId),
   };
 }
 
@@ -275,10 +275,10 @@ export function ComputerAccountGroups({
                     client={customClient}
                     place={placeWords}
                     onDisconnect={(accountId) =>
-                      window.infinitary.accounts.remove(accountId, device.deviceId)
+                      window.mikocrew.accounts.remove(accountId, device.deviceId)
                     }
                     onSetEnabled={(accountId, enabled) =>
-                      window.infinitary.accounts.setEnabled(accountId, enabled, device.deviceId)
+                      window.mikocrew.accounts.setEnabled(accountId, enabled, device.deviceId)
                     }
                     useOn={{
                       current: customAccount(view.accountId).account?.useOn,
@@ -288,7 +288,7 @@ export function ComputerAccountGroups({
                           customAccount(view.accountId).account?.useOn,
                         ),
                         onSave: (projects) =>
-                          window.infinitary.accounts.setUseOn(
+                          window.mikocrew.accounts.setUseOn(
                             view.accountId ?? "",
                             projects,
                             device.deviceId,
@@ -349,7 +349,7 @@ export function SignInNeedsUpdate() {
  * what it came to.
  */
 function applySavedReset(deviceId: string, accountId: string): void {
-  void window.infinitary.accounts
+  void window.mikocrew.accounts
     .redeemSavedReset(accountId, { deviceId, signIn: true })
     .catch(() => {});
 }
@@ -360,7 +360,7 @@ function applySavedReset(deviceId: string, accountId: string): void {
  * row first when it must; a refusal stays under the row as the flow's end.
  */
 function applyAutoResets(deviceId: string, accountId: string, on: boolean): void {
-  void window.infinitary.accounts
+  void window.mikocrew.accounts
     .setUseSavedResets(accountId, on, { deviceId, ...(on ? { signIn: true } : {}) })
     .catch(() => {});
 }

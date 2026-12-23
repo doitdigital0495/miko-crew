@@ -61,7 +61,7 @@ function seeded(): string {
 const status = (page: Page, id: string) =>
   page.evaluate(
     (taskId) =>
-      window.infinitary.tasks.detail(taskId).then((task) => ({
+      window.mikocrew.tasks.detail(taskId).then((task) => ({
         status: task.status,
         dispatched: task.events.some((event) => event.kind === "dispatched"),
       })),
@@ -73,7 +73,7 @@ test("a backlog row's Start starts its task by keys and by the pointer, and a bl
   const userDataDir = seeded();
   const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
   try {
-    const board: TaskBoard = await page.evaluate(() => window.infinitary.tasks.board());
+    const board: TaskBoard = await page.evaluate(() => window.mikocrew.tasks.board());
     const key = (id: string) => board.tasks.find((task) => task.id === id)?.key as string;
     const list = nowFrame(page);
     const start = (id: string) => list.locator(`[data-now-start="${id}"]`);

@@ -60,8 +60,8 @@ test("local-subdomain links in notes, decisions and scripted cards reach the hos
     expect(await opened(launched)).toEqual(Array(3).fill(LOCAL_LINK_HREF));
 
     // The same gate still refuses a public http address, in the host itself.
-    await page.evaluate(() => window.infinitary.app.openExternal("http://localhost.example.com/"));
-    await page.evaluate(() => window.infinitary.app.openExternal("http://evillocalhost/"));
+    await page.evaluate(() => window.mikocrew.app.openExternal("http://localhost.example.com/"));
+    await page.evaluate(() => window.mikocrew.app.openExternal("http://evillocalhost/"));
     expect(await opened(launched)).toHaveLength(3);
   } finally {
     await launched.close();

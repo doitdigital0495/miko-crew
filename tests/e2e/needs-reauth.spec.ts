@@ -60,9 +60,7 @@ function writeQuotaFixture(
 }
 
 async function cardTitles(page: { evaluate: (fn: () => Promise<string[]>) => Promise<string[]> }) {
-  return page.evaluate(async () =>
-    (await window.infinitary.cards.list()).map((card) => card.title),
-  );
+  return page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.title));
 }
 
 test("a locked store says so, offers Retry, and never asks for Always Allow", async () => {

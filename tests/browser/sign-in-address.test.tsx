@@ -41,7 +41,7 @@ test("auth_url step copies the sign-in address and reports opener failure", asyn
       throw new Error("xdg-open failed with exit code 3");
     },
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
 
   const mount = document.createElement("div");
   document.body.append(mount);
@@ -123,7 +123,7 @@ test("device-code step shows its address to copy and reports opener failure", as
       throw new Error("Could not open a browser for this link.");
     },
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
 
   const flow = forgeFlow(
     {

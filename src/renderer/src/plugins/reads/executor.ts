@@ -23,7 +23,7 @@ import type { z } from "zod";
  * request share one run and one held value, and a reader that arrives
  * later is handed that value with no read of its own.
  * Framework-free and built over an injected api, so it is unit-tested
- * against fakes and served in the app over `window.infinitary`.
+ * against fakes and served in the app over `window.mikocrew`.
  */
 
 export type ReadApi = {

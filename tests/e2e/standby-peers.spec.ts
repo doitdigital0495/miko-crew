@@ -67,7 +67,7 @@ type Computer = {
 /** A computer that runs work for the home, joined as another Mac and running. */
 async function computer(home: LaunchedApp, name: string): Promise<Computer> {
   const dataDir = join(scratchDir("miko-crew-standby-peer-"), "work");
-  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,

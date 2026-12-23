@@ -1037,6 +1037,8 @@ describe("the working copies a computer that runs work keeps", () => {
     await git(clone, ["config", `branch.${longMarked}.infinitaryTask`, task]);
     const ordinary = await copies.status(task);
     expect(ordinary.markedBranches).toBeUndefined();
-    expect(workingCopyOrders["miko:working-copy:status"].response.parse(ordinary)).toEqual(ordinary);
+    expect(workingCopyOrders["miko:working-copy:status"].response.parse(ordinary)).toEqual(
+      ordinary,
+    );
   });
 });

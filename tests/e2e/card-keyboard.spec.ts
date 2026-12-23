@@ -330,7 +330,7 @@ test("a card is read, answered and chosen from the keyboard, through the click's
     await typeDraft(page);
     offerId = await page.evaluate(
       async (title) =>
-        (await window.infinitary.cards.list()).find((card) => card.title === title)?.offerId ?? "",
+        (await window.mikocrew.cards.list()).find((card) => card.title === title)?.offerId ?? "",
       TITLE,
     );
     expect(offerId).not.toBe("");

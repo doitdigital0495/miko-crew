@@ -5,45 +5,45 @@ source:
   "#where-integrations-live":
     "fc6ae2648e8add27"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b4f6d70e7cabdb46"
+    "41aae32384034c4c"
   "#google-gmail-calendar-drive-docs-and-sheets":
-    "2a981e7aeb5ac728"
+    "31f4c4997f6f8786"
   "#banks":
-    "cf0703054743e7e2"
+    "c0adf1a8fe9e5f3d"
   "#clickup":
-    "7795b830cca2d436"
+    "86866903e3da8495"
   "#mcp-servers":
-    "c0484ebbf4f55513"
+    "57a24d05280432f2"
   "#on-a-computer-your-organization-manages":
     "ce24689b954296dc"
   "#a-server-that-asks-you-to-sign-in":
-    "1a7eba7bde140bc3"
+    "e378995d78a6fa5e"
   "#slack":
-    "ac4e0d07820e5b76"
+    "f2d01e4f1210dab5"
   "#outlook":
-    "904ee658cd2f3de6"
+    "07336160525dbc1a"
   "#mollie":
-    "81e45ddbe7d76e90"
+    "ed6dc0c6397e6402"
   "#rentman":
-    "e27ca381b49d2e1f"
+    "740e4a173e2d2a05"
   "#a-server-that-needs-an-app-of-your-own":
-    "6c3a81ca5eb21447"
+    "79e414ed93a80e6c"
   "#what-each-action-may-do-without-asking-you":
-    "4c6c931416512931"
+    "72a2390e520ec575"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
     "f9bc5aa28ccae671"
   "#the-miko-crew-command":
-    "00ddff5c32438108"
+    "c8459506d9e5dbd9"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
     "505f7c24335e55d4"
   "#1password":
-    "f8b40f091bfc5b65"
+    "a6337d7ce7917d8d"
   "#e-boekhouden":
-    "3c04d89a9258d568"
+    "065a21a0850e9c82"
 title: التكاملات
 description: ربط GitHub وGitLab وBitbucket وGoogle وخوادم MCP كي يصل إليها نائب القبطان والطاقم، واختيار ما يجوز لكل منها فعله دون أن يسألك.
 ---

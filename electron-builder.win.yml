@@ -6,6 +6,9 @@
 # unsigned files that run checked (release.yml). Signing must sign
 # Infinitary.exe before either file is packed.
 extends: ./electron-builder.yml
+# The name Windows Settings lists the app under and its version details show.
+# The program keeps its file name (`executableName` below).
+productName: Miko Crew
 # No rebuild of native modules for Electron, as on Linux: better-sqlite3
 # carries a Node-API build for Windows x64 that Electron loads as it is
 # (electron-builder.linux.yml says why a rebuild only risks a download).

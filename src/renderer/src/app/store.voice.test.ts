@@ -42,7 +42,7 @@ describe('the voice model\'s download (docs/composer.md, "Voice")', () => {
           finishDownload = { resolve, reject };
         }),
     );
-    vi.stubGlobal("window", { infinitary: { voice: { ensureModel } } });
+    vi.stubGlobal("window", { mikocrew: { voice: { ensureModel } } });
     useShellStore.setState({ ...READY, voiceModelReady: false });
   });
 
@@ -99,7 +99,7 @@ describe('a recording that ends (docs/composer.md, "Voice")', () => {
   beforeEach(() => {
     send = vi.fn(async () => ({ ok: true as const }));
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         voice: { micAccess: async () => ({ access: "granted" }) },
         conversation: { send },
       },
@@ -236,7 +236,7 @@ describe("a recording into the field that has focus", () => {
 
   beforeEach(() => {
     vi.stubGlobal("window", {
-      infinitary: { voice: { micAccess: async () => ({ access: "granted" }) } },
+      mikocrew: { voice: { micAccess: async () => ({ access: "granted" }) } },
     });
     vi.stubGlobal("document", { activeElement: reply });
     vi.spyOn(voiceController, "start").mockResolvedValue(undefined);

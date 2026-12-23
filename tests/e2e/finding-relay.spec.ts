@@ -80,7 +80,7 @@ test("a task held on another's finding carries on when that task reports it with
         { timeout: 30_000 },
       )
       .toBe(true);
-    const readerCards = (await page.evaluate(() => window.infinitary.cards.list())).filter(
+    const readerCards = (await page.evaluate(() => window.mikocrew.cards.list())).filter(
       (card) => card.taskId === reader,
     );
     // Its crewmate's two choices, and the app's Decline beside them (INF-3108).
@@ -128,13 +128,13 @@ test("a task held on another's finding carries on when that task reports it with
     expect(tasks.get(reader)?.status).toBe("active");
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+        (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
           (task) => task.id === held,
         ),
       )
       .toMatchObject({ status: "active", blockedBy: [] });
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title),
+      (await page.evaluate(() => window.mikocrew.cards.list())).map((card) => card.title),
     ).toEqual([READER_CARD_TITLE]);
     await waitForFirstmateIdle(page);
     await expandDock(page, "now");

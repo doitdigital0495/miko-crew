@@ -17,7 +17,7 @@ export function settledMicLine(access: MicAccess): Exclude<MicLine, "asking"> | 
 /** macOS's answer, read without asking; `unknown` when the read fails. */
 export async function readMicAccess(): Promise<MicAccess> {
   try {
-    return (await window.infinitary.voice.micAccess()).access;
+    return (await window.mikocrew.voice.micAccess()).access;
   } catch {
     return "unknown";
   }

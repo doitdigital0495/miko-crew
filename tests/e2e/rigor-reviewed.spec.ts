@@ -146,7 +146,7 @@ async function boardRow(
   match: (task: TaskView) => boolean,
 ): Promise<TaskView> {
   const find = async () =>
-    (await launched.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(match) ?? null;
+    (await launched.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(match) ?? null;
   await expect.poll(find, { timeout: 30_000 }).not.toBeNull();
   return (await find()) as TaskView;
 }
@@ -159,7 +159,7 @@ function servedToFirstmate(): string[] {
 }
 
 async function steersOn(taskId: string): Promise<number> {
-  const detail = await launched.page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+  const detail = await launched.page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
   return detail.events.filter((event) => event.kind === "steered").length;
 }
 
@@ -214,7 +214,7 @@ test("a reviewed task's review passes before its completion card, which merges w
   const builder = await boardRow(launched, (task) => task.title === BUILDER_TITLE);
   await expect(startedLine(page, builder.key)).toBeVisible({ timeout: 30_000 });
   await expect
-    .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id))
+    .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), builder.id))
     .toMatchObject({ rigor: "reviewed" });
 
   // 2. Its green report is one feed line and NO card: the reviewed brief
@@ -224,13 +224,12 @@ test("a reviewed task's review passes before its completion card, which merges w
   await expect(greenReport).toBeVisible({ timeout: 30_000 });
   await expect(greenReport).toContainText(reportSummary(MOCK_REVIEWED_BUILDER_REPORT));
   // The builder saved its work before reporting: its branch's commit is the head.
-  const builderBranch = (
-    await page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id)
-  ).repo?.branch;
+  const builderBranch = (await page.evaluate((id) => window.mikocrew.tasks.detail(id), builder.id))
+    .repo?.branch;
   if (!builderBranch) throw new Error("The started builder has no branch.");
   const HEAD_SHA = branchHead(builderBranch);
   const initialProofRevision = (
-    await page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id)
+    await page.evaluate((id) => window.mikocrew.tasks.detail(id), builder.id)
   ).liveValidation?.revision;
   expect(initialProofRevision).toBeDefined();
   expect(git(repoDir, "log", "-1", "--format=%s", HEAD_SHA)).toBe(MOCK_REVIEWED_CHANGE.title);
@@ -242,7 +241,7 @@ test("a reviewed task's review passes before its completion card, which merges w
   const review = await boardRow(launched, (task) => task.reviewOf === builder.id);
   await expect(startedLine(page, review.key)).toBeVisible({ timeout: 30_000 });
   await expect
-    .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id))
+    .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), builder.id))
     .toMatchObject({
       status: "active",
       blockedBy: [],
@@ -253,7 +252,7 @@ test("a reviewed task's review passes before its completion card, which merges w
       }),
     });
   // The review is the builder's child: the parent edge is the one join.
-  expect(await page.evaluate((id) => window.infinitary.tasks.detail(id), review.id)).toMatchObject({
+  expect(await page.evaluate((id) => window.mikocrew.tasks.detail(id), review.id)).toMatchObject({
     parentId: builder.id,
     basis: { ref: builder.id, verified: true },
   });
@@ -266,7 +265,7 @@ test("a reviewed task's review passes before its completion card, which merges w
   const findingCard = shownCard(page, MOCK_REVIEW_ASK_CARD_TITLE);
   await expect(findingCard.getByText(REVIEW_FINDING_LABEL, { exact: true })).toBeVisible();
   expect(
-    (await page.evaluate(() => window.infinitary.cards.list())).find(
+    (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (card) => card.title === MOCK_REVIEW_ASK_CARD_TITLE,
     ),
   ).toMatchObject({ taskId: review.id, author: "crewmate", reviewTaskId: review.id });
@@ -285,7 +284,7 @@ test("a reviewed task's review passes before its completion card, which merges w
     reportLine(page, builder.key).filter({ hasText: reportSummary(MOCK_REVIEWED_FIX_REPORT) }),
   ).toBeVisible({ timeout: 30_000 });
   await expect
-    .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id))
+    .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), builder.id))
     .toMatchObject({
       delivery: expect.objectContaining({
         reviewVerdict: "findings",
@@ -315,11 +314,11 @@ test("a reviewed task's review passes before its completion card, which merges w
   //    merged - the merge is the captain's click on the completion card.
   expect(github.merges()).toEqual([]);
   await expect
-    .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id))
+    .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), builder.id))
     .toMatchObject({ status: "active", closedReason: null, blockedBy: [] });
 
   // Accepted INF-1177: repeated review facts never create a host round allowance.
-  const detail = () => page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id);
+  const detail = () => page.evaluate((id) => window.mikocrew.tasks.detail(id), builder.id);
   for (const [index, subject] of [
     "fix: await the meter snapshot",
     "fix: keep the meter steady",
@@ -351,10 +350,10 @@ test("a reviewed task's review passes before its completion card, which merges w
     timeout: 30_000,
   });
   await expect
-    .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), review.id))
+    .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), review.id))
     .toMatchObject({ status: "done", closedReason: "finished", rigor: null });
   await expect
-    .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id))
+    .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), builder.id))
     .toMatchObject({
       status: "active",
       blockedBy: [],
@@ -428,7 +427,7 @@ test("a reviewed task's review passes before its completion card, which merges w
     },
   ]);
   await expect
-    .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id))
+    .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), builder.id))
     .toMatchObject({ status: "done", closedReason: "merged" });
 
   // The steers reached the builder's session: the auto-fix finding, the

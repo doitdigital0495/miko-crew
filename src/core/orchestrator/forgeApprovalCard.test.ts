@@ -108,9 +108,9 @@ describe("the reader's approval card with an offer row", () => {
         "checked" in (radio.attribs ?? {}),
       ]),
     ).toEqual([
-      [`miko-build-${BUILD.id}`, "start", true],
-      [`miko-build-${BUILD.id}`, "later", false],
-      [`miko-build-${BUILD.id}`, "skip", false],
+      [`inf-build-${BUILD.id}`, "start", true],
+      [`inf-build-${BUILD.id}`, "later", false],
+      [`inf-build-${BUILD.id}`, "skip", false],
     ]);
     expect(all(row, (node) => node.name === "label").map((label) => textOf(label).trim())).toEqual([
       "Start now",
@@ -166,7 +166,7 @@ describe("the reader's approval card with an offer row", () => {
   });
 
   it("reads each row's pick from the click, and Start now where it carries none", () => {
-    const field = `miko-build-${BUILD.id}`;
+    const field = `inf-build-${BUILD.id}`;
     const offer = BUILD.offer ?? offerOf("reproduce", BUILD);
     const pick = (answers: Parameters<typeof buildRowChoiceOf>[0]) =>
       buildRowChoiceOf(answers, BUILD.id, offer)?.id;
@@ -197,7 +197,7 @@ describe("an offer row's From now on", () => {
     const [input] = all(boxes[0], (node) => node.name === "input");
     expect(input?.attribs).toMatchObject({
       type: "checkbox",
-      name: `miko-build-always-${BUILD.id}`,
+      name: `inf-build-always-${BUILD.id}`,
       value: "always",
     });
     expect("checked" in (input?.attribs ?? {})).toBe(false);
@@ -209,9 +209,9 @@ describe("an offer row's From now on", () => {
   });
 
   it("reads ticked only when the click carries it", () => {
-    const field = `miko-build-always-${BUILD.id}`;
+    const field = `inf-build-always-${BUILD.id}`;
     expect(buildRowAlwaysOf([{ name: field, values: ["always"] }], BUILD.id)).toBe(true);
-    expect(buildRowAlwaysOf([{ name: `miko-build-${BUILD.id}`, values: ["later"] }], BUILD.id)).toBe(
+    expect(buildRowAlwaysOf([{ name: `inf-build-${BUILD.id}`, values: ["later"] }], BUILD.id)).toBe(
       false,
     );
     expect(buildRowAlwaysOf(undefined, BUILD.id)).toBe(false);

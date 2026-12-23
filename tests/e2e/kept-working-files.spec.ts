@@ -63,7 +63,7 @@ test("choose, keep, shorten and remove kept working files from the keyboard", as
     await expect(select).toHaveValue("week");
     await pickLength(select, ["ArrowDown", "ArrowDown"], "90-days");
     await expect
-      .poll(() => first.page.evaluate(() => window.infinitary.retention.keptFiles()))
+      .poll(() => first.page.evaluate(() => window.mikocrew.retention.keptFiles()))
       .toMatchObject({ length: "90-days", tasks: 0 });
     await expect(
       settingRow(first.page, "kept-working-files").locator("[data-kept-files-question]"),

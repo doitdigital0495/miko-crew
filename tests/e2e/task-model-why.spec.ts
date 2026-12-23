@@ -268,10 +268,10 @@ test("the task record explains why its crewmate got its model, and the hover sum
     // through the app's own reads, before diagnosing a missing display name.
     const claude = await launched.page.evaluate(
       async ({ accountId, modelId }) => {
-        const account = (await window.infinitary.accounts.list()).find(
+        const account = (await window.mikocrew.accounts.list()).find(
           (each) => each.id === accountId,
         );
-        const slots = await window.infinitary.models.slots();
+        const slots = await window.mikocrew.models.slots();
         return {
           connected: account?.connected,
           models: [...slots.models, ...slots.byName].filter((model) => model.id === modelId),
@@ -284,7 +284,7 @@ test("the task record explains why its crewmate got its model, and the hover sum
       contentType: "application/json",
     });
     expect(claude.connected).toBe(true);
-    const detail = await launched.page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+    const detail = await launched.page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
     expect(detail.modelChoice).toMatchObject({
       decidedBy: "band",
       candidates: [
@@ -335,7 +335,7 @@ test("the task record explains why its crewmate got its model, and the hover sum
     // The model's reason lives only there: the footnote no longer says it.
     await expect(taskFact(recordCard(launched.page), "reason")).toHaveCount(0);
 
-    await launched.page.evaluate(() => window.infinitary.quota.refresh());
+    await launched.page.evaluate(() => window.mikocrew.quota.refresh());
     const refreshed = await readWhy(why);
     expect(refreshed).toEqual(shown);
     await launched.close();

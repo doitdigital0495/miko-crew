@@ -68,9 +68,9 @@ test("a task filed with a short title keeps it on the board and in its detail, a
       const [planned] = await file("Fix the footer links on the pricing page", "Footer fix");
       const [, id] = /\(task_id ([^)]+)\)/.exec(planned ?? "") ?? [];
       if (!id) throw new Error(`No task was filed: ${planned}`);
-      const board = await page.evaluate(() => window.infinitary.tasks.board());
+      const board = await page.evaluate(() => window.mikocrew.tasks.board());
       expect(board.tasks.find((task) => task.id === id)?.shortTitle).toBe("Footer fix");
-      const detail = await page.evaluate((task) => window.infinitary.tasks.detail(task), id);
+      const detail = await page.evaluate((task) => window.mikocrew.tasks.detail(task), id);
       expect(detail.shortTitle).toBe("Footer fix");
     });
 
@@ -78,7 +78,7 @@ test("a task filed with a short title keeps it on the board and in its detail, a
       const title = "Let crew labels show a short description";
       const [refused] = await file(title, "Crew label setting choice");
       expect(refused).toContain("The short title is 4 words and 25 characters");
-      const board = await page.evaluate(() => window.infinitary.tasks.board());
+      const board = await page.evaluate(() => window.mikocrew.tasks.board());
       expect(board.tasks.some((task) => task.title === title)).toBe(false);
     });
   } finally {

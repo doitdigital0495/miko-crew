@@ -43,7 +43,7 @@ export function RenameQuestion({
         if (unchanged || saving) return;
         setSaving(true);
         setRefusal(null);
-        window.infinitary.devices
+        window.mikocrew.devices
           .rename(row === THIS_ROW ? THIS_TARGET : row, typed === "" ? null : typed)
           .then(
             () => onClose(true),

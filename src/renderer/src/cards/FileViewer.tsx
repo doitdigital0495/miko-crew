@@ -116,7 +116,7 @@ export function FileViewer({
         }
         opened = answer.id;
         if (live) setView(answer);
-        else void window.infinitary.cards.closeView(answer.id);
+        else void window.mikocrew.cards.closeView(answer.id);
       },
       () => {
         if (live) setRefused("unreadable");
@@ -124,7 +124,7 @@ export function FileViewer({
     );
     return () => {
       live = false;
-      if (opened) void window.infinitary.cards.closeView(opened);
+      if (opened) void window.mikocrew.cards.closeView(opened);
     };
   }, []);
 
@@ -147,7 +147,7 @@ export function FileViewer({
   const sendPdf = useCallback(
     async (opened: FileView) => {
       for (let offset = 0; offset < opened.bytes; offset += CARD_FILE_PIECE_BYTES) {
-        const data = await window.infinitary.cards.viewPiece(opened.id, offset);
+        const data = await window.mikocrew.cards.viewPiece(opened.id, offset);
         const bytes = Uint8Array.from(atob(data), (char) => char.charCodeAt(0));
         post({ type: "piece", offset, bytes: opened.bytes, data: bytes.buffer }, [bytes.buffer]);
       }

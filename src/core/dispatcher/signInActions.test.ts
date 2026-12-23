@@ -700,11 +700,11 @@ describe("unified sign-in channels", () => {
         { kind: "gitlab", address: "gitlab.com", applicationId: "gitlab_app_1234567890" },
       ]);
       expect(browserStarted.signInId).toBeTruthy();
-      await expect(dispatch("miko:devices:forge-sign-out", ["mini", "github.com"])).resolves.toEqual(
-        {
-          ok: true,
-        },
-      );
+      await expect(
+        dispatch("miko:devices:forge-sign-out", ["mini", "github.com"]),
+      ).resolves.toEqual({
+        ok: true,
+      });
 
       await expect(
         dispatch("miko:devices:custom:address", ["mini", "https://api.acme.example/v1"]),

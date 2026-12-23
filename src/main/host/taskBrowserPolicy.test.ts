@@ -62,9 +62,11 @@ describe("the enterprise controls plan: neither task computer can loosen disable
             expect(command).toBeDefined();
             writeFileSync(policyFile, JSON.stringify({ disableBrowser: worker }));
             await policy.refresh();
-            expect(await computer.answer("miko:task-browser:policy", [{ disabled: home }])).toEqual({
-              ok: true,
-            });
+            expect(await computer.answer("miko:task-browser:policy", [{ disabled: home }])).toEqual(
+              {
+                ok: true,
+              },
+            );
             const result = await command?.navigate({ url: site });
             if (home || worker) {
               expect(result).toEqual({ text: disabledWords, refused: "refused" });

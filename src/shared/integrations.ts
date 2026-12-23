@@ -1358,7 +1358,7 @@ export function integrationApprovalsTitle(count: number, place: string): string 
  * its own, so a row that joins when the card is revised comes ticked rather
  * than taking the earlier reading of the boxes.
  */
-export const ALLOW_FIELD = "miko-allow-";
+export const ALLOW_FIELD = "inf-allow-";
 /** What a ticked Allow box sends; an unticked one sends no value. */
 export const ALLOW_VALUE = "allow";
 export function allowFieldOf(askId: string): string {

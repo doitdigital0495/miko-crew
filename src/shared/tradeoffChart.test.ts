@@ -126,7 +126,9 @@ describe("a review question's tradeoff table", () => {
       expect(chart?.parent && "name" in chart.parent ? chart.parent.name : undefined).toBe(
         "fieldset",
       );
-      expect(html.indexOf("data-miko-tradeoff-chart")).toBeLessThan(html.indexOf('class="miko-row"'));
+      expect(html.indexOf("data-miko-tradeoff-chart")).toBeLessThan(
+        html.indexOf('class="miko-row"'),
+      );
     }
   });
 

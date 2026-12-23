@@ -42,7 +42,7 @@ test("Claude answers after a context refusal without asking the captain to Retry
     await expect(cardBody(page, MOCK_ANSWER_TITLE).getByText(MOCK_ANSWER_TEXT)).toBeVisible();
     await atRest(shownCard(page, MOCK_ANSWER_TITLE));
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).every(
+      (await page.evaluate(() => window.mikocrew.cards.list())).every(
         (card) => card.author !== "host",
       ),
     ).toBe(true);

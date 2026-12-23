@@ -51,10 +51,9 @@ test("typed filter text finds eight-day-old and dropped work and opens its recor
   const launched = await launchApp({ userDataDir });
   try {
     const { page } = launched;
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.mikocrew.tasks.board());
     const key = async (id: string) => {
-      const found = (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))
-        .key;
+      const found = (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id)).key;
       return found;
     };
     await expect
@@ -124,7 +123,7 @@ test("typing a task key shows that task's row, even in a collapsed group", async
   try {
     const { page } = launched;
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.length)
       .toBe(3);
     await expandDock(page, "now");
     const frame = nowFrame(page);
@@ -139,7 +138,7 @@ test("typing a task key shows that task's row, even in a collapsed group", async
     const query = frame.locator("[data-now-query]");
     await expect(query).toBeFocused();
     for (const id of ["done-today", "planned", "question"]) {
-      const key = (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)).key;
+      const key = (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id)).key;
       for (const typed of [key, key.toLowerCase(), key.slice(key.lastIndexOf("-") + 1)]) {
         await query.fill(typed);
         await expect(nowRow(page, key), `${id} found by "${typed}"`).toBeVisible();
@@ -180,9 +179,9 @@ test("a plain apostrophe or quote typed finds a title written with a curly one",
   try {
     const { page } = launched;
     const key = async (id: string) =>
-      (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)).key;
+      (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id)).key;
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.length)
       .toBe(2);
     const noteKey = await key("note");
     const plannedKey = await key("planned");

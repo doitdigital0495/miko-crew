@@ -82,10 +82,8 @@ test("a saved start brings a card's build back on Try it, with no turn of its cr
   writeFileSync(gate, "");
   const detail = async (): Promise<TaskDetail | null> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return row ? window.infinitary.tasks.detail(row.id) : null;
+      const row = (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted);
+      return row ? window.mikocrew.tasks.detail(row.id) : null;
     }, title);
   const wakes = () =>
     (launched.mockProvider?.requestBodies() ?? [])

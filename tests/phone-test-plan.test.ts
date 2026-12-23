@@ -1393,10 +1393,9 @@ describe("a part's work", () => {
   });
   // A launch is the tested app's own: a log of an app under another identifier counts none.
   it("counts the launches of the app the Xcode project builds", () => {
-    const project = readFileSync(
-      "ios/MikoCrew/MikoCrew.xcodeproj/project.pbxproj",
-      "utf8",
-    ).split("\n");
+    const project = readFileSync("ios/MikoCrew/MikoCrew.xcodeproj/project.pbxproj", "utf8").split(
+      "\n",
+    );
     const app = project
       .filter((line) => line.includes("INFOPLIST_FILE = Info.plist;"))
       .map((line) => /PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/.exec(line)?.[1]);

@@ -7,35 +7,35 @@ source:
   "#keep-a-secret":
     "b7dcb4bb45ef7e5d"
   "#when-a-crewmate-needs-one-you-have-not-kept":
-    "2d0a0e30b49fc07e"
+    "9f5f0cbdc208377b"
   "#copy-a-value":
-    "1cc54d3483dc7550"
+    "76b7a04d44a0d079"
   "#allow-a-use":
-    "555fd38ff66b4167"
+    "3e07b8bd066e1b9f"
   "#when-several-runs-wait":
-    "9a2d13b3580ea915"
+    "f1e7b7beb5e9b469"
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#always-allowed":
     "7365781222a1c82b"
   "#approve-from-your-phone":
-    "b52e6b6584befbef"
+    "06cac97844a5c6b5"
   "#move-secrets-from-another-tool":
-    "7d70b65ca7f3fe05"
+    "837515c25c92383b"
   "#keys-for-your-integrations":
-    "c72fde7454e5ffb9"
+    "b4c0f3000b081d4a"
   "#use-history-and-backups":
     "027ef3c0cb929478"
   "#when-your-computer-cannot-confirm-you":
     "44b4eb3914c7fc03"
   "#when-secrets-cannot-open":
-    "8afb7d7f8c1f1271"
+    "6c0b2f06ded283c1"
   "#signed-in-sites":
     "3555cb855578838e"
   "#when-your-first-mate-moves":
     "eb30b42b53a84d06"
   "#link-from-1password":
-    "2f8042583ba627da"
+    "a5a0a3ec56b94b0b"
 title: الأسرار
 description: الاحتفاظ بكلمات المرور والمفاتيح التي يحتاجها طاقمك، والسماح بكل استخدام في بطاقة، ومعرفة ما استخدمها.
 ---

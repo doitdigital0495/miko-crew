@@ -89,7 +89,7 @@ function appVersion(): string {
 async function saves(page: Page, count: number): Promise<void> {
   await page.evaluate(async (count) => {
     for (let index = 0; index < count; index++)
-      await window.infinitary.settings.setNotifications(index % 2 === 0);
+      await window.mikocrew.settings.setNotifications(index % 2 === 0);
   }, count);
 }
 
@@ -139,10 +139,7 @@ async function startsAndEnds(userDataDir: string, env: Record<string, string>): 
  * that only runs work.
  */
 async function joinHomeAs(home: LaunchedApp, dataDir: string, name: string, kind: "mac" | "work") {
-  const invite = await home.page.evaluate(
-    (kind) => window.infinitary.devices.invite({ kind }),
-    kind,
-  );
+  const invite = await home.page.evaluate((kind) => window.mikocrew.devices.invite({ kind }), kind);
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -307,7 +304,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
     });
     await expect.poll(() => ended, { timeout: 90_000 }).toBe("stopped");
     // The first mate there knows Mac Studio as itself, never as a copy of its own.
-    const list = await home.page.evaluate(() => window.infinitary.devices.standby.list());
+    const list = await home.page.evaluate(() => window.mikocrew.devices.standby.list());
     expect(list.standbys.map((each) => each.deviceId)).not.toContain(deviceId);
   });
 

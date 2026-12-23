@@ -317,7 +317,9 @@ describe("the app as a view of another Mac", () => {
     await pro.quit();
     await air.until(() => air.view().contact === "closed");
     expect(air.view().heardAt).not.toBeNull();
-    await expect(air.shell.dispatch("miko:cards:close", ["card-1"])).rejects.toThrow("out of reach");
+    await expect(air.shell.dispatch("miko:cards:close", ["card-1"])).rejects.toThrow(
+      "out of reach",
+    );
     expect(pro.asked).not.toContain("miko:cards:close");
     expect(
       air.pushes.some(
@@ -1334,7 +1336,9 @@ describe("notifications on a view of another Mac", () => {
     pro.stage.cards = [...pro.stage.cards, shown("restored", { title: "Restored there" })];
     pro.restart();
     await air.until(() => air.view().contact === "in-reach");
-    await air.until(() => pro.asked.filter((channel) => channel === "miko:cards:list").length === 2);
+    await air.until(
+      () => pro.asked.filter((channel) => channel === "miko:cards:list").length === 2,
+    );
     await air.shell.dispatch("miko:app:healthcheck", []);
     pro.show([...pro.stage.cards, shown("after", { title: "After the restart" })]);
     await air.until(() => air.notified.length === 2);

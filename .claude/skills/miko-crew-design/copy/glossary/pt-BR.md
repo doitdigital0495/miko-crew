@@ -110,7 +110,6 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | How to get it (an ask for a secret) | Como obter | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | ociosa (a task), ociosas | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
-| Miko Crew | Miko Crew | Never translated; masculine article: "o Miko Crew". |
 | intake round (a docs site guide) | rodada de recepção | A scheduled task that reads new issues and pull requests and drafts replies; feminine: "a rodada". |
 | Intelligence | Inteligência | |
 | issue (where the project lives) | issue | As GitHub's Portuguese docs keep it; feminine: "Abrir a issue". |
@@ -139,6 +138,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Merges on its own / Asks first | Mescla por conta própria / Pergunta antes | |
 | message box / main message | caixa de mensagem / mensagem principal | |
 | middle half (Usage, Cost per task) | metade central | The band between the quarter and three-quarter marks of a week's tasks. |
+| Miko Crew | Miko Crew | Never translated; masculine article: "o Miko Crew". |
 | milestone (of issues) | marco | |
 | model | modelo | |
 | mount (a FUSE file system's, on Linux) | montagem | "limite de montagens" for FUSE's limit. |

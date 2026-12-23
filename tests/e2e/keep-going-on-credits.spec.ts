@@ -36,7 +36,7 @@ const FIRST_TITLE = "Audit the rivet ledger";
 const SECOND_TITLE = "Audit the hull ledger";
 
 async function modelOf(page: Page, title: string): Promise<string | null> {
-  const board = await page.evaluate(() => window.infinitary.tasks.board());
+  const board = await page.evaluate(() => window.mikocrew.tasks.board());
   return board.tasks.find((task) => task.title === title)?.model ?? null;
 }
 
@@ -51,7 +51,7 @@ async function startHardTask(page: Page, title: string): Promise<void> {
 /** Whether the crew's offer to keep going on credits is up: the list holds only the cards that are up. */
 async function offerShown(page: Page): Promise<boolean> {
   const id = creditsOfferCardId(CLAUDE_CREW_ACCOUNT);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   return cards.some((card) => card.id === id);
 }
 
@@ -89,7 +89,7 @@ test("a spent Claude allowance with extra usage keeps a hard task at its level o
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.accounts.list())).find(
+          (await page.evaluate(() => window.mikocrew.accounts.list())).find(
             (account) => account.id === CLAUDE_CREW_ACCOUNT,
           )?.keepGoingOnCredits,
       )

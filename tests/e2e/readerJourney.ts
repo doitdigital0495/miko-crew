@@ -84,7 +84,7 @@ const BUILD_ROW_ISSUE_PATH = new RegExp(
 );
 
 async function buildRowTask(page: Page) {
-  return (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  return (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
     (row) => row.title === UNSAFE_DATA_READER_BUILD_ROW.title,
   );
 }
@@ -142,7 +142,7 @@ export async function expectBuildRowFiled(page: Page, requests: string[]): Promi
   const filed = await buildRowTask(page);
   if (!filed) throw new Error("The captain's click filed no offer row task");
   expect(filed.status).toBe("open");
-  const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), filed.id);
+  const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), filed.id);
   const row = UNSAFE_DATA_READER_BUILD_ROW;
   expect(detail?.brief).toContain(row.goal);
   expect(detail?.brief).toContain(row.why);
@@ -166,7 +166,7 @@ export async function expectBuildRowNotice(
 ): Promise<string> {
   const filed = await buildRowTask(page);
   if (!filed) throw new Error("The captain's click filed no offer row task");
-  const reader = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), readerId);
+  const reader = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), readerId);
   const row = UNSAFE_DATA_READER_BUILD_ROW;
   const addressed = new RegExp(`work on issue #${row.issue}, (\\S+), which the app read open`);
   let url = "";

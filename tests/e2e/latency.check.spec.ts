@@ -205,7 +205,7 @@ async function timedAsk(page: Page, text: string, timeout: number): Promise<numb
       if (event.key === "Enter" && !at.sent) at.sent = performance.now();
     };
     window.addEventListener("keydown", onKey, true);
-    const stop = window.infinitary.events.on((event) => {
+    const stop = window.mikocrew.events.on((event) => {
       if (!at.sent || at.answered) return;
       if (event.type === "user_turn") at.heard.push("turn");
       else if (event.type === "firstmate_reply") at.heard.push("reply");
@@ -308,7 +308,7 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
     const writing = () =>
       page.evaluate(
         async (marker) =>
-          (await window.infinitary.tasks.board()).tasks.filter(
+          (await window.mikocrew.tasks.board()).tasks.filter(
             (task) => task.title.includes(marker) && task.status === "active",
           ).length,
         WRITING_CREW_MARKER,
@@ -321,7 +321,7 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
       const took: number[] = [];
       for (let n = 0; n < count; n += 1) {
         const began = performance.now();
-        await window.infinitary.app.healthcheck();
+        await window.mikocrew.app.healthcheck();
         took.push(performance.now() - began);
       }
       return took;
@@ -502,7 +502,7 @@ test("a card's picture and a task browser's picture reach the window", {
     const title = PICTURE_CARD_TITLES.wide;
     const listed = () =>
       page.evaluate(
-        async (wanted) => (await window.infinitary.cards.list()).some((c) => c.title === wanted),
+        async (wanted) => (await window.mikocrew.cards.list()).some((c) => c.title === wanted),
         title,
       );
     await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${CARD_PICTURES_PROMPT_MARKER}`);
@@ -529,8 +529,8 @@ test("a card's picture and a task browser's picture reach the window", {
     await promptInput(page).press("Enter");
     const task = async () =>
       page.evaluate(async (wanted) => {
-        const row = (await window.infinitary.tasks.board()).tasks.find((t) => t.title === wanted);
-        return row ? window.infinitary.tasks.detail(row.id) : null;
+        const row = (await window.mikocrew.tasks.board()).tasks.find((t) => t.title === wanted);
+        return row ? window.mikocrew.tasks.detail(row.id) : null;
       }, browserTitle);
     await expect
       .poll(async () => (await task())?.browser?.state ?? "", { timeout: 60_000 })
@@ -707,7 +707,7 @@ async function measured(
   const writing = () =>
     page.evaluate(
       async (marker) =>
-        (await window.infinitary.tasks.board()).tasks.filter(
+        (await window.mikocrew.tasks.board()).tasks.filter(
           (task) => task.title.includes(marker) && task.status === "active",
         ).length,
       WRITING_CREW_MARKER,
@@ -717,7 +717,7 @@ async function measured(
     const took: number[] = [];
     for (let n = 0; n < count; n += 1) {
       const began = performance.now();
-      await window.infinitary.app.healthcheck();
+      await window.mikocrew.app.healthcheck();
       took.push(performance.now() - began);
     }
     return took;

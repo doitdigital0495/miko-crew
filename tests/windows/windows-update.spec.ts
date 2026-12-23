@@ -117,7 +117,7 @@ const within = async (done: () => boolean) => {
 };
 
 /** The version the window's first mate says this copy is, with its update. */
-const updateStatus = (page: Page) => page.evaluate(() => window.infinitary.update.status());
+const updateStatus = (page: Page) => page.evaluate(() => window.mikocrew.update.status());
 
 test("Miko Crew on Windows updates itself from its channel, refusing a wrong checksum and a broken download", async () => {
   test.setTimeout(50 * 60_000);
@@ -257,8 +257,8 @@ test("Miko Crew on Windows updates itself from its channel, refusing a wrong che
       expect((await updateStatus(page)).currentVersion).toBe(older);
       signInBefore = readFileSync(signIn, "utf8");
       // A setting away from its default, which the new copy must keep.
-      const was = await page.evaluate(() => window.infinitary.settings.getNotifications());
-      await page.evaluate((enabled) => window.infinitary.settings.setNotifications(enabled), !was);
+      const was = await page.evaluate(() => window.mikocrew.settings.getNotifications());
+      await page.evaluate((enabled) => window.mikocrew.settings.setNotifications(enabled), !was);
       notifications.before = !was;
       // A task, asked of the first mate as a person asks.
       const title = `${UPDATE_RESUME_MARKER} on ${channel}`;
@@ -274,7 +274,7 @@ test("Miko Crew on Windows updates itself from its channel, refusing a wrong che
 
     const page = () => (launched as InstalledApp).page;
     const offered = async () => {
-      const status = await page().evaluate(() => window.infinitary.update.check());
+      const status = await page().evaluate(() => window.mikocrew.update.check());
       keep("status-offered.json", JSON.stringify(status, null, 2));
       expect(status).toMatchObject({
         currentVersion: older,
@@ -342,14 +342,14 @@ test("Miko Crew on Windows updates itself from its channel, refusing a wrong che
         await row.screenshot({ path: join(evidence, "update-offered.png") });
         // The release note's picture pair: the row as a Windows copy now
         // draws it, in both themes, the saved theme back after.
-        const saved = await page().evaluate(() => window.infinitary.settings.getAppearance());
+        const saved = await page().evaluate(() => window.mikocrew.settings.getAppearance());
         await heroShotShowing(
           page(),
           { region: row, name: "windows-updates-itself", dir: evidence },
           async (theme) => {
             const next = theme ?? saved.theme;
             await page().evaluate(
-              (appearance) => window.infinitary.settings.setAppearance(appearance),
+              (appearance) => window.mikocrew.settings.setAppearance(appearance),
               { ...saved, theme: next },
             );
             await expect.poll(() => page().evaluate(() => document.body.dataset.theme)).toBe(next);
@@ -600,18 +600,18 @@ test("Miko Crew on Windows updates itself from its channel, refusing a wrong che
       // kept it so; in the stable job nobody chose, and the hand-over wrote the version it installed.
       if (chooses) expect(savedMarker).toEqual({ schemaVersion: 1, channel });
       else expect(savedMarker).toMatchObject({ channel, version: newer });
-      expect(await after.evaluate(() => window.infinitary.settings.getNotifications())).toBe(
+      expect(await after.evaluate(() => window.mikocrew.settings.getNotifications())).toBe(
         notifications.before,
       );
       expect(readFileSync(signIn, "utf8")).toBe(signInBefore);
-      const board = await after.evaluate(() => window.infinitary.tasks.board());
+      const board = await after.evaluate(() => window.mikocrew.tasks.board());
       const id = board.tasks.find((task) => task.key === key)?.id ?? "";
       expect(id).not.toBe("");
       // The turn the update stopped finished in the new copy.
       const outcome = async () =>
         (
           (await after.evaluate(
-            (task) => window.infinitary.tasks.detail(task),
+            (task) => window.mikocrew.tasks.detail(task),
             id,
           )) as TaskDetail | null
         )?.outcome ?? "";

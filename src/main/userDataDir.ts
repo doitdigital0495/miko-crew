@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { OWN_IDENTITY, readSpellings, type Spelling } from "@shared/codeNames";
+import { IDENTITY_SPELLINGS, type IdentitySpelling, OWN_IDENTITY } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import {
   BUILD_FLAVOR_KEY,
@@ -33,7 +33,7 @@ export type UserDataInput = {
   /** The app's own package.json, read only for a packaged build. */
   readAppPackageJson: () => string;
   /** Whose folders this run opens (`folderSpellingFor`); this build's own unless given. */
-  spelling?: Spelling;
+  spelling?: IdentitySpelling;
 };
 
 export function chooseUserDataDir(input: UserDataInput): UserDataChoice {
@@ -58,11 +58,10 @@ export function chooseUserDataDir(input: UserDataInput): UserDataChoice {
 export function folderSpellingFor(input: {
   packaged: boolean;
   env: Record<string, string | undefined>;
-}): Spelling {
+}): IdentitySpelling {
   if (input.packaged) return OWN_IDENTITY;
-  return (
-    readSpellings([settingFrom(input.env, "FOLDER_SPELLING")?.trim() ?? ""])?.[0] ?? OWN_IDENTITY
-  );
+  const named = settingFrom(input.env, "FOLDER_SPELLING")?.trim();
+  return IDENTITY_SPELLINGS.find((spelling) => spelling === named) ?? OWN_IDENTITY;
 }
 
 /**

@@ -89,8 +89,7 @@ test("a Waiting on you row for a deferred required action shows its card again, 
     expect(
       await page.evaluate(
         async (id) =>
-          (await window.infinitary.tasks.board()).tasks.find((task) => task.id === id)
-            ?.waitingCardId,
+          (await window.mikocrew.tasks.board()).tasks.find((task) => task.id === id)?.waitingCardId,
         row.id,
       ),
     ).toBeNull();
@@ -145,7 +144,7 @@ test("a failed required action sends its output to the first mate on the same ca
         .locator("[data-card-reply-slot]")
         .getByRole("button", { name: /I installed it/ }),
     ).toBeVisible();
-    const tasks = await page.evaluate(() => window.infinitary.tasks.board());
+    const tasks = await page.evaluate(() => window.mikocrew.tasks.board());
     expect(tasks.tasks.find((task) => task.id === row.id)?.status).toBe("open");
   } finally {
     await launched.close();

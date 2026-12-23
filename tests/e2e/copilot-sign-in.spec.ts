@@ -174,7 +174,7 @@ test("the first screen's Copilot chip goes straight to the code, by keys, throug
     await expect(step).toHaveCount(0);
     await expect(chip).toBeVisible();
     await expect(gate.getByRole("alert")).toHaveCount(0);
-    expect(await page.evaluate(() => window.infinitary.accounts.list())).toEqual([]);
+    expect(await page.evaluate(() => window.mikocrew.accounts.list())).toEqual([]);
 
     await setStandIn(launched, { expiresIn: 2 });
     await pressKey(chip, "Enter");
@@ -188,7 +188,7 @@ test("the first screen's Copilot chip goes straight to the code, by keys, throug
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.accounts.list())).map(
+          (await page.evaluate(() => window.mikocrew.accounts.list())).map(
             ({ providerId, label }) => ({ providerId, label }),
           ),
         { timeout: 20_000 },

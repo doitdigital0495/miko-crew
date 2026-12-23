@@ -86,7 +86,7 @@ export function offerNotTypingKey(press: KeyPress, frame?: string): void {
   ) {
     return;
   }
-  void window.infinitary.keyboard.offer(press, frame).catch(() => {});
+  void window.mikocrew.keyboard.offer(press, frame).catch(() => {});
 }
 
 export function typingWhereFocusRested(): boolean {

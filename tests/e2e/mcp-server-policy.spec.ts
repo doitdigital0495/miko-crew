@@ -75,9 +75,7 @@ test("an MCP allowlist blocks a saved server it leaves out, refuses one as it is
       await expect(tab.locator('[data-integration-held="mcp-team-notes"]')).toHaveText(
         m.integrationsMcpBlockedDetail(),
       );
-      const check = await page.evaluate(() =>
-        window.infinitary.integrations.check("mcp-team-notes"),
-      );
+      const check = await page.evaluate(() => window.mikocrew.integrations.check("mcp-team-notes"));
       const view = check.integrations.find((entry) => entry.id === "mcp-team-notes");
       expect(view?.blocked).toBe(true);
       expect(view?.held).toBeUndefined();
@@ -215,7 +213,7 @@ test("an MCP allowlist that leaves out every Google service blocks the Google ro
       m.integrationsGoogleBlockedDetail(),
     );
     await expect(row).toContainText(`as ${STAND_IN_ACCOUNT}`);
-    const view = await page.evaluate(() => window.infinitary.integrations.list());
+    const view = await page.evaluate(() => window.mikocrew.integrations.list());
     expect(view.integrations.find((entry) => entry.kind === "google")?.blocked).toBe(true);
   });
 

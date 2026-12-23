@@ -124,7 +124,7 @@ test("Always allowed on a linked credential covers one project's working copy, k
     }, value);
   try {
     // The computer shows under the name its owner chose, as a person can in Settings, Computers.
-    await page.evaluate(() => window.infinitary.devices.rename("this", "Studio"));
+    await page.evaluate(() => window.mikocrew.devices.rename("this", "Studio"));
 
     // Connect the stand-in 1Password and link one credential, as a person does.
     await runFromSearch(app, page, "settings.integrations");

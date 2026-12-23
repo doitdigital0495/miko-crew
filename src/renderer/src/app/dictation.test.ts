@@ -17,7 +17,7 @@ afterEach(() => {
 describe("dictation off", () => {
   it("keeps typed text, drops capture and notices, and refuses recording even with a ready model", () => {
     const micAccess = vi.fn();
-    vi.stubGlobal("window", { infinitary: { voice: { micAccess } } });
+    vi.stubGlobal("window", { mikocrew: { voice: { micAccess } } });
     vi.stubGlobal("cancelAnimationFrame", vi.fn());
     useShellStore.setState({
       inputText: "keep my draft",
@@ -42,7 +42,7 @@ describe("dictation off", () => {
 
   it("does not send a cancelled recording when off is followed immediately by on", async () => {
     const send = vi.fn();
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     vi.stubGlobal("cancelAnimationFrame", vi.fn());
     let resolve!: (text: string) => void;
     const pending = new Promise<string>((done) => {

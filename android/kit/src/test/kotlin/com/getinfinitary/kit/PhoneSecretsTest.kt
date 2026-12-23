@@ -119,7 +119,7 @@ class PhoneSecretsTest {
                 val home = Home(requests.map(::row), listOf(PhoneDecision.rowsFormat))
                 val (secrets, key) = enrolled(home)
                 val answers = requests.zip(boxes).mapNotNull { (request, box) ->
-                    box.answer?.let { json(mapOf("name" to "miko-secret-allow-$request", "values" to it)) }
+                    box.answer?.let { json(mapOf("name" to "inf-secret-allow-$request", "values" to it)) }
                 }
                 val unreadable = boxes.any { it == Box.Other || it == Box.Twice }
                 val ticked = requests.zip(boxes).filter { it.second == Box.Absent || it.second == Box.Ticked }.map { it.first }

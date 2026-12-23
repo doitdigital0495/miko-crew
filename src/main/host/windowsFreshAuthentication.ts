@@ -175,9 +175,7 @@ function bindHello(): Pick<WindowsAuthenticationApi, "helloAvailability" | "hell
     "int32 MikoCrewHelloRequestForWindow(void *self, uintptr_t window, void *message, void *iid, _Out_ void **operation)",
   );
   const GetStatus = koffi.proto("int32 MikoCrewHelloGetStatus(void *self, _Out_ int32 *status)");
-  const GetResults = koffi.proto(
-    "int32 MikoCrewHelloGetResults(void *self, _Out_ int32 *results)",
-  );
+  const GetResults = koffi.proto("int32 MikoCrewHelloGetResults(void *self, _Out_ int32 *results)");
   const Close = koffi.proto("int32 MikoCrewHelloClose(void *self)");
 
   /** The function in an object's table at this slot (IUnknown's three, IInspectable's six, then its own). */

@@ -42,12 +42,11 @@ export const BUNDLE_ID = APP_IDENTITIES[OWN_IDENTITY].bundleId;
 export const APP_BUNDLE = `${APP_IDENTITIES[OWN_IDENTITY].app.release}.app`;
 
 /**
- * Miko Crew's website, every cask's homepage on both taps - and every Linux
- * package's (`docs/linux-packages.md`), whose templates the release contract
- * holds to this - never a repository: the captain's site address
- * (FI3-1780's question 4, INF-12). Homebrew's style wants the slash.
+ * Miko Crew's own page, every cask's homepage and every Linux package's
+ * (`docs/linux-packages.md`), whose templates the release contract holds to
+ * this. It is the repository: Miko Crew has no website of its own.
  */
-export const HOMEPAGE = "https://getinfinitary.com/";
+export const HOMEPAGE = BRAND_REPOSITORY_PAGE;
 
 const CASK_NAMES: Record<UpdateChannel, string> = {
   stable: APP_IDENTITIES[OWN_IDENTITY].app.release,

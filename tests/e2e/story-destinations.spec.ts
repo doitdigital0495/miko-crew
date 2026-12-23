@@ -134,7 +134,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
           await expect(factsStrip(frame).project).toHaveText("meterlab");
         };
         const storyTask = async () =>
-          (await page.evaluate(() => window.infinitary.cards.list())).find(
+          (await page.evaluate(() => window.mikocrew.cards.list())).find(
             (entry) => entry.title === DESTINATION_STORY_TITLE,
           )?.taskId;
         if (note) {
@@ -146,8 +146,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
               async () => {
                 const id = await storyTask();
                 return id
-                  ? (await page.evaluate((task) => window.infinitary.tasks.detail(task), id))
-                      ?.status
+                  ? (await page.evaluate((task) => window.mikocrew.tasks.detail(task), id))?.status
                   : undefined;
               },
               { timeout: 90_000 },
@@ -157,11 +156,11 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
           await expect(card).toBeVisible({ timeout: 45_000 });
           await showsStory();
         }
-        const cards = await page.evaluate(() => window.infinitary.cards.list());
+        const cards = await page.evaluate(() => window.mikocrew.cards.list());
         const savedCard = cards.find((entry) => entry.title === DESTINATION_STORY_TITLE);
         const taskId = savedCard?.taskId;
         if (!taskId) throw new Error("The saved-story card has no task.");
-        const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+        const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
         if (kind === "plain" || kind === "local") {
           expect(detail?.delivery?.prNumber).toBeUndefined();
           expect(detail?.delivery?.prUrl).toBeUndefined();
@@ -193,7 +192,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
         }
         if (!note) await merge.click();
         await expect
-          .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+          .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
           .toMatchObject({ status: "done" });
         if (github) expect(github.merges()).toHaveLength(1);
         if (gitlab) expect(gitlab.merges()).toHaveLength(1);
@@ -211,7 +210,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
           await expect(line).toContainText(mergedWords("", true).trim());
           await expect(line).not.toContainText(MERGE_SETTING_WORDS.project);
           expect(
-            (await page.evaluate(() => window.infinitary.cards.list())).filter(
+            (await page.evaluate(() => window.mikocrew.cards.list())).filter(
               (entry) => entry.title === DESTINATION_STORY_TITLE,
             ),
           ).toHaveLength(1);
@@ -224,7 +223,7 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
           writeFileSync(
             join(evidence, `${kind}-${note ? "note" : "offer"}-merged.json`),
             JSON.stringify(
-              await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId),
+              await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId),
               null,
               2,
             ),

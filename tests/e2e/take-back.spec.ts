@@ -49,13 +49,13 @@ async function start(): Promise<LaunchedApp> {
 }
 
 const send = (page: Page, turn: string | { text: string; replaces: string }) =>
-  page.evaluate((sent) => window.infinitary.conversation.send(sent), turn);
+  page.evaluate((sent) => window.mikocrew.conversation.send(sent), turn);
 
 /** The newest message's id once the core saved the message whose words are `words`. */
 async function newestAsk(page: Page, words: string): Promise<string> {
   const read = () =>
     page.evaluate(async () => {
-      const turn = await window.infinitary.conversation.lastTurn();
+      const turn = await window.mikocrew.conversation.lastTurn();
       return { you: turn?.you, askId: turn?.askId };
     });
   await expect.poll(async () => (await read()).you, { timeout: 30_000 }).toBe(words);
@@ -65,12 +65,12 @@ async function newestAsk(page: Page, words: string): Promise<string> {
 }
 
 const takeBackAsk = (page: Page, askId: string) =>
-  page.evaluate((id) => window.infinitary.conversation.takeBack(id), askId);
+  page.evaluate((id) => window.mikocrew.conversation.takeBack(id), askId);
 
 async function task(page: Page, title: string) {
   return page.evaluate(
     async (wanted) =>
-      (await window.infinitary.tasks.board()).tasks.find((row) => row.title === wanted),
+      (await window.mikocrew.tasks.board()).tasks.find((row) => row.title === wanted),
     title,
   );
 }
@@ -102,7 +102,7 @@ test("a message taken back while its turn reads it files nothing for it", async 
   expect(await takeBackAsk(app.page, askId)).toEqual({ outcome: "refused", reason: "taken-back" });
   // Nothing took effect for the message, yet a taken-back message gets no answer retry or notice.
   expect(requestWith(app, ANSWER_MISSING_OPENING)).toBeUndefined();
-  const cards = await app.page.evaluate(() => window.infinitary.cards.list());
+  const cards = await app.page.evaluate(() => window.mikocrew.cards.list());
   expect(cards.map((card) => card.title)).not.toContain(ANSWER_NOTICE_TITLE);
 });
 
@@ -152,7 +152,7 @@ test("a message taken back after its turn filed a task has the first mate discar
   const newest = app.mockProvider?.requestBodies().at(-1) ?? "";
   expect(newest.split(opening).length - 1).toBe(1);
   expect(await takeBackAsk(app.page, askId)).toEqual({ outcome: "refused", reason: "taken-back" });
-  const turn = await app.page.evaluate(() => window.infinitary.conversation.lastTurn());
+  const turn = await app.page.evaluate(() => window.mikocrew.conversation.lastTurn());
   expect(turn?.takenBack).toBe(true);
 });
 
@@ -175,7 +175,7 @@ test("a replacement takes back the newest message and its words reach the undo",
   await expect.poll(() => requestWith(app, replaced) ?? null, { timeout: 30_000 }).not.toBeNull();
   writeFileSync(testInfo.outputPath("replaced-wake.json"), requestWith(app, replaced) ?? "");
   await waitForFirstmateIdle(app.page);
-  const turn = await app.page.evaluate(() => window.infinitary.conversation.lastTurn());
+  const turn = await app.page.evaluate(() => window.mikocrew.conversation.lastTurn());
   expect(turn?.askId).toBe(second);
   expect(turn?.previous).toMatchObject({ askId: first, takenBack: true });
   expect(await takeBackAsk(app.page, first)).toEqual({ outcome: "refused", reason: "taken-back" });
@@ -219,7 +219,7 @@ test("the revert icon beside the newest message takes it back and its line says 
   );
   await expect(revert).toHaveCount(0);
   // The undo turn read no message: its line stands on the message taken back.
-  const line = await page.evaluate(() => window.infinitary.conversation.lastTurn());
+  const line = await page.evaluate(() => window.mikocrew.conversation.lastTurn());
   writeFileSync(testInfo.outputPath("last-turn-after-revert.json"), JSON.stringify(line));
   expect(line?.reply?.text).toBe(TAKE_BACK_UNDO_LINE);
   await expect(mateBubble(page)).toHaveText(TAKE_BACK_UNDO_LINE);
@@ -260,7 +260,7 @@ test("Up inside the minute marks the draft as replacing the newest message, Esc 
     .poll(async () => (await task(page, title))?.status, { timeout: 30_000 })
     .toBe("dropped");
   await waitForFirstmateIdle(page);
-  const turn = await page.evaluate(() => window.infinitary.conversation.lastTurn());
+  const turn = await page.evaluate(() => window.mikocrew.conversation.lastTurn());
   writeFileSync(testInfo.outputPath("last-turn-after-replace.json"), JSON.stringify(turn));
   expect(turn?.askId).toBe(second);
   expect(turn?.previous).toMatchObject({ askId: first, takenBack: true });
@@ -282,7 +282,7 @@ test("the revert command from search takes back the newest message, and refuses 
   await runFromSearch(app, page, "message.take-back");
   await expect
     .poll(
-      async () => (await page.evaluate(() => window.infinitary.conversation.lastTurn()))?.takenBack,
+      async () => (await page.evaluate(() => window.mikocrew.conversation.lastTurn()))?.takenBack,
     )
     .toBe(true);
   expect(await takeBackAsk(page, askId)).toEqual({ outcome: "refused", reason: "taken-back" });

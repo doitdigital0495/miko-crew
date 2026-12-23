@@ -93,7 +93,7 @@ test("a Claude crew turn shows its card, takes a mid-turn steer, and remains rea
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.cards.list()))
+          (await page.evaluate(() => window.mikocrew.cards.list()))
             .filter((card) => card.title === MOCK_CLAUDE_CARD_TITLE)
             .map((card) => card.awaiting),
         { timeout: 30_000 },
@@ -147,8 +147,8 @@ test("a Claude crew turn shows its card, takes a mid-turn steer, and remains rea
     await test.info().attach("steered-crew-state", {
       body: JSON.stringify(
         {
-          cards: await page.evaluate(() => window.infinitary.cards.list()),
-          board: await page.evaluate(() => window.infinitary.tasks.board()),
+          cards: await page.evaluate(() => window.mikocrew.cards.list()),
+          board: await page.evaluate(() => window.mikocrew.tasks.board()),
           heldRequests: mockProvider?.heldRequests(),
           carryingRequests: carrying.length,
           steerSharesHeldToolResult: carrying.every((body) => body.includes("_held")),

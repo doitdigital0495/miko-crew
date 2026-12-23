@@ -112,7 +112,7 @@ export function FileSettingsWaiting({ repo }: { repo: RepoView }) {
     setError(null);
     try {
       // The applied repository reaches Settings as its repo_configured event.
-      await window.infinitary.repos.applyFileSettings(repo.id, pending.commit);
+      await window.mikocrew.repos.applyFileSettings(repo.id, pending.commit);
     } catch (caught) {
       setError(messageOf(caught));
     } finally {

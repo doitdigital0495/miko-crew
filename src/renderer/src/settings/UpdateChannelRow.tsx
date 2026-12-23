@@ -30,7 +30,7 @@ export function UpdateChannelRow() {
   const state = useUpdateState();
   const { status, channelProblem } = state;
   // A policy that locks or lets go of the channel shows here at once.
-  useEffect(() => window.infinitary.policy.onChange(() => void refreshUpdateStatus()), []);
+  useEffect(() => window.mikocrew.policy.onChange(() => void refreshUpdateStatus()), []);
   const lock = status?.channelLock;
   // A channel the organization locks shows on every kind of copy, a
   // Homebrew or Linux one too, with what that copy follows.

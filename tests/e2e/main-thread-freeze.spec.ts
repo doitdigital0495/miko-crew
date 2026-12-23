@@ -296,11 +296,11 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     const mergeCard = shownCard(page, FREEZE_MERGE_TITLE);
     step("while a change with a required action merged");
     await mergeCard.getByRole("button", { name: MERGE_WORDS.land, exact: true }).click();
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.mikocrew.tasks.board());
     const gaugeId = (await board()).tasks.find((row) => row.key === gaugeKey)?.id;
     if (!gaugeId) throw new Error("The gauge task never reached the board.");
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), gaugeId), {
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), gaugeId), {
         timeout: 30_000,
       })
       .toMatchObject({ status: "done" });

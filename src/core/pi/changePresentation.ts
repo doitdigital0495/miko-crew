@@ -14,6 +14,7 @@ import {
   type RetainedPresentationMedia,
   type StagedChangePresentation,
 } from "@shared/changePresentation";
+import { ANY_SPELLING } from "@shared/codeNames";
 import { APP_FRAME_SCHEME } from "@shared/csp";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import { parseWithZodRefusal } from "@shared/zodRefusal";
@@ -113,6 +114,8 @@ async function readPart(
   return part;
 }
 
+const ACTION_HOOK = new RegExp(`data-${ANY_SPELLING}-action\\b`, "i");
+
 /**
  * Why HTML the merge card draws inside its own body - a free-form part, or
  * a card section's filled or written body - cannot sit there, or undefined.
@@ -120,7 +123,7 @@ async function readPart(
 export function storyPartRefusal(part: string, title: string): string | undefined {
   // The part sits inside the app's own merge card: it carries no question
   // or button, since only the app's merge action answers that card.
-  if (/<\s*(?:input|select|textarea|button|form)\b/i.test(part) || /data-miko-action\b/i.test(part))
+  if (/<\s*(?:input|select|textarea|button|form)\b/i.test(part) || ACTION_HOOK.test(part))
     return "the part is pictures and words only, with no question, field or button; the merge card's one answer is the app's merge action.";
   return lintCardShape({ title, body: part, actions: [] });
 }

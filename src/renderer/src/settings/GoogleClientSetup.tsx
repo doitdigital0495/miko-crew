@@ -72,7 +72,7 @@ export function GoogleClientSetup({
     setKeeping(true);
     setProblem("");
     try {
-      const view = await window.infinitary.integrations.keepClient("google", file);
+      const view = await window.mikocrew.integrations.keepClient("google", file);
       onKept(view);
     } catch (caught) {
       setProblem(messageOf(caught));
@@ -119,7 +119,7 @@ export function GoogleClientSetup({
                 variant="secondary"
                 size="sm"
                 data-integration-setup-page=""
-                onClick={() => void window.infinitary.app.openExternal(GOOGLE_CLIENT_SETUP_PAGE)}
+                onClick={() => void window.mikocrew.app.openExternal(GOOGLE_CLIENT_SETUP_PAGE)}
               >
                 {m.integrationsGoogleSetupOpenPage()}
               </Button>

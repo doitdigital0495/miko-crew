@@ -37,7 +37,7 @@ export function ControllingTab({
           onLeave={() => {
             setLeaving(true);
             // The window starts over as this Mac's own first launch.
-            void window.infinitary.devices.leave().catch(() => setLeaving(false));
+            void window.mikocrew.devices.leave().catch(() => setLeaving(false));
           }}
         />
       )}

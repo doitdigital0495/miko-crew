@@ -326,12 +326,10 @@ test("Secrets needing recovery on a computer that cannot confirm the person says
     // Pressed anyway, nothing asks the system and nothing starts over.
     expect(await read()).toEqual(before);
 
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     desk = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: "Desk PC" } });
     await desk.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(desk.page.locator("[data-remote-control]")).toHaveAttribute(

@@ -4,6 +4,7 @@ import {
   afterMergeWaitWords,
 } from "@shared/afterMerge";
 import { type Card, type CardAction, mergeEffectOf } from "@shared/cards";
+import { ANY_SPELLING } from "@shared/codeNames";
 import * as m from "@shared/i18n/messages.generated";
 import type { RequiredAction } from "@shared/requiredActions";
 import { escapeHtml } from "./prototypeSrcdoc";
@@ -107,11 +108,13 @@ export function stepsWaitForMerge(
   return card.risk !== undefined || card.actions.some((action) => mergeEffectOf(action));
 }
 
+const PLAN_STEPS = new RegExp(`<section\\b[^>]*\\sdata-${ANY_SPELLING}-plan-steps[\\s=>]`);
+
 /**
  * Whether the host drew a plan card's steps for the captain in its body,
  * beside when each part starts (`planStepsPanel` in the core's
  * planPartsStrip.ts). The phone's `PhoneCardPane` reads the same mark.
  */
 export function planStepsInBody(body: string): boolean {
-  return /<section\b[^>]*\sdata-miko-plan-steps[\s=>]/.test(body);
+  return PLAN_STEPS.test(body);
 }

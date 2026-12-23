@@ -81,7 +81,9 @@ test("Ubuntu updates from the row and card keep their worker selected through th
   const beforeRemove = bridge.requests("miko:devices:list").length;
   bridge.answer("miko:devices:list", () => oldRemove.promise);
   useShellStore.setState({ pendingDeviceArrival: { remove: STUDIO.id } });
-  await expect.poll(() => bridge.requests("miko:devices:list").length).toBeGreaterThan(beforeRemove);
+  await expect
+    .poll(() => bridge.requests("miko:devices:list").length)
+    .toBeGreaterThan(beforeRemove);
   received = held<UpdateAnswer>();
   bridge.answer("miko:devices:list", [worker, STUDIO]);
   useShellStore.setState({ pendingDeviceArrival: { update: worker.id } });
@@ -101,7 +103,9 @@ test("Ubuntu updates from the row and card keep their worker selected through th
   const beforeLookup = bridge.requests("miko:devices:list").length;
   bridge.answer("miko:devices:list", () => lookup.promise);
   useShellStore.setState({ pendingDeviceArrival: { update: STUDIO.id } });
-  await expect.poll(() => bridge.requests("miko:devices:list").length).toBeGreaterThan(beforeLookup);
+  await expect
+    .poll(() => bridge.requests("miko:devices:list").length)
+    .toBeGreaterThan(beforeLookup);
   received = held<UpdateAnswer>();
   await selectDevice(worker.id);
   await userEvent.click(

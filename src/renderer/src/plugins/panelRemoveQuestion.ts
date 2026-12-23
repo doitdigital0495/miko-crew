@@ -73,7 +73,7 @@ export function useRemoveFlow(flow: RemoveFlow): RemoveState {
  * chevron, answered in the bar above the message box (`PanelRemoveBar`).
  */
 export const mainRemoveFlow: RemoveFlow = createRemoveFlow((id) =>
-  window.infinitary.plugins.personal.remove(id),
+  window.mikocrew.plugins.personal.remove(id),
 );
 
 export function removablePanel(panel: {

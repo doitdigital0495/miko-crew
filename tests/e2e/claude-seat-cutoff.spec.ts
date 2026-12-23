@@ -64,9 +64,7 @@ import { pressWindowKey, runFromSearch } from "./windowKeys";
 
 /** Every card on the stack, shown or waiting behind the one that is. */
 function cardTitles(page: Page): Promise<string[]> {
-  return page.evaluate(async () =>
-    (await window.infinitary.cards.list()).map((card) => card.title),
-  );
+  return page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.title));
 }
 
 /**
@@ -82,14 +80,14 @@ function tried(mockProvider: MockProviderServer, words: string): number {
 
 async function pauseCard(page: Page, title: string) {
   return page.evaluate(
-    async (wanted) => (await window.infinitary.cards.list()).find((card) => card.title === wanted),
+    async (wanted) => (await window.mikocrew.cards.list()).find((card) => card.title === wanted),
     title,
   );
 }
 
 /** A quota refresh: the moment a paused seat reads its way back. */
 async function refreshQuota(page: Page): Promise<void> {
-  await page.evaluate(() => window.infinitary.quota.refresh());
+  await page.evaluate(() => window.mikocrew.quota.refresh());
 }
 
 /**
@@ -98,7 +96,7 @@ async function refreshQuota(page: Page): Promise<void> {
  */
 async function stillOpen(page: Page): Promise<void> {
   await refreshQuota(page);
-  expect((await page.evaluate(() => window.infinitary.app.firstRun())).gateOpen).toBe(false);
+  expect((await page.evaluate(() => window.mikocrew.app.firstRun())).gateOpen).toBe(false);
   await expect(page.getByRole("textbox", { name: "Task prompt" })).toBeEnabled();
   await expect(page.locator("[data-first-run-gate]")).toHaveCount(0);
 }
@@ -108,7 +106,7 @@ async function stillOpen(page: Page): Promise<void> {
  * to now, named the way the app names its provider.
  */
 async function movedLine(page: Page): Promise<string> {
-  const model = await page.evaluate(() => window.infinitary.settings.getFirstmateModel());
+  const model = await page.evaluate(() => window.mikocrew.settings.getFirstmateModel());
   if (!model) throw new Error("Firstmate has no model.");
   return seatMovedLine({
     provider: catalogEntry(model.provider)?.name ?? model.provider,
@@ -184,7 +182,7 @@ test("a refusal pauses the seat on its own card, and Try Claude again answers th
   expect(tried(mock, words)).toBe(1);
   const refusal = await page.evaluate(
     (model) =>
-      window.infinitary.settings
+      window.mikocrew.settings
         .setFirstmateModel(model)
         .then(() => null)
         .catch((error: Error) => error.message),
@@ -290,7 +288,7 @@ test("a reply under the paused seat's card is kept, and the card stays until the
   const cardId = card?.id ?? "";
   await expect
     .poll(async () =>
-      (await page.evaluate((id) => window.infinitary.cards.thread(id), cardId)).messages.map(
+      (await page.evaluate((id) => window.mikocrew.cards.thread(id), cardId)).messages.map(
         (message) => [message.who, message.text],
       ),
     )
@@ -322,7 +320,7 @@ test("a reply under the paused seat's card is kept, and the card stays until the
   await expect
     .poll(async () => (await pauseCard(back, title))?.ended?.by, { timeout: 30_000 })
     .toBe("firstmate");
-  const thread = await back.evaluate((id) => window.infinitary.cards.thread(id), cardId);
+  const thread = await back.evaluate((id) => window.mikocrew.cards.thread(id), cardId);
   expect(thread.messages.map((message) => [message.who, message.text])).toEqual([
     ["captain", DOWN_CARD_REPLY],
     ["firstmate", DOWN_CARD_ANSWER],
@@ -352,7 +350,7 @@ test("a spent allowance pauses with its reset, asks to move to Codex, and tries 
   expect(tried(mock, words)).toBe(1);
   await stillOpen(page);
   expect(tried(mock, words)).toBe(1);
-  expect(await page.evaluate(() => window.infinitary.settings.getFirstmateModel())).toMatchObject({
+  expect(await page.evaluate(() => window.mikocrew.settings.getFirstmateModel())).toMatchObject({
     provider: "anthropic-claude",
   });
   expect(triedElsewhere(mock, words)).toBe(0);
@@ -363,7 +361,7 @@ test("a spent allowance pauses with its reset, asks to move to Codex, and tries 
   await expect.poll(() => triedElsewhere(mock, words), { timeout: 45_000 }).toBeGreaterThan(0);
   await expect.poll(() => cardTitles(page), { timeout: 45_000 }).toContain(MOCK_ANSWER_TITLE);
   expect(otherSeatRequests(mock)[0]).toContain(SEAT_MOVED_OPENING);
-  expect(await page.evaluate(() => window.infinitary.settings.getFirstmateModel())).toMatchObject({
+  expect(await page.evaluate(() => window.mikocrew.settings.getFirstmateModel())).toMatchObject({
     provider: "openai-codex",
   });
   await expect(feedLine(page, await movedLine(page))).toBeVisible();
@@ -467,7 +465,7 @@ test("a Codex seat that runs out is offered Claude, moves only on the click, and
   launched = await launchClaudeSeat({ mockProvider: mock, withCodex: true, codexPercent: 0 });
   const { page } = launched;
   await page.evaluate(
-    (id) => window.infinitary.settings.setFirstmateModel({ provider: "openai-codex", id }),
+    (id) => window.mikocrew.settings.setFirstmateModel({ provider: "openai-codex", id }),
     starterFor("openai-codex", "high"),
   );
   const words = `sound the channel ${ANSWER_PROMPT_MARKER}`;
@@ -480,7 +478,7 @@ test("a Codex seat that runs out is offered Claude, moves only on the click, and
   await page.screenshot({ path: test.info().outputPath("codex-seat-move-to-claude.png") });
 
   await stillOpen(page);
-  expect(await page.evaluate(() => window.infinitary.settings.getFirstmateModel())).toMatchObject({
+  expect(await page.evaluate(() => window.mikocrew.settings.getFirstmateModel())).toMatchObject({
     provider: "openai-codex",
   });
   expect(tried(mock, words)).toBe(0);
@@ -490,7 +488,7 @@ test("a Codex seat that runs out is offered Claude, moves only on the click, and
   await expect.poll(() => tried(mock, words), { timeout: 45_000 }).toBe(1);
   await expect.poll(() => cardTitles(page), { timeout: 45_000 }).toContain(MOCK_ANSWER_TITLE);
   expect(claudeSeatRequests(mock)[0]).toContain(SEAT_MOVED_OPENING);
-  expect(await page.evaluate(() => window.infinitary.settings.getFirstmateModel())).toMatchObject({
+  expect(await page.evaluate(() => window.mikocrew.settings.getFirstmateModel())).toMatchObject({
     provider: "anthropic-claude",
   });
   await expect(feedLine(page, await movedLine(page))).toBeVisible();

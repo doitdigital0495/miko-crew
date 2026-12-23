@@ -91,7 +91,7 @@ test("Firstmate proposes a project with work, and opening Suggested settings cha
   const title = SETUP_CARD_WORDS.titleWorkFolder(MOCK_PROPOSED_WORK, name);
 
   const deviceId = await test.step("a Mac mini joins to run work", async () => {
-    const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+    const invite = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
     const dataDir = scratchDir("miko-crew-e2e-mini-");
     const joined = await joinHome({
       text: invite.link,
@@ -118,7 +118,7 @@ test("Firstmate proposes a project with work, and opening Suggested settings cha
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.cards.list())).some(
+          (await page.evaluate(() => window.mikocrew.cards.list())).some(
             (card) => card.title === title,
           ),
         { timeout: 30_000 },
@@ -126,7 +126,7 @@ test("Firstmate proposes a project with work, and opening Suggested settings cha
       .toBe(true);
     await showCard(page, title);
     expect(await addedProjects(page)).toHaveLength(0);
-    const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (entry) => entry.title === title,
     );
     expect(card?.author).toBe("host");
@@ -179,7 +179,7 @@ test("Firstmate proposes a project with work, and opening Suggested settings cha
         });
       const [added] = await addedProjects(page);
       if (!added) throw new Error("The project must be on the list");
-      const devices = await page.evaluate(() => window.infinitary.devices.list());
+      const devices = await page.evaluate(() => window.mikocrew.devices.list());
       const told = renderWake({
         facts: {
           kind: "project-setup",
@@ -223,7 +223,7 @@ test("Firstmate proposes a project with work, and opening Suggested settings cha
     const again = await launchApp({ reuseMockProvider: mock, env, userDataDir, homeDir });
     apps.push(again);
     expect(
-      (await again.page.evaluate(() => window.infinitary.repos.list())).find(
+      (await again.page.evaluate(() => window.mikocrew.repos.list())).find(
         (entry) => entry.id === repo.id,
       ),
     ).toMatchObject({
@@ -251,7 +251,7 @@ test("work-first setup card Start adds with suggested settings without opening t
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.mikocrew.cards.list())).some(
           (card) => card.title === title,
         ),
       { timeout: 30_000 },
@@ -284,7 +284,7 @@ test("work-first setup card Start adds with suggested settings without opening t
 
   const [added] = await addedProjects(page);
   if (!added) throw new Error("The project must be on the list");
-  const devices = await page.evaluate(() => window.infinitary.devices.list());
+  const devices = await page.evaluate(() => window.mikocrew.devices.list());
   const told = renderWake({
     facts: {
       kind: "project-setup",
@@ -328,7 +328,7 @@ test("batch project-setup card adds ticked rows with chosen settings, skips unti
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.cards.list())).some(
+          (await page.evaluate(() => window.mikocrew.cards.list())).some(
             (card) => card.title === title,
           ),
         { timeout: 30_000 },
@@ -336,7 +336,7 @@ test("batch project-setup card adds ticked rows with chosen settings, skips unti
       .toBe(true);
     await showCard(page, title);
     expect(await addedProjects(page)).toHaveLength(0);
-    const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (entry) => entry.title === title,
     );
     expect(card?.author).toBe("host");
@@ -441,7 +441,7 @@ test("batch project-setup card Not now declines the whole set without adding any
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.mikocrew.cards.list())).some(
           (card) => card.title === title,
         ),
       { timeout: 30_000 },

@@ -37,7 +37,7 @@ import { pressKey, runFromSearch, typeInto, typeToOption, untilFocused } from ".
  *   refused by the small action each one means.
  * - Data: the stand-in integration's notes (`providers/standInNotes.ts`),
  *   broad or split by its folder's `notes.txt`.
- * - Completion signal: `window.infinitary.integrations.list()` answers the
+ * - Completion signal: `window.mikocrew.integrations.list()` answers the
  *   rules, the rows draw them, and `ran.jsonl` holds the calls that ran.
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; the app, its folder and the stand-in's folder
@@ -85,7 +85,7 @@ function profile() {
 const rules = (page: Page) =>
   page.evaluate(async () =>
     Object.fromEntries(
-      (await window.infinitary.integrations.list()).integrations
+      (await window.mikocrew.integrations.list()).integrations
         .find((row) => row.id === "stand-in")
         ?.actions.map((action) => [action.name, action.rule]) ?? [],
     ),
@@ -198,7 +198,7 @@ test("choices saved for broad actions carry over, and a crewmate's old names fol
   const at = profile();
   const before = await at.start("broad");
   await before.page.evaluate(async () => {
-    const { integrations } = window.infinitary;
+    const { integrations } = window.mikocrew;
     await integrations.rule("stand-in", "read_notes", true);
     await integrations.rule("stand-in", "change_notes", true);
     await integrations.configure("stand-in", { actions: { share_notes: false } });
@@ -220,8 +220,8 @@ test("choices saved for broad actions carry over, and a crewmate's old names fol
   expect(await rules(updated.page)).toEqual(carried);
   // The person's later choice, which the next start leaves as it is.
   await updated.page.evaluate(async () => {
-    await window.infinitary.integrations.configure("stand-in", { actions: { share_note: true } });
-    await window.infinitary.integrations.rule("stand-in", "search_notes", false);
+    await window.mikocrew.integrations.configure("stand-in", { actions: { share_note: true } });
+    await window.mikocrew.integrations.rule("stand-in", "search_notes", false);
   });
 
   const { page } = await at.start("split");
@@ -236,7 +236,7 @@ test("choices saved for broad actions carry over, and a crewmate's old names fol
     "Rename a note",
     await page.evaluate(
       async () =>
-        (await window.infinitary.integrations.list()).integrations.find(
+        (await window.mikocrew.integrations.list()).integrations.find(
           (row) => row.id === "stand-in",
         )?.name ?? "",
     ),
@@ -244,7 +244,7 @@ test("choices saved for broad actions carry over, and a crewmate's old names fol
   await expect
     .poll(
       () =>
-        page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title)),
+        page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.title)),
       { timeout: 60_000 },
     )
     .toContain(title);

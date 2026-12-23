@@ -83,7 +83,7 @@ test("Usage shows the recorded model usage and keeps the chosen unit, all from t
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+            (await page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
               .usageUnit,
         )
         .toBe("tokens");
@@ -131,7 +131,7 @@ test("Usage shows the recorded model usage and keeps the chosen unit, all from t
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+            (await page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
               .usageUnit,
         )
         .toBe("usd");

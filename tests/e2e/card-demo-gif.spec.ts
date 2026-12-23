@@ -80,7 +80,7 @@ test.afterAll(async () => {
 test("the host refuses a GIF that loops and keeps the one that plays once, shown as its poster and a Play button", async () => {
   const { page, userDataDir } = launched;
   await showCard(page, GIF_DEMO_CARD_TITLE);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   const shown = cards.filter((card) => card.title === GIF_DEMO_CARD_TITLE);
   // One card: the first offer, whose GIF loops, never went up.
   expect(shown).toHaveLength(1);

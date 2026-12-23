@@ -3,7 +3,10 @@ import { parseInvokeRequest } from "@shared/ipc";
 import { type TaskBrowserSize, taskBrowserFrameSchema } from "@shared/taskBrowser";
 
 /** The three requests a window's view of a task's browser makes. */
-export type BrowserWatchChannel = "miko:browser:watch" | "miko:browser:unwatch" | "miko:browser:size";
+export type BrowserWatchChannel =
+  | "miko:browser:watch"
+  | "miko:browser:unwatch"
+  | "miko:browser:size";
 
 export function isBrowserWatchChannel(channel: string): channel is BrowserWatchChannel {
   return (

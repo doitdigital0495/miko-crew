@@ -55,7 +55,7 @@ async function drawsTheFirstMatesPanels(page: Page, workspace: string): Promise<
     await expect(page.locator('[data-side-panel="shaky"]')).toBeVisible({ timeout: 60_000 });
     await expect(panelBody(page, "shaky").locator("[data-fixture]")).toHaveText(SHAKY_LINE);
     expect(
-      (await page.evaluate(() => window.infinitary.plugins.personal.list())).extensions.map(
+      (await page.evaluate(() => window.mikocrew.plugins.personal.list())).extensions.map(
         (extension) => extension.id,
       ),
     ).toEqual(PANELS);
@@ -65,7 +65,7 @@ async function drawsTheFirstMatesPanels(page: Page, workspace: string): Promise<
     const panel = page.locator('[data-side-panel="open-items"]');
     await expect(panel).toHaveCount(0);
     const filled = await page.evaluate(() =>
-      window.infinitary.plugins.invoke("open-items", "fill", ["alpha", "beta", "gamma"]),
+      window.mikocrew.plugins.invoke("open-items", "fill", ["alpha", "beta", "gamma"]),
     );
     expect(filled).toEqual({ ok: true, result: { filled: 3, host: "string" } });
     await expect(panel).toBeVisible();
@@ -124,8 +124,8 @@ export default function Panel({ reads }: PanelProps) {
  */
 async function readsItsOwnLook(home: Page, page: Page, workspace: string): Promise<void> {
   await test.step("a panel reading settings follows this window's look and the first mate's notifications", async () => {
-    await home.evaluate(() => window.infinitary.settings.setNotifications(false));
-    const homeLook = await home.evaluate(() => window.infinitary.settings.getAppearance());
+    await home.evaluate(() => window.mikocrew.settings.setNotifications(false));
+    const homeLook = await home.evaluate(() => window.mikocrew.settings.getAppearance());
     const dir = join(workspace, LOOK_PANEL);
     mkdirSync(dir, { recursive: true });
     writeFileSync(
@@ -142,15 +142,15 @@ async function readsItsOwnLook(home: Page, page: Page, workspace: string): Promi
     const look = panelBody(page, LOOK_PANEL).locator("[data-look]");
     await expect(look).toHaveText(LOOK_AT_START, { timeout: 60_000 });
     await page.evaluate(async () => {
-      const own = await window.infinitary.settings.getAppearance();
-      await window.infinitary.settings.setAppearance({
+      const own = await window.mikocrew.settings.getAppearance();
+      await window.mikocrew.settings.setAppearance({
         ...own,
         theme: "light",
         ambientMusic: true,
       });
     });
     await expect(look).toHaveText(LOOK_CHANGED);
-    expect(await home.evaluate(() => window.infinitary.settings.getAppearance())).toEqual(homeLook);
+    expect(await home.evaluate(() => window.mikocrew.settings.getAppearance())).toEqual(homeLook);
   });
 }
 
@@ -202,7 +202,7 @@ test("a window on another computer draws the panels of the first mate it control
   let air: LaunchedApp | undefined;
   try {
     await expect(pro.page.locator('[data-side-panel="shaky"]')).toBeVisible({ timeout: 60_000 });
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
     const { page } = air;
     await expect(page.locator('[data-first-run-gate="open"]')).toBeVisible();

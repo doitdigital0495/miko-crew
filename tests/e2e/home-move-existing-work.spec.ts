@@ -168,7 +168,7 @@ test("existing work at the SSH destination of a home move", async () => {
     await expect
       .poll(() => runner?.state().contact, { timeout: FIRST_CONTACT_TIMEOUT_MS })
       .toBe("in-reach");
-    const before = await old.page.evaluate((id) => window.infinitary.tasks.detail(id), task);
+    const before = await old.page.evaluate((id) => window.mikocrew.tasks.detail(id), task);
     expect(before).toMatchObject({ status: "active" });
     await resizeWindow(old.app, old.page, { width: 1200, height: 800 });
     await openDevices(old.page);
@@ -199,7 +199,7 @@ test("existing work at the SSH destination of a home move", async () => {
     // One computer: the service's device is gone from the list, and its task runs here.
     expect(
       await home.page.evaluate(
-        async (id) => (await window.infinitary.devices.list()).find((device) => device.id === id),
+        async (id) => (await window.mikocrew.devices.list()).find((device) => device.id === id),
         grant.deviceId,
       ),
     ).toBeUndefined();
@@ -220,7 +220,7 @@ test("existing work at the SSH destination of a home move", async () => {
     );
     // The service's subscription is the first mate's own, under the same id.
     expect(
-      (await home.page.evaluate(() => window.infinitary.accounts.list())).map(
+      (await home.page.evaluate(() => window.mikocrew.accounts.list())).map(
         (account) => account.id,
       ),
     ).toContain(CODEX_ACCOUNT);

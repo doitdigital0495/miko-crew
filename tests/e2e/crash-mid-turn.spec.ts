@@ -78,7 +78,7 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
       await expect.poll(() => deliveries().length, { timeout: 60_000 }).toBe(1);
       await expect.poll(() => mockProvider.heldRequests()).toBe(1);
       task = await app.page.evaluate(async (title) => {
-        const found = (await window.infinitary.tasks.board()).tasks.find((t) => t.title === title);
+        const found = (await window.mikocrew.tasks.board()).tasks.find((t) => t.title === title);
         return { id: found?.id ?? "", key: found?.key ?? "" };
       }, TITLE);
     });

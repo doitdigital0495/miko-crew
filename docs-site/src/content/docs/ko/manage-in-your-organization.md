@@ -1,41 +1,41 @@
 ---
 source:
   start:
-    "996347c04e756ac3"
+    "1d6f0ce589e3c883"
   "#what-you-can-turn-off":
-    "76b616b8e61f2914"
+    "c3cc2222332dcdb9"
   "#allow-only-some-kinds-of-remote-connection":
     "7fd06f337df30086"
   "#ask-the-person-before-another-device-drives-a-computer":
-    "afd182ab4ca0e4e3"
+    "c59de2616818d099"
   "#approval-modes-and-automatic-review":
     "66c1a478bc69b9e8"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
-    "b8d462f8e5666041"
+    "f5f489c91234926a"
   "#allow-only-some-mcp-servers":
-    "f4eca0dd4a180786"
+    "39591e9727aa6f41"
   "#the-addresses-of-miko-crews-own-mcp-connections":
-    "4c5abda72eb12768"
+    "b17270c1c624fc47"
   "#mcp-servers-on-this-computer":
-    "b192c7f15c4bcc97"
+    "0257b4e18a2e4e5c"
   "#turn-off-skills-and-the-persons-own-resources":
-    "5fe18e9916fc6466"
+    "dbbbbe90fcbffbe4"
   "#limit-what-the-crews-browser-opens":
     "4f28b2714f8f4613"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#allow-runbooks-and-panels-only-from-places-you-choose":
-    "b9786bafc9b58378"
+    "a0aaea66f52a6074"
   "#download-the-samples":
     "08f91a2323145966"
   "#where-the-policy-lives":
-    "02e77818291fbab3"
+    "8a49d09f80b59470"
   "#on-a-mac":
     "645ff194b2de3ae1"
   "#on-windows":
-    "c23dbab501f94316"
+    "a46e9f8ca7b2fde6"
   "#on-linux-or-as-a-file-on-any-computer":
     "eaa7155044bb5e4b"
   "#the-strictest-value-wins":
@@ -45,33 +45,33 @@ source:
   "#what-the-address-answers":
     "4d92d93e26ab946a"
   "#how-each-computer-reads-it":
-    "191d5d4a4676b70b"
+    "db14075d1d9f97cd"
   "#what-people-see-on-a-managed-computer":
-    "d2f56843eb094f5c"
+    "c2d41335ce563c33"
   "#what-the-keys-leave-out":
-    "cd605f70e0780c4b"
+    "7b93e2dbb48e464c"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
-    "f8a79c67f5187092"
+    "49739d0076834062"
   "#the-managed-settings-file":
-    "79c91f2078ffd095"
+    "295633f80b4121ad"
   "#keep-the-collectors-token-out-of-the-file":
-    "3e2e6bce455f7caa"
+    "93e8f3e6a9ef470d"
   "#what-arrives":
-    "89c997088b75a360"
+    "929ea7fc3de68921"
   "#the-audit-events":
-    "4fdab5b94a3bacad"
+    "8abcad66d68bd04a"
   "#forward-audit-events-to-your-siem":
-    "abc321695ed3b305"
+    "89c48ccf46b0e4fb"
   "#notice-a-computer-that-stops-reporting":
-    "bab1f76afa9a90de"
+    "75b1c3455d39dc60"
   "#what-the-audit-log-leaves-out":
     "b8c39dcd133b423f"
   "#miko-crew-is-its-own-harness":
-    "d9d106eb6360d399"
+    "c06cfa972243a2f0"
   "#carry-over-a-claude-code-or-codex-policy":
-    "574e2da20251fd52"
+    "f7f0e8d2b3d20afd"
   "#what-claude-code-and-antigravity-still-enforce":
-    "906c4068edf75cdb"
+    "dba99cbbaee5bf9e"
 title: 조직에서 Miko Crew 관리하기
 description: 관리자용. 관리하는 컴퓨터에서 선원들의 브라우저, 원격 접근, 진단, 각 사람의 사용량 보고를 Mac 프로파일, Windows 그룹 정책 또는 정책 파일로 끄고, 선원들의 브라우저가 여는 사이트와 로그인하는 계정을 제한하고, 다른 기기가 컴퓨터를 조작하기 전에 허용을 받도록 하고, 선원들이 스스로 하는 범위를 제한하고, 선원들의 각 동작 전에 자체 훅을 실행하고, 선원들이 닿는 MCP 서버, 읽는 스킬, 런북과 패널을 가져오는 곳을 제한하고, 사용량, 오류, 감사 로그를 자체 컬렉터로 보내요.
 ---
@@ -244,7 +244,7 @@ Claude에서는 Claude Code 자체의 관리형 설정에도 있는 훅을 Claud
 어느 한 곳이라도 거부한 도구는 거부됩니다.
 도구 이름에도 `*`를 쓸 수 있으므로, `delete_*`는 이름이 `delete_`로 시작하는 모든 도구를 거부합니다.
 Notion, Linear, Atlassian, Slack, Google 서비스도 MCP 서버로 연결되며, `https://mcp.slack.com/mcp`, `https://gmailmcp.googleapis.com/mcp/v1` 같은 주소로 대조됩니다.
-Outlook은 주소가 아니라 명령으로 대조됩니다. 회사 또는 학교 계정은 입력한 테넌트 그대로 `["miko-crew-outlook-mcp", "--tenant", "contoso.com"]`, 개인 계정은 `["miko-crew-outlook-mcp", "--personal"]`입니다.
+Outlook은 주소가 아니라 명령으로 대조됩니다. 회사 또는 학교 계정은 입력한 테넌트 그대로 `["infinitary-outlook-mcp", "--tenant", "contoso.com"]`, 개인 계정은 `["infinitary-outlook-mcp", "--personal"]`입니다.
 `allowedMcpServers`가 설정되어 있는 동안에는 `PATH`나 다른 코드를 불러오는 변수(예: `NODE_OPTIONS`, `LD_PRELOAD`, `DYLD_INSERT_LIBRARIES`)를 설정하는 명령이 거부되므로, 목록에 있는 명령은 자기 프로그램만 실행합니다.
 목록에 없는 서버는 추가할 수 없고, 이전에 추가한 서버는 멈추고 **조직이 차단함**으로 표시됩니다. 키와 로그인은 그 사람이 제거하거나 관리자가 허용할 때까지 유지됩니다.
 목록이 Google의 서비스를 하나도 허용하지 않으면 Google 행은 **조직이 차단함**으로 표시되고 로그인은 유지됩니다. 목록이 일부를 허용하는 동안에는 나머지 서비스에 대한 크루의 작업이 거부됩니다.

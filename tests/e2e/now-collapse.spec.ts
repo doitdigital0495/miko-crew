@@ -100,7 +100,7 @@ test("a task with parts collapses and expands by keys and by command, and stays 
     const row = (id: string) => list().locator(`[data-now-row="${id}"]`);
     const fold = () => list().locator('[data-now-fold="cl-plan"]');
     const focused = (id: string) => list().locator(`[data-now-row="${id}"]:focus`);
-    const planKey = (await page.evaluate(() => window.infinitary.tasks.detail("cl-plan"))).key;
+    const planKey = (await page.evaluate(() => window.mikocrew.tasks.detail("cl-plan"))).key;
     const collapsedNow = async () => {
       await expect(row("cl-ship")).toHaveCount(0);
       await expect(row("cl-phone")).toHaveCount(0);

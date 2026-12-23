@@ -1,11 +1,11 @@
 ---
 source:
   start:
-    "b6bc5f5a6c9284e0"
+    "5a177f6b3206d320"
   "#ask-a-question-or-report-a-problem":
     "92b38c460f7a2f93"
   "#send-feedback-from-the-app":
-    "58ebcfa3f4b193ef"
+    "340e6b454c89e34b"
   "#follow-the-news":
     "2ce12bfdc0be7500"
   "#report-a-security-issue":

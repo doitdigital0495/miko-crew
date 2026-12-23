@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "92b4fe206b063c18"
+    "52b1633c393565a3"
   "#what-your-first-mate-does":
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
@@ -13,15 +13,15 @@ source:
   "#add-pictures-and-files":
     "db34374a8b8bda8c"
   "#talk-instead-of-typing":
-    "3adc744187b46873"
+    "e0453815b6e9e9fe"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
     "4b139bdd46dd4da0"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "990b1a5573480551"
   "#keep-its-computer-on":
-    "08c683de7b7b2fe4"
+    "5ff8ef7d67599d09"
 title: 일등항해사
 description: 일등항해사가 누구인지, 무엇을 하고 무엇을 하지 않는지, 어떻게 이야기하는지, 그리고 일등항해사가 답할 때 쓰는 모델을 고르는 방법이에요.
 ---

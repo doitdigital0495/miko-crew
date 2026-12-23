@@ -53,9 +53,7 @@ describe("the renewal record file", () => {
   });
 
   it("serializes appends that arrive together", async () => {
-    const record = new ClaudeRenewalRecord(
-      join(scratchDir("miko-crew-renewals-race-"), "r.jsonl"),
-    );
+    const record = new ClaudeRenewalRecord(join(scratchDir("miko-crew-renewals-race-"), "r.jsonl"));
     await Promise.all([1, 2, 3, 4, 5].map((n) => record.append(line(n))));
     expect((await record.read()).map((each) => each.ms)).toEqual([1, 2, 3, 4, 5]);
   });

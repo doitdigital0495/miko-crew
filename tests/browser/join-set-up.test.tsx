@@ -56,7 +56,10 @@ test("a Mac leads with set up from the first mate's computer, its private addres
     const aside = await shown("[data-join-set-up]");
     expect(aside.textContent).toContain(m.devicesJoinSetUpHead());
     // The addresses are read at once and the keys beside them, not after them.
-    expect(bridge.requests("miko:devices:set-up-here").slice(-2)).toEqual([["addresses"], ["keys"]]);
+    expect(bridge.requests("miko:devices:set-up-here").slice(-2)).toEqual([
+      ["addresses"],
+      ["keys"],
+    ]);
     const addresses = [...aside.querySelectorAll<HTMLElement>("[data-join-set-up-address]")];
     expect(addresses.map((line) => line.querySelector("code")?.textContent)).toEqual([
       `${here.user}@${here.privateAddress}`,

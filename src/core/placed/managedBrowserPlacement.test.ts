@@ -553,7 +553,9 @@ it.each([false, true])(
       await vi.advanceTimersByTimeAsync(0);
       expect(failed).toHaveBeenCalledExactlyOnceWith(expect.any(NotOpenThere));
       expect(returned).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ ok: false }));
-      expect(ask.mock.calls.map(([, channel]) => channel)).not.toContain("miko:task-browser:reopen");
+      expect(ask.mock.calls.map(([, channel]) => channel)).not.toContain(
+        "miko:task-browser:reopen",
+      );
       expect(staying).not.toHaveBeenCalled();
       reported = true;
       browsers.policyChanged(device);

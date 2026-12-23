@@ -158,7 +158,7 @@ test("a project on a plain Git host: the work is sent up, the card names it ther
   // The seam found the sent-up working copy with no checks, and the scripted
   // crew explicitly declared it ready before offering the completion card.
   await expect(shownCard(page, MOCK_SENT_UP_CARD_TITLE)).toBeVisible({ timeout: 45_000 });
-  const board = await page.evaluate(() => window.infinitary.tasks.board());
+  const board = await page.evaluate(() => window.mikocrew.tasks.board());
   const task = board.tasks.find((row) => row.title === title);
   expect(task).toBeDefined();
   const branch = task?.repo?.branch ?? "";
@@ -198,12 +198,9 @@ test("a project on a plain Git host: the work is sent up, the card names it ther
   await expect(putInLine(page, task?.key as string)).toBeVisible({ timeout: 30_000 });
   expect(git("-C", bare, "rev-parse", "refs/heads/main")).toBe(sentUp);
   await expect
-    .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), task?.id as string))
+    .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), task?.id as string))
     .toMatchObject({ status: "done", closedReason: "merged" });
-  const detail = await page.evaluate(
-    (id) => window.infinitary.tasks.detail(id),
-    task?.id as string,
-  );
+  const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), task?.id as string);
   // INF-1555 F1, the captain's split choice: no hosted checks is a fact, not an invented passing result.
   expect(detail?.delivery).toMatchObject({
     changeLabel: branch,
@@ -212,7 +209,7 @@ test("a project on a plain Git host: the work is sent up, the card names it ther
   expect(detail?.delivery).not.toHaveProperty("crewVerdict");
   expect(detail?.delivery?.ci).toBeUndefined();
   expect(detail?.delivery?.prNumber).toBeUndefined();
-  const feed = (await page.evaluate(() => window.infinitary.feed.recent()))
+  const feed = (await page.evaluate(() => window.mikocrew.feed.recent()))
     .map((line) => line.text)
     .join("\n");
   expect(feed).not.toMatch(/\bgh\b|GitHub|PR merge blocked/);

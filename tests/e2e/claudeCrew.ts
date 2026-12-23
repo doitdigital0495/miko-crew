@@ -239,26 +239,26 @@ export async function launchClaudeCrew(
   const { page } = launched;
   const slotted = () =>
     page.evaluate(async (key) => {
-      const view = await window.infinitary.models.slots();
+      const view = await window.mikocrew.models.slots();
       return view.models.find((model) => `${model.provider}/${model.id}` === key)?.slots ?? null;
     }, FIRSTMATE_MODEL_KEY);
   // The model has to be in the pool before it can take a slot.
   await expect.poll(slotted, { timeout: 30_000 }).not.toBeNull();
   await page.evaluate(
-    (key) => window.infinitary.models.setSlotMembership(key, "medium", true),
+    (key) => window.mikocrew.models.setSlotMembership(key, "medium", true),
     FIRSTMATE_MODEL_KEY,
   );
   await expect.poll(slotted).toEqual(["medium"]);
   await page.evaluate((key) => {
     const [provider, ...rest] = key.split("/");
-    return window.infinitary.settings.setFirstmateModel({
+    return window.mikocrew.settings.setFirstmateModel({
       provider: provider as string,
       id: rest.join("/"),
     });
   }, FIRSTMATE_MODEL_KEY);
   // The window re-reads the first-run gate on each quota push (it follows
   // every account change); a slot change pushes none, so ask for one.
-  await page.evaluate(() => window.infinitary.quota.refresh());
+  await page.evaluate(() => window.mikocrew.quota.refresh());
   await mainProcessSettled(launched.app);
   return launched;
 }

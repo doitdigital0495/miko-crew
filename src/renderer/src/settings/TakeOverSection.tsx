@@ -51,7 +51,7 @@ export function useTakeOver(firstMate?: string, asked = false): TakeOverAsk {
     onTakeOver: () => {
       setTaking(true);
       // On success the window starts over as this computer's own first mate.
-      void window.infinitary.devices
+      void window.mikocrew.devices
         .takeOver(firstMate)
         .then((outcome) => {
           if (!outcome.ok) setSaid(outcome.text);
@@ -271,7 +271,7 @@ export function KeepHomeQuestion({
   const keep = (choice: string) => {
     setKeeping(choice);
     setSaid(null);
-    void window.infinitary.devices.standby
+    void window.mikocrew.devices.standby
       .keepHome(choice)
       .then((answer) => setSaid(answer.text))
       .catch(() => setSaid(m.settingsKeepHomeFailed()))

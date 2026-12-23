@@ -15,7 +15,7 @@ import { pressKey, pressWindowKey } from "./windowKeys";
 // works from the keyboard (AGENTS.md).
 
 function hooksView(page: Page) {
-  return page.evaluate(() => window.infinitary.settings.getHooks());
+  return page.evaluate(() => window.mikocrew.settings.getHooks());
 }
 
 async function openGeneral(page: Page, app: Parameters<typeof pressWindowKey>[0]) {

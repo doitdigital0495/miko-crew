@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { channelIn, OWN_SPELLING, type Spelling } from "./codeNames";
 
 /**
  * What the first mate asks of a window's own computer (docs/view.md, "What
@@ -70,6 +71,20 @@ export const windowAnswerSchema = z.discriminatedUnion("ok", [
   z.strictObject({ ok: z.literal(false), message: z.string().min(1).max(400) }),
 ]);
 export type WindowAnswer = z.infer<typeof windowAnswerSchema>;
+
+/** An ask as it arrived, whose channel a first mate of an older version names in that version's spelling. */
+export function readWindowAsk(payload: unknown) {
+  return windowAskSchema.safeParse(askSpelled(payload, OWN_SPELLING));
+}
+
+/** An ask with the channel it names as a window that reads `spelling` knows it. */
+export function askSpelled(payload: unknown, spelling: Spelling): unknown {
+  if (typeof payload !== "object" || payload === null || !("channel" in payload)) return payload;
+  const { channel } = payload;
+  return typeof channel === "string"
+    ? { ...payload, channel: channelIn(channel, spelling) }
+    : payload;
+}
 
 /** How long the first mate waits for a window's answer before saying it did not come. */
 export const WINDOW_ANSWER_WAIT_MS = 30_000;

@@ -208,8 +208,7 @@ function seededReplay(): string {
 async function boardTask(page: Page, title: string): Promise<{ id: string; key: string }> {
   const key = await taskKey(page, title);
   const id = await page.evaluate(
-    async (wanted) =>
-      (await window.infinitary.tasks.board()).tasks.find((t) => t.key === wanted)?.id,
+    async (wanted) => (await window.mikocrew.tasks.board()).tasks.find((t) => t.key === wanted)?.id,
     key,
   );
   if (!id) throw new Error(`No task ${key} on the board.`);
@@ -217,7 +216,7 @@ async function boardTask(page: Page, title: string): Promise<{ id: string; key: 
 }
 
 const detailOf = (page: Page, id: string): Promise<TaskDetail> =>
-  page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
 
 async function crewmateByKeys(page: Page): Promise<void> {
   const { strip, selected } = taskTabs(page);
@@ -414,7 +413,7 @@ test("a line typed in the Crewmate tab steers a Claude crewmate mid-turn, queued
         .poll(() =>
           page.evaluate(
             async (id) =>
-              (await window.infinitary.cards.list()).find((card) => card.taskId === id)?.awaiting,
+              (await window.mikocrew.cards.list()).find((card) => card.taskId === id)?.awaiting,
             task.id,
           ),
         )

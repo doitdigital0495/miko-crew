@@ -23,10 +23,10 @@ function take(value: KeyReminders): void {
 }
 
 function follow(): void {
-  if (following || typeof window === "undefined" || !window.infinitary) return;
+  if (following || typeof window === "undefined" || !window.mikocrew) return;
   following = true;
-  window.infinitary.keyboard.onReminders(take);
-  void window.infinitary.keyboard
+  window.mikocrew.keyboard.onReminders(take);
+  void window.mikocrew.keyboard
     .reminders()
     .then(take)
     .catch(() => {});
@@ -50,7 +50,7 @@ export function useKeyReminders(): KeyReminders {
 }
 
 export async function setKeyReminders(change: KeyReminderChange): Promise<void> {
-  take(await window.infinitary.keyboard.setReminders(change));
+  take(await window.mikocrew.keyboard.setReminders(change));
 }
 
 const panelClicks = new Set<(id: AnyCommandId) => void>();

@@ -331,7 +331,7 @@ test("⌘F finds words across a card's title, body, folded section and thread", 
       // A revision the host writes into the shown card is found again: the
       // strip, updated in place, now holds two matches, and the current one
       // keeps its place.
-      const cards = await page.evaluate(() => window.infinitary.cards.list());
+      const cards = await page.evaluate(() => window.mikocrew.cards.list());
       const revised = cards.map((card) =>
         card.id === "card-find-neighbor"
           ? { ...card, body: card.body.replace(NEIGHBOR_FACTS, `${NEIGHBOR_FACTS}, keyboard map`) }

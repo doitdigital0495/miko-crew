@@ -85,7 +85,7 @@ test.afterAll(async () => {
 test("the host refuses a recording with pictures as sound and keeps the clip, shown as a Listen button with its length", async () => {
   const { page, userDataDir } = launched;
   await showCard(page, SOUND_CARD_TITLE);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   const shown = cards.filter((card) => card.title === SOUND_CARD_TITLE);
   // One card: the first offer, whose sound held pictures, never went up.
   expect(shown).toHaveLength(1);

@@ -61,7 +61,7 @@ test("only programs fold their parts in Activity and the board, and Find keeps a
       await expect.poll(() => laneCount(app.page, "backlog")).toBe(3);
       await expect(activityFrame(app.page).locator(`[data-feed-key="${root.key}"]`)).toHaveCount(1);
       await expect(activityFrame(app.page).locator("[data-feed-row]")).toHaveCount(3);
-      const feed = await app.page.evaluate(() => window.infinitary.feed.recent());
+      const feed = await app.page.evaluate(() => window.mikocrew.feed.recent());
       expect(feed.filter((line) => line.taskKey === root.key)).toHaveLength(1);
       expect(feed.find((line) => line.taskKey === root.key)?.text).toContain("0/29 parts done");
       const find = boardEntry(app.page).locator("[data-board-find]");

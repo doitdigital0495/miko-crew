@@ -199,7 +199,7 @@ test("Enter leaves card search open when the selected card ends", async () => {
     const selected = picker.rows.first();
     await expect(selected).toHaveAttribute("data-command-card", "release-checklist");
     await expect(selected).toHaveAttribute("aria-selected", "true");
-    await page.evaluate(() => window.infinitary.cards.noteDone("release-checklist"));
+    await page.evaluate(() => window.mikocrew.cards.noteDone("release-checklist"));
     await expect(picker.rows).toHaveCount(2);
     await expect(picker.rows.first()).toHaveAttribute("data-command-card", "pricing-review");
     await page.keyboard.press("Enter");

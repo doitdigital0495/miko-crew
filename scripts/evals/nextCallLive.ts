@@ -267,7 +267,7 @@ export async function nextCallOnce(
       settingSources: [],
       strictMcpConfig: true,
       systemPrompt: place.system,
-      mcpServers: { infinitary: claudeToolServer(tools) } as never,
+      mcpServers: { mikocrew: claudeToolServer(tools) } as never,
       model: input.model,
       ...(fork.effort ? { effort: fork.effort as never } : {}),
       maxTurns: MAX_TURNS,

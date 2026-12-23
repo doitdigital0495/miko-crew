@@ -77,7 +77,7 @@ test("a panel's integration call asks the captain once, and Always allow by keys
 
   const place = await page.evaluate(
     async () =>
-      (await window.infinitary.integrations.list()).integrations.find(
+      (await window.mikocrew.integrations.list()).integrations.find(
         (entry) => entry.id === "stand-in",
       )?.name ?? "",
   );
@@ -86,7 +86,7 @@ test("a panel's integration call asks the captain once, and Always allow by keys
   const approvals = () =>
     page.evaluate(
       async (wanted) =>
-        (await window.infinitary.cards.list()).filter((card) => card.title === wanted).length,
+        (await window.mikocrew.cards.list()).filter((card) => card.title === wanted).length,
       title,
     );
 

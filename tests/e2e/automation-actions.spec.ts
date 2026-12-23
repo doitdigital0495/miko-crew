@@ -67,7 +67,7 @@ test("Settings → Automation's changes and the first mate's take one path and n
     const { page } = app;
     const rules = () =>
       page.evaluate(async () => {
-        const list = await window.infinitary.automation.list();
+        const list = await window.mikocrew.automation.list();
         return Object.fromEntries(list.rules.map((rule) => [rule.id, rule.state]));
       });
     // Each ask ends on the first mate's answer, never on the character looking idle,

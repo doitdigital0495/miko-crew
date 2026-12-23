@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9049a0f0cef107e9"
+    "b99df468e9ce2766"
   "#a":
     "b26f416c8da4462a"
   "#activity":
@@ -27,13 +27,13 @@ source:
   "#checks":
     "e542e50d6aa8029f"
   "#command-search":
-    "001dfbc63854a9cf"
+    "afa507efb72ae8e7"
   "#computer-that-runs-work":
     "82b7a5cbc6db7522"
   "#computer-where-your-first-mate-lives":
-    "83a7f690d4e71aa8"
+    "467090044c19a51e"
   "#controlling":
-    "25ff0e7c86001454"
+    "61c517baefc8252e"
   "#copy-of-your-first-mate":
     "be61dea015d1c5e3"
   "#crews-browser":
@@ -49,7 +49,7 @@ source:
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
-    "1842816336fe15b9"
+    "c8a187bd9911f62d"
   "#focus":
     "40779bbd8e3a0ab7"
   "#h":
@@ -79,7 +79,7 @@ source:
   "#o":
     "3a90b48b16f0c6f5"
   "#out-of-reach":
-    "bc6e8109702271f6"
+    "cee580ffd46b8b40"
   "#p":
     "6c66242a52eda500"
   "#panel":
@@ -113,7 +113,7 @@ source:
   "#s":
     "d29b2c95197d1c92"
   "#secret":
-    "ed678cca56a51457"
+    "6feecf28ccbf1429"
   "#signed-in-sites":
     "2351c3627608cfc8"
   "#standing-direction":

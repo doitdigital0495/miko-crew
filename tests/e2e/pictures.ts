@@ -177,7 +177,7 @@ export function heroClip(boxes: Box[], window: { width: number; height: number }
  * theme and not the other.
  */
 async function themed(app: ElectronApplication, page: Page, theme?: Theme): Promise<void> {
-  const saved = await page.evaluate(() => window.infinitary.settings.getPreferences());
+  const saved = await page.evaluate(() => window.mikocrew.settings.getPreferences());
   const shown: ShellPreferences = theme
     ? { ...saved, appearance: { ...saved.appearance, theme } }
     : saved;

@@ -50,7 +50,7 @@ export function KeyReminder() {
     document.addEventListener("keydown", hide, true);
     window.addEventListener("message", onNotice);
     // A key the window took for itself reaches no document.
-    const stopTaken = window.infinitary.keyboard.onTaken(hide);
+    const stopTaken = window.mikocrew.keyboard.onTaken(hide);
     // A click inside a panel's page reaches the window through the page (`keys.clicked`).
     const stopPanel = onPanelKeyClick(remind);
     return () => {

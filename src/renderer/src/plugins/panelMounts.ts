@@ -267,7 +267,7 @@ export type PanelMountsApi = { reportMounts: (mounts: PanelMounts) => Promise<un
  */
 export function startPanelMounts(
   host: PluginHost,
-  api: PanelMountsApi | undefined = window.infinitary?.plugins?.personal,
+  api: PanelMountsApi | undefined = window.mikocrew?.plugins?.personal,
 ): () => void {
   if (!api?.reportMounts) return () => {};
   let last = "";

@@ -83,7 +83,7 @@ test("add a runbook only on consent, keep its replacement and remove it by talki
     ).toBeVisible();
     await expect(rows.locator("dd > b").nth(2)).toHaveText("Reading list");
     expect(
-      (await at.page.evaluate(() => window.infinitary.settings.getRunbooks())).some(
+      (await at.page.evaluate(() => window.mikocrew.settings.getRunbooks())).some(
         (book) => book.id === manifest.id,
       ),
     ).toBe(false);
@@ -104,7 +104,7 @@ test("add a runbook only on consent, keep its replacement and remove it by talki
     // The click that added the runbook agreed to its panel, which shows under the runbook's name.
     await expect(panelBody(at.page, panelId).locator("[data-fixture]")).toBeVisible();
     expect(
-      (await at.page.evaluate(() => window.infinitary.plugins.personal.list())).extensions.map(
+      (await at.page.evaluate(() => window.mikocrew.plugins.personal.list())).extensions.map(
         (extension) => [extension.id, extension.runbook, extension.error],
       ),
     ).toEqual([[panelId, manifest.id, null]]);
@@ -143,7 +143,7 @@ test("add a runbook only on consent, keep its replacement and remove it by talki
       userDataDir,
       homeDir,
     });
-    const persisted = await at.page.evaluate(() => window.infinitary.settings.getRunbooks());
+    const persisted = await at.page.evaluate(() => window.mikocrew.settings.getRunbooks());
     expect(persisted.find((book) => book.id === manifest.id)?.enabled).toBe(true);
     expect(persisted.find((book) => book.id === workflows.id)?.enabled).toBe(false);
     await promptInput(at.page).fill(REMOVE_RUNBOOK_PROMPT_MARKER + manifest.id);
@@ -157,7 +157,7 @@ test("add a runbook only on consent, keep its replacement and remove it by talki
     expect(served.some((text) => text.includes(runbookIndexEntry(manifest)))).toBe(true);
     expect(served.some((text) => text.includes(runbookIndexEntry(workflows)))).toBe(false);
     expect(
-      (await at.page.evaluate(() => window.infinitary.settings.getRunbooks())).some(
+      (await at.page.evaluate(() => window.mikocrew.settings.getRunbooks())).some(
         (book) => book.id === manifest.id,
       ),
     ).toBe(false);

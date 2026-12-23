@@ -389,7 +389,7 @@ export function playableSoundKind(src: string): CardSoundKind | undefined {
 }
 
 /** A `data-miko-sound` the host wrote. */
-const SOUND_SOURCE = /data-miko-sound="([^"]*)"/g;
+const SOUND_SOURCE = new RegExp(`data-(?:${SPELLINGS.join("|")})-sound="([^"]*)"`, "g");
 
 /**
  * The sound clips a card body plays: each `data-miko-sound` the host wrote,

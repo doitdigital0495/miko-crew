@@ -225,7 +225,7 @@ describe("liveWorkspace", () => {
       execFileSync("git", ["-C", dir, "log", "-1", "--format=%an <%ae>"], {
         encoding: "utf8",
       }).trim(),
-    ).toBe("Miko Crew <infinitary@localhost>");
+    ).toBe("Miko Crew <miko-crew@localhost>");
     expect(execFileSync("git", ["-C", dir, "status", "--porcelain"], { encoding: "utf8" })).toBe(
       "",
     );

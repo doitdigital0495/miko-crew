@@ -62,7 +62,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     }, folder);
     await add.getByRole("button", { name: ADD_PROJECT_WORDS.folderHere }).click();
     await expect(addedNotice(page)).toContainText(ADD_PROJECT_WORDS.startedGit);
-    let repos = await page.evaluate(() => window.infinitary.repos.list());
+    let repos = await page.evaluate(() => window.mikocrew.repos.list());
     const adopted = repos.find((repo) => repo.path === folder);
     if (!adopted) throw new Error("Folder not added");
     await expect(projectSettings(page, adopted.id)).toBeVisible();
@@ -74,7 +74,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     await expect(addedNotice(page)).toContainText("already added");
     await expect(projectSettings(page, adopted.id)).toBeVisible();
     expect(
-      (await page.evaluate(() => window.infinitary.repos.list())).filter(
+      (await page.evaluate(() => window.mikocrew.repos.list())).filter(
         (repo) => repo.path === folder,
       ),
     ).toHaveLength(1);
@@ -98,7 +98,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     if (evidence) await add.screenshot({ path: join(evidence, "new-project-form.png") });
     await add.getByRole("button", { name: "Start project" }).click();
     await expect(addedNotice(page)).toContainText("Added launch-site.");
-    repos = await page.evaluate(() => window.infinitary.repos.list());
+    repos = await page.evaluate(() => window.mikocrew.repos.list());
     const created = repos.find((repo) => repo.name === "launch-site");
     expect(created).toMatchObject({
       kind: "project",
@@ -108,7 +108,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     });
     if (!created) throw new Error("New project not added");
     expect(created.path).toBe(
-      join((await page.evaluate(() => window.infinitary.repos.folder())).path, "launch-site"),
+      join((await page.evaluate(() => window.mikocrew.repos.folder())).path, "launch-site"),
     );
     await expect(projectSettings(page, created.id)).toBeVisible();
     await assertSettingsFits(page);
@@ -116,7 +116,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     await backToList(page);
     await add.getByRole("button", { name: "New project", exact: true }).click();
     await expect(taskKey).toHaveValue("");
-    const keys = () => page.evaluate(() => window.infinitary.projects.list());
+    const keys = () => page.evaluate(() => window.mikocrew.projects.list());
     expect((await keys()).find((project) => project.name === "launch-site")?.key).toBe("WEB");
     await add.getByLabel("Name", { exact: true }).fill("launch-pad");
     await taskKey.fill("WEB");
@@ -146,7 +146,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     );
     if (evidence) await add.screenshot({ path: join(evidence, "github-signin-refusal.png") });
     const operations = await page.evaluate(async () =>
-      (await window.infinitary.tasks.board()).tasks.filter((task) => task.kind === "operation"),
+      (await window.mikocrew.tasks.board()).tasks.filter((task) => task.kind === "operation"),
     );
     expect(
       operations.filter((task) => task.title === `Set up project ${adopted.name}`),
@@ -206,7 +206,7 @@ test("lists and adds GitHub repos using the app sign-in, filters and marks added
     if (evidence) await add.screenshot({ path: join(evidence, "github-repo-form.png") });
     await add.getByRole("button", { name: "Add", exact: true }).first().click();
     await expect(addedNotice(page)).toContainText("Added field-notes.");
-    const repos = await page.evaluate(() => window.infinitary.repos.list());
+    const repos = await page.evaluate(() => window.mikocrew.repos.list());
     const repo = repos.find((row) => row.name === "field-notes");
     expect(repo).toMatchObject({
       setupKind: "clone",
@@ -277,7 +277,7 @@ test("clones a project from a GitHub Enterprise host the app is signed in to, as
     await add.getByLabel("Find a repo").fill("field");
     await add.getByRole("button", { name: "Add", exact: true }).first().click();
     await expect(addedNotice(page)).toContainText("Added field-notes.");
-    const repos = await page.evaluate(() => window.infinitary.repos.list());
+    const repos = await page.evaluate(() => window.mikocrew.repos.list());
     expect(repos.find((row) => row.name === "field-notes")).toMatchObject({
       setupKind: "clone",
       origin: `https://${enterprise}/octo/field-notes.git`,
@@ -328,10 +328,10 @@ test("adds a second repository to a project by keys, and a task filed in it take
   try {
     const { app, page } = launched;
     const { repo: wallet } = await page.evaluate(() =>
-      window.infinitary.repos.setup({ kind: "init", name: "wallet", key: "WAL" }),
+      window.mikocrew.repos.setup({ kind: "init", name: "wallet", key: "WAL" }),
     );
     const projectOf = async (name: string) =>
-      (await page.evaluate(() => window.infinitary.projects.list())).find((project) =>
+      (await page.evaluate(() => window.mikocrew.projects.list())).find((project) =>
         project.repos?.some((repo) => repo.name === name),
       );
     const walletProject = await projectOf("wallet");
@@ -362,7 +362,7 @@ test("adds a second repository to a project by keys, and a task filed in it take
 
     const tabs = panel.locator("[data-repository-tab]");
     await expect(tabs).toHaveCount(2);
-    const repos = await page.evaluate(() => window.infinitary.repos.list());
+    const repos = await page.evaluate(() => window.mikocrew.repos.list());
     const api = repos.find((repo) => repo.name === "wallet-api");
     if (!api) throw new Error("wallet-api was not added");
     const apiTab = panel.locator(`[data-repository-tab="${api.id}"]`);
@@ -405,7 +405,7 @@ test("adds a second repository to a project by keys, and a task filed in it take
     ]);
     const [, key] = /Planned (\S+) /.exec(planned ?? "") ?? [];
     expect(key).toMatch(/^WAL-\d+$/);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     expect(board.tasks.find((task) => task.key === key)?.projectId).toBe(walletProject.id);
   } finally {
     await launched.close();

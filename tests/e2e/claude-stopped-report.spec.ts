@@ -57,7 +57,7 @@ test("a Claude crewmate that stops with no card up wakes the Firstmate with its 
   await expect(reportLine(page, key)).toBeVisible({ timeout: 45_000 });
   const task = await page.evaluate(
     async (title) =>
-      (await window.infinitary.tasks.board()).tasks.find((row) => row.title === title) ?? null,
+      (await window.mikocrew.tasks.board()).tasks.find((row) => row.title === title) ?? null,
     TITLE,
   );
 
@@ -77,6 +77,6 @@ test("a Claude crewmate that stops with no card up wakes the Firstmate with its 
       .filter((body) => body.includes(FIRSTMATE_PERSONA))
       .flatMap((body) => servedTexts(body, wake));
   await expect.poll(() => served().length, { timeout: 45_000 }).toBeGreaterThan(0);
-  expect(await page.evaluate(() => window.infinitary.cards.list())).toEqual([]);
+  expect(await page.evaluate(() => window.mikocrew.cards.list())).toEqual([]);
   writeFileSync(test.info().outputPath("firstmate-wake.txt"), `${served()[0] ?? ""}\n`);
 });

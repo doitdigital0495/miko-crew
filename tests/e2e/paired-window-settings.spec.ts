@@ -39,14 +39,14 @@ import { clickInBody } from "./stack";
  */
 
 const operations = async (page: Page) =>
-  (await page.evaluate(() => window.infinitary.tasks.board())).tasks
+  (await page.evaluate(() => window.mikocrew.tasks.board())).tasks
     .filter((task) => task.kind === "operation")
     .map((task) => task.title);
 const usageUnit = async (page: Page) =>
-  (await page.evaluate(() => window.infinitary.settings.getAppearance())).usageUnit ??
+  (await page.evaluate(() => window.mikocrew.settings.getAppearance())).usageUnit ??
   DEFAULT_USAGE_UNIT;
 const reminders = async (page: Page) =>
-  (await page.evaluate(() => window.infinitary.keyboard.reminders())).on;
+  (await page.evaluate(() => window.mikocrew.keyboard.reminders())).on;
 /** The first mate's computer's saved usage unit, read-only while its core runs. */
 const savedHomeUnit = (userDataDir: string) =>
   readSavedData(userDataDir, (db) => {
@@ -74,14 +74,12 @@ test("the first mate changes the named Mac's own usage unit and key reminder at 
       env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
     });
     opened.push(home);
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const studio = await launchApp({ env: { INFINITARY_DEVICE_NAME: "Studio" } });
     opened.push(studio);
     // Joining starts the window over, so its answer may never return to this page.
     await studio.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(studio.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -240,8 +238,8 @@ async function launchBatchedHome(): Promise<{
 
 /** Since when the home's own record says new batches of the project are paused, or null. */
 const homePaused = async (page: Page) =>
-  (await page.evaluate(() => window.infinitary.repos.list())).find((repo) => repo.id === REPO)
-    ?.batch?.paused?.at ?? null;
+  (await page.evaluate(() => window.mikocrew.repos.list())).find((repo) => repo.id === REPO)?.batch
+    ?.paused?.at ?? null;
 
 // The captain asked why the Batches panel on another device shows no Start or Pause buttons, and
 // approved the plan's part 1 (panel setting changes from another computer's window): Pause and
@@ -255,14 +253,12 @@ test("a Mac that controls the first mate's changes the settings its panels were 
   const { home, github } = await launchBatchedHome();
   opened.push(home);
   try {
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const studio = await launchApp({ env: { INFINITARY_DEVICE_NAME: "Studio" } });
     opened.push(studio);
     // Joining starts the window over, so its answer may never return to this page.
     await studio.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(studio.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -297,7 +293,7 @@ test("a Mac that controls the first mate's changes the settings its panels were 
       );
       await expect
         .poll(async () =>
-          (await home.page.evaluate(() => window.infinitary.feed.recent()))
+          (await home.page.evaluate(() => window.mikocrew.feed.recent()))
             .filter((line) => line.at >= pressedAt)
             .some((line) => line.text.startsWith(named)),
         )
@@ -309,7 +305,7 @@ test("a Mac that controls the first mate's changes the settings its panels were 
 
     await test.step("Light in Studio's look panel changes Studio's own theme, leaves the first mate's, and Activity names Studio", async () => {
       const appearance = (page: Page) =>
-        page.evaluate(() => window.infinitary.settings.getAppearance());
+        page.evaluate(() => window.mikocrew.settings.getAppearance());
       const homeTheme = (await appearance(home.page)).theme;
       expect((await appearance(studio.page)).theme).not.toBe("light");
       const look = panelBody(studio.page, LOOK).locator("[data-fixture-look]");
@@ -322,7 +318,7 @@ test("a Mac that controls the first mate's changes the settings its panels were 
       const named = englishOf(said("feedCaptainSetInPanel", { text: "", panel: "Look" }));
       await expect
         .poll(async () =>
-          (await home.page.evaluate(() => window.infinitary.feed.recent()))
+          (await home.page.evaluate(() => window.mikocrew.feed.recent()))
             .filter((line) => line.at >= pressedAt)
             .some((line) => line.text.startsWith(named) && line.text.includes("Studio")),
         )

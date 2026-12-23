@@ -207,12 +207,9 @@ export async function pickKeyPreset(
 ): Promise<void> {
   for (;;) {
     try {
-      const { saved } = await page.evaluate(() => window.infinitary.keyboard.keymap());
+      const { saved } = await page.evaluate(() => window.mikocrew.keyboard.keymap());
       if (saved.preset === preset) return;
-      await page.evaluate(
-        (next) => window.infinitary.keyboard.save(next),
-        withPreset(saved, preset),
-      );
+      await page.evaluate((next) => window.mikocrew.keyboard.save(next), withPreset(saved, preset));
       return;
     } catch (error) {
       if (!startsOver || !(error instanceof Error && PAGE_REPLACED.test(error.message)))

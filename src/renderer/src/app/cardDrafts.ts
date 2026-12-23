@@ -56,7 +56,7 @@ export function startCardDrafts(
   set: ShellSet,
   subscribe: (listener: (state: ShellState, previous: ShellState) => void) => () => void,
 ): DraftSync | null {
-  const cards = window.infinitary.cards;
+  const cards = window.mikocrew.cards;
   const read = cards.drafts;
   const send = cards.draft;
   if (!read || !send || !cards.onDraft) return null;
@@ -135,7 +135,7 @@ export function startCardDrafts(
   const homeKeepsDrafts = async (): Promise<boolean> => {
     const mac = get().thisMac;
     if (isView(mac)) return mac.cardDrafts === true;
-    return (await window.infinitary.app.healthcheck()).changes?.includes(CARD_DRAFTS) ?? false;
+    return (await window.mikocrew.app.healthcheck()).changes?.includes(CARD_DRAFTS) ?? false;
   };
   // Read only over a loaded stack, so each card's opening is known when its draft is taken.
   const readAll = async () => {

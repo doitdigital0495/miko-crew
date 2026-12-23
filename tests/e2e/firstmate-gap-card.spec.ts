@@ -93,8 +93,8 @@ async function taskOf(page: Page, marker: string): Promise<string> {
   let id: string | undefined;
   await expect
     .poll(async () => {
-      id = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
-        (item: TaskView) => item.title.includes(marker),
+      id = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find((item: TaskView) =>
+        item.title.includes(marker),
       )?.id;
       return id;
     })
@@ -103,7 +103,7 @@ async function taskOf(page: Page, marker: string): Promise<string> {
 }
 
 const validation = (page: Page, id: string) =>
-  page.evaluate((task) => window.infinitary.tasks.detail(task), id).then((d) => d.liveValidation);
+  page.evaluate((task) => window.mikocrew.tasks.detail(task), id).then((d) => d.liveValidation);
 
 test("the first mate's card bound to a task's gaps accepts exactly the ticked ones there", async () => {
   const { page } = launched;
@@ -112,7 +112,7 @@ test("the first mate's card bound to a task's gaps accepts exactly the ticked on
   await expect(shownCard(page, FM_GAP_CARD)).toBeVisible({ timeout: 60_000 });
   await showCard(page, FM_GAP_CARD);
   const frame = cardBody(page, FM_GAP_CARD);
-  await expect(frame.locator('input[name="miko-accepted-gaps"]')).toHaveCount(SWITCH_CHECKS.length);
+  await expect(frame.locator('input[name="inf-accepted-gaps"]')).toHaveCount(SWITCH_CHECKS.length);
   for (const [, action] of SWITCH_CHECKS) await expect(frame.getByLabel(action)).not.toBeChecked();
 
   const [ticked, held] = SWITCH_CHECKS;

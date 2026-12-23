@@ -307,7 +307,7 @@ test.beforeAll(async () => {
   });
   // The flagship pin is a persisted setting; mark Personal as Firstmate's.
   await launched.page.evaluate(
-    (accountId) => window.infinitary.settings.setFirstmateAccount(accountId),
+    (accountId) => window.mikocrew.settings.setFirstmateAccount(accountId),
     CODEX_PERSONAL,
   );
   await expectClaudeConnected(launched.page, CLAUDE_PERSONAL);
@@ -365,22 +365,22 @@ test("a Cursor account from an earlier version is skipped, and its store is kept
   await expect(intelligence.getByText(LEFTOVER_CURSOR_LABEL)).toHaveCount(0);
   await expect(intelligence.getByText("Cursor", { exact: true })).toHaveCount(0);
   await expect(page.locator('[data-connect-provider="cursor"]')).toHaveCount(0);
-  const accounts = await page.evaluate(() => window.infinitary.accounts.list());
+  const accounts = await page.evaluate(() => window.mikocrew.accounts.list());
   expect(accounts.map((account) => account.id)).not.toContain(LEFTOVER_CURSOR);
-  const pool = await page.evaluate(() => window.infinitary.models.available());
+  const pool = await page.evaluate(() => window.mikocrew.models.available());
   expect(pool.some((model) => model.provider === "cursor")).toBe(false);
 
   // Nothing can bind to it either: the Firstmate refuses it as gone.
   const refusal = await page.evaluate(
     (accountId) =>
-      window.infinitary.settings
+      window.mikocrew.settings
         .setFirstmateAccount(accountId)
         .then(() => null)
         .catch((error: Error) => error.message),
     LEFTOVER_CURSOR,
   );
   expect(refusal).toContain("That account no longer exists.");
-  const bound = await page.evaluate(() => window.infinitary.settings.getFirstmateAccount());
+  const bound = await page.evaluate(() => window.mikocrew.settings.getFirstmateAccount());
   expect(bound).toBe(CODEX_PERSONAL);
 
   // And nothing was deleted: the store and its registry row stay on disk.
@@ -397,7 +397,7 @@ test("the account pin toggles and persists", async () => {
   const { page } = launched;
   const work = page.locator(`[data-account-row="${CODEX_WORK}"]`);
   const preferred = async () =>
-    (await page.evaluate(() => window.infinitary.accounts.list()))
+    (await page.evaluate(() => window.mikocrew.accounts.list()))
       .filter((account) => account.pinned)
       .map((account) => account.id);
   await expect(page.locator("[data-crew-preferred]")).toHaveCount(0);
@@ -433,13 +433,13 @@ async function offCodexModel(page: Page): Promise<{ key: string; label: string }
   const id = starterFor("openai-codex", "medium");
   const codexRow = (view: ModelSlotsView) =>
     view.models.find((row) => row.provider === "openai-codex" && row.id === id);
-  let view = await page.evaluate(() => window.infinitary.models.slots());
+  let view = await page.evaluate(() => window.mikocrew.models.slots());
   const model = codexRow(view);
   if (!model) throw new Error(`Codex's medium starter ${id} is not listed`);
   const key = offeringKey(model);
   for (const level of model.slots) {
     view = await page.evaluate(
-      ({ offering, slot }) => window.infinitary.models.setSlotMembership(offering, slot, false),
+      ({ offering, slot }) => window.mikocrew.models.setSlotMembership(offering, slot, false),
       { offering: key, slot: level },
     );
   }

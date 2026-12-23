@@ -48,8 +48,7 @@ const shown = (from: string) =>
     headers: {},
     socket: {
       remoteAddress: from,
-      getPeerX509Certificate: () =>
-        new X509Certificate(createKeyIdentity("Miko Crew device").cert),
+      getPeerX509Certificate: () => new X509Certificate(createKeyIdentity("Miko Crew device").cert),
     },
   }) as unknown as IncomingMessage;
 

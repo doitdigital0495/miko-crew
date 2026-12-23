@@ -92,13 +92,13 @@ test("a signed-in Claude account on a Mac with no Claude Code is not ready, not 
     await expect(row.getByTestId("quota-micro-meter")).toHaveCount(0);
     await expect(row.getByRole("button")).toHaveCount(1);
     const titles = await app.page.evaluate(async () =>
-      (await window.infinitary.cards.list()).map((card) => card.title),
+      (await window.mikocrew.cards.list()).map((card) => card.title),
     );
     expect(titles).not.toContain(firstmatePauseTitle("signed_out", "Claude"));
     expect(titles).not.toContain(PROVIDER_SIGN_IN_TITLE);
 
     // The account serves no model: a spawn could only fail.
-    const available = await app.page.evaluate(() => window.infinitary.models.available());
+    const available = await app.page.evaluate(() => window.mikocrew.models.available());
     expect(
       available.filter((model: { provider: string }) => model.provider === "anthropic-claude"),
     ).toEqual([]);
@@ -137,7 +137,7 @@ test("a Claude Code older than the SDK's own is named with both versions", async
     await expect(row.getByRole("img", { name: "not ready" })).toBeVisible();
     await expect(row).not.toHaveAttribute("data-hold", /.+/);
     await expect(row.getByRole("button")).toHaveCount(1);
-    const available = await app.page.evaluate(() => window.infinitary.models.available());
+    const available = await app.page.evaluate(() => window.mikocrew.models.available());
     expect(
       available.filter((model: { provider: string }) => model.provider === "anthropic-claude"),
     ).toEqual([]);

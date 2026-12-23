@@ -23,7 +23,7 @@ test("a background job keeps both indicators active alongside a question; its ex
     const key = await taskKey(page, WORK_POSTURE_MARKER);
     const posture = () =>
       page.evaluate(
-        async (key) => (await window.infinitary.tasks.board()).tasks.find((t) => t.key === key),
+        async (key) => (await window.mikocrew.tasks.board()).tasks.find((t) => t.key === key),
         key,
       );
     await expect.poll(async () => (await posture())?.activity, { timeout: 30_000 }).toBe("idle");
@@ -69,7 +69,7 @@ test("a background job keeps both indicators active alongside a question; its ex
       /0 working.*1 idle/,
     );
     expect(
-      (await app.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      (await app.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
         (t) => t.key === key,
       )?.workPosture,
     ).toEqual({ state: "idle", reason: "captain" });
@@ -88,7 +88,7 @@ test("both visible indicators stay hot for a background job and cool when no wor
     const key = await taskKey(page, `${WORK_POSTURE_MARKER} ${WORK_POSTURE_QUIET_MARKER}`);
     const task = () =>
       page.evaluate(
-        async (key) => (await window.infinitary.tasks.board()).tasks.find((t) => t.key === key),
+        async (key) => (await window.mikocrew.tasks.board()).tasks.find((t) => t.key === key),
         key,
       );
     await expect.poll(async () => (await task())?.activity, { timeout: 30_000 }).toBe("idle");

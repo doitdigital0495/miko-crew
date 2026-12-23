@@ -220,7 +220,7 @@ describe("startGatedPanels reconnect re-asks (INF-9434)", () => {
       .mockRejectedValueOnce(new Error("home link lost"))
       .mockResolvedValue([{ id: "batches", source: "builtin", enabled: true }]);
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         knowledge: { enabled: knowledgeEnabled },
         settings: { getRunbooks },
         events: { on: vi.fn(() => () => {}) },

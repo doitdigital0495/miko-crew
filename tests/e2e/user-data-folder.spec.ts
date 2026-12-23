@@ -65,7 +65,7 @@ test("an unpackaged run opens the installed app's <appData>/infinitary, keeping 
   try {
     const page = await app.firstWindow();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.app.healthcheck()))
+      .poll(() => page.evaluate(() => window.mikocrew.app.healthcheck()))
       .toMatchObject({ ok: true });
 
     const userData = await app.evaluate(({ app }) => app.getPath("userData"));

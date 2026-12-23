@@ -652,7 +652,11 @@ export async function startPhoneHome(
           held.entered.resolve();
           await held.released.promise;
         }
-        if (channel === "miko:cards:picture" && Array.isArray(args) && args[0] === latePicture?.name)
+        if (
+          channel === "miko:cards:picture" &&
+          Array.isArray(args) &&
+          args[0] === latePicture?.name
+        )
           latePicture?.asked.resolve();
         const held = [cardHold?.channel].flat().includes(channel) ? cardHold : undefined;
         if (held && !(Number((args as unknown[])[2]) < held.from)) {
@@ -2276,7 +2280,10 @@ export async function startPhoneHome(
           result = {
             card:
               (
-                (await core.dispatch("miko:cards:list", [])) as { id: string; minimized?: boolean }[]
+                (await core.dispatch("miko:cards:list", [])) as {
+                  id: string;
+                  minimized?: boolean;
+                }[]
               ).find((card) => card.id === heroId) ?? null,
           };
           break;
@@ -2578,7 +2585,9 @@ export async function startPhoneHome(
             .find((card) => card.title === title);
           if (!card) throw new Error(`No card is titled ${title}`);
           await core.dispatch(
-            card.noteDone && !card.noteDone.closesTask ? "miko:cards:note-done" : "miko:cards:close",
+            card.noteDone && !card.noteDone.closesTask
+              ? "miko:cards:note-done"
+              : "miko:cards:close",
             [card.id],
           );
           result = { ok: true };
@@ -2633,7 +2642,10 @@ export async function startPhoneHome(
             merge: core.services.supervisor.cards.past(cardIDs.merge) ?? null,
             mergeCard:
               (
-                (await core.dispatch("miko:cards:list", [])) as { id: string; minimized?: boolean }[]
+                (await core.dispatch("miko:cards:list", [])) as {
+                  id: string;
+                  minimized?: boolean;
+                }[]
               ).find((card) => card.id === cardIDs.merge) ?? null,
             thread: core.services.supervisor.cards.thread(cardIDs.conversation),
           };

@@ -146,7 +146,7 @@ async function rowTitled(page: Page, title: string): Promise<string> {
   await expect
     .poll(
       async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.mikocrew.tasks.board());
         id = board.tasks.find((row) => row.title === title)?.id ?? "";
         return id;
       },
@@ -185,7 +185,7 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
 
   await send(page, OUTSIDE_ISSUE_ASK);
   const id = await rowTitled(page, OUTSIDE_ISSUE_TITLE);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  const detail = () => page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
   // The first mate's one call filed a reader: it only answers in words.
   expect((await detail())?.deliverable).toBe("answer");
 
@@ -194,7 +194,7 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.mikocrew.cards.list())).some(
           (one) => one.title === title,
         ),
       { timeout: 60_000 },
@@ -268,14 +268,14 @@ test("a ticket in the captain's tracker hears how its fix ended through that int
     env: github.env,
   });
   const { app, page } = launched;
-  await page.evaluate((server) => window.infinitary.integrations.addMcp(server), {
+  await page.evaluate((server) => window.mikocrew.integrations.addMcp(server), {
     name: "Notes",
     runs: `'${process.execPath}' '${NOTES_STAND_IN}' stdio modern '${notes}'`,
   });
 
   await send(page, OUTSIDE_TICKET_ASK);
   const id = await rowTitled(page, OUTSIDE_TICKET_TITLE);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  const detail = () => page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
   // Filed read-only as the guide says, and with no reader mark: only the captain's people write the ticket.
   expect(
     readSavedData(userDataDir, (db) => new TaskStore(db).get(id)?.shape?.unsafe_data_reader),
@@ -285,7 +285,7 @@ test("a ticket in the captain's tracker hears how its fix ended through that int
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.mikocrew.cards.list())).some(
           (one) => one.title === title,
         ),
       { timeout: 60_000 },

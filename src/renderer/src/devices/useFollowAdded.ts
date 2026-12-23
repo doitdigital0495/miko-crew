@@ -40,7 +40,7 @@ export function useFollowAdded(can: boolean, untouched: boolean): FollowAddedSta
     const ask = () => {
       const take = answerTo();
       // An unreadable answer leaves joining unknown, never allowed.
-      void window.infinitary.devices.followAdded().then(take, () => take(null));
+      void window.mikocrew.devices.followAdded().then(take, () => take(null));
       // Timed from the ask, not its answer, so an ask that never answers stops none after it.
       next = setTimeout(ask, promisesNothing(latest) ? FOLLOW_UNSETTLED_MS : FOLLOW_EVERY_MS);
     };

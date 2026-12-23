@@ -8,7 +8,7 @@ import type { ResetOutsideKind } from "@core/reset/mark";
 import { withinMs } from "@core/reset/prepare";
 import type { FreshAuthentication } from "@core/secrets/approvals";
 import { readStandIns } from "@core/standIns";
-import type { Spelling } from "@shared/codeNames";
+import type { IdentitySpelling } from "@shared/codeNames";
 import * as m from "@shared/i18n/messages.generated";
 import type { ResetAnswer } from "@shared/reset";
 import type { BuildFlavor } from "@shared/userDataFolders";
@@ -47,7 +47,7 @@ export type ResetPlace = {
   work: {
     dataDir: string;
     flavor: BuildFlavor;
-    spelling: Spelling;
+    spelling: IdentitySpelling;
     serviceManager: ServiceManager | null;
   };
   /**

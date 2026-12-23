@@ -65,7 +65,7 @@ describe("the create-your-own-panel slot's facts and Hide", () => {
   beforeEach(() => {
     written = [];
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         settings: {
           setLayout: (layout: Layout) => {
             written.push(layout);

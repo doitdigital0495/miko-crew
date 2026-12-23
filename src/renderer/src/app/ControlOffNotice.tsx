@@ -35,7 +35,7 @@ export function ControlOffNotice({ width }: { width: string }) {
           pending={following}
           onClick={() => {
             setFollowing(true);
-            void window.infinitary.devices
+            void window.mikocrew.devices
               .controlFromHere()
               .catch(() => {})
               .finally(() => setFollowing(false));

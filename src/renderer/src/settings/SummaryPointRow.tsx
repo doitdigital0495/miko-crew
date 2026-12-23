@@ -18,7 +18,7 @@ import { useSettingSave } from "./useSettingSave";
  * reaches it and the arrows or a first letter pick a point.
  */
 export function SummaryPointRow() {
-  const save = useSettingSave(() => window.infinitary.settings.getSummaryPoint());
+  const save = useSettingSave(() => window.mikocrew.settings.getSummaryPoint());
   useEffect(() => {
     void save.refresh();
   }, [save.refresh]);
@@ -52,7 +52,7 @@ export function SummaryPointRow() {
             // The core refuses only a point this build does not offer, so a
             // refusal carries no reason worth showing beyond the catalog's words.
             void save.save(() =>
-              window.infinitary.settings.setSummaryPoint(point).catch(() => {
+              window.mikocrew.settings.setSummaryPoint(point).catch(() => {
                 throw new Error(m.settingsSummaryPointSaveFailed());
               }),
             );

@@ -142,7 +142,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
     await reachable(`collapsed-${x}`);
   }
   await page.evaluate(() =>
-    window.infinitary.settings.setLayout({
+    window.mikocrew.settings.setLayout({
       collapsedPanels: {},
       hiddenPanels: { activity: true },
       placements: {},
@@ -150,7 +150,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
   );
   await reachable("tasks-only-right");
   await page.evaluate(() =>
-    window.infinitary.settings.setLayout({
+    window.mikocrew.settings.setLayout({
       collapsedPanels: {},
       hiddenPanels: { activity: true, now: true },
       placements: {},
@@ -212,7 +212,7 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
   await resizeWindow(launched.app, page, min);
   const greeting = page.locator("[data-stage-greeting]");
   for (const theme of ["dark", "light"] as const) {
-    await page.evaluate((theme) => window.infinitary.settings.setAppearance({ theme }), theme);
+    await page.evaluate((theme) => window.mikocrew.settings.setAppearance({ theme }), theme);
     await expect(page.locator("[data-theme]").first()).toHaveAttribute("data-theme", theme);
     await expect(greeting.locator("[data-stage-greeting-title]")).toHaveText(STAGE_GREETING_TITLE);
     await expect(greeting.locator("[data-stage-greeting-sub]")).toHaveText(STAGE_GREETING_SUB);
@@ -227,7 +227,7 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
     await page.screenshot({ path: test.info().outputPath(`stage-greeting-ready-${theme}.png`) });
   }
   await promptInput(page).fill("a draft stays here");
-  await page.evaluate(() => window.infinitary.app.firstRun());
+  await page.evaluate(() => window.mikocrew.app.firstRun());
   await expect(promptInput(page)).toHaveValue("a draft stays here");
   await expect(promptInput(page)).toBeFocused();
 
@@ -258,9 +258,9 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
   await expect.poll(() => mockProvider.requestBodies().length).toBeGreaterThan(0);
   expect(mockProvider.requestBodies()[0]).toContain(STAGE_GREETING_TITLE);
   await expect(shownCard(launched.page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 30_000 });
-  const cards = await launched.page.evaluate(() => window.infinitary.cards.list());
+  const cards = await launched.page.evaluate(() => window.mikocrew.cards.list());
   expect(cards.map((c) => c.title)).toEqual([MOCK_ANSWER_TITLE]);
-  const afterTurn = await launched.page.evaluate(() => window.infinitary.app.firstRun());
+  const afterTurn = await launched.page.evaluate(() => window.mikocrew.app.firstRun());
   expect(afterTurn.firstTurnAt).not.toBeNull();
   await launched.close();
   launched = await launchApp({
@@ -272,7 +272,7 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
   });
   await expect(promptInput(launched.page)).toBeEnabled();
   await expect(launched.page.locator("[data-stage-greeting]")).toHaveCount(0);
-  expect(await launched.page.evaluate(() => window.infinitary.app.firstRun())).toEqual(afterTurn);
+  expect(await launched.page.evaluate(() => window.mikocrew.app.firstRun())).toEqual(afterTurn);
 });
 
 test("the stage greeting's starters draft by keys, and folder and firstmate starters open the folder picker", async () => {
@@ -303,7 +303,7 @@ test("the stage greeting's starters draft by keys, and folder and firstmate star
     await expect(prompt).toHaveValue(find.words);
     await expect(greeting).toBeVisible();
     expect(mockProvider.requests()).toBe(requests);
-    expect((await page.evaluate(() => window.infinitary.app.firstRun())).firstTurnAt).toBeNull();
+    expect((await page.evaluate(() => window.mikocrew.app.firstRun())).firstTurnAt).toBeNull();
   });
 
   const standInPicker = (path: string | null) =>
@@ -316,7 +316,7 @@ test("the stage greeting's starters draft by keys, and folder and firstmate star
 
   await test.step("the folder starter opens the folder picker, adds the project, and drafts In <project>, ", async () => {
     const folderButton = greeting.locator('[data-stage-starter="folder"]');
-    const projects = () => page.evaluate(() => window.infinitary.repos.list());
+    const projects = () => page.evaluate(() => window.mikocrew.repos.list());
     const before = await projects();
     await prompt.fill("my own words");
     await standInPicker(null);
@@ -334,7 +334,7 @@ test("the stage greeting's starters draft by keys, and folder and firstmate star
     await expect(prompt).toBeFocused();
     await expect(prompt).toHaveValue(`In ${added.name}, my own words`);
     await expect(greeting).toBeVisible();
-    expect((await page.evaluate(() => window.infinitary.app.firstRun())).firstTurnAt).toBeNull();
+    expect((await page.evaluate(() => window.mikocrew.app.firstRun())).firstTurnAt).toBeNull();
   });
 
   await test.step("the kunchenguid/firstmate starter opens the folder picker and drafts the migration ask", async () => {
@@ -369,7 +369,7 @@ test("a fresh profile keeps words typed before it has read the gate, sends none,
   const early = await page.evaluate(() => window.earlyInput);
   expect(early.seen).toBeGreaterThan(0);
   expect(early.took).toEqual([EARLY_WORDS]);
-  expect(await page.evaluate(() => window.infinitary.app.firstRun())).toMatchObject({
+  expect(await page.evaluate(() => window.mikocrew.app.firstRun())).toMatchObject({
     gateOpen: true,
     welcomeState: "pending",
     firstTurnAt: null,
@@ -420,7 +420,7 @@ test("a Mac with only Claude: connecting it on the stage closes the gate, and th
     // a test samples the caption's transient fade; assert the ready outcome.
     await expect(gate).toHaveCount(0, { timeout: 30_000 });
     const connected = await page.evaluate(async () =>
-      (await window.infinitary.accounts.list()).find(
+      (await window.mikocrew.accounts.list()).find(
         (account) => account.providerId === "anthropic-claude",
       ),
     );
@@ -437,7 +437,7 @@ test("a Mac with only Claude: connecting it on the stage closes the gate, and th
     await page.screenshot({ path: test.info().outputPath("stage-greeting-claude-ready.png") });
     mockProvider.failFirstmate(false);
     expect(otherSeatRequests(mockProvider)).toEqual([]);
-    const model = await page.evaluate(() => window.infinitary.settings.getFirstmateModel());
+    const model = await page.evaluate(() => window.mikocrew.settings.getFirstmateModel());
     expect(model?.provider).toBe(CLAUDE_PROVIDER_ID);
 
     await input.click();
@@ -459,7 +459,7 @@ test("a Mac with only Claude: connecting it on the stage closes the gate, and th
     // Wait for the persisted answer itself, not an intermediate turn signal.
     await expect
       .poll(() =>
-        page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title)),
+        page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.title)),
       )
       .toContain(MOCK_ANSWER_TITLE);
   } finally {

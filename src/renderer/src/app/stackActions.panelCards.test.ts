@@ -88,7 +88,7 @@ describe("a panel's cards on the card stack (docs/ui-plugins.md, \"A panel's car
 
   it("points the turn at the task its card aims at while shown - the task board's selected tile", async () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({
       cards: [card({ id: "card-fm-1", status: "ready", title: "Quota", body: "ok" })],
     });

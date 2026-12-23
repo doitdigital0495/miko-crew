@@ -817,7 +817,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
  * named apart from the turn's text (`normalizedTurn`).
  */
 function runCardVolatile(turn: string): Record<string, string> {
-  const found = turn.match(/miko-run-[0-9a-f]+|\b\d{1,2}:\d\d [AP]M\b/g) ?? [];
+  const found = turn.match(/inf-run-[0-9a-f]+|\b\d{1,2}:\d\d [AP]M\b/g) ?? [];
   return Object.fromEntries([...new Set(found)].map((value, index) => [`RUN_CARD_${index + 1}`, value]));
 }
 

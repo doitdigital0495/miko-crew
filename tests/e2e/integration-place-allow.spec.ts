@@ -27,7 +27,7 @@ test.afterEach(async () => {
 });
 
 const titles = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title));
+  page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.title));
 
 async function approval(page: Page, title: string) {
   await expect.poll(() => titles(page), { timeout: 60_000 }).toContain(title);
@@ -53,7 +53,7 @@ test("a crewmate's task yes on GitHub covers that action anywhere in the project
   const { app, page } = launched;
   // A removal starts off, and only the captain turns it on.
   await page.evaluate(() =>
-    window.infinitary.integrations.configure("github", { actions: { delete_comment: true } }),
+    window.mikocrew.integrations.configure("github", { actions: { delete_comment: true } }),
   );
   const input = promptInput(page);
   await input.click();

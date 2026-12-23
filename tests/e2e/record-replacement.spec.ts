@@ -41,18 +41,18 @@ test("a working record draws before it replaces a shorter record from Tasks", as
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find((task) =>
+          (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find((task) =>
             task.title.includes(WRITING_CREW_MARKER),
           )?.status,
       )
       .toBe("active");
-    const working = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
-      (task) => task.title.includes(WRITING_CREW_MARKER),
+    const working = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find((task) =>
+      task.title.includes(WRITING_CREW_MARKER),
     );
     if (!working) throw new Error("The writing crewmate is missing");
     await expect
       .poll(async () =>
-        (await page.evaluate((id) => window.infinitary.tasks.detail(id), working.id)).events.some(
+        (await page.evaluate((id) => window.mikocrew.tasks.detail(id), working.id)).events.some(
           (event) => event.kind === "progress",
         ),
       )

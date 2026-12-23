@@ -81,7 +81,7 @@ test("a task waiting on work underway stays waiting past every idle rung and res
     await expect
       .poll(
         async () => {
-          const board = await app.page.evaluate(() => window.infinitary.tasks.board());
+          const board = await app.page.evaluate(() => window.mikocrew.tasks.board());
           waitingId = board.tasks.find((task) => task.title === DEPENDENCY_WAIT_TITLE)?.id ?? "";
           return waitingId;
         },
@@ -119,7 +119,7 @@ test("a task waiting on work underway stays waiting past every idle rung and res
     await expect.poll(() => tasks.get(owner.id)?.idleSince ?? null).not.toBeNull();
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+        (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
           (task) => task.title === DEPENDENCY_WAIT_TITLE,
         ),
       )
@@ -128,7 +128,7 @@ test("a task waiting on work underway stays waiting past every idle rung and res
         blockedBy: [owner.key],
         workPosture: { state: "idle", reason: "dependency" },
       });
-    expect(await page.evaluate(() => window.infinitary.cards.list())).toEqual([]);
+    expect(await page.evaluate(() => window.mikocrew.cards.list())).toEqual([]);
     expect(tasks.get(waitingId)?.recoveryRung).toBe(2);
     const steers = () =>
       tasks
@@ -167,7 +167,7 @@ test("a task waiting on work underway stays waiting past every idle rung and res
     expect(steers()[0]?.text).toContain(owner.key);
     expect(tasks.get(waitingId)?.outcome).toContain(owner.key);
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).filter(
+      (await page.evaluate(() => window.mikocrew.cards.list())).filter(
         (card) => card.author === "host",
       ),
     ).toEqual([]);

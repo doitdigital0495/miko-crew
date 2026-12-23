@@ -232,9 +232,7 @@ describe("the Claude classifier session", () => {
           type: "assistant",
           parent_tool_use_id: null,
           message: {
-            content: [
-              { type: "tool_use", id: "call-1", name: "mcp__mikocrew__lookup", input: {} },
-            ],
+            content: [{ type: "tool_use", id: "call-1", name: "mcp__mikocrew__lookup", input: {} }],
           },
         });
         emit({

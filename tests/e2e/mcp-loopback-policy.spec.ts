@@ -96,7 +96,7 @@ test("restrictLoopbackMcp holds a saved server on ::1 with its reason, refuses o
       );
       // Check again reaches nothing on ::1.
       const check = await page.evaluate(() =>
-        window.infinitary.integrations.check("mcp-local-notes"),
+        window.mikocrew.integrations.check("mcp-local-notes"),
       );
       expect(check.integrations.find((entry) => entry.id === "mcp-local-notes")?.held).toBe(
         "loopback-policy",
@@ -166,7 +166,7 @@ test("restrictLoopbackMcp holds a saved server on ::1 with its reason, refuses o
       );
       await expect(settingRow(page, "policy-unknown")).toHaveCount(0);
       expect(
-        (await page.evaluate(() => window.infinitary.policy.get())).effective.restrictLoopbackMcp,
+        (await page.evaluate(() => window.mikocrew.policy.get())).effective.restrictLoopbackMcp,
       ).toBe(true);
     });
   } finally {

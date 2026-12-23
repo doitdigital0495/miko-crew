@@ -108,7 +108,7 @@ test("verified folder work finishes through its owner and preserves the project"
   });
   try {
     const { page, mockProvider } = launched;
-    const detail = () => page.evaluate(() => window.infinitary.tasks.detail("folderwork"));
+    const detail = () => page.evaluate(() => window.mikocrew.tasks.detail("folderwork"));
     // Idle and reported alone is not proof. The first mate must declare its verification.
     await promptInput(page).fill(`${MISSING_FOLDER_PROOF_PROMPT}${task.title}`);
     await pressKey(promptInput(page), "Enter");

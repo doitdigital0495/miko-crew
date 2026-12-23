@@ -25,7 +25,7 @@ export function LinkedText({ text }: { text: string }) {
             onClick={(event) => {
               event.preventDefault();
               if (!event.nativeEvent.isTrusted) return;
-              void window.infinitary.app.openExternal(part.value).catch(() => {});
+              void window.mikocrew.app.openExternal(part.value).catch(() => {});
             }}
             style={{
               color: "var(--accent)",

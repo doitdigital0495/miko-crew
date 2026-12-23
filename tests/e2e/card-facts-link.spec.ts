@@ -196,7 +196,7 @@ test("a press on the fact strip's pull request link opens it though the strip re
       );
     // The host's refresh: the card list with the strip's checks read a
     // minute later, pushed while the button is down.
-    const cards = await page.evaluate(() => window.infinitary.cards.list());
+    const cards = await page.evaluate(() => window.mikocrew.cards.list());
     const refreshed = cards.map((card) =>
       card.id === "card-meter-fix"
         ? { ...card, body: card.body.replace(`title="${title}"`, `title="${later}"`) }

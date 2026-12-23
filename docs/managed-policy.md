@@ -394,7 +394,7 @@ A `serverUrl` is matched apart so a host wildcard such as `https://*.googleapis.
 A `deniedMcpTools` entry's `tools` are patterns too, matched against a tool's whole name, so `delete_*` denies every tool whose name starts with `delete_`.
 A built-in connector's action that took part of an older one's work is denied under the older name too, so a policy that denies Outlook's `mark_read` or `read_mailbox_settings` still denies all they did (`docs/integrations.md`, "Splitting an action").
 Every MCP connection is a server they match: one a person adds, the Notion, Linear and Atlassian picks, Slack (`https://mcp.slack.com/mcp`) and each of Google's five services by its MCP address, such as `https://gmailmcp.googleapis.com/mcp/v1`.
-The built-in Outlook connector is matched by its saved command, `serverCommand` `["miko-crew-outlook-mcp", "--tenant", "<tenant>"]` or `["miko-crew-outlook-mcp", "--personal"]`, never by a `serverUrl`, so a list of addresses alone leaves it out; a blocked Outlook row opens no Microsoft sign-in and sends Microsoft nothing.
+The built-in Outlook connector is matched by its saved command, `serverCommand` `["infinitary-outlook-mcp", "--tenant", "<tenant>"]` or `["infinitary-outlook-mcp", "--personal"]`, never by a `serverUrl`, so a list of addresses alone leaves it out; a blocked Outlook row opens no Microsoft sign-in and sends Microsoft nothing.
 Only these keys apply: Claude Code's own managed `allowedMcpServers` and `deniedMcpServers` limit Claude Code's servers, not Miko Crew's.
 
 - A server runs only when every list matches it; with no list it runs, and an empty list, or an unreadable source, allows none.

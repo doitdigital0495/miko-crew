@@ -62,10 +62,14 @@ describe("catalogQueue", () => {
       });
 
     let laterRan = false;
-    const later = queue.enqueue("miko:settings:notifications:set", { kind: "captain" }, async () => {
-      laterRan = true;
-      return "applied";
-    });
+    const later = queue.enqueue(
+      "miko:settings:notifications:set",
+      { kind: "captain" },
+      async () => {
+        laterRan = true;
+        return "applied";
+      },
+    );
 
     await vi.advanceTimersByTimeAsync(250);
     expect(laterRan).toBe(false);
@@ -98,9 +102,13 @@ describe("catalogQueue", () => {
         }),
     );
 
-    const later = queue.enqueue("miko:settings:notifications:set", { kind: "captain" }, async () => {
-      return "applied";
-    });
+    const later = queue.enqueue(
+      "miko:settings:notifications:set",
+      { kind: "captain" },
+      async () => {
+        return "applied";
+      },
+    );
 
     await vi.advanceTimersByTimeAsync(1_000);
     await expect(later).resolves.toBe("applied");
@@ -280,7 +288,8 @@ describe("createCoreDispatcher catalogTail queue bounds", () => {
     expect(
       logs.some(
         (line) =>
-          line.includes("miko:repos:configure") && line.includes("exceeded the 1s queue time limit"),
+          line.includes("miko:repos:configure") &&
+          line.includes("exceeded the 1s queue time limit"),
       ),
     ).toBe(true);
 

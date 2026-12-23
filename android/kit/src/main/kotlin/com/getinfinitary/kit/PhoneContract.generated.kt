@@ -585,7 +585,7 @@ object PhoneDecision {
         listOf(format, "home:${home}", "device:${device}", "generation:${generation}", "request:${request}", "digest:${digest}", "nonce:${nonce}", "expires:${expires}", allow).joinToString("\n")
 
     /** A shared Secrets card's row box: its answer name is this prefix and the use's request, ticked when it holds `rowValue`. */
-    const val rowField = "miko-secret-allow-"
+    const val rowField = "inf-secret-allow-"
     const val rowValue = "allow"
     /** The first line of one signature over a shared card's ticked rows. */
     const val rowsFormat = "infinitary-secrets-decision/2"

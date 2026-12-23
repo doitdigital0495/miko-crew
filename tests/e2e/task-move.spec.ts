@@ -149,7 +149,7 @@ async function homeAndComputer() {
  */
 async function joinComputer(app: LaunchedApp, prefix: string) {
   const { page } = app;
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const dataDir = scratchDir(prefix);
   const port = app.mockProvider?.port;
   if (!port) throw new Error("The stand-in provider did not start.");
@@ -195,7 +195,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
 
 /** The started task with `title`, from the board. */
 async function started(page: Page, title: string): Promise<{ key: string; id: string }> {
-  const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+  const { tasks } = await page.evaluate(() => window.mikocrew.tasks.board());
   const task = tasks.find((each) => each.title === title);
   if (!task) throw new Error(`No task "${title}" was started`);
   return { key: task.key, id: task.id };
@@ -204,9 +204,7 @@ async function started(page: Page, title: string): Promise<{ key: string; id: st
 const view = (page: Page, id: string): Promise<TaskView | undefined> =>
   page.evaluate(
     (taskId) =>
-      window.infinitary.tasks
-        .board()
-        .then((board) => board.tasks.find((task) => task.id === taskId)),
+      window.mikocrew.tasks.board().then((board) => board.tasks.find((task) => task.id === taskId)),
     id,
   );
 
@@ -214,9 +212,9 @@ test("a started task moves to another computer and back from its record, by keys
   test.setTimeout(240_000);
   const { app, page, deviceId, dataDir } = await homeAndComputer();
   const { repo } = await page.evaluate(async (path) => {
-    const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
+    const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
     // Its tasks start here, so the move is the only thing that takes one there.
-    await window.infinitary.devices.runsOn(result.repo.id, null);
+    await window.mikocrew.devices.runsOn(result.repo.id, null);
     return result;
   }, projectWithOrigin());
 
@@ -285,7 +283,7 @@ test("a started task moves to another computer and back from its record, by keys
     expect(readFileSync(join(there, "notes.md"), "utf8")).toBe("the footer's colours\n");
     expect(readFileSync(join(there, "README.md"), "utf8")).toBe("# website\n\nFooter.\n");
     await expect.poll(() => existsSync(here), { timeout: 30_000 }).toBe(false);
-    const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+    const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
     expect(detail.events.map((event) => event.text)).toContain(
       `the captain moved it from ${HERE.this} to ${MINI}; it keeps its key, branch, working copy and files`,
     );
@@ -319,7 +317,7 @@ test("a started task moves to another computer and back from its record, by keys
     expect(readFileSync(join(here, "notes.md"), "utf8")).toBe("the footer's colours\n");
     expect(readFileSync(join(here, "README.md"), "utf8")).toBe("# website\n\nFooter.\n");
     await expect.poll(() => existsSync(there), { timeout: 30_000 }).toBe(false);
-    const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+    const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
     expect(detail.events.map((event) => event.text)).toContain(
       `the captain moved it from ${MINI} to ${HERE.this}; it keeps its key, branch, working copy and files`,
     );
@@ -330,8 +328,8 @@ test("a move waits for the crewmate's turn, the record says what it waits for, a
   test.setTimeout(240_000);
   const { app, page, deviceId } = await homeAndComputer();
   const { repo } = await page.evaluate(async (path) => {
-    const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-    await window.infinitary.devices.runsOn(result.repo.id, null);
+    const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+    await window.mikocrew.devices.runsOn(result.repo.id, null);
     return result;
   }, projectWithOrigin());
   const mock = app.mockProvider;
@@ -393,8 +391,8 @@ test("a move asked from a card needs a why to cancel, and the why is the first m
   test.setTimeout(240_000);
   const { app, page, deviceId } = await homeAndComputer();
   const { repo } = await page.evaluate(async (path) => {
-    const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-    await window.infinitary.devices.runsOn(result.repo.id, null);
+    const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+    await window.mikocrew.devices.runsOn(result.repo.id, null);
     return result;
   }, projectWithOrigin());
   const mock = app.mockProvider;
@@ -431,7 +429,7 @@ test("a move asked from a card needs a why to cancel, and the why is the first m
       },
     },
   ]);
-  const cardId = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const cardId = (await page.evaluate(() => window.mikocrew.cards.list())).find(
     (card) => card.title === title,
   )?.id;
   if (!cardId) throw new Error(`No card "${title}" went up`);
@@ -477,8 +475,8 @@ test("a computer out of reach cannot take a task: the picker says why, and the t
   test.setTimeout(240_000);
   const { app, page, deviceId } = await homeAndComputer();
   const { repo } = await page.evaluate(async (path) => {
-    const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-    await window.infinitary.devices.runsOn(result.repo.id, null);
+    const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+    await window.mikocrew.devices.runsOn(result.repo.id, null);
     return result;
   }, projectWithOrigin());
   // e2e-typed-words: the captain asks for a task in the project
@@ -505,7 +503,7 @@ test("a computer out of reach cannot take a task: the picker says why, and the t
     .poll(
       async () => {
         const options = await page.evaluate(
-          (taskId) => window.infinitary.task.moveOptions(taskId),
+          (taskId) => window.mikocrew.task.moveOptions(taskId),
           id,
         );
         return options.ok ? options.destinations.find((each) => each.id === deviceId) : options;
@@ -549,8 +547,8 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
   const project = projectWithOrigin();
   const { repo } = await page.evaluate(
     async ({ path, device }) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-      await window.infinitary.devices.runsOn(result.repo.id, device);
+      const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+      await window.mikocrew.devices.runsOn(result.repo.id, device);
       return result;
     },
     { path: project, device: deviceId },
@@ -623,7 +621,7 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
       .poll(
         async () => {
           const options = await page.evaluate(
-            (taskId) => window.infinitary.task.moveOptions(taskId),
+            (taskId) => window.mikocrew.task.moveOptions(taskId),
             id,
           );
           said = options.ok ? (options.leftBehind ?? "") : "";
@@ -668,7 +666,7 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
     expect(execFileSync("git", ["rev-parse", "HEAD"], { cwd: here }).toString().trim()).toBe(held);
     expect(readFileSync(join(here, "menu.html"), "utf8")).toBe("<nav></nav>\n");
     expect(existsSync(join(here, "notes.md"))).toBe(false);
-    const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+    const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
     expect(detail.events.map((event) => event.text)).toContain(
       `the captain moved it from ${MINI}, out of reach, to ${HERE.this}; it continues from commit ${held.slice(0, 7)}, which ${HERE.this} held, and keeps its key, cards and branch; what only ${MINI} held stays there`,
     );
@@ -688,16 +686,13 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
     await expect
       .poll(
         async () => {
-          const detail = await page.evaluate(
-            (taskId) => window.infinitary.tasks.detail(taskId),
-            id,
-          );
+          const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
           return detail.events.find((event) => keptLine(event.text))?.text ?? "";
         },
         { timeout: 60_000 },
       )
       .not.toBe("");
-    const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+    const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
     const line = detail.events.find((event) => keptLine(event.text))?.text ?? "";
     const ref = line.slice(line.lastIndexOf(" at ") + 4);
     expect(ref).toMatch(new RegExp(`^refs/infinitary/away-copy/${id}/`));
@@ -734,8 +729,8 @@ test("a move that fails after its work reached the computer removes what it made
   test.setTimeout(240_000);
   const { app, page, deviceId, dataDir } = await homeAndComputer();
   const { repo } = await page.evaluate(async (path) => {
-    const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-    await window.infinitary.devices.runsOn(result.repo.id, null);
+    const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+    await window.mikocrew.devices.runsOn(result.repo.id, null);
     return result;
   }, projectWithOrigin());
   // e2e-typed-words: the captain asks for a task in the project
@@ -769,7 +764,7 @@ test("a move that fails after its work reached the computer removes what it made
   await expect
     .poll(
       async () => {
-        const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+        const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
         return detail.events.some((event) =>
           event.text.startsWith(`its move to ${MINI} did not finish:`),
         );
@@ -799,8 +794,8 @@ test("a computer that joins again under a new key carries its earlier entry's ta
   const project = projectWithOrigin();
   const { repo } = await page.evaluate(
     async ({ path, device }) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-      await window.infinitary.devices.runsOn(result.repo.id, device);
+      const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+      await window.mikocrew.devices.runsOn(result.repo.id, device);
       return result;
     },
     { path: project, device: deviceId },
@@ -882,7 +877,7 @@ test("a computer that joins again under a new key carries its earlier entry's ta
       m.settingsDevicesCarryEarlier({ count: 1 }),
     );
     // Both entries go by the label Settings -> Devices gives the new one.
-    const listed = await page.evaluate(() => window.infinitary.devices.list());
+    const listed = await page.evaluate(() => window.mikocrew.devices.list());
     const entry = listed.find((each) => each.id === again);
     if (!entry) throw new Error("The new entry is not on the list.");
     const label = deviceLabel(entry);
@@ -913,7 +908,7 @@ test("a computer that joins again under a new key carries its earlier entry's ta
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.devices.list())).map((each) => each.id),
+          (await page.evaluate(() => window.mikocrew.devices.list())).map((each) => each.id),
         { timeout: 60_000 },
       )
       .not.toContain(deviceId);

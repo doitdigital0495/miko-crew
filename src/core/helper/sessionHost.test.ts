@@ -881,8 +881,8 @@ describe("a conversation held on a computer that runs work", () => {
       }
       const effects = at.home.effects.slice(start);
       expect(effects.map((item) => item.channel)).toEqual(["miko:work:media", "miko:work:report"]);
-      const proof = workRequests["miko:work:report"].request.parse([effects[1]?.request])[0].declared
-        ?.validation;
+      const proof = workRequests["miko:work:report"].request.parse([effects[1]?.request])[0]
+        .declared?.validation;
       if (!proof || proof.kind !== "run")
         throw new Error("The paired report lost its validation run.");
       expect(proof).toMatchObject({
@@ -1043,7 +1043,9 @@ describe("a conversation held on a computer that runs work", () => {
         { orderId: "rows:program", task: TASK, text: "Use start_program to do this." },
       ]);
       await at.ended(1);
-      const asked = at.home.effects.filter((effect) => effect.channel === "miko:work:start-program");
+      const asked = at.home.effects.filter(
+        (effect) => effect.channel === "miko:work:start-program",
+      );
       expect(asked.map((effect) => effect.request.input)).toEqual([input]);
     },
   );

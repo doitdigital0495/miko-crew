@@ -1,23 +1,23 @@
 ---
 source:
   start:
-    "36cb9da5d82b7fde"
+    "ca27a0c9a88bb490"
   "#the-apps-own-panels":
-    "34f3e368de2569f9"
+    "011824a4765d3f8c"
   "#arrange-your-panels":
     "03bec221a1bf3117"
   "#show-a-panel-only-in-some-projects":
     "64037fac2732e70e"
   "#remove-a-panel":
-    "2ff4bf3ec6a9225b"
+    "3ad64529cf551ffe"
   "#use-the-keyboard":
     "8f105bc859d03d84"
   "#panels-your-first-mate-builds-for-you":
-    "ff78e25c6348225f"
+    "5bb6716ab3e0a9ab"
   "#files-a-panel-shows":
-    "6168c3b263e83377"
+    "f26874d02e038ffb"
   "#turn-your-panels-off":
-    "eb9704164cae1067"
+    "754c2f8e75eb84c3"
 title: パネル
 description: パネルはウインドウの左右に並び、タスク、乗組員のアクティビティ、そして一等航海士に作ってもらったものを表示します。
 ---

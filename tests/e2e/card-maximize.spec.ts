@@ -431,7 +431,7 @@ test("a task's record, a past card and the task board maximize too, and Escape r
     });
 
     await test.step("a past card", async () => {
-      await page.evaluate((id) => window.infinitary.cards.showPast(id), "card-past");
+      await page.evaluate((id) => window.mikocrew.cards.showPast(id), "card-past");
       const past = shownEntry(page).locator("[data-past-strip]");
       await expect(past).toBeVisible();
       await sizeControl(page, MAXIMIZE_LABEL).click();

@@ -47,7 +47,7 @@ export function CustomApiFileRow({
   const set = (path: string | null) => {
     setBusy(true);
     setError("");
-    return window.infinitary.accounts.custom
+    return window.mikocrew.accounts.custom
       .setFile(path)
       .then((next) => {
         setTyped(null);
@@ -63,7 +63,7 @@ export function CustomApiFileRow({
     }
     setBusy(true);
     setError("");
-    void window.infinitary.app
+    void window.mikocrew.app
       .chooseFile(file?.path ?? undefined)
       .then(
         (picked) => (picked ? set(picked) : undefined),

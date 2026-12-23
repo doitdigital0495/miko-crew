@@ -169,8 +169,8 @@ test("a locator's Escape right after paging waits for the card to arrive", async
   try {
     const { app, page } = launched;
     await page.evaluate(async () =>
-      window.infinitary.settings.setAppearance({
-        ...(await window.infinitary.settings.getAppearance()),
+      window.mikocrew.settings.setAppearance({
+        ...(await window.mikocrew.settings.getAppearance()),
         defaultCardSize: "maximized",
       }),
     );

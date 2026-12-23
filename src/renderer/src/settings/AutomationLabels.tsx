@@ -59,7 +59,7 @@ export function AutomationLabels({
     setBusy(true);
     setError(null);
     try {
-      const saved2 = await window.infinitary.automation.setLabels(rule.id, next);
+      const saved2 = await window.mikocrew.automation.setLabels(rule.id, next);
       setLabels(saved2.labels ?? []);
       return true;
     } catch (caught) {

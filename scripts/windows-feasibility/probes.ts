@@ -328,7 +328,7 @@ export async function desktop(evidence: string) {
       };
       return contents.getLastWebPreferences();
     });
-    const health = await launched.page.evaluate(() => window.infinitary.app.healthcheck());
+    const health = await launched.page.evaluate(() => window.mikocrew.app.healthcheck());
     await launched.page.screenshot({ path: join(evidence, "windows-startup.png") });
     return {
       health,

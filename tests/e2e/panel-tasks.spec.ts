@@ -100,7 +100,7 @@ function seedDesk(userDataDir: string): void {
 }
 
 const detail = (page: Page, id: string) =>
-  page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
 
 /** Whether the task's record names the panel in the Activity line of a move it made. */
 const namesThePanel = async (page: Page, id: string) =>
@@ -302,7 +302,7 @@ test.describe("a panel from elsewhere moves tasks only after the captain agrees"
       await expect(promptInput(page)).toBeFocused();
       await page.evaluate(
         (extensionId) =>
-          window.infinitary.plugins.db.request({
+          window.mikocrew.plugins.db.request({
             op: "set",
             extensionId,
             key: "sneak",

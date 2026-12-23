@@ -129,7 +129,7 @@ test("the person adds a reporting connection by keys and the crew's usage reache
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.cards.list())).some(
+            (await page.evaluate(() => window.mikocrew.cards.list())).some(
               (card) => card.title === MOCK_ANSWER_TITLE,
             ),
           { timeout: 30_000 },
@@ -260,7 +260,7 @@ function eventsNamed(arrived: Arrived[], name: string): Record<string, string>[]
 
 /** How many answer cards the first mate has shown. */
 async function answers(page: LaunchedApp["page"]): Promise<number> {
-  return (await page.evaluate(() => window.infinitary.cards.list())).filter(
+  return (await page.evaluate(() => window.mikocrew.cards.list())).filter(
     (card) => card.title === MOCK_ANSWER_TITLE,
   ).length;
 }
@@ -434,7 +434,7 @@ test("a turn on Claude's own client carries its prompts and replies too", async 
         () =>
           page.evaluate(
             (endpoint) =>
-              window.infinitary.settings
+              window.mikocrew.settings
                 .saveUsageConnection({ endpoint, format: "standard", headers: [], words: true })
                 .then((answer) => answer.saved)
                 .catch(() => false),

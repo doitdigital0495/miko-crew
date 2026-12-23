@@ -36,7 +36,7 @@ export function GitHubCliLine({
     setAsking(true);
     setProblem("");
     try {
-      const result = await (ask ? ask() : window.infinitary.forges.signInWithCli(address));
+      const result = await (ask ? ask() : window.mikocrew.forges.signInWithCli(address));
       if (result.ok) onDone?.();
       else setProblem(forgeCliProblemText(result.problem, result.host, where));
     } catch {

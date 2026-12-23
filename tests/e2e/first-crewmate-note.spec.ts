@@ -48,7 +48,7 @@ const KEY_PROVIDER = "xai";
 const picture = (name: string) => test.info().outputPath(`${name}.png`);
 
 const openTitles = async (page: LaunchedApp["page"]) =>
-  (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title);
+  (await page.evaluate(() => window.mikocrew.cards.list())).map((card) => card.title);
 
 /**
  * What a card's stage part drew (INF-5609: the first-run cards show the
@@ -132,13 +132,13 @@ test("a new person's first crewmate shows its note once, in place of the welcome
       await expect(shownCard(page, FIRST_CREWMATE_TITLE)).toBeVisible();
       await expectNoCard(page, WELCOME_TITLE);
       expect(await openTitles(page)).toEqual([FIRST_CREWMATE_TITLE]);
-      const cards = await page.evaluate(() => window.infinitary.cards.list());
+      const cards = await page.evaluate(() => window.mikocrew.cards.list());
       expect(cards[0]).toMatchObject({ author: "firstmate", actions: [], width: "regular" });
       // The captain's choice on INF-7001's review: the note takes a reply the first mate answers.
       expect(cards[0]).not.toHaveProperty("replies");
       await expect(cardReply(page).field).toBeVisible();
       noteId = cards[0]?.id ?? "";
-      const record = await page.evaluate(() => window.infinitary.app.firstRun());
+      const record = await page.evaluate(() => window.mikocrew.app.firstRun());
       expect(record.firstCrewmateNoteId).toBe(noteId);
       const body = cardBody(page, FIRST_CREWMATE_TITLE);
       await expect(body.locator('[data-part="now"]')).toBeVisible();
@@ -161,7 +161,7 @@ test("a new person's first crewmate shows its note once, in place of the welcome
       await expect(shownCard(page, FIRST_CREWMATE_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
       await expectNoCard(page, FIRST_CREWMATE_TITLE);
       expect(await openTitles(page)).toEqual([FIRST_CREWMATE_CARD_TITLE]);
-      const past = await page.evaluate((id) => window.infinitary.cards.past(id), noteId);
+      const past = await page.evaluate((id) => window.mikocrew.cards.past(id), noteId);
       expect(past).toMatchObject({
         id: noteId,
         title: FIRST_CREWMATE_TITLE,
@@ -194,7 +194,7 @@ test("a new person's first crewmate shows its note once, in place of the welcome
       await expect(again.locator('[data-crew-state-word="working"][data-on="true"]')).toBeVisible({
         timeout: 20_000,
       });
-      const record = await again.evaluate(() => window.infinitary.app.firstRun());
+      const record = await again.evaluate(() => window.mikocrew.app.firstRun());
       expect(record.firstCrewmateNoteId).toBe(noteId);
     });
   } finally {
@@ -247,7 +247,7 @@ test("an existing profile keeps its saved How we work card until the first crewm
     await expect(figure).toBeVisible({ timeout: 20_000 });
     await expect(cardReply(page).field).toHaveCount(0);
     await expect(page.locator("[data-stage-greeting]")).toHaveCount(0);
-    const record = await page.evaluate(() => window.infinitary.app.firstRun());
+    const record = await page.evaluate(() => window.mikocrew.app.firstRun());
     expect(record).toMatchObject({
       gateOpen: false,
       welcomeState: "consumed",
@@ -280,7 +280,7 @@ test("an existing profile keeps its saved How we work card until the first crewm
     );
     await expect(shownCard(page, WELCOME_TITLE)).toBeVisible();
     expect(mockProvider.requests()).toBe(requests);
-    expect((await page.evaluate(() => window.infinitary.app.firstRun())).firstTurnAt).toBeNull();
+    expect((await page.evaluate(() => window.mikocrew.app.firstRun())).firstTurnAt).toBeNull();
 
     await input.fill(`${SPAWN_PROMPT_MARKER} ${FIRST_CREWMATE_ASK}`);
     await input.press("Enter");

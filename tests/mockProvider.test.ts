@@ -226,9 +226,7 @@ describe("mock provider speaks to Claude's own client", () => {
     server = await startMockProvider({ scenarios: [everyCardKind] });
     const claude = await toolUses(await anthropicRequest(["mcp__mikocrew__emit_card"], brief));
     expect(claude.length).toBeGreaterThan(0);
-    expect(new Set(claude.map((call) => call.name))).toEqual(
-      new Set(["mcp__mikocrew__emit_card"]),
-    );
+    expect(new Set(claude.map((call) => call.name))).toEqual(new Set(["mcp__mikocrew__emit_card"]));
     // A request that serves the plain name (Pi's Anthropic dialect) gets it.
     const pi = await toolUses(await anthropicRequest(["emit_card"], brief));
     expect(new Set(pi.map((call) => call.name))).toEqual(new Set(["emit_card"]));

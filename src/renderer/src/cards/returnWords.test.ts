@@ -32,7 +32,7 @@ describe("returnWordsOf", () => {
 
   it("holds the return with a plain line when the words are past a reply's limit", async () => {
     const reply = vi.fn();
-    vi.stubGlobal("window", { infinitary: { cards: { reply } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { reply } } });
     state().applyCards([ask]);
     state().setReplyDraft("ask", "a".repeat(CARD_REPLY_MAX_CHARS + 1));
     state().attachReplyImages("ask", [picture("page")]);
@@ -42,7 +42,7 @@ describe("returnWordsOf", () => {
 
   it("sends a picture with its words as an ordinary reply first, so the return carries none", async () => {
     const reply = vi.fn(async (cardId: string, _payload: unknown) => ({ cardId, messages: [] }));
-    vi.stubGlobal("window", { infinitary: { cards: { reply } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { reply } } });
     state().applyCards([ask]);
     state().setReplyDraft("ask", "This is the form I see.");
     state().attachReplyImages("ask", [picture("page")]);
@@ -58,7 +58,7 @@ describe("returnWordsOf", () => {
     const reply = vi.fn(async () => {
       throw new Error("Card is closed");
     });
-    vi.stubGlobal("window", { infinitary: { cards: { reply } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { reply } } });
     state().applyCards([ask]);
     state().setReplyDraft("ask", "Look at this.");
     state().attachReplyImages("ask", [picture("page")]);

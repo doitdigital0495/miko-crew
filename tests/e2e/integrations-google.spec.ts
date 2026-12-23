@@ -251,7 +251,7 @@ test("development and released builds set up the person's own Google client by k
           await expect(chip).toHaveText(INTEGRATION_KIND_NAMES.google);
           expect(
             await page.evaluate(
-              async () => (await window.infinitary.integrations.list()).integrations.length,
+              async () => (await window.mikocrew.integrations.list()).integrations.length,
             ),
           ).toBe(0);
         } finally {
@@ -409,7 +409,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
   await test.step("Google's refusals of an unmarked client and a service turned off say so, and open Google Cloud by keys", async () => {
     const opened = (await opening(app)).length;
     stand.knobs.agentRefused = true;
-    await page.evaluate(() => window.infinitary.integrations.check("google"));
+    await page.evaluate(() => window.mikocrew.integrations.check("google"));
     await expect(state).toHaveText(m.integrationsGoogleAgentRefused());
     await expect(detail).toHaveText(m.integrationsGoogleAgentRefusedDetail());
     await expect(row).toHaveAttribute("data-integration-state", "ok");
@@ -422,7 +422,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
 
     stand.knobs.agentRefused = false;
     stand.knobs.off.add("calendar");
-    await page.evaluate(() => window.infinitary.integrations.check("google"));
+    await page.evaluate(() => window.mikocrew.integrations.check("google"));
     // INF-7536's ask: "what does this mean? it's unclear what i need to do". The row names what to
     // turn on, what still works and what to press, and its link turns Calendar on as the sign-in's account.
     await expect(state).toHaveText(m.integrationsGoogleTurnOn({ services: "Calendar" }));
@@ -453,7 +453,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
   await test.step("a client Google refused reads as stopped and sets up again by keys", async () => {
     stand.knobs.deleted.add(OWN_CLIENT_ID);
     stand.lapse();
-    await page.evaluate(() => window.infinitary.integrations.check("google"));
+    await page.evaluate(() => window.mikocrew.integrations.check("google"));
     await expect(state).toHaveText(m.integrationsGoogleStopped());
     await expect(detail).toHaveText(m.integrationsGoogleStoppedDetail());
     await pressKey(next(m.integrationsGoogleSetUpAgain()), "Enter");
@@ -606,7 +606,7 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
   await test.step("a message that arrives reaches the first mate through a rule", async () => {
     const rule = await page.evaluate(
       (event) =>
-        window.infinitary.automation.save({
+        window.mikocrew.automation.save({
           name: "Triage new mail",
           spec: { kind: "event", integration: "google", event },
           prompt: "Sort these by urgency: {{events}}",
@@ -915,7 +915,7 @@ test("Calendar shares the Google row and a calendar selected by keys fires Autom
   await pressKey(sheet.locator("[data-automation-enable]"), "Enter");
   await expect(sheet.locator("[data-automation-review]")).toContainText(STUDIO_CALENDAR);
   await pressKey(sheet.locator("[data-automation-turn-on]"), "Enter");
-  const rules = await page.evaluate(() => window.infinitary.automation.list());
+  const rules = await page.evaluate(() => window.mikocrew.automation.list());
   const rule = rules.rules.find((one) => one.name === "Studio calendar changes");
   expect(rule?.spec).toEqual({
     kind: "event",
@@ -1002,7 +1002,7 @@ test("Google's actions sit in six groups by keys, and a crewmate's share waits f
   await resizeWindow(app, page, { width: 1280, height: 1000 });
   const rules = () =>
     page.evaluate(async () => {
-      const view = await window.infinitary.integrations.list();
+      const view = await window.mikocrew.integrations.list();
       const row = view.integrations.find((one) => one.id === "google");
       return Object.fromEntries(row?.actions.map(({ name, rule }) => [name, rule]) ?? []);
     });
@@ -1141,7 +1141,7 @@ test("Google's actions sit in six groups by keys, and a crewmate's share waits f
       ]);
     await expect
       .poll(() =>
-        page.evaluate(async () => (await window.infinitary.cards.list()).map((one) => one.title)),
+        page.evaluate(async () => (await window.mikocrew.cards.list()).map((one) => one.title)),
       )
       .not.toContain(title);
     expect(called("request_access")).toEqual([]);

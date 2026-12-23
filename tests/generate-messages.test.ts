@@ -210,10 +210,7 @@ describe("the phone's own messages", () => {
     expect(phone["ios/MikoCrew/MikoCrewApp/en.lproj/InfoPlist.strings"]).toContain(
       `"NSCameraUsageDescription" = ${JSON.stringify(catalog.phonePromptCamera)};`,
     );
-    const drifted = infoPlist.replace(
-      String(catalog.phonePromptFaceId),
-      "Miko Crew uses Face ID.",
-    );
+    const drifted = infoPlist.replace(String(catalog.phonePromptFaceId), "Miko Crew uses Face ID.");
     expect(compileCatalogs(catalogs, drifted).problems).toEqual([
       expect.stringContaining("NSFaceIDUsageDescription must read as"),
     ]);

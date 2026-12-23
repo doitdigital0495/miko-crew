@@ -17,9 +17,9 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "8861058583725f9d"
+    "b8ca5df3080015cd"
   "#pointing-at-part-of-a-card":
-    "59a116f170d01d5d"
+    "c29c5156b94883ac"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "025ed1270e1337c3"
+    "b2b1d935362ed55b"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Tarjetas y decisiones

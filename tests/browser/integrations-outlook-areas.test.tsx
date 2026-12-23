@@ -79,7 +79,7 @@ test("an Outlook row changes its ticked areas and shared mailboxes in place of a
   ];
   expect(id).toBe("mcp-outlook");
   expect(patch).toEqual({
-    runs: `miko-crew-outlook-mcp --tenant ${WORK_TENANT} --areas shared,calendar --mailboxes team@contoso.com`,
+    runs: `infinitary-outlook-mcp --tenant ${WORK_TENANT} --areas shared,calendar --mailboxes team@contoso.com`,
     expected: REVISION,
   });
 });

@@ -393,11 +393,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         "tests/e2e/main-thread-freeze.spec.ts",
       ],
     ],
-    [
-      "the shared font notice alone",
-      true,
-      ["ios/MikoCrew/MikoCrewApp/Fonts/Font-licenses.txt"],
-    ],
+    ["the shared font notice alone", true, ["ios/MikoCrew/MikoCrewApp/Fonts/Font-licenses.txt"]],
     // The generated contract follows the code, so it is not a doc.
     [
       "a9895d006, its contract and doc files alone",

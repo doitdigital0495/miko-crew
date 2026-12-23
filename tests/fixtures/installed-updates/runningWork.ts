@@ -77,7 +77,7 @@ export async function runningWorkFixture(
             (
               window as unknown as { __installerWorkPhase: (next: string) => Promise<void> }
             ).__installerWorkPhase(next);
-          const api = window.infinitary;
+          const api = window.mikocrew;
           await checkpoint("Reviewing the local connection");
           const review = await api.accounts.custom.review(baseUrl, "local");
           await checkpoint("Preparing the local connection");

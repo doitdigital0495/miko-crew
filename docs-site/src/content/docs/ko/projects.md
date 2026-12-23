@@ -1,29 +1,29 @@
 ---
 source:
   start:
-    "ffd055e0083c7e6c"
+    "ba060fbf26c5c5e2"
   "#add-a-project":
-    "090669ea089c0625"
+    "198eef1a38f8d6f0"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "aa29f8ec21026628"
+    "5c140a85648aaeff"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
     "c8f36ce7b626de8d"
   "#tags":
-    "6943174dfe3fb49d"
+    "50fea095550700cf"
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "e479415018e298c6"
   "#how-changes-reach-your-project":
-    "5d43118fa2735990"
+    "37346017f2c96aca"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
     "a5e960276b4c3c6e"
   "#remove-a-project":
-    "075fb61057ceb150"
+    "2a56a94b79b87a0a"
   "#next":
     "064e29330dd32907"
 title: 프로젝트

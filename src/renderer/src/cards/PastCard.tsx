@@ -40,7 +40,7 @@ export function usePastCard(cardId: string | undefined): PastRead | null {
   useEffect(() => {
     if (!cardId) return;
     let live = true;
-    window.infinitary.cards
+    window.mikocrew.cards
       .past(cardId)
       .then((card) => {
         if (live)

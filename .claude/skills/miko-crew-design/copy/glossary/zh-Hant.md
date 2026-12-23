@@ -113,7 +113,6 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | How to get it (an ask for a secret) | 取得方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 中轉服務 | |
 | idle (a count under Working) | 閒置 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
-| Miko Crew | Miko Crew | Never translated. |
 | inspector | 檢閱器 | The Knowledge pane that reads one entry, as Apple's Taiwan apps say. |
 | intake round (a docs site guide) | 受理輪次 | A scheduled task that reads new issues and pull requests and drafts replies; 受理 as an office takes in what arrives. |
 | Integrations | 整合 | Standard. |
@@ -147,6 +146,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | message box / main message | 訊息框 / 主要訊息 | Taiwan writes 訊息, not 信息 or 消息. |
 | metric (a reported measure) | 指標 | A log record is 日誌紀錄, counted with 筆. |
 | middle half (Usage, Cost per task) | 中間一半 | The band between the quarter and three-quarter marks of a week's tasks. |
+| Miko Crew | Miko Crew | Never translated. |
 | milestone (of issues) | 里程碑 | |
 | model | 模型 | Standard. |
 | mount (a FUSE file system's, on Linux) | 掛載 | |

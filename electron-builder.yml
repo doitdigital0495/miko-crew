@@ -1,6 +1,8 @@
 appId: com.getinfinitary.infinitary
 productName: Infinitary
-copyright: Copyright (c) 2026 Infinitary Labs, Inc.
+# Windows shows this line in the program's details. The copyright holder of
+# the project this one is based on is named in the license files it packs.
+copyright: MIT License, see LICENSE and NOTICE
 artifactName: ${productName}-${version}-${os}-${arch}.${ext}
 
 directories:

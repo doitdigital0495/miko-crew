@@ -23,6 +23,7 @@
       // the authoring types by the specifier the workspace serves, under
       // either name.
       "@mikocrew/contracts": ["./src/shared/personal/contracts.ts"],
+      "@infinitary/contracts": ["./src/shared/personal/contracts.ts"],
       "@firstmate/contracts": ["./src/shared/personal/contracts.ts"]
     }
   },

@@ -163,10 +163,7 @@ test("the card list opens a card, goes back, and returns once the card is handle
       .poll(() =>
         second.page.evaluate(async () =>
           Object.fromEntries(
-            (await window.infinitary.cards.list()).map((card) => [
-              card.id,
-              card.minimized === true,
-            ]),
+            (await window.mikocrew.cards.list()).map((card) => [card.id, card.minimized === true]),
           ),
         ),
       )

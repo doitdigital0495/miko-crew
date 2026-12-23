@@ -30,7 +30,7 @@ const nextFrames = () =>
 
 test("a Tasks row's summary stays when the panel above shrinks and the Tasks list's scroll position is pulled back", async () => {
   const api = Object.freeze(fakeBridge(await freshHome()).api);
-  Object.defineProperty(window, "infinitary", { value: api, configurable: false });
+  Object.defineProperty(window, "mikocrew", { value: api, configurable: false });
   Object.defineProperty(window, "firstmate", { value: api, configurable: false });
   await openSize();
 

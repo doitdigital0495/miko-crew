@@ -42,7 +42,7 @@ describe("the line a check leaves under its row", () => {
           answer = resolve;
         }),
     );
-    vi.stubGlobal("window", { infinitary: { models: { check } } });
+    vi.stubGlobal("window", { mikocrew: { models: { check } } });
   });
 
   afterEach(() => {

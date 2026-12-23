@@ -92,7 +92,7 @@ test("reads mixed-model task usage independently from the transcript model", asy
     await frame.locator("[data-observe-session-list]").evaluate((el) => {
       el.scrollTop = el.scrollHeight;
     });
-    const mixed = await page.evaluate(() => window.infinitary.observe.detail("plan"));
+    const mixed = await page.evaluate(() => window.mikocrew.observe.detail("plan"));
     expect(mixed.model).toBe("anthropic-claude/opus");
     expect(mixed.usage?.records).toBe(3);
     expect(mixed.usage?.models?.map((model) => model.model)).toEqual(["haiku", "opus", "luna"]);
@@ -101,7 +101,7 @@ test("reads mixed-model task usage independently from the transcript model", asy
 
     await frame.locator('[data-observe-session="unknown"]').dispatchEvent("click");
     await expect(header).toContainText(UNKNOWN_TITLE);
-    const unknown = await page.evaluate(() => window.infinitary.observe.detail("unknown"));
+    const unknown = await page.evaluate(() => window.mikocrew.observe.detail("unknown"));
     expect(unknown.usage?.priced).toBe(0);
     expect(unknown.usage?.reported?.input).toBe(0);
     expect(unknown.usage?.cost).toBeUndefined();
@@ -109,7 +109,7 @@ test("reads mixed-model task usage independently from the transcript model", asy
 
     await frame.locator('[data-observe-session="partial"]').dispatchEvent("click");
     await expect(header).toContainText(PARTIAL_TITLE);
-    const partial = await page.evaluate(() => window.infinitary.observe.detail("partial"));
+    const partial = await page.evaluate(() => window.mikocrew.observe.detail("partial"));
     expect(partial.usage).toMatchObject({
       input: 47,
       output: 0,

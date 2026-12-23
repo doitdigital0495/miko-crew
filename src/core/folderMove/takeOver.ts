@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { existsSync, readFileSync, readlinkSync } from "node:fs";
 import { basename, join } from "node:path";
-import { APP_IDENTITIES, SPELLINGS, type Spelling } from "@shared/codeNames";
+import { APP_IDENTITIES, IDENTITY_SPELLINGS, type IdentitySpelling } from "@shared/codeNames";
 import type { BuildFlavor } from "@shared/userDataFolders";
 import { readInstalled, type Service } from "../helper/background";
 import { folderHolder, holderAlive, processAlive, STOPPED_RUN_WAIT_MS } from "../helper/lock";
@@ -70,7 +70,7 @@ export type TakeOver =
  * `/opt/firstmate-3000/firstmate-3000` (docs/linux-packages.md).
  */
 export const OUR_PROGRAMS: readonly string[] = [
-  ...SPELLINGS.flatMap((spelling) => Object.values(APP_IDENTITIES[spelling].app)),
+  ...IDENTITY_SPELLINGS.flatMap((spelling) => Object.values(APP_IDENTITIES[spelling].app)),
   "infinitary",
   "firstmate-3000",
 ];
@@ -81,7 +81,7 @@ export const OUR_PROGRAMS: readonly string[] = [
  * `.run` (`runLabelOf`, src/core/helper/runAgent.ts); none on other systems.
  */
 export function olderRunAgent(options: {
-  spelling: Spelling;
+  spelling: IdentitySpelling;
   flavor: BuildFlavor;
   platform: NodeJS.Platform;
   homeDir: string;

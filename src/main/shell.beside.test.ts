@@ -96,9 +96,9 @@ describe("the window beside a command's first mate", () => {
     };
     command.run.core.events.emit("miko:shell:preferences", command.there.look);
     await expect.poll(() => at.shell.preferences.get().appearance.size).toBe(150);
-    expect(at.pushes.findLast((push) => push.channel === "miko:shell:preferences")?.payload).toEqual(
-      at.shell.preferences.get(),
-    );
+    expect(
+      at.pushes.findLast((push) => push.channel === "miko:shell:preferences")?.payload,
+    ).toEqual(at.shell.preferences.get());
     const keys: SavedKeymap = {
       ...presetKeymap("emacs"),
       keys: { "settings.open": [{ key: "KeyE", meta: true }] },
@@ -505,7 +505,9 @@ describe("the window beside a command's first mate", () => {
     await command.open().settled();
     const at = besideShell(command.doorDir);
     await at.start();
-    expect(await at.shell.dispatch("miko:update:status", [])).toEqual({ run: "miko:update:status" });
+    expect(await at.shell.dispatch("miko:update:status", [])).toEqual({
+      run: "miko:update:status",
+    });
     expect(await at.shell.dispatch("miko:update:install", [])).toEqual({
       run: "miko:update:install",
     });

@@ -25,12 +25,12 @@ async function paired(opened: LaunchedApp[]) {
   // Each system confirmation is a stand-in here, never a real prompt.
   const home = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: HOME } });
   opened.push(home);
-  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
   const studio = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: "Studio" } });
   opened.push(studio);
   // Joining starts the window over, so its answer may never return to this page.
   await studio.page.evaluate((link) => {
-    void window.infinitary.devices.join(link);
+    void window.mikocrew.devices.join(link);
   }, invite.link);
   await expect(studio.page.locator("[data-remote-control]")).toHaveAttribute(
     "data-remote-control",

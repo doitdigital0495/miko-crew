@@ -88,7 +88,7 @@ test("two baseline failures and one flake request diagnosis without a captain ca
     await expect
       .poll(
         async () => {
-          const board = await app.page.evaluate(() => window.infinitary.tasks.board());
+          const board = await app.page.evaluate(() => window.mikocrew.tasks.board());
           taskId = board.tasks.find((t) => t.title === title)?.id ?? "";
           return taskId;
         },
@@ -125,7 +125,7 @@ test("two baseline failures and one flake request diagnosis without a captain ca
           .toBe(CI_REPAIR_HEADS[2]);
       expect(ledger()?.ciRounds ?? 0).toBe(0);
       expect(ledger()?.ciCapAt).toBeUndefined();
-      expect(await app.page.evaluate(() => window.infinitary.cards.list())).toEqual([]);
+      expect(await app.page.evaluate(() => window.mikocrew.cards.list())).toEqual([]);
       if (i === 1) {
         // FI3-250: the owner is underway now, so the wait's report wakes
         // nobody - the crewmate resumes when that work closes.
@@ -158,7 +158,7 @@ test("two baseline failures and one flake request diagnosis without a captain ca
         { timeout: 30000 },
       )
       .toBe(true);
-    expect(await app.page.evaluate(() => window.infinitary.cards.list())).toEqual([]);
+    expect(await app.page.evaluate(() => window.mikocrew.cards.list())).toEqual([]);
     // FI3-401: the refused completion card is a fact on the record, and the
     // report wake the Firstmate is served carries it - the card and the
     // moment the record holds - beside the report's own words. The wake's
@@ -189,7 +189,7 @@ test("two baseline failures and one flake request diagnosis without a captain ca
         {
           delivery: ledger(),
           timeline: tasks.timeline(taskId),
-          cards: await app.page.evaluate(() => window.infinitary.cards.list()),
+          cards: await app.page.evaluate(() => window.mikocrew.cards.list()),
         },
         null,
         2,
@@ -204,7 +204,7 @@ test("two baseline failures and one flake request diagnosis without a captain ca
     await expect
       .poll(
         async () =>
-          (await app.page.evaluate(() => window.infinitary.cards.list())).map((c) => c.title),
+          (await app.page.evaluate(() => window.mikocrew.cards.list())).map((c) => c.title),
         { timeout: 30000 },
       )
       .toEqual([CI_REPAIR_CARD]);
@@ -212,7 +212,7 @@ test("two baseline failures and one flake request diagnosis without a captain ca
     // The crewmate declared the merge alone, without a label, as it is told;
     // the host attached its own pair in its place (FI3-249), and, at Default
     // care, Review carefully with no effect of its own (INF-562).
-    const completion = (await app.page.evaluate(() => window.infinitary.cards.list())).find(
+    const completion = (await app.page.evaluate(() => window.mikocrew.cards.list())).find(
       (card) => card.title === CI_REPAIR_CARD,
     );
     expect(new Map(completion?.actions.map((action) => [action.id, action.effect]))).toEqual(

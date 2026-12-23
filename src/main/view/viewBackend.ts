@@ -86,7 +86,7 @@ import {
   isLocalTailscaleWindowChannel,
   type WindowKeyReminders,
 } from "@shared/windowAnswer";
-import { WINDOW_ASK_LIVE, WINDOW_ONLY_CHANNELS, windowAskSchema } from "@shared/windowAsks";
+import { readWindowAsk, WINDOW_ASK_LIVE, WINDOW_ONLY_CHANNELS } from "@shared/windowAsks";
 import {
   type DeviceWorkSetup,
   deviceWorkSetupSchema,
@@ -1372,7 +1372,9 @@ export class ViewBackend {
       OWN_LOOK.has(ACTIONS[name].current as CoreInvokeChannel);
     const there = names.filter((name) => !ownLine(name));
     const fromHome =
-      there.length > 0 ? ((await this.link.invoke("miko:settings:current", [there])) as object) : {};
+      there.length > 0
+        ? ((await this.link.invoke("miko:settings:current", [there])) as object)
+        : {};
     const here = await panelSettingsNow(names.filter(ownLine), (name) =>
       this.ownLook(ACTIONS[name].current as CoreInvokeChannel, []),
     );
@@ -1690,6 +1692,6 @@ function readOnly(state: HomeLinkState): "newer-there" | "older-there" | null {
 }
 
 function asksLocalTailscale(payload: unknown): boolean {
-  const asked = windowAskSchema.safeParse(payload);
+  const asked = readWindowAsk(payload);
   return asked.success && isLocalTailscaleWindowChannel(asked.data.channel);
 }

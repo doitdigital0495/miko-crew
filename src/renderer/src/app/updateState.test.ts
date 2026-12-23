@@ -24,7 +24,7 @@ const OFFERED: UpdateStatus = {
 it("locks the channel row while this window installs on a copy that reports no phase", async () => {
   let finish!: () => void;
   vi.stubGlobal("window", {
-    infinitary: {
+    mikocrew: {
       update: {
         install: () =>
           new Promise<{ ok: true }>((resolve) => {

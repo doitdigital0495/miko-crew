@@ -132,7 +132,7 @@ export function followDictationKey(): () => void {
   window.addEventListener("keydown", another, true);
   window.addEventListener("keyup", up);
   window.addEventListener("blur", elsewhere);
-  const stopTaken = window.infinitary.keyboard.onTaken(elsewhere);
+  const stopTaken = window.mikocrew.keyboard.onTaken(elsewhere);
   return () => {
     forget();
     takenByPointer = null;

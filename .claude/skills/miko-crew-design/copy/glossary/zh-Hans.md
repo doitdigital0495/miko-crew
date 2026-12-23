@@ -114,7 +114,6 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | How to get it (an ask for a secret) | 获取方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 中转服务 | |
 | idle (a count under Working) | 空闲 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
-| Miko Crew | Miko Crew | Never translated. |
 | inspector | 检查器 | The Knowledge pane that reads one entry, as Apple's apps say. |
 | intake round (a docs site guide) | 受理轮次 | A scheduled task that reads new issues and pull requests and drafts replies; 受理 as an office takes in what arrives. |
 | Integrations / integration | 集成 | |
@@ -147,6 +146,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | message box / main message | 消息框 / 主消息框 | |
 | metric (a reported measure) | 指标 | A log record is 日志记录. |
 | middle half (Usage, Cost per task) | 中间一半 | The band between the quarter and three-quarter marks of a week's tasks. |
+| Miko Crew | Miko Crew | Never translated. |
 | milestone (of issues) | 里程碑 | |
 | model | 模型 | |
 | mount (a FUSE file system's, on Linux) | 挂载 | |

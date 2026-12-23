@@ -81,7 +81,7 @@ test("a version's gaps share one checklist card, and the keys accept exactly the
   await expect(shownCard(page, GAP_CHECKLIST_TITLE)).toBeVisible({ timeout: 60_000 });
   await showCard(page, GAP_CHECKLIST_TITLE);
   const frame = cardBody(page, GAP_CHECKLIST_TITLE);
-  const rows = frame.locator('input[name="miko-accepted-gaps"]');
+  const rows = frame.locator('input[name="inf-accepted-gaps"]');
   await expect(rows).toHaveCount(GAP_CHECKS.length);
   for (const [, action] of GAP_CHECKS) await expect(frame.getByLabel(action)).not.toBeChecked();
   const checkAll = frame.getByLabel("Check all");
@@ -123,14 +123,14 @@ test("a version's gaps share one checklist card, and the keys accept exactly the
 
   // The record accepts exactly those two gaps; the other two stay held.
   // The accepted validation-table plan renames the results, not this consent behavior.
-  const taskId = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  const taskId = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
     (item: TaskView) => item.title.includes(GAP_CHECKLIST_MARKER),
   )?.id;
   expect(taskId).toBeDefined();
   await expect
     .poll(async () =>
       (
-        await page.evaluate((id) => window.infinitary.tasks.detail(id), String(taskId))
+        await page.evaluate((id) => window.mikocrew.tasks.detail(id), String(taskId))
       ).liveValidation?.rows.map((row) => [row.id, row.result]),
     )
     .toEqual(

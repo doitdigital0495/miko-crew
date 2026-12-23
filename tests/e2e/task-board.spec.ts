@@ -180,7 +180,7 @@ test("the task board opens from the Tasks header and ⌘B, and the keyboard driv
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   const { app, page } = launched;
   const detail = (id: string) =>
-    page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+    page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
   const press = async (key: string, expected: string) => {
     await page.keyboard.press(key);
     await expect.poll(() => focusedTileKey(page)).toBe(expected);
@@ -188,7 +188,7 @@ test("the task board opens from the Tasks header and ⌘B, and the keyboard driv
   };
   try {
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.length)
       .toBe(8);
 
     await test.step("Open task board sits in the Tasks header collapsed and expanded, and opens one board", async () => {

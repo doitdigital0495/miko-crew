@@ -142,14 +142,14 @@ export const usePanel = create<PanelStore>((set, get) => ({
   stopListening: null,
   show: (invite, make, copied = false) => {
     get().stopListening?.();
-    const stopListening = window.infinitary.events.on((event) => {
+    const stopListening = window.mikocrew.events.on((event) => {
       if (event.type !== "device_joined") return;
       const { panel } = get();
       if (panel?.state !== "open") return;
       get().stopListening?.();
       const joined = joinedPanel(event);
       const hearSignIn = joined.awaitingSignIn
-        ? window.infinitary.events.on((later) => {
+        ? window.mikocrew.events.on((later) => {
             if (later.type === "device_signed_in" && later.deviceId === event.deviceId)
               get().clear();
           })
@@ -228,7 +228,7 @@ export const useSetups = create<SetupStore>((set, get) => {
   };
   const hear = () => {
     if (get().stopListening) return;
-    const stopListening = window.infinitary.events.on((event) => {
+    const stopListening = window.mikocrew.events.on((event) => {
       if (event.type === "device_update") {
         updateSaid(event.deviceId, event.stage, event.copy);
         return;

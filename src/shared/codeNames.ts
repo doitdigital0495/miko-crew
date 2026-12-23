@@ -1,39 +1,43 @@
 import type { BuildFlavor } from "./userDataFolders";
 
 /**
- * Code names in both spellings (the Infinitary rename, FI3-1780's plan; the
- * captain's answer there: every code name is renamed, and the old names stay
- * as aliases). Step 2 taught Firstmate 3000 to read both while it writes its
- * own; step 8 made this build write Infinitary's and read both, so a
- * Firstmate 3000 computer paired with it, or a profile that comes back to
- * it, keeps working. No person reads either: they name channels on the
- * connection, card hooks, panel imports and the background service a system
- * keeps.
+ * Code names in every spelling this app has had (docs/fork-brand.md, "Code
+ * names"): `fm` is Firstmate 3000's, `inf` Infinitary's and `miko` Miko
+ * Crew's. This build writes its own and reads all three, so a computer, a
+ * phone, a panel or a saved card from an older version keeps working. No
+ * person reads them: they name channels on the connection, card hooks, panel
+ * imports and the background service a system keeps.
  *
- * `fm` is Firstmate 3000's spelling and `inf` Infinitary's. A name spelled
- * out in full takes the long form: `window.infinitary`, `@infinitary/ui`.
+ * Oldest first: a peer that does not read this build's spelling is written
+ * the newest one it does (`spellingFor`). A name spelled out in full takes
+ * the long form: `window.mikocrew`, `@mikocrew/ui`.
  */
-export const SPELLINGS = ["fm", "inf"] as const;
+export const SPELLINGS = ["fm", "inf", "miko"] as const;
 export type Spelling = (typeof SPELLINGS)[number];
 
 /** The spelling this build writes its code names in: channels, card hooks, panel modules. */
-export const OWN_SPELLING: Spelling = "inf";
+export const OWN_SPELLING: Spelling = "miko";
 
 /**
- * The spelling of this build's identity as a system knows it: its data
- * folders, the folder a computer keeps its work in, and its background
- * service's label (`APP_IDENTITIES`). It moved apart from the code names:
- * step 10 of the rename made the app Infinitary, with its bundle id and its
- * name, and so switched the one-time move on (src/core/folderMove/).
+ * The spellings a system has known the app by: its data folders, the folder
+ * a computer keeps its work in, and its background service's label
+ * (`APP_IDENTITIES`). Fewer than the code names': an installed copy keeps
+ * Infinitary's until the one-time move brings its data over
+ * (src/core/folderMove/).
  */
-export const OWN_IDENTITY: Spelling = "inf";
+export const IDENTITY_SPELLINGS = ["fm", "inf"] as const satisfies readonly Spelling[];
+export type IdentitySpelling = (typeof IDENTITY_SPELLINGS)[number];
 
-/** The spelling every version reads: a version from before the rename knows only it. */
+/** This build's identity as a system knows it. */
+export const OWN_IDENTITY: IdentitySpelling = "inf";
+
+/** The spelling every version reads: a version from before the first rename knows only it. */
 export const FIRST_SPELLING: Spelling = "fm";
 
 export const LONG_SPELLING: Readonly<Record<Spelling, string>> = {
   fm: "firstmate",
   inf: "infinitary",
+  miko: "mikocrew",
 };
 
 /**
@@ -71,6 +75,13 @@ export function ownChannel(channel: string): string {
   return channelIn(channel, OWN_SPELLING);
 }
 
+/**
+ * The spelling to write on a link whose greeting says no spellings, between
+ * two copies and from a phone to a copy: every version that has those links
+ * reads it, and a version from before Miko Crew reads no other.
+ */
+export const COPY_LINK_SPELLING: Spelling = "inf";
+
 /** The spellings a hello or welcome says its side reads, of those this build knows. */
 export function readSpellings(said: readonly string[] | undefined): Spelling[] | undefined {
   return said?.filter((spelling): spelling is Spelling =>
@@ -80,21 +91,67 @@ export function readSpellings(said: readonly string[] | undefined): Spelling[] |
 
 /**
  * The spelling to write to the other side of a connection: `speaks`, when
- * that side said it reads it, otherwise the first spelling, which every
- * version reads. A side that said nothing reads only the first.
+ * that side said it reads it, otherwise the newest older one it reads, or
+ * the first spelling, which every version reads. A side that said nothing
+ * reads only the first.
  */
 export function spellingFor(
   peerReads: readonly Spelling[] | undefined,
   speaks: Spelling = OWN_SPELLING,
 ): Spelling {
-  return (peerReads ?? [FIRST_SPELLING]).includes(speaks) ? speaks : FIRST_SPELLING;
+  const reads = peerReads ?? [FIRST_SPELLING];
+  const older = SPELLINGS.slice(0, SPELLINGS.indexOf(speaks) + 1);
+  return older.findLast((spelling) => reads.includes(spelling)) ?? FIRST_SPELLING;
 }
 
-/** A card hook's attribute in every spelling, this build's first: `data-inf-action`, `data-fm-action`. */
+const own = OWN_SPELLING;
+/**
+ * The own-spelled code names a body holds, each by the place that makes it
+ * one: in words the same letters are a name, such as `miko-crew` or a
+ * computer called `miko-worker-2`, and stay.
+ */
+const MARKUP: readonly RegExp[] = [
+  new RegExp(`(?<=\\bdata-)${own}(?=-[a-z])`, "g"),
+  new RegExp(`(?<=(?<![A-Za-z0-9_-])--)${own}(?=-[a-z])`, "g"),
+  new RegExp(`(?<=\\bdataset\\.)${own}(?=[A-Z])`, "g"),
+  new RegExp(`(?<=\\bclass(?:Name)?\\s*=\\s*(?:"[^"]*|'[^']*))\\b${own}(?=-[a-z])`, "g"),
+  new RegExp(`(?<=(?<![A-Za-z0-9_/-])\\.)${own}(?=-[a-z])`, "g"),
+  new RegExp(`(?<=(["'\`]))${own}(?=-(?!crew\\b)[a-z-]+\\1)`, "g"),
+  new RegExp(`(?<=\\bwindow\\??\\.)${own}(?=Action\\b|\\b)`, "g"),
+  new RegExp(
+    `(?<![A-Za-z0-9_$./@-])${own}(?=\\??\\.(?:action|stage|expand|expanded|subscribe|picture|data|fetch|name|id|theme|onTheme|state|onState|birthState|store|onStore)\\b)`,
+    "g",
+  ),
+];
+
+/**
+ * A card's body as a window or phone of an older version reads it: its
+ * hooks, stylesheet classes and bridge calls in that version's spelling. A
+ * body saved in an older spelling is left as it is, since every later
+ * version reads it.
+ */
+export function cardMarkupIn(body: string, spelling: Spelling): string {
+  if (spelling === own || !body.includes(own)) return body;
+  return MARKUP.reduce((text, pattern) => text.replace(pattern, spelling), body);
+}
+
+/**
+ * Every spelling as one regular expression group, for a reader of saved
+ * markup: a body keeps the spelling of the version that wrote it.
+ */
+export const ANY_SPELLING = `(?:${SPELLINGS.join("|")})`;
+
+/** Whether markup may hold the hook `name` in any spelling: the cheap look before a full read. */
+export function mentionsHook(html: string, name: string): boolean {
+  return SPELLINGS.some((spelling) => html.includes(`data-${spelling}-${name}`));
+}
+
+/** Where two spellings of one hook are on an element, the newest is the one that counts. */
+const NEWEST_FIRST: readonly Spelling[] = [...SPELLINGS].reverse();
+
+/** A card hook's attribute in every spelling, this build's first: `data-miko-action`, `data-inf-action`, `data-fm-action`. */
 export function hookAttributes(name: string): string[] {
-  return [OWN_SPELLING, ...SPELLINGS.filter((spelling) => spelling !== OWN_SPELLING)].map(
-    (spelling) => `data-${spelling}-${name}`,
-  );
+  return NEWEST_FIRST.map((spelling) => `data-${spelling}-${name}`);
 }
 
 export function hasHook(
@@ -120,7 +177,7 @@ export function hookSelector(name: string): string {
     .join(",");
 }
 
-/** Whether a `class` attribute holds the stylesheet's class in any spelling: `fm-pictures`, `inf-pictures`. */
+/** Whether a `class` attribute holds the stylesheet's class in any spelling: `miko-pictures`, `inf-pictures`, `fm-pictures`. */
 export function hasHookClass(classes: string | undefined, name: string): boolean {
   const tokens = (classes ?? "").split(/\s+/);
   return SPELLINGS.some((spelling) => tokens.includes(`${spelling}-${name}`));
@@ -128,7 +185,7 @@ export function hasHookClass(classes: string | undefined, name: string): boolean
 
 /**
  * A host module a panel imports, as this build names it: `@firstmate/ui`
- * is `@infinitary/ui`. A module in no known spelling is returned as it is.
+ * is `@mikocrew/ui`. A module in no known spelling is returned as it is.
  */
 export function ownHostModule(specifier: string): string {
   for (const spelling of SPELLINGS) {
@@ -146,7 +203,7 @@ export function ownHostModule(specifier: string): string {
  * for development), which this build takes (`OWN_IDENTITY`).
  */
 export const APP_IDENTITIES: Readonly<
-  Record<Spelling, { bundleId: string; app: Readonly<Record<BuildFlavor, string>> }>
+  Record<IdentitySpelling, { bundleId: string; app: Readonly<Record<BuildFlavor, string>> }>
 > = {
   fm: {
     bundleId: "com.kunchenguid.firstmate3000",
@@ -164,7 +221,7 @@ export const APP_IDENTITIES: Readonly<
  * `.work`. One per flavor, so a development copy never stands in for the
  * installed one.
  */
-export function workLabelOf(spelling: Spelling, flavor: BuildFlavor): string {
+export function workLabelOf(spelling: IdentitySpelling, flavor: BuildFlavor): string {
   const { bundleId } = APP_IDENTITIES[spelling];
   return `${bundleId}${flavor === "dev" ? ".dev" : ""}.work`;
 }
@@ -190,11 +247,16 @@ export function runLabelOf(flavor: BuildFlavor): string {
 
 /** Every label a background of this flavor may be kept under, this build's first. */
 export function workLabels(flavor: BuildFlavor): string[] {
-  return [OWN_IDENTITY, ...SPELLINGS.filter((spelling) => spelling !== OWN_IDENTITY)].map(
+  return [OWN_IDENTITY, ...IDENTITY_SPELLINGS.filter((spelling) => spelling !== OWN_IDENTITY)].map(
     (spelling) => workLabelOf(spelling, flavor),
   );
 }
 
-export function spellingOfMacApp(bundleName: string, flavor: BuildFlavor): Spelling | undefined {
-  return SPELLINGS.find((spelling) => `${APP_IDENTITIES[spelling].app[flavor]}.app` === bundleName);
+export function spellingOfMacApp(
+  bundleName: string,
+  flavor: BuildFlavor,
+): IdentitySpelling | undefined {
+  return IDENTITY_SPELLINGS.find(
+    (spelling) => `${APP_IDENTITIES[spelling].app[flavor]}.app` === bundleName,
+  );
 }

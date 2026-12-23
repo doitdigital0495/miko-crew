@@ -112,7 +112,7 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
       await expect
         .poll(
           async () => {
-            const board = await app.page.evaluate(() => window.infinitary.tasks.board());
+            const board = await app.page.evaluate(() => window.mikocrew.tasks.board());
             taskId = board.tasks.find((t) => t.title === title)?.id ?? "";
             return taskId;
           },
@@ -122,7 +122,7 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
       await expect
         .poll(
           async () =>
-            (await app.page.evaluate(() => window.infinitary.cards.list())).map((c) => c.title),
+            (await app.page.evaluate(() => window.mikocrew.cards.list())).map((c) => c.title),
           { timeout: 30000 },
         )
         .toContain(STALE_CHECKS_CARD);
@@ -206,7 +206,7 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
           empty ? CHECKS_NOT_REPORTED_WORDS : CHECK_WORDS.red,
         );
       }
-      const cards = await app.page.evaluate(() => window.infinitary.cards.list());
+      const cards = await app.page.evaluate(() => window.mikocrew.cards.list());
       const card = cards.find((c) => c.title === STALE_CHECKS_CARD);
       if (process.env.INFINITARY_CAPTURE_CHECK_HERO === "1" && kind === "failed") {
         // The release picture shows every merge control, without the hover summary covering them.

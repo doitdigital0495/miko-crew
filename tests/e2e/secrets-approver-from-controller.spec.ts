@@ -63,21 +63,19 @@ test("a window on a computer that controls a first mate that cannot confirm sets
       });
       fixture.canConfirm = false;
     });
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
     const page = air.page;
     // Joining starts the window over as the other computer's, so the call is not awaited in it.
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
       "in-reach",
       { timeout: 30_000 },
     );
-    const { link } = await pro.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const { link } = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const grant = await claimLink(link, {
       kind: "mac",
       window: true,
@@ -165,7 +163,7 @@ test("a window on a computer that controls a first mate that cannot confirm sets
             (await saved()).map(({ label, confirmedOn }) => ({ label, confirmedOn })),
           )
           .toEqual([{ label: PHONE.label, confirmedOn: expect.any(String) }]);
-        const air_ = (await pro.page.evaluate(() => window.infinitary.devices.list())).find(
+        const air_ = (await pro.page.evaluate(() => window.mikocrew.devices.list())).find(
           ({ name }) => name === AIR,
         );
         expect((await saved())[0]?.confirmedOn).toBe(air_?.id);

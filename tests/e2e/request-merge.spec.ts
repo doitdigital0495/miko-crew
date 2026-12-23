@@ -214,7 +214,7 @@ test("a merge card that continues the task merges its own pull request and the t
         },
       ]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "active" });
     expect(existsSync(repo.worktreeDir)).toBe(true);
   } finally {
@@ -388,7 +388,7 @@ test("a review the host requires names its reviewers, the click waits for it, an
     await expandDock(page, "now");
     const key = await taskKey(page, "Ship the reviewed pull request");
     await expect(nowRow(page, key).locator("[data-now-word]")).toContainText("@alice");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     expect(board.tasks.find((row) => row.id === taskId)?.workPosture).toMatchObject({
       state: "idle",
       review: { state: "required", who: REVIEWERS },
@@ -658,7 +658,7 @@ test("a merge card for an adopted pull request merges that pull request and leav
       ]);
     expect(github.requests().some((request) => request.startsWith("PATCH "))).toBe(false);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "active" });
     expect(existsSync(repo.worktreeDir)).toBe(true);
     await expandDock(page, "activity");
@@ -757,7 +757,7 @@ test("a merge card for an adopted pull request waits while GitHub works out whet
     expect(merge).toBeGreaterThan(0);
     expect(requests.slice(0, merge).filter((request) => request === read)).toHaveLength(3);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "active" });
     await expandDock(page, "activity");
     await expect(taskLine(page, await taskKey(page, "Watch the release"), "note")).toBeVisible();
@@ -856,7 +856,7 @@ test("one task holds a merge card for each of two pull requests, and each click 
     const { page } = launched;
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.cards.list()))
+        (await page.evaluate(() => window.mikocrew.cards.list()))
           .filter((card) => card.taskId === taskId)
           .map((card) => card.title)
           .sort(),
@@ -877,7 +877,7 @@ test("one task holds a merge card for each of two pull requests, and each click 
     }
     expect(github.merges().map((merge) => merge.number)).toEqual([own.number, 151]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "active" });
     expect(existsSync(repo.worktreeDir)).toBe(true);
   } finally {
@@ -984,12 +984,12 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
     await expect
       .poll(
         async () => {
-          const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+          const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
             (row) => row.title === title,
           );
           id = task?.id ?? "";
           const detail = id
-            ? await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)
+            ? await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id)
             : undefined;
           return detail?.outcome ?? "";
         },
@@ -999,7 +999,7 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
     expect(github.asyncMerges()).toEqual(once);
     // The adopted pull request merged; the task stays open with its working copy.
     await expect
-      .poll(() => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))
+      .poll(() => page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id))
       .toMatchObject({ status: "active" });
     const transcript = `${github.requests().join("\n")}\n\nAsync merges:\n${JSON.stringify(github.asyncMerges(), null, 2)}`;
     await test.info().attach("skip-rules-merge", { body: transcript, contentType: "text/plain" });
@@ -1199,7 +1199,7 @@ for (const card of ["review", "story"] as const) {
       );
       await expect(shown).toBeVisible({ timeout: 45_000 });
       expect(github.reviews()).toEqual([]);
-      const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find((row) =>
+      const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find((row) =>
         row.title.includes(marker),
       );
       if (!task) throw new Error("The review task was not recorded");
@@ -1361,7 +1361,7 @@ for (const kind of ["github", "gitlab"] as const) {
       await input.press("Enter");
       const card = shownCard(page, CONTRIBUTOR_STORY_TITLE);
       await expect(card).toBeVisible({ timeout: 45_000 });
-      const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find((task) =>
+      const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find((task) =>
         task.title.includes(CONTRIBUTOR_STORY_MARKER),
       );
       if (!task) throw new Error("The proof task was not recorded");

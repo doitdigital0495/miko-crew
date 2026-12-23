@@ -54,7 +54,7 @@ for (const preview of [true, false]) {
       await expect(page.locator('[data-card-thread] [data-thread-message="captain"]')).toHaveCount(
         1,
       );
-      const thread = await page.evaluate(() => window.infinitary.cards.thread("settings"));
+      const thread = await page.evaluate(() => window.mikocrew.cards.thread("settings"));
       expect(
         thread.messages.find((message) => message.who === "captain")?.answers?.[0]?.values,
       ).toEqual(["plain"]);
@@ -74,7 +74,7 @@ for (const preview of [true, false]) {
 
       await expect
         .poll(async () =>
-          (await page.evaluate(() => window.infinitary.cards.list())).some(
+          (await page.evaluate(() => window.mikocrew.cards.list())).some(
             (card) => card.id === "settings" && card.minimized,
           ),
         )
@@ -108,7 +108,7 @@ for (const status of ["ready", "streaming"] as const) {
       const { page } = launched;
       await resizeWindow(launched.app, page, { width: 1280, height: 800 });
       await expect(shownEntry(page)).toBeVisible();
-      const cards = await page.evaluate(() => window.infinitary.cards.list());
+      const cards = await page.evaluate(() => window.mikocrew.cards.list());
       expect(cards.find((card) => card.id === "legacy")).toMatchObject({
         status: "ready",
         // The author's choices, and the app's Decline beside them (INF-3108).
@@ -136,7 +136,7 @@ for (const status of ["ready", "streaming"] as const) {
       await expect(page.locator('[data-card-thread] [data-thread-message="captain"]')).toHaveCount(
         1,
       );
-      const thread = await page.evaluate(() => window.infinitary.cards.thread("legacy"));
+      const thread = await page.evaluate(() => window.mikocrew.cards.thread("legacy"));
       expect(
         thread.messages.find((message) => message.who === "captain")?.answers?.[0]?.values,
       ).toEqual(["plain"]);
@@ -145,7 +145,7 @@ for (const status of ["ready", "streaming"] as const) {
       await expect
         .poll(() =>
           page.evaluate(() =>
-            window.infinitary.cards
+            window.mikocrew.cards
               .list()
               .then((cards) => cards.some((card) => card.id === "legacy" && card.minimized)),
           ),

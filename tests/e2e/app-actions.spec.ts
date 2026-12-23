@@ -44,7 +44,7 @@ test("captain clicks and Firstmate catalog changes share persisted settings and 
     const notifications = settingRow(page, "notifications").getByRole("switch");
     await notifications.click();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getNotifications()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getNotifications()))
       .toBe(false);
     await page.keyboard.press("Escape");
     await expect(feedLine(page, ACTIONS.notifications.done({ enabled: false }))).toBeVisible();
@@ -55,20 +55,20 @@ test("captain clicks and Firstmate catalog changes share persisted settings and 
     await ask("window-wash", { strength: 42 });
     await expect
       .poll(() =>
-        page.evaluate(async () => (await window.infinitary.settings.getAppearance()).washStrength),
+        page.evaluate(async () => (await window.mikocrew.settings.getAppearance()).washStrength),
       )
       .toBe(42);
     await waitForFirstmateIdle(page);
     await ask("crew-labels", { label: "key" });
     await expect
       .poll(() =>
-        page.evaluate(async () => (await window.infinitary.settings.getAppearance()).crewLabels),
+        page.evaluate(async () => (await window.mikocrew.settings.getAppearance()).crewLabels),
       )
       .toBe("key");
     await waitForFirstmateIdle(page);
     await ask("projects-folder", { path: "~/catalog-projects" });
     await expect
-      .poll(() => page.evaluate(async () => (await window.infinitary.repos.folder()).path))
+      .poll(() => page.evaluate(async () => (await window.mikocrew.repos.folder()).path))
       .toContain("catalog-projects");
     await waitForFirstmateIdle(page);
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
@@ -96,7 +96,7 @@ test("captain clicks and Firstmate catalog changes share persisted settings and 
     await expect
       .poll(() =>
         page.evaluate(
-          async () => (await window.infinitary.settings.getLayout()).collapsedPanels.activity,
+          async () => (await window.mikocrew.settings.getLayout()).collapsedPanels.activity,
         ),
       )
       .toBe(true);
@@ -106,12 +106,12 @@ test("captain clicks and Firstmate catalog changes share persisted settings and 
     await expect
       .poll(() =>
         page.evaluate(
-          async () => (await window.infinitary.settings.getLayout()).collapsedPanels.activity,
+          async () => (await window.mikocrew.settings.getLayout()).collapsedPanels.activity,
         ),
       )
       .toBe(false);
     await waitForFirstmateIdle(page);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     await test.info().attach("persisted-records", {
       body: JSON.stringify(board, null, 2),
       contentType: "application/json",
@@ -169,7 +169,7 @@ test("Intelligence requests persist and show the same account and routing contro
     const { page } = app;
     // The seeded account is for Settings, not a real answering session.
     await page.evaluate(
-      ({ provider, id }) => window.infinitary.settings.setFirstmateModel({ provider, id }),
+      ({ provider, id }) => window.mikocrew.settings.setFirstmateModel({ provider, id }),
       { provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID },
     );
     const ask = async (action: string, value: unknown) => {
@@ -193,18 +193,18 @@ test("Intelligence requests persist and show the same account and routing contro
     await waitForFirstmateIdle(page);
     await ask("model-pins", { pins: [{ provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID }] });
     await expect
-      .poll(() => page.evaluate(async () => (await window.infinitary.settings.getRouting()).pins))
+      .poll(() => page.evaluate(async () => (await window.mikocrew.settings.getRouting()).pins))
       .toEqual([{ provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID }]);
     await waitForFirstmateIdle(page);
     await ask("firstmate-model", { model: { provider: MOCK_PROVIDER_ID, id: nextModel } });
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getFirstmateModel()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getFirstmateModel()))
       .toEqual({ provider: MOCK_PROVIDER_ID, id: nextModel });
     await waitForFirstmateIdle(page);
     // The next request runs after the model change, proving the seat survives its own change.
     await ask("model-pins", { pins: [] });
     await waitForFirstmateIdle(page);
-    const pool = await page.evaluate(() => window.infinitary.models.slots());
+    const pool = await page.evaluate(() => window.mikocrew.models.slots());
     const offering = [...pool.models, ...pool.byName].find((model) => model.provider === "xai");
     if (!offering) throw new Error("Disposable account has no offered model");
     const key = `${offering.provider}/${offering.id}`;
@@ -229,7 +229,7 @@ test("Intelligence requests persist and show the same account and routing contro
     });
     await expect
       .poll(() =>
-        page.evaluate(async () => (await window.infinitary.models.decisions()).settings.answerer),
+        page.evaluate(async () => (await window.mikocrew.models.decisions()).settings.answerer),
       )
       .toEqual({ kind: "adapted", offering: `${MOCK_PROVIDER_ID}/${MOCK_MODEL_ID}` });
     await waitForFirstmateIdle(page);
@@ -247,10 +247,10 @@ test("Intelligence requests persist and show the same account and routing contro
       feedLine(page, ACTIONS["account-disconnect"].done({ accountId: nextLabel })),
     ).toBeVisible();
     await waitForFirstmateIdle(page);
-    await expect.poll(() => page.evaluate(() => window.infinitary.accounts.list())).toEqual([]);
+    await expect.poll(() => page.evaluate(() => window.mikocrew.accounts.list())).toEqual([]);
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     await test.info().attach("intelligence-record", {
-      body: JSON.stringify(await page.evaluate(() => window.infinitary.tasks.board()), null, 2),
+      body: JSON.stringify(await page.evaluate(() => window.mikocrew.tasks.board()), null, 2),
       contentType: "application/json",
     });
     await page.screenshot({ path: test.info().outputPath("intelligence-trail.png") });
@@ -272,11 +272,11 @@ test("presence requests reach Settings while sharing and purge stay yours and a 
       askFirstmate(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
     await ask("start-at-login", { enabled: true });
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.presence.get()))
+      .poll(() => page.evaluate(() => window.mikocrew.presence.get()))
       .toEqual({ startAtLogin: true, showInDock: true });
     await ask("show-in-dock", { enabled: false });
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.presence.get()))
+      .poll(() => page.evaluate(() => window.mikocrew.presence.get()))
       .toEqual({ startAtLogin: true, showInDock: false });
     await expect(feedLine(page, ACTIONS["start-at-login"].done({ enabled: true }))).toBeVisible();
     await expect(feedLine(page, ACTIONS["show-in-dock"].done({ enabled: false }))).toBeVisible();
@@ -297,10 +297,10 @@ test("presence requests reach Settings while sharing and purge stay yours and a 
       animations: "disabled",
     });
     await page.keyboard.press("Escape");
-    const before = await page.evaluate(() => window.infinitary.tasks.board());
+    const before = await page.evaluate(() => window.mikocrew.tasks.board());
     await ask("diagnostics", {});
     await ask("purge", {});
-    const after = await page.evaluate(() => window.infinitary.tasks.board());
+    const after = await page.evaluate(() => window.mikocrew.tasks.board());
     expect(after.tasks.filter((task) => task.kind === "operation")).toEqual(
       before.tasks.filter((task) => task.kind === "operation"),
     );
@@ -309,7 +309,7 @@ test("presence requests reach Settings while sharing and purge stay yours and a 
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     await ask("decision-key", {});
     await expect(page.locator("[data-card-layer]")).toHaveCount(1);
-    const cards = await page.evaluate(() => window.infinitary.cards.list());
+    const cards = await page.evaluate(() => window.mikocrew.cards.list());
     expect(
       cards.some((card) =>
         card.actions.some(
@@ -347,14 +347,14 @@ test("a setting the captain chose on a crewmate's card applies without him typin
   try {
     const { page } = app;
     const theme = () =>
-      page.evaluate(async () => (await window.infinitary.settings.getAppearance()).theme);
+      page.evaluate(async () => (await window.mikocrew.settings.getAppearance()).theme);
     await waitForFirstmateIdle(page);
     expect(await theme()).toBe("dark");
     await askFirstmate(page, `${SPAWN_PROMPT_MARKER} ${RELAYED_SETTING_MARKER}`);
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.cards.list())).some(
+          (await page.evaluate(() => window.mikocrew.cards.list())).some(
             (card) => card.title === RELAYED_SETTING_CARD && !card.awaiting,
           ),
         { timeout: 45_000 },
@@ -455,7 +455,7 @@ test("a captain request survives a conversation replacement during source valida
       )
       .toBe(true);
     await page.evaluate(
-      ({ provider, id }) => window.infinitary.settings.setFirstmateModel({ provider, id }),
+      ({ provider, id }) => window.mikocrew.settings.setFirstmateModel({ provider, id }),
       { provider: MOCK_PROVIDER_ID, id: nextModel },
     );
     await app.app.evaluate(() =>
@@ -471,7 +471,7 @@ test("a captain request survives a conversation replacement during source valida
     ).toBeVisible();
     await waitForFirstmateIdle(page);
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getRouting()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getRouting()))
       .toMatchObject({ pins: [{ provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID }] });
     await windowShot(page, test.info().outputPath("conversation-handoff.png"));
   } finally {

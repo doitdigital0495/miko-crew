@@ -122,7 +122,9 @@ test("the issue's card gives its words the room: folded files, one-row asked lin
   body.scrollTop = 0;
   await expect.poll(() => getComputedStyle(body).maskImage).toBe("none");
 
-  const shownCard = (home["miko:cards:list"] as Card[]).find((each) => each.title === TITLE) as Card;
+  const shownCard = (home["miko:cards:list"] as Card[]).find(
+    (each) => each.title === TITLE,
+  ) as Card;
   // Section: across window widths the footer settles in one place and stays there a frame later;
   // the narrowest keep the field its room, so their buttons wrap as before.
   const places = new Set<boolean>();

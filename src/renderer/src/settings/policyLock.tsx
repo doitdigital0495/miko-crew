@@ -22,14 +22,14 @@ export function useManagedPolicy(): ManagedPolicy | null {
   const [policy, setPolicy] = useState<ManagedPolicy | null>(null);
   useEffect(() => {
     let live = true;
-    void window.infinitary.policy
+    void window.mikocrew.policy
       .get()
       .then((read) => {
         if (live) setPolicy(read);
       })
       // A home without the policy read locks nothing a window can show.
       .catch(() => {});
-    const stop = window.infinitary.policy.onChange((pushed) => setPolicy(pushed));
+    const stop = window.mikocrew.policy.onChange((pushed) => setPolicy(pushed));
     return () => {
       live = false;
       stop();

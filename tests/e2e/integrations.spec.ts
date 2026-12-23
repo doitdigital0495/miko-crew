@@ -26,7 +26,7 @@ import { pressKey, runFromSearch, untilFocused } from "./windowKeys";
  *   by the core's own view, the one the first mate's `app_change` writes.
  * - Data: a github.com sign-in already on file (`seedGitHubSignIn`), which
  *   the app's real health read checks against the local GitHub stand-in.
- * - Completion signal: `window.infinitary.integrations.list()` answers the
+ * - Completion signal: `window.mikocrew.integrations.list()` answers the
  *   action off and the row paused, and the row draws both.
  * - Platform prerequisites: none beyond the hermetic launcher; nothing
  *   reaches github.com.
@@ -48,7 +48,7 @@ test("Open Integrations reaches the GitHub row, its actions and its menu by keys
   github = await startGitHubStub();
   launched = await launchApp({ withMockProvider: true, userDataDir, env: github.env });
   const { app, page } = launched;
-  const view = () => page.evaluate(() => window.infinitary.integrations.list());
+  const view = () => page.evaluate(() => window.mikocrew.integrations.list());
   await expect
     .poll(async () => (await view()).integrations.map((row) => [row.id, row.health, row.account]), {
       timeout: 15_000,

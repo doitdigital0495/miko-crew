@@ -1,17 +1,17 @@
 ---
 source:
   start:
-    "58f760ea0cb8cda0"
+    "25a20a967f0d187d"
   "#what-the-window-shows":
-    "67dd11e10c6bbc45"
+    "c2a6395f89174026"
   "#connect-a-subscription":
-    "7a7e19bcb81c8068"
+    "5d19fe92259778fc"
   "#set-it-up-on-another-computer":
-    "7d5b8745b4e7e204"
+    "01f2326d98870f62"
   "#with-commands":
-    "786a954212f936e8"
+    "1d8d6c49a8eda479"
   "#if-your-first-mate-already-lives-on-another-computer":
-    "999b1884e79f89f8"
+    "8f61f732308e86d2"
   "#the-diagnostics-notice":
     "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
@@ -21,7 +21,7 @@ source:
   "#add-your-first-project":
     "c9e6ee30d7a4c9d6"
   "#later-launches":
-    "929dc9f5544022f1"
+    "2844c591f535d33a"
 title: 처음 실행하기
 description: Miko Crew를 처음 열면 무엇이 보이는지, 일등항해사가 살 곳을 고르는 방법, 구독을 연결하는 방법, 그리고 첫 프로젝트를 추가하는 방법이에요.
 ---

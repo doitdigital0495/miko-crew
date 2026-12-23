@@ -154,7 +154,7 @@ export async function arrangeSignin(
 /** Each sign-in's host and health, off the typed surface Settings renders. */
 export function signInStates(page: Page): Promise<[string, string][]> {
   return page.evaluate(async () =>
-    (await window.infinitary.forges.list()).signIns.map((signIn): [string, string] => [
+    (await window.mikocrew.forges.list()).signIns.map((signIn): [string, string] => [
       signIn.host,
       signIn.state,
     ]),

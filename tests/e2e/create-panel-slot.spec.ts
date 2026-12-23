@@ -31,7 +31,7 @@ const slot = (page: Page) => page.locator("[data-create-panel-slot]");
 /** The window has read the first-run record, so an absent slot is a decision, not a wait. */
 async function firstRunRead(page: Page): Promise<number | null> {
   return page.evaluate(() =>
-    window.infinitary.app.firstRun().then((record) => record.thirdCrewmateDoneAt ?? null),
+    window.mikocrew.app.firstRun().then((record) => record.thirdCrewmateDoneAt ?? null),
   );
 }
 
@@ -70,7 +70,7 @@ test("a profile shows no slot until its third crewmate finishes, which brings it
     await input.press("Enter");
     await expect
       .poll(async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.mikocrew.tasks.board());
         return board.tasks.some((task) => task.kind === "question" && task.status === "done");
       })
       .toBe(true);
@@ -159,7 +159,7 @@ test("after three finished crewmates the slot starts the ask, leaves for the pan
       await slot(page).getByRole("button", { name: "Hide" }).click();
       await expect(slot(page)).toHaveCount(0);
       await expect
-        .poll(() => page.evaluate(() => window.infinitary.settings.getLayout()))
+        .poll(() => page.evaluate(() => window.mikocrew.settings.getLayout()))
         .toMatchObject({ hiddenPanels: { [CREATE_PANEL_SLOT_ID]: true } });
       await relaunch();
       await expect(slot(live.page)).toHaveCount(0);

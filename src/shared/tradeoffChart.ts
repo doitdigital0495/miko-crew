@@ -1,7 +1,7 @@
 import { ElementType, parseDocument } from "htmlparser2";
 import { escapeHtml } from "./cardBodyMarkup";
 import { ELEMENT_TYPES, NON_COPY } from "./cardHeadings";
-import { hasHook, hookValue } from "./codeNames";
+import { hasHook, hookValue, mentionsHook } from "./codeNames";
 import * as m from "./i18n/messages.generated.ts";
 import { formatRefusalList } from "./refusalList";
 
@@ -321,7 +321,7 @@ function optionsStart(labels: Node[]): number {
 }
 
 function readAll(html: string): Read[] {
-  if (!html.includes("data-miko-tradeoff")) return [];
+  if (!mentionsHook(html, "tradeoff")) return [];
   const root = parseDocument(html, {
     decodeEntities: true,
     withStartIndices: true,

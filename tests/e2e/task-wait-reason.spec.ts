@@ -207,7 +207,7 @@ test("a cardless wait opens its record with the reported reason, while a real ch
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1440, height: 1000 });
     await expandDock(page, "now");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const key = (id: string) => {
       const row = board.tasks.find((task) => task.id === id);
       if (!row) throw new Error(`Missing fixture task ${id}`);
@@ -335,7 +335,7 @@ test("a queued premium ask held for premium allowance says in its record why it 
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1440, height: 1000 });
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const held = board.tasks.find((task) => task.id === "premium");
     if (!held) throw new Error("Missing the held premium ask");
     expect(held.flags.held).toBe(true);
@@ -409,7 +409,7 @@ test("grouped waits reconcile into kanban and task card, the hover stays short, 
   const { app, page } = launched;
   try {
     await resizeWindow(app, page, { width: 1440, height: 1000 });
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const owner = board.tasks.find((row) => row.id === "owner");
     const waiter = board.tasks.find((row) => row.id === "waiter");
     if (!owner || !waiter) throw new Error("Missing wait fixtures");
@@ -468,7 +468,7 @@ test("grouped waits reconcile into kanban and task card, the hover stays short, 
     await expect(confirm.card).toBeVisible();
     await pressKey(confirm.go, "Enter");
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.detail("owner"))).status)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.tasks.detail("owner"))).status)
       .toBe("dropped");
     await pressInBoard(boardViewTab(page, "board"));
     await expect(boardTile(page, waiter.key).locator("[data-board-wait]")).not.toContainText(
@@ -480,8 +480,8 @@ test("grouped waits reconcile into kanban and task card, the hover stays short, 
     // The approved event survives narrow columns and large text, including its off-today date.
     await resizeWindow(app, page, { width: 960, height: 1100 });
     await page.evaluate(async () => {
-      const { appearance } = await window.infinitary.settings.getPreferences();
-      await window.infinitary.settings.setAppearance({ ...appearance, size: 150 });
+      const { appearance } = await window.mikocrew.settings.getPreferences();
+      await window.mikocrew.settings.setAppearance({ ...appearance, size: 150 });
     });
     await expect
       .poll(() =>
@@ -502,7 +502,7 @@ test("grouped waits reconcile into kanban and task card, the hover stays short, 
     await hideBoard(page).click();
     await expect(boardsOnStage(page)).toHaveCount(0);
     await expect(nowRow(page, waiter.key)).toHaveText(`${waiter.key} ${waiter.title}`);
-    const after = await page.evaluate(() => window.infinitary.tasks.detail("waiter"));
+    const after = await page.evaluate(() => window.mikocrew.tasks.detail("waiter"));
     const proof = {
       before: { waits: waiter.waits, listWords: `${owner.key} ${owner.title}` },
       after: { waits: after.waits, listWords: await nowRow(page, waiter.key).innerText() },

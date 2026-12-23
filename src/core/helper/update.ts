@@ -4,7 +4,7 @@ import { hostname } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { createInterface } from "node:readline";
 import type { Writable } from "node:stream";
-import { type Spelling, spellingOfMacApp, workLabelOf } from "@shared/codeNames";
+import { type IdentitySpelling, spellingOfMacApp, workLabelOf } from "@shared/codeNames";
 import { FETCH_APP_TYPES } from "@shared/connection";
 import { readsFetchAppSystem } from "@shared/contractFeatures";
 import { COMPUTER } from "@shared/deviceNames";
@@ -604,7 +604,7 @@ async function moveThenHandOver(
   options: UpdateHereOptions & {
     background: { context: BackgroundContext; env: Readonly<Record<string, string>> };
   },
-  at: { from: string; to: string; old: string; kept: string; spelling: Spelling },
+  at: { from: string; to: string; old: string; kept: string; spelling: IdentitySpelling },
 ): Promise<void> {
   const { context, env } = options.background;
   const log = options.log ?? (() => {});

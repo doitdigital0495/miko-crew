@@ -639,7 +639,9 @@ describe("independent correction offers", () => {
     });
     const card = h.cardStore.get(h.offer.cardId);
     expect(card?.body).toContain("Keep this instruction for your first mate only?");
-    expect(card?.body).toContain(`<blockquote data-miko-before>${kept.direction.text}</blockquote>`);
+    expect(card?.body).toContain(
+      `<blockquote data-miko-before>${kept.direction.text}</blockquote>`,
+    );
     expect(card?.actions?.find((action) => action.id === h.offer.keepActionId)?.label).toBe(
       "Keep new wording",
     );

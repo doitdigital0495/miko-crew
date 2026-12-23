@@ -3,7 +3,7 @@ import { withoutSkipped } from "@shared/cardAnswerLines";
 import { CARD_DRAFTS } from "@shared/cardDrafts";
 import { type CardNote, markNumbers, noteText, noteTexts } from "@shared/cardNotes";
 import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
-import type { Spelling } from "@shared/codeNames";
+import { cardMarkupIn, OWN_SPELLING, type Spelling } from "@shared/codeNames";
 import {
   type DecisionsView,
   decisionsViewBeforeChecks,
@@ -791,6 +791,21 @@ export function cardPushFor(
   entry: JournalEntry,
   spelling: Spelling,
   reads: CardReads,
+  sharedCards?: boolean,
+  actionReads?: ActionReads,
+  unread?: readonly string[],
+): string {
+  const text = cardPushRead(entry, spelling, reads, sharedCards, actionReads, unread);
+  if (spelling === OWN_SPELLING || !carriesCardBodies(entry.channel)) return text;
+  const frame = JSON.parse(text);
+  const payload = cardBodiesFor(entry.channel, frame.payload, spelling);
+  return payload === frame.payload ? text : JSON.stringify({ ...frame, payload });
+}
+
+function cardPushRead(
+  entry: JournalEntry,
+  spelling: Spelling,
+  reads: CardReads,
   sharedCards = true,
   actionReads: ActionReads = { taskAllow: true, keepGoing: true },
   unread: readonly string[] = [],
@@ -814,6 +829,43 @@ export function cardPushFor(
   if (reads.fileKinds || !carriesFileKinds(entry.channel) || !text.includes('"kind"')) return text;
   const frame = JSON.parse(text);
   return JSON.stringify({ ...frame, payload: withoutFileKinds(frame.payload) });
+}
+
+/**
+ * The answers and pushes whose card bodies a view draws: a card, a past
+ * card, or a task's cards in its detail read.
+ */
+function carriesCardBodies(channel: string): boolean {
+  return channel.startsWith("miko:cards") || channel.startsWith("miko:tasks");
+}
+
+function withBodiesIn(value: unknown, spelling: Spelling): unknown {
+  if (Array.isArray(value)) {
+    const items = value.map((item) => withBodiesIn(item, spelling));
+    return items.some((item, index) => item !== value[index]) ? items : value;
+  }
+  if (!value || typeof value !== "object") return value;
+  let changed = false;
+  const entries = Object.entries(value).map(([field, inner]) => {
+    const read =
+      field === "body" && typeof inner === "string"
+        ? cardMarkupIn(inner, spelling)
+        : withBodiesIn(inner, spelling);
+    if (read !== inner) changed = true;
+    return [field, read] as const;
+  });
+  return changed ? Object.fromEntries(entries) : value;
+}
+
+/**
+ * An answer or push with each card body in the spelling its view reads. The
+ * bodies are the home's own markup and the crew's, written in this build's
+ * spelling (`@shared/codeNames`), whose hooks an older view does not know:
+ * a picked option, a demo or a press would do nothing there.
+ */
+export function cardBodiesFor(channel: string, value: unknown, spelling: Spelling): unknown {
+  if (spelling === OWN_SPELLING || !carriesCardBodies(channel)) return value;
+  return withBodiesIn(value, spelling);
 }
 
 /** What a card file's bytes said it is (`card-file-kind.md`). */

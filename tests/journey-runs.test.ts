@@ -135,7 +135,9 @@ describe("the edited journeys' run-alone pass", () => {
     const resolves = (ref: string) => held.has(ref);
     expect(comparisonBase("main", resolves)).toBe("origin/main");
     expect(comparisonBase("origin/main", resolves)).toBe("origin/main");
-    expect(comparisonBase("miko/fix-login-timeout", resolves)).toBe("origin/miko/fix-login-timeout");
+    expect(comparisonBase("miko/fix-login-timeout", resolves)).toBe(
+      "origin/miko/fix-login-timeout",
+    );
     expect(comparisonBase("4f1c2a9", resolves)).toBe("4f1c2a9");
     expect(() => comparisonBase("mian", resolves)).toThrow(/names no commit in this checkout/);
     expect(() => comparisonBase("origin/gone", resolves)).toThrow(/origin\/gone names no commit/);

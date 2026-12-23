@@ -110,7 +110,7 @@ test.describe("the fixture extensions the data skills teach", () => {
       .poll(
         async () =>
           launched.page.evaluate(() =>
-            window.infinitary.plugins.personal
+            window.mikocrew.plugins.personal
               .list()
               .then((snapshot) =>
                 snapshot.extensions.map((extension) => [

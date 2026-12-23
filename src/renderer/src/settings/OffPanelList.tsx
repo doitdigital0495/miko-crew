@@ -19,7 +19,7 @@ export function OffPanelList({ focusSwitch }: { focusSwitch: () => void }) {
     createRemoveFlow(async (key) => {
       const panel = target.current;
       if (!panel || key !== rowId(panel)) return { removed: false, why: "unknown" };
-      const answer = await window.infinitary.plugins.personal.remove(panel.id, panel);
+      const answer = await window.mikocrew.plugins.personal.remove(panel.id, panel);
       if (answer.removed) {
         returnTo.current = (returnTo.current ?? []).filter((id) => id !== key);
         setPanels((current) => current.filter((p) => rowId(p) !== key));
@@ -35,7 +35,7 @@ export function OffPanelList({ focusSwitch }: { focusSwitch: () => void }) {
     let revision = 0;
     const refresh = () => {
       const requested = ++revision;
-      void window.infinitary.plugins.personal.offPanels().then(
+      void window.mikocrew.plugins.personal.offPanels().then(
         (found) => {
           if (requested !== revision) return;
           setPanels(found);
@@ -47,7 +47,7 @@ export function OffPanelList({ focusSwitch }: { focusSwitch: () => void }) {
       );
     };
     reload.current = refresh;
-    const unsubscribe = window.infinitary.plugins.personal.onSnapshot(refresh);
+    const unsubscribe = window.mikocrew.plugins.personal.onSnapshot(refresh);
     refresh();
     return () => {
       ++revision;

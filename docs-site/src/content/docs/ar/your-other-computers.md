@@ -3,41 +3,41 @@ source:
   start:
     "1f791b6a915fd394"
   "#the-computer-where-your-first-mate-lives":
-    "4b2f3b5445024d6a"
+    "6bc5784b6b1d6427"
   "#add-a-computer":
-    "4c6a82734bedff90"
+    "1989020ca2475108"
   "#control-your-first-mate-from-another-computer":
-    "c2534d300cf2cdb3"
+    "0bbe006f1c494a79"
   "#keep-several-first-mates":
     "c68466f31df2f3f3"
   "#rename-a-computer":
-    "b1feef273d5da84f"
+    "4930903e90aaafe6"
   "#choose-what-a-computer-can-do":
-    "43c4df03c159b3ad"
+    "98abe64c5cd27583"
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "356750b387362295"
+    "ea17864ebb002097"
   "#disk-space-on-a-computer-that-runs-work":
-    "3f75e051c41b4c21"
+    "5e3a6379b4364831"
   "#move-a-task-to-another-computer":
     "459a5044ad06307a"
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "7d4fdad758f8c8ad"
+    "d6dacdbbaf42d7ea"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
-    "e9f0cebe983eee11"
+    "adf2a95955ba4012"
   "#if-the-lost-computer-comes-back":
     "9fb9c31ba707d999"
   "#how-computers-find-each-other":
-    "cab0d4fde406a671"
+    "c484b21db73feb28"
   "#reach-your-first-mate-at-another-address":
-    "a353ca76b8c6dcc7"
+    "f85dc9811e3e4648"
   "#built-in-tailscale":
-    "63ac9f52dd4d636a"
+    "431eca9ecb4ee610"
 title: حواسيبك الأخرى
 description: أضف حواسيبك الأخرى لتتحكم في نائب القبطان من أيٍّ منها، ولتشغّل عمل مشاريعك، ولتحتفظ بنسخة يمكنها التولي.
 ---

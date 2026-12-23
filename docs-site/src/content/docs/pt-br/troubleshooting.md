@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "d3d868fc33767f98"
+    "3e937ee46fc171ed"
   "#a-subscription-needs-you-to-sign-in-again":
     "f42f9260cfecf48f"
   "#your-plans-allowance-ran-out":
@@ -13,19 +13,19 @@ source:
   "#the-checks-failed-on-a-pull-request":
     "d463089ee3437801"
   "#another-computer-is-out-of-reach":
-    "d9438a4e80f53599"
+    "c873fd7b7573a83b"
   "#a-computer-is-listed-twice":
-    "289823aac24ea8ee"
+    "59d00f3046ccf9ee"
   "#the-window-stops-answering":
-    "a961dd55a956a04f"
+    "1f652a70d4a4d9f8"
   "#miko-crew-could-not-start":
-    "4fe5c8eebae5340b"
+    "f93fe6c72869d7f8"
   "#reset-from-a-terminal":
-    "86d79a4f756d1371"
+    "17690e33df906919"
   "#macos-asks-about-other-apps-data":
-    "200e1559573a7d1b"
+    "e76fca2752e19584"
   "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
+    "4687a4165fafbc28"
   "#still-stuck":
     "0226f3408ff7aff0"
 title: Solução de problemas

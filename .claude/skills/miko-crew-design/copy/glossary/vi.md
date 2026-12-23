@@ -119,7 +119,6 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | How to get it (an ask for a secret) | Cách lấy | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | đang nghỉ | The tasks under Working whose row mark is not the ember working mark. |
-| Miko Crew | Miko Crew | Never translated. |
 | intake round (a docs site guide) | lượt tiếp nhận | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Intelligence | Trí tuệ | |
 | issue (where the project lives) | vấn đề (issue) | Or "vấn đề" in plain UI; "issue" where GitHub's own term is clearer. |
@@ -151,6 +150,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Merges on its own | Tự động gộp | |
 | message box | ô tin nhắn | |
 | middle half (Usage, Cost per task) | nửa giữa | The band between the quarter and three-quarter marks of a week's tasks. |
+| Miko Crew | Miko Crew | Never translated. |
 | milestone (of issues) | cột mốc | |
 | model | mô hình | |
 | mount (a FUSE file system's, on Linux) | điểm gắn kết | |

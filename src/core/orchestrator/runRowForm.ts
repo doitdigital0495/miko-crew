@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { hasHook } from "@shared/codeNames";
 import { parseDocument } from "htmlparser2";
 import { escapeCardText } from "./cardText";
 
@@ -44,7 +45,7 @@ export type RowForm = {
 };
 
 /** The prefix of every name the run card gives a row's fields. */
-export const RUN_ROW_FIELD = "miko-run-";
+export const RUN_ROW_FIELD = "inf-run-";
 
 type Identity = { id: string; offerId?: string; lifecycleId?: string };
 
@@ -189,7 +190,7 @@ function read(
     })(node);
     // A disabled option still sends its value when it is selected.
     for (const option of options) {
-      if ("data-miko-write-in" in (option.attribs ?? {})) {
+      if (hasHook(option.attribs, "write-in")) {
         asked.writeIn = true;
         continue;
       }
@@ -208,7 +209,7 @@ function read(
       radioGroups.add(asked);
       asked.sources++;
     }
-    if ("data-miko-write-in" in attribs) {
+    if (hasHook(attribs, "write-in")) {
       asked.writeIn = true;
       return;
     }

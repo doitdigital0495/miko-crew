@@ -250,7 +250,7 @@ test.describe("a panel from elsewhere draws its cards walled off", () => {
       await expect(promptInput(page)).toBeFocused();
       await page.evaluate(
         (extensionId) =>
-          window.infinitary.plugins.db.request({
+          window.mikocrew.plugins.db.request({
             op: "set",
             extensionId,
             key: "raise",

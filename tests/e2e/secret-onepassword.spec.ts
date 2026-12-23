@@ -102,7 +102,7 @@ test("1Password live linked credentials: connect, link, inject with rotation, as
     await expect(intTab.locator("[data-onepassword-no-actions]")).toBeVisible();
 
     // Verify 0 agent actions on the 1Password integration.
-    const intList = await page.evaluate(() => window.infinitary.integrations.list());
+    const intList = await page.evaluate(() => window.mikocrew.integrations.list());
     const opRow = intList.integrations.find((row) => row.kind === "onepassword");
     expect(opRow?.actions).toEqual([]);
 

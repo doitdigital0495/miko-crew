@@ -153,7 +153,7 @@ test("a catalog read that never answers holds nothing up: the shipped list serve
     // The pool answers from the shipped catalog while the read is out: the
     // read hangs for ten minutes, far past this test's own time, so an
     // answer at all is an answer that did not wait for it.
-    const available = await app.page.evaluate(() => window.infinitary.models.available());
+    const available = await app.page.evaluate(() => window.mikocrew.models.available());
     expect(available).toContainEqual({ provider: CLAUDE_PROVIDER_ID, id: MEDIUM_STARTER.id });
     expect(available).not.toContainEqual({ provider: CLAUDE_PROVIDER_ID, id: "claude-sonnet-5" });
 
@@ -259,7 +259,7 @@ test("a Claude account read at runtime: the newest generations, a kept model tha
         })
         .toContain(`[models] ${CLAUDE_PROVIDER_ID} model list unavailable`);
       await app.page.evaluate(async () => {
-        await window.infinitary.models.available();
+        await window.mikocrew.models.available();
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       });
       await expect(
@@ -301,12 +301,9 @@ test("an older successful catalog cannot remove the runnable Haiku low starter",
     // The fallback remains available for routing.
     const log: string[] = [];
     app.app.process().stderr?.on("data", (chunk) => log.push(String(chunk)));
-    await app.page.evaluate(
-      (id) => window.infinitary.accounts.setEnabled(id, true),
-      CLAUDE_ACCOUNT,
-    );
+    await app.page.evaluate((id) => window.mikocrew.accounts.setEnabled(id, true), CLAUDE_ACCOUNT);
     await expect.poll(() => log.join("")).toContain("client catalog predates Haiku 5.5");
-    expect(await app.page.evaluate(() => window.infinitary.models.available())).toContainEqual({
+    expect(await app.page.evaluate(() => window.mikocrew.models.available())).toContainEqual({
       provider: "anthropic-claude",
       id: "claude-haiku-5-5",
     });

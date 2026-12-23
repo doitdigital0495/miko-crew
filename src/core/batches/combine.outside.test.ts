@@ -135,7 +135,7 @@ describe("an outside pull request in a batch", () => {
       });
 
       expect(run(at.home, "log", "-1", "--format=%an <%ae>|%cn <%ce>", result.head ?? "")).toBe(
-        "Miko Crew <infinitary@localhost>|Miko Crew <infinitary@localhost>",
+        "Miko Crew <miko-crew@localhost>|Miko Crew <miko-crew@localhost>",
       );
     } finally {
       vi.unstubAllEnvs();

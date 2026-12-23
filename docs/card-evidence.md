@@ -85,7 +85,7 @@ What's new brings a closed release note forward the same way, broadcasting `past
 The record's Cards row (FI3-579 piece 1) lists a task's cards through `TaskDetail.cards`: `CardStore.forTask` reads the rows filed under the task plus the card ids its timeline names (`card_raised` / `card_resolved` refs, which reach a first mate decision's card that carries no task id), newest first.
 A closed card reads as the version last seen with `pastCardEndingWords`; an open one reads "On the stage".
 A purged card is absent.
-The row's link goes through the one door above for a closed card (`window.infinitary.cards.showPast`) and `focusCard` for an open one.
+The row's link goes through the one door above for a closed card (`window.mikocrew.cards.showPast`) and `focusCard` for an open one.
 The shared minus puts a card aside or reads a note without writing a closing feed line.
 An `aside_press` observation records each window's request to put an open card aside, including a request for one already aside; its window identifier lasts for the window and its paired-computer identifier is present when known; an older window falls back to its connection identifier.
 It remains evidence of the request even if the presentation does not move.

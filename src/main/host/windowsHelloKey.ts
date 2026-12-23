@@ -180,8 +180,7 @@ function bindHelloKeys(): WindowsHelloApi {
       "int32 MikoCrewKeyNamedOperation(void *self, void *name, _Out_ void **operation)",
     CreateOperation:
       "int32 MikoCrewKeyCreateOperation(void *self, void *name, int32 option, _Out_ void **operation)",
-    SignOperation:
-      "int32 MikoCrewKeySignOperation(void *self, void *data, _Out_ void **operation)",
+    SignOperation: "int32 MikoCrewKeySignOperation(void *self, void *data, _Out_ void **operation)",
     GetObject: "int32 MikoCrewKeyGetObject(void *self, _Out_ void **out)",
     GetInt: "int32 MikoCrewKeyGetInt(void *self, _Out_ int32 *out)",
     GetBool: "int32 MikoCrewKeyGetBool(void *self, _Out_ uint8 *out)",

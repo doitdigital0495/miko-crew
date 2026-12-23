@@ -1,6 +1,7 @@
 /**
- * The old-name ledger of the Infinitary rename (step 8 of FI3-1780's plan;
- * docs/infinitary-rename.md). Every name the rename leaves behind in the
+ * The ledger of Firstmate 3000's names, the app's first ones
+ * (docs/miko-crew-rename.md); Infinitary's, its second, are in
+ * scripts/name-rules.ts. Every one left behind in the
  * files git sees - a name with 3000 in it, Firstmate 3000 spelled with a
  * space, a hyphen or neither, and Firstmate 3000's code names the captain had
  * renamed (`fm:` channels, `data-fm-*` hooks, `window.firstmate`,
@@ -22,7 +23,7 @@
  *   history   what was published or recorded: release notes, the changelog,
  *             contract revisions, recorded fixtures, cited design records.
  *
- * A name renamed to Infinitary's is no longer here. Plain Node type
+ * A renamed name is no longer here. Plain Node type
  * stripping, no install; `pnpm check` runs it.
  *
  *   node scripts/old-names.ts            exits 1 naming each unclassified old name
@@ -71,7 +72,7 @@ export const RULES: readonly Rule[] = [
   {
     class: "reader",
     why: "each phone bundles the shared bridge that reads older cards' hooks and action names, in its card and panel parent pages",
-    path: /^(ios\/Infinitary\/InfinitaryApp\/CardAssets|android\/app\/src\/main\/assets\/cards)\/(Card|Panel)Host\.generated\.js$/,
+    path: /^(ios\/MikoCrew\/MikoCrewApp\/CardAssets|android\/app\/src\/main\/assets\/cards)\/(Card|Panel)Host\.generated\.js$/,
     families: ["card-hook"],
   },
   // --- history: published or recorded, never rewritten ----------------------
@@ -138,14 +139,14 @@ export const RULES: readonly Rule[] = [
   {
     class: "reader",
     why: "a sentence that says how an old name still reads",
-    line: /Firstmate 3000's|before the (Infinitary )?rename|older name|older `|the older|still read|either (spelling|scheme|name)|under either|in either|its name before/,
+    line: /Firstmate 3000's|before the ((Infinitary|Miko Crew) )?rename|older name|older `|the older|still read|either (spelling|scheme|name)|under either|in either|its name before/,
     families: ["channel", "card-hook", "preload-api", "panel-module", "task-command", "tool-server", "artifacts", "3000"],
   },
   {
     class: "reader",
-    why: "a line of the docs that names an old name beside Infinitary's, saying how both read",
+    why: "a line of the docs that names an old name beside a newer one, saying how both read",
     path: /^docs\/.*\.md$/,
-    line: /infinitary|\binf\b|inf:|inf-|data-inf-|before 8\.4/i,
+    line: /infinitary|miko|\binf\b|inf:|inf-|data-inf-|before 8\.4/i,
   },
   {
     class: "reader",
@@ -163,7 +164,7 @@ export const RULES: readonly Rule[] = [
   {
     class: "words",
     why: "the vocabulary's never-say column, which names Firstmate 3000's names so nobody says them",
-    path: /^\.claude\/skills\/infinitary-design\/copy\/Vocabulary\.prompt\.md$/,
+    path: /^\.claude\/skills\/miko-crew-design\/copy\/Vocabulary\.prompt\.md$/,
     line: /^\| Firstmate 3000, FM3000/,
   },
   // --- identity: names systems outside the code hold ------------------------
@@ -189,7 +190,7 @@ export const RULES: readonly Rule[] = [
   },
   {
     class: "identity",
-    why: "Firstmate 3000's Linux package, command and paths, which Infinitary's packages replace, conflict with, provide and link",
+    why: "Firstmate 3000's Linux package, command and paths, which this app's packages replace, conflict with, provide and link",
     line: /\/opt\/firstmate-3000|\/usr\/bin\/firstmate-3000|firstmate-3000(-alpha)?-bin|firstmate-3000\.(deb|rpm|AppImage|desktop)|firstmate-3000-\$\{version\}|LINUX_|apparmor|executableName|productName|desktopName|StartupWMClass|mainProgram|provides=|dpkg-query|lib\/firstmate-3000|PACKAGE_NAMES|linux|Linux|nix|pacman|out\/(bin|lib|share)/,
   },
   {
@@ -238,13 +239,13 @@ export const RULES: readonly Rule[] = [
   // --- readers: the files that read what an older version wrote, and their tests
   {
     class: "reader",
-    why: "the one owner of both spellings of the code names",
+    why: "the one owner of every spelling of the code names",
     path: /^src\/shared\/codeNames(\.test)?\.ts$/,
   },
   {
     class: "reader",
-    why: "a reader of an old name, beside its Infinitary twin",
-    path: /^(src\/core\/workspace\/(workspaceService|artifacts)\.ts|src\/shared\/work(Update|CopyOrders)?\.ts|src\/core\/placed\/(placedCopies|placedSessions)\.ts|src\/core\/storage\/sessionReader\.ts|src\/core\/tasks\/(taskTemp|taskExport|taskLeftovers)\.ts|src\/shared\/userDataFolders\.ts|src\/main\/userDataDir\.ts|scripts\/ensure-bundled-git\.ts|src\/renderer\/src\/design\/fixtures\/index\.tsx|src\/shared\/devices\.ts|src\/core\/devices\/ownKey\.ts|src\/shared\/plugins\/frameScript\.ts|src\/shared\/personal\/manifest\.ts|src\/renderer\/src\/personal\/hostModules\.ts|src\/preload\/index\.ts|src\/renderer\/src\/env\.d\.ts|tests\/e2e\/global\.d\.ts|scripts\/generate-personal-env\.ts|src\/core\/personal\/seed\/infinitaryEnv\.generated\.ts|src\/core\/personal\/workspace\.ts|src\/core\/axi\/names\.ts|scripts\/app-runtime-version\.mjs|scripts\/windows-feasibility\/browser\.ts|scripts\/bench\/attempt\.ts|scripts\/local-codesign\.mjs|electron\.vite\.config\.ts|src\/core\/devices\/farSystems\.ts|src\/shared\/envSettings\.ts|resources\/axi-bin\/infinitary-axi|scripts\/git-launcher\.c|resources\/git-askpass|src\/core\/plugins\/pluginLint\.ts)$/,
+    why: "a reader of an old name, beside its newer twins",
+    path: /^(src\/core\/workspace\/(workspaceService|artifacts)\.ts|src\/shared\/work(Update|CopyOrders)?\.ts|src\/core\/placed\/(placedCopies|placedSessions)\.ts|src\/core\/storage\/sessionReader\.ts|src\/core\/tasks\/(taskTemp|taskExport|taskLeftovers)\.ts|src\/shared\/userDataFolders\.ts|src\/main\/userDataDir\.ts|scripts\/ensure-bundled-git\.ts|src\/renderer\/src\/design\/fixtures\/index\.tsx|src\/shared\/devices\.ts|src\/core\/devices\/ownKey\.ts|src\/shared\/plugins\/frameScript\.ts|src\/shared\/personal\/manifest\.ts|src\/renderer\/src\/personal\/hostModules\.ts|src\/preload\/index\.ts|src\/renderer\/src\/env\.d\.ts|tests\/e2e\/global\.d\.ts|scripts\/generate-personal-env\.ts|src\/core\/personal\/seed\/mikoCrewEnv\.generated\.ts|src\/core\/personal\/workspace\.ts|src\/core\/axi\/names\.ts|scripts\/app-runtime-version\.mjs|scripts\/windows-feasibility\/browser\.ts|scripts\/bench\/attempt\.ts|scripts\/local-codesign\.mjs|electron\.vite\.config\.ts|src\/core\/devices\/farSystems\.ts|src\/shared\/envSettings\.ts|resources\/axi-bin\/infinitary-axi|scripts\/git-launcher\.c|resources\/git-askpass|src\/core\/plugins\/pluginLint\.ts)$/,
   },
   {
     class: "reader",
@@ -260,7 +261,7 @@ export const RULES: readonly Rule[] = [
   {
     class: "reader",
     why: "a test that holds an old name's reader: an older peer, link, panel, card or record",
-    path: /^(src\/shared\/(envSettings|devices|cardPictures|cards)\.test\.ts|src\/core\/(observe\/gate|orchestrator\/localOrchestrator|forge\/providers\/github\/(githubForge|oauth)|forge\/providers\/gitlab\/projects|devices\/(computerName|farSystems|homeLink|ownKey)|connection\/connection|telemetry|pi\/(cardImages|cardLint)|storage\/sessionReader|tasks\/(taskTemp|taskExport)|helper\/workingCopies|personal\/(compiler|personalExtensions|workspace|infinitaryEnv|appPanels)|plugins\/(pluginLint|pluginInstaller)|core\.boot|placed\/placedInstructions|personal\/skillText)\.test\.ts|src\/main\/userDataDir\.test\.ts|src\/renderer\/src\/personal\/hostModules\.test\.ts|src\/shared\/plugins\/bridge\.test\.ts|tests\/e2e\/(card-action-feedback|phase0-guardrails)\.spec\.ts|tests\/browser\/past-card-frame\.test\.ts|tests\/(install-clones|release-contract|panel-contracts-aliases)\.test\.ts|tests\/helpers\/pluginInstallerHarness\.ts|tests\/fixtures\/(personal|personal-skills|personal-lint|panel-cards|frame-realm)\/)/,
+    path: /^(src\/shared\/(envSettings|devices|cardPictures|cards)\.test\.ts|src\/core\/(observe\/gate|orchestrator\/localOrchestrator|forge\/providers\/github\/(githubForge|oauth)|forge\/providers\/gitlab\/projects|devices\/(computerName|farSystems|homeLink|ownKey)|connection\/connection|telemetry|pi\/(cardImages|cardLint)|storage\/sessionReader|tasks\/(taskTemp|taskExport)|helper\/workingCopies|personal\/(compiler|personalExtensions|workspace|mikoCrewEnv|appPanels)|plugins\/(pluginLint|pluginInstaller)|core\.boot|placed\/placedInstructions|personal\/skillText)\.test\.ts|src\/main\/userDataDir\.test\.ts|src\/renderer\/src\/personal\/hostModules\.test\.ts|src\/shared\/plugins\/bridge\.test\.ts|tests\/e2e\/(card-action-feedback|phase0-guardrails)\.spec\.ts|tests\/browser\/past-card-frame\.test\.ts|tests\/(install-clones|release-contract|panel-contracts-aliases)\.test\.ts|tests\/helpers\/pluginInstallerHarness\.ts|tests\/fixtures\/(personal|personal-skills|personal-lint|panel-cards|frame-realm)\/)/,
     families: ["3000", "card-hook", "preload-api", "panel-module", "channel", "tool-server", "task-command"],
   },
   {
@@ -396,7 +397,7 @@ function main(argv: string[]): number {
   }
   for (const row of unclassified)
     console.error(
-      `${row.path}:${row.line}: ${row.name} (${row.family}) is an old name no rule classifies; rename it to Infinitary's, or add the rule that says why it stays (scripts/old-names.ts, docs/infinitary-rename.md)`,
+      `${row.path}:${row.line}: ${row.name} (${row.family}) is an old name no rule classifies; rename it to Miko Crew's, or add the rule that says why it stays (scripts/old-names.ts, docs/miko-crew-rename.md)`,
     );
   console.error(`old-names: ${unclassified.length} unclassified of ${rows.length}`);
   return 1;

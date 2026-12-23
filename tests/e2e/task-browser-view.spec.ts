@@ -170,10 +170,10 @@ test("the captain opens a task's browser from its record and watches the crewmat
     const title = `${TASK_BROWSER_WATCH_MARKER}${watchedUrl} as Sam`;
     const detail = async (): Promise<TaskDetail | null> =>
       page.evaluate(async (wanted) => {
-        const row = (await window.infinitary.tasks.board()).tasks.find(
+        const row = (await window.mikocrew.tasks.board()).tasks.find(
           (task) => task.title === wanted,
         );
-        return row ? window.infinitary.tasks.detail(row.id) : null;
+        return row ? window.mikocrew.tasks.detail(row.id) : null;
       }, title);
 
     const task =
@@ -420,10 +420,10 @@ test("the captain points at a task's running page by keys and by pointer, and it
     const title = `${TASK_BROWSER_WATCH_MARKER}${watchedUrl} as Sam`;
     const detail = async (): Promise<TaskDetail | null> =>
       page.evaluate(async (wanted) => {
-        const row = (await window.infinitary.tasks.board()).tasks.find(
+        const row = (await window.mikocrew.tasks.board()).tasks.find(
           (task) => task.title === wanted,
         );
-        return row ? window.infinitary.tasks.detail(row.id) : null;
+        return row ? window.mikocrew.tasks.detail(row.id) : null;
       }, title);
     await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
     await promptInput(page).press("Enter");
@@ -475,7 +475,7 @@ test("the captain points at a task's running page by keys and by pointer, and it
         await expect.poll(() => layer.getAttribute("data-browser-places")).not.toBe("0");
         const still = (await canvasReading(page)).frames;
         // What the product reads of the page: the same read the held picture's outline came from.
-        const outline = await page.evaluate((id) => window.infinitary.browser.places(id), task.id);
+        const outline = await page.evaluate((id) => window.mikocrew.browser.places(id), task.id);
         expect(outline).toMatchObject({ ok: true, ...picture, url: watchedUrl, title: "Sign up" });
         const send = (outline.ok ? outline.places : []).find(
           (place) => place.role === "button" && place.name === "Send",
@@ -635,13 +635,13 @@ test("a crewmate's card opens its task's browser and answers nothing", async () 
     const title = `${TASK_BROWSER_CARD_MARKER}${watchedUrl} as Sam`;
     const detail = async (): Promise<TaskDetail | null> =>
       page.evaluate(async (wanted) => {
-        const row = (await window.infinitary.tasks.board()).tasks.find(
+        const row = (await window.mikocrew.tasks.board()).tasks.find(
           (task) => task.title === wanted,
         );
-        return row ? window.infinitary.tasks.detail(row.id) : null;
+        return row ? window.mikocrew.tasks.detail(row.id) : null;
       }, title);
     const savedCard = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).find(
+      (await page.evaluate(() => window.mikocrew.cards.list())).find(
         (card) => card.title === MOCK_BROWSER_CARD_TITLE,
       );
     const strip = page.locator(`${SHOWN_ENTRY} [data-card-attachment="browser"]`);
@@ -693,10 +693,7 @@ test("a crewmate's card opens its task's browser and answers nothing", async () 
         status: "ready",
       });
       expect(after?.awaiting).toBeUndefined();
-      const thread = await page.evaluate(
-        (id) => window.infinitary.cards.thread(id),
-        after?.id ?? "",
-      );
+      const thread = await page.evaluate((id) => window.mikocrew.cards.thread(id), after?.id ?? "");
       expect(thread.messages).toEqual([]);
       expect((await detail())?.status).toBe(task.status);
     });
@@ -750,7 +747,7 @@ test("a crewmate's card opens its task's browser and answers nothing", async () 
       await expect
         .poll(async () =>
           (
-            await page.evaluate((id) => window.infinitary.cards.thread(id), opened?.id ?? "")
+            await page.evaluate((id) => window.mikocrew.cards.thread(id), opened?.id ?? "")
           ).messages.map((message) => message.text),
         )
         .toContain(MOCK_BROWSER_CARD_QUESTION);
@@ -762,7 +759,7 @@ test("a crewmate's card opens its task's browser and answers nothing", async () 
       await field.fill(MOCK_BROWSER_RAISE_CARD);
       await field.press("Enter");
       const raised = async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).find(
+        (await page.evaluate(() => window.mikocrew.cards.list())).find(
           (card) => card.title === MOCK_BROWSER_RAISED_TITLE,
         );
       await expect.poll(async () => (await raised())?.id ?? "", { timeout: 30_000 }).not.toBe("");
@@ -975,10 +972,10 @@ test("a page's second page opens inside the task's browser, named by its own sit
     // The board shortens a long title; its start names this task alone.
     const detail = async (): Promise<TaskDetail | null> =>
       page.evaluate(async (start) => {
-        const row = (await window.infinitary.tasks.board()).tasks.find((task) =>
+        const row = (await window.mikocrew.tasks.board()).tasks.find((task) =>
           task.title.startsWith(start),
         );
-        return row ? window.infinitary.tasks.detail(row.id) : null;
+        return row ? window.mikocrew.tasks.detail(row.id) : null;
       }, `${TASK_BROWSER_PAGES_MARKER}${shopUrl}`);
 
     const task =
@@ -1088,10 +1085,8 @@ test("a task's browser open at the quit opens again from its card after the app 
   const title = `${TASK_BROWSER_CARD_MARKER}${pageUrl} as Sam`;
   const detail = async (): Promise<TaskDetail | null> =>
     app.page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return row ? window.infinitary.tasks.detail(row.id) : null;
+      const row = (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted);
+      return row ? window.mikocrew.tasks.detail(row.id) : null;
     }, title);
   try {
     await resizeWindow(app.app, app.page, { width: 1280, height: 900 });

@@ -650,9 +650,7 @@ describe("CrewSupervisor", () => {
         .timeline(taskId)
         .filter((event) => event.kind === "note" && event.text?.startsWith("paused while"))
         .map((event) => event.text);
-      expect(notes).toEqual([
-        expect.stringMatching(/^paused while Miko Crew on .+ is restarted$/),
-      ]);
+      expect(notes).toEqual([expect.stringMatching(/^paused while Miko Crew on .+ is restarted$/)]);
       await h.supervisor.disposeAll();
     });
 

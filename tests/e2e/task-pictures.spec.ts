@@ -70,7 +70,7 @@ function namedCopies(words: string): string[] {
 async function taskHandoverDir(app: LaunchedApp, title: string): Promise<string> {
   const taskId = await app.page.evaluate(
     async (wanted) =>
-      (await window.infinitary.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
+      (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
     title,
   );
   expect(taskId).toBeDefined();

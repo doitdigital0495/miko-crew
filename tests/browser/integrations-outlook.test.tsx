@@ -147,7 +147,7 @@ test("Outlook setup validates single tenant and client ID, submits without clien
   ];
   expect(serverArg).toEqual({
     name: "Outlook",
-    runs: `miko-crew-outlook-mcp --tenant ${WORK_TENANT} --areas shared,people,settings --mailboxes team@contoso.com`,
+    runs: `infinitary-outlook-mcp --tenant ${WORK_TENANT} --areas shared,people,settings --mailboxes team@contoso.com`,
   });
   expect(howArg?.signIn).toBe(true);
   expect(howArg?.app).toEqual({ clientId: CLIENT_ID });

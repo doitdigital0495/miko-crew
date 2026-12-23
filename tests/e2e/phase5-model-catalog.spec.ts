@@ -266,7 +266,7 @@ test("a model already in a bucket can be added to another from the catalog, and 
 
 /** A listed model that sits in exactly one level, and a level it is not in, read off the app. */
 async function modelInOneLevel(page: Page) {
-  const view = await page.evaluate(() => window.infinitary.models.slots());
+  const view = await page.evaluate(() => window.mikocrew.models.slots());
   const model = view.models.find((row) => row.slots.length === 1);
   if (!model) throw new Error("No listed model sits in exactly one level");
   const from = model.slots[0] as Level;
@@ -346,7 +346,7 @@ test("dragging a model moves it, ⌥ keeps both levels, and Not in use takes it 
   await expect(modelPill(models, to, key)).toHaveCount(0);
   await expect(modelPill(models, spare, key)).toHaveCount(0);
   expect(
-    (await page.evaluate(() => window.infinitary.models.slots())).models.find(
+    (await page.evaluate(() => window.mikocrew.models.slots())).models.find(
       (model) => `${model.provider}/${model.id}` === key,
     )?.slots,
   ).toEqual([]);
@@ -365,7 +365,7 @@ test("dragging a model moves it, ⌥ keeps both levels, and Not in use takes it 
 test("crew chip providers use muted UI type without renaming their models", async () => {
   const { page } = launched;
   const models = await openModels(page);
-  const catalog = await page.evaluate(() => window.infinitary.models.slots());
+  const catalog = await page.evaluate(() => window.mikocrew.models.slots());
   for (const theme of ["light", "dark"] as const) {
     await setThemeViaSettings(page, theme, { close: false });
     for (const model of catalog.models) {
@@ -409,7 +409,7 @@ test("crew chip providers use muted UI type without renaming their models", asyn
   await expect(remove).toBeFocused();
   await pressKey(remove, "Enter");
   await expect(pill).toHaveCount(0);
-  const saved = await page.evaluate(() => window.infinitary.models.slots());
+  const saved = await page.evaluate(() => window.mikocrew.models.slots());
   expect(saved.models.find((row) => `${row.provider}/${row.id}` === key)?.slots).toEqual(
     model.slots.filter((slot) => slot !== level),
   );

@@ -175,7 +175,7 @@ function useFrameOf(holder: React.RefObject<HTMLDivElement | null>) {
 
 function serverCall(id: string, draft: boolean) {
   return async (action: string, input: unknown): Promise<unknown> => {
-    const { plugins } = window.infinitary;
+    const { plugins } = window.mikocrew;
     const result = draft
       ? await plugins.invoke(id, action, input, { draft: true })
       : await plugins.invoke(id, action, input);
@@ -188,8 +188,8 @@ function serverCall(id: string, draft: boolean) {
 function integrationsCall(id: string, draft: boolean) {
   return (request: PanelIntegrationsRequest): Promise<unknown> =>
     draft
-      ? window.infinitary.plugins.integrations(id, request, { draft: true })
-      : window.infinitary.plugins.integrations(id, request);
+      ? window.mikocrew.plugins.integrations(id, request, { draft: true })
+      : window.mikocrew.plugins.integrations(id, request);
 }
 
 /** What one page of the panel may ask the host, declared from what it was granted. */

@@ -333,7 +333,7 @@ const COPIED_MS = 1500;
 async function copySelection(frame: Element | null): Promise<void> {
   if (frame instanceof HTMLIFrameElement && frame.isConnected && document.activeElement !== frame)
     frame.focus({ preventScroll: true });
-  await window.infinitary.app.copy();
+  await window.mikocrew.app.copy();
 }
 
 /** The key Annotate shows: Enter (or Tab) in the card opens the editor on the selected words. */

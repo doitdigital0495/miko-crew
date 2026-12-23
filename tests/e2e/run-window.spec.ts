@@ -117,7 +117,7 @@ test("Miko Crew's window opened while a command runs joins it, and offers Start 
       await showCard(page, RUN_CARD_TITLE);
       await expect(shownCard(page, RUN_CARD_TITLE)).toBeVisible();
       // This computer's own window, not a device of the first mate's: it has nothing to leave.
-      expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toEqual({
+      expect(await page.evaluate(() => window.mikocrew.devices.thisMac())).toEqual({
         role: "home",
         left: null,
         byCommand: true,
@@ -139,7 +139,7 @@ test("Miko Crew's window opened while a command runs joins it, and offers Start 
       expect(["quit", "signal"]).toContain(reason);
       const stopped: CommandNotice = { state: "stopped", ending: reason };
       await expectNotice(page, stopped);
-      expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+      expect(await page.evaluate(() => window.mikocrew.devices.thisMac())).toMatchObject({
         role: "home",
         command: stopped,
       });
@@ -301,7 +301,7 @@ test("a start entry that does not start the command again in its time ends in St
       await expect(noticeOver(page)).toHaveCount(0, { timeout: 60_000 });
       await showCard(page, RUN_CARD_TITLE);
       // This computer's own window again, with no notice left to show.
-      const here = await page.evaluate(() => window.infinitary.devices.thisMac());
+      const here = await page.evaluate(() => window.mikocrew.devices.thisMac());
       expect(here.role).toBe("home");
       expect(here).not.toHaveProperty("command");
     } finally {
@@ -341,7 +341,7 @@ test("a window opened beside a command that does not answer draws under a notice
       ran.child.kill("SIGCONT");
       await expect(noticeOver(page)).toHaveCount(0, { timeout: 60_000 });
       await showCard(page, RUN_CARD_TITLE);
-      const here = await page.evaluate(() => window.infinitary.devices.thisMac());
+      const here = await page.evaluate(() => window.mikocrew.devices.thisMac());
       expect(here).not.toHaveProperty("command");
     } finally {
       await opened.close();
@@ -448,8 +448,8 @@ test("a look changed at the first mate reaches the window opened beside it, and 
       await expect(drawn).toHaveAttribute("data-theme", "light");
 
       await page.evaluate(async () => {
-        const appearance = await window.infinitary.settings.getAppearance();
-        await window.infinitary.settings.setAppearance({ ...appearance, theme: "dark" });
+        const appearance = await window.mikocrew.settings.getAppearance();
+        await window.mikocrew.settings.setAppearance({ ...appearance, theme: "dark" });
       });
       await expect(drawn).toHaveAttribute("data-theme", "dark");
       expect((await other.dispatch("miko:settings:appearance:get", [])).theme).toBe("dark");

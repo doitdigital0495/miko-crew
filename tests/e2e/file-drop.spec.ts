@@ -287,7 +287,7 @@ test("dropping a PDF and starting a crewmate delivers the copy into its hand-ove
   const deliveredPath = match?.[1] ?? "";
   const taskId = await page.evaluate(
     async (wanted) =>
-      (await window.infinitary.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
+      (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
     title,
   );
   expect(taskId).toBeDefined();

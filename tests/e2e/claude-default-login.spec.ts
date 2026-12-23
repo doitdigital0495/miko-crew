@@ -69,7 +69,7 @@ test("a missing Claude login keeps the gate up and offers Sign in, never a sign-
     await expect(row.getByTestId("quota-micro-meter")).toHaveCount(0);
     // First-run is not needs_reauth: nothing claims the login lapsed.
     const account = await app.page.evaluate(
-      async (id) => (await window.infinitary.accounts.list()).find((each) => each.id === id),
+      async (id) => (await window.mikocrew.accounts.list()).find((each) => each.id === id),
       CLAUDE_PERSONAL,
     );
     expect(account).toMatchObject({ connected: false });
@@ -102,14 +102,14 @@ test("Connect Claude on a machine with no account is the first-run chip", async 
     // Claude model says so, and pins nothing.
     const refusal = await app.page.evaluate(
       (id) =>
-        window.infinitary.settings
+        window.mikocrew.settings
           .setFirstmateModel({ provider: "anthropic-claude", id })
           .then(() => null)
           .catch((error: Error) => error.message),
       starterFor("anthropic-claude", "medium"),
     );
     expect(refusal).toContain("Claude is not connected.");
-    const model = await app.page.evaluate(() => window.infinitary.settings.getFirstmateModel());
+    const model = await app.page.evaluate(() => window.mikocrew.settings.getFirstmateModel());
     expect(model?.provider).not.toBe("anthropic-claude");
   } finally {
     await app.close();

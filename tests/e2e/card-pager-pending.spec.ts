@@ -223,7 +223,7 @@ test("the New shortcut crossfades to the only unread pending note", async () => 
     await expect(page.locator("[data-card-new]")).toHaveText("1 new");
     await page.evaluate(() => {
       const delivered = new Promise<void>((resolve) => {
-        const off = window.infinitary.keyboard.onCommand(({ command }) => {
+        const off = window.mikocrew.keyboard.onCommand(({ command }) => {
           if (command !== "cards.next-new") return;
           off();
           resolve();

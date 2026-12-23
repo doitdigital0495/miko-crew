@@ -93,7 +93,7 @@ test("a click on a Tasks row opens its task while the card pointed at just befor
   const launched = await launchApp({ userDataDir: seeded(), withMockProvider: true });
   try {
     const { page } = launched;
-    const board: TaskBoard = await page.evaluate(() => window.infinitary.tasks.board());
+    const board: TaskBoard = await page.evaluate(() => window.mikocrew.tasks.board());
     const keyOf = (id: string) => board.tasks.find((task) => task.id === id)?.key as string;
     const waiting = keyOf("press-waiting");
     const idle = keyOf("press-idle");
@@ -184,7 +184,7 @@ test("a press the window hears of only after the card appeared keeps the Tasks p
       );
     });
     await page.reload();
-    const board: TaskBoard = await page.evaluate(() => window.infinitary.tasks.board());
+    const board: TaskBoard = await page.evaluate(() => window.mikocrew.tasks.board());
     const keyOf = (id: string) => board.tasks.find((task) => task.id === id)?.key as string;
     const waiting = keyOf("press-waiting");
     const idle = keyOf("press-idle");
@@ -352,7 +352,7 @@ test("a press the window hears of only after the panel answered for the pointing
       document.addEventListener("focusin", releaseOnceCardFocused, true);
     });
     await page.reload();
-    const board: TaskBoard = await page.evaluate(() => window.infinitary.tasks.board());
+    const board: TaskBoard = await page.evaluate(() => window.mikocrew.tasks.board());
     const keyOf = (id: string) => board.tasks.find((task) => task.id === id)?.key as string;
     const waiting = keyOf("press-waiting");
     const idle = keyOf("press-idle");

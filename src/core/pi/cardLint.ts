@@ -397,18 +397,13 @@ export function cardChoiceQuestions(body: string): CardChoiceQuestion[] {
       if (tag === "input" && name && attrs.disabled === undefined) {
         const type = (attrs.type ?? "text").toLowerCase();
         if (type !== "radio" && type !== "checkbox") continue;
-        add(
-          name,
-          legend,
-          attrs["data-miko-write-in"] === undefined ? (attrs.value ?? "on") : undefined,
-        );
+        add(name, legend, !hasHook(attrs, "write-in") ? (attrs.value ?? "on") : undefined);
         continue;
       }
       if (tag === "select" && name && attrs.disabled === undefined) {
         add(name, legend, undefined);
         for (const { option } of selectOptions(node))
-          if (option.attribs?.["data-miko-write-in"] === undefined)
-            add(name, legend, optionValue(option));
+          if (!hasHook(option.attribs, "write-in")) add(name, legend, optionValue(option));
         continue;
       }
       walk(node.children ?? [], tag === "fieldset" ? legendOf(node) || legend : legend);
@@ -703,7 +698,7 @@ function anythingElseRefusal(body: string): string | undefined {
     }
   };
   walk(document.children as unknown as DomNode[]);
-  const staged = new RegExp(`inf\\.stage\\(\\s*["'\`]${ANYTHING_ELSE_ANSWER}["'\`]`).test(body);
+  const staged = new RegExp(`miko\\.stage\\(\\s*["'\`]${ANYTHING_ELSE_ANSWER}["'\`]`).test(body);
   if (!named && !staged) return undefined;
   return `the name "${ANYTHING_ELSE_ANSWER}" ${ANYTHING_ELSE_TAKEN_WORDS}, which the app draws above the buttons and sends with the button the captain clicks; rename your control or setting, or drop it if it only asked for further comments.`;
 }

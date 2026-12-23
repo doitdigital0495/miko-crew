@@ -564,10 +564,12 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       expect(runsOn?.text).toBe(
         "No computer that runs work has that deviceId. Look with app_state.",
       );
-      await expect(booted.dispatch("miko:devices:runs-on", [repo.id, null])).resolves.toMatchObject({
-        id: repo.id,
-        runsOn: null,
-      });
+      await expect(booted.dispatch("miko:devices:runs-on", [repo.id, null])).resolves.toMatchObject(
+        {
+          id: repo.id,
+          runsOn: null,
+        },
+      );
       expect(
         (await booted.dispatch("miko:repos:list", [])).every((entry) => entry.runsOn === null),
       ).toBe(true);
@@ -1372,8 +1374,9 @@ describe("Batched pull requests across the update that starts it off", () => {
     const earlier = await startCore(fakeHost(userDataDir).host);
     core = earlier;
     const batches = async (booted: Core) =>
-      (await booted.dispatch("miko:settings:runbooks:get", [])).find((book) => book.id === "batches")
-        ?.enabled;
+      (await booted.dispatch("miko:settings:runbooks:get", [])).find(
+        (book) => book.id === "batches",
+      )?.enabled;
     expect(await batches(earlier)).toBe(false);
     const { repo } = await earlier.services.repos.setup({ kind: "init", name: "meter" });
     const origin = "https://github.com/o/meter.git";

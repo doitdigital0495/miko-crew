@@ -26,11 +26,11 @@ const PANEL = "look";
 const CHANGE_NOT_ASKED = englishOf(said("panelChangeNotAsked"));
 const FIXTURE = join(process.cwd(), "tests", "fixtures", "panel-settings", PANEL);
 
-const appearance = (page: Page) => page.evaluate(() => window.infinitary.settings.getAppearance());
+const appearance = (page: Page) => page.evaluate(() => window.mikocrew.settings.getAppearance());
 
 /** Activity's lines as the core keeps them, oldest first. */
 async function activityLines(page: Page): Promise<string[]> {
-  return (await page.evaluate(() => window.infinitary.feed.recent())).map((line) => line.text);
+  return (await page.evaluate(() => window.mikocrew.feed.recent())).map((line) => line.text);
 }
 
 /** The panel's click changes the theme, names the panel, and nothing else gets through. */

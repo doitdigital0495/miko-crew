@@ -164,7 +164,7 @@ public struct PhoneCard: Decodable, Identifiable, Sendable {
     /// A card shown before the host drew them there keeps them above the body.
     public func captainSteps(merges: Bool) -> [PhoneJSON] {
         let steps = value["requiredActions"].list
-        let inBody = body.range(of: #"<section\b[^>]*\sdata-miko-plan-steps[\s=>]"#, options: .regularExpression) != nil
+        let inBody = body.range(of: #"<section\b[^>]*\sdata-(?:miko|inf)-plan-steps[\s=>]"#, options: .regularExpression) != nil
         return !merges && inBody ? [] : steps
     }
     /// INF-1610: the captain's message the card is about, which the Mac read from the saved message, never the body.

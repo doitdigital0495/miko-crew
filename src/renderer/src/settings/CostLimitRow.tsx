@@ -12,7 +12,7 @@ import { useSettingSave } from "./useSettingSave";
  * amount saves on Enter or when focus leaves it.
  */
 export function CostLimitRow() {
-  const save = useSettingSave(() => window.infinitary.settings.getCostLimit());
+  const save = useSettingSave(() => window.mikocrew.settings.getCostLimit());
   useEffect(() => {
     void save.refresh();
   }, [save.refresh]);
@@ -28,7 +28,7 @@ export function CostLimitRow() {
       return;
     }
     if (usd === saved) return;
-    void save.save(() => window.infinitary.settings.setCostLimit({ usd }));
+    void save.save(() => window.mikocrew.settings.setCostLimit({ usd }));
   };
   return (
     <SettingRow
@@ -63,7 +63,7 @@ export function CostLimitRow() {
             disabled={view === null || save.saving}
             onChange={(checked) =>
               void save.save(() =>
-                window.infinitary.settings.setCostLimit(
+                window.mikocrew.settings.setCostLimit(
                   checked ? { usd: COST_LIMIT_DEFAULT_USD } : { none: true },
                 ),
               )

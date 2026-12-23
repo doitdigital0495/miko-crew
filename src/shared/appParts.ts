@@ -1,4 +1,5 @@
 import sources from "./appParts.generated.json" with { type: "json" };
+import { ANY_SPELLING, mentionsHook } from "./codeNames";
 
 /**
  * The app's own card parts (docs/card-authoring.md, "Parts by reference"):
@@ -30,11 +31,14 @@ export const APP_PART_NAMES: readonly string[] = Object.keys(APP_PART_SOURCES).f
 );
 
 /** The one form a reference takes: an empty script naming the part, nothing else on it. */
-const REFERENCE = /<script data-miko-part="([a-z][a-z0-9-]*)"><\/script>/g;
+const REFERENCE = new RegExp(
+  `<script data-${ANY_SPELLING}-part="([a-z][a-z0-9-]*)"></script>`,
+  "g",
+);
 /** The same form, read only where a naming tag starts. */
 const REFERENCE_AT = new RegExp(REFERENCE.source, "y");
 /** Any script tag that carries the attribute, written in the one form or not. */
-const NAMING = /<script\b[^>]*\bdata-miko-part\b[^>]*>/gi;
+const NAMING = new RegExp(`<script\\b[^>]*\\bdata-${ANY_SPELLING}-part\\b[^>]*>`, "gi");
 
 /**
  * What is wrong with a body's part references, for the card checks to refuse:
@@ -66,7 +70,7 @@ export function appPartProblem(body: string): string | undefined {
  * as written: an empty script, which runs nothing.
  */
 export function withAppParts(html: string): string {
-  if (!html.includes("data-miko-part")) return html;
+  if (!mentionsHook(html, "part")) return html;
   return html.replace(REFERENCE, (reference, name: string) => {
     const part = Object.hasOwn(APP_PART_SOURCES, name) ? APP_PART_SOURCES[name] : undefined;
     return part ? `<style>${part.style}</style><script>${part.script}</script>` : reference;

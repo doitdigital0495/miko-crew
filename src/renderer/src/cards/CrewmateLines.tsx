@@ -82,7 +82,7 @@ function useResultText(taskId: string, ref: string, open: boolean): CrewResultTe
     const key = `${taskId}\n${ref}`;
     let read = resultTexts.get(key);
     if (!read) {
-      read = window.infinitary.tasks.crewmateResult(taskId, ref).catch(() => null);
+      read = window.mikocrew.tasks.crewmateResult(taskId, ref).catch(() => null);
       resultTexts.set(key, read);
     }
     let live = true;
@@ -104,7 +104,7 @@ function ResultPicture({ taskId, picture }: { taskId: string; picture: CrewPictu
     const key = `${taskId}\n${picture.ref}`;
     let read = pictures.get(key);
     if (!read) {
-      read = window.infinitary.tasks.crewmatePicture(taskId, picture.ref).catch(() => null);
+      read = window.mikocrew.tasks.crewmatePicture(taskId, picture.ref).catch(() => null);
       pictures.set(key, read);
     }
     let live = true;

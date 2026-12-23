@@ -1,41 +1,41 @@
 ---
 source:
   start:
-    "996347c04e756ac3"
+    "1d6f0ce589e3c883"
   "#what-you-can-turn-off":
-    "76b616b8e61f2914"
+    "c3cc2222332dcdb9"
   "#allow-only-some-kinds-of-remote-connection":
     "7fd06f337df30086"
   "#ask-the-person-before-another-device-drives-a-computer":
-    "afd182ab4ca0e4e3"
+    "c59de2616818d099"
   "#approval-modes-and-automatic-review":
     "66c1a478bc69b9e8"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
-    "b8d462f8e5666041"
+    "f5f489c91234926a"
   "#allow-only-some-mcp-servers":
-    "f4eca0dd4a180786"
+    "39591e9727aa6f41"
   "#the-addresses-of-miko-crews-own-mcp-connections":
-    "4c5abda72eb12768"
+    "b17270c1c624fc47"
   "#mcp-servers-on-this-computer":
-    "b192c7f15c4bcc97"
+    "0257b4e18a2e4e5c"
   "#turn-off-skills-and-the-persons-own-resources":
-    "5fe18e9916fc6466"
+    "dbbbbe90fcbffbe4"
   "#limit-what-the-crews-browser-opens":
     "4f28b2714f8f4613"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#allow-runbooks-and-panels-only-from-places-you-choose":
-    "b9786bafc9b58378"
+    "a0aaea66f52a6074"
   "#download-the-samples":
     "08f91a2323145966"
   "#where-the-policy-lives":
-    "02e77818291fbab3"
+    "8a49d09f80b59470"
   "#on-a-mac":
     "645ff194b2de3ae1"
   "#on-windows":
-    "c23dbab501f94316"
+    "a46e9f8ca7b2fde6"
   "#on-linux-or-as-a-file-on-any-computer":
     "eaa7155044bb5e4b"
   "#the-strictest-value-wins":
@@ -45,33 +45,33 @@ source:
   "#what-the-address-answers":
     "4d92d93e26ab946a"
   "#how-each-computer-reads-it":
-    "191d5d4a4676b70b"
+    "db14075d1d9f97cd"
   "#what-people-see-on-a-managed-computer":
-    "d2f56843eb094f5c"
+    "c2d41335ce563c33"
   "#what-the-keys-leave-out":
-    "cd605f70e0780c4b"
+    "7b93e2dbb48e464c"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
-    "f8a79c67f5187092"
+    "49739d0076834062"
   "#the-managed-settings-file":
-    "79c91f2078ffd095"
+    "295633f80b4121ad"
   "#keep-the-collectors-token-out-of-the-file":
-    "3e2e6bce455f7caa"
+    "93e8f3e6a9ef470d"
   "#what-arrives":
-    "89c997088b75a360"
+    "929ea7fc3de68921"
   "#the-audit-events":
-    "4fdab5b94a3bacad"
+    "8abcad66d68bd04a"
   "#forward-audit-events-to-your-siem":
-    "abc321695ed3b305"
+    "89c48ccf46b0e4fb"
   "#notice-a-computer-that-stops-reporting":
-    "bab1f76afa9a90de"
+    "75b1c3455d39dc60"
   "#what-the-audit-log-leaves-out":
     "b8c39dcd133b423f"
   "#miko-crew-is-its-own-harness":
-    "d9d106eb6360d399"
+    "c06cfa972243a2f0"
   "#carry-over-a-claude-code-or-codex-policy":
-    "574e2da20251fd52"
+    "f7f0e8d2b3d20afd"
   "#what-claude-code-and-antigravity-still-enforce":
-    "906c4068edf75cdb"
+    "dba99cbbaee5bf9e"
 title: 在你的组织中管理 Miko Crew
 description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略或策略文件，在你管理的电脑上关闭船员的浏览器、远程访问、诊断以及个人自己的用量报告，限制船员的浏览器打开的网站和登录的账户，在其他设备操作某台电脑之前先征得许可，限制船员自行处理的范围，在船员的每项操作之前运行你自己的钩子，限制船员连接的 MCP 服务器、读取的技能以及操作手册和面板的来源，并把用量、错误和审计日志发送到你自己的收集器。
 ---
@@ -244,7 +244,7 @@ Miko Crew 不读取 Claude Code 的 `if` 过滤条件，所以带有这种条件
 任何位置拒绝的工具都会被拒绝。
 工具名也可以带 `*`，所以 `delete_*` 会拒绝名称以 `delete_` 开头的每个工具。
 Notion、Linear、Atlassian、Slack 和 Google 的服务也通过 MCP 服务器连接，按 `https://mcp.slack.com/mcp`、`https://gmailmcp.googleapis.com/mcp/v1` 这样的地址匹配。
-Outlook 则按它的命令匹配，而不是按地址：工作或学校账号为 `["miko-crew-outlook-mcp", "--tenant", "contoso.com"]`（租户与输入时一致），个人账号为 `["miko-crew-outlook-mcp", "--personal"]`。
+Outlook 则按它的命令匹配，而不是按地址：工作或学校账号为 `["infinitary-outlook-mcp", "--tenant", "contoso.com"]`（租户与输入时一致），个人账号为 `["infinitary-outlook-mcp", "--personal"]`。
 设置了 `allowedMcpServers` 时，会拒绝设置 `PATH` 或加载其他代码的变量（例如 `NODE_OPTIONS`、`LD_PRELOAD` 或 `DYLD_INSERT_LIBRARIES`）的命令，这样列表中的命令只运行它自己的程序。
 列表之外的服务器无法添加，之前添加的服务器会停止并显示 **已被你的组织阻止**，它的密钥和登录会保留，直到那个人移除它或你允许它。
 列表不允许 Google 的任何服务时，Google 那一行显示 **已被你的组织阻止**，登录会保留；列表只允许其中一部分时，团队对其余服务的操作会被拒绝。

@@ -41,9 +41,9 @@ describe("an Android release request", () => {
   });
 
   it("refuses a branch, a rerun, a version with a prefix and a build number on an upload", () => {
-    expect(() => resolveRequest({ ...dispatch, GITHUB_REF: "refs/heads/miko/some-branch" })).toThrow(
-      "from main",
-    );
+    expect(() =>
+      resolveRequest({ ...dispatch, GITHUB_REF: "refs/heads/miko/some-branch" }),
+    ).toThrow("from main");
     expect(() => resolveRequest({ ...dispatch, GITHUB_EVENT_NAME: "push" })).toThrow("from main");
     expect(() => resolveRequest({ ...dispatch, GITHUB_RUN_ATTEMPT: "2" })).toThrow(
       "cannot be rerun",

@@ -104,8 +104,7 @@ describe("required phone check finalization", () => {
       const nativeOutput =
         "Test Case '-[MikoCrewUITests.PhoneJourney testCards]' passed (679.147 seconds).\n";
       const nativeError = Object.assign(new Error("xcodebuild failed (65)"), {
-        output:
-          "Test Case '-[MikoCrewUITests.PhoneJourney testCards]' failed (353.667 seconds).\n",
+        output: "Test Case '-[MikoCrewUITests.PhoneJourney testCards]' failed (353.667 seconds).\n",
       });
       const report = vi.spyOn(console, "log").mockImplementation(() => {});
       const recording = phoneRecording("raw", async () => {

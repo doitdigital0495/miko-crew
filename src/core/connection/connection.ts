@@ -67,6 +67,7 @@ import {
 import { HOME_GOODBYE_LIVE, HOME_ROUTES_LIVE } from "@shared/standby";
 import type { TaskBrowserFrame } from "@shared/taskBrowser";
 import { TERMINAL_HOME_ID } from "@shared/terminalStep";
+import { askSpelled, WINDOW_ASK_LIVE } from "@shared/windowAsks";
 import { WebSocket, WebSocketServer } from "ws";
 import type { BrowserViewer } from "../browser/browserViews";
 import { createKeyIdentity } from "../devices/identity";
@@ -83,6 +84,7 @@ import {
   CARD_FILE_KIND,
   CARD_LIVE_READS,
   CARD_NOTE_PLACES,
+  cardBodiesFor,
   cardPushFor,
   carriesFileKinds,
   decisionsFor,
@@ -1080,7 +1082,14 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           client.cardReads.fileKinds || !carriesFileKinds(channel) ? read : withoutFileKinds(read);
         reply({
           ok: true,
-          value: client.role === "view" ? terminalStepFor(kinds, terminalReadsOf(client)) : kinds,
+          value:
+            client.role === "view"
+              ? cardBodiesFor(
+                  channel,
+                  terminalStepFor(kinds, terminalReadsOf(client)),
+                  client.spelling,
+                )
+              : kinds,
         });
       } catch (error) {
         reply({ ok: false, error: error instanceof Error ? error.message : String(error) });
@@ -1699,7 +1708,11 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       const windows = windowAsked.sendTo(run?.clients, args);
       for (const client of windows)
         client.out.live(
-          JSON.stringify({ t: "live", channel: channelIn(channel, client.spelling), payload }),
+          JSON.stringify({
+            t: "live",
+            channel: channelIn(channel, client.spelling),
+            payload: channel === WINDOW_ASK_LIVE ? askSpelled(payload, client.spelling) : payload,
+          }),
         );
       return windows.length > 0;
     },

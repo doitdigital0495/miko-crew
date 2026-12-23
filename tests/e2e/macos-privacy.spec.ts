@@ -37,7 +37,7 @@ test("a crewmate's search that macOS asks about shows the task waiting on macOS,
   });
   try {
     const { page } = app;
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const task = board.tasks.find((row) => row.id === "privacy-crew-0");
     if (!task) throw new Error("The seeded crewmate's task is missing");
     await expandDock(page, "now");
@@ -55,7 +55,7 @@ test("a crewmate's search that macOS asks about shows the task waiting on macOS,
       const summary = rowSummary(page).locator("[data-crew-summary]");
       await expect(taskFact(summary, "now")).toHaveText(PRIVACY_WORDS.answered.refused);
       const detail = await page.evaluate(
-        (id) => window.infinitary.tasks.detail(id),
+        (id) => window.mikocrew.tasks.detail(id),
         "privacy-crew-0",
       );
       const lines = detail.events.map((event: { text: string }) => event.text);

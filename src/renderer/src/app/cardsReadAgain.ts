@@ -7,7 +7,7 @@ import type { ShellGet } from "./store";
  */
 export function readCardsAgain(get: ShellGet, settled?: () => void): Promise<void> {
   const stackAtRead = get().cards;
-  return window.infinitary.cards.list().then((cards) => {
+  return window.mikocrew.cards.list().then((cards) => {
     if (get().cards === stackAtRead) get().applyCards(cards);
     settled?.();
   });

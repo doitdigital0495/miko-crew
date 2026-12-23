@@ -95,7 +95,7 @@ test("a choice names the offer the stage showed, not the head its crewmate wrote
     await expect(shownCard(page, STALE_OFFER_TITLE)).toBeVisible();
     await expectNoCard(page, STALE_OFFER_REVISED_TITLE);
     const shown = await page.evaluate(
-      async (title) => (await window.infinitary.cards.list()).find((card) => card.title === title),
+      async (title) => (await window.mikocrew.cards.list()).find((card) => card.title === title),
       STALE_OFFER_TITLE,
     );
     cardId = shown?.id ?? "";

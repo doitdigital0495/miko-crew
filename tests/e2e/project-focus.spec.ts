@@ -252,7 +252,7 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
   let launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     let { app, page } = launched;
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.mikocrew.tasks.board());
     await expect.poll(async () => (await board()).tasks.length).toBe(WORK.length + WAITS_ON.length);
     const projectOf = new Map((await board()).projects.map((project) => [project.id, project.key]));
     const keysOf = async (key: string | null) =>
@@ -349,9 +349,9 @@ test("under focus the stack holds other projects' cards back and Activity hides 
   try {
     const { app, page } = launched;
     const openCards = () =>
-      page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.id));
+      page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.id));
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.length)
       .toBe(WORK.length + WAITS_ON.length);
     await expect(pager(page, CARDS.length)).toBeVisible();
     await expandDock(page, "activity");
@@ -391,7 +391,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
       const words = `${FEEDBACK_WORD} The retry probe stalls`;
       expect(
         await filterLineFor(launched, words, () =>
-          page.evaluate((text) => window.infinitary.task.steer("inf-2", text), words),
+          page.evaluate((text) => window.mikocrew.task.steer("inf-2", text), words),
         ),
       ).toEqual(
         expect.stringMatching(
@@ -403,12 +403,12 @@ test("under focus the stack holds other projects' cards back and Activity hides 
     await test.step("a message from a paired phone says the phone's own focus, whatever the window picked", async () => {
       // INF-2820 piece 2, the captain's answer "messages: focus": a phone focused on a project names it; at All
       // projects it covers every project (INF-6860: "Every project: say it came from the phone, which shows them all").
-      const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+      const { link } = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
       const phone = await connectClient(
         await claimLink(link, { kind: "mac", name: "A phone", system: "ios" }),
       );
       try {
-        const mikoId = (await page.evaluate(() => window.infinitary.tasks.board())).projects.find(
+        const mikoId = (await page.evaluate(() => window.mikocrew.tasks.board())).projects.find(
           (project) => project.key === "INF",
         )?.id;
         if (!mikoId) throw new Error("The board lists the infinitary project");
@@ -482,7 +482,7 @@ test("under focus the Conversation card and the strip keep to the focused projec
   try {
     const { app, page } = launched;
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.length)
       .toBe(WORK.length + WAITS_ON.length);
     await expect(pager(page, CARDS.length)).toBeVisible();
     const [mikoCard, webCard, labCard, mateCard] = CARDS;
@@ -576,7 +576,7 @@ test("with one project and an idle workspace the top bar shows no pill, and a wo
   let launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     let { app, page } = launched;
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.mikocrew.tasks.board());
     await expect.poll(async () => (await board()).tasks.length).toBe(3);
     // The app registered its own workspace, and the board says which it is.
     const workspace = (await board()).projects.find((p) => p.repo?.kind === "personal");
@@ -695,7 +695,7 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
     await input.fill(`${SPAWN_PROMPT_MARKER} ${words}`);
     await pressKey(input, "Enter");
     const job = async () =>
-      (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find((task) =>
+      (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find((task) =>
         task.title.includes(WORK_POSTURE_MARKER),
       );
     await expect
@@ -790,7 +790,7 @@ test("a panel set to one project leaves its rail under a focus on another, says 
   };
   try {
     let { app, page } = launched;
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.mikocrew.tasks.board());
     await expect.poll(async () => (await board()).tasks.length).toBe(WORK.length + WAITS_ON.length);
     const webId = (await board()).projects.find((project) => project.key === "WEB")?.id;
     await expect(tasksPanel(page)).toBeVisible();
@@ -820,7 +820,7 @@ test("a panel set to one project leaves its rail under a focus on another, says 
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.settings.getLayout())).panelProjects,
+            (await page.evaluate(() => window.mikocrew.settings.getLayout())).panelProjects,
         )
         .toEqual({ now: [webId] });
       await page.keyboard.press("Escape");

@@ -3,13 +3,13 @@ source:
   start:
     "97a4321c6dc93ec5"
   "#a-tasks-own-browser":
-    "78b71378192623d3"
+    "ab0146946c1570a8"
   "#how-it-finds-pages":
     "07592330cd06580f"
   "#watch-it-work":
     "5c437ad4a0b07294"
   "#take-control":
-    "80e0d46038b47f19"
+    "5b2be7e7c074c67e"
   "#point-at-a-place-on-the-page":
     "510b7d8da72dba9b"
   "#when-a-page-needs-you":
@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "9238972fb5a402e0"
   "#a-login-you-keep":
-    "139205acdb913027"
+    "9edb40d74c2b84e2"
   "#private-sites":
     "06be0830f254c7a1"
   "#purchases-and-bookings-are-yours":
@@ -25,7 +25,7 @@ source:
   "#files-and-downloads":
     "e5a532ba7dfc59d5"
   "#on-your-other-computers":
-    "74cb53fc5e7c75ef"
+    "8bc4b56f5ea0e5e2"
 title: متصفح الطاقم
 description: يستطيع فرد الطاقم فتح المواقع في متصفح خاص به لمهمته. شاهده، وتولَّ التحكم عندما تحتاج إليك صفحة، وقرّر أيّ تسجيلات دخولك يمكن للمهام اللاحقة استخدامها.
 ---

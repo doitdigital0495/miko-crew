@@ -1,4 +1,5 @@
 import { CARD_OVERLAY_ATTRIBUTE, isCardOverlayArgv } from "@shared/cardOverlay";
+import { LONG_SPELLING } from "@shared/codeNames";
 import { COMPUTER_LANGUAGES_ATTRIBUTE, computerLanguagesFromArgv } from "@shared/fonts";
 import {
   COMPUTER_LOCALE_ATTRIBUTE,
@@ -12,9 +13,8 @@ import { contextBridge, ipcRenderer, webUtils } from "electron";
 import { createApi } from "./api";
 
 /**
- * The one frozen `window.infinitary` API (docs/architecture.md section 4), also
- * `window.firstmate`, its name before the Miko Crew rename, built over
- * Electron's IPC (./api.ts).
+ * The one frozen `window.mikocrew` API (docs/architecture.md section 4), also
+ * under the names it had before, built over Electron's IPC (./api.ts).
  * Responses and pushed payloads from main are zod-validated before the
  * renderer sees them, completing the both-directions validation the
  * contract promises.
@@ -38,12 +38,10 @@ function deepFreeze<T extends object>(value: T): T {
   return Object.freeze(value);
 }
 
-// The one API under Miko Crew's name, and under Firstmate 3000's beside it
-// (the Miko Crew rename keeps the old names readable): the same frozen
-// surface twice, never a second one.
+// The one API under every name the app has had (docs/miko-crew-rename.md):
+// the same frozen surface each time, never a second one.
 const frozen = deepFreeze(api);
-contextBridge.exposeInMainWorld("infinitary", frozen);
-contextBridge.exposeInMainWorld("firstmate", frozen);
+for (const name of Object.values(LONG_SPELLING)) contextBridge.exposeInMainWorld(name, frozen);
 
 // What the window is made of, on the document before the app's first
 // render (docs/translucent-window.md): a translucent window's body paints

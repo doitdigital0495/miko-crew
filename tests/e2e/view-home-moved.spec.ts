@@ -54,18 +54,18 @@ test("a Mac controlling another finds it at its new address by its announcement,
       env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
     });
     opened.push(pro);
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const air = await launchApp({
       env: { INFINITARY_DEVICE_NAME: "MacBook Air", INFINITARY_DNS_SD: announcements.program },
     });
     opened.push(air);
     // Joining starts the window over, so its answer may never return to this page.
     await air.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     const contact = air.page.locator("[data-remote-control]");
     await expect(contact).toHaveAttribute("data-remote-control", "in-reach");
-    const devicesBefore = (await pro.page.evaluate(() => window.infinitary.devices.list())).map(
+    const devicesBefore = (await pro.page.evaluate(() => window.mikocrew.devices.list())).map(
       (device) => device.id,
     );
     const kept = () => new JoinedHome(join(air.userDataDir, "joined"), () => {}).read()?.grant;
@@ -101,7 +101,7 @@ test("a Mac controlling another finds it at its new address by its announcement,
       // The view keeps the address that answered, dialed first next time.
       await expect.poll(() => kept()?.at).toBe(at);
       // The same view, under the same name: the home paired nothing new.
-      const devicesAfter = (await moved.page.evaluate(() => window.infinitary.devices.list())).map(
+      const devicesAfter = (await moved.page.evaluate(() => window.mikocrew.devices.list())).map(
         (device) => device.id,
       );
       expect(devicesAfter).toEqual(devicesBefore);

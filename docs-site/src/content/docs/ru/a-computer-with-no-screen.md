@@ -1,29 +1,29 @@
 ---
 source:
   start:
-    "989446edf4bba757"
+    "1eab4abce4dbb0d5"
   "#what-you-need":
-    "d78ccea7d31cbdb1"
+    "8a4ec5806dbd47cf"
   "#1-install-miko-crew":
-    "a8986359157edc55"
+    "937ecafc7e22e138"
   "#2-start-it":
-    "06c78753821318b5"
+    "f7fd95cbba35a988"
   "#3-let-your-other-computer-in":
-    "c72bf6daf023e320"
+    "bdd5e363563f9d38"
   "#4-make-a-link":
-    "fc29f647be5f206e"
+    "12446cf254b63911"
   "#5-join-from-your-other-computer":
-    "f6f020334a5a6d56"
+    "a4d710db84eab6a7"
   "#6-connect-a-subscription":
     "303332e2e33e7a8c"
   "#if-your-other-computer-already-has-a-first-mate":
     "41015fc5fef7876c"
   "#update-it":
-    "be02f4a860e023fb"
+    "fd638df3f68f6b61"
   "#stop-it":
-    "410b23e22dddaa67"
+    "9c9f3a2f0e88f3e6"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "42d6c23ccb892030"
 title: Компьютер без экрана
 description: Запустите Miko Crew командой на сервере Linux или другом компьютере, за которым никто не сидит, чтобы старпом жил там, и управляйте им со своего Mac, компьютера с Linux или Windows.
 ---

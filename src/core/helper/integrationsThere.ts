@@ -8,7 +8,10 @@ type IntegrationWireAnswer = ReturnType<typeof integrationAnswerSchema.parse>;
 
 /** What a computer that runs work asks its home for the integrations command, by work request. */
 export type AskHomeForIntegrations = (
-  channel: "miko:work:integrations" | "miko:work:use-integration" | "miko:work:ask-integrations-ahead",
+  channel:
+    | "miko:work:integrations"
+    | "miko:work:use-integration"
+    | "miko:work:ask-integrations-ahead",
   input: object,
   signal?: AbortSignal,
 ) => Promise<unknown>;

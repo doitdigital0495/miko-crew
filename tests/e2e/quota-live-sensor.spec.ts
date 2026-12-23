@@ -512,7 +512,7 @@ test.describe("the real quota sensor, end to end", () => {
     const { page } = app;
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.id),
+        (await page.evaluate(() => window.mikocrew.cards.list())).map((card) => card.id),
       )
       .toContain(claudeOwnFolderCardId(CLAUDE_PERSONAL));
   });
@@ -574,7 +574,7 @@ test.describe("the real quota sensor, end to end", () => {
     // The switch made outside the app needs no reconnect: the row still says
     // it follows the Terminal's login.
     await expect(row).toContainText(m.settingsSubscriptionsClaudeTerminalLogin());
-    const current = await app.page.evaluate(() => window.infinitary.accounts.list());
+    const current = await app.page.evaluate(() => window.mikocrew.accounts.list());
     expect(current).toContainEqual(
       expect.objectContaining({
         id: CLAUDE_PERSONAL,
@@ -604,7 +604,7 @@ test.describe("the real quota sensor, end to end", () => {
     await pressKey(refresh, "Enter");
     await expect
       .poll(async () =>
-        (await app?.page.evaluate(() => window.infinitary.quota.snapshot()))?.providers.find(
+        (await app?.page.evaluate(() => window.mikocrew.quota.snapshot()))?.providers.find(
           (provider) => provider.accountId === CLAUDE_PERSONAL,
         ),
       )
@@ -726,7 +726,7 @@ test.describe("the real quota sensor, end to end", () => {
     expect(readNewestSnapshotRow(userDataDir, "claude")).toMatchObject({ status: "ok" });
     expect(
       await app.page.evaluate(async () =>
-        (await window.infinitary.cards.list()).map((card) => card.title),
+        (await window.mikocrew.cards.list()).map((card) => card.title),
       ),
     ).not.toContain(needsReauthCopy("Claude", "Personal"));
   });
@@ -765,12 +765,12 @@ test.describe("the real quota sensor, end to end", () => {
     const signIn = row.getByRole("button", { name: "Sign in", exact: true });
     await expect(row.getByText(EMPTY_QUOTA_TEXT.signInAgain)).toBeVisible({ timeout: 20_000 });
     expect(stub.seen).toContain("refused-token");
-    const label = (await app.page.evaluate(() => window.infinitary.accounts.list())).find(
+    const label = (await app.page.evaluate(() => window.mikocrew.accounts.list())).find(
       (account) => account.id === CLAUDE_PERSONAL,
     )?.label;
     const cardTitles = async () =>
       (await app?.page.evaluate(async () =>
-        (await window.infinitary.cards.list()).map((card) => card.title),
+        (await window.mikocrew.cards.list()).map((card) => card.title),
       )) ?? [];
     expect(await cardTitles()).toContain(needsReauthCopy("Claude", label ?? "account"));
 
@@ -817,7 +817,7 @@ test.describe("the real quota sensor, end to end", () => {
     expect(claudeRow?.reason).toMatch(/^renewal_/);
     expect(claudeRow?.reason).not.toBe("renewal_succeeded");
     const titles = await app.page.evaluate(async () =>
-      (await window.infinitary.cards.list()).map((card) => card.title),
+      (await window.mikocrew.cards.list()).map((card) => card.title),
     );
     // The re-auth words after the composer's provider and account holes, so
     // a sign-out claim for any account or provider is caught.
@@ -920,7 +920,7 @@ test.describe("the real quota sensor, end to end", () => {
     await expect
       .poll(async () =>
         app?.page.evaluate(async () =>
-          (await window.infinitary.cards.list()).map((card) => card.title),
+          (await window.mikocrew.cards.list()).map((card) => card.title),
         ),
       )
       .toContain(needsReauthCopy("Kimi Code", "Personal"));

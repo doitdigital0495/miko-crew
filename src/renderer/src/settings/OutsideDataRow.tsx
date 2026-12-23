@@ -34,7 +34,7 @@ export function OutsideDataRow({ kept }: { kept: readonly KeptOutsideData[] }) {
     inFlight.current = true;
     setDeleting(true);
     setNote(null);
-    void window.infinitary.retention
+    void window.mikocrew.retention
       .deleteOutside()
       .then((done: OutsideDataDeleted) => setNote(words.done(done)))
       .catch((caught) => setNote(caught instanceof Error ? caught.message : String(caught)))

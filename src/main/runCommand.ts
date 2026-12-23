@@ -507,7 +507,7 @@ export function clearWindowAnswers(
  */
 export function commandPipe(dataDir: string): string {
   const key = createHash("sha256").update(resolve(dataDir).toLowerCase()).digest("hex");
-  return `\\\\.\\pipe\\miko-crew-run-${key.slice(0, 32)}`;
+  return `\\\\.\\pipe\\infinitary-run-${key.slice(0, 32)}`;
 }
 
 /**

@@ -286,7 +286,9 @@ for (const author of ["crewmate", "firstmate"] as const) {
       expect(await frame.locator("p").first().getAttribute("data-miko-point-queued")).toBeNull();
       expect(
         await body.evaluate(() =>
-          Array.from(CSS.highlights.get("miko-point-queued") ?? []).map((range) => range.toString()),
+          Array.from(CSS.highlights.get("miko-point-queued") ?? []).map((range) =>
+            range.toString(),
+          ),
         ),
       ).toEqual([ANNOTATION_RANGE]);
       await cardReply(a.page).field.fill(ANNOTATION_WORDS);

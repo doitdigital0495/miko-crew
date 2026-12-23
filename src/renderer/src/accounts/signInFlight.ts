@@ -20,8 +20,8 @@ export function dismissAccountUseQuestion(id: string): void {
 
 export async function addWithAccountUseQuestion(add: () => Promise<AccountView>) {
   const [existing, devices] = await Promise.all([
-    window.infinitary.accounts.list().catch(() => []),
-    window.infinitary.devices.signIns().catch(() => []),
+    window.mikocrew.accounts.list().catch(() => []),
+    window.mikocrew.devices.signIns().catch(() => []),
   ]);
   const added = await add();
   if (
@@ -48,21 +48,21 @@ function emit(): void {
 
 function ensure(): void {
   if (listening) return;
-  if (typeof window === "undefined" || !window.infinitary?.auth) return;
+  if (typeof window === "undefined" || !window.mikocrew?.auth) return;
   listening = true;
-  window.infinitary.auth.onNotice((incoming) => {
+  window.mikocrew.auth.onNotice((incoming) => {
     lastNotices.set(incoming.providerId, incoming);
     if (flights.size === 0) return;
     notice = incoming;
     emit();
   });
-  window.infinitary.devices.onSignIn(({ askUseOn, step, deviceId }) => {
+  window.mikocrew.devices.onSignIn(({ askUseOn, step, deviceId }) => {
     if (!askUseOn || step.kind !== "ended" || step.outcome !== "signed-in" || !step.accountId)
       return;
     accountUseQuestions.add(`${step.accountId}@${deviceId}`);
     emit();
   });
-  window.infinitary.auth.onPrompt((incoming) => {
+  window.mikocrew.auth.onPrompt((incoming) => {
     if (flights.size === 0) return;
     prompt = incoming;
     emit();

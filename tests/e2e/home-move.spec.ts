@@ -83,7 +83,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   apps.push(pro);
   const project = projectRepository();
   await pro.page.evaluate(
-    (path) => window.infinitary.repos.setup({ kind: "adopt", path, name: "website" }),
+    (path) => window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" }),
     project,
   );
 
@@ -91,7 +91,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   const miniRoot = scratchDir("miko-crew-home-move-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -194,7 +194,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   await test.step("the new home keeps the record: the project, cloned with its branches", async () => {
     if (!mini) throw new Error("The work mode never started the first mate.");
     const home = await mini;
-    const repos = await home.page.evaluate(() => window.infinitary.repos.list());
+    const repos = await home.page.evaluate(() => window.mikocrew.repos.list());
     const website = repos.find((repo) => repo.name === "website");
     expect(website?.path).toBe(join(miniRoot, "fleet", "website"));
     const branches = execFileSync("git", ["branch", "--format=%(refname:short)"], {
@@ -209,7 +209,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   await test.step("the new home lists the old one with Can run and Can control on", async () => {
     if (!mini) throw new Error("The work mode never started the first mate.");
     const home = await mini;
-    const left = (await home.page.evaluate(() => window.infinitary.devices.list())).find(
+    const left = (await home.page.evaluate(() => window.mikocrew.devices.list())).find(
       (device) => device.name === MACBOOK.INFINITARY_DEVICE_NAME,
     );
     expect(left?.abilities?.control).toMatchObject({ on: true });
@@ -274,7 +274,7 @@ async function reachMoveFixture() {
   const loopback = `127.0.0.1:${miniPort}`;
   let offered = [unreachable];
   let destination: Promise<LaunchedApp> | undefined;
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -422,7 +422,7 @@ test("the Ready list checks another address and the move gives it to devices fir
     deviceId,
   } = await reachMoveFixture();
   const viewerDir = scratchDir("miko-crew-home-move-witness-");
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir: viewerDir,
@@ -523,7 +523,7 @@ test("the Ready list checks another address and the move gives it to devices fir
       "in-reach",
       { timeout: 90_000 },
     );
-    const { added } = await home.page.evaluate(() => window.infinitary.devices.addresses());
+    const { added } = await home.page.evaluate(() => window.mikocrew.devices.addresses());
     expect(added?.map(({ address }) => address)).toEqual([given]);
   } finally {
     witness.close();
@@ -558,7 +558,7 @@ test("a window a move left out of reach reaches the new first mate at an address
   apps.push(pro);
   const project = projectRepository();
   await pro.page.evaluate(
-    (path) => window.infinitary.repos.setup({ kind: "adopt", path, name: "website" }),
+    (path) => window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" }),
     project,
   );
   const miniRoot = scratchDir("miko-crew-home-move-reach-mini-");
@@ -566,7 +566,7 @@ test("a window a move left out of reach reaches the new first mate at an address
   const miniPort = await claimedPort();
   const staleAddress = `127.0.0.1:${await claimedPort()}`;
   const given = `localhost:${miniPort}`;
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -677,7 +677,7 @@ test("a window a move left out of reach reaches the new first mate at an address
       .poll(
         () =>
           stranded.page.evaluate(() =>
-            window.infinitary.devices
+            window.mikocrew.devices
               .thisMac()
               .then((mac) => (mac?.role === "view" ? mac.contact : null)),
           ),
@@ -694,7 +694,7 @@ test("a window a move left out of reach reaches the new first mate at an address
       .poll(
         () =>
           home.page.evaluate(() =>
-            window.infinitary.devices.addresses().then((said) => said.added?.map((a) => a.address)),
+            window.mikocrew.devices.addresses().then((said) => said.added?.map((a) => a.address)),
           ),
         { timeout: 30_000 },
       )
@@ -709,7 +709,7 @@ test("a window a move left out of reach reaches the new first mate at an address
       test.info().outputPath("added-addresses.png"),
     );
     const link = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "work" }).then((made) => made.link),
+      window.mikocrew.devices.invite({ kind: "work" }).then((made) => made.link),
     );
     expect(parsePairingLink(link).at).toBe(`127.0.0.1:${miniPort}`);
     expect(parsePairingLink(link).also).toEqual([given]);
@@ -719,7 +719,7 @@ test("a window a move left out of reach reaches the new first mate at an address
     );
     await expect(listed).toHaveCount(0);
     const after = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "work" }).then((made) => made.link),
+      window.mikocrew.devices.invite({ kind: "work" }).then((made) => made.link),
     );
     expect(parsePairingLink(after).also ?? []).toEqual([]);
   });
@@ -765,7 +765,7 @@ test("a computer reached only over its built-in Tailscale: the Ready list says i
   });
   apps.push(pro);
 
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   // With built-in Tailscale on, the link names only the home's Tailscale addresses; Mac mini joins at loopback.
   const link = parsePairingLink(invite.link);
   const homePort = splitDialAddress(link.at)?.port;
@@ -909,7 +909,7 @@ test("a destination that drops out part way through the copy: the move waits for
   const miniRoot = scratchDir("miko-crew-home-move-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -1039,7 +1039,7 @@ test("a computer short of space for the move offers Look for space to free, whic
   apps.push(pro);
   const miniRoot = scratchDir("miko-crew-home-move-look-mini-");
   const dataDir = join(miniRoot, "work");
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -1075,7 +1075,7 @@ test("a computer short of space for the move offers Look for space to free, whic
   };
 
   await test.step("the space line offers Look for space to free, a Tab stop before Not now", async () => {
-    await pro.page.evaluate(() => window.infinitary.settings.setRunbook("computer-cleanup", true));
+    await pro.page.evaluate(() => window.mikocrew.settings.setRunbook("computer-cleanup", true));
     await openDevices(pro.page);
     await openReady();
     await expect(look).toBeVisible();
@@ -1108,7 +1108,7 @@ test("a computer short of space for the move offers Look for space to free, whic
   });
 
   await test.step("with Computer cleanup off, the same line offers nothing", async () => {
-    await pro.page.evaluate(() => window.infinitary.settings.setRunbook("computer-cleanup", false));
+    await pro.page.evaluate(() => window.mikocrew.settings.setRunbook("computer-cleanup", false));
     await openReady();
     await expect(look).toHaveCount(0);
     await regionShot(ready, test.info().outputPath("home-move-look-off.png"));
@@ -1136,7 +1136,7 @@ test("a computer with none of the first mate's sign-ins: the Ready list warns th
   const port = await claimedPort();
   const miniRoot = scratchDir("miko-crew-home-move-sign-ins-mini-");
   const dataDir = join(miniRoot, "work");
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,

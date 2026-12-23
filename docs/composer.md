@@ -333,7 +333,7 @@ A reply typed under a card keeps its pictures once, before its line is written, 
 A view sees each picture as `SentPicture` (`src/shared/attachments.ts`: id, name, type and size), grouped with its owner on `sent`: a card thread's captain line, a past card's carried choice, a conversation round and a Crewmate tab line.
 No view shape names a file; task detail drops a steer event's `pictures` before answering.
 
-`miko:pictures:sent` (`window.infinitary.conversation.sentPicture(owner, number)`) reads one picture by its owner (`ask`, `card-message`, `choice` or `steer`, with that record's id) and its number from 1, in the order it was sent.
+`miko:pictures:sent` (`window.mikocrew.conversation.sentPicture(owner, number)`) reads one picture by its owner (`ask`, `card-message`, `choice` or `steer`, with that record's id) and its number from 1, in the order it was sent.
 The core finds the record, checks the copy against its recorded digest, size and type (`loadImages`) and answers `ready` with the bytes, `gone` when the copy is missing, or `changed` when it no longer matches; a record that sent no such picture is refused.
 
 Every place the captain's words show draws the pictures under them the same way (`SentRows.tsx`): the conversation, a card's thread, a past card's carried choice and the Crewmate tab on the Mac, and the conversation, a card's thread, a past card and a task's Crewmate lines on the phone (`PhoneSentRows.swift`).

@@ -95,13 +95,13 @@ test("a card script calling miko.action for a settle at mount does not settle th
     expect(existsSync(join(worktreeDir, "feature.txt"))).toBe(true);
     await expect(shownCard(page, CARD_TITLE)).toBeVisible();
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "active", closedReason: null });
 
     // The captain's own click, on the host's chrome, still settles it.
     await page.getByRole("button", { name: "Merge the branch", exact: true }).click();
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId), {
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId), {
         timeout: 30_000,
       })
       .toMatchObject({ status: "done", closedReason: "landed" });

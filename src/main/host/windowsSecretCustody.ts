@@ -172,6 +172,7 @@ function bindCredentialManager(): WindowsCustodyApi {
           AttributeCount: 0,
           Attributes: null,
           TargetAlias: null,
+          // i18n-exempt: the account name of the credential already saved
           UserName: "Infinitary",
         },
         0,

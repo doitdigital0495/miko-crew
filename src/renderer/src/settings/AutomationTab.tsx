@@ -144,7 +144,7 @@ export function AutomationTab() {
   const pauseAllKeys = useCommandKeys("automation.pause-all");
   const pauseAll = () => {
     setError(null);
-    window.infinitary.automation.pauseAll().catch((caught) => setError(messageOf(caught)));
+    window.mikocrew.automation.pauseAll().catch((caught) => setError(messageOf(caught)));
   };
 
   const ruleRow = (rule: AutomationRule, group: string | null) => (
@@ -383,7 +383,7 @@ function Sheet({
     setBusy(true);
     setError(null);
     try {
-      await window.infinitary.automation.setState(
+      await window.mikocrew.automation.setState(
         rule.id,
         rule.state === "enabled" ? "pause" : "resume",
       );

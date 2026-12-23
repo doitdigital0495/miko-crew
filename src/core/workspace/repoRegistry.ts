@@ -456,9 +456,7 @@ export class RepoRegistry {
     try {
       accessSync(path, constants.W_OK);
     } catch {
-      throw new Error(
-        `Miko Crew cannot add anything to ${path}. Choose a folder it can write to.`,
-      );
+      throw new Error(`Miko Crew cannot add anything to ${path}. Choose a folder it can write to.`);
     }
     settings.setProjectsFolder(path);
     return this.projectsFolder();

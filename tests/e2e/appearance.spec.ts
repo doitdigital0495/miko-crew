@@ -17,7 +17,7 @@ test("Appearance groups the existing saved choices without changing General or r
     const { page } = app;
     // An existing appearance record survives the move, including a non-default wash.
     await page.evaluate(() =>
-      window.infinitary.settings.setAppearance({
+      window.mikocrew.settings.setAppearance({
         theme: "light",
         washStrength: 42,
         showCrewModelNames: false,
@@ -48,7 +48,7 @@ test("Appearance groups the existing saved choices without changing General or r
     if (washOffered) await wash.fill("35");
     await labels.getByText("Model", { exact: true }).click();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getPreferences()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getPreferences()))
       .toMatchObject({
         appearance: {
           theme: "dark",

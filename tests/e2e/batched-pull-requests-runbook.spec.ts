@@ -143,7 +143,7 @@ test("batched pull requests appear in a project's settings only once their runbo
       offerInUse(BATCHED_PULL_REQUESTS_OFFER, [PROJECT]),
     );
     await expect(again).toHaveAttribute("aria-checked", "true");
-    const saved = await page.evaluate(() => window.infinitary.settings.getRunbooks());
+    const saved = await page.evaluate(() => window.mikocrew.settings.getRunbooks());
     expect(saved.find((book) => book.id === "batches")?.enabled).toBe(true);
     expect(await delivery()).toBe("queue-pr");
   } finally {

@@ -7299,7 +7299,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${here} 上有 Google 的 Antigravity 應用程式或 IDE，但沒有 Miko Crew 執行的 Antigravity CLI（agy）。安裝後即可在這裡使用你的 Google AI 方案。`;
       case "en-XA":
-        return `[Ĝööĝļé'š Åñţîĝŕáṽîţý áþþ öŕ ÎÐÉ îš öñ ${here}, ƀûţ Åñţîĝŕáṽîţý ÇĻÎ (áĝý), ŵĥîçĥ Îñƒîñîţáŕý ŕûñš, îšñ'ţ. Îñšţáļļ îţ ţö ûšé ýöûŕ Ĝööĝļé ÅÎ þļáñ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé'š Åñţîĝŕáṽîţý áþþ öŕ ÎÐÉ îš öñ ${here}, ƀûţ Åñţîĝŕáṽîţý ÇĻÎ (áĝý), ŵĥîçĥ Ṁîķö Çŕéŵ ŕûñš, îšñ'ţ. Îñšţáļļ îţ ţö ûšé ýöûŕ Ĝööĝļé ÅÎ þļáñ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Google's Antigravity app or IDE is on ‬${here}‮, but Antigravity CLI (agy), which Miko Crew runs, isn't. Install it to use your Google AI plan here.‬`;
     }
@@ -7362,7 +7362,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Antigravity 沒有確認 Gemini 模型，所以 Miko Crew 沒有傳送任何工作給它。`;
       case "en-XA":
-        return `[Åñţîĝŕáṽîţý ðîð ñöţ çöñƒîŕɱ ţĥé Ĝéɱîñî ɱöðéļ, šö Îñƒîñîţáŕý šéñţ îţ ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñţîĝŕáṽîţý ðîð ñöţ çöñƒîŕɱ ţĥé Ĝéɱîñî ɱöðéļ, šö Ṁîķö Çŕéŵ šéñţ îţ ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Antigravity did not confirm the Gemini model, so Miko Crew sent it no work.‬`;
     }
@@ -7518,7 +7518,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${here} 上的 Antigravity 無法存取 Miko Crew 的工具。請更新 Antigravity，然後重新開始任務。`;
       case "en-XA":
-        return `[Ţĥé Åñţîĝŕáṽîţý öñ ${here} çáññöţ ŕéáçĥ Îñƒîñîţáŕý'š ţööļš. Ûþðáţé Åñţîĝŕáṽîţý, ţĥéñ šţáŕţ ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé Åñţîĝŕáṽîţý öñ ${here} çáññöţ ŕéáçĥ Ṁîķö Çŕéŵ'š ţööļš. Ûþðáţé Åñţîĝŕáṽîţý, ţĥéñ šţáŕţ ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The Antigravity on ‬${here}‮ cannot reach Miko Crew's tools. Update Antigravity, then start the task again.‬`;
     }
@@ -7550,7 +7550,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 只用 Gemini 模型執行 Antigravity，而 ${model} 不是 Gemini 模型。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŕûñš Åñţîĝŕáṽîţý öñ Ĝéɱîñî ɱöðéļš öñļý, áñð ${model} îš ñöţ öñé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ŕûñš Åñţîĝŕáṽîţý öñ Ĝéɱîñî ɱöðéļš öñļý, áñð ${model} îš ñöţ öñé. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew runs Antigravity on Gemini models only, and ‬${model}‮ is not one.‬`;
     }
@@ -7613,7 +7613,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model} 只能在 Antigravity 內使用，因此 Miko Crew 無法執行它。`;
       case "en-XA":
-        return `[${model} ŵöŕķš öñļý îñšîðé Åñţîĝŕáṽîţý, šö Îñƒîñîţáŕý çáññöţ ŕûñ îţ. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${model} ŵöŕķš öñļý îñšîðé Åñţîĝŕáṽîţý, šö Ṁîķö Çŕéŵ çáññöţ ŕûñ îţ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${model}‮ works only inside Antigravity, so Miko Crew cannot run it.‬`;
     }
@@ -7835,7 +7835,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${here} 上的 Antigravity 版本太舊，無法與 Miko Crew 搭配使用。請更新到 ${version2} 或更新版本。`;
       case "en-XA":
-        return `[Ţĥé Åñţîĝŕáṽîţý öñ ${here} îš ţöö öļð ţö ŵöŕķ ŵîţĥ Îñƒîñîţáŕý. Ûþðáţé îţ ţö ṽéŕšîöñ ${version2} öŕ ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé Åñţîĝŕáṽîţý öñ ${here} îš ţöö öļð ţö ŵöŕķ ŵîţĥ Ṁîķö Çŕéŵ. Ûþðáţé îţ ţö ṽéŕšîöñ ${version2} öŕ ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The Antigravity on ‬${here}‮ is too old to work with Miko Crew. Update it to version ‬${version2}‮ or later.‬`;
     }
@@ -7868,7 +7868,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${here} 上的 Antigravity 為了不超出它對工具和技能的上限，拿掉了 Miko Crew 的 ${tool} 工具，所以 Miko Crew 停止了這一輪。專案裡的 Antigravity 技能或工作流程可能佔滿了這個上限：請移除一些或更新 Miko Crew，然後重新開始任務。`;
       case "en-XA":
-        return `[Ţĥé Åñţîĝŕáṽîţý öñ ${here} ļéƒţ öûţ Îñƒîñîţáŕý'š ${tool} ţööļ ţö šţáý ŵîţĥîñ îţš ļîɱîţ ƒöŕ ţööļš áñð šķîļļš, šö Îñƒîñîţáŕý šţöþþéð ţĥé ţûŕñ. Åñţîĝŕáṽîţý šķîļļš öŕ ŵöŕķƒļöŵš îñ ţĥé þŕöĵéçţ ɱáý ƒîļļ ţĥáţ ļîɱîţ: ŕéɱöṽé šöɱé, öŕ ûþðáţé Îñƒîñîţáŕý, ţĥéñ šţáŕţ ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé Åñţîĝŕáṽîţý öñ ${here} ļéƒţ öûţ Ṁîķö Çŕéŵ'š ${tool} ţööļ ţö šţáý ŵîţĥîñ îţš ļîɱîţ ƒöŕ ţööļš áñð šķîļļš, šö Ṁîķö Çŕéŵ šţöþþéð ţĥé ţûŕñ. Åñţîĝŕáṽîţý šķîļļš öŕ ŵöŕķƒļöŵš îñ ţĥé þŕöĵéçţ ɱáý ƒîļļ ţĥáţ ļîɱîţ: ŕéɱöṽé šöɱé, öŕ ûþðáţé Ṁîķö Çŕéŵ, ţĥéñ šţáŕţ ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The Antigravity on ‬${here}‮ left out Miko Crew's ‬${tool}‮ tool to stay within its limit for tools and skills, so Miko Crew stopped the turn. Antigravity skills or workflows in the project may fill that limit: remove some, or update Miko Crew, then start the task again.‬`;
     }
@@ -7900,7 +7900,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 的工具超出了 Antigravity 對工具和技能的上限，會拿掉 ${tools}，所以 Miko Crew 沒有啟動 Antigravity。請更新 Miko Crew，然後重新開始任務。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý'š ţööļš áŕé ļáŕĝéŕ ţĥáñ Åñţîĝŕáṽîţý'š ļîɱîţ ƒöŕ ţööļš áñð šķîļļš, ŵĥîçĥ ŵöûļð ļéáṽé öûţ ${tools}, šö Îñƒîñîţáŕý ðîð ñöţ šţáŕţ Åñţîĝŕáṽîţý. Ûþðáţé Îñƒîñîţáŕý, ţĥéñ šţáŕţ ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ'š ţööļš áŕé ļáŕĝéŕ ţĥáñ Åñţîĝŕáṽîţý'š ļîɱîţ ƒöŕ ţööļš áñð šķîļļš, ŵĥîçĥ ŵöûļð ļéáṽé öûţ ${tools}, šö Ṁîķö Çŕéŵ ðîð ñöţ šţáŕţ Åñţîĝŕáṽîţý. Ûþðáţé Ṁîķö Çŕéŵ, ţĥéñ šţáŕţ ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew's tools are larger than Antigravity's limit for tools and skills, which would leave out ‬${tools}‮, so Miko Crew did not start Antigravity. Update Miko Crew, then start the task again.‬`;
     }
@@ -7994,7 +7994,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Google 的條款允許其他 App 原樣執行 Antigravity，例如作為子代理，Miko Crew 就是這樣使用它。`;
       case "en-XA":
-        return `[Ĝööĝļé'š ţéŕɱš áļļöŵ öţĥéŕ áþþš ţö ŕûñ Åñţîĝŕáṽîţý ûñçĥáñĝéð, ƒöŕ éẋáɱþļé áš á šûƀáĝéñţ, ŵĥîçĥ îš ĥöŵ Îñƒîñîţáŕý ûšéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé'š ţéŕɱš áļļöŵ öţĥéŕ áþþš ţö ŕûñ Åñţîĝŕáṽîţý ûñçĥáñĝéð, ƒöŕ éẋáɱþļé áš á šûƀáĝéñţ, ŵĥîçĥ îš ĥöŵ Ṁîķö Çŕéŵ ûšéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Miko Crew uses it.‬`;
     }
@@ -8119,7 +8119,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 使用 Antigravity CLI 已登入的 Google 帳號，不儲存自己的登入，因此永遠看不到你的密碼或權杖。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ûšéš ţĥé Ĝööĝļé áççöûñţ Åñţîĝŕáṽîţý ÇĻÎ îš šîĝñéð îñ ţö áñð šáṽéš ñö šîĝñ-îñ öƒ îţš öŵñ, šö îţ ñéṽéŕ šééš ýöûŕ þáššŵöŕð öŕ ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ûšéš ţĥé Ĝööĝļé áççöûñţ Åñţîĝŕáṽîţý ÇĻÎ îš šîĝñéð îñ ţö áñð šáṽéš ñö šîĝñ-îñ öƒ îţš öŵñ, šö îţ ñéṽéŕ šééš ýöûŕ þáššŵöŕð öŕ ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.‬`;
     }
@@ -8371,7 +8371,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法讀取 ${here} 上的 Claude 登入，因此沒有在它之上開始新的登入。請再試一次；如果持續發生，請結束 Miko Crew，然後從 Dock 開啟它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļðñ'ţ ŕéáð ţĥé Çļáûðé ļöĝîñ öñ ${here}, šö îţ ðîðñ'ţ šţáŕţ á ñéŵ šîĝñ-îñ öṽéŕ îţ. Ţŕý áĝáîñ - îƒ îţ ķééþš ĥáþþéñîñĝ, ǫûîţ Îñƒîñîţáŕý áñð öþéñ îţ ƒŕöɱ ţĥé Ðöçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļðñ'ţ ŕéáð ţĥé Çļáûðé ļöĝîñ öñ ${here}, šö îţ ðîðñ'ţ šţáŕţ á ñéŵ šîĝñ-îñ öṽéŕ îţ. Ţŕý áĝáîñ - îƒ îţ ķééþš ĥáþþéñîñĝ, ǫûîţ Ṁîķö Çŕéŵ áñð öþéñ îţ ƒŕöɱ ţĥé Ðöçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew couldn't read the Claude login on ‬${here}‮, so it didn't start a new sign-in over it. Try again - if it keeps happening, quit Miko Crew and open it from the Dock.‬`;
     }
@@ -8403,7 +8403,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法讀取 ${here} 上的 Claude 登入，因此沒有在它之上開始新的登入。請再試一次；如果持續發生，請結束 Miko Crew，然後重新開啟它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļðñ'ţ ŕéáð ţĥé Çļáûðé ļöĝîñ öñ ${here}, šö îţ ðîðñ'ţ šţáŕţ á ñéŵ šîĝñ-îñ öṽéŕ îţ. Ţŕý áĝáîñ - îƒ îţ ķééþš ĥáþþéñîñĝ, ǫûîţ Îñƒîñîţáŕý áñð öþéñ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļðñ'ţ ŕéáð ţĥé Çļáûðé ļöĝîñ öñ ${here}, šö îţ ðîðñ'ţ šţáŕţ á ñéŵ šîĝñ-îñ öṽéŕ îţ. Ţŕý áĝáîñ - îƒ îţ ķééþš ĥáþþéñîñĝ, ǫûîţ Ṁîķö Çŕéŵ áñð öþéñ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew couldn't read the Claude login on ‬${here}‮, so it didn't start a new sign-in over it. Try again - if it keeps happening, quit Miko Crew and open it again.‬`;
     }
@@ -8562,7 +8562,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 暫時關閉了 ${provider}。它很快會回來；在那之前，請使用其他訂閱方案。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ĥáš ţûŕñéð ${provider} öƒƒ ƒöŕ ñöŵ. Îţ îš çöɱîñĝ ƀáçķ šööñ; ûñţîļ ţĥéñ, ûšé áñöţĥéŕ šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ĥáš ţûŕñéð ${provider} öƒƒ ƒöŕ ñöŵ. Îţ îš çöɱîñĝ ƀáçķ šööñ; ûñţîļ ţĥéñ, ûšé áñöţĥéŕ šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew has turned ‬${provider}‮ off for now. It is coming back soon; until then, use another subscription.‬`;
     }
@@ -8906,7 +8906,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Claude 使用那裡的 Claude 登入：${account}。要使用另一個 Claude 帳號，請在那裡的終端機中登入該帳號，Miko Crew 會隨之切換。`;
       case "en-XA":
-        return `[Çļáûðé ûšéš ţĥé Çļáûðé šîĝñ-îñ ţĥéŕé: ${account}. Ţö ûšé áñöţĥéŕ Çļáûðé áççöûñţ, šîĝñ îñ ţö îţ îñ á ţéŕɱîñáļ ţĥéŕé, áñð Îñƒîñîţáŕý ƒöļļöŵš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çļáûðé ûšéš ţĥé Çļáûðé šîĝñ-îñ ţĥéŕé: ${account}. Ţö ûšé áñöţĥéŕ Çļáûðé áççöûñţ, šîĝñ îñ ţö îţ îñ á ţéŕɱîñáļ ţĥéŕé, áñð Ṁîķö Çŕéŵ ƒöļļöŵš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Claude uses the Claude sign-in there: ‬${account}‮. To use another Claude account, sign in to it in a terminal there, and Miko Crew follows.‬`;
     }
@@ -9440,7 +9440,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請先在那裡更新 Miko Crew`;
       case "en-XA":
-        return `[ûþðáţé Îñƒîñîţáŕý ţĥéŕé ƒîŕšţ ~~~~~~~~~~]`;
+        return `[ûþðáţé Ṁîķö Çŕéŵ ţĥéŕé ƒîŕšţ ~~~~~~~~~~]`;
       case "ar-XB":
         return `‮update Miko Crew there first‬`;
     }
@@ -11516,7 +11516,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `「儲存」或「從伺服器取得」會執行這個指令來取得權杖。到了更新間隔，或遭拒一次後，Miko Crew 會再執行一次。`;
       case "en-XA":
-        return `[Šáṽé öŕ Ƒéţçĥ ƒŕöɱ šéŕṽéŕ ŕûñš ţĥîš çöɱɱáñð ţö ĝéţ á ţöķéñ. Îñƒîñîţáŕý ŕûñš îţ áĝáîñ áƒţéŕ ţĥé ŕéƒŕéšĥ îñţéŕṽáļ öŕ öñé ŕéƒûšáļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šáṽé öŕ Ƒéţçĥ ƒŕöɱ šéŕṽéŕ ŕûñš ţĥîš çöɱɱáñð ţö ĝéţ á ţöķéñ. Ṁîķö Çŕéŵ ŕûñš îţ áĝáîñ áƒţéŕ ţĥé ŕéƒŕéšĥ îñţéŕṽáļ öŕ öñé ŕéƒûšáļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Save or Fetch from server runs this command to get a token. Miko Crew runs it again after the refresh interval or one refusal.‬`;
     }
@@ -11548,7 +11548,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `以你的權限在 ${who} 上執行。只輸出權杖。需要時，請在 Miko Crew 之外更新你組織的登入。`;
       case "en-XA":
-        return `[Ŕûñš öñ ${who} ŵîţĥ ýöûŕ áççéšš. Þŕîñţš öñļý ţĥé ţöķéñ. Ŕéñéŵ ýöûŕ öŕĝáñîžáţîöñ’š šîĝñ-îñ öûţšîðé Îñƒîñîţáŕý ŵĥéñ ñééðéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš öñ ${who} ŵîţĥ ýöûŕ áççéšš. Þŕîñţš öñļý ţĥé ţöķéñ. Ŕéñéŵ ýöûŕ öŕĝáñîžáţîöñ’š šîĝñ-îñ öûţšîðé Ṁîķö Çŕéŵ ŵĥéñ ñééðéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Runs on ‬${who}‮ with your access. Prints only the token. Renew your organization’s sign-in outside Miko Crew when needed.‬`;
     }
@@ -11799,7 +11799,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法傳送到這個位址。DNS 回應了 ${answered2}。這些回應指向不只一種網路。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ'ţ šéñð ţö ţĥîš áððŕéšš. ÐÑŠ áñšŵéŕéð ${answered2}. Ţĥéý þöîñţ ţö ɱöŕé ţĥáñ öñé ķîñð öƒ ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çáñ'ţ šéñð ţö ţĥîš áððŕéšš. ÐÑŠ áñšŵéŕéð ${answered2}. Ţĥéý þöîñţ ţö ɱöŕé ţĥáñ öñé ķîñð öƒ ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew can't send to this address. DNS answered ‬${answered2}‮. They point to more than one kind of network.‬`;
     }
@@ -11832,7 +11832,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法傳送到這個位址。DNS 回應了 ${answered2}。這些回應指向不只一種網路。對於指向 ${here}、鏈路本機位址或雲端中繼資料位址的回應，Miko Crew 不設例外。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ'ţ šéñð ţö ţĥîš áððŕéšš. ÐÑŠ áñšŵéŕéð ${answered2}. Ţĥéý þöîñţ ţö ɱöŕé ţĥáñ öñé ķîñð öƒ ñéţŵöŕķ. Îñƒîñîţáŕý ɱáķéš ñö éẋçéþţîöñ ƒöŕ áñ áñšŵéŕ ţĥáţ þöîñţš ţö ${here}, á ļîñķ-ļöçáļ öŕ á çļöûð ɱéţáðáţá áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çáñ'ţ šéñð ţö ţĥîš áððŕéšš. ÐÑŠ áñšŵéŕéð ${answered2}. Ţĥéý þöîñţ ţö ɱöŕé ţĥáñ öñé ķîñð öƒ ñéţŵöŕķ. Ṁîķö Çŕéŵ ɱáķéš ñö éẋçéþţîöñ ƒöŕ áñ áñšŵéŕ ţĥáţ þöîñţš ţö ${here}, á ļîñķ-ļöçáļ öŕ á çļöûð ɱéţáðáţá áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew can't send to this address. DNS answered ‬${answered2}‮. They point to more than one kind of network. Miko Crew makes no exception for an answer that points to ‬${here}‮, a link-local or a cloud metadata address.‬`;
     }
@@ -11863,7 +11863,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法傳送到這個位址：它指向保留位址，或指向不只一種網路。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ'ţ šéñð ţö ţĥîš áððŕéšš: îţ þöîñţš ţö á ŕéšéŕṽéð áððŕéšš, öŕ ţö ɱöŕé ţĥáñ öñé ķîñð öƒ ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çáñ'ţ šéñð ţö ţĥîš áððŕéšš: îţ þöîñţš ţö á ŕéšéŕṽéð áððŕéšš, öŕ ţö ɱöŕé ţĥáñ öñé ķîñð öƒ ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew can't send to this address: it points to a reserved address, or to more than one kind of network.‬`;
     }
@@ -11895,7 +11895,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法傳送到這個位址。DNS 回應了 ${answered2}。保留位址的回應通常來自代理程式，或會替所有名稱回應的 DNS 過濾器。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ'ţ šéñð ţö ţĥîš áððŕéšš. ÐÑŠ áñšŵéŕéð ${answered2}. Å ŕéšéŕṽéð áñšŵéŕ öƒţéñ çöɱéš ƒŕöɱ á þŕöẋý áþþ öŕ á ÐÑŠ ƒîļţéŕ ţĥáţ áñšŵéŕš ƒöŕ éṽéŕý ñáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çáñ'ţ šéñð ţö ţĥîš áððŕéšš. ÐÑŠ áñšŵéŕéð ${answered2}. Å ŕéšéŕṽéð áñšŵéŕ öƒţéñ çöɱéš ƒŕöɱ á þŕöẋý áþþ öŕ á ÐÑŠ ƒîļţéŕ ţĥáţ áñšŵéŕš ƒöŕ éṽéŕý ñáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew can't send to this address. DNS answered ‬${answered2}‮. A reserved answer often comes from a proxy app or a DNS filter that answers for every name.‬`;
     }
@@ -11928,7 +11928,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法傳送到這個位址。DNS 回應了 ${answered2}。保留位址的回應通常來自代理程式，或會替所有名稱回應的 DNS 過濾器。對於指向 ${here}、鏈路本機位址或雲端中繼資料位址的回應，Miko Crew 不設例外。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ'ţ šéñð ţö ţĥîš áððŕéšš. ÐÑŠ áñšŵéŕéð ${answered2}. Å ŕéšéŕṽéð áñšŵéŕ öƒţéñ çöɱéš ƒŕöɱ á þŕöẋý áþþ öŕ á ÐÑŠ ƒîļţéŕ ţĥáţ áñšŵéŕš ƒöŕ éṽéŕý ñáɱé. Îñƒîñîţáŕý ɱáķéš ñö éẋçéþţîöñ ƒöŕ áñ áñšŵéŕ ţĥáţ þöîñţš ţö ${here}, á ļîñķ-ļöçáļ öŕ á çļöûð ɱéţáðáţá áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çáñ'ţ šéñð ţö ţĥîš áððŕéšš. ÐÑŠ áñšŵéŕéð ${answered2}. Å ŕéšéŕṽéð áñšŵéŕ öƒţéñ çöɱéš ƒŕöɱ á þŕöẋý áþþ öŕ á ÐÑŠ ƒîļţéŕ ţĥáţ áñšŵéŕš ƒöŕ éṽéŕý ñáɱé. Ṁîķö Çŕéŵ ɱáķéš ñö éẋçéþţîöñ ƒöŕ áñ áñšŵéŕ ţĥáţ þöîñţš ţö ${here}, á ļîñķ-ļöçáļ öŕ á çļöûð ɱéţáðáţá áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew can't send to this address. DNS answered ‬${answered2}‮. A reserved answer often comes from a proxy app or a DNS filter that answers for every name. Miko Crew makes no exception for an answer that points to ‬${here}‮, a link-local or a cloud metadata address.‬`;
     }
@@ -12523,7 +12523,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 是 Miko Crew 已有的供應商，因此不會讀取這個項目。`;
       case "en-XA":
-        return `[${name} îš á þŕöṽîðéŕ Îñƒîñîţáŕý áļŕéáðý ĥáš, šö ţĥîš éñţŕý îš ñöţ ŕéáð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} îš á þŕöṽîðéŕ Ṁîķö Çŕéŵ áļŕéáðý ĥáš, šö ţĥîš éñţŕý îš ñöţ ŕéáð. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${name}‮ is a provider Miko Crew already has, so this entry is not read.‬`;
     }
@@ -12648,7 +12648,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model} 的壓縮設定超出了它的視窗，因此 Miko Crew 會把它限制在視窗內。`;
       case "en-XA":
-        return `[Ţĥé çöɱþáçţîöñ šéţ ƒöŕ ${model} ðöéš ñöţ ƒîţ îţš ŵîñðöŵ, šö Îñƒîñîţáŕý ķééþš îţ ŵîţĥîñ ţĥé ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çöɱþáçţîöñ šéţ ƒöŕ ${model} ðöéš ñöţ ƒîţ îţš ŵîñðöŵ, šö Ṁîķö Çŕéŵ ķééþš îţ ŵîţĥîñ ţĥé ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The compaction set for ‬${model}‮ does not fit its window, so Miko Crew keeps it within the window.‬`;
     }
@@ -12773,7 +12773,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 可以從 Pi 的 models.json 格式檔案讀取自訂連線，而且從不修改該檔案。你在這裡用這台電腦自己的金鑰核准每個連線。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ ŕéáð çûšţöɱ çöññéçţîöñš ƒŕöɱ á ƒîļé îñ Þî'š ɱöðéļš.ĵšöñ ƒöŕɱáţ, áñð ñéṽéŕ çĥáñĝéš îţ. Ýöû áþþŕöṽé éáçĥ çöññéçţîöñ ĥéŕé ŵîţĥ ţĥîš çöɱþûţéŕ'š öŵñ ķéý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çáñ ŕéáð çûšţöɱ çöññéçţîöñš ƒŕöɱ á ƒîļé îñ Þî'š ɱöðéļš.ĵšöñ ƒöŕɱáţ, áñð ñéṽéŕ çĥáñĝéš îţ. Ýöû áþþŕöṽé éáçĥ çöññéçţîöñ ĥéŕé ŵîţĥ ţĥîš çöɱþûţéŕ'š öŵñ ķéý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew can read custom connections from a file in Pi's models.json format, and never changes it. You approve each connection here with this computer's own key.‬`;
     }
@@ -12866,7 +12866,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 從不使用檔案中的金鑰。核准時請輸入這台電腦自己的金鑰。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ñéṽéŕ ûšéš á ķéý ƒŕöɱ ţĥé ƒîļé. Ţýþé ţĥîš çöɱþûţéŕ'š öŵñ ķéý ŵĥéñ ýöû áþþŕöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ñéṽéŕ ûšéš á ķéý ƒŕöɱ ţĥé ƒîļé. Ţýþé ţĥîš çöɱþûţéŕ'š öŵñ ķéý ŵĥéñ ýöû áþþŕöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew never uses a key from the file. Type this computer's own key when you approve.‬`;
     }
@@ -12897,7 +12897,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 找不到這個檔案。其中的連線保持上次讀取的內容。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ'ţ ƒîñð ţĥîš ƒîļé. Îţš çöññéçţîöñš ķééþ ţĥéîŕ ļášţ ŕéáðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çáñ'ţ ƒîñð ţĥîš ƒîļé. Îţš çöññéçţîöñš ķééþ ţĥéîŕ ļášţ ŕéáðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew can't find this file. Its connections keep their last reading.‬`;
     }
@@ -12990,7 +12990,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 不支援這個項目的 api，因此不會讀取。`;
       case "en-XA":
-        return `[Ţĥîš éñţŕý'š áþî îš ñöţ öñé Îñƒîñîţáŕý šþéáķš, šö îţ îš ñöţ ŕéáð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš éñţŕý'š áþî îš ñöţ öñé Ṁîķö Çŕéŵ šþéáķš, šö îţ îš ñöţ ŕéáð. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮This entry's api is not one Miko Crew speaks, so it is not read.‬`;
     }
@@ -13256,7 +13256,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法讀取該檔案。請再試一次。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļðñ'ţ ŕéáð ţĥáţ ƒîļé. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļðñ'ţ ŕéáð ţĥáţ ƒîļé. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew couldn't read that file. Try again.‬`;
     }
@@ -13505,7 +13505,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法讀取這個檔案。其中的連線保持上次讀取的內容。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ'ţ ŕéáð ţĥîš ƒîļé. Îţš çöññéçţîöñš ķééþ ţĥéîŕ ļášţ ŕéáðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çáñ'ţ ŕéáð ţĥîš ƒîļé. Îţš çöññéçţîöñš ķééþ ţĥéîŕ ļášţ ŕéáðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew can't read this file. Its connections keep their last reading.‬`;
     }
@@ -13817,7 +13817,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請檢查額外標頭：每個名稱只出現一次、值只有一行，而且不能用 Miko Crew 自己設定的名稱。換成新位址時，需要重新輸入機密值。`;
       case "en-XA":
-        return `[Çĥéçķ ţĥé éẋţŕá ĥéáðéŕš: éáçĥ ñáɱé öñçé ŵîţĥ á öñé-ļîñé ṽáļûé, áñð ñö ñáɱé Îñƒîñîţáŕý šéţš îţšéļƒ. Å šéçŕéţ ṽáļûé îš éñţéŕéð áĝáîñ ƒöŕ á ñéŵ áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çĥéçķ ţĥé éẋţŕá ĥéáðéŕš: éáçĥ ñáɱé öñçé ŵîţĥ á öñé-ļîñé ṽáļûé, áñð ñö ñáɱé Ṁîķö Çŕéŵ šéţš îţšéļƒ. Å šéçŕéţ ṽáļûé îš éñţéŕéð áĝáîñ ƒöŕ á ñéŵ áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Check the extra headers: each name once with a one-line value, and no name Miko Crew sets itself. A secret value is entered again for a new address.‬`;
     }
@@ -14296,7 +14296,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model} 沒有完成測試中的工具呼叫。Miko Crew 需要工具呼叫才能工作；請改用其他模型，或另一種 API 通訊協定。`;
       case "en-XA":
-        return `[${model} ðîðñ'ţ ƒîñîšĥ ţĥé ţéšţ'š ţööļ çáļļ. Îñƒîñîţáŕý ñééðš ţööļ çáļļš ƒöŕ ŵöŕķ; ţŕý áñöţĥéŕ ɱöðéļ öŕ ţĥé öţĥéŕ ÅÞÎ þŕöţöçöļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${model} ðîðñ'ţ ƒîñîšĥ ţĥé ţéšţ'š ţööļ çáļļ. Ṁîķö Çŕéŵ ñééðš ţööļ çáļļš ƒöŕ ŵöŕķ; ţŕý áñöţĥéŕ ɱöðéļ öŕ ţĥé öţĥéŕ ÅÞÎ þŕöţöçöļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${model}‮ didn't finish the test's tool call. Miko Crew needs tool calls for work; try another model or the other API protocol.‬`;
     }
@@ -14815,7 +14815,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model} 傳來的回覆 Miko Crew 無法讀取。`;
       case "en-XA":
-        return `[${model} šéñţ á ŕéþļý Îñƒîñîţáŕý çöûļð ñöţ ŕéáð. ~~~~~~~~~~~~~~]`;
+        return `[${model} šéñţ á ŕéþļý Ṁîķö Çŕéŵ çöûļð ñöţ ŕéáð. ~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${model}‮ sent a reply Miko Crew could not read.‬`;
     }
@@ -15783,7 +15783,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `每百萬 token 的美元價格。你輸入的價格會取代 Miko Crew 已知的該模型價格；留空則保留已知價格，否則仍為未知。修改名稱或價格不會重新檢查模型。`;
       case "en-XA":
-        return `[ÛŠ ðöļļáŕš þéŕ ɱîļļîöñ ţöķéñš. Å þŕîçé ýöû ţýþé ŕéþļáçéš ţĥé öñé Îñƒîñîţáŕý ķñöŵš ƒöŕ ţĥîš ɱöðéļ; á ƀļáñķ öñé ķééþš îţ, öŕ šţáýš ûñķñöŵñ. Çĥáñĝîñĝ ţĥé ñáɱé öŕ þŕîçéš ñéṽéŕ çĥéçķš ţĥé ɱöðéļ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ÛŠ ðöļļáŕš þéŕ ɱîļļîöñ ţöķéñš. Å þŕîçé ýöû ţýþé ŕéþļáçéš ţĥé öñé Ṁîķö Çŕéŵ ķñöŵš ƒöŕ ţĥîš ɱöðéļ; á ƀļáñķ öñé ķééþš îţ, öŕ šţáýš ûñķñöŵñ. Çĥáñĝîñĝ ţĥé ñáɱé öŕ þŕîçéš ñéṽéŕ çĥéçķš ţĥé ɱöðéļ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮US dollars per million tokens. A price you type replaces the one Miko Crew knows for this model; a blank one keeps it, or stays unknown. Changing the name or prices never checks the model again.‬`;
     }
@@ -16254,7 +16254,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `儲存也會核准這個指令。Miko Crew 每五分鐘執行一次，讀取剩餘額度。變更它會再次請求核准，但不檢查任何模型。`;
       case "en-XA":
-        return `[Šáṽé áļšö áþþŕöṽéš ţĥîš çöɱɱáñð. Îñƒîñîţáŕý ŕûñš îţ éṽéŕý ƒîṽé ɱîñûţéš ţö ŕéáð ţĥé áļļöŵáñçé ļéƒţ. Çĥáñĝîñĝ îţ ášķš áĝáîñ áñð çĥéçķš ñö ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šáṽé áļšö áþþŕöṽéš ţĥîš çöɱɱáñð. Ṁîķö Çŕéŵ ŕûñš îţ éṽéŕý ƒîṽé ɱîñûţéš ţö ŕéáð ţĥé áļļöŵáñçé ļéƒţ. Çĥáñĝîñĝ îţ ášķš áĝáîñ áñð çĥéçķš ñö ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Save also approves this command. Miko Crew runs it every five minutes to read the allowance left. Changing it asks again and checks no model.‬`;
     }
@@ -18526,7 +18526,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `只連線到你信任的伺服器。它會收到你的金鑰和 Miko Crew 傳送的內容，可能會對要求收費，它的模型也能指揮 ${who} 上的工作。金鑰存放在 ${who} 上的私人檔案中，而不是加密儲存空間。`;
       case "en-XA":
-        return `[Çöññéçţ öñļý á šéŕṽéŕ ýöû ţŕûšţ. Îţ ŕéçéîṽéš ýöûŕ ķéý áñð ŵĥáţ Îñƒîñîţáŕý šéñðš, ɱáý çĥáŕĝé ƒöŕ ŕéǫûéšţš, áñð îţš ɱöðéļ çáñ ðîŕéçţ ŵöŕķ öñ ${who}. Ķéýš áŕé ķéþţ îñ þŕîṽáţé ƒîļéš öñ ${who}, ñöţ éñçŕýþţéð šţöŕáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöññéçţ öñļý á šéŕṽéŕ ýöû ţŕûšţ. Îţ ŕéçéîṽéš ýöûŕ ķéý áñð ŵĥáţ Ṁîķö Çŕéŵ šéñðš, ɱáý çĥáŕĝé ƒöŕ ŕéǫûéšţš, áñð îţš ɱöðéļ çáñ ðîŕéçţ ŵöŕķ öñ ${who}. Ķéýš áŕé ķéþţ îñ þŕîṽáţé ƒîļéš öñ ${who}, ñöţ éñçŕýþţéð šţöŕáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Connect only a server you trust. It receives your key and what Miko Crew sends, may charge for requests, and its model can direct work on ‬${who}‮. Keys are kept in private files on ‬${who}‮, not encrypted storage.‬`;
     }
@@ -18908,7 +18908,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 已在 ${account} 上使用已儲存的重設。請等待它完成。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý îš áļŕéáðý ûšîñĝ á šáṽéð ŕéšéţ öñ ${account}. Ŵáîţ ƒöŕ îţ ţö ƒîñîšĥ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ îš áļŕéáðý ûšîñĝ á šáṽéð ŕéšéţ öñ ${account}. Ŵáîţ ƒöŕ îţ ţö ƒîñîšĥ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew is already using a saved reset on ‬${account}‮. Wait for it to finish.‬`;
     }
@@ -18972,7 +18972,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `要在 Miko Crew 中使用已儲存的重設，這台電腦需要 Codex ${floor} 或更新版本。請安裝 Codex，或在 ${site} 使用重設。`;
       case "en-XA":
-        return `[Ûšîñĝ á šáṽéð ŕéšéţ ƒŕöɱ Îñƒîñîţáŕý ñééðš Çöðéẋ ${floor} öŕ ļáţéŕ öñ ţĥîš çöɱþûţéŕ. Îñšţáļļ Çöðéẋ, öŕ ûšé ţĥé ŕéšéţ öñ ${site}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûšîñĝ á šáṽéð ŕéšéţ ƒŕöɱ Ṁîķö Çŕéŵ ñééðš Çöðéẋ ${floor} öŕ ļáţéŕ öñ ţĥîš çöɱþûţéŕ. Îñšţáļļ Çöðéẋ, öŕ ûšé ţĥé ŕéšéţ öñ ${site}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Using a saved reset from Miko Crew needs Codex ‬${floor}‮ or later on this computer. Install Codex, or use the reset on ‬${site}‮.‬`;
     }
@@ -19102,7 +19102,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Codex 登入的 ChatGPT 帳號與 ${account} 不同，因此 Miko Crew 沒有使用重設，並已讓 Codex 登出。請用同一個帳號再試一次。`;
       case "en-XA":
-        return `[Çöðéẋ šîĝñéð îñ ţö á ðîƒƒéŕéñţ ÇĥáţĜÞŢ áççöûñţ ţĥáñ ${account}, šö Îñƒîñîţáŕý ûšéð ñö ŕéšéţ áñð šîĝñéð Çöðéẋ öûţ. Ţŕý áĝáîñ áñð šîĝñ îñ ţö ţĥé šáɱé áççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöðéẋ šîĝñéð îñ ţö á ðîƒƒéŕéñţ ÇĥáţĜÞŢ áççöûñţ ţĥáñ ${account}, šö Ṁîķö Çŕéŵ ûšéð ñö ŕéšéţ áñð šîĝñéð Çöðéẋ öûţ. Ţŕý áĝáîñ áñð šîĝñ îñ ţö ţĥé šáɱé áççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Codex signed in to a different ChatGPT account than ‬${account}‮, so Miko Crew used no reset and signed Codex out. Try again and sign in to the same account.‬`;
     }
@@ -19386,7 +19386,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法確認 Codex 登入的是與 ${account} 相同的 ChatGPT 帳號，因此沒有使用重設。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ çöñƒîŕɱ ţĥáţ Çöðéẋ îš šîĝñéð îñ ţö ţĥé šáɱé ÇĥáţĜÞŢ áççöûñţ áš ${account}, šö ñö ŕéšéţ ŵáš ûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ çöñƒîŕɱ ţĥáţ Çöðéẋ îš šîĝñéð îñ ţö ţĥé šáɱé ÇĥáţĜÞŢ áççöûñţ áš ${account}, šö ñö ŕéšéţ ŵáš ûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not confirm that Codex is signed in to the same ChatGPT account as ‬${account}‮, so no reset was used.‬`;
     }
@@ -19595,9 +19595,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Îñƒîñîţáŕý ûšéð á šáṽéð ŕéšéţ öñ ${account} šö ŵáîţîñĝ ŵöŕķ çöûļð çöñţîñûé. Îţ ĥáš ${count} ļéƒţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ṁîķö Çŕéŵ ûšéð á šáṽéð ŕéšéţ öñ ${account} šö ŵáîţîñĝ ŵöŕķ çöûļð çöñţîñûé. Îţ ĥáš ${count} ļéƒţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Îñƒîñîţáŕý ûšéð á šáṽéð ŕéšéţ öñ ${account} šö ŵáîţîñĝ ŵöŕķ çöûļð çöñţîñûé. Îţ ĥáš ${count} ļéƒţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ṁîķö Çŕéŵ ûšéð á šáṽéð ŕéšéţ öñ ${account} šö ŵáîţîñĝ ŵöŕķ çöûļð çöñţîñûé. Îţ ĥáš ${count} ļéƒţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
@@ -19640,7 +19640,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `為讓等待中的工作繼續，Miko Crew 使用了 ${account} 的一次已儲存的重設。它正在重新檢查額度。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ûšéð á šáṽéð ŕéšéţ öñ ${account} šö ŵáîţîñĝ ŵöŕķ çöûļð çöñţîñûé. Îţ îš çĥéçķîñĝ ţĥé áļļöŵáñçé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ûšéð á šáṽéð ŕéšéţ öñ ${account} šö ŵáîţîñĝ ŵöŕķ çöûļð çöñţîñûé. Îţ îš çĥéçķîñĝ ţĥé áļļöŵáñçé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew used a saved reset on ‬${account}‮ so waiting work could continue. It is checking the allowance again.‬`;
     }
@@ -19672,7 +19672,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已使用 ${account} 的一次已儲存的重設。Miko Crew 正在重新檢查它的額度。`;
       case "en-XA":
-        return `[Ûšéð á šáṽéð ŕéšéţ öñ ${account}. Îñƒîñîţáŕý îš çĥéçķîñĝ îţš áļļöŵáñçé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûšéð á šáṽéð ŕéšéţ öñ ${account}. Ṁîķö Çŕéŵ îš çĥéçķîñĝ îţš áļļöŵáñçé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Used a saved reset on ‬${account}‮. Miko Crew is checking its allowance again.‬`;
     }
@@ -20895,7 +20895,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${host} 指向 Miko Crew 不會連線的地方。`;
       case "en-XA":
-        return `[${host} þöîñţš šöɱéŵĥéŕé Îñƒîñîţáŕý ðöéš ñöţ çöññéçţ ţö. ~~~~~~~~~~~~~~~~~]`;
+        return `[${host} þöîñţš šöɱéŵĥéŕé Ṁîķö Çŕéŵ ðöéš ñöţ çöññéçţ ţö. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${host}‮ points somewhere Miko Crew does not connect to.‬`;
     }
@@ -21429,7 +21429,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 不再以 ${user} 身分在開機時啟動，但 systemd 沒有停止正在進行的執行：${reason}`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ñö ļöñĝéŕ šţáŕţš áţ ƀööţ áš ${user}, ƀûţ šýšţéɱð ðîð ñöţ šţöþ ţĥé ŕûñ ĝöîñĝ ñöŵ: ${reason} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ñö ļöñĝéŕ šţáŕţš áţ ƀööţ áš ${user}, ƀûţ šýšţéɱð ðîð ñöţ šţöþ ţĥé ŕûñ ĝöîñĝ ñöŵ: ${reason} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew no longer starts at boot as ‬${user}‮, but systemd did not stop the run going now: ‬${reason}`;
     }
@@ -21462,7 +21462,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `launchd 沒有停止 Miko Crew 的執行，因此它仍會以 ${user} 身分在開機時啟動：${reason}`;
       case "en-XA":
-        return `[ļáûñçĥð ðîð ñöţ šţöþ Îñƒîñîţáŕý'š ŕûñ, šö îţ šţîļļ šţáŕţš áţ ƀööţ áš ${user}: ${reason} ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ļáûñçĥð ðîð ñöţ šţöþ Ṁîķö Çŕéŵ'š ŕûñ, šö îţ šţîļļ šţáŕţš áţ ƀööţ áš ${user}: ${reason} ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮launchd did not stop Miko Crew's run, so it still starts at boot as ‬${user}‮: ‬${reason}`;
     }
@@ -22337,7 +22337,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Google 要求 Miko Crew 使用 Antigravity CLI 自己保存的登入。${account} 現在使用該登入執行，Miko Crew 已刪除它先前儲存的 Antigravity 登入。`;
       case "en-XA":
-        return `[Ĝööĝļé ášķéð ţĥáţ Îñƒîñîţáŕý ûšé ţĥé šîĝñ-îñ Åñţîĝŕáṽîţý ÇĻÎ ķééþš ƒöŕ îţšéļƒ. ${account} ñöŵ ŕûñš öñ ţĥáţ šîĝñ-îñ, áñð Îñƒîñîţáŕý ðéļéţéð ţĥé Åñţîĝŕáṽîţý šîĝñ-îñš îţ ĥáð šáṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé ášķéð ţĥáţ Ṁîķö Çŕéŵ ûšé ţĥé šîĝñ-îñ Åñţîĝŕáṽîţý ÇĻÎ ķééþš ƒöŕ îţšéļƒ. ${account} ñöŵ ŕûñš öñ ţĥáţ šîĝñ-îñ, áñð Ṁîķö Çŕéŵ ðéļéţéð ţĥé Åñţîĝŕáṽîţý šîĝñ-îñš îţ ĥáð šáṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Google asked that Miko Crew use the sign-in Antigravity CLI keeps for itself. ‬${account}‮ now runs on that sign-in, and Miko Crew deleted the Antigravity sign-ins it had saved.‬`;
     }
@@ -22370,7 +22370,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Google 要求 Miko Crew 使用 Antigravity CLI 自己保存的登入。${where}的 ${account} 現在使用那台電腦上 Antigravity CLI 的登入執行，Miko Crew 已刪除先前在那裡儲存的 Antigravity 登入。`;
       case "en-XA":
-        return `[Ĝööĝļé ášķéð ţĥáţ Îñƒîñîţáŕý ûšé ţĥé šîĝñ-îñ Åñţîĝŕáṽîţý ÇĻÎ ķééþš ƒöŕ îţšéļƒ. ${account} ${where} ñöŵ ŕûñš öñ ţĥáţ çöɱþûţéŕ'š Åñţîĝŕáṽîţý ÇĻÎ šîĝñ-îñ, áñð Îñƒîñîţáŕý ðéļéţéð ţĥé Åñţîĝŕáṽîţý šîĝñ-îñš îţ ĥáð šáṽéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé ášķéð ţĥáţ Ṁîķö Çŕéŵ ûšé ţĥé šîĝñ-îñ Åñţîĝŕáṽîţý ÇĻÎ ķééþš ƒöŕ îţšéļƒ. ${account} ${where} ñöŵ ŕûñš öñ ţĥáţ çöɱþûţéŕ'š Åñţîĝŕáṽîţý ÇĻÎ šîĝñ-îñ, áñð Ṁîķö Çŕéŵ ðéļéţéð ţĥé Åñţîĝŕáṽîţý šîĝñ-îñš îţ ĥáð šáṽéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Google asked that Miko Crew use the sign-in Antigravity CLI keeps for itself. ‬${account}‮ ‬${where}‮ now runs on that computer's Antigravity CLI sign-in, and Miko Crew deleted the Antigravity sign-ins it had saved there.‬`;
     }
@@ -22463,7 +22463,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `現在每台電腦只執行一個 Antigravity 帳號，所以 Miko Crew 移除了這台電腦上的其他帳號。`;
       case "en-XA":
-        return `[Éáçĥ çöɱþûţéŕ ñöŵ ŕûñš öñé Åñţîĝŕáṽîţý áççöûñţ, šö Îñƒîñîţáŕý ŕéɱöṽéð ţĥé öţĥéŕš öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ çöɱþûţéŕ ñöŵ ŕûñš öñé Åñţîĝŕáṽîţý áççöûñţ, šö Ṁîķö Çŕéŵ ŕéɱöṽéð ţĥé öţĥéŕš öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Each computer now runs one Antigravity account, so Miko Crew removed the others on this computer.‬`;
     }
@@ -22494,7 +22494,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `現在每台電腦只執行一個 Antigravity 帳號，所以 Miko Crew 移除了那台電腦上的其他帳號。`;
       case "en-XA":
-        return `[Éáçĥ çöɱþûţéŕ ñöŵ ŕûñš öñé Åñţîĝŕáṽîţý áççöûñţ, šö Îñƒîñîţáŕý ŕéɱöṽéð ţĥé öţĥéŕš öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ çöɱþûţéŕ ñöŵ ŕûñš öñé Åñţîĝŕáṽîţý áççöûñţ, šö Ṁîķö Çŕéŵ ŕéɱöṽéð ţĥé öţĥéŕš öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Each computer now runs one Antigravity account, so Miko Crew removed the others on that computer.‬`;
     }
@@ -23874,7 +23874,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 沒有開啟 ${site}：這是伺服器監聽的位址。請改為輸入 localhost 和連接埠。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ðîð ñöţ öþéñ ${site}: ţĥáţ îš ŵĥéŕé á šéŕṽéŕ ļîšţéñš. Ţýþé ļöçáļĥöšţ áñð îţš þöŕţ îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ðîð ñöţ öþéñ ${site}: ţĥáţ îš ŵĥéŕé á šéŕṽéŕ ļîšţéñš. Ţýþé ļöçáļĥöšţ áñð îţš þöŕţ îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew did not open ‬${site}‮: that is where a server listens. Type localhost and its port instead.‬`;
     }
@@ -23970,7 +23970,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 沒有開啟私人網路上的位址 ${site}。任務瀏覽器只能透過名稱連到私人網站，需在設定中允許該名稱。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ðîð ñöţ öþéñ ${site}, áñ áððŕéšš öñ á þŕîṽáţé ñéţŵöŕķ. Å ţášķ ƀŕöŵšéŕ ŕéáçĥéš á þŕîṽáţé šîţé öñļý ƀý îţš ñáɱé, öñçé ýöû áļļöŵ ţĥáţ ñáɱé îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ðîð ñöţ öþéñ ${site}, áñ áððŕéšš öñ á þŕîṽáţé ñéţŵöŕķ. Å ţášķ ƀŕöŵšéŕ ŕéáçĥéš á þŕîṽáţé šîţé öñļý ƀý îţš ñáɱé, öñçé ýöû áļļöŵ ţĥáţ ñáɱé îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew did not open ‬${site}‮, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.‬`;
     }
@@ -24001,7 +24001,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `執行這個瀏覽器的電腦上的 Miko Crew 需要更新，你才能在這裡輸入位址。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öñ ţĥé çöɱþûţéŕ ţĥîš ƀŕöŵšéŕ ŕûñš öñ ñééðš áñ ûþðáţé ƀéƒöŕé ýöû çáñ ţýþé áñ áððŕéšš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ öñ ţĥé çöɱþûţéŕ ţĥîš ƀŕöŵšéŕ ŕûñš öñ ñééðš áñ ûþðáţé ƀéƒöŕé ýöû çáñ ţýþé áñ áððŕéšš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew on the computer this browser runs on needs an update before you can type an address here.‬`;
     }
@@ -24126,7 +24126,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 已封鎖 ${site}：任務瀏覽器只透過 https 開啟網站。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ƀļöçķéð ${site}: ţášķ ƀŕöŵšéŕš öþéñ ŵéƀšîţéš öṽéŕ ĥţţþš öñļý. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ƀļöçķéð ${site}: ţášķ ƀŕöŵšéŕš öþéñ ŵéƀšîţéš öṽéŕ ĥţţþš öñļý. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew blocked ‬${site}‮: task browsers open websites over https only.‬`;
     }
@@ -24158,7 +24158,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 已封鎖 ${site}，這是透過一般 http 連線的網站，中間網路上的任何人都能讀取或變更它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ƀļöçķéð ${site}, á ŵéƀšîţé öṽéŕ þļáîñ ĥţţþ, ŵĥîçĥ áñýöñé öñ ţĥé ñéţŵöŕķ ƀéţŵééñ çáñ ŕéáð öŕ çĥáñĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ƀļöçķéð ${site}, á ŵéƀšîţé öṽéŕ þļáîñ ĥţţþ, ŵĥîçĥ áñýöñé öñ ţĥé ñéţŵöŕķ ƀéţŵééñ çáñ ŕéáð öŕ çĥáñĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew blocked ‬${site}‮, a website over plain http, which anyone on the network between can read or change.‬`;
     }
@@ -24190,7 +24190,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 已封鎖 ${site}，它是瀏覽器所在電腦上船員還沒開啟的程式。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ƀļöçķéð ${site}, á þŕöĝŕáɱ öñ ţĥé ƀŕöŵšéŕ'š çöɱþûţéŕ ţĥáţ ţĥé çŕéŵɱáţé ĥáš ñöţ öþéñéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ƀļöçķéð ${site}, á þŕöĝŕáɱ öñ ţĥé ƀŕöŵšéŕ'š çöɱþûţéŕ ţĥáţ ţĥé çŕéŵɱáţé ĥáš ñöţ öþéñéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew blocked ‬${site}‮, a program on the browser's computer that the crewmate has not opened.‬`;
     }
@@ -24222,7 +24222,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 已封鎖 ${site}，它是瀏覽器所在電腦上的程式。交還控制後，船員可以讓頁面連到它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ƀļöçķéð ${site}, á þŕöĝŕáɱ öñ ţĥé ƀŕöŵšéŕ'š çöɱþûţéŕ. Ŕéţûŕñ çöñţŕöļ, áñð ţĥé çŕéŵɱáţé çáñ ļéţ ţĥé þáĝé ŕéáçĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ƀļöçķéð ${site}, á þŕöĝŕáɱ öñ ţĥé ƀŕöŵšéŕ'š çöɱþûţéŕ. Ŕéţûŕñ çöñţŕöļ, áñð ţĥé çŕéŵɱáţé çáñ ļéţ ţĥé þáĝé ŕéáçĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew blocked ‬${site}‮, a program on the browser's computer. Return control, and the crewmate can let the page reach it.‬`;
     }
@@ -24286,7 +24286,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 已封鎖私人網路上的位址 ${site}。任務瀏覽器只能透過名稱連到私人網站，需在設定中允許該名稱。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ƀļöçķéð ${site}, áñ áððŕéšš öñ á þŕîṽáţé ñéţŵöŕķ. Å ţášķ ƀŕöŵšéŕ ŕéáçĥéš á þŕîṽáţé šîţé öñļý ƀý îţš ñáɱé, öñçé ýöû áļļöŵ ţĥáţ ñáɱé îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ƀļöçķéð ${site}, áñ áððŕéšš öñ á þŕîṽáţé ñéţŵöŕķ. Å ţášķ ƀŕöŵšéŕ ŕéáçĥéš á þŕîṽáţé šîţé öñļý ƀý îţš ñáɱé, öñçé ýöû áļļöŵ ţĥáţ ñáɱé îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew blocked ‬${site}‮, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.‬`;
     }
@@ -24888,7 +24888,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `執行這個瀏覽器的電腦上的 Miko Crew 需要更新，才能透過 http 開啟網站。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öñ ţĥé çöɱþûţéŕ ţĥîš ƀŕöŵšéŕ ŕûñš öñ ñééðš áñ ûþðáţé ƀéƒöŕé îţ çáñ öþéñ á šîţé öṽéŕ ĥţţþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ öñ ţĥé çöɱþûţéŕ ţĥîš ƀŕöŵšéŕ ŕûñš öñ ñééðš áñ ûþðáţé ƀéƒöŕé îţ çáñ öþéñ á šîţé öṽéŕ ĥţţþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew on the computer this browser runs on needs an update before it can open a site over http.‬`;
     }
@@ -25731,7 +25731,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這個瀏覽器在 Miko Crew 結束時已停止。`;
       case "en-XA":
-        return `[Ţĥîš ƀŕöŵšéŕ šţöþþéð ŵĥéñ Îñƒîñîţáŕý ǫûîţ. ~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ƀŕöŵšéŕ šţöþþéð ŵĥéñ Ṁîķö Çŕéŵ ǫûîţ. ~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮This browser stopped when Miko Crew quit.‬`;
     }
@@ -26013,7 +26013,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${site} 沒有回應，Miko Crew 正在重新啟動它。它一回應，頁面就會顯示在這裡。`;
       case "en-XA":
-        return `[Ñöţĥîñĝ áñšŵéŕš áţ ${site}, šö Îñƒîñîţáŕý îš šţáŕţîñĝ îţ áĝáîñ. Ţĥé þáĝé šĥöŵš ĥéŕé öñçé îţ áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöţĥîñĝ áñšŵéŕš áţ ${site}, šö Ṁîķö Çŕéŵ îš šţáŕţîñĝ îţ áĝáîñ. Ţĥé þáĝé šĥöŵš ĥéŕé öñçé îţ áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Nothing answers at ‬${site}‮, so Miko Crew is starting it again. The page shows here once it answers.‬`;
     }
@@ -26720,7 +26720,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦上或你的 Claude 組織設定的一項 Claude Code 政策關閉了權限繞過，Claude Code 也不會改用自動模式執行。Miko Crew 允許使用它自己的工具，因此你的大副會繼續工作，除非該政策只接受它自己的權限規則。`;
       case "en-XA":
-        return `[Å Çļáûðé Çöðé þöļîçý öñ ţĥîš çöɱþûţéŕ, öŕ ƒŕöɱ ýöûŕ Çļáûðé öŕĝáñîžáţîöñ, ţûŕñš öƒƒ þéŕɱîššîöñ ƀýþášš, áñð Çļáûðé Çöðé ŵöûļð ñöţ ŕûñ îñ áûţö ɱöðé îñšţéáð. Îñƒîñîţáŕý áļļöŵš îţš öŵñ ţööļš, šö ýöûŕ ƒîŕšţ ɱáţé ķééþš ŵöŕķîñĝ ûñļéšš ţĥé þöļîçý áççéþţš öñļý îţš öŵñ þéŕɱîššîöñ ŕûļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å Çļáûðé Çöðé þöļîçý öñ ţĥîš çöɱþûţéŕ, öŕ ƒŕöɱ ýöûŕ Çļáûðé öŕĝáñîžáţîöñ, ţûŕñš öƒƒ þéŕɱîššîöñ ƀýþášš, áñð Çļáûðé Çöðé ŵöûļð ñöţ ŕûñ îñ áûţö ɱöðé îñšţéáð. Ṁîķö Çŕéŵ áļļöŵš îţš öŵñ ţööļš, šö ýöûŕ ƒîŕšţ ɱáţé ķééþš ŵöŕķîñĝ ûñļéšš ţĥé þöļîçý áççéþţš öñļý îţš öŵñ þéŕɱîššîöñ ŕûļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮A Claude Code policy on this computer, or from your Claude organization, turns off permission bypass, and Claude Code would not run in auto mode instead. Miko Crew allows its own tools, so your first mate keeps working unless the policy accepts only its own permission rules.‬`;
     }
@@ -27704,7 +27704,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 暫時關閉了 ${provider}，因此你的 ${provider} 登入不再執行你的大副和船員。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ĥáš ţûŕñéð ${provider} öƒƒ ƒöŕ ñöŵ, šö ýöûŕ ${provider} šîĝñ-îñ ñö ļöñĝéŕ ŕûñš ýöûŕ ƒîŕšţ ɱáţé öŕ çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ĥáš ţûŕñéð ${provider} öƒƒ ƒöŕ ñöŵ, šö ýöûŕ ${provider} šîĝñ-îñ ñö ļöñĝéŕ ŕûñš ýöûŕ ƒîŕšţ ɱáţé öŕ çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew has turned ‬${provider}‮ off for now, so your ‬${provider}‮ sign-in no longer runs your first mate or crew.‬`;
     }
@@ -30494,7 +30494,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${provider} 現在只執行船員，因此 Miko Crew 把你的大副換到了你另一個訂閱方案上的 ${model}。它會接著你最近的對話繼續。`;
       case "en-XA":
-        return `[${provider} ñöŵ ŕûñš öñļý ýöûŕ çŕéŵ, šö Îñƒîñîţáŕý ɱöṽéð ýöûŕ ƒîŕšţ ɱáţé ţö ${model}, öñ áñöţĥéŕ öƒ ýöûŕ šûƀšçŕîþţîöñš. Îţ çáŕŕîéš öñ ƒŕöɱ ýöûŕ ŕéçéñţ çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${provider} ñöŵ ŕûñš öñļý ýöûŕ çŕéŵ, šö Ṁîķö Çŕéŵ ɱöṽéð ýöûŕ ƒîŕšţ ɱáţé ţö ${model}, öñ áñöţĥéŕ öƒ ýöûŕ šûƀšçŕîþţîöñš. Îţ çáŕŕîéš öñ ƒŕöɱ ýöûŕ ŕéçéñţ çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${provider}‮ now runs only your crew, so Miko Crew moved your first mate to ‬${model}‮, on another of your subscriptions. It carries on from your recent conversation.‬`;
     }
@@ -31733,7 +31733,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 沒有開啟此位址`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ðîð ñöţ öþéñ ţĥîš áððŕéšš ~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ðîð ñöţ öþéñ ţĥîš áððŕéšš ~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew did not open this address‬`;
     }
@@ -33429,7 +33429,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這個選項會打開 Miko Crew 的視窗，請在那裡選擇。`;
       case "en-XA":
-        return `[Ţĥîš çĥöîçé öþéñš Îñƒîñîţáŕý’š ŵîñðöŵ, šö ɱáķé îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çĥöîçé öþéñš Ṁîķö Çŕéŵ’š ŵîñðöŵ, šö ɱáķé îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮This choice opens Miko Crew’s window, so make it there.‬`;
     }
@@ -36348,7 +36348,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${computer} 上的 Miko Crew 版本較舊，無法開啟此步驟。請更新它，或複製這行指令在那裡執行。`;
       case "en-XA":
-        return `[${computer} ŕûñš áñ öļðéŕ Îñƒîñîţáŕý ţĥáţ çáññöţ öþéñ ţĥîš šţéþ. Ûþðáţé îţ, öŕ çöþý ţĥé çöɱɱáñð áñð ŕûñ îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${computer} ŕûñš áñ öļðéŕ Ṁîķö Çŕéŵ ţĥáţ çáññöţ öþéñ ţĥîš šţéþ. Ûþðáţé îţ, öŕ çöþý ţĥé çöɱɱáñð áñð ŕûñ îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${computer}‮ runs an older Miko Crew that cannot open this step. Update it, or copy the command and run it there.‬`;
     }
@@ -36572,7 +36572,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 ${computers} 上的 Miko Crew 視窗中按「在終端機中執行」。終端機會再次顯示這行指令，只有在你按下 Return 鍵後才會執行。`;
       case "en-XA":
-        return `[Þŕéšš Ŕûñ îñ Ţéŕɱîñáļ îñ Îñƒîñîţáŕý'š ŵîñðöŵ öñ ${computers}. Ýöûŕ ţéŕɱîñáļ šĥöŵš ţĥîš çöɱɱáñð áĝáîñ áñð ŕûñš îţ öñļý ŵĥéñ ýöû þŕéšš Ŕéţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéšš Ŕûñ îñ Ţéŕɱîñáļ îñ Ṁîķö Çŕéŵ'š ŵîñðöŵ öñ ${computers}. Ýöûŕ ţéŕɱîñáļ šĥöŵš ţĥîš çöɱɱáñð áĝáîñ áñð ŕûñš îţ öñļý ŵĥéñ ýöû þŕéšš Ŕéţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Press Run in Terminal in Miko Crew's window on ‬${computers}‮. Your terminal shows this command again and runs it only when you press Return.‬`;
     }
@@ -49301,7 +49301,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${command}：向 Miko Crew 的開發者回報問題或提出想法`;
       case "en-XA":
-        return `[${command}: ţéļļ Îñƒîñîţáŕý'š ɱáķéŕ áƀöûţ á þŕöƀļéɱ öŕ áñ îðéá ~~~~~~~~~~~~~~~~~~]`;
+        return `[${command}: ţéļļ ţĥé Ṁîķö Çŕéŵ þŕöĵéçţ áƀöûţ á þŕöƀļéɱ öŕ áñ îðéá ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${command}‮: tell the Miko Crew project about a problem or an idea‬`;
     }
@@ -49631,7 +49631,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這則訊息太長，無法一次傳送到另一台電腦。請少附一些圖片或縮短檔案，或者更新那邊的 Miko Crew。`;
       case "en-XA":
-        return `[Ţĥîš ɱéššáĝé îš ţöö ļöñĝ ţö šéñð ţö ţĥé öţĥéŕ çöɱþûţéŕ áţ öñçé. Šéñð ƒéŵéŕ þîçţûŕéš öŕ šĥöŕţéŕ ƒîļéš ŵîţĥ îţ, öŕ ûþðáţé Îñƒîñîţáŕý ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ɱéššáĝé îš ţöö ļöñĝ ţö šéñð ţö ţĥé öţĥéŕ çöɱþûţéŕ áţ öñçé. Šéñð ƒéŵéŕ þîçţûŕéš öŕ šĥöŕţéŕ ƒîļéš ŵîţĥ îţ, öŕ ûþðáţé Ṁîķö Çŕéŵ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮This message is too long to send to the other computer at once. Send fewer pictures or shorter files with it, or update Miko Crew there.‬`;
     }
@@ -49693,7 +49693,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 Miko Crew 更新之前只能傳送文字。請移除圖片和檔案後再傳送。`;
       case "en-XA":
-        return `[Öñļý ŵöŕðš çáñ ĝö ûñţîļ Îñƒîñîţáŕý îš ûþðáţéð. Ŕéɱöṽé ţĥé þîçţûŕéš áñð ƒîļéš ţö šéñð ţĥîš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñļý ŵöŕðš çáñ ĝö ûñţîļ Ṁîķö Çŕéŵ îš ûþðáţéð. Ŕéɱöṽé ţĥé þîçţûŕéš áñð ƒîļéš ţö šéñð ţĥîš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Only words can go until Miko Crew is updated. Remove the pictures and files to send this.‬`;
     }
@@ -53953,7 +53953,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡開啟的 Miko Crew 不再顯示你的大副。它仍會接工作。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öþéñ ţĥéŕé šţöþš šĥöŵîñĝ ýöûŕ ƒîŕšţ ɱáţé. Îţ ķééþš ţáķîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ öþéñ ţĥéŕé šţöþš šĥöŵîñĝ ýöûŕ ƒîŕšţ ɱáţé. Îţ ķééþš ţáķîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew open there stops showing your first mate. It keeps taking work.‬`;
     }
@@ -54016,7 +54016,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡開啟的 Miko Crew 會重新顯示你的大副和它的卡片，不需要新連結。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öþéñ ţĥéŕé šĥöŵš ýöûŕ ƒîŕšţ ɱáţé áñð îţš çáŕðš áĝáîñ, ŵîţĥ ñö ñéŵ ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ öþéñ ţĥéŕé šĥöŵš ýöûŕ ƒîŕšţ ɱáţé áñð îţš çáŕðš áĝáîñ, ŵîţĥ ñö ñéŵ ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew open there shows your first mate and its cards again, with no new link.‬`;
     }
@@ -54330,7 +54330,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副留在${computer}上。那台電腦可以在那裡開啟的 Miko Crew 中控制它，不接工作。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáýš öñ ${computer}. Ţĥáţ çöɱþûţéŕ çáñ çöñţŕöļ îţ ƒŕöɱ Îñƒîñîţáŕý öþéñéð ţĥéŕé áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáýš öñ ${computer}. Ţĥáţ çöɱþûţéŕ çáñ çöñţŕöļ îţ ƒŕöɱ Ṁîķö Çŕéŵ öþéñéð ţĥéŕé áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Your first mate stays on ‬${computer}‮. That computer can control it from Miko Crew opened there and takes no work.‬`;
     }
@@ -54959,7 +54959,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的應用程式無法自行更新到 Miko Crew ${version2}。`;
       case "en-XA":
-        return `[Îţš áþþ çáññöţ ûþðáţé ţö Îñƒîñîţáŕý ${version2} ƀý îţšéļƒ. ~~~~~~~~~~~~~~~~]`;
+        return `[Îţš áþþ çáññöţ ûþðáţé ţö Ṁîķö Çŕéŵ ${version2} ƀý îţšéļƒ. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its app cannot update to Miko Crew ‬${version2}‮ by itself.‬`;
     }
@@ -55055,7 +55055,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 上開啟的應用程式是 Miko Crew ${app}，而大副執行的是 Miko Crew ${home}。`;
       case "en-XA":
-        return `[Ţĥé áþþ öþéñ öñ ${device} ĥáš Îñƒîñîţáŕý ${app}, áñð ţĥé ƒîŕšţ ɱáţé ŕûñš Îñƒîñîţáŕý ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áþþ öþéñ öñ ${device} ĥáš Ṁîķö Çŕéŵ ${app}, áñð ţĥé ƒîŕšţ ɱáţé ŕûñš Ṁîķö Çŕéŵ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The app open on ‬${device}‮ has Miko Crew ‬${app}‮, and the first mate runs Miko Crew ‬${home}‮.‬`;
     }
@@ -55213,7 +55213,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的應用程式未能自行更新到 Miko Crew ${version2}。「更新應用程式」會再試一次。`;
       case "en-XA":
-        return `[Îţš áþþ çöûļð ñöţ ûþðáţé ţö Îñƒîñîţáŕý ${version2} ƀý îţšéļƒ. Ûþðáţé áþþ ţŕîéš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš áþþ çöûļð ñöţ ûþðáţé ţö Ṁîķö Çŕéŵ ${version2} ƀý îţšéļƒ. Ûþðáţé áþþ ţŕîéš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its app could not update to Miko Crew ‬${version2}‮ by itself. Update app tries again.‬`;
     }
@@ -55246,7 +55246,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的應用程式正在自行更新到 Miko Crew ${version2}：已下載 ${percent}%。`;
       case "en-XA":
-        return `[Îţš áþþ ûþðáţéš ţö Îñƒîñîţáŕý ${version2} ƀý îţšéļƒ: ${percent}% ðöŵñļöáðéð. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš áþþ ûþðáţéš ţö Ṁîķö Çŕéŵ ${version2} ƀý îţšéļƒ: ${percent}% ðöŵñļöáðéð. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its app updates to Miko Crew ‬${version2}‮ by itself: ‬${percent}‮% downloaded.‬`;
     }
@@ -55278,7 +55278,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的應用程式正以 Miko Crew ${version2} 重新啟動。`;
       case "en-XA":
-        return `[Îţš áþþ šţáŕţš áĝáîñ öñ Îñƒîñîţáŕý ${version2}. ~~~~~~~~~~~~]`;
+        return `[Îţš áþþ šţáŕţš áĝáîñ öñ Ṁîķö Çŕéŵ ${version2}. ~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its app starts again on Miko Crew ‬${version2}‮.‬`;
     }
@@ -55310,7 +55310,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的應用程式已準備好 Miko Crew ${version2}，等那裡沒人使用時就會重新啟動。`;
       case "en-XA":
-        return `[Îţš áþþ ĥáš Îñƒîñîţáŕý ${version2} ŕéáðý áñð šţáŕţš áĝáîñ öñ îţ öñçé ñöƀöðý ûšéš îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš áþþ ĥáš Ṁîķö Çŕéŵ ${version2} ŕéáðý áñð šţáŕţš áĝáîñ öñ îţ öñçé ñöƀöðý ûšéš îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its app has Miko Crew ‬${version2}‮ ready and starts again on it once nobody uses it there.‬`;
     }
@@ -55342,7 +55342,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的應用程式已準備好 Miko Crew ${version2}，等那裡輸入的文字送出或清除後就會重新啟動。`;
       case "en-XA":
-        return `[Îţš áþþ ĥáš Îñƒîñîţáŕý ${version2} ŕéáðý áñð šţáŕţš áĝáîñ öñ îţ öñçé ţĥé ŵöŕðš ţýþéð ţĥéŕé áŕé šéñţ öŕ çļéáŕéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš áþþ ĥáš Ṁîķö Çŕéŵ ${version2} ŕéáðý áñð šţáŕţš áĝáîñ öñ îţ öñçé ţĥé ŵöŕðš ţýþéð ţĥéŕé áŕé šéñţ öŕ çļéáŕéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its app has Miko Crew ‬${version2}‮ ready and starts again on it once the words typed there are sent or cleared.‬`;
     }
@@ -55405,7 +55405,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它無法在那裡的安裝位置取代自己，請在那裡安裝 Miko Crew ${version2}。`;
       case "en-XA":
-        return `[Îţ çáññöţ ŕéþļáçé îţšéļƒ ŵĥéŕé îţ îš îñšţáļļéð ţĥéŕé, šö îñšţáļļ Îñƒîñîţáŕý ${version2} ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ çáññöţ ŕéþļáçé îţšéļƒ ŵĥéŕé îţ îš îñšţáļļéð ţĥéŕé, šö îñšţáļļ Ṁîķö Çŕéŵ ${version2} ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮It cannot replace itself where it is installed there, so install Miko Crew ‬${version2}‮ there.‬`;
     }
@@ -55530,7 +55530,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew ${version2} 不是已發布的版本，請在那裡手動安裝。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ${version2} îš ñöţ á þûƀļîšĥéð ṽéŕšîöñ, šö îñšţáļļ îţ ţĥéŕé ƀý ĥáñð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ${version2} îš ñöţ á þûƀļîšĥéð ṽéŕšîöñ, šö îñšţáļļ îţ ţĥéŕé ƀý ĥáñð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew ‬${version2}‮ is not a published version, so install it there by hand.‬`;
     }
@@ -56611,7 +56611,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請使用有權限的帳號，或在那裡安裝 Miko Crew 後改用指令設定。那裡沒有任何變更。`;
       case "en-XA":
-        return `[Ûšé áñ áççöûñţ ţĥáţ çáñ, öŕ îñšţáļļ Îñƒîñîţáŕý ţĥéŕé áñð šéţ îţ ûþ ŵîţĥ çöɱɱáñðš îñšţéáð. Ñöţĥîñĝ çĥáñĝéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûšé áñ áççöûñţ ţĥáţ çáñ, öŕ îñšţáļļ Ṁîķö Çŕéŵ ţĥéŕé áñð šéţ îţ ûþ ŵîţĥ çöɱɱáñðš îñšţéáð. Ñöţĥîñĝ çĥáñĝéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Use an account that can, or install Miko Crew there and set it up with commands instead. Nothing changed there.‬`;
     }
@@ -57023,7 +57023,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${computer} 無法在每次重新開機時啟動 Miko Crew：它沒有 systemd。`;
       case "en-XA":
-        return `[${computer} çáññöţ šţáŕţ Îñƒîñîţáŕý áţ éṽéŕý ŕéšţáŕţ: îţ ĥáš ñö šýšţéɱð. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${computer} çáññöţ šţáŕţ Ṁîķö Çŕéŵ áţ éṽéŕý ŕéšţáŕţ: îţ ĥáš ñö šýšţéɱð. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${computer}‮ cannot start Miko Crew at every restart: it has no systemd.‬`;
     }
@@ -57055,7 +57055,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${address} 上沒有開啟 Miko Crew。請在那裡開啟後再要求一次，或從這裡設定。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý îš ñöţ öþéñ öñ ${address}. Öþéñ îţ ţĥéŕé áñð ášķ áĝáîñ, öŕ šéţ îţ ûþ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ îš ñöţ öþéñ öñ ${address}. Öþéñ îţ ţĥéŕé áñð ášķ áĝáîñ, öŕ šéţ îţ ûþ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew is not open on ‬${address}‮. Open it there and ask again, or set it up from here.‬`;
     }
@@ -57087,7 +57087,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 沒有在 ${computer} 上啟動。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ðîð ñöţ šţáŕţ öñ ${computer}. ~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ðîð ñöţ šţáŕţ öñ ${computer}. ~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew did not start on ‬${computer}‮.‬`;
     }
@@ -57182,7 +57182,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${computer} 讓你以 root 登入，而 Miko Crew 不以 root 執行。`;
       case "en-XA":
-        return `[${computer} šîĝñš ýöû îñ áš ŕööţ, áñð Îñƒîñîţáŕý ðöéš ñöţ ŕûñ áš ŕööţ. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${computer} šîĝñš ýöû îñ áš ŕööţ, áñð Ṁîķö Çŕéŵ ðöéš ñöţ ŕûñ áš ŕööţ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${computer}‮ signs you in as root, and Miko Crew does not run as root.‬`;
     }
@@ -57214,7 +57214,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 已經在 ${computer} 上執行。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý áļŕéáðý ŕûñš öñ ${computer}. ~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ áļŕéáðý ŕûñš öñ ${computer}. ~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew already runs on ‬${computer}‮.‬`;
     }
@@ -57307,7 +57307,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請在那裡安裝適合其系統的 Miko Crew 套件，然後改用指令設定。那裡沒有任何變更。`;
       case "en-XA":
-        return `[Îñšţáļļ ţĥé Îñƒîñîţáŕý þáçķáĝé ƒöŕ îţš šýšţéɱ ţĥéŕé, ţĥéñ šéţ îţ ûþ ŵîţĥ çöɱɱáñðš îñšţéáð. Ñöţĥîñĝ çĥáñĝéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñšţáļļ ţĥé Ṁîķö Çŕéŵ þáçķáĝé ƒöŕ îţš šýšţéɱ ţĥéŕé, ţĥéñ šéţ îţ ûþ ŵîţĥ çöɱɱáñðš îñšţéáð. Ñöţĥîñĝ çĥáñĝéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Install the Miko Crew package for its system there, then set it up with commands instead. Nothing changed there.‬`;
     }
@@ -57588,7 +57588,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `傳送 Miko Crew`;
       case "en-XA":
-        return `[Šéñð Îñƒîñîţáŕý ~~~~~]`;
+        return `[Šéñð Ṁîķö Çŕéŵ ~~~~~]`;
       case "ar-XB":
         return `‮Send Miko Crew‬`;
     }
@@ -58313,7 +58313,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `貼上你另一台 ${computer} 上 Miko Crew 給的連結`;
       case "en-XA":
-        return `[Þášţé ţĥé ļîñķ ƒŕöɱ Îñƒîñîţáŕý öñ ýöûŕ öţĥéŕ ${computer} ~~~~~~~~~~~~~~~]`;
+        return `[Þášţé ţĥé ļîñķ ƒŕöɱ Ṁîķö Çŕéŵ öñ ýöûŕ öţĥéŕ ${computer} ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Paste the link from Miko Crew on your other ‬${computer}`;
     }
@@ -58938,7 +58938,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `還找不到這台電腦的位址。請確認它已連上網路；Miko Crew 稍後會再找一次。`;
       case "en-XA":
-        return `[Çöûļð ñöţ ƒîñð ţĥîš çöɱþûţéŕ’š áððŕéšš ýéţ. Çĥéçķ ţĥáţ îţ îš öñ á ñéţŵöŕķ; Îñƒîñîţáŕý ļööķš áĝáîñ îñ á ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöûļð ñöţ ƒîñð ţĥîš çöɱþûţéŕ’š áððŕéšš ýéţ. Çĥéçķ ţĥáţ îţ îš öñ á ñéţŵöŕķ; Ṁîķö Çŕéŵ ļööķš áĝáîñ îñ á ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Could not find this computer’s address yet. Check that it is on a network; Miko Crew looks again in a moment.‬`;
     }
@@ -59222,7 +59222,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在執行自己的 Miko Crew 副本`;
       case "en-XA":
-        return `[Ŕûñš á çöþý öƒ Îñƒîñîţáŕý öƒ îţš öŵñ ~~~~~~~~~~~~]`;
+        return `[Ŕûñš á çöþý öƒ Ṁîķö Çŕéŵ öƒ îţš öŵñ ~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Runs a copy of Miko Crew of its own‬`;
     }
@@ -59254,7 +59254,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 無法啟動 Miko Crew：那裡的 FUSE 已達到掛載數量上限（mount_max）。`;
       case "en-XA":
-        return `[${device} çöûļð ñöţ šţáŕţ Îñƒîñîţáŕý: ƑÛŠÉ ţĥéŕé ŕéáçĥéð îţš ļîɱîţ öñ ɱöûñţš (ɱöûñţ_ɱáẋ). ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${device} çöûļð ñöţ šţáŕţ Ṁîķö Çŕéŵ: ƑÛŠÉ ţĥéŕé ŕéáçĥéð îţš ļîɱîţ öñ ɱöûñţš (ɱöûñţ_ɱáẋ). ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${device}‮ could not start Miko Crew: FUSE there reached its limit on mounts (mount_max).‬`;
     }
@@ -60476,7 +60476,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `macOS 沒有允許這台 Mac 上的 Miko Crew 使用你的區域網路，所以它無法在那裡連上 ${computer}。請在「系統設定」›「隱私權與安全性」›「區域網路」中允許，然後再試一次。`;
       case "en-XA":
-        return `[ɱáçÖŠ ĥáš ñöţ ļéţ Îñƒîñîţáŕý ûšé ýöûŕ ļöçáļ ñéţŵöŕķ öñ ţĥîš Ṁáç, šö îţ çöûļð ñöţ ŕéáçĥ ${computer} ţĥéŕé. Åļļöŵ îţ îñ Šýšţéɱ Šéţţîñĝš › Þŕîṽáçý & Šéçûŕîţý › Ļöçáļ Ñéţŵöŕķ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ɱáçÖŠ ĥáš ñöţ ļéţ Ṁîķö Çŕéŵ ûšé ýöûŕ ļöçáļ ñéţŵöŕķ öñ ţĥîš Ṁáç, šö îţ çöûļð ñöţ ŕéáçĥ ${computer} ţĥéŕé. Åļļöŵ îţ îñ Šýšţéɱ Šéţţîñĝš › Þŕîṽáçý & Šéçûŕîţý › Ļöçáļ Ñéţŵöŕķ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮macOS has not let Miko Crew use your local network on this Mac, so it could not reach ‬${computer}‮ there. Allow it in System Settings › Privacy & Security › Local Network, then try again.‬`;
     }
@@ -60666,7 +60666,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `未檢查：${devices}。它們現在沒有連線，或執行的 Miko Crew 無法檢查能否連線到 ${computer}。`;
       case "en-XA":
-        return `[Ñöţ çĥéçķéð: ${devices}. Éáçĥ îš ñöţ çöññéçţéð ñöŵ, öŕ ŕûñš áñ Îñƒîñîţáŕý ţĥáţ çáññöţ çĥéçķ ŵĥéţĥéŕ îţ ŕéáçĥéš ${computer}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöţ çĥéçķéð: ${devices}. Éáçĥ îš ñöţ çöññéçţéð ñöŵ, öŕ ŕûñš á Ṁîķö Çŕéŵ ţĥáţ çáññöţ çĥéçķ ŵĥéţĥéŕ îţ ŕéáçĥéš ${computer}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Not checked: ‬${devices}‮. Each is not connected now, or runs a Miko Crew that cannot check whether it reaches ‬${computer}‮.‬`;
     }
@@ -61930,7 +61930,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 檢查 ${computer} 時，它停止了回應。請稍後再試一次。`;
       case "en-XA":
-        return `[${computer} šţöþþéð áñšŵéŕîñĝ ŵĥîļé Îñƒîñîţáŕý çĥéçķéð îţ. Ţŕý áĝáîñ îñ á ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${computer} šţöþþéð áñšŵéŕîñĝ ŵĥîļé Ṁîķö Çŕéŵ çĥéçķéð îţ. Ţŕý áĝáîñ îñ á ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${computer}‮ stopped answering while Miko Crew checked it. Try again in a moment.‬`;
     }
@@ -62215,7 +62215,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `那邊沒有任何變化。請能在那邊安裝軟體的人更新 Miko Crew。`;
       case "en-XA":
-        return `[Ñöţĥîñĝ çĥáñĝéð ţĥéŕé. Åšķ šöɱéöñé ŵĥö çáñ îñšţáļļ šöƒţŵáŕé ţĥéŕé ţö ûþðáţé Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöţĥîñĝ çĥáñĝéð ţĥéŕé. Åšķ šöɱéöñé ŵĥö çáñ îñšţáļļ šöƒţŵáŕé ţĥéŕé ţö ûþðáţé Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Nothing changed there. Ask someone who can install software there to update Miko Crew.‬`;
     }
@@ -62371,7 +62371,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果它執行 Miko Crew 的 Ubuntu 套件，這一行可以在那邊手動更新它：`;
       case "en-XA":
-        return `[Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé, ţĥîš ļîñé ûþðáţéš îţ ţĥéŕé ƀý ĥáñð: ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ îţ ŕûñš Ṁîķö Çŕéŵ'š Ûƀûñţû þáçķáĝé, ţĥîš ļîñé ûþðáţéš îţ ţĥéŕé ƀý ĥáñð: ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮If it runs Miko Crew's Ubuntu package, this line updates it there by hand:‬`;
     }
@@ -62402,7 +62402,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的舊版 Miko Crew 不會說明自己是如何安裝的。如果它保留著自己的副本，「裝置」會透過這個連線取代這個副本。如果它在 Ubuntu 24.04 或 26.04 上執行 Miko Crew 的 Ubuntu 套件，「裝置」會改為透過「遠端登入」更新這個套件。「遠端登入」可能會要求輸入它那邊帳號的密碼。否則，請在那台電腦上更新 Miko Crew。`;
       case "en-XA":
-        return `[Îţš öļðéŕ Îñƒîñîţáŕý ðöéš ñöţ šáý ĥöŵ îţ ŵáš îñšţáļļéð. Îƒ îţ ķééþš á çöþý öƒ îţš öŵñ, Ðéṽîçéš ŕéþļáçéš ţĥáţ çöþý öṽéŕ ţĥîš çöññéçţîöñ. Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, Ðéṽîçéš ûþðáţéš ţĥáţ þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ îñšţéáð. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš öļðéŕ Ṁîķö Çŕéŵ ðöéš ñöţ šáý ĥöŵ îţ ŵáš îñšţáļļéð. Îƒ îţ ķééþš á çöþý öƒ îţš öŵñ, Ðéṽîçéš ŕéþļáçéš ţĥáţ çöþý öṽéŕ ţĥîš çöññéçţîöñ. Îƒ îţ ŕûñš Ṁîķö Çŕéŵ'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, Ðéṽîçéš ûþðáţéš ţĥáţ þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ îñšţéáð. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Ṁîķö Çŕéŵ öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its older Miko Crew does not say how it was installed. If it keeps a copy of its own, Devices replaces that copy over this connection. If it runs Miko Crew's Ubuntu package on Ubuntu 24.04 or 26.04, Devices updates that package over Remote Login instead. Remote Login may ask for the password of its account there. Otherwise, update Miko Crew on that computer.‬`;
     }
@@ -62433,7 +62433,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的舊版 Miko Crew 不會說明自己是如何安裝的。如果它保留著自己的副本，「對齊」會透過這個連線取代這個副本。如果它在 Ubuntu 24.04 或 26.04 上執行 Miko Crew 的 Ubuntu 套件，「對齊」會改為透過「遠端登入」更新這個套件。「遠端登入」可能會要求輸入它那邊帳號的密碼。否則，請在那台電腦上更新 Miko Crew。`;
       case "en-XA":
-        return `[Îţš öļðéŕ Îñƒîñîţáŕý ðöéš ñöţ šáý ĥöŵ îţ ŵáš îñšţáļļéð. Îƒ îţ ķééþš á çöþý öƒ îţš öŵñ, Ṁáţçĥ ŕéþļáçéš ţĥáţ çöþý öṽéŕ ţĥîš çöññéçţîöñ. Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, Ṁáţçĥ ûþðáţéš ţĥáţ þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ îñšţéáð. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš öļðéŕ Ṁîķö Çŕéŵ ðöéš ñöţ šáý ĥöŵ îţ ŵáš îñšţáļļéð. Îƒ îţ ķééþš á çöþý öƒ îţš öŵñ, Ṁáţçĥ ŕéþļáçéš ţĥáţ çöþý öṽéŕ ţĥîš çöññéçţîöñ. Îƒ îţ ŕûñš Ṁîķö Çŕéŵ'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, Ṁáţçĥ ûþðáţéš ţĥáţ þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ îñšţéáð. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Ṁîķö Çŕéŵ öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its older Miko Crew does not say how it was installed. If it keeps a copy of its own, Match replaces that copy over this connection. If it runs Miko Crew's Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login instead. Remote Login may ask for the password of its account there. Otherwise, update Miko Crew on that computer.‬`;
     }
@@ -62465,7 +62465,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 上沒有可供這個連線取代的 Miko Crew 副本。`;
       case "en-XA":
-        return `[${device} ķééþš ñö çöþý öƒ Îñƒîñîţáŕý ƒöŕ ţĥîš çöññéçţîöñ ţö ŕéþļáçé. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${device} ķééþš ñö çöþý öƒ Ṁîķö Çŕéŵ ƒöŕ ţĥîš çöññéçţîöñ ţö ŕéþļáçé. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${device}‮ keeps no copy of Miko Crew for this connection to replace.‬`;
     }
@@ -62496,7 +62496,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它上面沒有可供這個連線取代的 Miko Crew 副本。如果它在 Ubuntu 24.04 或 26.04 上執行 Miko Crew 的 Ubuntu 套件，「裝置」會透過「遠端登入」更新這個套件。「遠端登入」可能會要求輸入它那邊帳號的密碼。否則，請在那台電腦上更新 Miko Crew。`;
       case "en-XA":
-        return `[Îţ ķééþš ñö çöþý öƒ Îñƒîñîţáŕý ƒöŕ ţĥîš çöññéçţîöñ ţö ŕéþļáçé. Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, Ðéṽîçéš ûþðáţéš ţĥáţ þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ķééþš ñö çöþý öƒ Ṁîķö Çŕéŵ ƒöŕ ţĥîš çöññéçţîöñ ţö ŕéþļáçé. Îƒ îţ ŕûñš Ṁîķö Çŕéŵ'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, Ðéṽîçéš ûþðáţéš ţĥáţ þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Ṁîķö Çŕéŵ öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮It keeps no copy of Miko Crew for this connection to replace. If it runs Miko Crew's Ubuntu package on Ubuntu 24.04 or 26.04, Devices updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update Miko Crew on that computer.‬`;
     }
@@ -62527,7 +62527,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它上面沒有可供這個連線取代的 Miko Crew 副本。如果它在 Ubuntu 24.04 或 26.04 上執行 Miko Crew 的 Ubuntu 套件，「對齊」會透過「遠端登入」更新這個套件。「遠端登入」可能會要求輸入它那邊帳號的密碼。否則，請在那台電腦上更新 Miko Crew。`;
       case "en-XA":
-        return `[Îţ ķééþš ñö çöþý öƒ Îñƒîñîţáŕý ƒöŕ ţĥîš çöññéçţîöñ ţö ŕéþļáçé. Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, Ṁáţçĥ ûþðáţéš ţĥáţ þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ķééþš ñö çöþý öƒ Ṁîķö Çŕéŵ ƒöŕ ţĥîš çöññéçţîöñ ţö ŕéþļáçé. Îƒ îţ ŕûñš Ṁîķö Çŕéŵ'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, Ṁáţçĥ ûþðáţéš ţĥáţ þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Ṁîķö Çŕéŵ öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮It keeps no copy of Miko Crew for this connection to replace. If it runs Miko Crew's Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update Miko Crew on that computer.‬`;
     }
@@ -62589,7 +62589,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果它在 Ubuntu 24.04 或 26.04 上執行 Miko Crew 的 Ubuntu 套件，請在你的大副所在電腦的「裝置」中透過「遠端登入」更新它。「遠端登入」可能會要求輸入它那邊帳號的密碼。否則，請在那台電腦上更新 Miko Crew。`;
       case "en-XA":
-        return `[Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, ûþðáţé îţ öṽéŕ Ŕéɱöţé Ļöĝîñ îñ Ðéṽîçéš öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ îţ ŕûñš Ṁîķö Çŕéŵ'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, ûþðáţé îţ öṽéŕ Ŕéɱöţé Ļöĝîñ îñ Ðéṽîçéš öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Ṁîķö Çŕéŵ öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮If it runs Miko Crew's Ubuntu package on Ubuntu 24.04 or 26.04, update it over Remote Login in Devices on the computer where your first mate lives. Remote Login may ask for the password of its account there. Otherwise, update Miko Crew on that computer.‬`;
     }
@@ -62620,7 +62620,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它執行 Miko Crew 的 Ubuntu 套件。「更新」會在「裝置」這裡要求輸入它那邊帳號的密碼，然後透過這個連線安裝新的套件，無需「遠端登入」。`;
       case "en-XA":
-        return `[Îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé. Ûþðáţé îţ ášķš ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé, ĥéŕé îñ Ðéṽîçéš, ţĥéñ îñšţáļļš ţĥé ñéŵ þáçķáĝé öṽéŕ ţĥîš çöññéçţîöñ, ŵîţĥ ñö Ŕéɱöţé Ļöĝîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ŕûñš Ṁîķö Çŕéŵ'š Ûƀûñţû þáçķáĝé. Ûþðáţé îţ ášķš ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé, ĥéŕé îñ Ðéṽîçéš, ţĥéñ îñšţáļļš ţĥé ñéŵ þáçķáĝé öṽéŕ ţĥîš çöññéçţîöñ, ŵîţĥ ñö Ŕéɱöţé Ļöĝîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮It runs Miko Crew's Ubuntu package. Update it asks for the password of its account there, here in Devices, then installs the new package over this connection, with no Remote Login.‬`;
     }
@@ -62651,7 +62651,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它執行 Miko Crew 的 Ubuntu 套件。「對齊」會要求輸入它那邊帳號的密碼，然後透過這個連線安裝新的套件，無需「遠端登入」。`;
       case "en-XA":
-        return `[Îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé. Ṁáţçĥ ášķš ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé, ţĥéñ îñšţáļļš ţĥé ñéŵ þáçķáĝé öṽéŕ ţĥîš çöññéçţîöñ, ŵîţĥ ñö Ŕéɱöţé Ļöĝîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ŕûñš Ṁîķö Çŕéŵ'š Ûƀûñţû þáçķáĝé. Ṁáţçĥ ášķš ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé, ţĥéñ îñšţáļļš ţĥé ñéŵ þáçķáĝé öṽéŕ ţĥîš çöññéçţîöñ, ŵîţĥ ñö Ŕéɱöţé Ļöĝîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮It runs Miko Crew's Ubuntu package. Match asks for the password of its account there, then installs the new package over this connection, with no Remote Login.‬`;
     }
@@ -62682,7 +62682,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `要讓 Miko Crew 從現在起無需密碼自動更新那台電腦，請在那裡執行一次以下命令：`;
       case "en-XA":
-        return `[Ƒŕöɱ ñöŵ öñ, ţö ĥáṽé Îñƒîñîţáŕý ûþðáţé îţ ƀý îţšéļƒ ŵîţĥ ñö þáššŵöŕð, ŕûñ ţĥîš öñçé ţĥéŕé: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ƒŕöɱ ñöŵ öñ, ţö ĥáṽé Ṁîķö Çŕéŵ ûþðáţé îţ ƀý îţšéļƒ ŵîţĥ ñö þáššŵöŕð, ŕûñ ţĥîš öñçé ţĥéŕé: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮From now on, to have Miko Crew update it by itself with no password, run this once there:‬`;
     }
@@ -62746,7 +62746,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `管理 ${device} 的組織讓它保持在穩定版，而 Miko Crew ${version2} 是早期版本。`;
       case "en-XA":
-        return `[Ţĥé öŕĝáñîžáţîöñ ţĥáţ ɱáñáĝéš ${device} ķééþš îţ öñ šţáƀļé ŕéļéášéš, áñð Îñƒîñîţáŕý ${version2} îš áñ éáŕļý ŕéļéášé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé öŕĝáñîžáţîöñ ţĥáţ ɱáñáĝéš ${device} ķééþš îţ öñ šţáƀļé ŕéļéášéš, áñð Ṁîķö Çŕéŵ ${version2} îš áñ éáŕļý ŕéļéášé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The organization that manages ‬${device}‮ keeps it on stable releases, and Miko Crew ‬${version2}‮ is an early release.‬`;
     }
@@ -63159,7 +63159,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `傳送 Miko Crew 時，與 ${name} 的連線中斷了。`;
       case "en-XA":
-        return `[Ţĥé çöññéçţîöñ ţö ${name} ðŕöþþéð ŵĥîļé šéñðîñĝ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çöññéçţîöñ ţö ${name} ðŕöþþéð ŵĥîļé šéñðîñĝ Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The connection to ‬${name}‮ dropped while sending Miko Crew.‬`;
     }
@@ -63506,7 +63506,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `重新啟動 Miko Crew`;
       case "en-XA":
-        return `[Ŕéšţáŕţ Îñƒîñîţáŕý ~~~~~~]`;
+        return `[Ŕéšţáŕţ Ṁîķö Çŕéŵ ~~~~~~]`;
       case "ar-XB":
         return `‮Restart Miko Crew‬`;
     }
@@ -63601,7 +63601,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `重新啟動了 ${device} 上的 Miko Crew`;
       case "en-XA":
-        return `[ŕéšţáŕţéð Îñƒîñîţáŕý öñ ${device} ~~~~~~~~]`;
+        return `[ŕéšţáŕţéð Ṁîķö Çŕéŵ öñ ${device} ~~~~~~~~]`;
       case "ar-XB":
         return `‮restarted Miko Crew on ‬${device}`;
     }
@@ -63633,7 +63633,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `無法重新啟動 ${device} 上的 Miko Crew。`;
       case "en-XA":
-        return `[Çöûļð ñöţ ŕéšţáŕţ Îñƒîñîţáŕý öñ ${device}. ~~~~~~~~~~~]`;
+        return `[Çöûļð ñöţ ŕéšţáŕţ Ṁîķö Çŕéŵ öñ ${device}. ~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Could not restart Miko Crew on ‬${device}‮.‬`;
     }
@@ -63664,7 +63664,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `那裡沒有任何改變。請再試一次，或在那裡結束並重新開啟 Miko Crew。`;
       case "en-XA":
-        return `[Ñöţĥîñĝ çĥáñĝéð ţĥéŕé. Ţŕý áĝáîñ, öŕ ǫûîţ áñð öþéñ Îñƒîñîţáŕý ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöţĥîñĝ çĥáñĝéð ţĥéŕé. Ţŕý áĝáîñ, öŕ ǫûîţ áñð öþéñ Ṁîķö Çŕéŵ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Nothing changed there. Try again, or quit and open Miko Crew there.‬`;
     }
@@ -63759,7 +63759,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你選擇了稍後重新啟動，因此 ${device} 上的 Miko Crew 沒有重新啟動。它的工作會繼續。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öñ ${device} ŵáš ñöţ ŕéšţáŕţéð, šîñçé ýöû çĥöšé Ŕéšţáŕţ ļáţéŕ. Îţš ŵöŕķ çáŕŕîéš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ öñ ${device} ŵáš ñöţ ŕéšţáŕţéð, šîñçé ýöû çĥöšé Ŕéšţáŕţ ļáţéŕ. Îţš ŵöŕķ çáŕŕîéš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew on ‬${device}‮ was not restarted, since you chose Restart later. Its work carries on.‬`;
     }
@@ -63791,7 +63791,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `重新啟動 ${device} 上的 Miko Crew`;
       case "en-XA":
-        return `[Ŕéšţáŕţ Îñƒîñîţáŕý öñ ${device} ~~~~~~~~]`;
+        return `[Ŕéšţáŕţ Ṁîķö Çŕéŵ öñ ${device} ~~~~~~~]`;
       case "ar-XB":
         return `‮Restart Miko Crew on ‬${device}`;
     }
@@ -63823,7 +63823,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 上的 Miko Crew 還沒有重新啟動。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öñ ${device} ĥáš ñöţ šţáŕţéð áĝáîñ ýéţ. ~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ öñ ${device} ĥáš ñöţ šţáŕţéð áĝáîñ ýéţ. ~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew on ‬${device}‮ has not started again yet.‬`;
     }
@@ -63886,7 +63886,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 上沒有人以執行 Miko Crew 的使用者登入。`;
       case "en-XA":
-        return `[Ñöƀöðý îš ļöĝĝéð îñ öñ ${device} áš ţĥé ûšéŕ Îñƒîñîţáŕý ŕûñš áš. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöƀöðý îš ļöĝĝéð îñ öñ ${device} áš ţĥé ûšéŕ Ṁîķö Çŕéŵ ŕûñš áš. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Nobody is logged in on ‬${device}‮ as the user Miko Crew runs as.‬`;
     }
@@ -63917,7 +63917,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡登入後，Miko Crew 會自動啟動。`;
       case "en-XA":
-        return `[Ļöĝ îñ ţĥéŕé, áñð Îñƒîñîţáŕý šţáŕţš ƀý îţšéļƒ. ~~~~~~~~~~~~~~~~]`;
+        return `[Ļöĝ îñ ţĥéŕé, áñð Ṁîķö Çŕéŵ šţáŕţš ƀý îţšéļƒ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Log in there, and Miko Crew starts by itself.‬`;
     }
@@ -64012,7 +64012,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `無法連線到 ${device} 來重新啟動 Miko Crew。`;
       case "en-XA":
-        return `[Çöûļð ñöţ ŕéáçĥ ${device} ţö ŕéšţáŕţ Îñƒîñîţáŕý. ~~~~~~~~~~~~~]`;
+        return `[Çöûļð ñöţ ŕéáçĥ ${device} ţö ŕéšţáŕţ Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Could not reach ‬${device}‮ to restart Miko Crew.‬`;
     }
@@ -64043,7 +64043,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡結束並重新開啟 Miko Crew，或依位址加入這台電腦。`;
       case "en-XA":
-        return `[Ǫûîţ áñð öþéñ Îñƒîñîţáŕý ţĥéŕé, öŕ áðð ţĥé çöɱþûţéŕ ƀý îţš áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ǫûîţ áñð öþéñ Ṁîķö Çŕéŵ ţĥéŕé, öŕ áðð ţĥé çöɱþûţéŕ ƀý îţš áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Quit and open Miko Crew there, or add the computer by its address.‬`;
     }
@@ -64075,7 +64075,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 上的 Miko Crew 太舊，無法從這裡重新啟動。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öñ ${device} îš ţöö öļð ţö ŕéšţáŕţ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ öñ ${device} îš ţöö öļð ţö ŕéšţáŕţ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew on ‬${device}‮ is too old to restart from here.‬`;
     }
@@ -64138,7 +64138,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 上的 Miko Crew 已重新啟動。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öñ ${device} šţáŕţéð áĝáîñ. ~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ öñ ${device} šţáŕţéð áĝáîñ. ~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew on ‬${device}‮ started again.‬`;
     }
@@ -64170,7 +64170,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在重新啟動 ${device} 上的 Miko Crew。`;
       case "en-XA":
-        return `[Ŕéšţáŕţîñĝ Îñƒîñîţáŕý öñ ${device}. ~~~~~~~~~]`;
+        return `[Ŕéšţáŕţîñĝ Ṁîķö Çŕéŵ öñ ${device}. ~~~~~~~~~]`;
       case "ar-XB":
         return `‮Restarting Miko Crew on ‬${device}‮.‬`;
     }
@@ -64202,7 +64202,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在重新啟動 ${device} 上的 Miko Crew…`;
       case "en-XA":
-        return `[Ŕéšţáŕţîñĝ Îñƒîñîţáŕý öñ ${device}… ~~~~~~~~~]`;
+        return `[Ŕéšţáŕţîñĝ Ṁîķö Çŕéŵ öñ ${device}… ~~~~~~~~~]`;
       case "ar-XB":
         return `‮Restarting Miko Crew on ‬${device}‮…‬`;
     }
@@ -64299,7 +64299,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦從提交 ${commit} 的程式碼執行 Miko Crew，而 ${device} 執行的是另一個建置。「對齊」會讓 ${device} 取得這份已提交的程式碼，建置後從中啟動。未提交的變更留在這台電腦上。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ŕûñš Îñƒîñîţáŕý ƒŕöɱ îţš çöðé áţ çöɱɱîţ ${commit}, áñð ${device} ŕûñš áñöţĥéŕ ƀûîļð. Ṁáţçĥ ĥáš ${device} ĝéţ ţĥáţ çöɱɱîţţéð çöðé, ƀûîļð îţ áñð šţáŕţ ƒŕöɱ îţ. Çĥáñĝéš ñöţ çöɱɱîţţéð šţáý öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ŕûñš Ṁîķö Çŕéŵ ƒŕöɱ îţš çöðé áţ çöɱɱîţ ${commit}, áñð ${device} ŕûñš áñöţĥéŕ ƀûîļð. Ṁáţçĥ ĥáš ${device} ĝéţ ţĥáţ çöɱɱîţţéð çöðé, ƀûîļð îţ áñð šţáŕţ ƒŕöɱ îţ. Çĥáñĝéš ñöţ çöɱɱîţţéð šţáý öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮This computer runs Miko Crew from its code at commit ‬${commit}‮, and ‬${device}‮ runs another build. Match has ‬${device}‮ get that committed code, build it and start from it. Changes not committed stay on this computer.‬`;
     }
@@ -64839,7 +64839,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `只有 Mac 能從程式碼建置 Miko Crew，而 ${device} 不是 Mac。`;
       case "en-XA":
-        return `[Öñļý á Ṁáç ƀûîļðš Îñƒîñîţáŕý ƒŕöɱ çöðé, áñð ${device} îš ñöţ á Ṁáç. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñļý á Ṁáç ƀûîļðš Ṁîķö Çŕéŵ ƒŕöɱ çöðé, áñð ${device} îš ñöţ á Ṁáç. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Only a Mac builds Miko Crew from code, and ‬${device}‮ is not a Mac.‬`;
     }
@@ -64935,7 +64935,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 上的 Miko Crew 太舊，無法建置這台電腦的程式碼。`;
       case "en-XA":
-        return `[${device} ŕûñš áñ Îñƒîñîţáŕý ţöö öļð ţö ƀûîļð ţĥîš çöɱþûţéŕ'š çöðé. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${device} ŕûñš á Ṁîķö Çŕéŵ ţöö öļð ţö ƀûîļð ţĥîš çöɱþûţéŕ'š çöðé. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${device}‮ runs a Miko Crew too old to build this computer's code.‬`;
     }
@@ -64966,7 +64966,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請在那台電腦上安裝最新的 Miko Crew 版本，然後再次選擇「對齊」。`;
       case "en-XA":
-        return `[Îñšţáļļ ţĥé ñéŵéšţ Îñƒîñîţáŕý ŕéļéášé ţĥéŕé, ţĥéñ çĥööšé Ṁáţçĥ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñšţáļļ ţĥé ñéŵéšţ Ṁîķö Çŕéŵ ŕéļéášé ţĥéŕé, ţĥéñ çĥööšé Ṁáţçĥ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Install the newest Miko Crew release there, then choose Match again.‬`;
     }
@@ -65062,7 +65062,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它可以在 ${here} 上開啟的 Miko Crew 中控制你的大副，不接工作。`;
       case "en-XA":
-        return `[Îţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé ƒŕöɱ Îñƒîñîţáŕý öþéñéð öñ ${here}, áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé ƒŕöɱ Ṁîķö Çŕéŵ öþéñéð öñ ${here}, áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮It can control your first mate from Miko Crew opened on ‬${here}‮, and takes no work.‬`;
     }
@@ -65475,7 +65475,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 上已經沒有它的工作原先啟動的那份 Miko Crew 副本，所以它的工作現在從那裡安裝的 Miko Crew 啟動。`;
       case "en-XA":
-        return `[${device} ñö ļöñĝéŕ ĥáð ţĥé çöþý öƒ Îñƒîñîţáŕý îţš ŵöŕķ šţáŕţéð ƒŕöɱ, šö îţš ŵöŕķ ñöŵ šţáŕţš ƒŕöɱ ţĥé Îñƒîñîţáŕý îñšţáļļéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${device} ñö ļöñĝéŕ ĥáð ţĥé çöþý öƒ Ṁîķö Çŕéŵ îţš ŵöŕķ šţáŕţéð ƒŕöɱ, šö îţš ŵöŕķ ñöŵ šţáŕţš ƒŕöɱ ţĥé Ṁîķö Çŕéŵ îñšţáļļéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${device}‮ no longer had the copy of Miko Crew its work started from, so its work now starts from the Miko Crew installed there.‬`;
     }
@@ -65506,7 +65506,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 開始把這台電腦的工作併入你的大副，但中途停止後未能把一切恢復原狀。Miko Crew 每次開啟時都會再試一次。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý šţáŕţéð ĵöîñîñĝ ţĥîš çöɱþûţéŕ'š ŵöŕķ îñţö ýöûŕ ƒîŕšţ ɱáţé áñð çöûļð ñöţ þûţ éṽéŕýţĥîñĝ ƀáçķ áƒţéŕ îţ šţöþþéð þáŕţ ŵáý. Îñƒîñîţáŕý ţŕîéš áĝáîñ éáçĥ ţîɱé îţ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ šţáŕţéð ĵöîñîñĝ ţĥîš çöɱþûţéŕ'š ŵöŕķ îñţö ýöûŕ ƒîŕšţ ɱáţé áñð çöûļð ñöţ þûţ éṽéŕýţĥîñĝ ƀáçķ áƒţéŕ îţ šţöþþéð þáŕţ ŵáý. Ṁîķö Çŕéŵ ţŕîéš áĝáîñ éáçĥ ţîɱé îţ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew started joining this computer's work into your first mate and could not put everything back after it stopped part way. Miko Crew tries again each time it opens.‬`;
     }
@@ -65537,7 +65537,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `關閉其他正在使用 Miko Crew 資料夾中檔案的程式，然後重新開啟 Miko Crew。`;
       case "en-XA":
-        return `[Çļöšé áñý öţĥéŕ þŕöĝŕáɱ ûšîñĝ ƒîļéš îñ Îñƒîñîţáŕý'š ƒöļðéŕ, ţĥéñ öþéñ Îñƒîñîţáŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çļöšé áñý öţĥéŕ þŕöĝŕáɱ ûšîñĝ ƒîļéš îñ Ṁîķö Çŕéŵ'š ƒöļðéŕ, ţĥéñ öþéñ Ṁîķö Çŕéŵ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Close any other program using files in Miko Crew's folder, then open Miko Crew again.‬`;
     }
@@ -65568,7 +65568,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 暫時無法開啟你儲存的工作`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ öþéñ ýöûŕ šáṽéð ŵöŕķ ýéţ ~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ öþéñ ýöûŕ šáṽéð ŵöŕķ ýéţ ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not open your saved work yet‬`;
     }
@@ -65630,7 +65630,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這份工作由較新版本的 Miko Crew 儲存，所以這個版本不會更動它。請在這裡安裝那個較新的 Miko Crew 以繼續。`;
       case "en-XA":
-        return `[Å ñéŵéŕ Îñƒîñîţáŕý šáṽéð ţĥîš ŵöŕķ, šö ţĥîš ṽéŕšîöñ ļéáṽéš îţ áš îţ îš. Îñšţáļļ ţĥáţ ñéŵéŕ Îñƒîñîţáŕý ĥéŕé ţö çáŕŕý öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ñéŵéŕ Ṁîķö Çŕéŵ šáṽéð ţĥîš ŵöŕķ, šö ţĥîš ṽéŕšîöñ ļéáṽéš îţ áš îţ îš. Îñšţáļļ ţĥáţ ñéŵéŕ Ṁîķö Çŕéŵ ĥéŕé ţö çáŕŕý öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮A newer Miko Crew saved this work, so this version leaves it as it is. Install that newer Miko Crew here to carry on.‬`;
     }
@@ -65847,7 +65847,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請使用它的視窗。如果沒有視窗出現，它可能仍在完成工作；它關閉後，你可以在這裡開啟 Miko Crew。`;
       case "en-XA":
-        return `[Ûšé îţš ŵîñðöŵ. Îƒ ñö ŵîñðöŵ çáɱé ƒöŕŵáŕð, îţ ɱáý šţîļļ ƀé ƒîñîšĥîñĝ îţš ŵöŕķ, áñð ýöû çáñ öþéñ Îñƒîñîţáŕý ĥéŕé öñçé îţ çļöšéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûšé îţš ŵîñðöŵ. Îƒ ñö ŵîñðöŵ çáɱé ƒöŕŵáŕð, îţ ɱáý šţîļļ ƀé ƒîñîšĥîñĝ îţš ŵöŕķ, áñð ýöû çáñ öþéñ Ṁîķö Çŕéŵ ĥéŕé öñçé îţ çļöšéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Use its window. If no window came forward, it may still be finishing its work, and you can open Miko Crew here once it closes.‬`;
     }
@@ -65878,7 +65878,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 已經開啟。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý îš áļŕéáðý öþéñ. ~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ îš áļŕéáðý öþéñ. ~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew is already open.‬`;
     }
@@ -65909,7 +65909,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `按一下 Dock 中的 Miko Crew 以顯示它的視窗。`;
       case "en-XA":
-        return `[Çļîçķ Îñƒîñîţáŕý îñ ţĥé Ðöçķ ţö šĥöŵ îţš ŵîñðöŵ. ~~~~~~~~~~~~~~~~]`;
+        return `[Çļîçķ Ṁîķö Çŕéŵ îñ ţĥé Ðöçķ ţö šĥöŵ îţš ŵîñðöŵ. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Click Miko Crew in the Dock to show its window.‬`;
     }
@@ -65971,7 +65971,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `沙盒讓網頁和卡片與電腦的其餘部分隔開。這個系統不允許 Miko Crew 建立沙盒，例如在容器中，所以 Miko Crew 會在沒有沙盒的情況下執行。`;
       case "en-XA":
-        return `[Ţĥé šáñðƀöẋ ķééþš ŵéƀ þáĝéš áñð çáŕðš áþáŕţ ƒŕöɱ ţĥé ŕéšţ öƒ ýöûŕ çöɱþûţéŕ. Ţĥîš šýšţéɱ ðöéš ñöţ ļéţ Îñƒîñîţáŕý ɱáķé îţ, áš îñ á çöñţáîñéŕ, šö Îñƒîñîţáŕý ŕûñš ŵîţĥöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé šáñðƀöẋ ķééþš ŵéƀ þáĝéš áñð çáŕðš áþáŕţ ƒŕöɱ ţĥé ŕéšţ öƒ ýöûŕ çöɱþûţéŕ. Ţĥîš šýšţéɱ ðöéš ñöţ ļéţ Ṁîķö Çŕéŵ ɱáķé îţ, áš îñ á çöñţáîñéŕ, šö Ṁîķö Çŕéŵ ŕûñš ŵîţĥöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The sandbox keeps web pages and cards apart from the rest of your computer. This system does not let Miko Crew make it, as in a container, so Miko Crew runs without it.‬`;
     }
@@ -66002,7 +66002,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦已安裝 Xvfb，但它無法啟動，而 Miko Crew 需要它才能在沒有螢幕的情況下執行。`;
       case "en-XA":
-        return `[Ẋṽƒƀ îš îñšţáļļéð öñ ţĥîš çöɱþûţéŕ, ƀûţ îţ ŵöûļð ñöţ šţáŕţ, áñð Îñƒîñîţáŕý ñééðš îţ ţö ŕûñ ŵîţĥ ñö šçŕééñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ẋṽƒƀ îš îñšţáļļéð öñ ţĥîš çöɱþûţéŕ, ƀûţ îţ ŵöûļð ñöţ šţáŕţ, áñð Ṁîķö Çŕéŵ ñééðš îţ ţö ŕûñ ŵîţĥ ñö šçŕééñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Xvfb is installed on this computer, but it would not start, and Miko Crew needs it to run with no screen.‬`;
     }
@@ -66127,7 +66127,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 停止等待時，Xvfb 仍在啟動。`;
       case "en-XA":
-        return `[Ẋṽƒƀ ŵáš šţîļļ šţáŕţîñĝ ŵĥéñ Îñƒîñîţáŕý šţöþþéð ŵáîţîñĝ ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ẋṽƒƀ ŵáš šţîļļ šţáŕţîñĝ ŵĥéñ Ṁîķö Çŕéŵ šţöþþéð ŵáîţîñĝ ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Xvfb was still starting when Miko Crew stopped waiting for it.‬`;
     }
@@ -70668,7 +70668,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `重設 Miko Crew 時無法連線到 ${name}。它已恢復連線，Miko Crew 在那裡設定的內容已移除。`;
       case "en-XA":
-        return `[${name} ŵáš öûţ öƒ ŕéáçĥ ŵĥéñ Îñƒîñîţáŕý ŵáš ŕéšéţ. Îţ îš ƀáçķ, áñð ŵĥáţ Îñƒîñîţáŕý šéţ ûþ ţĥéŕé îš ŕéɱöṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ŵáš öûţ öƒ ŕéáçĥ ŵĥéñ Ṁîķö Çŕéŵ ŵáš ŕéšéţ. Îţ îš ƀáçķ, áñð ŵĥáţ Ṁîķö Çŕéŵ šéţ ûþ ţĥéŕé îš ŕéɱöṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${name}‮ was out of reach when Miko Crew was reset. It is back, and what Miko Crew set up there is removed.‬`;
     }
@@ -70700,7 +70700,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `重設 Miko Crew 後 30 天內一直無法連線到 ${name}。Miko Crew 在那裡設定的內容會保留，直到你在那裡刪除。`;
       case "en-XA":
-        return `[${name} šţáýéð öûţ öƒ ŕéáçĥ ƒöŕ 30 ðáýš áƒţéŕ Îñƒîñîţáŕý ŵáš ŕéšéţ. Ŵĥáţ Îñƒîñîţáŕý šéţ ûþ ţĥéŕé šţáýš ûñţîļ ýöû ðéļéţé îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} šţáýéð öûţ öƒ ŕéáçĥ ƒöŕ 30 ðáýš áƒţéŕ Ṁîķö Çŕéŵ ŵáš ŕéšéţ. Ŵĥáţ Ṁîķö Çŕéŵ šéţ ûþ ţĥéŕé šţáýš ûñţîļ ýöû ðéļéţé îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${name}‮ stayed out of reach for 30 days after Miko Crew was reset. What Miko Crew set up there stays until you delete it there.‬`;
     }
@@ -70988,7 +70988,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會為 ${name} 的每項新任務選擇一台電腦。已開始的任務會留在開始的地方。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çĥööšéš á çöɱþûţéŕ ƒöŕ éáçĥ ñéŵ ţášķ îñ ${name}. Šţáŕţéð ţášķš šţáý ŵĥéŕé ţĥéý šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çĥööšéš á çöɱþûţéŕ ƒöŕ éáçĥ ñéŵ ţášķ îñ ${name}. Šţáŕţéð ţášķš šţáý ŵĥéŕé ţĥéý šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew chooses a computer for each new task in ‬${name}‮. Started tasks stay where they started.‬`;
     }
@@ -71889,7 +71889,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `給 Miko Crew 開發者的意見回饋`;
       case "en-XA":
-        return `[Ƒééðƀáçķ ƒöŕ Îñƒîñîţáŕý'š ɱáķéŕ ~~~~~~~~~~~]`;
+        return `[Ƒééðƀáçķ ƒöŕ ţĥé Ṁîķö Çŕéŵ þŕöĵéçţ ~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Feedback for the Miko Crew project‬`;
     }
@@ -72590,7 +72590,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 已進駐 X：追蹤 `;
       case "en-XA":
-        return `[Îñƒîñîţáŕý îš öñ Ẋ: ƒöļļöŵ  ~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ îš öñ Ẋ: ƒöļļöŵ  ~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew is on X: follow ‬`;
     }
@@ -72654,7 +72654,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `檔案變更服務的記憶體用量由 ${before} 降至 ${after}。Miko Crew 會在下一回合重新開啟受影響的 Claude Code 工作階段。`;
       case "en-XA":
-        return `[Ţĥé ƒîļé çĥáñĝé šéŕṽîçé ŵéñţ ƒŕöɱ ${before} ţö ${after}. Îñƒîñîţáŕý ŵîļļ ŕéöþéñ îţš áƒƒéçţéð Çļáûðé Çöðé šéššîöñš áţ ţĥéîŕ ñéẋţ ţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ƒîļé çĥáñĝé šéŕṽîçé ŵéñţ ƒŕöɱ ${before} ţö ${after}. Ṁîķö Çŕéŵ ŵîļļ ŕéöþéñ îţš áƒƒéçţéð Çļáûðé Çöðé šéššîöñš áţ ţĥéîŕ ñéẋţ ţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The file change service went from ‬${before}‮ to ‬${after}‮. Miko Crew will reopen its affected Claude Code sessions at their next turn.‬`;
     }
@@ -72718,7 +72718,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這項服務佔用了 ${before}，所以這台 Mac 在儲存診斷樣本後自動將它重新啟動。新的程序佔用 ${after}。Miko Crew 會在下一回合重新開啟受影響的 Claude Code 工作階段。`;
       case "en-XA":
-        return `[Ţĥé šéŕṽîçé ĥéļð ${before}, šö ţĥîš Ṁáç ŕéšţáŕţéð îţ öñ îţš öŵñ áƒţéŕ šáṽîñĝ á ðîáĝñöšţîç šáɱþļé. Ţĥé ƒŕéšĥ çöþý ûšéš ${after}. Îñƒîñîţáŕý ŵîļļ ŕéöþéñ îţš áƒƒéçţéð Çļáûðé Çöðé šéššîöñš áţ ţĥéîŕ ñéẋţ ţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé šéŕṽîçé ĥéļð ${before}, šö ţĥîš Ṁáç ŕéšţáŕţéð îţ öñ îţš öŵñ áƒţéŕ šáṽîñĝ á ðîáĝñöšţîç šáɱþļé. Ţĥé ƒŕéšĥ çöþý ûšéš ${after}. Ṁîķö Çŕéŵ ŵîļļ ŕéöþéñ îţš áƒƒéçţéð Çļáûðé Çöðé šéššîöñš áţ ţĥéîŕ ñéẋţ ţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The service held ‬${before}‮, so this Mac restarted it on its own after saving a diagnostic sample. The fresh copy uses ‬${after}‮. Miko Crew will reopen its affected Claude Code sessions at their next turn.‬`;
     }
@@ -72750,7 +72750,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這項服務佔用了 ${before}，所以這台 Mac 在儲存診斷樣本後自動將它重新啟動。Miko Crew 會在下一回合重新開啟受影響的 Claude Code 工作階段。`;
       case "en-XA":
-        return `[Ţĥé šéŕṽîçé ĥéļð ${before}, šö ţĥîš Ṁáç ŕéšţáŕţéð îţ öñ îţš öŵñ áƒţéŕ šáṽîñĝ á ðîáĝñöšţîç šáɱþļé. Îñƒîñîţáŕý ŵîļļ ŕéöþéñ îţš áƒƒéçţéð Çļáûðé Çöðé šéššîöñš áţ ţĥéîŕ ñéẋţ ţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé šéŕṽîçé ĥéļð ${before}, šö ţĥîš Ṁáç ŕéšţáŕţéð îţ öñ îţš öŵñ áƒţéŕ šáṽîñĝ á ðîáĝñöšţîç šáɱþļé. Ṁîķö Çŕéŵ ŵîļļ ŕéöþéñ îţš áƒƒéçţéð Çļáûðé Çöðé šéššîöñš áţ ţĥéîŕ ñéẋţ ţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The service held ‬${before}‮, so this Mac restarted it on its own after saving a diagnostic sample. Miko Crew will reopen its affected Claude Code sessions at their next turn.‬`;
     }
@@ -73039,7 +73039,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `管理者提示只會出現在 ${computer} 上。請在那台 Mac 的 Miko Crew 中按下「重新啟動並自動看管」。`;
       case "en-XA":
-        return `[Ţĥé áðɱîñîšţŕáţöŕ þŕöɱþţ öñļý áþþéáŕš öñ ${computer}. Þŕéšš Ŕéšţáŕţ áñð ķééþ îţ îñ çĥéçķ îñ Îñƒîñîţáŕý öñ ţĥáţ Ṁáç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áðɱîñîšţŕáţöŕ þŕöɱþţ öñļý áþþéáŕš öñ ${computer}. Þŕéšš Ŕéšţáŕţ áñð ķééþ îţ îñ çĥéçķ îñ Ṁîķö Çŕéŵ öñ ţĥáţ Ṁáç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The administrator prompt only appears on ‬${computer}‮. Press Restart and keep it in check in Miko Crew on that Mac.‬`;
     }
@@ -73351,7 +73351,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Computer cleanup 已重新開啟，所以 Miko Crew 保持自動重新啟動不變。`;
       case "en-XA":
-        return `[Çöɱþûţéŕ çļéáñûþ îš öñ áĝáîñ, šö Îñƒîñîţáŕý ļéƒţ áûţöɱáţîç ŕéšţáŕţ áš îţ ŵáš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöɱþûţéŕ çļéáñûþ îš öñ áĝáîñ, šö Ṁîķö Çŕéŵ ļéƒţ áûţöɱáţîç ŕéšţáŕţ áš îţ ŵáš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Computer cleanup is on again, so Miko Crew left automatic restart as it was.‬`;
     }
@@ -73383,7 +73383,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `管理者提示只會出現在 ${computer} 上。請在那台 Mac 的 Miko Crew 中按「關閉自動重新啟動」。`;
       case "en-XA":
-        return `[Ţĥé áðɱîñîšţŕáţöŕ þŕöɱþţ öñļý áþþéáŕš öñ ${computer}. Þŕéšš Ţûŕñ áûţöɱáţîç ŕéšţáŕţ öƒƒ îñ Îñƒîñîţáŕý öñ ţĥáţ Ṁáç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áðɱîñîšţŕáţöŕ þŕöɱþţ öñļý áþþéáŕš öñ ${computer}. Þŕéšš Ţûŕñ áûţöɱáţîç ŕéšţáŕţ öƒƒ îñ Ṁîķö Çŕéŵ öñ ţĥáţ Ṁáç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The administrator prompt only appears on ‬${computer}‮. Press Turn automatic restart off in Miko Crew on that Mac.‬`;
     }
@@ -73414,7 +73414,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `重新啟動應可釋放大部分記憶體。macOS 會要求管理員授權，Miko Crew 會先儲存一份 10 秒的診斷樣本。監控檔案的應用程式可能需要重新開啟。`;
       case "en-XA":
-        return `[Ŕéšţáŕţîñĝ šĥöûļð ĝîṽé ɱöšţ öƒ ţĥîš ɱéɱöŕý ƀáçķ. ɱáçÖŠ ášķš ƒöŕ áðɱîñîšţŕáţöŕ áþþŕöṽáļ, áñð Îñƒîñîţáŕý šáṽéš á 10-šéçöñð ðîáĝñöšţîç šáɱþļé ƒîŕšţ. Åþþš ŵáţçĥîñĝ ƒîļéš ɱáý ñééð ţö ŕéöþéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéšţáŕţîñĝ šĥöûļð ĝîṽé ɱöšţ öƒ ţĥîš ɱéɱöŕý ƀáçķ. ɱáçÖŠ ášķš ƒöŕ áðɱîñîšţŕáţöŕ áþþŕöṽáļ, áñð Ṁîķö Çŕéŵ šáṽéš á 10-šéçöñð ðîáĝñöšţîç šáɱþļé ƒîŕšţ. Åþþš ŵáţçĥîñĝ ƒîļéš ɱáý ñééð ţö ŕéöþéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Restarting should give most of this memory back. macOS asks for administrator approval, and Miko Crew saves a 10-second diagnostic sample first. Apps watching files may need to reopen.‬`;
     }
@@ -73478,7 +73478,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `讀數已變更。Miko Crew 未請求重新啟動。`;
       case "en-XA":
-        return `[Ţĥé ŕéáðîñĝ çĥáñĝéð. Îñƒîñîţáŕý ðîð ñöţ ŕéǫûéšţ á ŕéšţáŕţ. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ŕéáðîñĝ çĥáñĝéð. Ṁîķö Çŕéŵ ðîð ñöţ ŕéǫûéšţ á ŕéšţáŕţ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The reading changed. Miko Crew did not request a restart.‬`;
     }
@@ -73701,7 +73701,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Computer cleanup 已關閉，因此 Miko Crew 不再看管檔案變更服務。${computer} 在服務變大時仍會自行重新啟動它，所以也請把它關閉。macOS 會在那台 Mac 上要求輸入管理者密碼。`;
       case "en-XA":
-        return `[Çöɱþûţéŕ çļéáñûþ îš öƒƒ, šö Îñƒîñîţáŕý ñö ļöñĝéŕ ŵáţçĥéš ţĥé ƒîļé çĥáñĝé šéŕṽîçé. ${computer} šţîļļ ŕéšţáŕţš îţ öñ îţš öŵñ ŵĥéñ îţ ĝŕöŵš, šö ţûŕñ ţĥáţ öƒƒ ţöö. ɱáçÖŠ ášķš ƒöŕ ţĥé áðɱîñîšţŕáţöŕ þáššŵöŕð öñ ţĥáţ Ṁáç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöɱþûţéŕ çļéáñûþ îš öƒƒ, šö Ṁîķö Çŕéŵ ñö ļöñĝéŕ ŵáţçĥéš ţĥé ƒîļé çĥáñĝé šéŕṽîçé. ${computer} šţîļļ ŕéšţáŕţš îţ öñ îţš öŵñ ŵĥéñ îţ ĝŕöŵš, šö ţûŕñ ţĥáţ öƒƒ ţöö. ɱáçÖŠ ášķš ƒöŕ ţĥé áðɱîñîšţŕáţöŕ þáššŵöŕð öñ ţĥáţ Ṁáç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Computer cleanup is off, so Miko Crew no longer watches the file change service. ‬${computer}‮ still restarts it on its own when it grows, so turn that off too. macOS asks for the administrator password on that Mac.‬`;
     }
@@ -73892,7 +73892,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${computer} 不再自行重新啟動檔案變更服務。若要讓 Miko Crew 重新看管這項服務，請開啟 Computer cleanup。`;
       case "en-XA":
-        return `[${computer} ñö ļöñĝéŕ ŕéšţáŕţš ţĥé ƒîļé çĥáñĝé šéŕṽîçé öñ îţš öŵñ. Ţûŕñ Çöɱþûţéŕ çļéáñûþ öñ ţö ĥáṽé Îñƒîñîţáŕý ŵáţçĥ ţĥé šéŕṽîçé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${computer} ñö ļöñĝéŕ ŕéšţáŕţš ţĥé ƒîļé çĥáñĝé šéŕṽîçé öñ îţš öŵñ. Ţûŕñ Çöɱþûţéŕ çļéáñûþ öñ ţö ĥáṽé Ṁîķö Çŕéŵ ŵáţçĥ ţĥé šéŕṽîçé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${computer}‮ no longer restarts the file change service on its own. Turn Computer cleanup on to have Miko Crew watch the service again.‬`;
     }
@@ -77257,7 +77257,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會在 Secrets 內建立 RSA 金鑰，絕不顯示私鑰。請使用下方的公鑰憑證與重新導向網址，在 Enable Banking 註冊免費受限模式的 Account Information 應用程式。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çŕéáţéš áñ ŔŠÅ ķéý îñšîðé Šéçŕéţš áñð ñéṽéŕ šĥöŵš ţĥé þŕîṽáţé ķéý. Ŕéĝîšţéŕ á ƒŕéé ŕéšţŕîçţéð-ɱöðé Åççöûñţ Îñƒöŕɱáţîöñ áþþļîçáţîöñ îñ Éñáƀļé Ɓáñķîñĝ ûšîñĝ ţĥé çéŕţîƒîçáţé áñð ŕéðîŕéçţ áððŕéšš ƀéļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çŕéáţéš áñ ŔŠÅ ķéý îñšîðé Šéçŕéţš áñð ñéṽéŕ šĥöŵš ţĥé þŕîṽáţé ķéý. Ŕéĝîšţéŕ á ƒŕéé ŕéšţŕîçţéð-ɱöðé Åççöûñţ Îñƒöŕɱáţîöñ áþþļîçáţîöñ îñ Éñáƀļé Ɓáñķîñĝ ûšîñĝ ţĥé çéŕţîƒîçáţé áñð ŕéðîŕéçţ áððŕéšš ƀéļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew creates an RSA key inside Secrets and never shows the private key. Register a free restricted-mode Account Information application in Enable Banking using the certificate and redirect address below.‬`;
     }
@@ -77973,7 +77973,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `貼上 ClickUp 的個人 API 權杖（大頭貼、設定、應用程式）。Miko Crew 會將其儲存在「密鑰」中，對你的團隊隱藏，且只傳送到 api.clickup.com。連接後，權杖可存取的每個工作區各新增一列。`;
       case "en-XA":
-        return `[Þášţé á þéŕšöñáļ ÅÞÎ ţöķéñ ƒŕöɱ ÇļîçķÛþ (ýöûŕ áṽáţáŕ, Šéţţîñĝš, Åþþš). Îñƒîñîţáŕý ķééþš îţ îñ Šéçŕéţš, ĥîððéñ ƒŕöɱ ýöûŕ çŕéŵ, áñð šéñðš îţ öñļý ţö áþî.çļîçķûþ.çöɱ. Çöññéçţîñĝ áððš öñé ŕöŵ ƒöŕ éáçĥ ŵöŕķšþáçé ţĥé ţöķéñ ŕéáçĥéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þášţé á þéŕšöñáļ ÅÞÎ ţöķéñ ƒŕöɱ ÇļîçķÛþ (ýöûŕ áṽáţáŕ, Šéţţîñĝš, Åþþš). Ṁîķö Çŕéŵ ķééþš îţ îñ Šéçŕéţš, ĥîððéñ ƒŕöɱ ýöûŕ çŕéŵ, áñð šéñðš îţ öñļý ţö áþî.çļîçķûþ.çöɱ. Çöññéçţîñĝ áððš öñé ŕöŵ ƒöŕ éáçĥ ŵöŕķšþáçé ţĥé ţöķéñ ŕéáçĥéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Paste a personal API token from ClickUp (your avatar, Settings, Apps). Miko Crew keeps it in Secrets, hidden from your crew, and sends it only to api.clickup.com. Connecting adds one row for each workspace the token reaches.‬`;
     }
@@ -78067,7 +78067,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `此版本的 Miko Crew 中，${name} 不接受用戶端檔案。`;
       case "en-XA":
-        return `[${name} ţáķéš ñö çļîéñţ ƒîļé îñ ţĥîš ṽéŕšîöñ öƒ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ţáķéš ñö çļîéñţ ƒîļé îñ ţĥîš ṽéŕšîöñ öƒ Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${name}‮ takes no client file in this version of Miko Crew.‬`;
     }
@@ -78099,7 +78099,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `「一律」類選擇由 ${asker} 保存，而不是 Miko Crew。`;
       case "en-XA":
-        return `[Åñ Åļŵáýš çĥöîçé îš ķéþţ ƀý ${asker}, ñöţ ƀý Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~]`;
+        return `[Åñ Åļŵáýš çĥöîçé îš ķéþţ ƀý ${asker}, ñöţ ƀý Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮An Always choice is kept by ‬${asker}‮, not by Miko Crew.‬`;
     }
@@ -78163,7 +78163,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `「${action}」已設定為不經 Miko Crew 詢問直接進行。在這裡選擇「一律」後，${asker} 在該選擇適用的範圍內不再詢問，因此那裡不會再有任何詢問。這個選擇由 ${asker} 保存，而不是 Miko Crew。`;
       case "en-XA":
-        return `[“${action}” îš šéţ ţö ŕûñ ŵîţĥ ñö ǫûéšţîöñ ƒŕöɱ Îñƒîñîţáŕý. Åƒţéŕ áñ Åļŵáýš çĥöîçé ĥéŕé, ${asker} šţöþš ášķîñĝ ŵĥéŕé ţĥáţ çĥöîçé ŕéáçĥéš, šö ñöţĥîñĝ ášķš ƀéƒöŕé îţ ţĥéŕé. ${asker} ķééþš îţ, ñöţ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[“${action}” îš šéţ ţö ŕûñ ŵîţĥ ñö ǫûéšţîöñ ƒŕöɱ Ṁîķö Çŕéŵ. Åƒţéŕ áñ Åļŵáýš çĥöîçé ĥéŕé, ${asker} šţöþš ášķîñĝ ŵĥéŕé ţĥáţ çĥöîçé ŕéáçĥéš, šö ñöţĥîñĝ ášķš ƀéƒöŕé îţ ţĥéŕé. ${asker} ķééþš îţ, ñöţ Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮“‬${action}‮” is set to run with no question from Miko Crew. After an Always choice here, ‬${asker}‮ stops asking where that choice reaches, so nothing asks before it there. ‬${asker}‮ keeps it, not Miko Crew.‬`;
     }
@@ -78196,7 +78196,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `只要你對「${action}」的設定是「詢問你」，凡是你尚未以其他方式允許的，Miko Crew 仍會每次詢問你。在這裡選擇「一律」會停止 ${asker} 對每一次的詢問，因此你已允許的那些將不再有任何詢問。這個選擇由 ${asker} 保存，而不是 Miko Crew。`;
       case "en-XA":
-        return `[Ŵĥîļé ýöûŕ šéţţîñĝ ƒöŕ “${action}” îš Åšķš ýöû, Îñƒîñîţáŕý šţîļļ ášķš ýöû ƀéƒöŕé éáçĥ öñé ýöû ĥáṽé ñöţ áļļöŵéð áñöţĥéŕ ŵáý. Åñ Åļŵáýš çĥöîçé ĥéŕé šţöþš ${asker}’š ǫûéšţîöñ öñ éṽéŕý öñé, šö ţĥöšé ýöû áļŕéáðý áļļöŵéð ţĥéñ ĝö ŵîţĥ ñö ǫûéšţîöñ. ${asker} ķééþš îţ, ñöţ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥîļé ýöûŕ šéţţîñĝ ƒöŕ “${action}” îš Åšķš ýöû, Ṁîķö Çŕéŵ šţîļļ ášķš ýöû ƀéƒöŕé éáçĥ öñé ýöû ĥáṽé ñöţ áļļöŵéð áñöţĥéŕ ŵáý. Åñ Åļŵáýš çĥöîçé ĥéŕé šţöþš ${asker}’š ǫûéšţîöñ öñ éṽéŕý öñé, šö ţĥöšé ýöû áļŕéáðý áļļöŵéð ţĥéñ ĝö ŵîţĥ ñö ǫûéšţîöñ. ${asker} ķééþš îţ, ñöţ Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮While your setting for “‬${action}‮” is Asks you, Miko Crew still asks you before each one you have not allowed another way. An Always choice here stops ‬${asker}‮’s question on every one, so those you already allowed then go with no question. ‬${asker}‮ keeps it, not Miko Crew.‬`;
     }
@@ -78453,7 +78453,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `之後，你的大副和船員可以用你的登入存取 Google。在他們讀取或更改他人擁有或可見的內容之前，Google 會親自詢問你；他們每次傳送訊息之前，Miko Crew 都會在卡片上詢問你。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ çáñ ţĥéñ ŕéáçĥ Ĝööĝļé ŵîţĥ ýöûŕ šîĝñ-îñ. Ĝööĝļé ášķš ýöû îţšéļƒ ƀéƒöŕé ţĥéý ŕéáð öŕ çĥáñĝé ŵĥáţ öţĥéŕš öŵñ öŕ šéé, áñð Îñƒîñîţáŕý ášķš ýöû öñ á çáŕð ƀéƒöŕé éáçĥ ɱéššáĝé ţĥéý šéñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ çáñ ţĥéñ ŕéáçĥ Ĝööĝļé ŵîţĥ ýöûŕ šîĝñ-îñ. Ĝööĝļé ášķš ýöû îţšéļƒ ƀéƒöŕé ţĥéý ŕéáð öŕ çĥáñĝé ŵĥáţ öţĥéŕš öŵñ öŕ šéé, áñð Ṁîķö Çŕéŵ ášķš ýöû öñ á çáŕð ƀéƒöŕé éáçĥ ɱéššáĝé ţĥéý šéñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Your first mate and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Miko Crew asks you on a card before each message they send.‬`;
     }
@@ -80656,7 +80656,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 e-Boekhouden 中建立。Miko Crew 會將其儲存在「密鑰」中，僅用於存取你的管理帳套。`;
       case "en-XA":
-        return `[Çŕéáţé îţ îñ é-Ɓöéķĥöûðéñ. Îñƒîñîţáŕý ķééþš îţ îñ Šéçŕéţš áñð ûšéš îţ öñļý ţö ŕéáçĥ ýöûŕ áðɱîñîšţŕáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çŕéáţé îţ îñ é-Ɓöéķĥöûðéñ. Ṁîķö Çŕéŵ ķééþš îţ îñ Šéçŕéţš áñð ûšéš îţ öñļý ţö ŕéáçĥ ýöûŕ áðɱîñîšţŕáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Create it in e-Boekhouden. Miko Crew keeps it in Secrets and uses it only to reach your administration.‬`;
     }
@@ -87477,7 +87477,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Google 的 Gmail、日曆和雲端硬碟伺服器只接受標記為 AI 代理使用的用戶端。在 Google Cloud 中開啟你的用戶端，勾選「Use this client for an AI-powered agent」並儲存。你回來時，Miko Crew 會再次檢查。`;
       case "en-XA":
-        return `[Ĝööĝļé'š Ĝɱáîļ, Çáļéñðáŕ áñð Ðŕîṽé šéŕṽéŕš öñļý ţáķé á çļîéñţ ɱáŕķéð ƒöŕ áñ ÅÎ-þöŵéŕéð áĝéñţ. Öþéñ ýöûŕ çļîéñţ îñ Ĝööĝļé Çļöûð, ţîçķ “Ûšé ţĥîš çļîéñţ ƒöŕ áñ ÅÎ-þöŵéŕéð áĝéñţ” áñð šáṽé. Îñƒîñîţáŕý çĥéçķš áĝáîñ ŵĥéñ ýöû çöɱé ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé'š Ĝɱáîļ, Çáļéñðáŕ áñð Ðŕîṽé šéŕṽéŕš öñļý ţáķé á çļîéñţ ɱáŕķéð ƒöŕ áñ ÅÎ-þöŵéŕéð áĝéñţ. Öþéñ ýöûŕ çļîéñţ îñ Ĝööĝļé Çļöûð, ţîçķ “Ûšé ţĥîš çļîéñţ ƒöŕ áñ ÅÎ-þöŵéŕéð áĝéñţ” áñð šáṽé. Ṁîķö Çŕéŵ çĥéçķš áĝáîñ ŵĥéñ ýöû çöɱé ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Google's Gmail, Calendar and Drive servers only take a client marked for an AI-powered agent. Open your client in Google Cloud, tick “Use this client for an AI-powered agent” and save. Miko Crew checks again when you come back.‬`;
     }
@@ -87725,7 +87725,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會用你自己的 Google 用戶端完成你的 Google 登入。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ƒîñîšĥéš ýöûŕ Ĝööĝļé šîĝñ-îñ ŵîţĥ ýöûŕ öŵñ Ĝööĝļé çļîéñţ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ƒîñîšĥéš ýöûŕ Ĝööĝļé šîĝñ-îñ ŵîţĥ ýöûŕ öŵñ Ĝööĝļé çļîéñţ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew finishes your Google sign-in with your own Google client.‬`;
     }
@@ -88039,9 +88039,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Ĝööĝļé ĥáš ñöţ šŵîţçĥéð îţ öñ ýéţ. Ţĥîš çáñ ţáķé á ƒéŵ ɱîñûţéš áƒţéŕ Éñáƀļé. Îñƒîñîţáŕý ķééþš çĥéçķîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ĝööĝļé ĥáš ñöţ šŵîţçĥéð îţ öñ ýéţ. Ţĥîš çáñ ţáķé á ƒéŵ ɱîñûţéš áƒţéŕ Éñáƀļé. Ṁîķö Çŕéŵ ķééþš çĥéçķîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Ĝööĝļé ĥáš ñöţ šŵîţçĥéð ţĥéɱ öñ ýéţ. Ţĥîš çáñ ţáķé á ƒéŵ ɱîñûţéš áƒţéŕ Éñáƀļé. Îñƒîñîţáŕý ķééþš çĥéçķîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ĝööĝļé ĥáš ñöţ šŵîţçĥéð ţĥéɱ öñ ýéţ. Ţĥîš çáñ ţáķé á ƒéŵ ɱîñûţéš áƒţéŕ Éñáƀļé. Ṁîķö Çŕéŵ ķééþš çĥéçķîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
@@ -88882,7 +88882,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Google 要求每個人為 Miko Crew 這樣的應用程式建立自己的連線，稱為用戶端。在一個 Google 頁面上大約兩分鐘即可完成，而且只有你的 Google 帳號能使用它。`;
       case "en-XA":
-        return `[Ĝööĝļé ĥáš éáçĥ þéŕšöñ ɱáķé ţĥéîŕ öŵñ çöññéçţîöñ, çáļļéð á çļîéñţ, ƒöŕ áñ áþþ ļîķé Îñƒîñîţáŕý. Îţ ţáķéš áƀöûţ ţŵö ɱîñûţéš öñ öñé Ĝööĝļé þáĝé, áñð öñļý ýöûŕ Ĝööĝļé áççöûñţ çáñ ûšé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé ĥáš éáçĥ þéŕšöñ ɱáķé ţĥéîŕ öŵñ çöññéçţîöñ, çáļļéð á çļîéñţ, ƒöŕ áñ áþþ ļîķé Ṁîķö Çŕéŵ. Îţ ţáķéš áƀöûţ ţŵö ɱîñûţéš öñ öñé Ĝööĝļé þáĝé, áñð öñļý ýöûŕ Ĝööĝļé áççöûñţ çáñ ûšé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Google has each person make their own connection, called a client, for an app like Miko Crew. It takes about two minutes on one Google page, and only your Google account can use it.‬`;
     }
@@ -88944,7 +88944,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 把用戶端的密鑰保存在這台電腦的機密中。你的大副和船員永遠看不到它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥé çļîéñţ'š šéçŕéţ îñ Šéçŕéţš öñ ţĥîš çöɱþûţéŕ. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ñéṽéŕ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ķééþš ţĥé çļîéñţ'š šéçŕéţ îñ Šéçŕéţš öñ ţĥîš çöɱþûţéŕ. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ñéṽéŕ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew keeps the client's secret in Secrets on this computer. Your first mate and your crew never see it.‬`;
     }
@@ -89068,7 +89068,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `輸入任意名稱，例如 Miko Crew。`;
       case "en-XA":
-        return `[Ţýþé áñý ñáɱé, šûçĥ áš Îñƒîñîţáŕý. ~~~~~~~~~~~~]`;
+        return `[Ţýþé áñý ñáɱé, šûçĥ áš Ṁîķö Çŕéŵ. ~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Type any name, such as Miko Crew.‬`;
     }
@@ -89443,7 +89443,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `按「在 Google Cloud 中開啟」，然後在 Google 的頁面上按 Next 和 Enable。你回來時，Miko Crew 會再次檢查。`;
       case "en-XA":
-        return `[Þŕéšš Ţûŕñ öñ îñ Ĝööĝļé Çļöûð, ţĥéñ Ñéẋţ áñð Éñáƀļé öñ Ĝööĝļé'š þáĝé. Îñƒîñîţáŕý çĥéçķš áĝáîñ ŵĥéñ ýöû çöɱé ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéšš Ţûŕñ öñ îñ Ĝööĝļé Çļöûð, ţĥéñ Ñéẋţ áñð Éñáƀļé öñ Ĝööĝļé'š þáĝé. Ṁîķö Çŕéŵ çĥéçķš áĝáîñ ŵĥéñ ýöû çöɱé ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Press Turn on in Google Cloud, then Next and Enable on Google's page. Miko Crew checks again when you come back.‬`;
     }
@@ -89754,7 +89754,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `新命令會收到已儲存的金鑰。Miko Crew 會重新檢查動作並清除先前的核准。 儲存後，請在設定 → 自動化中重新連接受影響的事件規則和等待條件。`;
       case "en-XA":
-        return `[Ţĥé ñéŵ çöɱɱáñð ŕéçéîṽéš ţĥé šáṽéð ķéýš. Îñƒîñîţáŕý çĥéçķš îţš áçţîöñš áĝáîñ áñð çļéáŕš þŕîöŕ áþþŕöṽáļš. Ŕéçöññéçţ áƒƒéçţéð éṽéñţ ŕûļéš áñð ĥöļðš îñ Šéţţîñĝš → Åûţöɱáţîöñ áƒţéŕ šáṽîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ñéŵ çöɱɱáñð ŕéçéîṽéš ţĥé šáṽéð ķéýš. Ṁîķö Çŕéŵ çĥéçķš îţš áçţîöñš áĝáîñ áñð çļéáŕš þŕîöŕ áþþŕöṽáļš. Ŕéçöññéçţ áƒƒéçţéð éṽéñţ ŕûļéš áñð ĥöļðš îñ Šéţţîñĝš → Åûţöɱáţîöñ áƒţéŕ šáṽîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The new command receives the saved keys. Miko Crew checks its actions again and clears prior approvals. Reconnect affected event rules and holds in Settings → Automation after saving.‬`;
     }
@@ -90191,7 +90191,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 不允許 Miko Crew 自行註冊來登入。請在那裡註冊你自己的 App，然後在 MCP 伺服器表單的「使用你自己的 App」中用它的 ID 連線。`;
       case "en-XA":
-        return `[${name} ðöéš ñöţ ļéţ Îñƒîñîţáŕý ŕéĝîšţéŕ îţšéļƒ ţö šîĝñ îñ. Ŕéĝîšţéŕ áñ áþþ öƒ ýöûŕ öŵñ ţĥéŕé, ţĥéñ çöññéçţ ŵîţĥ îţš ÎÐ ûñðéŕ “Ûšé áñ áþþ öƒ ýöûŕ öŵñ” îñ ţĥé ṀÇÞ šéŕṽéŕ ƒöŕɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ðöéš ñöţ ļéţ Ṁîķö Çŕéŵ ŕéĝîšţéŕ îţšéļƒ ţö šîĝñ îñ. Ŕéĝîšţéŕ áñ áþþ öƒ ýöûŕ öŵñ ţĥéŕé, ţĥéñ çöññéçţ ŵîţĥ îţš ÎÐ ûñðéŕ “Ûšé áñ áþþ öƒ ýöûŕ öŵñ” îñ ţĥé ṀÇÞ šéŕṽéŕ ƒöŕɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${name}‮ does not let Miko Crew register itself to sign in. Register an app of your own there, then connect with its ID under “Use an app of your own” in the MCP server form.‬`;
     }
@@ -90440,7 +90440,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `適用於不允許 App 自行註冊的伺服器。在那裡用這個返回位址註冊一個 App，然後輸入它的 ID，有用戶端密碼的話也一併輸入。Miko Crew 會把用戶端密碼保存在機密中。`;
       case "en-XA":
-        return `[Ƒöŕ á šéŕṽéŕ ţĥáţ ļéţš ñö áþþ ŕéĝîšţéŕ îţšéļƒ. Ŕéĝîšţéŕ áñ áþþ ţĥéŕé ŵîţĥ ţĥîš ŕéţûŕñ áððŕéšš, ţĥéñ éñţéŕ îţš ÎÐ, áñð îţš šéçŕéţ îƒ îţ ĥáš öñé. Îñƒîñîţáŕý ķééþš ţĥé šéçŕéţ îñ Šéçŕéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ƒöŕ á šéŕṽéŕ ţĥáţ ļéţš ñö áþþ ŕéĝîšţéŕ îţšéļƒ. Ŕéĝîšţéŕ áñ áþþ ţĥéŕé ŵîţĥ ţĥîš ŕéţûŕñ áððŕéšš, ţĥéñ éñţéŕ îţš ÎÐ, áñð îţš šéçŕéţ îƒ îţ ĥáš öñé. Ṁîķö Çŕéŵ ķééþš ţĥé šéçŕéţ îñ Šéçŕéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮For a server that lets no app register itself. Register an app there with this return address, then enter its ID, and its secret if it has one. Miko Crew keeps the secret in Secrets.‬`;
     }
@@ -90505,7 +90505,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 的登入頁面在 ${page}，但它的文件會把你 App 的代碼和用戶端密碼傳送到另一個網站 ${token}。對於跨網站的登入，Miko Crew 不使用你自己的 App。`;
       case "en-XA":
-        return `[${name}'š šîĝñ-îñ þáĝé îš áţ ${page}, ƀûţ îţš ðöçûɱéñţš šéñð ýöûŕ áþþ'š çöðé áñð šéçŕéţ ţö ${token}, áñöţĥéŕ šîţé. Îñƒîñîţáŕý ðöéš ñöţ ûšé áñ áþþ öƒ ýöûŕ öŵñ ŵîţĥ á šîĝñ-îñ šþļîţ áçŕöšš šîţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name}'š šîĝñ-îñ þáĝé îš áţ ${page}, ƀûţ îţš ðöçûɱéñţš šéñð ýöûŕ áþþ'š çöðé áñð šéçŕéţ ţö ${token}, áñöţĥéŕ šîţé. Ṁîķö Çŕéŵ ðöéš ñöţ ûšé áñ áþþ öƒ ýöûŕ öŵñ ŵîţĥ á šîĝñ-îñ šþļîţ áçŕöšš šîţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${name}‮'s sign-in page is at ‬${page}‮, but its documents send your app's code and secret to ‬${token}‮, another site. Miko Crew does not use an app of your own with a sign-in split across sites.‬`;
     }
@@ -90695,7 +90695,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 沒有允許 Miko Crew 自行註冊來登入（狀態 ${status}）。它可能需要你自己的 App：請在那裡註冊一個，然後在 MCP 伺服器表單的「使用你自己的 App」中用它的 ID 連線。`;
       case "en-XA":
-        return `[${name} ðîð ñöţ ļéţ Îñƒîñîţáŕý ŕéĝîšţéŕ îţšéļƒ ţö šîĝñ îñ (šţáţûš ${status}). Îţ ɱáý ñééð áñ áþþ öƒ ýöûŕ öŵñ: ŕéĝîšţéŕ öñé ţĥéŕé, ţĥéñ çöññéçţ ŵîţĥ îţš ÎÐ ûñðéŕ “Ûšé áñ áþþ öƒ ýöûŕ öŵñ” îñ ţĥé ṀÇÞ šéŕṽéŕ ƒöŕɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ðîð ñöţ ļéţ Ṁîķö Çŕéŵ ŕéĝîšţéŕ îţšéļƒ ţö šîĝñ îñ (šţáţûš ${status}). Îţ ɱáý ñééð áñ áþþ öƒ ýöûŕ öŵñ: ŕéĝîšţéŕ öñé ţĥéŕé, ţĥéñ çöññéçţ ŵîţĥ îţš ÎÐ ûñðéŕ “Ûšé áñ áþþ öƒ ýöûŕ öŵñ” îñ ţĥé ṀÇÞ šéŕṽéŕ ƒöŕɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${name}‮ did not let Miko Crew register itself to sign in (status ‬${status}‮). It may need an app of your own: register one there, then connect with its ID under “Use an app of your own” in the MCP server form.‬`;
     }
@@ -90759,7 +90759,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會續期你的 ${name} 登入，讓它的工具繼續可用。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŕéñéŵš ýöûŕ ${name} šîĝñ-îñ šö îţš ţööļš ķééþ ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ŕéñéŵš ýöûŕ ${name} šîĝñ-îñ šö îţš ţööļš ķééþ ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew renews your ‬${name}‮ sign-in so its tools keep working.‬`;
     }
@@ -90855,7 +90855,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會讓 ${name} 忘記你移除的登入。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ţéļļš ${name} ţö ƒöŕĝéţ ţĥé šîĝñ-îñ ýöû ŕéɱöṽéð. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ţéļļš ${name} ţö ƒöŕĝéţ ţĥé šîĝñ-îñ ýöû ŕéɱöṽéð. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew tells ‬${name}‮ to forget the sign-in you removed.‬`;
     }
@@ -91013,7 +91013,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 用你 App 的用戶端密碼完成你的 ${name} 登入。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ƒîñîšĥéš ýöûŕ ${name} šîĝñ-îñ ŵîţĥ ýöûŕ áþþ'š šéçŕéţ. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ƒîñîšĥéš ýöûŕ ${name} šîĝñ-îñ ŵîţĥ ýöûŕ áþþ'š šéçŕéţ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew finishes your ‬${name}‮ sign-in with your app's secret.‬`;
     }
@@ -91140,7 +91140,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Mollie 授予了寫入權限（${scopes}）。Miko Crew 僅以唯讀方式連線 Mollie，因此已拒絕此次登入且未儲存任何內容。`;
       case "en-XA":
-        return `[Ṁöļļîé ĝŕáñţéð ŵŕîţé þéŕɱîššîöñ (${scopes}). Îñƒîñîţáŕý çöññéçţš Ṁöļļîé ŕéáð-öñļý, šö ţĥîš šîĝñ-îñ ŵáš ŕéƒûšéð áñð ñöţĥîñĝ ŵáš šáṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁöļļîé ĝŕáñţéð ŵŕîţé þéŕɱîššîöñ (${scopes}). Ṁîķö Çŕéŵ çöññéçţš Ṁöļļîé ŕéáð-öñļý, šö ţĥîš šîĝñ-îñ ŵáš ŕéƒûšéð áñð ñöţĥîñĝ ŵáš šáṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Mollie granted write permission (‬${scopes}‮). Miko Crew connects Mollie read-only, so this sign-in was refused and nothing was saved.‬`;
     }
@@ -91203,7 +91203,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `閒置 10 分鐘或鎖定後，1Password 會請你再次核准 Miko Crew。儘管 1Password 授予它整個帳戶的存取權，Miko Crew 只會讀取你連結的項目。`;
       case "en-XA":
-        return `[1Þáššŵöŕð ášķš ýöû ţö áþþŕöṽé Îñƒîñîţáŕý áĝáîñ áƒţéŕ 10 îðļé ɱîñûţéš öŕ á ļöçķ. Îñƒîñîţáŕý ŕéáðš öñļý ţĥé îţéɱš ýöû ļîñķ, áļţĥöûĝĥ 1Þáššŵöŕð ĝŕáñţš îţ ýöûŕ ŵĥöļé áççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[1Þáššŵöŕð ášķš ýöû ţö áþþŕöṽé Ṁîķö Çŕéŵ áĝáîñ áƒţéŕ 10 îðļé ɱîñûţéš öŕ á ļöçķ. Ṁîķö Çŕéŵ ŕéáðš öñļý ţĥé îţéɱš ýöû ļîñķ, áļţĥöûĝĥ 1Þáššŵöŕð ĝŕáñţš îţ ýöûŕ ŵĥöļé áççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮1Password asks you to approve Miko Crew again after 10 idle minutes or a lock. Miko Crew reads only the items you link, although 1Password grants it your whole account.‬`;
     }
@@ -91235,7 +91235,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 ${computer} 上的 1Password 應用程式中，開啟 Settings → Developer 並開啟 Integrate with other apps。接著 1Password 會請你核准 Miko Crew，閒置 10 分鐘或鎖定後會再次詢問。Miko Crew 絕不保存你的密碼或 Secret Key。`;
       case "en-XA":
-        return `[Îñ ţĥé 1Þáššŵöŕð áþþ öñ ${computer}, öþéñ Šéţţîñĝš → Ðéṽéļöþéŕ áñð ţûŕñ öñ Îñţéĝŕáţé ŵîţĥ öţĥéŕ áþþš. 1Þáššŵöŕð ţĥéñ ášķš ýöû ţö áþþŕöṽé Îñƒîñîţáŕý, áñð ášķš áĝáîñ áƒţéŕ 10 îðļé ɱîñûţéš öŕ á ļöçķ. Îñƒîñîţáŕý ñéṽéŕ ķééþš ýöûŕ þáššŵöŕð öŕ Šéçŕéţ Ķéý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñ ţĥé 1Þáššŵöŕð áþþ öñ ${computer}, öþéñ Šéţţîñĝš → Ðéṽéļöþéŕ áñð ţûŕñ öñ Îñţéĝŕáţé ŵîţĥ öţĥéŕ áþþš. 1Þáššŵöŕð ţĥéñ ášķš ýöû ţö áþþŕöṽé Ṁîķö Çŕéŵ, áñð ášķš áĝáîñ áƒţéŕ 10 îðļé ɱîñûţéš öŕ á ļöçķ. Ṁîķö Çŕéŵ ñéṽéŕ ķééþš ýöûŕ þáššŵöŕð öŕ Šéçŕéţ Ķéý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮In the 1Password app on ‬${computer}‮, open Settings → Developer and turn on Integrate with other apps. 1Password then asks you to approve Miko Crew, and asks again after 10 idle minutes or a lock. Miko Crew never keeps your password or Secret Key.‬`;
     }
@@ -94094,7 +94094,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `透過你自己租用戶或 Microsoft 帳戶中的應用程式註冊連接 Microsoft Outlook。Miko Crew 從不要求寄送郵件的權限，連接後每個動作都有自己的開關。`;
       case "en-XA":
-        return `[Çöññéçţ Ṁîçŕöšöƒţ Öûţļööķ ţĥŕöûĝĥ áñ áþþ ŕéĝîšţŕáţîöñ îñ ýöûŕ öŵñ ţéñáñţ öŕ Ṁîçŕöšöƒţ áççöûñţ. Îñƒîñîţáŕý ñéṽéŕ ášķš ƒöŕ þéŕɱîššîöñ ţö šéñð ɱáîļ, áñð éáçĥ áçţîöñ ĝéţš îţš öŵñ šŵîţçĥ áƒţéŕŵáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöññéçţ Ṁîçŕöšöƒţ Öûţļööķ ţĥŕöûĝĥ áñ áþþ ŕéĝîšţŕáţîöñ îñ ýöûŕ öŵñ ţéñáñţ öŕ Ṁîçŕöšöƒţ áççöûñţ. Ṁîķö Çŕéŵ ñéṽéŕ ášķš ƒöŕ þéŕɱîššîöñ ţö šéñð ɱáîļ, áñð éáçĥ áçţîöñ ĝéţš îţš öŵñ šŵîţçĥ áƒţéŕŵáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Connect Microsoft Outlook through an app registration in your own tenant or Microsoft account. Miko Crew never asks for permission to send mail, and each action gets its own switch afterward.‬`;
     }
@@ -94250,7 +94250,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 Miko Crew 中的名稱`;
       case "en-XA":
-        return `[Ñáɱé îñ Îñƒîñîţáŕý ~~~~~~]`;
+        return `[Ñáɱé îñ Ṁîķö Çŕéŵ ~~~~~~]`;
       case "ar-XB":
         return `‮Name in Miko Crew‬`;
     }
@@ -94343,7 +94343,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 把你的 Microsoft 登入保存在這台電腦的機密中。你的大副和船員永遠看不到它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ýöûŕ Ṁîçŕöšöƒţ šîĝñ-îñ îñ Šéçŕéţš öñ ţĥîš çöɱþûţéŕ. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ñéṽéŕ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ķééþš ýöûŕ Ṁîçŕöšöƒţ šîĝñ-îñ îñ Šéçŕéţš öñ ţĥîš çöɱþûţéŕ. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ñéṽéŕ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew keeps your Microsoft sign-in in Secrets on this computer. Your first mate and your crew never see it.‬`;
     }
@@ -94937,7 +94937,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `未登入 ${name}。你可以關閉此分頁，回到 Miko Crew。`;
       case "en-XA":
-        return `[Ñöţ šîĝñéð îñ ţö ${name}. Ýöû çáñ çļöšé ţĥîš ţáƀ áñð ĝö ƀáçķ ţö Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöţ šîĝñéð îñ ţö ${name}. Ýöû çáñ çļöšé ţĥîš ţáƀ áñð ĝö ƀáçķ ţö Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Not signed in to ‬${name}‮. You can close this tab and go back to Miko Crew.‬`;
     }
@@ -94969,7 +94969,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `返回 Miko Crew 完成 ${name} 的連線。你可以關閉此分頁。`;
       case "en-XA":
-        return `[Ŕéţûŕñ ţö Îñƒîñîţáŕý ţö ƒîñîšĥ çöññéçţîñĝ ${name}. Ýöû çáñ çļöšé ţĥîš ţáƀ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéţûŕñ ţö Ṁîķö Çŕéŵ ţö ƒîñîšĥ çöññéçţîñĝ ${name}. Ýöû çáñ çļöšé ţĥîš ţáƀ. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Return to Miko Crew to finish connecting ‬${name}‮. You can close this tab.‬`;
     }
@@ -95001,7 +95001,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已登入 ${name}。你可以關閉此分頁，回到 Miko Crew。`;
       case "en-XA":
-        return `[Šîĝñéð îñ ţö ${name}. Ýöû çáñ çļöšé ţĥîš ţáƀ áñð ĝö ƀáçķ ţö Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šîĝñéð îñ ţö ${name}. Ýöû çáñ çļöšé ţĥîš ţáƀ áñð ĝö ƀáçķ ţö Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Signed in to ‬${name}‮. You can close this tab and go back to Miko Crew.‬`;
     }
@@ -95128,7 +95128,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 透過你的團隊在 Slack 頁面上建立的應用程式連線，頁面由 Miko Crew 填好。之後它的工具會在卡片上詢問你，直到你選擇一律允許。`;
       case "en-XA":
-        return `[${name} çöññéçţš ţĥŕöûĝĥ áñ áþþ ýöûŕ ţéáɱ ɱáķéš öñ Šļáçķ'š þáĝé, ŵĥîçĥ Îñƒîñîţáŕý ƒîļļš îñ. Îţš ţööļš ţĥéñ ášķ ýöû öñ á çáŕð ûñţîļ ýöû çĥööšé Åļŵáýš áļļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} çöññéçţš ţĥŕöûĝĥ áñ áþþ ýöûŕ ţéáɱ ɱáķéš öñ Šļáçķ'š þáĝé, ŵĥîçĥ Ṁîķö Çŕéŵ ƒîļļš îñ. Îţš ţööļš ţĥéñ ášķ ýöû öñ á çáŕð ûñţîļ ýöû çĥööšé Åļŵáýš áļļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${name}‮ connects through an app your team makes on Slack's page, which Miko Crew fills in. Its tools then ask you on a card until you choose Always allow.‬`;
     }
@@ -95314,7 +95314,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Slack 只透過在你的工作區中建立的應用程式接入 Miko Crew 這樣的應用程式。Slack 的頁面會預先填好，大約需要兩分鐘。`;
       case "en-XA":
-        return `[Šļáçķ ļéţš áñ áþþ ļîķé Îñƒîñîţáŕý îñ öñļý ţĥŕöûĝĥ áñ áþþ ɱáðé îñ ýöûŕ ŵöŕķšþáçé. Šļáçķ'š þáĝé áŕŕîṽéš ƒîļļéð îñ, áñð îţ ţáķéš áƀöûţ ţŵö ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šļáçķ ļéţš áñ áþþ ļîķé Ṁîķö Çŕéŵ îñ öñļý ţĥŕöûĝĥ áñ áþþ ɱáðé îñ ýöûŕ ŵöŕķšþáçé. Šļáçķ'š þáĝé áŕŕîṽéš ƒîļļéð îñ, áñð îţ ţáķéš áƀöûţ ţŵö ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Slack lets an app like Miko Crew in only through an app made in your workspace. Slack's page arrives filled in, and it takes about two minutes.‬`;
     }
@@ -95345,7 +95345,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 Miko Crew 中的名稱`;
       case "en-XA":
-        return `[Ñáɱé îñ Îñƒîñîţáŕý ~~~~~~]`;
+        return `[Ñáɱé îñ Ṁîķö Çŕéŵ ~~~~~~]`;
       case "ar-XB":
         return `‮Name in Miko Crew‬`;
     }
@@ -95407,7 +95407,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 把 Client Secret 保存在這台電腦的機密中。你的大副和船員永遠看不到它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥé Çļîéñţ Šéçŕéţ îñ Šéçŕéţš öñ ţĥîš çöɱþûţéŕ. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ñéṽéŕ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ķééþš ţĥé Çļîéñţ Šéçŕéţ îñ Šéçŕéţš öñ ţĥîš çöɱþûţéŕ. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ñéṽéŕ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew keeps the Client Secret in Secrets on this computer. Your first mate and your crew never see it.‬`;
     }
@@ -95531,7 +95531,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `按下開啟 Slack 的頁面，選擇你的工作區，然後按 Create。Miko Crew 填好的內容保持不變。`;
       case "en-XA":
-        return `[Þŕéšš Öþéñ Šļáçķ'š þáĝé, çĥööšé ýöûŕ ŵöŕķšþáçé áñð þŕéšš Çŕéáţé. Ļéáṽé ŵĥáţ Îñƒîñîţáŕý ƒîļļéð îñ áš îţ îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéšš Öþéñ Šļáçķ'š þáĝé, çĥööšé ýöûŕ ŵöŕķšþáçé áñð þŕéšš Çŕéáţé. Ļéáṽé ŵĥáţ Ṁîķö Çŕéŵ ƒîļļéð îñ áš îţ îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Press Open Slack's page, choose your workspace and press Create. Leave what Miko Crew filled in as it is.‬`;
     }
@@ -97163,7 +97163,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 在這裡請求許可：${asksTo}。執行 allow 來允許，或在 Miko Crew 視窗中回答。`;
       case "en-XA":
-        return `[${device} ášķš ƒöŕ á ýéš ĥéŕé: ${asksTo}. Ŕûñ áļļöŵ ţö ļéţ îţ, öŕ áñšŵéŕ îñ Îñƒîñîţáŕý’š ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${device} ášķš ƒöŕ á ýéš ĥéŕé: ${asksTo}. Ŕûñ áļļöŵ ţö ļéţ îţ, öŕ áñšŵéŕ îñ Ṁîķö Çŕéŵ’š ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${device}‮ asks for a yes here: ‬${asksTo}‮. Run allow to let it, or answer in Miko Crew’s window.‬`;
     }
@@ -97335,7 +97335,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 沒有在這台電腦上執行工作，所以這裡沒有任何請求許可。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý îš ñöţ ŕûññîñĝ ŵöŕķ öñ ţĥîš çöɱþûţéŕ, šö ñöţĥîñĝ ášķš ƒöŕ á ýéš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ îš ñöţ ŕûññîñĝ ŵöŕķ öñ ţĥîš çöɱþûţéŕ, šö ñöţĥîñĝ ášķš ƒöŕ á ýéš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew is not running work on this computer, so nothing asks for a yes here.‬`;
     }
@@ -97464,7 +97464,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已允許 ${device} 在此將 Miko Crew 從 ${from} 更新到 ${to}，僅限這一次。`;
       case "en-XA":
-        return `[Åļļöŵéð ${device} ţö ûþðáţé Îñƒîñîţáŕý ĥéŕé ƒŕöɱ ${from} ţö ${to}, ţĥîš öñçé. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åļļöŵéð ${device} ţö ûþðáţé Ṁîķö Çŕéŵ ĥéŕé ƒŕöɱ ${from} ţö ${to}, ţĥîš öñçé. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Allowed ‬${device}‮ to update Miko Crew here from ‬${from}‮ to ‬${to}‮, this once.‬`;
     }
@@ -97776,7 +97776,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦上的 Miko Crew 沒有收到回答。請重試。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ ðîð ñöţ ţáķé ţĥé áñšŵéŕ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ öñ ţĥîš çöɱþûţéŕ ðîð ñöţ ţáķé ţĥé áñšŵéŕ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew on this computer did not take the answer. Try again.‬`;
     }
@@ -97808,7 +97808,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${computer} 上沒有執行 Miko Crew，所以那裡無法向那裡的人請求許可。請在那裡啟動 Miko Crew，然後再次更新。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý îš ñöţ ŕûññîñĝ öñ ${computer}, šö ñöţĥîñĝ ţĥéŕé çáñ ášķ îţš þéŕšöñ ƒöŕ á ýéš. Šţáŕţ Îñƒîñîţáŕý ţĥéŕé, ţĥéñ ûþðáţé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ îš ñöţ ŕûññîñĝ öñ ${computer}, šö ñöţĥîñĝ ţĥéŕé çáñ ášķ îţš þéŕšöñ ƒöŕ á ýéš. Šţáŕţ Ṁîķö Çŕéŵ ţĥéŕé, ţĥéñ ûþðáţé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew is not running on ‬${computer}‮, so nothing there can ask its person for a yes. Start Miko Crew there, then update again.‬`;
     }
@@ -97967,7 +97967,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `把這裡的 Miko Crew 從 ${from} 更新到 ${to}`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý ĥéŕé ƒŕöɱ ${from} ţö ${to} ~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ ĥéŕé ƒŕöɱ ${from} ţö ${to} ~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew here from ‬${from}‮ to ‬${to}`;
     }
@@ -97998,7 +97998,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那台電腦前的人允許這次更新之前，那裡的 Miko Crew 保持不變。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ţĥéŕé šţáýš áš îţ îš ûñţîļ ţĥé þéŕšöñ áţ ţĥáţ çöɱþûţéŕ áļļöŵš ţĥîš ûþðáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ţĥéŕé šţáýš áš îţ îš ûñţîļ ţĥé þéŕšöñ áţ ţĥáţ çöɱþûţéŕ áļļöŵš ţĥîš ûþðáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew there stays as it is until the person at that computer allows this update.‬`;
     }
@@ -98402,7 +98402,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 的新功能`;
       case "en-XA":
-        return `[Ŵĥáţ’š Ñéŵ îñ Îñƒîñîţáŕý ~~~~~~~~]`;
+        return `[Ŵĥáţ’š Ñéŵ îñ Ṁîķö Çŕéŵ ~~~~~~~~]`;
       case "ar-XB":
         return `‮What’s New in Miko Crew‬`;
     }
@@ -98712,7 +98712,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這張卡片是由較早版本的 Miko Crew 顯示的。卡片重新顯示後，合併按鈕會回來。變更本身沒有變化。`;
       case "en-XA":
-        return `[Åñ éáŕļîéŕ ṽéŕšîöñ öƒ Îñƒîñîţáŕý šĥöŵéð ţĥîš çáŕð. Ṁéŕĝé ŕéţûŕñš ŵĥéñ ţĥîš çáŕð îš šĥöŵñ áĝáîñ. Ţĥé çĥáñĝé îţšéļƒ ðîð ñöţ ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñ éáŕļîéŕ ṽéŕšîöñ öƒ Ṁîķö Çŕéŵ šĥöŵéð ţĥîš çáŕð. Ṁéŕĝé ŕéţûŕñš ŵĥéñ ţĥîš çáŕð îš šĥöŵñ áĝáîñ. Ţĥé çĥáñĝé îţšéļƒ ðîð ñöţ ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮An earlier version of Miko Crew showed this card. Merge returns when this card is shown again. The change itself did not move.‬`;
     }
@@ -98867,7 +98867,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這張卡片是由較早版本的 Miko Crew 顯示的，所以我沒有合併。卡片重新顯示後，合併按鈕會回來。`;
       case "en-XA":
-        return `[Åñ éáŕļîéŕ ṽéŕšîöñ öƒ Îñƒîñîţáŕý šĥöŵéð ţĥîš çáŕð, šö Î ðîð ñöţ ɱéŕĝé. Ṁéŕĝé ŕéţûŕñš ŵĥéñ ţĥé çáŕð îš šĥöŵñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñ éáŕļîéŕ ṽéŕšîöñ öƒ Ṁîķö Çŕéŵ šĥöŵéð ţĥîš çáŕð, šö Î ðîð ñöţ ɱéŕĝé. Ṁéŕĝé ŕéţûŕñš ŵĥéñ ţĥé çáŕð îš šĥöŵñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮An earlier version of Miko Crew showed this card, so I did not merge. Merge returns when the card is shown again.‬`;
     }
@@ -102937,7 +102937,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${setting}屬於執行大副的那台電腦。請在那台電腦的 Miko Crew 視窗中變更。沒有任何更改。`;
       case "en-XA":
-        return `[${setting} šţáýš ŵîţĥ ţĥé çöɱþûţéŕ ýöûŕ ƒîŕšţ ɱáţé ŕûñš öñ. Çĥáñĝé îţ îñ Îñƒîñîţáŕý'š ŵîñðöŵ ţĥéŕé. Ñöţĥîñĝ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${setting} šţáýš ŵîţĥ ţĥé çöɱþûţéŕ ýöûŕ ƒîŕšţ ɱáţé ŕûñš öñ. Çĥáñĝé îţ îñ Ṁîķö Çŕéŵ'š ŵîñðöŵ ţĥéŕé. Ñöţĥîñĝ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${setting}‮ stays with the computer your first mate runs on. Change it in Miko Crew's window there. Nothing was changed.‬`;
     }
@@ -105412,7 +105412,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `等這裡和你的大副所在的電腦上的 Miko Crew 版本相同後，這個面板就會開啟。`;
       case "en-XA":
-        return `[Ţĥîš þáñéļ öþéñš öñçé Îñƒîñîţáŕý ĥéŕé áñð öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš áŕé öñ ţĥé šáɱé ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš þáñéļ öþéñš öñçé Ṁîķö Çŕéŵ ĥéŕé áñð öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš áŕé öñ ţĥé šáɱé ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮This panel opens once Miko Crew here and on the computer where your first mate lives are on the same version.‬`;
     }
@@ -120543,7 +120543,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法確認這份程式的安裝方式`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ çöñƒîŕɱ ĥöŵ ţĥîš çöþý ŵáš îñšţáļļéð ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ çöñƒîŕɱ ĥöŵ ţĥîš çöþý ŵáš îñšţáļļéð ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not confirm how this copy was installed‬`;
     }
@@ -125541,7 +125541,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 已重設。下次開啟時會顯示歡迎畫面。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý îš ŕéšéţ. Îţ öþéñš öñ ţĥé ŵéļçöɱé šçŕééñ ñéẋţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ îš ŕéšéţ. Îţ öþéñš öñ ţĥé ŵéļçöɱé šçŕééñ ñéẋţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew is reset. It opens on the welcome screen next time.‬`;
     }
@@ -125572,7 +125572,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `確認是你本人後，刪除 Miko Crew 在這裡保存的一切。`;
       case "en-XA":
-        return `[Ðéļéţéš éṽéŕýţĥîñĝ Îñƒîñîţáŕý ķééþš ĥéŕé, öñçé ýöû çöñƒîŕɱ îţ îš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ðéļéţéš éṽéŕýţĥîñĝ Ṁîķö Çŕéŵ ķééþš ĥéŕé, öñçé ýöû çöñƒîŕɱ îţ îš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Deletes everything Miko Crew keeps here, once you confirm it is you.‬`;
     }
@@ -125634,7 +125634,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦無法在這裡確認是你本人，所以沒有重設任何內容。請使用「設定 → 一般」中的「重設 Miko Crew」，或 Miko Crew 無法開啟時顯示的畫面。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ çöñƒîŕɱ îţ îš ýöû ĥéŕé, šö ñöţĥîñĝ ŵáš ŕéšéţ. Ûšé Ŕéšéţ Îñƒîñîţáŕý îñ Šéţţîñĝš → Ĝéñéŕáļ, öŕ öñ ţĥé šçŕééñ Îñƒîñîţáŕý šĥöŵš ŵĥéñ îţ çáññöţ öþéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáññöţ çöñƒîŕɱ îţ îš ýöû ĥéŕé, šö ñöţĥîñĝ ŵáš ŕéšéţ. Ûšé Ŕéšéţ Ṁîķö Çŕéŵ îñ Šéţţîñĝš → Ĝéñéŕáļ, öŕ öñ ţĥé šçŕééñ Ṁîķö Çŕéŵ šĥöŵš ŵĥéñ îţ çáññöţ öþéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮This computer cannot confirm it is you here, so nothing was reset. Use Reset Miko Crew in Settings → General, or on the screen Miko Crew shows when it cannot open.‬`;
     }
@@ -125665,7 +125665,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 正在這台電腦上開啟，所以沒有重設任何內容。請使用「設定 → 一般」中的「重設 Miko Crew」，或結束 Miko Crew 後再執行一次。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý îš öþéñ öñ ţĥîš çöɱþûţéŕ, šö ñöţĥîñĝ ŵáš ŕéšéţ. Ûšé Ŕéšéţ Îñƒîñîţáŕý îñ Šéţţîñĝš → Ĝéñéŕáļ, öŕ ǫûîţ Îñƒîñîţáŕý áñð ŕûñ ţĥîš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ îš öþéñ öñ ţĥîš çöɱþûţéŕ, šö ñöţĥîñĝ ŵáš ŕéšéţ. Ûšé Ŕéšéţ Ṁîķö Çŕéŵ îñ Šéţţîñĝš → Ĝéñéŕáļ, öŕ ǫûîţ Ṁîķö Çŕéŵ áñð ŕûñ ţĥîš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew is open on this computer, so nothing was reset. Use Reset Miko Crew in Settings → General, or quit Miko Crew and run this again.‬`;
     }
@@ -125696,7 +125696,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在這台電腦上重設 Miko Crew。`;
       case "en-XA":
-        return `[Ŕéšéţ Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~]`;
+        return `[Ŕéšéţ Ṁîķö Çŕéŵ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Reset Miko Crew on this computer.‬`;
     }
@@ -125728,7 +125728,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 ${home} 和這台電腦上重設 Miko Crew。`;
       case "en-XA":
-        return `[Ŕéšéţ Îñƒîñîţáŕý öñ ${home} áñð ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~]`;
+        return `[Ŕéšéţ Ṁîķö Çŕéŵ öñ ${home} áñð ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Reset Miko Crew on ‬${home}‮ and this computer.‬`;
     }
@@ -125760,7 +125760,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 ${home} 和這台電腦上重設 Miko Crew`;
       case "en-XA":
-        return `[ŕéšéţ Îñƒîñîţáŕý öñ ${home} áñð ţĥîš çöɱþûţéŕ ~~~~~~~~~~~~~]`;
+        return `[ŕéšéţ Ṁîķö Çŕéŵ öñ ${home} áñð ţĥîš çöɱþûţéŕ ~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮reset Miko Crew on ‬${home}‮ and this computer‬`;
     }
@@ -125791,7 +125791,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在這台電腦上重設 Miko Crew`;
       case "en-XA":
-        return `[ŕéšéţ Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ ~~~~~~~~~~~]`;
+        return `[ŕéšéţ Ṁîķö Çŕéŵ öñ ţĥîš çöɱþûţéŕ ~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮reset Miko Crew on this computer‬`;
     }
@@ -125853,7 +125853,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請再試一次，或重設 Miko Crew，像剛安裝時一樣重新開始。`;
       case "en-XA":
-        return `[Ţŕý áĝáîñ, öŕ ŕéšéţ Îñƒîñîţáŕý ţö šţáŕţ öṽéŕ áš îƒ ĵûšţ îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţŕý áĝáîñ, öŕ ŕéšéţ Ṁîķö Çŕéŵ ţö šţáŕţ öṽéŕ áš îƒ ĵûšţ îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Try again, or reset Miko Crew to start over as if just installed.‬`;
     }
@@ -125884,7 +125884,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法啟動`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ šţáŕţ ~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ šţáŕţ ~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not start‬`;
     }
@@ -125915,7 +125915,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `另一個程式正在使用 Miko Crew 的資料夾。請關閉它，然後再試一次。`;
       case "en-XA":
-        return `[Åñöţĥéŕ þŕöĝŕáɱ îš ûšîñĝ Îñƒîñîţáŕý'š ƒöļðéŕ. Çļöšé îţ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñöţĥéŕ þŕöĝŕáɱ îš ûšîñĝ Ṁîķö Çŕéŵ'š ƒöļðéŕ. Çļöšé îţ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Another program is using Miko Crew's folder. Close it, then try again.‬`;
     }
@@ -125946,7 +125946,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法完成重設`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ ƒîñîšĥ îţš ŕéšéţ ~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ ƒîñîšĥ îţš ŕéšéţ ~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not finish its reset‬`;
     }
@@ -126134,7 +126134,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `此電腦上的 Miko Crew 已重設，因此這次執行將徹底結束，下次 Miko Crew 會開啟歡迎畫面。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ĥéŕé ŵáš ŕéšéţ, šö ţĥîš ŕûñ éñðš ƒöŕ ĝööð, áñð Îñƒîñîţáŕý öþéñš öñ ţĥé ŵéļçöɱé šçŕééñ ñéẋţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ĥéŕé ŵáš ŕéšéţ, šö ţĥîš ŕûñ éñðš ƒöŕ ĝööð, áñð Ṁîķö Çŕéŵ öþéñš öñ ţĥé ŵéļçöɱé šçŕééñ ñéẋţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew here was reset, so this run ends for good, and Miko Crew opens on the welcome screen next time.‬`;
     }
@@ -127579,7 +127579,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `由 Miko Crew 自己提出，不是某項任務。`;
       case "en-XA":
-        return `[Åšķéð ƀý Îñƒîñîţáŕý îţšéļƒ, ñöţ ƀý á ţášķ. ~~~~~~~~~~~~~~]`;
+        return `[Åšķéð ƀý Ṁîķö Çŕéŵ îţšéļƒ, ñöţ ƀý á ţášķ. ~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Asked by Miko Crew itself, not by a task.‬`;
     }
@@ -127765,7 +127765,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `允許 Miko Crew 中顯示的這次機密使用，現在以及之後每次再被請求時。`;
       case "en-XA":
-        return `[Åļļöŵ ţĥé éẋáçţ Šéçŕéţš ûšé šĥöŵñ îñ Îñƒîñîţáŕý ñöŵ áñð éṽéŕý ţîɱé îţ îš ášķéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åļļöŵ ţĥé éẋáçţ Šéçŕéţš ûšé šĥöŵñ îñ Ṁîķö Çŕéŵ ñöŵ áñð éṽéŕý ţîɱé îţ îš ášķéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Allow the exact Secrets use shown in Miko Crew now and every time it is asked again.‬`;
     }
@@ -127828,7 +127828,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `允許一次 Miko Crew 中顯示的這次機密使用。`;
       case "en-XA":
-        return `[Åļļöŵ ţĥé éẋáçţ Šéçŕéţš ûšé šĥöŵñ îñ Îñƒîñîţáŕý öñçé. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Åļļöŵ ţĥé éẋáçţ Šéçŕéţš ûšé šĥöŵñ îñ Ṁîķö Çŕéŵ öñçé. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Allow the exact Secrets use shown in Miko Crew once.‬`;
     }
@@ -127970,7 +127970,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `允許 Miko Crew 中顯示的程式在其任務剩餘期間使用這些機密。`;
       case "en-XA":
-        return `[Åļļöŵ ţĥé þŕöĝŕáɱ šĥöŵñ îñ Îñƒîñîţáŕý ţö ûšé ţĥéšé šéçŕéţš ƒöŕ ţĥé ŕéšţ öƒ îţš ţášķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åļļöŵ ţĥé þŕöĝŕáɱ šĥöŵñ îñ Ṁîķö Çŕéŵ ţö ûšé ţĥéšé šéçŕéţš ƒöŕ ţĥé ŕéšţ öƒ îţš ţášķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Allow the program shown in Miko Crew to use these secrets for the rest of its task.‬`;
     }
@@ -129006,7 +129006,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `把 ${secrets} 交給 Miko Crew？`;
       case "en-XA":
-        return `[Ĝîṽé ${secrets} ţö Îñƒîñîţáŕý? ~~~~~~~]`;
+        return `[Ĝîṽé ${secrets} ţö Ṁîķö Çŕéŵ? ~~~~~~~]`;
       case "ar-XB":
         return `‮Give ‬${secrets}‮ to Miko Crew?‬`;
     }
@@ -129509,7 +129509,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這裡沒有輸入欄位？請在大副所在電腦上的 Miko Crew 回答這張卡片，或在這台電腦上更新 Miko Crew。`;
       case "en-XA":
-        return `[Ñö ƒîéļð šĥöŵš ĥéŕé? Åñšŵéŕ ţĥîš çáŕð îñ Îñƒîñîţáŕý öñ ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ, öŕ ûþðáţé Îñƒîñîţáŕý öñ ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö ƒîéļð šĥöŵš ĥéŕé? Åñšŵéŕ ţĥîš çáŕð îñ Ṁîķö Çŕéŵ öñ ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ, öŕ ûþðáţé Ṁîķö Çŕéŵ öñ ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮No field shows here? Answer this card in Miko Crew on the first mate's computer, or update Miko Crew on this one.‬`;
     }
@@ -131105,7 +131105,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會自己執行指令或讀取檔案，只保存你勾選的內容。這裡不會顯示任何值。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŕûñš ţĥé çöɱɱáñð öŕ ŕéáðš ţĥé ƒîļé îţšéļƒ áñð ķééþš öñļý ŵĥáţ ýöû ţîçķ. Ñö ṽáļûé îš šĥöŵñ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ŕûñš ţĥé çöɱɱáñð öŕ ŕéáðš ţĥé ƒîļé îţšéļƒ áñð ķééþš öñļý ŵĥáţ ýöû ţîçķ. Ñö ṽáļûé îš šĥöŵñ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew runs the command or reads the file itself and keeps only what you tick. No value is shown here.‬`;
     }
@@ -131309,7 +131309,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 在你允許的程式開始前關閉了`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çļöšéð ƀéƒöŕé ŵĥáţ ýöû áļļöŵéð çöûļð šţáŕţ ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çļöšéð ƀéƒöŕé ŵĥáţ ýöû áļļöŵéð çöûļð šţáŕţ ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew closed before what you allowed could start‬`;
     }
@@ -132035,7 +132035,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦無法確認變更，且沒有已配對並可核准使用的電腦開啟了 Miko Crew。請在其中一台上開啟 Miko Crew 或先配對一台，再在此處變更。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ çöñƒîŕɱ á çĥáñĝé, áñð ñö þáîŕéð çöɱþûţéŕ ţĥáţ áþþŕöṽéš ûšéš ĥáš Îñƒîñîţáŕý öþéñ. Öþéñ Îñƒîñîţáŕý öñ öñé, öŕ þáîŕ öñé, ţĥéñ çĥáñĝé ţĥîš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáññöţ çöñƒîŕɱ á çĥáñĝé, áñð ñö þáîŕéð çöɱþûţéŕ ţĥáţ áþþŕöṽéš ûšéš ĥáš Ṁîķö Çŕéŵ öþéñ. Öþéñ Ṁîķö Çŕéŵ öñ öñé, öŕ þáîŕ öñé, ţĥéñ çĥáñĝé ţĥîš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮This computer cannot confirm a change, and no paired computer that approves uses has Miko Crew open. Open Miko Crew on one, or pair one, then change this here.‬`;
     }
@@ -134054,9 +134054,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Åļļöŵ ţĥé ${count} éẋáçţ Šéçŕéţš ûšé šĥöŵñ îñ Îñƒîñîţáŕý ñöŵ áñð éṽéŕý ţîɱé îţ îš ášķéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Åļļöŵ ţĥé ${count} éẋáçţ Šéçŕéţš ûšé šĥöŵñ îñ Ṁîķö Çŕéŵ ñöŵ áñð éṽéŕý ţîɱé îţ îš ášķéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Åļļöŵ ţĥé ${count} éẋáçţ Šéçŕéţš ûšéš šĥöŵñ îñ Îñƒîñîţáŕý ñöŵ áñð éṽéŕý ţîɱé éáçĥ îš ášķéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Åļļöŵ ţĥé ${count} éẋáçţ Šéçŕéţš ûšéš šĥöŵñ îñ Ṁîķö Çŕéŵ ñöŵ áñð éṽéŕý ţîɱé éáçĥ îš ášķéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
@@ -134196,9 +134196,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Åļļöŵ ţĥé ${count} éẋáçţ Šéçŕéţš ûšé šĥöŵñ îñ Îñƒîñîţáŕý öñçé. ~~~~~~~~~~~~~~~~~~]`;
+            return `[Åļļöŵ ţĥé ${count} éẋáçţ Šéçŕéţš ûšé šĥöŵñ îñ Ṁîķö Çŕéŵ öñçé. ~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Åļļöŵ ţĥé ${count} éẋáçţ Šéçŕéţš ûšéš šĥöŵñ îñ Îñƒîñîţáŕý öñçé. ~~~~~~~~~~~~~~~~~~~]`;
+            return `[Åļļöŵ ţĥé ${count} éẋáçţ Šéçŕéţš ûšéš šĥöŵñ îñ Ṁîķö Çŕéŵ öñçé. ~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
@@ -134306,9 +134306,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Åļļöŵ ţĥé ${count} þŕöĝŕáɱ šĥöŵñ îñ Îñƒîñîţáŕý ţö ûšé îţš šéçŕéţš ƒöŕ ţĥé ŕéšţ öƒ îţš ţášķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Åļļöŵ ţĥé ${count} þŕöĝŕáɱ šĥöŵñ îñ Ṁîķö Çŕéŵ ţö ûšé îţš šéçŕéţš ƒöŕ ţĥé ŕéšţ öƒ îţš ţášķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Åļļöŵ ţĥé ${count} þŕöĝŕáɱš šĥöŵñ îñ Îñƒîñîţáŕý ţö ûšé ţĥéîŕ šéçŕéţš ƒöŕ ţĥé ŕéšţ öƒ ţĥéîŕ ţášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Åļļöŵ ţĥé ${count} þŕöĝŕáɱš šĥöŵñ îñ Ṁîķö Çŕéŵ ţö ûšé ţĥéîŕ šéçŕéţš ƒöŕ ţĥé ŕéšţ öƒ ţĥéîŕ ţášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
@@ -134771,7 +134771,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 將停止與你的船員分享此 1Password 項目。該項目仍保留在 1Password 中。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŵîļļ šţöþ šĥáŕîñĝ ţĥîš 1Þáššŵöŕð îţéɱ ŵîţĥ ýöûŕ çŕéŵ. Ţĥé îţéɱ šţáýš îñ 1Þáššŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ŵîļļ šţöþ šĥáŕîñĝ ţĥîš 1Þáššŵöŕð îţéɱ ŵîţĥ ýöûŕ çŕéŵ. Ţĥé îţéɱ šţáýš îñ 1Þáššŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew will stop sharing this 1Password item with your crew. The item stays in 1Password.‬`;
     }
@@ -139571,7 +139571,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員依你的要求設定、在任務關閉後仍繼續執行的工作。即使 Miko Crew 已關閉，它們也會在各自的電腦上執行。`;
       case "en-XA":
-        return `[Ĵöƀš á çŕéŵɱáţé šéţ ûþ áţ ýöûŕ ášķ ţĥáţ ķééþ ŕûññîñĝ áƒţéŕ ţĥéîŕ ţášķ çļöšéð. Ţĥéý ŕûñ öñ ţĥéîŕ çöɱþûţéŕ éṽéñ ŵĥîļé Îñƒîñîţáŕý îš çļöšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĵöƀš á çŕéŵɱáţé šéţ ûþ áţ ýöûŕ ášķ ţĥáţ ķééþ ŕûññîñĝ áƒţéŕ ţĥéîŕ ţášķ çļöšéð. Ţĥéý ŕûñ öñ ţĥéîŕ çöɱþûţéŕ éṽéñ ŵĥîļé Ṁîķö Çŕéŵ îš çļöšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Jobs a crewmate set up at your ask that keep running after their task closed. They run on their computer even while Miko Crew is closed.‬`;
     }
@@ -140419,7 +140419,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果 Miko Crew 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮If Miko Crew is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
     }
@@ -140451,7 +140451,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果 ${where} 上的 Miko Crew 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮If Miko Crew is closed on ‬${where}‮ or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
     }
@@ -140482,7 +140482,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果當時 Miko Crew 已關閉，它會在 Miko Crew 開啟後執行一次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Îñƒîñîţáŕý öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš çļöšéð áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Ṁîķö Çŕéŵ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮If Miko Crew is closed at that time, it runs once Miko Crew opens.‬`;
     }
@@ -140514,7 +140514,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果當時 ${where} 上的 Miko Crew 已關閉，它會在 Miko Crew 開啟後執行一次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Îñƒîñîţáŕý öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš çļöšéð öñ ${where} áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Ṁîķö Çŕéŵ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮If Miko Crew is closed on ‬${where}‮ at that time, it runs once Miko Crew opens.‬`;
     }
@@ -140545,7 +140545,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果 Miko Crew 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮If Miko Crew is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
     }
@@ -140577,7 +140577,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果 ${where} 上的 Miko Crew 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮If Miko Crew is closed on ‬${where}‮ or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
     }
@@ -142619,9 +142619,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Îñƒîñîţáŕý ļööķš éṽéŕý ɱîñûţé. ~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Ṁîķö Çŕéŵ ļööķš éṽéŕý ɱîñûţé. ~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Îñƒîñîţáŕý ļööķš éṽéŕý ${count} ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Ṁîķö Çŕéŵ ļööķš éṽéŕý ${count} ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
@@ -143408,7 +143408,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在為自動化設定每天多個時間之前，請先更新你的大副所在的電腦上的 Miko Crew。`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš ƀéƒöŕé ĝîṽîñĝ áñ áûţöɱáţîöñ šéṽéŕáļ ţîɱéš á ðáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš ƀéƒöŕé ĝîṽîñĝ áñ áûţöɱáţîöñ šéṽéŕáļ ţîɱéš á ðáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew on the computer where your first mate lives before giving an automation several times a day.‬`;
     }
@@ -143657,7 +143657,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 Miko Crew 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé Îñƒîñîţáŕý îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé Ṁîķö Çŕéŵ îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Miko Crew is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
     }
@@ -143689,7 +143689,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你選擇的時區在這個時間執行。自動化在 ${where} 上執行，只在那裡的 Miko Crew 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé Îñƒîñîţáŕý îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé Ṁîķö Çŕéŵ îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Runs at this time in the zone you pick. Automation runs on ‬${where}‮, only while Miko Crew is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
     }
@@ -143970,7 +143970,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 讀不到這個帳號的額度。設定預算後，船員會像對待訂閱方案一樣，依你選擇的金額控制工作節奏，並在預算用完時暫停這個帳號。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŕéáðš ñö áļļöŵáñçé ƒöŕ ţĥîš áççöûñţ. Å ƀûðĝéţ ļéţš ţĥé çŕéŵ þáçé îţš ŵöŕķ ţö áñ áɱöûñţ ýöû çĥööšé, áš îţ þáçéš á šûƀšçŕîþţîöñ, áñð þáûšéš ţĥé áççöûñţ öñçé ţĥé ƀûðĝéţ îš šþéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ŕéáðš ñö áļļöŵáñçé ƒöŕ ţĥîš áççöûñţ. Å ƀûðĝéţ ļéţš ţĥé çŕéŵ þáçé îţš ŵöŕķ ţö áñ áɱöûñţ ýöû çĥööšé, áš îţ þáçéš á šûƀšçŕîþţîöñ, áñð þáûšéš ţĥé áççöûñţ öñçé ţĥé ƀûðĝéţ îš šþéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew reads no allowance for this account. A budget lets the crew pace its work to an amount you choose, as it paces a subscription, and pauses the account once the budget is spent.‬`;
     }
@@ -144727,7 +144727,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `由於該政策關閉了權限繞過，它們在 Claude Code 的自動模式下工作。Claude Code 自己的審查器代替 Miko Crew 的審查器檢查每個操作，被它扣下的操作要在你於卡片上同意後才會執行。`;
       case "en-XA":
-        return `[Ţĥéý ŵöŕķ îñ Çļáûðé Çöðé'š áûţö ɱöðé, ƀéçáûšé ţĥé þöļîçý ţûŕñš öƒƒ þéŕɱîššîöñ ƀýþášš. Çļáûðé Çöðé'š öŵñ ŕéṽîéŵéŕ çĥéçķš éáçĥ áçţîöñ îñ þļáçé öƒ Îñƒîñîţáŕý'š, áñð áñ áçţîöñ îţ ĥöļðš ŕûñš öñļý áƒţéŕ ýöûŕ ýéš öñ á çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥéý ŵöŕķ îñ Çļáûðé Çöðé'š áûţö ɱöðé, ƀéçáûšé ţĥé þöļîçý ţûŕñš öƒƒ þéŕɱîššîöñ ƀýþášš. Çļáûðé Çöðé'š öŵñ ŕéṽîéŵéŕ çĥéçķš éáçĥ áçţîöñ îñ þļáçé öƒ Ṁîķö Çŕéŵ'š, áñð áñ áçţîöñ îţ ĥöļðš ŕûñš öñļý áƒţéŕ ýöûŕ ýéš öñ á çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮They work in Claude Code's auto mode, because the policy turns off permission bypass. Claude Code's own reviewer checks each action in place of Miko Crew's, and an action it holds runs only after your yes on a card.‬`;
     }
@@ -144851,7 +144851,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的組織的 Claude Code 政策限制了 Claude 在這台電腦上的工作方式。Miko Crew 在其範圍內工作，從不放寬它。`;
       case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ'š Çļáûðé Çöðé þöļîçý ļîɱîţš ĥöŵ Çļáûðé ŵöŕķš öñ ţĥîš çöɱþûţéŕ. Îñƒîñîţáŕý ŵöŕķš ŵîţĥîñ îţ áñð ñéṽéŕ ļööšéñš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š Çļáûðé Çöðé þöļîçý ļîɱîţš ĥöŵ Çļáûðé ŵöŕķš öñ ţĥîš çöɱþûţéŕ. Ṁîķö Çŕéŵ ŵöŕķš ŵîţĥîñ îţ áñð ñéṽéŕ ļööšéñš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Your organization's Claude Code policy limits how Claude works on this computer. Miko Crew works within it and never loosens it.‬`;
     }
@@ -145006,7 +145006,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `結束只會關閉這個視窗，你的大副和船員會繼續工作。停止會讓他們停下，直到你再次開始 Miko Crew。`;
       case "en-XA":
-        return `[Ǫûîţţîñĝ çļöšéš öñļý ţĥîš ŵîñðöŵ, áñð ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ çáŕŕý öñ. Šţöþ éñðš ţĥéɱ ûñţîļ ýöû šţáŕţ Îñƒîñîţáŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ǫûîţţîñĝ çļöšéš öñļý ţĥîš ŵîñðöŵ, áñð ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ çáŕŕý öñ. Šţöþ éñðš ţĥéɱ ûñţîļ ýöû šţáŕţ Ṁîķö Çŕéŵ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Quitting closes only this window, and your first mate and crew carry on. Stop ends them until you start Miko Crew again.‬`;
     }
@@ -148304,7 +148304,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `無法回答 Miko Crew 的問題`;
       case "en-XA":
-        return `[çáñ'ţ áñšŵéŕ Îñƒîñîţáŕý'š ǫûéšţîöñš ~~~~~~~~~~~~]`;
+        return `[çáñ'ţ áñšŵéŕ Ṁîķö Çŕéŵ'š ǫûéšţîöñš ~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮can't answer Miko Crew's questions‬`;
     }
@@ -148432,7 +148432,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model} 無法回答 Miko Crew 的問題 · 未做變更`;
       case "en-XA":
-        return `[${model} çáñ'ţ áñšŵéŕ Îñƒîñîţáŕý'š ǫûéšţîöñš · ñöţĥîñĝ çĥáñĝéð ~~~~~~~~~~~~~~~~~~]`;
+        return `[${model} çáñ'ţ áñšŵéŕ Ṁîķö Çŕéŵ'š ǫûéšţîöñš · ñöţĥîñĝ çĥáñĝéð ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${model}‮ can't answer Miko Crew's questions · nothing changed‬`;
     }
@@ -148813,7 +148813,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model}（${vendor}）像你的其他模型一樣回答 Miko Crew 的決定問題。問題可能包含任務詳情、你的回覆、附近的對話和程式碼。使用免費層級的金鑰時，Google 可能會用所傳送的內容改進其產品，也可能有人閱讀。`;
       case "en-XA":
-        return `[${model} (${vendor}) áñšŵéŕš Îñƒîñîţáŕý'š ðéçîšîöñ ǫûéšţîöñš, ļîķé ýöûŕ öţĥéŕ ɱöðéļš. Ǫûéšţîöñš çáñ îñçļûðé ţášķ ðéţáîļš, ýöûŕ ŕéþļîéš, ñéáŕƀý çöñṽéŕšáţîöñ áñð çöðé. Öñ á ƒŕéé-ţîéŕ ķéý, Ĝööĝļé ɱáý ûšé ŵĥáţ îš šéñţ ţö îɱþŕöṽé îţš þŕöðûçţš, áñð þéöþļé ɱáý ŕéáð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${model} (${vendor}) áñšŵéŕš Ṁîķö Çŕéŵ'š ðéçîšîöñ ǫûéšţîöñš, ļîķé ýöûŕ öţĥéŕ ɱöðéļš. Ǫûéšţîöñš çáñ îñçļûðé ţášķ ðéţáîļš, ýöûŕ ŕéþļîéš, ñéáŕƀý çöñṽéŕšáţîöñ áñð çöðé. Öñ á ƒŕéé-ţîéŕ ķéý, Ĝööĝļé ɱáý ûšé ŵĥáţ îš šéñţ ţö îɱþŕöṽé îţš þŕöðûçţš, áñð þéöþļé ɱáý ŕéáð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${model}‮ (‬${vendor}‮) answers Miko Crew's decision questions, like your other models. Questions can include task details, your replies, nearby conversation and code. On a free-tier key, Google may use what is sent to improve its products, and people may read it.‬`;
     }
@@ -149363,7 +149363,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model}（${vendor}）像你的其他模型一樣，透過 ${provider} 回答 Miko Crew 的決定問題。問題可能包含任務詳情、你的回覆、附近的對話和程式碼。開啟時會向它傳送一個測試問題，不含你的任何話語。`;
       case "en-XA":
-        return `[${model} (${vendor}) áñšŵéŕš Îñƒîñîţáŕý'š ðéçîšîöñ ǫûéšţîöñš ţĥŕöûĝĥ ${provider}, ļîķé ýöûŕ öţĥéŕ ɱöðéļš. Ǫûéšţîöñš çáñ îñçļûðé ţášķ ðéţáîļš, ýöûŕ ŕéþļîéš, ñéáŕƀý çöñṽéŕšáţîöñ áñð çöðé. Ţûŕñîñĝ îţ öñ ášķš îţ öñé ţéšţ ǫûéšţîöñ ŵîţĥ ñöñé öƒ ýöûŕ ŵöŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${model} (${vendor}) áñšŵéŕš Ṁîķö Çŕéŵ'š ðéçîšîöñ ǫûéšţîöñš ţĥŕöûĝĥ ${provider}, ļîķé ýöûŕ öţĥéŕ ɱöðéļš. Ǫûéšţîöñš çáñ îñçļûðé ţášķ ðéţáîļš, ýöûŕ ŕéþļîéš, ñéáŕƀý çöñṽéŕšáţîöñ áñð çöðé. Ţûŕñîñĝ îţ öñ ášķš îţ öñé ţéšţ ǫûéšţîöñ ŵîţĥ ñöñé öƒ ýöûŕ ŵöŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${model}‮ (‬${vendor}‮) answers Miko Crew's decision questions through ‬${provider}‮, like your other models. Questions can include task details, your replies, nearby conversation and code. Turning it on asks it one test question with none of your words.‬`;
     }
@@ -149651,7 +149651,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `向 ${model} 提出 Miko Crew 的決定問題`;
       case "en-XA":
-        return `[Åšķ ${model} Îñƒîñîţáŕý'š ðéçîšîöñ ǫûéšţîöñš ~~~~~~~~~~~~]`;
+        return `[Åšķ ${model} Ṁîķö Çŕéŵ'š ðéçîšîöñ ǫûéšţîöñš ~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Ask ‬${model}‮ Miko Crew's decision questions‬`;
     }
@@ -149715,7 +149715,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你在設定 → 智慧等級 中開啟的，Miko Crew 用你的金鑰向 ${model} 提出一個決定問題。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ášķš ${model} á ðéçîšîöñ ǫûéšţîöñ ŵîţĥ ýöûŕ ķéý, áš ýöû ţûŕñéð îţ öñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ášķš ${model} á ðéçîšîöñ ǫûéšţîöñ ŵîţĥ ýöûŕ ķéý, áš ýöû ţûŕñéð îţ öñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew asks ‬${model}‮ a decision question with your key, as you turned it on in Settings → Intelligence.‬`;
     }
@@ -149746,7 +149746,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `對 Miko Crew 問題的回覆`;
       case "en-XA":
-        return `[Ţĥé áñšŵéŕš ţö Îñƒîñîţáŕý'š ǫûéšţîöñš ~~~~~~~~~~~~~]`;
+        return `[Ţĥé áñšŵéŕš ţö Ṁîķö Çŕéŵ'š ǫûéšţîöñš ~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The answers to Miko Crew's questions‬`;
     }
@@ -149903,7 +149903,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `一律開啟：Miko Crew 需要它才能運作。`;
       case "en-XA":
-        return `[Åļŵáýš öñ: Îñƒîñîţáŕý ñééðš îţ ţö ŵöŕķ. ~~~~~~~~~~~~~]`;
+        return `[Åļŵáýš öñ: Ṁîķö Çŕéŵ ñééðš îţ ţö ŵöŕķ. ~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Always on: Miko Crew needs it to work.‬`;
     }
@@ -150091,7 +150091,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡開啟的 Miko Crew 會顯示你的大副和卡片。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öþéñ ţĥéŕé šĥöŵš ýöûŕ ƒîŕšţ ɱáţé áñð îţš çáŕðš. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ öþéñ ţĥéŕé šĥöŵš ýöûŕ ƒîŕšţ ɱáţé áñð îţš çáŕðš. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew open there shows your first mate and its cards.‬`;
     }
@@ -150155,7 +150155,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `以 ${device} 身分開啟的 Miko Crew 屬於 ${device} 自己。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öþéñéð áš ${device} îš ${device}'š öŵñ. ~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ öþéñéð áš ${device} îš ${device}'š öŵñ. ~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew opened as ‬${device}‮ is ‬${device}‮'s own.‬`;
     }
@@ -150434,7 +150434,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這是大副所在電腦上的第二個 Miko Crew，那部電腦已經在接工作。`;
       case "en-XA":
-        return `[Îţ îš á šéçöñð Îñƒîñîţáŕý öñ ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ, ŵĥîçĥ áļŕéáðý ţáķéš ţĥé ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ îš á šéçöñð Ṁîķö Çŕéŵ öñ ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ, ŵĥîçĥ áļŕéáðý ţáķéš ţĥé ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮It is a second Miko Crew on the first mate's computer, which already takes the work.‬`;
     }
@@ -151089,7 +151089,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡的 Miko Crew 中貼上連結`;
       case "en-XA":
-        return `[Þášţé á ļîñķ îñţö Îñƒîñîţáŕý ţĥéŕé ~~~~~~~~~~~~]`;
+        return `[Þášţé á ļîñķ îñţö Ṁîķö Çŕéŵ ţĥéŕé ~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Paste a link into Miko Crew there‬`;
     }
@@ -152820,7 +152820,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `讓 ${device} 停止控制你的大副？在那裡開啟的 Miko Crew 會立即不再顯示你的大副。它仍會接工作。`;
       case "en-XA":
-        return `[Šţöþ ${device} çöñţŕöļļîñĝ ýöûŕ ƒîŕšţ ɱáţé? Îñƒîñîţáŕý öþéñ ţĥéŕé šţöþš šĥöŵîñĝ ýöûŕ ƒîŕšţ ɱáţé áţ öñçé. Îţ ķééþš ţáķîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šţöþ ${device} çöñţŕöļļîñĝ ýöûŕ ƒîŕšţ ɱáţé? Ṁîķö Çŕéŵ öþéñ ţĥéŕé šţöþš šĥöŵîñĝ ýöûŕ ƒîŕšţ ɱáţé áţ öñçé. Îţ ķééþš ţáķîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Stop ‬${device}‮ controlling your first mate? Miko Crew open there stops showing your first mate at once. It keeps taking work.‬`;
     }
@@ -153350,7 +153350,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它加入後還沒有連上過這台電腦。必須有人在 ${device} 上允許，macOS 才會讓那裡的 Miko Crew 使用你的區域網路。如果用位址加入，這台電腦會改用你的 SSH 金鑰連絡它。`;
       case "en-XA":
-        return `[Îţ ĥáš ñöţ ŕéáçĥéð ţĥîš çöɱþûţéŕ šîñçé îţ ĵöîñéð. ɱáçÖŠ ļéţš Îñƒîñîţáŕý öñ ${device} ûšé ýöûŕ ļöçáļ ñéţŵöŕķ öñļý öñçé šöɱéöñé ţĥéŕé áļļöŵš îţ. Åððéð ƀý îţš áððŕéšš, ţĥîš çöɱþûţéŕ ŕéáçĥéš îţ ŵîţĥ ýöûŕ ŠŠĤ ķéý îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ĥáš ñöţ ŕéáçĥéð ţĥîš çöɱþûţéŕ šîñçé îţ ĵöîñéð. ɱáçÖŠ ļéţš Ṁîķö Çŕéŵ öñ ${device} ûšé ýöûŕ ļöçáļ ñéţŵöŕķ öñļý öñçé šöɱéöñé ţĥéŕé áļļöŵš îţ. Åððéð ƀý îţš áððŕéšš, ţĥîš çöɱþûţéŕ ŕéáçĥéš îţ ŵîţĥ ýöûŕ ŠŠĤ ķéý îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮It has not reached this computer since it joined. macOS lets Miko Crew on ‬${device}‮ use your local network only once someone there allows it. Added by its address, this computer reaches it with your SSH key instead.‬`;
     }
@@ -155485,7 +155485,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的機密會留在這台電腦上：${device} 執行的 Miko Crew 版本較舊，無法接收它們。請在搬移前在那裡更新，或在搬移後在 ${device} 上重新新增。`;
       case "en-XA":
-        return `[Ýöûŕ Šéçŕéţš šţáý öñ ţĥîš çöɱþûţéŕ: ${device} ŕûñš áñ öļðéŕ Îñƒîñîţáŕý ţĥáţ çáññöţ ţáķé ţĥéɱ. Ûþðáţé îţ ţĥéŕé ƀéƒöŕé ţĥé ɱöṽé, öŕ áðð ţĥéɱ áĝáîñ öñ ${device} áƒţéŕŵáŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ Šéçŕéţš šţáý öñ ţĥîš çöɱþûţéŕ: ${device} ŕûñš áñ öļðéŕ Ṁîķö Çŕéŵ ţĥáţ çáññöţ ţáķé ţĥéɱ. Ûþðáţé îţ ţĥéŕé ƀéƒöŕé ţĥé ɱöṽé, öŕ áðð ţĥéɱ áĝáîñ öñ ${device} áƒţéŕŵáŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Your Secrets stay on this computer: ‬${device}‮ runs an older Miko Crew that cannot take them. Update it there before the move, or add them again on ‬${device}‮ afterwards.‬`;
     }
@@ -155893,7 +155893,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它會從這台電腦取得 Miko Crew，所以兩台電腦需要在同一個網路上。`;
       case "en-XA":
-        return `[Îţ ĝéţš Îñƒîñîţáŕý ƒŕöɱ ţĥîš çöɱþûţéŕ, šö ƀöţĥ ñééð ţĥé šáɱé ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ĝéţš Ṁîķö Çŕéŵ ƒŕöɱ ţĥîš çöɱþûţéŕ, šö ƀöţĥ ñééð ţĥé šáɱé ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮It gets Miko Crew from this computer, so both need the same network.‬`;
     }
@@ -156079,7 +156079,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `用 iPhone 或 iPad 的相機掃描這個條碼，從 App Store 取得 Miko Crew。`;
       case "en-XA":
-        return `[Šçáñ ţĥîš çöðé ŵîţĥ áñ îÞĥöñé’š öŕ îÞáð’š çáɱéŕá ţö ĝéţ Îñƒîñîţáŕý ƒŕöɱ ţĥé Åþþ Šţöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šçáñ ţĥîš çöðé ŵîţĥ áñ îÞĥöñé’š öŕ îÞáð’š çáɱéŕá ţö ĝéţ Ṁîķö Çŕéŵ ƒŕöɱ ţĥé Åþþ Šţöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Scan this code with an iPhone’s or iPad’s camera to get Miko Crew from the App Store.‬`;
     }
@@ -156110,7 +156110,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `用手機相機掃描條碼取得 Miko Crew：iPhone 或 iPad 用 App Store，Android 手機用 Google Play。`;
       case "en-XA":
-        return `[Šçáñ á çöðé ŵîţĥ ýöûŕ þĥöñé’š çáɱéŕá ţö ĝéţ Îñƒîñîţáŕý: ţĥé Åþþ Šţöŕé ƒöŕ áñ îÞĥöñé öŕ îÞáð, Ĝööĝļé Þļáý ƒöŕ áñ Åñðŕöîð þĥöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šçáñ á çöðé ŵîţĥ ýöûŕ þĥöñé’š çáɱéŕá ţö ĝéţ Ṁîķö Çŕéŵ: ţĥé Åþþ Šţöŕé ƒöŕ áñ îÞĥöñé öŕ îÞáð, Ĝööĝļé Þļáý ƒöŕ áñ Åñðŕöîð þĥöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Scan a code with your phone’s camera to get Miko Crew: the App Store for an iPhone or iPad, Google Play for an Android phone.‬`;
     }
@@ -156141,7 +156141,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 App Store 取得 iPhone 和 iPad 版 Miko Crew。`;
       case "en-XA":
-        return `[Ĝéţ Îñƒîñîţáŕý ƒöŕ îÞĥöñé áñð îÞáð öñ ţĥé Åþþ Šţöŕé. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝéţ Ṁîķö Çŕéŵ ƒöŕ îÞĥöñé áñð îÞáð öñ ţĥé Åþþ Šţöŕé. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Get Miko Crew for iPhone and iPad on the App Store.‬`;
     }
@@ -156172,7 +156172,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 Google Play 取得 Android 手機版 Miko Crew。`;
       case "en-XA":
-        return `[Ĝéţ Îñƒîñîţáŕý ƒöŕ Åñðŕöîð þĥöñéš öñ Ĝööĝļé Þļáý. ~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝéţ Ṁîķö Çŕéŵ ƒöŕ Åñðŕöîð þĥöñéš öñ Ĝööĝļé Þļáý. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Get Miko Crew for Android phones on Google Play.‬`;
     }
@@ -156234,7 +156234,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果手機上已經有 Miko Crew，請按「我已有 App」。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš áļŕéáðý öñ ýöûŕ þĥöñé, þŕéšš Î ĥáṽé ţĥé áþþ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš áļŕéáðý öñ ýöûŕ þĥöñé, þŕéšš Î ĥáṽé ţĥé áþþ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮If Miko Crew is already on your phone, press I have the app.‬`;
     }
@@ -156451,7 +156451,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `以要執行工作的使用者身分登入 Windows，在該使用者下安裝 Miko Crew，然後在 PowerShell 中執行一次。`;
       case "en-XA":
-        return `[Šîĝñ îñ ţö Ŵîñðöŵš áš ţĥé ûšéŕ ŵĥö šĥöûļð ŕûñ ţĥé ŵöŕķ, îñšţáļļ Îñƒîñîţáŕý ţĥéŕé, áñð ŕûñ ţĥîš öñçé îñ ÞöŵéŕŠĥéļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šîĝñ îñ ţö Ŵîñðöŵš áš ţĥé ûšéŕ ŵĥö šĥöûļð ŕûñ ţĥé ŵöŕķ, îñšţáļļ Ṁîķö Çŕéŵ ţĥéŕé, áñð ŕûñ ţĥîš öñçé îñ ÞöŵéŕŠĥéļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Sign in to Windows as the user who should run the work, install Miko Crew there, and run this once in PowerShell.‬`;
     }
@@ -156544,7 +156544,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `用手機相機掃描這個條碼，在 App Store 開啟 Miko Crew`;
       case "en-XA":
-        return `[Šçáñ ţĥîš çöðé ŵîţĥ ýöûŕ þĥöñé’š çáɱéŕá ţö öþéñ Îñƒîñîţáŕý öñ ţĥé Åþþ Šţöŕé ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šçáñ ţĥîš çöðé ŵîţĥ ýöûŕ þĥöñé’š çáɱéŕá ţö öþéñ Ṁîķö Çŕéŵ öñ ţĥé Åþþ Šţöŕé ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Scan this code with your phone’s camera to open Miko Crew on the App Store‬`;
     }
@@ -156575,7 +156575,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在手機上的 Miko Crew 中掃描這個條碼`;
       case "en-XA":
-        return `[Šçáñ ţĥîš çöðé îñšîðé Îñƒîñîţáŕý öñ ýöûŕ þĥöñé ~~~~~~~~~~~~~~~~]`;
+        return `[Šçáñ ţĥîš çöðé îñšîðé Ṁîķö Çŕéŵ öñ ýöûŕ þĥöñé ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Scan this code inside Miko Crew on your phone‬`;
     }
@@ -156606,7 +156606,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `用手機相機掃描這個條碼，在 Google Play 開啟 Miko Crew`;
       case "en-XA":
-        return `[Šçáñ ţĥîš çöðé ŵîţĥ ýöûŕ þĥöñé’š çáɱéŕá ţö öþéñ Îñƒîñîţáŕý öñ Ĝööĝļé Þļáý ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šçáñ ţĥîš çöðé ŵîţĥ ýöûŕ þĥöñé’š çáɱéŕá ţö öþéñ Ṁîķö Çŕéŵ öñ Ĝööĝļé Þļáý ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Scan this code with your phone’s camera to open Miko Crew on Google Play‬`;
     }
@@ -156764,7 +156764,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `接著 Miko Crew 會移除它在那裡設定的內容，連同它的登入。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ţĥéñ ŕéɱöṽéš ŵĥáţ îţ šéţ ûþ ţĥéŕé, ŵîţĥ îţš šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ţĥéñ ŕéɱöṽéš ŵĥáţ îţ šéţ ûþ ţĥéŕé, ŵîţĥ îţš šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew then removes what it set up there, with its sign-ins.‬`;
     }
@@ -157319,9 +157319,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Îţš ţášķ šţöþš. Îñƒîñîţáŕý ţĥéñ ŕéɱöṽéš ŵĥáţ îţ šéţ ûþ ţĥéŕé, ŵîţĥ îţš šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Îţš ţášķ šţöþš. Ṁîķö Çŕéŵ ţĥéñ ŕéɱöṽéš ŵĥáţ îţ šéţ ûþ ţĥéŕé, ŵîţĥ îţš šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Îţš ${count} ţášķš šţöþ. Îñƒîñîţáŕý ţĥéñ ŕéɱöṽéš ŵĥáţ îţ šéţ ûþ ţĥéŕé, ŵîţĥ îţš šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Îţš ${count} ţášķš šţöþ. Ṁîķö Çŕéŵ ţĥéñ ŕéɱöṽéš ŵĥáţ îţ šéţ ûþ ţĥéŕé, ŵîţĥ îţš šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
@@ -157430,9 +157430,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Îţš ţášķ öñ ${projects} šţöþš. Îñƒîñîţáŕý ţĥéñ ŕéɱöṽéš ŵĥáţ îţ šéţ ûþ ţĥéŕé, ŵîţĥ îţš šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Îţš ţášķ öñ ${projects} šţöþš. Ṁîķö Çŕéŵ ţĥéñ ŕéɱöṽéš ŵĥáţ îţ šéţ ûþ ţĥéŕé, ŵîţĥ îţš šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Îţš ${count} ţášķš öñ ${projects} šţöþ. Îñƒîñîţáŕý ţĥéñ ŕéɱöṽéš ŵĥáţ îţ šéţ ûþ ţĥéŕé, ŵîţĥ îţš šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Îţš ${count} ţášķš öñ ${projects} šţöþ. Ṁîķö Çŕéŵ ţĥéñ ŕéɱöṽéš ŵĥáţ îţ šéţ ûþ ţĥéŕé, ŵîţĥ îţš šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
@@ -157729,7 +157729,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在移除 Miko Crew ${where}設定的內容…`;
       case "en-XA":
-        return `[Ŕéɱöṽîñĝ ŵĥáţ Îñƒîñîţáŕý šéţ ûþ ${where}… ~~~~~~~~~~~]`;
+        return `[Ŕéɱöṽîñĝ ŵĥáţ Ṁîķö Çŕéŵ šéţ ûþ ${where}… ~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Removing what Miko Crew set up ‬${where}‮…‬`;
     }
@@ -157886,7 +157886,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 中的每個地方都會顯示這個名稱。`;
       case "en-XA":
-        return `[Éṽéŕý þļáçé îñ Îñƒîñîţáŕý šĥöŵš ţĥîš ñáɱé. ~~~~~~~~~~~~~~]`;
+        return `[Éṽéŕý þļáçé îñ Ṁîķö Çŕéŵ šĥöŵš ţĥîš ñáɱé. ~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Every place in Miko Crew shows this name.‬`;
     }
@@ -158361,7 +158361,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請先更新 ${here} 上的 Miko Crew，才能在那裡使用其他 Google 帳號登入。`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${here} ţö šîĝñ îñ ŵîţĥ áñöţĥéŕ Ĝööĝļé áççöûñţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ öñ ${here} ţö šîĝñ îñ ŵîţĥ áñöţĥéŕ Ĝööĝļé áççöûñţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew on ‬${here}‮ to sign in with another Google account there.‬`;
     }
@@ -158425,7 +158425,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Claude Code 會${where}自行登入。在那裡登入一次，Miko Crew 就會使用那個登入。`;
       case "en-XA":
-        return `[Çļáûðé Çöðé šîĝñš îñ ${where} îţšéļƒ. Ļöĝ îñ ţö îţ ţĥéŕé öñçé, áñð Îñƒîñîţáŕý ûšéš ţĥáţ ļöĝîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çļáûðé Çöðé šîĝñš îñ ${where} îţšéļƒ. Ļöĝ îñ ţö îţ ţĥéŕé öñçé, áñð Ṁîķö Çŕéŵ ûšéš ţĥáţ ļöĝîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Claude Code signs in ‬${where}‮ itself. Log in to it there once, and Miko Crew uses that login.‬`;
     }
@@ -158618,7 +158618,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請先在那裡更新 Miko Crew`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý ţĥéŕé ƒîŕšţ ~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ ţĥéŕé ƒîŕšţ ~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew there first‬`;
     }
@@ -159128,7 +159128,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${who} 沒有說明它登入了什麼。它可能需要和 ${home} 相同版本的 Miko Crew。`;
       case "en-XA":
-        return `[${who} ðîð ñöţ šáý ŵĥáţ îţ îš šîĝñéð îñ ţö. Îţ ɱáý ñééð ${home}'š ṽéŕšîöñ öƒ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${who} ðîð ñöţ šáý ŵĥáţ îţ îš šîĝñéð îñ ţö. Îţ ɱáý ñééð ${home}'š ṽéŕšîöñ öƒ Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${who}‮ did not say what it is signed in to. It may need ‬${home}‮'s version of Miko Crew.‬`;
     }
@@ -159520,7 +159520,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請在那裡更新 Miko Crew 以保留副本`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý ţĥéŕé ţö ķééþ á çöþý ~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ ţĥéŕé ţö ķééþ á çöþý ~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew there to keep a copy‬`;
     }
@@ -160214,7 +160214,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${place} 需要更新 Miko Crew 後才能在此處管理內建 Tailscale。`;
       case "en-XA":
-        return `[${place} ñééðš áñ Îñƒîñîţáŕý ûþðáţé ţö ɱáñáĝé ƀûîļţ-îñ Ţáîļšçáļé ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${place} ñééðš á Ṁîķö Çŕéŵ ûþðáţé ţö ɱáñáĝé ƀûîļţ-îñ Ţáîļšçáļé ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${place}‮ needs a Miko Crew update to manage built-in Tailscale from here.‬`;
     }
@@ -160245,7 +160245,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已關閉。直接透過 Miko Crew 將這台電腦加入你的 Tailscale 網路。`;
       case "en-XA":
-        return `[Öƒƒ. Ĵöîñ ţĥîš çöɱþûţéŕ ðîŕéçţļý ţö ýöûŕ Ţáîļšçáļé ñéţŵöŕķ ƒŕöɱ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öƒƒ. Ĵöîñ ţĥîš çöɱþûţéŕ ðîŕéçţļý ţö ýöûŕ Ţáîļšçáļé ñéţŵöŕķ ƒŕöɱ Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Off. Join this computer directly to your Tailscale network from Miko Crew.‬`;
     }
@@ -160277,7 +160277,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已關閉。直接透過 Miko Crew 將 ${place} 加入你的 Tailscale 網路。`;
       case "en-XA":
-        return `[Öƒƒ. Ĵöîñ ${place} ðîŕéçţļý ţö ýöûŕ Ţáîļšçáļé ñéţŵöŕķ ƒŕöɱ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öƒƒ. Ĵöîñ ${place} ðîŕéçţļý ţö ýöûŕ Ţáîļšçáļé ñéţŵöŕķ ƒŕöɱ Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Off. Join ‬${place}‮ directly to your Tailscale network from Miko Crew.‬`;
     }
@@ -160374,7 +160374,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 Miko Crew 中使用 Tailscale。`;
       case "en-XA":
-        return `[Öñ Ţáîļšçáļé îñ Îñƒîñîţáŕý. ~~~~~~~~~]`;
+        return `[Öñ Ţáîļšçáļé îñ Ṁîķö Çŕéŵ. ~~~~~~~~~]`;
       case "ar-XB":
         return `‮On Tailscale in Miko Crew.‬`;
     }
@@ -160406,7 +160406,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請在 ${device} 上的 Miko Crew 中開啟它：設定，裝置。`;
       case "en-XA":
-        return `[Ţûŕñ îţ öñ îñ Îñƒîñîţáŕý öñ ${device}, ûñðéŕ Šéţţîñĝš, Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñ îţ öñ îñ Ṁîķö Çŕéŵ öñ ${device}, ûñðéŕ Šéţţîñĝš, Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Turn it on in Miko Crew on ‬${device}‮, under Settings, Devices.‬`;
     }
@@ -160438,7 +160438,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請在 ${device} 上的 Miko Crew 中開啟它：設定，你的電腦。`;
       case "en-XA":
-        return `[Ţûŕñ îţ öñ îñ Îñƒîñîţáŕý öñ ${device}, ûñðéŕ Šéţţîñĝš, Ýöûŕ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñ îţ öñ îñ Ṁîķö Çŕéŵ öñ ${device}, ûñðéŕ Šéţţîñĝš, Ýöûŕ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Turn it on in Miko Crew on ‬${device}‮, under Settings, Your computer.‬`;
     }
@@ -161219,7 +161219,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `無法更新那裡的 Miko Crew。`;
       case "en-XA":
-        return `[Çöûļð ñöţ ûþðáţé Îñƒîñîţáŕý ţĥéŕé. ~~~~~~~~~~~~]`;
+        return `[Çöûļð ñöţ ûþðáţé Ṁîķö Çŕéŵ ţĥéŕé. ~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Could not update Miko Crew there.‬`;
     }
@@ -161251,7 +161251,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew ${version2}`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ${version2} ~~~~]`;
+        return `[Ṁîķö Çŕéŵ ${version2} ~~~~]`;
       case "ar-XB":
         return `‮Miko Crew ‬${version2}`;
     }
@@ -161516,7 +161516,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `永遠不會。Miko Crew 不會把這台電腦開放到網際網路上。私人網路就能做到這件事。`;
       case "en-XA":
-        return `[Ñéṽéŕ. Îñƒîñîţáŕý ðöéš ñöţ öþéñ ţĥîš çöɱþûţéŕ ţö ţĥé îñţéŕñéţ. Å þŕîṽáţé ñéţŵöŕķ çöṽéŕš ţĥáţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñéṽéŕ. Ṁîķö Çŕéŵ ðöéš ñöţ öþéñ ţĥîš çöɱþûţéŕ ţö ţĥé îñţéŕñéţ. Å þŕîṽáţé ñéţŵöŕķ çöṽéŕš ţĥáţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Never. Miko Crew does not open this computer to the internet. A private network covers that.‬`;
     }
@@ -161982,7 +161982,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的工作無法開始：${device} 上的 Miko Crew 是從磁碟映像檔或下載檔案夾開啟的。請在那邊把它移到「應用程式」，再重新開啟。`;
       case "en-XA":
-        return `[Îţš ŵöŕķ çáññöţ šţáŕţ: Îñƒîñîţáŕý öñ ${device} öþéñš ƒŕöɱ á ðîšķ îɱáĝé öŕ îţš ðöŵñļöáð ƒöļðéŕ. Ṁöṽé îţ ţö Åþþļîçáţîöñš ţĥéŕé áñð öþéñ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ŵöŕķ çáññöţ šţáŕţ: Ṁîķö Çŕéŵ öñ ${device} öþéñš ƒŕöɱ á ðîšķ îɱáĝé öŕ îţš ðöŵñļöáð ƒöļðéŕ. Ṁöṽé îţ ţö Åþþļîçáţîöñš ţĥéŕé áñð öþéñ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its work cannot start: Miko Crew on ‬${device}‮ opens from a disk image or its download folder. Move it to Applications there and open it again.‬`;
     }
@@ -162014,7 +162014,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的工作無法開始：${device} 上的 Miko Crew 不允許在背景執行。在 Mac 上，請在那邊的「系統設定」›「一般」›「登入項目」中開啟它。`;
       case "en-XA":
-        return `[Îţš ŵöŕķ çáññöţ šţáŕţ: Îñƒîñîţáŕý öñ ${device} îš ñöţ áļļöŵéð ţö ŕûñ îñ ţĥé ƀáçķĝŕöûñð. Öñ á Ṁáç, ţûŕñ îţ öñ ţĥéŕé îñ Šýšţéɱ Šéţţîñĝš › Ĝéñéŕáļ › Ļöĝîñ Îţéɱš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ŵöŕķ çáññöţ šţáŕţ: Ṁîķö Çŕéŵ öñ ${device} îš ñöţ áļļöŵéð ţö ŕûñ îñ ţĥé ƀáçķĝŕöûñð. Öñ á Ṁáç, ţûŕñ îţ öñ ţĥéŕé îñ Šýšţéɱ Šéţţîñĝš › Ĝéñéŕáļ › Ļöĝîñ Îţéɱš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its work cannot start: Miko Crew on ‬${device}‮ is not allowed to run in the background. On a Mac, turn it on there in System Settings › General › Login Items.‬`;
     }
@@ -162077,7 +162077,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的工作無法開始：${device} 上的工作由較新版本的 Miko Crew 儲存。請在那裡安裝那個較新的 Miko Crew。`;
       case "en-XA":
-        return `[Îţš ŵöŕķ çáññöţ šţáŕţ: á ñéŵéŕ Îñƒîñîţáŕý šáṽéð îţš ŵöŕķ öñ ${device}. Îñšţáļļ ţĥáţ ñéŵéŕ Îñƒîñîţáŕý ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ŵöŕķ çáññöţ šţáŕţ: á ñéŵéŕ Ṁîķö Çŕéŵ šáṽéð îţš ŵöŕķ öñ ${device}. Îñšţáļļ ţĥáţ ñéŵéŕ Ṁîķö Çŕéŵ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its work cannot start: a newer Miko Crew saved its work on ‬${device}‮. Install that newer Miko Crew there.‬`;
     }
@@ -162109,7 +162109,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的工作無法開始：${device} 沒有辦法在背景執行 Miko Crew。`;
       case "en-XA":
-        return `[Îţš ŵöŕķ çáññöţ šţáŕţ: ${device} ĥáš ñö ŵáý ţö ŕûñ Îñƒîñîţáŕý îñ ţĥé ƀáçķĝŕöûñð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ŵöŕķ çáññöţ šţáŕţ: ${device} ĥáš ñö ŵáý ţö ŕûñ Ṁîķö Çŕéŵ îñ ţĥé ƀáçķĝŕöûñð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its work cannot start: ‬${device}‮ has no way to run Miko Crew in the background.‬`;
     }
@@ -162836,7 +162836,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew（${font}）`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý (${font}) ~~~~~]`;
+        return `[Ṁîķö Çŕéŵ (${font}) ~~~~]`;
       case "ar-XB":
         return `‮Miko Crew (‬${font}‮)‬`;
     }
@@ -163408,7 +163408,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `關閉 ${confidential}，並選取 ${api} 和 ${write}。這樣 Miko Crew 才能讀取你的專案，並推送和合併變更。`;
       case "en-XA":
-        return `[Ţûŕñ öƒƒ ${confidential} áñð šéļéçţ ${api} áñð ${write}. Ţĥéšé áļļöŵ Îñƒîñîţáŕý ţö ŕéáð ýöûŕ þŕöĵéçţš, þûšĥ áñð ɱéŕĝé çĥáñĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñ öƒƒ ${confidential} áñð šéļéçţ ${api} áñð ${write}. Ţĥéšé áļļöŵ Ṁîķö Çŕéŵ ţö ŕéáð ýöûŕ þŕöĵéçţš, þûšĥ áñð ɱéŕĝé çĥáñĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Turn off ‬${confidential}‮ and select ‬${api}‮ and ‬${write}‮. These allow Miko Crew to read your projects, push and merge changes.‬`;
     }
@@ -165993,7 +165993,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `重設 Miko Crew`;
       case "en-XA":
-        return `[Ŕéšéţ Îñƒîñîţáŕý ~~~~~~]`;
+        return `[Ŕéšéţ Ṁîķö Çŕéŵ ~~~~~]`;
       case "ar-XB":
         return `‮Reset Miko Crew‬`;
     }
@@ -166055,7 +166055,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會刪除它在這裡保存的一切，包括任務、登入、機密、設定和已配對的裝置，然後像剛安裝時一樣開啟。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ðéļéţéš éṽéŕýţĥîñĝ îţ ķééþš ĥéŕé, îñçļûðîñĝ ţášķš, šîĝñ-îñš, Šéçŕéţš, šéţţîñĝš áñð þáîŕéð ðéṽîçéš, ţĥéñ öþéñš áš îƒ ĵûšţ îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ðéļéţéš éṽéŕýţĥîñĝ îţ ķééþš ĥéŕé, îñçļûðîñĝ ţášķš, šîĝñ-îñš, Šéçŕéţš, šéţţîñĝš áñð þáîŕéð ðéṽîçéš, ţĥéñ öþéñš áš îƒ ĵûšţ îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew deletes everything it keeps here, including tasks, sign-ins, Secrets, settings and paired devices, then opens as if just installed.‬`;
     }
@@ -166086,7 +166086,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會刪除它在兩台電腦上保存的一切，包括任務、登入、機密、設定和已配對的裝置，然後兩台都像剛安裝時一樣開啟。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ðéļéţéš éṽéŕýţĥîñĝ îţ ķééþš öñ ƀöţĥ, îñçļûðîñĝ ţášķš, šîĝñ-îñš, Šéçŕéţš, šéţţîñĝš áñð þáîŕéð ðéṽîçéš, ţĥéñ éáçĥ öþéñš áš îƒ ĵûšţ îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ðéļéţéš éṽéŕýţĥîñĝ îţ ķééþš öñ ƀöţĥ, îñçļûðîñĝ ţášķš, šîĝñ-îñš, Šéçŕéţš, šéţţîñĝš áñð þáîŕéð ðéṽîçéš, ţĥéñ éáçĥ öþéñš áš îƒ ĵûšţ îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew deletes everything it keeps on both, including tasks, sign-ins, Secrets, settings and paired devices, then each opens as if just installed.‬`;
     }
@@ -166117,7 +166117,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `讓這台電腦上的 Miko Crew 回到剛安裝時的樣子。`;
       case "en-XA":
-        return `[Ţáķéš Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ ƀáçķ ţö ĥöŵ îţ ŵáš ĵûšţ îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéš Ṁîķö Çŕéŵ öñ ţĥîš çöɱþûţéŕ ƀáçķ ţö ĥöŵ îţ ŵáš ĵûšţ îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Takes Miko Crew on this computer back to how it was just installed.‬`;
     }
@@ -166149,7 +166149,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `讓 ${home} 和這台電腦上的 Miko Crew 回到剛安裝時的樣子。`;
       case "en-XA":
-        return `[Ţáķéš Îñƒîñîţáŕý öñ ${home} áñð ţĥîš çöɱþûţéŕ ƀáçķ ţö ĥöŵ îţ ŵáš ĵûšţ îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéš Ṁîķö Çŕéŵ öñ ${home} áñð ţĥîš çöɱþûţéŕ ƀáçķ ţö ĥöŵ îţ ŵáš ĵûšţ îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Takes Miko Crew on ‬${home}‮ and this computer back to how it was just installed.‬`;
     }
@@ -166384,7 +166384,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `要重設這台電腦上的 Miko Crew 嗎？`;
       case "en-XA":
-        return `[Ŕéšéţ Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ? ~~~~~~~~~~~~]`;
+        return `[Ŕéšéţ Ṁîķö Çŕéŵ öñ ţĥîš çöɱþûţéŕ? ~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Reset Miko Crew on this computer?‬`;
     }
@@ -166416,7 +166416,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `要重設 ${home} 和這台電腦上的 Miko Crew 嗎？`;
       case "en-XA":
-        return `[Ŕéšéţ Îñƒîñîţáŕý öñ ${home} áñð ţĥîš çöɱþûţéŕ? ~~~~~~~~~~~~~]`;
+        return `[Ŕéšéţ Ṁîķö Çŕéŵ öñ ${home} áñð ţĥîš çöɱþûţéŕ? ~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Reset Miko Crew on ‬${home}‮ and this computer?‬`;
     }
@@ -166603,7 +166603,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `登入時啟動 Miko Crew。`;
       case "en-XA":
-        return `[Ļáûñçĥ Îñƒîñîţáŕý ŵĥéñ ýöû šîĝñ îñ. ~~~~~~~~~~~~]`;
+        return `[Ļáûñçĥ Ṁîķö Çŕéŵ ŵĥéñ ýöû šîĝñ îñ. ~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Launch Miko Crew when you sign in.‬`;
     }
@@ -166930,7 +166930,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 自己的工具`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý'š öŵñ ţööļš ~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ'š öŵñ ţööļš ~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew's own tools‬`;
     }
@@ -167432,7 +167432,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 不讀取它的 if 規則（${rule}），因此它會在其 matcher 涵蓋的每次呼叫時執行。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ðöéš ñöţ ŕéáð îţš îƒ ŕûļé, ${rule}, šö îţ ŕûñš öñ éṽéŕý çáļļ îţš ɱáţçĥéŕ çöṽéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ðöéš ñöţ ŕéáð îţš îƒ ŕûļé, ${rule}, šö îţ ŕûñš öñ éṽéŕý çáļļ îţš ɱáţçĥéŕ çöṽéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew does not read its if rule, ‬${rule}‮, so it runs on every call its matcher covers.‬`;
     }
@@ -167525,7 +167525,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 只執行呼叫前後的 Hook。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŕûñš öñļý ĥööķš ƀéƒöŕé áñð áƒţéŕ á çáļļ. ~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ŕûñš öñļý ĥööķš ƀéƒöŕé áñð áƒţéŕ á çáļļ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew runs only hooks before and after a call.‬`;
     }
@@ -167556,7 +167556,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的指令指定了一個超過 1 MiB 的檔案，Miko Crew 不會保留其副本。`;
       case "en-XA":
-        return `[Îţš çöɱɱáñð ñáɱéš á ƒîļé öṽéŕ 1 ṀîƁ, ŵĥîçĥ Îñƒîñîţáŕý ðöéš ñöţ ķééþ á çöþý öƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš çöɱɱáñð ñáɱéš á ƒîļé öṽéŕ 1 ṀîƁ, ŵĥîçĥ Ṁîķö Çŕéŵ ðöéš ñöţ ķééþ á çöþý öƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its command names a file over 1 MiB, which Miko Crew does not keep a copy of.‬`;
     }
@@ -167618,7 +167618,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的比對器不是 Miko Crew 能讀懂的模式。`;
       case "en-XA":
-        return `[Îţš ɱáţçĥéŕ îš ñöţ á þáţţéŕñ Îñƒîñîţáŕý çáñ ŕéáð. ~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ɱáţçĥéŕ îš ñöţ á þáţţéŕñ Ṁîķö Çŕéŵ çáñ ŕéáð. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its matcher is not a pattern Miko Crew can read.‬`;
     }
@@ -167711,7 +167711,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 最多執行 64 個 Hook。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŕûñš áţ ɱöšţ 64 ĥööķš. ~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ŕûñš áţ ɱöšţ 64 ĥööķš. ~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew runs at most 64 hooks.‬`;
     }
@@ -167742,7 +167742,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 只執行指令 Hook。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŕûñš öñļý çöɱɱáñð ĥööķš. ~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ŕûñš öñļý çöɱɱáñð ĥööķš. ~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew runs only command hooks.‬`;
     }
@@ -167773,7 +167773,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的指令指定了一個 Miko Crew 無法保留副本的專案檔案，因此船員的工作副本會決定執行什麼。`;
       case "en-XA":
-        return `[Îţš çöɱɱáñð ñáɱéš á þŕöĵéçţ ƒîļé Îñƒîñîţáŕý çáññöţ ķééþ á çöþý öƒ, šö á çŕéŵɱáţé'š ŵöŕķîñĝ çöþý ŵöûļð ðéçîðé ŵĥáţ ŕûñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš çöɱɱáñð ñáɱéš á þŕöĵéçţ ƒîļé Ṁîķö Çŕéŵ çáññöţ ķééþ á çöþý öƒ, šö á çŕéŵɱáţé'š ŵöŕķîñĝ çöþý ŵöûļð ðéçîðé ŵĥáţ ŕûñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its command names a project file Miko Crew cannot keep a copy of, so a crewmate's working copy would decide what runs.‬`;
     }
@@ -167990,7 +167990,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的比對器不是 Miko Crew 能讀懂的模式，所以會停止每次呼叫。`;
       case "en-XA":
-        return `[Îţš ɱáţçĥéŕ îš ñöţ á þáţţéŕñ Îñƒîñîţáŕý çáñ ŕéáð, šö îţ šţöþš éṽéŕý çáļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ɱáţçĥéŕ îš ñöţ á þáţţéŕñ Ṁîķö Çŕéŵ çáñ ŕéáð, šö îţ šţöþš éṽéŕý çáļļ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its matcher is not a pattern Miko Crew can read, so it stops every call.‬`;
     }
@@ -168832,7 +168832,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `鉤子在執行船員的電腦上、在其工作副本中執行。Miko Crew 會保留每條指令及其指定檔案的副本；指令啟動的程式做什麼不會被保留。`;
       case "en-XA":
-        return `[Ĥööķš ŕûñ öñ ţĥé çöɱþûţéŕ ţĥáţ ŕûñš ţĥé çŕéŵɱáţé, îñ îţš ŵöŕķîñĝ çöþý. Îñƒîñîţáŕý ķééþš á çöþý öƒ éáçĥ çöɱɱáñð áñð ţĥé ƒîļéš îţ ñáɱéš; ŵĥáţ ţĥé þŕöĝŕáɱš ţĥéý šţáŕţ ðö îš ñöţ ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥööķš ŕûñ öñ ţĥé çöɱþûţéŕ ţĥáţ ŕûñš ţĥé çŕéŵɱáţé, îñ îţš ŵöŕķîñĝ çöþý. Ṁîķö Çŕéŵ ķééþš á çöþý öƒ éáçĥ çöɱɱáñð áñð ţĥé ƒîļéš îţ ñáɱéš; ŵĥáţ ţĥé þŕöĝŕáɱš ţĥéý šţáŕţ ðö îš ñöţ ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Hooks run on the computer that runs the crewmate, in its working copy. Miko Crew keeps a copy of each command and the files it names; what the programs they start do is not kept.‬`;
     }
@@ -169569,7 +169569,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${asker} 詢問：Miko Crew 不再詢問；在讀取或變更他人擁有或可見的內容之前，${asker} 會詢問你。`;
       case "en-XA":
-        return `[${asker} ášķš: Îñƒîñîţáŕý ðöéš ñöţ ášķ; ${asker} ášķš ƀéƒöŕé ŕéáðîñĝ öŕ çĥáñĝîñĝ ŵĥáţ öţĥéŕš öŵñ öŕ šéé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${asker} ášķš: Ṁîķö Çŕéŵ ðöéš ñöţ ášķ; ${asker} ášķš ƀéƒöŕé ŕéáðîñĝ öŕ çĥáñĝîñĝ ŵĥáţ öţĥéŕš öŵñ öŕ šéé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${asker}‮ asks: Miko Crew does not ask; ‬${asker}‮ asks before reading or changing what others own or see.‬`;
     }
@@ -169725,7 +169725,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 指令`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöɱɱáñð ~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöɱɱáñð ~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew command‬`;
     }
@@ -170779,7 +170779,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${asker} 已不再詢問：你在 ${date2} 選擇了「${choice}」。只要這裡是「詢問你」，凡是你尚未以其他方式允許的，Miko Crew 仍會每次詢問你。`;
       case "en-XA":
-        return `[${asker} šţöþþéð ášķîñĝ: ýöû çĥöšé “${choice}” öñ ${date2}. Ŵĥîļé ţĥîš îš Åšķš ýöû, Îñƒîñîţáŕý šţîļļ ášķš ýöû ƀéƒöŕé éáçĥ öñé ýöû ĥáṽé ñöţ áļŕéáðý áļļöŵéð áñöţĥéŕ ŵáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${asker} šţöþþéð ášķîñĝ: ýöû çĥöšé “${choice}” öñ ${date2}. Ŵĥîļé ţĥîš îš Åšķš ýöû, Ṁîķö Çŕéŵ šţîļļ ášķš ýöû ƀéƒöŕé éáçĥ öñé ýöû ĥáṽé ñöţ áļŕéáðý áļļöŵéð áñöţĥéŕ ŵáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${asker}‮ stopped asking: you chose “‬${choice}‮” on ‬${date2}‮. While this is Asks you, Miko Crew still asks you before each one you have not already allowed another way.‬`;
     }
@@ -171063,7 +171063,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副、船員和 Miko Crew 中的每個清單都使用這個名稱。留空即可改回 Miko Crew 給它的名稱。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé, ýöûŕ çŕéŵ áñð éṽéŕý ļîšţ îñ Îñƒîñîţáŕý ûšé ţĥîš ñáɱé. Ļéáṽé îţ éɱþţý ţö ĝö ƀáçķ ţö ţĥé ñáɱé Îñƒîñîţáŕý ĝáṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƒîŕšţ ɱáţé, ýöûŕ çŕéŵ áñð éṽéŕý ļîšţ îñ Ṁîķö Çŕéŵ ûšé ţĥîš ñáɱé. Ļéáṽé îţ éɱþţý ţö ĝö ƀáçķ ţö ţĥé ñáɱé Ṁîķö Çŕéŵ ĝáṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Your first mate, your crew and every list in Miko Crew use this name. Leave it empty to go back to the name Miko Crew gave it.‬`;
     }
@@ -174105,7 +174105,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這個版本的 Miko Crew 沒有這個指令。它的按鍵會為有它的版本保留，在這裡不會執行任何動作。`;
       case "en-XA":
-        return `[Ñöţ îñ ţĥîš ṽéŕšîöñ öƒ Îñƒîñîţáŕý. Îţš ķéýš šţáý šáṽéð ƒöŕ ţĥé ṽéŕšîöñ ţĥáţ ĥáš îţ, áñð ŕûñ ñöţĥîñĝ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöţ îñ ţĥîš ṽéŕšîöñ öƒ Ṁîķö Çŕéŵ. Îţš ķéýš šţáý šáṽéð ƒöŕ ţĥé ṽéŕšîöñ ţĥáţ ĥáš îţ, áñð ŕûñ ñöţĥîñĝ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Not in this version of Miko Crew. Its keys stay saved for the version that has it, and run nothing here.‬`;
     }
@@ -174136,7 +174136,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `無法讀取你儲存的按鍵，所以目前使用 Miko Crew 本身的按鍵。變更任何一個按鍵，都會覆寫它們。`;
       case "en-XA":
-        return `[Ýöûŕ šáṽéð ķéýš çöûļð ñöţ ƀé ŕéáð, šö Îñƒîñîţáŕý'š öŵñ ķéýš áŕé îñ ûšé. Çĥáñĝîñĝ á ķéý šáṽéš öṽéŕ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ šáṽéð ķéýš çöûļð ñöţ ƀé ŕéáð, šö Ṁîķö Çŕéŵ'š öŵñ ķéýš áŕé îñ ûšé. Çĥáñĝîñĝ á ķéý šáṽéš öṽéŕ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Your saved keys could not be read, so Miko Crew's own keys are in use. Changing a key saves over them.‬`;
     }
@@ -174263,7 +174263,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 顯示的文字，以及你的大副和船員寫給你時使用的語言。`;
       case "en-XA":
-        return `[Ţĥé ŵöŕðš Îñƒîñîţáŕý šĥöŵš, áñð ţĥé ļáñĝûáĝé ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ ŵŕîţé ţö ýöû îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ŵöŕðš Ṁîķö Çŕéŵ šĥöŵš, áñð ţĥé ļáñĝûáĝé ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ ŵŕîţé ţö ýöû îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The words Miko Crew shows, and the language your first mate and crew write to you in.‬`;
     }
@@ -174294,7 +174294,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 在這個視窗中顯示的文字。`;
       case "en-XA":
-        return `[Ţĥé ŵöŕðš Îñƒîñîţáŕý šĥöŵš îñ ţĥîš ŵîñðöŵ. ~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ŵöŕðš Ṁîķö Çŕéŵ šĥöŵš îñ ţĥîš ŵîñðöŵ. ~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The words Miko Crew shows in this window.‬`;
     }
@@ -174357,7 +174357,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 的部分地方仍顯示英文。`;
       case "en-XA":
-        return `[Šöɱé þáŕţš öƒ Îñƒîñîţáŕý šţîļļ šĥöŵ Éñĝļîšĥ. ~~~~~~~~~~~~~~~]`;
+        return `[Šöɱé þáŕţš öƒ Ṁîķö Çŕéŵ šţîļļ šĥöŵ Éñĝļîšĥ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Some parts of Miko Crew still show English.‬`;
     }
@@ -174545,7 +174545,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果沒有為任務指定模型，Miko Crew 會先嘗試 ${first}。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ţŕîéš ${first} ƒîŕšţ ûñļéšš ýöû ñáɱé á ɱöðéļ ƒöŕ ţĥé ţášķ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ţŕîéš ${first} ƒîŕšţ ûñļéšš ýöû ñáɱé á ɱöðéļ ƒöŕ ţĥé ţášķ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew tries ‬${first}‮ first unless you name a model for the task.‬`;
     }
@@ -174578,7 +174578,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果沒有為任務指定模型，Miko Crew 會先嘗試 ${first}，然後嘗試 ${second}。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ţŕîéš ${first}, ţĥéñ ${second}, ûñļéšš ýöû ñáɱé á ɱöðéļ ƒöŕ ţĥé ţášķ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ţŕîéš ${first}, ţĥéñ ${second}, ûñļéšš ýöû ñáɱé á ɱöðéļ ƒöŕ ţĥé ţášķ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew tries ‬${first}‮, then ‬${second}‮, unless you name a model for the task.‬`;
     }
@@ -174641,7 +174641,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果沒有為任務指定模型，Miko Crew 會先嘗試釘選的模型，再按等級選擇。`;
       case "en-XA":
-        return `[Ŵĥéñ ýöû ðöñ’ţ ñáɱé á ɱöðéļ ƒöŕ ţĥé ţášķ, Îñƒîñîţáŕý ţŕîéš þîññéð ɱöðéļš ƀéƒöŕé çĥööšîñĝ ƀý ļéṽéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ ýöû ðöñ’ţ ñáɱé á ɱöðéļ ƒöŕ ţĥé ţášķ, Ṁîķö Çŕéŵ ţŕîéš þîññéð ɱöðéļš ƀéƒöŕé çĥööšîñĝ ƀý ļéṽéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮When you don’t name a model for the task, Miko Crew tries pinned models before choosing by level.‬`;
     }
@@ -176342,7 +176342,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會為每項任務選擇模型。你也可以為任務指定模型，或釘選想優先嘗試的模型。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çĥööšéš á ɱöðéļ ƒöŕ éáçĥ ţášķ. Ñáɱé öñé ƒöŕ á ţášķ, öŕ þîñ ɱöðéļš ţö ţŕý ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çĥööšéš á ɱöðéļ ƒöŕ éáçĥ ţášķ. Ñáɱé öñé ƒöŕ á ţášķ, öŕ þîñ ɱöðéļš ţö ţŕý ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew chooses a model for each task. Name one for a task, or pin models to try first.‬`;
     }
@@ -176373,7 +176373,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這些釘選的模型在更新前未啟用。除非你還原，Miko Crew 不會嘗試它們。若要讓 Miko Crew 再次選擇專案在哪台電腦執行，請在「專案 → 執行於」中選擇「自動」。`;
       case "en-XA":
-        return `[Ţĥéšé þîñš ŵéŕé öƒƒ ƀéƒöŕé ţĥé ûþĝŕáðé. Îñƒîñîţáŕý ŵöñ’ţ ţŕý ţĥéɱ ûñļéšš ýöû ŕéšţöŕé ţĥéɱ. Ţö ļéţ Îñƒîñîţáŕý çĥööšé ŵĥéŕé á þŕöĵéçţ ŕûñš áĝáîñ, çĥööšé Åûţöɱáţîç îñ Þŕöĵéçţš → Ŕûñš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥéšé þîñš ŵéŕé öƒƒ ƀéƒöŕé ţĥé ûþĝŕáðé. Ṁîķö Çŕéŵ ŵöñ’ţ ţŕý ţĥéɱ ûñļéšš ýöû ŕéšţöŕé ţĥéɱ. Ţö ļéţ Ṁîķö Çŕéŵ çĥööšé ŵĥéŕé á þŕöĵéçţ ŕûñš áĝáîñ, çĥööšé Åûţöɱáţîç îñ Þŕöĵéçţš → Ŕûñš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮These pins were off before the upgrade. Miko Crew won’t try them unless you restore them. To let Miko Crew choose where a project runs again, choose Automatic in Projects → Runs on.‬`;
     }
@@ -179548,7 +179548,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 還沒有它的簽署副本。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ĥáš ñö šîĝñéð çöþý öƒ îţ ýéţ. ~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ĥáš ñö šîĝñéð çöþý öƒ îţ ýéţ. ~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew has no signed copy of it yet.‬`;
     }
@@ -179610,7 +179610,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的回應不是 Miko Crew 能讀取的簽署原則。`;
       case "en-XA":
-        return `[Îţš áñšŵéŕ îš ñöţ á šîĝñéð þöļîçý Îñƒîñîţáŕý çáñ ŕéáð. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš áñšŵéŕ îš ñöţ á šîĝñéð þöļîçý Ṁîķö Çŕéŵ çáñ ŕéáð. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Its answer is not a signed policy Miko Crew can read.‬`;
     }
@@ -179672,7 +179672,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它以重新導向回應，而 Miko Crew 不跟隨重新導向。`;
       case "en-XA":
-        return `[Îţ áñšŵéŕéð ŵîţĥ á ŕéðîŕéçţ, ŵĥîçĥ Îñƒîñîţáŕý ðöéš ñöţ ƒöļļöŵ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ áñšŵéŕéð ŵîţĥ á ŕéðîŕéçţ, ŵĥîçĥ Ṁîķö Çŕéŵ ðöéš ñöţ ƒöļļöŵ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮It answered with a redirect, which Miko Crew does not follow.‬`;
     }
@@ -180456,7 +180456,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已關閉。Miko Crew 不會從這台電腦或與它配對的手機傳送診斷。`;
       case "en-XA":
-        return `[Öƒƒ. Îñƒîñîţáŕý šéñðš ñö Ðîáĝñöšţîçš ƒŕöɱ ţĥîš çöɱþûţéŕ öŕ ţĥé þĥöñéš þáîŕéð ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öƒƒ. Ṁîķö Çŕéŵ šéñðš ñö Ðîáĝñöšţîçš ƒŕöɱ ţĥîš çöɱþûţéŕ öŕ ţĥé þĥöñéš þáîŕéð ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Off. Miko Crew sends no Diagnostics from this computer or the phones paired with it.‬`;
     }
@@ -181862,7 +181862,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請先更新 ${computer} 上的 Miko Crew，再讓它執行這個任務：你的組織關閉了專案技能，只有較新的版本才會將它們排除在外。`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${computer} ƀéƒöŕé îţ ŕûñš ţĥîš ţášķ: ýöûŕ öŕĝáñîžáţîöñ ţûŕñéð öƒƒ þŕöĵéçţ šķîļļš, áñð öñļý á ñéŵéŕ ṽéŕšîöñ ļéáṽéš ţĥéɱ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ öñ ${computer} ƀéƒöŕé îţ ŕûñš ţĥîš ţášķ: ýöûŕ öŕĝáñîžáţîöñ ţûŕñéð öƒƒ þŕöĵéçţ šķîļļš, áñð öñļý á ñéŵéŕ ṽéŕšîöñ ļéáṽéš ţĥéɱ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew on ‬${computer}‮ before it runs this task: your organization turned off project skills, and only a newer version leaves them out.‬`;
     }
@@ -182270,7 +182270,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${values}。此版本的 Miko Crew 會把每一項當作該設定中最嚴格的選項。`;
       case "en-XA":
-        return `[${values}. Ţĥîš ṽéŕšîöñ öƒ Îñƒîñîţáŕý ŕéáðš éáçĥ áš îţš šéţţîñĝ'š šţŕîçţéšţ çĥöîçé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${values}. Ţĥîš ṽéŕšîöñ öƒ Ṁîķö Çŕéŵ ŕéáðš éáçĥ áš îţš šéţţîñĝ'š šţŕîçţéšţ çĥöîçé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${values}‮. This version of Miko Crew reads each as its setting's strictest choice.‬`;
     }
@@ -182302,7 +182302,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${keys}。此版本的 Miko Crew 不會因它們改變任何東西。`;
       case "en-XA":
-        return `[${keys}. Ţĥîš ṽéŕšîöñ öƒ Îñƒîñîţáŕý çĥáñĝéš ñöţĥîñĝ ƒöŕ ţĥéɱ. ~~~~~~~~~~~~~~~~~~]`;
+        return `[${keys}. Ţĥîš ṽéŕšîöñ öƒ Ṁîķö Çŕéŵ çĥáñĝéš ñöţĥîñĝ ƒöŕ ţĥéɱ. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${keys}‮. This version of Miko Crew changes nothing for them.‬`;
     }
@@ -182365,7 +182365,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${values}。此版本的 Miko Crew 不會因它們允許或封鎖任何內容。`;
       case "en-XA":
-        return `[${values}. Ţĥîš ṽéŕšîöñ öƒ Îñƒîñîţáŕý áļļöŵš áñð ƀļöçķš ñöţĥîñĝ ƒöŕ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${values}. Ţĥîš ṽéŕšîöñ öƒ Ṁîķö Çŕéŵ áļļöŵš áñð ƀļöçķš ñöţĥîñĝ ƒöŕ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${values}‮. This version of Miko Crew allows and blocks nothing for them.‬`;
     }
@@ -182427,7 +182427,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法讀取它，所以在能讀取之前，上面的其他每項設定都保持關閉，不會啟動任何 MCP 伺服器，船員只在「先問過你」下工作，更新保持在穩定版。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáð îţ, šö éṽéŕý öţĥéŕ šéţţîñĝ áƀöṽé šţáýš öƒƒ, ñö ṀÇÞ šéŕṽéŕ šţáŕţš, ţĥé çŕéŵ ŵöŕķš öñļý ûñðéŕ Åšķ ƒîŕšţ, áñð ûþðáţéš šţáý öñ šţáƀļé ŕéļéášéš, ûñţîļ îţ çáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ ŕéáð îţ, šö éṽéŕý öţĥéŕ šéţţîñĝ áƀöṽé šţáýš öƒƒ, ñö ṀÇÞ šéŕṽéŕ šţáŕţš, ţĥé çŕéŵ ŵöŕķš öñļý ûñðéŕ Åšķ ƒîŕšţ, áñð ûþðáţéš šţáý öñ šţáƀļé ŕéļéášéš, ûñţîļ îţ çáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not read it, so every other setting above stays off, no MCP server starts, the crew works only under Ask first, and updates stay on stable releases, until it can.‬`;
     }
@@ -184927,7 +184927,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這裡不提供批次 pull request：Miko Crew 無法在這個專案所在處開啟並合併批次 pull request。`;
       case "en-XA":
-        return `[Ɓáţçĥéð þûļļ ŕéǫûéšţš áŕé ñöţ öƒƒéŕéð ĥéŕé: Îñƒîñîţáŕý çáññöţ öþéñ áñð ɱéŕĝé á ƀáţçĥ þûļļ ŕéǫûéšţ ŵĥéŕé ţĥîš þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ɓáţçĥéð þûļļ ŕéǫûéšţš áŕé ñöţ öƒƒéŕéð ĥéŕé: Ṁîķö Çŕéŵ çáññöţ öþéñ áñð ɱéŕĝé á ƀáţçĥ þûļļ ŕéǫûéšţ ŵĥéŕé ţĥîš þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Batched pull requests are not offered here: Miko Crew cannot open and merge a batch pull request where this project lives.‬`;
     }
@@ -185053,7 +185053,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你已核准的變更會一起合併：Miko Crew 會把它們合成一個批次 pull request，每項變更一個提交，並在檢查通過後合併。`;
       case "en-XA":
-        return `[Ýöûŕ áþþŕöṽéð çĥáñĝéš ɱéŕĝé ţöĝéţĥéŕ: Îñƒîñîţáŕý çöɱƀîñéš ţĥéɱ îñţö öñé ƀáţçĥ þûļļ ŕéǫûéšţ, öñé çöɱɱîţ ƒöŕ éáçĥ çĥáñĝé, áñð ɱéŕĝéš îţ öñçé îţš çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ áþþŕöṽéð çĥáñĝéš ɱéŕĝé ţöĝéţĥéŕ: Ṁîķö Çŕéŵ çöɱƀîñéš ţĥéɱ îñţö öñé ƀáţçĥ þûļļ ŕéǫûéšţ, öñé çöɱɱîţ ƒöŕ éáçĥ çĥáñĝé, áñð ɱéŕĝéš îţ öñçé îţš çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Your approved changes merge together: Miko Crew combines them into one batch pull request, one commit for each change, and merges it once its checks pass.‬`;
     }
@@ -190105,7 +190105,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 仍在啟動。請稍後再試。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý îš šţîļļ šţáŕţîñĝ. Ţŕý áĝáîñ îñ á ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ îš šţîļļ šţáŕţîñĝ. Ţŕý áĝáîñ îñ á ɱöɱéñţ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew is still starting. Try again in a moment.‬`;
     }
@@ -190558,7 +190558,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 將每五分鐘執行一次這個指令：`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŵîļļ ŕûñ ţĥîš çöɱɱáñð éṽéŕý ƒîṽé ɱîñûţéš: ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ŵîļļ ŕûñ ţĥîš çöɱɱáñð éṽéŕý ƒîṽé ɱîñûţéš: ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew will run this command every five minutes:‬`;
     }
@@ -190806,7 +190806,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `一個指令，向你的中心服務詢問剩餘多少額度，並以 JSON 輸出。Miko Crew 每五分鐘在保存這個帳號的電腦的個人資料夾中執行一次。`;
       case "en-XA":
-        return `[Å çöɱɱáñð ţĥáţ ášķš ýöûŕ ĥûƀ ĥöŵ ɱûçĥ áļļöŵáñçé îš ļéƒţ áñð þŕîñţš îţ áš ĴŠÖÑ. Îñƒîñîţáŕý ŕûñš îţ éṽéŕý ƒîṽé ɱîñûţéš ƒŕöɱ ţĥé ĥöɱé ƒöļðéŕ öƒ ţĥé çöɱþûţéŕ ţĥáţ ķééþš ţĥîš áççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å çöɱɱáñð ţĥáţ ášķš ýöûŕ ĥûƀ ĥöŵ ɱûçĥ áļļöŵáñçé îš ļéƒţ áñð þŕîñţš îţ áš ĴŠÖÑ. Ṁîķö Çŕéŵ ŕûñš îţ éṽéŕý ƒîṽé ɱîñûţéš ƒŕöɱ ţĥé ĥöɱé ƒöļðéŕ öƒ ţĥé çöɱþûţéŕ ţĥáţ ķééþš ţĥîš áççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮A command that asks your hub how much allowance is left and prints it as JSON. Miko Crew runs it every five minutes from the home folder of the computer that keeps this account.‬`;
     }
@@ -191866,7 +191866,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `把 /feedback 變成發給 Miko Crew 製作者的議題，發布前由你審閱。`;
       case "en-XA":
-        return `[Ţûŕñš /ƒééðƀáçķ îñţö áñ îššûé ƒöŕ Îñƒîñîţáŕý'š ɱáķéŕ ţĥáţ ýöû ŕéṽîéŵ ƀéƒöŕé îţ îš þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñš /ƒééðƀáçķ îñţö áñ îššûé ƒöŕ ţĥé Ṁîķö Çŕéŵ þŕöĵéçţ ţĥáţ ýöû ŕéṽîéŵ ƀéƒöŕé îţ îš þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Turns /feedback into an issue for the Miko Crew project that you review before it is published.‬`;
     }
@@ -191990,7 +191990,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如何將 kunchenguid/firstmate 資料夾中的專案、排隊中的工作與長期偏好移入 Miko Crew，同時保持原資料夾不變。只在移轉期間讀取。`;
       case "en-XA":
-        return `[Ĥöŵ á þéŕšöñ'š þŕöĵéçţš, ǫûéûéð ŵöŕķ áñð šţáñðîñĝ þŕéƒéŕéñçéš ɱöṽé ƒŕöɱ á ķûñçĥéñĝûîð/ƒîŕšţɱáţé ƒöļðéŕ îñţö Îñƒîñîţáŕý, ŵîţĥ ţĥáţ ƒöļðéŕ ļéƒţ áš îţ ŵáš. Ŕéáð öñļý ðûŕîñĝ á ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ á þéŕšöñ'š þŕöĵéçţš, ǫûéûéð ŵöŕķ áñð šţáñðîñĝ þŕéƒéŕéñçéš ɱöṽé ƒŕöɱ á ķûñçĥéñĝûîð/ƒîŕšţɱáţé ƒöļðéŕ îñţö Ṁîķö Çŕéŵ, ŵîţĥ ţĥáţ ƒöļðéŕ ļéƒţ áš îţ ŵáš. Ŕéáð öñļý ðûŕîñĝ á ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Miko Crew, with that folder left as it was. Read only during a move.‬`;
     }
@@ -194763,7 +194763,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請改用 .deb（Ubuntu、Debian）、.rpm（Fedora、openSUSE）或 Arch 安裝套件安裝 Miko Crew，而不是 AppImage：它們都會安裝這項確認。`;
       case "en-XA":
-        return `[Îñšţáļļ Îñƒîñîţáŕý ƒŕöɱ ţĥé .ðéƀ (Ûƀûñţû, Ðéƀîáñ), .ŕþɱ (Ƒéðöŕá, öþéñŠÛŠÉ) öŕ Åŕçĥ þáçķáĝé îñšţéáð öƒ ţĥé ÅþþÎɱáĝé: éáçĥ îñšţáļļš ţĥáţ çöñƒîŕɱáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñšţáļļ Ṁîķö Çŕéŵ ƒŕöɱ ţĥé .ðéƀ (Ûƀûñţû, Ðéƀîáñ), .ŕþɱ (Ƒéðöŕá, öþéñŠÛŠÉ) öŕ Åŕçĥ þáçķáĝé îñšţéáð öƒ ţĥé ÅþþÎɱáĝé: éáçĥ îñšţáļļš ţĥáţ çöñƒîŕɱáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Install Miko Crew from the .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) or Arch package instead of the AppImage: each installs that confirmation.‬`;
     }
@@ -194825,7 +194825,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請把 Miko Crew 安裝在 NixOS 系統設定中，而不是使用者設定檔中：這樣會安裝這項確認。`;
       case "en-XA":
-        return `[Îñšţáļļ Îñƒîñîţáŕý îñ ýöûŕ ÑîẋÖŠ šýšţéɱ çöñƒîĝûŕáţîöñ îñšţéáð öƒ á ûšéŕ þŕöƒîļé: ţĥáţ îñšţáļļš ţĥé çöñƒîŕɱáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñšţáļļ Ṁîķö Çŕéŵ îñ ýöûŕ ÑîẋÖŠ šýšţéɱ çöñƒîĝûŕáţîöñ îñšţéáð öƒ á ûšéŕ þŕöƒîļé: ţĥáţ îñšţáļļš ţĥé çöñƒîŕɱáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Install Miko Crew in your NixOS system configuration instead of a user profile: that installs the confirmation.‬`;
     }
@@ -194950,7 +194950,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請從你自己已登入的桌面工作階段啟動 Miko Crew，在那裡它可以確認是你本人。`;
       case "en-XA":
-        return `[Šţáŕţ Îñƒîñîţáŕý ƒŕöɱ ýöûŕ öŵñ šîĝñéð-îñ ðéšķţöþ šéššîöñ, ŵĥéŕé îţ çáñ çöñƒîŕɱ îţ îš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šţáŕţ Ṁîķö Çŕéŵ ƒŕöɱ ýöûŕ öŵñ šîĝñéð-îñ ðéšķţöþ šéššîöñ, ŵĥéŕé îţ çáñ çöñƒîŕɱ îţ îš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Start Miko Crew from your own signed-in desktop session, where it can confirm it is you.‬`;
     }
@@ -194981,7 +194981,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請從這台電腦本機的桌面工作階段啟動 Miko Crew，polkit 在那裡才能詢問你：它會拒絕遠端桌面、SSH 或在背景的工作階段。如果它已經在那裡執行，請啟動 polkit 和桌面的 polkit 驗證代理程式，或重新安裝 Miko Crew 的安裝套件。`;
       case "en-XA":
-        return `[Šţáŕţ Îñƒîñîţáŕý ƒŕöɱ ţĥé ðéšķţöþ šéššîöñ áţ ţĥîš çöɱþûţéŕ, ŵĥéŕé þöļķîţ çáñ ášķ ýöû: îţ ŕéƒûšéš á ŕéɱöţé ðéšķţöþ, ŠŠĤ öŕ á šéššîöñ îñ ţĥé ƀáçķĝŕöûñð. Îƒ îţ ŕûñš ţĥéŕé áļŕéáðý, šţáŕţ þöļķîţ áñð ýöûŕ ðéšķţöþ'š þöļķîţ áûţĥéñţîçáţîöñ áĝéñţ, öŕ ŕéîñšţáļļ Îñƒîñîţáŕý'š þáçķáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šţáŕţ Ṁîķö Çŕéŵ ƒŕöɱ ţĥé ðéšķţöþ šéššîöñ áţ ţĥîš çöɱþûţéŕ, ŵĥéŕé þöļķîţ çáñ ášķ ýöû: îţ ŕéƒûšéš á ŕéɱöţé ðéšķţöþ, ŠŠĤ öŕ á šéššîöñ îñ ţĥé ƀáçķĝŕöûñð. Îƒ îţ ŕûñš ţĥéŕé áļŕéáðý, šţáŕţ þöļķîţ áñð ýöûŕ ðéšķţöþ'š þöļķîţ áûţĥéñţîçáţîöñ áĝéñţ, öŕ ŕéîñšţáļļ Ṁîķö Çŕéŵ'š þáçķáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Start Miko Crew from the desktop session at this computer, where polkit can ask you: it refuses a remote desktop, SSH or a session in the background. If it runs there already, start polkit and your desktop's polkit authentication agent, or reinstall Miko Crew's package.‬`;
     }
@@ -195418,7 +195418,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會將它從 ${mac} 移除，此後任何任務都無法使用它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŕéɱöṽéš îţ ƒŕöɱ ${mac}, áñð ñö ţášķ çáñ ûšé îţ áƒţéŕ ţĥîš. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ŕéɱöṽéš îţ ƒŕöɱ ${mac}, áñð ñö ţášķ çáñ ûšé îţ áƒţéŕ ţĥîš. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew removes it from ‬${mac}‮, and no task can use it after this.‬`;
     }
@@ -195512,7 +195512,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 為你開啟的決定模型保存此金鑰，並在傳送時不再詢問：用金鑰開啟該模型即表示你已同意。在設定 → 智慧等級 中更換或移除。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥîš ķéý ƒöŕ á ðéçîšîöñ ɱöðéļ ýöû ţûŕñéð öñ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: ţûŕñîñĝ ţĥé ɱöðéļ öñ ŵîţĥ îţš ķéý ŵáš ýöûŕ çöñšéñţ. Ŕéþļáçé öŕ ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ķééþš ţĥîš ķéý ƒöŕ á ðéçîšîöñ ɱöðéļ ýöû ţûŕñéð öñ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: ţûŕñîñĝ ţĥé ɱöðéļ öñ ŵîţĥ îţš ķéý ŵáš ýöûŕ çöñšéñţ. Ŕéþļáçé öŕ ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew keeps this key for a decision model you turned on and sends it without asking: turning the model on with its key was your consent. Replace or remove it in Settings → Intelligence.‬`;
     }
@@ -195543,7 +195543,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 為你在整合中新增的伺服器保存此項，並在伺服器每次啟動時直接交給它，不再詢問：隨伺服器一起新增即表示你已同意。在那裡移除該伺服器即可忘記它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥîš ƒöŕ á šéŕṽéŕ ýöû áððéð îñ Îñţéĝŕáţîöñš áñð ĝîṽéš îţ ţö ţĥé šéŕṽéŕ éáçĥ ţîɱé îţ šţáŕţš, ŵîţĥöûţ ášķîñĝ: áððîñĝ îţ ŵîţĥ ţĥé šéŕṽéŕ ŵáš ýöûŕ çöñšéñţ. Ŕéɱöṽé ţĥé šéŕṽéŕ ţĥéŕé ţö ƒöŕĝéţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ķééþš ţĥîš ƒöŕ á šéŕṽéŕ ýöû áððéð îñ Îñţéĝŕáţîöñš áñð ĝîṽéš îţ ţö ţĥé šéŕṽéŕ éáçĥ ţîɱé îţ šţáŕţš, ŵîţĥöûţ ášķîñĝ: áððîñĝ îţ ŵîţĥ ţĥé šéŕṽéŕ ŵáš ýöûŕ çöñšéñţ. Ŕéɱöṽé ţĥé šéŕṽéŕ ţĥéŕé ţö ƒöŕĝéţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew keeps this for a server you added in Integrations and gives it to the server each time it starts, without asking: adding it with the server was your consent. Remove the server there to forget it.‬`;
     }
@@ -195605,7 +195605,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 為你在整合中完成的登入保存此項，並在使用時不再詢問：登入即表示你已同意。在那裡登出即可移除。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥîš ƒöŕ á šîĝñ-îñ ýöû ɱáðé îñ Îñţéĝŕáţîöñš áñð ûšéš îţ ŵîţĥöûţ ášķîñĝ: šîĝñîñĝ îñ ŵáš ýöûŕ çöñšéñţ. Šîĝñ öûţ ţĥéŕé ţö ŕéɱöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ķééþš ţĥîš ƒöŕ á šîĝñ-îñ ýöû ɱáðé îñ Îñţéĝŕáţîöñš áñð ûšéš îţ ŵîţĥöûţ ášķîñĝ: šîĝñîñĝ îñ ŵáš ýöûŕ çöñšéñţ. Šîĝñ öûţ ţĥéŕé ţö ŕéɱöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew keeps this for a sign-in you made in Integrations and uses it without asking: signing in was your consent. Sign out there to remove it.‬`;
     }
@@ -195636,7 +195636,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 為你的報告連線保存此標頭，並在傳送時不再詢問：儲存連線即表示你已同意。在設定 → 智慧等級 中修改或移除。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥîš ĥéáðéŕ ƒöŕ ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: šáṽîñĝ ţĥé çöññéçţîöñ ŵáš ýöûŕ çöñšéñţ. Çĥáñĝé öŕ ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ķééþš ţĥîš ĥéáðéŕ ƒöŕ ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: šáṽîñĝ ţĥé çöññéçţîöñ ŵáš ýöûŕ çöñšéñţ. Çĥáñĝé öŕ ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew keeps this header for your reporting connection and sends it without asking: saving the connection was your consent. Change or remove it in Settings → Intelligence.‬`;
     }
@@ -195667,7 +195667,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 為你在 已登入的網站 中新增的網站登入保存此項，並依你對該網站設定的規則，為任務輸入到該網站的登入表單。沒有任何船員能讀取。移除該網站即可忘記它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥîš ƒöŕ á ŵéƀšîţé ļöĝîñ ýöû áððéð ûñðéŕ Šîĝñéð-îñ šîţéš áñð ţýþéš îţ îñţö ţĥáţ šîţé'š šîĝñ-îñ ƒöŕɱ ƒöŕ á ţášķ, áš ýöûŕ ŕûļé ƒöŕ ţĥé šîţé áļļöŵš. Ñö çŕéŵɱáţé ŕéáðš îţ. Ŕéɱöṽé ţĥé šîţé ţö ƒöŕĝéţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ķééþš ţĥîš ƒöŕ á ŵéƀšîţé ļöĝîñ ýöû áððéð ûñðéŕ Šîĝñéð-îñ šîţéš áñð ţýþéš îţ îñţö ţĥáţ šîţé'š šîĝñ-îñ ƒöŕɱ ƒöŕ á ţášķ, áš ýöûŕ ŕûļé ƒöŕ ţĥé šîţé áļļöŵš. Ñö çŕéŵɱáţé ŕéáðš îţ. Ŕéɱöṽé ţĥé šîţé ţö ƒöŕĝéţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew keeps this for a website login you added under Signed-in sites and types it into that site's sign-in form for a task, as your rule for the site allows. No crewmate reads it. Remove the site to forget it.‬`;
     }
@@ -195698,7 +195698,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 為你新增到網頁搜尋的搜尋服務保存此金鑰，並在傳送時不再詢問：新增該服務即表示你已同意。在設定 → 智慧等級 中移除。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥîš ķéý ƒöŕ á šéáŕçĥ šéŕṽîçé ýöû áððéð ţö Ŵéƀ šéáŕçĥ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: áððîñĝ ţĥé šéŕṽîçé ŵáš ýöûŕ çöñšéñţ. Ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ķééþš ţĥîš ķéý ƒöŕ á šéáŕçĥ šéŕṽîçé ýöû áððéð ţö Ŵéƀ šéáŕçĥ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: áððîñĝ ţĥé šéŕṽîçé ŵáš ýöûŕ çöñšéñţ. Ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew keeps this key for a search service you added to Web search and sends it without asking: adding the service was your consent. Remove it in Settings → Intelligence.‬`;
     }
@@ -196137,7 +196137,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請在你自己的電腦上派一位船員，把我的機密從這個工具移入 Miko Crew：`;
       case "en-XA":
-        return `[Ŵîţĥ öñé çŕéŵɱáţé öñ ýöûŕ öŵñ çöɱþûţéŕ, ɱöṽé ɱý šéçŕéţš îñţö Îñƒîñîţáŕý ƒŕöɱ  ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵîţĥ öñé çŕéŵɱáţé öñ ýöûŕ öŵñ çöɱþûţéŕ, ɱöṽé ɱý šéçŕéţš îñţö Ṁîķö Çŕéŵ ƒŕöɱ  ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮With one crewmate on your own computer, move my secrets into Miko Crew from ‬`;
     }
@@ -196636,7 +196636,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法再讀取保存在這台電腦上的密鑰和已儲存的決定，因此不允許任何使用。從備份還原或重新開始需要這台電腦確認是你本人，而它做不到。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ ñö ļöñĝéŕ ŕéáð ţĥé šéçŕéţš áñð šáṽéð ðéçîšîöñš ķéþţ öñ ţĥîš çöɱþûţéŕ, šö ñö ûšé îš áļļöŵéð. Ŕéšţöŕîñĝ ţĥéɱ ƒŕöɱ á ƀáçķûþ öŕ šţáŕţîñĝ öṽéŕ ñééðš ţĥîš çöɱþûţéŕ ţö çöñƒîŕɱ îţ îš ýöû, ŵĥîçĥ îţ çáññöţ ðö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çáñ ñö ļöñĝéŕ ŕéáð ţĥé šéçŕéţš áñð šáṽéð ðéçîšîöñš ķéþţ öñ ţĥîš çöɱþûţéŕ, šö ñö ûšé îš áļļöŵéð. Ŕéšţöŕîñĝ ţĥéɱ ƒŕöɱ á ƀáçķûþ öŕ šţáŕţîñĝ öṽéŕ ñééðš ţĥîš çöɱþûţéŕ ţö çöñƒîŕɱ îţ îš ýöû, ŵĥîçĥ îţ çáññöţ ðö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew can no longer read the secrets and saved decisions kept on this computer, so no use is allowed. Restoring them from a backup or starting over needs this computer to confirm it is you, which it cannot do.‬`;
     }
@@ -196699,7 +196699,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法再讀取保存在 ${mac} 上的密鑰和已儲存的決定，因此不允許任何使用。從備份還原或重新開始需要 ${mac} 確認是你本人，而它做不到。在 ${mac} 上要做的事：`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ ñö ļöñĝéŕ ŕéáð ţĥé šéçŕéţš áñð šáṽéð ðéçîšîöñš ķéþţ öñ ${mac}, šö ñö ûšé îš áļļöŵéð. Ŕéšţöŕîñĝ ţĥéɱ ƒŕöɱ á ƀáçķûþ öŕ šţáŕţîñĝ öṽéŕ ñééðš ${mac} ţö çöñƒîŕɱ îţ îš ýöû, ŵĥîçĥ îţ çáññöţ ðö. Ŵĥáţ ţö ðö öñ ${mac}: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çáñ ñö ļöñĝéŕ ŕéáð ţĥé šéçŕéţš áñð šáṽéð ðéçîšîöñš ķéþţ öñ ${mac}, šö ñö ûšé îš áļļöŵéð. Ŕéšţöŕîñĝ ţĥéɱ ƒŕöɱ á ƀáçķûþ öŕ šţáŕţîñĝ öṽéŕ ñééðš ${mac} ţö çöñƒîŕɱ îţ îš ýöû, ŵĥîçĥ îţ çáññöţ ðö. Ŵĥáţ ţö ðö öñ ${mac}: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew can no longer read the secrets and saved decisions kept on ‬${mac}‮, so no use is allowed. Restoring them from a backup or starting over needs ‬${mac}‮ to confirm it is you, which it cannot do. What to do on ‬${mac}‮:‬`;
     }
@@ -196793,7 +196793,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法再讀取保存在 ${mac} 上的密鑰和已儲存的決定，因此不允許任何使用。請從備份還原，或以空清單重新開始。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ ñö ļöñĝéŕ ŕéáð ţĥé šéçŕéţš áñð šáṽéð ðéçîšîöñš ķéþţ öñ ${mac}, šö ñö ûšé îš áļļöŵéð. Ŕéšţöŕé ţĥéɱ ƒŕöɱ á ƀáçķûþ, öŕ šţáŕţ öṽéŕ ŵîţĥ áñ éɱþţý ļîšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çáñ ñö ļöñĝéŕ ŕéáð ţĥé šéçŕéţš áñð šáṽéð ðéçîšîöñš ķéþţ öñ ${mac}, šö ñö ûšé îš áļļöŵéð. Ŕéšţöŕé ţĥéɱ ƒŕöɱ á ƀáçķûþ, öŕ šţáŕţ öṽéŕ ŵîţĥ áñ éɱþţý ļîšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew can no longer read the secrets and saved decisions kept on ‬${mac}‮, so no use is allowed. Restore them from a backup, or start over with an empty list.‬`;
     }
@@ -198295,7 +198295,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `無論診斷是否開啟，檢查更新時也會告訴 Infinitary Labs 這台電腦上的 Miko Crew 今天和本月是否已經檢查過，以便統計有多少台電腦在使用它。其中不含任何 ID。`;
       case "en-XA":
-        return `[Ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, ţĥé ûþðáţé çĥéçķ áļšö ţéļļš Îñƒîñîţáŕý Ļáƀš ŵĥéţĥéŕ Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ áļŕéáðý çĥéçķéð ţöðáý áñð ţĥîš ɱöñţĥ, šö îţ çáñ çöûñţ ĥöŵ ɱáñý çöɱþûţéŕš ûšé ţĥé áþþ. Îţ çáŕŕîéš ñö ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, ţĥé ûþðáţé çĥéçķ áļšö ţéļļš Îñƒîñîţáŕý Ļáƀš ŵĥéţĥéŕ Ṁîķö Çŕéŵ öñ ţĥîš çöɱþûţéŕ áļŕéáðý çĥéçķéð ţöðáý áñð ţĥîš ɱöñţĥ, šö îţ çáñ çöûñţ ĥöŵ ɱáñý çöɱþûţéŕš ûšé ţĥé áþþ. Îţ çáŕŕîéš ñö ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Whatever Diagnostics says, the update check also tells Infinitary Labs whether Miko Crew on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.‬`;
     }
@@ -198326,7 +198326,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `無論診斷是否開啟，在 Mac 或 Linux 上安裝的副本檢查更新時，會讀取你的大副所在那台電腦的更新來源，並告訴它這台電腦上的 Miko Crew 今天和本月是否已經檢查過，以便統計有多少台電腦在使用它。其中不含任何 ID。Windows 副本讀取該更新來源時不帶這個標記。從原始碼執行或透過 Homebrew 安裝的副本不會傳送標記，而是檢查其安裝方式所用的更新來源。`;
       case "en-XA":
-        return `[Ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, áñ îñšţáļļéð Ṁáç öŕ Ļîñûẋ çöþý'š ûþðáţé çĥéçķ ŕéáðš ţĥé ûþðáţé ƒééð öƒ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš áñð ţéļļš îţ ŵĥéţĥéŕ Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ áļŕéáðý çĥéçķéð ţöðáý áñð ţĥîš ɱöñţĥ, šö îţ çáñ çöûñţ ĥöŵ ɱáñý çöɱþûţéŕš ûšé ţĥé áþþ. Îţ çáŕŕîéš ñö ÎÐ. Å Ŵîñðöŵš çöþý ŕéáðš ţĥáţ ƒééð ŵîţĥöûţ ţĥé ɱáŕķ. Å çöþý ŕûñ ƒŕöɱ šöûŕçé öŕ îñšţáļļéð ţĥŕöûĝĥ Ĥöɱéƀŕéŵ šéñðš ñö ɱáŕķ áñð çĥéçķš ţĥé ûþðáţé šöûŕçé îţš ŵáý öƒ îñšţáļļîñĝ ûšéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, áñ îñšţáļļéð Ṁáç öŕ Ļîñûẋ çöþý'š ûþðáţé çĥéçķ ŕéáðš ţĥé ûþðáţé ƒééð öƒ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš áñð ţéļļš îţ ŵĥéţĥéŕ Ṁîķö Çŕéŵ öñ ţĥîš çöɱþûţéŕ áļŕéáðý çĥéçķéð ţöðáý áñð ţĥîš ɱöñţĥ, šö îţ çáñ çöûñţ ĥöŵ ɱáñý çöɱþûţéŕš ûšé ţĥé áþþ. Îţ çáŕŕîéš ñö ÎÐ. Å Ŵîñðöŵš çöþý ŕéáðš ţĥáţ ƒééð ŵîţĥöûţ ţĥé ɱáŕķ. Å çöþý ŕûñ ƒŕöɱ šöûŕçé öŕ îñšţáļļéð ţĥŕöûĝĥ Ĥöɱéƀŕéŵ šéñðš ñö ɱáŕķ áñð çĥéçķš ţĥé ûþðáţé šöûŕçé îţš ŵáý öƒ îñšţáļļîñĝ ûšéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Whatever Diagnostics says, an installed Mac or Linux copy's update check reads the update feed of the computer where your first mate lives and tells it whether Miko Crew on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID. A Windows copy reads that feed without the mark. A copy run from source or installed through Homebrew sends no mark and checks the update source its way of installing uses.‬`;
     }
@@ -198606,7 +198606,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你自己的風格在每台電腦上都有。移除一個會從所有電腦上移除它，正在播放它的電腦會回到 Miko Crew。`;
       case "en-XA":
-        return `[Ýöûŕ öŵñ šţýļéš áŕé öñ éṽéŕý çöɱþûţéŕ. Ŕéɱöṽîñĝ öñé ţáķéš îţ öƒƒ áļļ öƒ ţĥéɱ, áñð á çöɱþûţéŕ þļáýîñĝ îţ ĝöéš ƀáçķ ţö Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŵñ šţýļéš áŕé öñ éṽéŕý çöɱþûţéŕ. Ŕéɱöṽîñĝ öñé ţáķéš îţ öƒƒ áļļ öƒ ţĥéɱ, áñð á çöɱþûţéŕ þļáýîñĝ îţ ĝöéš ƀáçķ ţö Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Your own styles are on every computer. Removing one takes it off all of them, and a computer playing it goes back to Miko Crew.‬`;
     }
@@ -198824,7 +198824,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ~~~~]`;
+        return `[Ṁîķö Çŕéŵ ~~~]`;
       case "ar-XB":
         return `‮Miko Crew‬`;
     }
@@ -200845,7 +200845,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `僅為 Miko Crew 登入`;
       case "en-XA":
-        return `[šîĝñéð îñ ƒöŕ Îñƒîñîţáŕý öñļý ~~~~~~~~~~]`;
+        return `[šîĝñéð îñ ƒöŕ Ṁîķö Çŕéŵ öñļý ~~~~~~~~~~]`;
       case "ar-XB":
         return `‮signed in for Miko Crew only‬`;
     }
@@ -203062,7 +203062,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 不會讀取這個供應商的方案額度。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew doesn't read the allowance for this provider.‬`;
     }
@@ -203094,7 +203094,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已設定 ${apiKey} · Miko Crew 不會讀取這個供應商的方案額度。`;
       case "en-XA":
-        return `[${apiKey} šéţ · Îñƒîñîţáŕý ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${apiKey} šéţ · Ṁîķö Çŕéŵ ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${apiKey}‮ set · Miko Crew doesn't read the allowance for this provider.‬`;
     }
@@ -203435,7 +203435,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的額度讀取器沒有找到可顯示的額度，因此 Miko Crew 不測量它。`;
       case "en-XA":
-        return `[Ýöûŕ áļļöŵáñçé ŕéáðéŕ ƒöûñð ñö áļļöŵáñçé ţö šĥöŵ, šö Îñƒîñîţáŕý ðöéšñ'ţ ɱéášûŕé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ áļļöŵáñçé ŕéáðéŕ ƒöûñð ñö áļļöŵáñçé ţö šĥöŵ, šö Ṁîķö Çŕéŵ ðöéšñ'ţ ɱéášûŕé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Your allowance reader found no allowance to show, so Miko Crew doesn't measure it.‬`;
     }
@@ -205385,7 +205385,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦上已經執行著它自己的大副，所以沒有接手任何內容。請先在這裡結束 Miko Crew，然後再接手。`;
       case "en-XA":
-        return `[Å ƒîŕšţ ɱáţé öƒ îţš öŵñ áļŕéáðý ŕûñš öñ ţĥîš çöɱþûţéŕ, šö ñöţĥîñĝ îš ţáķéñ öṽéŕ. Ǫûîţ Îñƒîñîţáŕý ĥéŕé ƒîŕšţ, ţĥéñ ţáķé öṽéŕ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ƒîŕšţ ɱáţé öƒ îţš öŵñ áļŕéáðý ŕûñš öñ ţĥîš çöɱþûţéŕ, šö ñöţĥîñĝ îš ţáķéñ öṽéŕ. Ǫûîţ Ṁîķö Çŕéŵ ĥéŕé ƒîŕšţ, ţĥéñ ţáķé öṽéŕ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮A first mate of its own already runs on this computer, so nothing is taken over. Quit Miko Crew here first, then take over again.‬`;
     }
@@ -205480,7 +205480,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 從未告訴這台電腦接手需要什麼。請先在那裡更新 Miko Crew。`;
       case "en-XA":
-        return `[${name} ñéṽéŕ ţöļð ţĥîš çöɱþûţéŕ ŵĥáţ ţáķîñĝ öṽéŕ ñééðš. Ûþðáţé Îñƒîñîţáŕý ţĥéŕé ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ñéṽéŕ ţöļð ţĥîš çöɱþûţéŕ ŵĥáţ ţáķîñĝ öṽéŕ ñééðš. Ûþðáţé Ṁîķö Çŕéŵ ţĥéŕé ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${name}‮ never told this computer what taking over needs. Update Miko Crew there first.‬`;
     }
@@ -205543,7 +205543,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 上的 Miko Crew 已結束。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ǫûîţ öñ ${name}. ~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ǫûîţ öñ ${name}. ~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew quit on ‬${name}‮.‬`;
     }
@@ -206545,7 +206545,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員的用量沒有送達 ${host}，也就是你在設定 → 智慧等級中的回報連線。程式無法與 ${host} 建立安全連線。如果 ${host} 是你公司自己的，請讓這台電腦信任它，然後結束 Miko Crew 並重新開啟。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. Ţĥé áþþ çöûļð ñöţ çöññéçţ ţö ${host} šéçûŕéļý. Îƒ ${host} îš ýöûŕ çöɱþáñý’š öŵñ, ĥáṽé ţĥîš çöɱþûţéŕ ţŕûšţ îţ, ţĥéñ ǫûîţ áñð ŕéöþéñ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. Ţĥé áþþ çöûļð ñöţ çöññéçţ ţö ${host} šéçûŕéļý. Îƒ ${host} îš ýöûŕ çöɱþáñý’š öŵñ, ĥáṽé ţĥîš çöɱþûţéŕ ţŕûšţ îţ, ţĥéñ ǫûîţ áñð ŕéöþéñ Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Your crew’s usage is not reaching ‬${host}‮, your reporting connection in Settings → Intelligence. The app could not connect to ‬${host}‮ securely. If ‬${host}‮ is your company’s own, have this computer trust it, then quit and reopen Miko Crew.‬`;
     }
@@ -206733,7 +206733,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這個位址指向 Miko Crew 不會連線的地方。`;
       case "en-XA":
-        return `[Ţĥáţ áððŕéšš þöîñţš šöɱéŵĥéŕé Îñƒîñîţáŕý ðöéš ñöţ çöññéçţ ţö. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥáţ áððŕéšš þöîñţš šöɱéŵĥéŕé Ṁîķö Çŕéŵ ðöéš ñöţ çöññéçţ ţö. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮That address points somewhere Miko Crew does not connect to.‬`;
     }
@@ -207167,7 +207167,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會停止回報到那裡，並刪除這個連線的標頭。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý šţöþš ŕéþöŕţîñĝ ţĥéŕé áñð ƒöŕĝéţš ţĥé çöññéçţîöñ’š ĥéáðéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ šţöþš ŕéþöŕţîñĝ ţĥéŕé áñð ƒöŕĝéţš ţĥé çöññéçţîöñ’š ĥéáðéŕš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew stops reporting there and forgets the connection’s headers.‬`;
     }
@@ -207420,7 +207420,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 依你的報告連線，將船員的用量傳送到 ${host}。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý šéñðš ýöûŕ çŕéŵ’š ûšáĝé ţö ${host}, áš ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ ášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ šéñðš ýöûŕ çŕéŵ’š ûšáĝé ţö ${host}, áš ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ ášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew sends your crew’s usage to ‬${host}‮, as your reporting connection asks.‬`;
     }
@@ -207513,7 +207513,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `加上船員收到的提示、它的回覆以及交給工具的內容。Miko Crew 辨識出的金鑰和密碼會先被隱藏。`;
       case "en-XA":
-        return `[Åððš ţĥé þŕöɱþţš ýöûŕ çŕéŵ ĝéţš, îţš ŕéþļîéš áñð ŵĥáţ îţ ĝîṽéš îţš ţööļš. Ķéýš áñð þáššŵöŕðš Îñƒîñîţáŕý ŕéçöĝñîžéš îñ ţĥéɱ áŕé ĥîððéñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åððš ţĥé þŕöɱþţš ýöûŕ çŕéŵ ĝéţš, îţš ŕéþļîéš áñð ŵĥáţ îţ ĝîṽéš îţš ţööļš. Ķéýš áñð þáššŵöŕðš Ṁîķö Çŕéŵ ŕéçöĝñîžéš îñ ţĥéɱ áŕé ĥîððéñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Adds the prompts your crew gets, its replies and what it gives its tools. Keys and passwords Miko Crew recognizes in them are hidden first.‬`;
     }
@@ -215345,7 +215345,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會依你對該網站設定的規則，把你的 ${site} 登入輸入到任務的瀏覽器中。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ţýþéš ýöûŕ ļöĝîñ ƒöŕ ${site} îñţö á ţášķ'š ƀŕöŵšéŕ, áš ýöûŕ ŕûļé ƒöŕ ţĥáţ šîţé áļļöŵš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ţýþéš ýöûŕ ļöĝîñ ƒöŕ ${site} îñţö á ţášķ'š ƀŕöŵšéŕ, áš ýöûŕ ŕûļé ƒöŕ ţĥáţ šîţé áļļöŵš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew types your login for ‬${site}‮ into a task's browser, as your rule for that site allows.‬`;
     }
@@ -216062,7 +216062,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 將金鑰保存在機密中，每次搜尋時只傳送給 ${service}。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥé ķéý îñ Šéçŕéţš áñð šéñðš îţ öñļý ţö ${service}, ŵîţĥ éáçĥ ǫûéŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ķééþš ţĥé ķéý îñ Šéçŕéţš áñð šéñðš îţ öñļý ţö ${service}, ŵîţĥ éáçĥ ǫûéŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew keeps the key in Secrets and sends it only to ‬${service}‮, with each query.‬`;
     }
@@ -216376,7 +216376,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 將不再用 ${service} 搜尋，並忘記它的金鑰。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý šţöþš šéáŕçĥîñĝ ŵîţĥ ${service} áñð ƒöŕĝéţš îţš ķéý. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ šţöþš šéáŕçĥîñĝ ŵîţĥ ${service} áñð ƒöŕĝéţš îţš ķéý. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew stops searching with ‬${service}‮ and forgets its key.‬`;
     }
@@ -216471,7 +216471,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你的網頁搜尋清單所允許的，Miko Crew 為船員用 ${service} 搜尋網頁。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý šéáŕçĥéš ţĥé ŵéƀ ŵîţĥ ${service} ƒöŕ á çŕéŵɱáţé, áš ýöûŕ Ŵéƀ šéáŕçĥ ļîšţ áļļöŵš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ šéáŕçĥéš ţĥé ŵéƀ ŵîţĥ ${service} ƒöŕ á çŕéŵɱáţé, áš ýöûŕ Ŵéƀ šéáŕçĥ ļîšţ áļļöŵš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew searches the web with ‬${service}‮ for a crewmate, as your Web search list allows.‬`;
     }
@@ -218578,7 +218578,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `更新此電腦上的 Miko Crew 後才能進行變更`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ ţö ɱáķé çĥáñĝéš ~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ öñ ţĥîš çöɱþûţéŕ ţö ɱáķé çĥáñĝéš ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew on this computer to make changes‬`;
     }
@@ -218610,7 +218610,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `更新 ${mac} 上的 Miko Crew 後才能進行變更`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ɱáķé çĥáñĝéš ~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ öñ ${mac} ţö ɱáķé çĥáñĝéš ~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew on ‬${mac}‮ to make changes‬`;
     }
@@ -220071,7 +220071,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡安裝 Miko Crew。`;
       case "en-XA":
-        return `[Îñšţáļļ Îñƒîñîţáŕý ţĥéŕé. ~~~~~~~~~]`;
+        return `[Îñšţáļļ Ṁîķö Çŕéŵ ţĥéŕé. ~~~~~~~~]`;
       case "ar-XB":
         return `‮Install Miko Crew there.‬`;
     }
@@ -220464,7 +220464,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `歡迎登上 Miko Crew，船長`;
       case "en-XA":
-        return `[Ŵéļçöɱé áƀöáŕð Îñƒîñîţáŕý, Çáþţáîñ ~~~~~~~~~~~~]`;
+        return `[Ŵéļçöɱé áƀöáŕð Ṁîķö Çŕéŵ, Çáþţáîñ ~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Welcome aboard Miko Crew, Captain‬`;
     }
@@ -222880,7 +222880,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的桌面環境正在詢問是否允許 Miko Crew 使用麥克風。你說的話會在這台電腦上轉成文字，而且絕不會被儲存。`;
       case "en-XA":
-        return `[Ýöûŕ ðéšķţöþ îš ášķîñĝ ŵĥéţĥéŕ Îñƒîñîţáŕý ɱáý ûšé ţĥé ɱîçŕöþĥöñé. Ŵĥáţ ýöû šáý ƀéçöɱéš ţéẋţ öñ ţĥîš çöɱþûţéŕ áñð îš ñéṽéŕ šţöŕéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ðéšķţöþ îš ášķîñĝ ŵĥéţĥéŕ Ṁîķö Çŕéŵ ɱáý ûšé ţĥé ɱîçŕöþĥöñé. Ŵĥáţ ýöû šáý ƀéçöɱéš ţéẋţ öñ ţĥîš çöɱþûţéŕ áñð îš ñéṽéŕ šţöŕéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Your desktop is asking whether Miko Crew may use the microphone. What you say becomes text on this computer and is never stored.‬`;
     }
@@ -222911,7 +222911,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `macOS 正在詢問是否允許 Miko Crew 使用麥克風。你說的話會在這台電腦上轉成文字，而且絕不會被儲存。`;
       case "en-XA":
-        return `[ɱáçÖŠ îš ášķîñĝ ŵĥéţĥéŕ Îñƒîñîţáŕý ɱáý ûšé ţĥé ɱîçŕöþĥöñé. Ŵĥáţ ýöû šáý ƀéçöɱéš ţéẋţ öñ ţĥîš çöɱþûţéŕ áñð îš ñéṽéŕ šţöŕéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ɱáçÖŠ îš ášķîñĝ ŵĥéţĥéŕ Ṁîķö Çŕéŵ ɱáý ûšé ţĥé ɱîçŕöþĥöñé. Ŵĥáţ ýöû šáý ƀéçöɱéš ţéẋţ öñ ţĥîš çöɱþûţéŕ áñð îš ñéṽéŕ šţöŕéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮macOS is asking whether Miko Crew may use the microphone. What you say becomes text on this computer and is never stored.‬`;
     }
@@ -223161,7 +223161,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 的麥克風取用權限已關閉。請在桌面環境的隱私權設定中開啟。`;
       case "en-XA":
-        return `[Ṁîçŕöþĥöñé áççéšš îš öƒƒ ƒöŕ Îñƒîñîţáŕý. Ţûŕñ îţ öñ îñ ýöûŕ ðéšķţöþ'š þŕîṽáçý šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîçŕöþĥöñé áççéšš îš öƒƒ ƒöŕ Ṁîķö Çŕéŵ. Ţûŕñ îţ öñ îñ ýöûŕ ðéšķţöþ'š þŕîṽáçý šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Microphone access is off for Miko Crew. Turn it on in your desktop's privacy settings.‬`;
     }
@@ -223192,7 +223192,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 的麥克風取用權限已關閉。請到「系統設定」的「隱私權與安全性」›「麥克風」開啟。`;
       case "en-XA":
-        return `[Ṁîçŕöþĥöñé áççéšš îš öƒƒ ƒöŕ Îñƒîñîţáŕý. Ţûŕñ îţ öñ îñ Šýšţéɱ Šéţţîñĝš, ûñðéŕ Þŕîṽáçý & Šéçûŕîţý, Ṁîçŕöþĥöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîçŕöþĥöñé áççéšš îš öƒƒ ƒöŕ Ṁîķö Çŕéŵ. Ţûŕñ îţ öñ îñ Šýšţéɱ Šéţţîñĝš, ûñðéŕ Þŕîṽáçý & Šéçûŕîţý, Ṁîçŕöþĥöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Microphone access is off for Miko Crew. Turn it on in System Settings, under Privacy & Security, Microphone.‬`;
     }
@@ -223223,7 +223223,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 的麥克風取用權限已關閉。請到 Windows「設定」的「隱私權與安全性」›「麥克風」開啟。`;
       case "en-XA":
-        return `[Ṁîçŕöþĥöñé áççéšš îš öƒƒ ƒöŕ Îñƒîñîţáŕý. Ţûŕñ îţ öñ îñ Ŵîñðöŵš Šéţţîñĝš, ûñðéŕ Þŕîṽáçý & šéçûŕîţý, Ṁîçŕöþĥöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîçŕöþĥöñé áççéšš îš öƒƒ ƒöŕ Ṁîķö Çŕéŵ. Ţûŕñ îţ öñ îñ Ŵîñðöŵš Šéţţîñĝš, ûñðéŕ Þŕîṽáçý & šéçûŕîţý, Ṁîçŕöþĥöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Microphone access is off for Miko Crew. Turn it on in Windows Settings, under Privacy & security, Microphone.‬`;
     }
@@ -223471,7 +223471,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 是開源的。如果你覺得它有用，在 GitHub 上點一顆星能幫助更多人發現它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý îš öþéñ šöûŕçé. Îƒ ýöû ƒîñð îţ ûšéƒûļ, á šţáŕ öñ ĜîţĤûƀ ĥéļþš ɱöŕé þéöþļé ðîšçöṽéŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ îš öþéñ šöûŕçé. Îƒ ýöû ƒîñð îţ ûšéƒûļ, á šţáŕ öñ ĜîţĤûƀ ĥéļþš ɱöŕé þéöþļé ðîšçöṽéŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew is open source. If you find it useful, a star on GitHub helps more people discover it.‬`;
     }
@@ -224007,7 +224007,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 結束時已停止`;
       case "en-XA":
-        return `[šţöþþéð ŵĥéñ Îñƒîñîţáŕý ǫûîţ ~~~~~~~~~~]`;
+        return `[šţöþþéð ŵĥéñ Ṁîķö Çŕéŵ ǫûîţ ~~~~~~~~~]`;
       case "ar-XB":
         return `‮stopped when Miko Crew quit‬`;
     }
@@ -224817,7 +224817,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會保留這些檔案，直到你在「設定」>「一般」>「保留已關閉任務的工作檔案」中移除。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥéšé ƒîļéš ûñţîļ ýöû ŕéɱöṽé ţĥéɱ îñ Šéţţîñĝš, Ĝéñéŕáļ, Ķééþ á çļöšéð ţášķ'š ŵöŕķîñĝ ƒîļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ķééþš ţĥéšé ƒîļéš ûñţîļ ýöû ŕéɱöṽé ţĥéɱ îñ Šéţţîñĝš, Ĝéñéŕáļ, Ķééþ á çļöšéð ţášķ'š ŵöŕķîñĝ ƒîļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew keeps these files until you remove them in Settings, General, Keep a closed task's working files.‬`;
     }
@@ -224848,7 +224848,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它們不是任務的紀錄。任務的報告、卡片和對話保留在 Miko Crew 中。`;
       case "en-XA":
-        return `[Ţĥéý áŕé ñöţ ţĥé ţášķ'š ŕéçöŕð. Îţš ŕéþöŕţš, çáŕðš áñð çöñṽéŕšáţîöñ šţáý îñ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥéý áŕé ñöţ ţĥé ţášķ'š ŕéçöŕð. Îţš ŕéþöŕţš, çáŕðš áñð çöñṽéŕšáţîöñ šţáý îñ Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮They are not the task's record. Its reports, cards and conversation stay in Miko Crew.‬`;
     }
@@ -224880,7 +224880,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 會保留這些檔案至 ${until}，然後刪除。可在「設定」>「一般」>「保留已關閉任務的工作檔案」中變更。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥéšé ƒîļéš ûñţîļ ${until}, ţĥéñ ðéļéţéš ţĥéɱ. Çĥáñĝé ţĥîš îñ Šéţţîñĝš, Ĝéñéŕáļ, Ķééþ á çļöšéð ţášķ'š ŵöŕķîñĝ ƒîļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ķééþš ţĥéšé ƒîļéš ûñţîļ ${until}, ţĥéñ ðéļéţéš ţĥéɱ. Çĥáñĝé ţĥîš îñ Šéţţîñĝš, Ĝéñéŕáļ, Ķééþ á çļöšéð ţášķ'š ŵöŕķîñĝ ƒîļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew keeps these files until ‬${until}‮, then deletes them. Change this in Settings, General, Keep a closed task's working files.‬`;
     }
@@ -228537,7 +228537,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `開啟 Miko Crew`;
       case "en-XA":
-        return `[Öþéñ Îñƒîñîţáŕý ~~~~~]`;
+        return `[Öþéñ Ṁîķö Çŕéŵ ~~~~~]`;
       case "ar-XB":
         return `‮Open Miko Crew‬`;
     }
@@ -228568,7 +228568,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `結束 Miko Crew`;
       case "en-XA":
-        return `[Ǫûîţ Îñƒîñîţáŕý ~~~~~]`;
+        return `[Ǫûîţ Ṁîķö Çŕéŵ ~~~~~]`;
       case "ar-XB":
         return `‮Quit Miko Crew‬`;
     }
@@ -233687,7 +233687,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Homebrew 無法升級 Miko Crew，所以沒有任何變化。在終端機中執行 ${command} 查看原因。`;
       case "en-XA":
-        return `[Ĥöɱéƀŕéŵ çöûļð ñöţ ûþĝŕáðé Îñƒîñîţáŕý, šö ñöţĥîñĝ çĥáñĝéð. Ŕûñ ${command} îñ Ţéŕɱîñáļ ţö šéé ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöɱéƀŕéŵ çöûļð ñöţ ûþĝŕáðé Ṁîķö Çŕéŵ, šö ñöţĥîñĝ çĥáñĝéð. Ŕûñ ${command} îñ Ţéŕɱîñáļ ţö šéé ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Homebrew could not upgrade Miko Crew, so nothing changed. Run ‬${command}‮ in Terminal to see why.‬`;
     }
@@ -233718,7 +233718,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法記錄這次更新的通道，因此未安裝任何內容。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéçöŕð ţĥé ûþðáţé'š çĥáññéļ, šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ ŕéçöŕð ţĥé ûþðáţé'š çĥáññéļ, šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not record the update's channel, so nothing was installed.‬`;
     }
@@ -233781,7 +233781,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法寫入 ${folder}。請將應用程式移到你擁有的資料夾（例如你的個人資料夾），然後再試一次。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáññöţ ŵŕîţé îñ ${folder}. Ṁöṽé ţĥé áþþ ţö á ƒöļðéŕ ýöû öŵñ, šûçĥ áš ýöûŕ ĥöɱé ƒöļðéŕ, áñð ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çáññöţ ŵŕîţé îñ ${folder}. Ṁöṽé ţĥé áþþ ţö á ƒöļðéŕ ýöû öŵñ, šûçĥ áš ýöûŕ ĥöɱé ƒöļðéŕ, áñð ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew cannot write in ‬${folder}‮. Move the app to a folder you own, such as your home folder, and try again.‬`;
     }
@@ -233875,7 +233875,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法連線到下載位址。請檢查網路連線後再試一次。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáçĥ ţĥé ðöŵñļöáð. Çĥéçķ ýöûŕ çöññéçţîöñ áñð ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ ŕéáçĥ ţĥé ðöŵñļöáð. Çĥéçķ ýöûŕ çöññéçţîöñ áñð ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not reach the download. Check your connection and try again.‬`;
     }
@@ -234062,7 +234062,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `只有這一次需要你的密碼。之後這個帳號可以執行 Miko Crew 自帶的更新程式，它只會安裝 Miko Crew 發布的較新版本套件。`;
       case "en-XA":
-        return `[Ýöûŕ þáššŵöŕð îš ášķéð ţĥîš öñçé. Îţ ļéţš ţĥîš áççöûñţ ŕûñ Îñƒîñîţáŕý'š öŵñ ûþðáţéŕ, ŵĥîçĥ îñšţáļļš öñļý á ñéŵéŕ þáçķáĝé Îñƒîñîţáŕý þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ þáššŵöŕð îš ášķéð ţĥîš öñçé. Îţ ļéţš ţĥîš áççöûñţ ŕûñ Ṁîķö Çŕéŵ'š öŵñ ûþðáţéŕ, ŵĥîçĥ îñšţáļļš öñļý á ñéŵéŕ þáçķáĝé Ṁîķö Çŕéŵ þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Your password is asked this once. It lets this account run Miko Crew's own updater, which installs only a newer package Miko Crew published.‬`;
     }
@@ -234155,7 +234155,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `更新安裝時無需密碼。這個帳號可以執行 Miko Crew 自帶的更新程式，它只會安裝 Miko Crew 發布的較新版本套件。`;
       case "en-XA":
-        return `[Ûþðáţéš îñšţáļļ ŵîţĥ ñö þáššŵöŕð. Ţĥîš áççöûñţ ɱáý ŕûñ Îñƒîñîţáŕý'š öŵñ ûþðáţéŕ, ŵĥîçĥ îñšţáļļš öñļý á ñéŵéŕ þáçķáĝé Îñƒîñîţáŕý þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţéš îñšţáļļ ŵîţĥ ñö þáššŵöŕð. Ţĥîš áççöûñţ ɱáý ŕûñ Ṁîķö Çŕéŵ'š öŵñ ûþðáţéŕ, ŵĥîçĥ îñšţáļļš öñļý á ñéŵéŕ þáçķáĝé Ṁîķö Çŕéŵ þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Updates install with no password. This account may run Miko Crew's own updater, which installs only a newer package Miko Crew published.‬`;
     }
@@ -234217,7 +234217,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法開啟免密碼更新，因此未安裝任何內容。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ ţûŕñ öñ ûþðáţéš ŵîţĥ ñö þáššŵöŕð, šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ ţûŕñ öñ ûþðáţéš ŵîţĥ ñö þáššŵöŕð, šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not turn on updates with no password, so nothing was installed.‬`;
     }
@@ -234279,7 +234279,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已有一條 sudo 規則使用了 Miko Crew 為自己規則取的名稱，Miko Crew 未改動它，也未安裝任何內容。`;
       case "en-XA":
-        return `[Åñöţĥéŕ šûðö ŕûļé áļŕéáðý ĥáš ţĥé ñáɱé Îñƒîñîţáŕý ĝîṽéš îţš öŵñ, šö Îñƒîñîţáŕý ļéƒţ îţ áš îţ îš áñð ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñöţĥéŕ šûðö ŕûļé áļŕéáðý ĥáš ţĥé ñáɱé Ṁîķö Çŕéŵ ĝîṽéš îţš öŵñ, šö Ṁîķö Çŕéŵ ļéƒţ îţ áš îţ îš áñð ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Another sudo rule already has the name Miko Crew gives its own, so Miko Crew left it as it is and nothing was installed.‬`;
     }
@@ -234496,7 +234496,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 的更新程式無法讀取發布來源。請檢查網路連線後再試一次。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý'š ûþðáţéŕ çöûļð ñöţ ŕéáð ţĥé ŕéļéášé šöûŕçé. Çĥéçķ ýöûŕ çöññéçţîöñ áñð ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ'š ûþðáţéŕ çöûļð ñöţ ŕéáð ţĥé ŕéļéášé šöûŕçé. Çĥéçķ ýöûŕ çöññéçţîöñ áñð ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew's updater could not read the release source. Check your connection and try again.‬`;
     }
@@ -234591,7 +234591,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法關閉免密碼更新。請在終端機中執行以下命令將其關閉：${command}`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ ţûŕñ öƒƒ ûþðáţéš ŵîţĥ ñö þáššŵöŕð. Ŕûñ ţĥîš îñ á ţéŕɱîñáļ ţö ţûŕñ îţ öƒƒ: ${command} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ ţûŕñ öƒƒ ûþðáţéš ŵîţĥ ñö þáššŵöŕð. Ŕûñ ţĥîš îñ á ţéŕɱîñáļ ţö ţûŕñ îţ öƒƒ: ${command} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not turn off updates with no password. Run this in a terminal to turn it off: ‬${command}`;
     }
@@ -234989,7 +234989,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法交出這次更新，因此沒有任何變更。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ ĥáñð ţĥé ûþðáţé öṽéŕ, šö ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ ĥáñð ţĥé ûþðáţé öṽéŕ, šö ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not hand the update over, so nothing changed.‬`;
     }
@@ -235229,7 +235229,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已回到佇列 - ${name} 上的 Miko Crew 需要先更新才能開始；更新後它會自動開始`;
       case "en-XA":
-        return `[ŕéţûŕñéð ţö ţĥé ǫûéûé - Îñƒîñîţáŕý öñ ${name} ɱûšţ ƀé ûþðáţéð ƀéƒöŕé îţ çáñ šţáŕţ; îţ šţáŕţš ƀý îţšéļƒ öñçé îţ îš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ŕéţûŕñéð ţö ţĥé ǫûéûé - Ṁîķö Çŕéŵ öñ ${name} ɱûšţ ƀé ûþðáţéð ƀéƒöŕé îţ çáñ šţáŕţ; îţ šţáŕţš ƀý îţšéļƒ öñçé îţ îš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮returned to the queue - Miko Crew on ‬${name}‮ must be updated before it can start; it starts by itself once it is‬`;
     }
@@ -235263,7 +235263,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${handle} 在等 ${name} 上的 Miko Crew 更新。更新後它會自動開始，絕不會改在${here}上執行。`;
       case "en-XA":
-        return `[${handle} ŵáîţš ƒöŕ Îñƒîñîţáŕý öñ ${name} ţö ƀé ûþðáţéð. Îţ šţáŕţš ƀý îţšéļƒ öñçé îţ îš, áñð ñéṽéŕ ŕûñš öñ ${here} îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${handle} ŵáîţš ƒöŕ Ṁîķö Çŕéŵ öñ ${name} ţö ƀé ûþðáţéð. Îţ šţáŕţš ƀý îţšéļƒ öñçé îţ îš, áñð ñéṽéŕ ŕûñš öñ ${here} îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${handle}‮ waits for Miko Crew on ‬${name}‮ to be updated. It starts by itself once it is, and never runs on ‬${here}‮ instead.‬`;
     }
@@ -235294,7 +235294,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 無法還原先前使用的更新通道，請在 設定 → 一般 中檢查通道。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ þûţ ƀáçķ ţĥé ûþðáţé çĥáññéļ îţ ƒöļļöŵéð ƀéƒöŕé, šö çĥéçķ ţĥé çĥáññéļ îñ Šéţţîñĝš → Ĝéñéŕáļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ þûţ ƀáçķ ţĥé ûþðáţé çĥáññéļ îţ ƒöļļöŵéð ƀéƒöŕé, šö çĥéçķ ţĥé çĥáññéļ îñ Šéţţîñĝš → Ĝéñéŕáļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not put back the update channel it followed before, so check the channel in Settings → General.‬`;
     }
@@ -235357,7 +235357,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 更新後無法再次開啟。請從 ${page} 下載安裝程式並執行；你的任務和設定都會保留。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ öþéñ áĝáîñ áƒţéŕ îţš ûþðáţé. Ðöŵñļöáð ţĥé îñšţáļļéŕ ƒŕöɱ ${page} áñð ŕûñ îţ; ýöûŕ ţášķš áñð šéţţîñĝš áŕé ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ öþéñ áĝáîñ áƒţéŕ îţš ûþðáţé. Ðöŵñļöáð ţĥé îñšţáļļéŕ ƒŕöɱ ${page} áñð ŕûñ îţ; ýöûŕ ţášķš áñð šéţţîñĝš áŕé ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew could not open again after its update. Download the installer from ‬${page}‮ and run it; your tasks and settings are kept.‬`;
     }
@@ -235388,7 +235388,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew 關閉花了超過五分鐘，因此更新已停止，未安裝任何內容。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ţööķ ɱöŕé ţĥáñ ƒîṽé ɱîñûţéš ţö çļöšé, šö ţĥé ûþðáţé šţöþþéð áñð ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ţööķ ɱöŕé ţĥáñ ƒîṽé ɱîñûţéš ţö çļöšé, šö ţĥé ûþðáţé šţöþþéð áñð ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew took more than five minutes to close, so the update stopped and nothing was installed.‬`;
     }
@@ -235420,7 +235420,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請先更新 ${mac} 上的 Miko Crew，才能在這裡輸入位址。`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ƀéƒöŕé ţýþîñĝ áñ áððŕéšš ĥéŕé. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ öñ ${mac} ƀéƒöŕé ţýþîñĝ áñ áððŕéšš ĥéŕé. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew on ‬${mac}‮ before typing an address here.‬`;
     }
@@ -235452,7 +235452,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請先更新 ${mac} 上的 Miko Crew，才能在這裡透過 http 開啟網站。`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ƀéƒöŕé öþéñîñĝ á šîţé öṽéŕ ĥţţþ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ öñ ${mac} ƀéƒöŕé öþéñîñĝ á šîţé öṽéŕ ĥţţþ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew on ‬${mac}‮ before opening a site over http here.‬`;
     }
@@ -235516,7 +235516,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請先更新 ${mac} 上的 Miko Crew，才能在加入電腦時選擇它能做什麼。`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ƀéƒöŕé çĥööšîñĝ ŵĥáţ á çöɱþûţéŕ çáñ ðö áš ýöû áðð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ öñ ${mac} ƀéƒöŕé çĥööšîñĝ ŵĥáţ á çöɱþûţéŕ çáñ ðö áš ýöû áðð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew on ‬${mac}‮ before choosing what a computer can do as you add it.‬`;
     }
@@ -235611,7 +235611,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請先更新 ${mac} 上的 Miko Crew，才能從這裡登入 Google。`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö šîĝñ îñ ţö Ĝööĝļé ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ öñ ${mac} ţö šîĝñ îñ ţö Ĝööĝļé ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew on ‬${mac}‮ to sign in to Google from here.‬`;
     }
@@ -236089,7 +236089,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `那台電腦上的 Miko Crew 視窗沒有開啟，所以更新沒有開始。請再試一次，或在那台電腦上更新。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý'š ŵîñðöŵ ðîð ñöţ öþéñ öñ ţĥé çöɱþûţéŕ, šö ţĥé ûþðáţé ðîð ñöţ šţáŕţ. Ţŕý áĝáîñ, öŕ ûþðáţé îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ'š ŵîñðöŵ ðîð ñöţ öþéñ öñ ţĥé çöɱþûţéŕ, šö ţĥé ûþðáţé ðîð ñöţ šţáŕţ. Ţŕý áĝáîñ, öŕ ûþðáţé îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew's window did not open on the computer, so the update did not start. Try again, or update it there.‬`;
     }
@@ -236313,7 +236313,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 上的 Miko Crew`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öñ ${name} ~~~~~]`;
+        return `[Ṁîķö Çŕéŵ öñ ${name} ~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew on ‬${name}`;
     }
@@ -236503,7 +236503,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請先更新 ${mac} 上的 Miko Crew，再在這裡檢查新模型。`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ƀéƒöŕé çĥéçķîñĝ ƒöŕ ñéŵ ɱöðéļš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ öñ ${mac} ƀéƒöŕé çĥéçķîñĝ ƒöŕ ñéŵ ɱöðéļš ĥéŕé. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew on ‬${mac}‮ before checking for new models here.‬`;
     }
@@ -236599,7 +236599,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 上的 Miko Crew 版本較新。請更新這部電腦上的 Miko Crew 後再進行變更。`;
       case "en-XA":
-        return `[${name} ĥáš á ñéŵéŕ Îñƒîñîţáŕý. Ûþðáţé Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ ţö ɱáķé çĥáñĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĥáš á ñéŵéŕ Ṁîķö Çŕéŵ. Ûþðáţé Ṁîķö Çŕéŵ öñ ţĥîš çöɱþûţéŕ ţö ɱáķé çĥáñĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${name}‮ has a newer Miko Crew. Update Miko Crew on this computer to make changes.‬`;
     }
@@ -236631,7 +236631,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 上的 Miko Crew 較新。你的大副仍能收到你的訊息，在這台電腦上更新 Miko Crew 後按鈕就會回來。`;
       case "en-XA":
-        return `[${name} ĥáš á ñéŵéŕ Îñƒîñîţáŕý. Ýöûŕ ƒîŕšţ ɱáţé šţîļļ ĥéáŕš ýöûŕ ɱéššáĝéš, áñð ƀûţţöñš çöɱé ƀáçķ öñçé Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ îš ûþðáţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĥáš á ñéŵéŕ Ṁîķö Çŕéŵ. Ýöûŕ ƒîŕšţ ɱáţé šţîļļ ĥéáŕš ýöûŕ ɱéššáĝéš, áñð ƀûţţöñš çöɱé ƀáçķ öñçé Ṁîķö Çŕéŵ öñ ţĥîš çöɱþûţéŕ îš ûþðáţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${name}‮ has a newer Miko Crew. Your first mate still hears your messages, and buttons come back once Miko Crew on this computer is updated.‬`;
     }
@@ -236663,7 +236663,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 上的 Miko Crew 較舊。你的大副仍能收到你的訊息，在那裡更新 Miko Crew 後按鈕就會回來。`;
       case "en-XA":
-        return `[${name} ĥáš áñ öļðéŕ Îñƒîñîţáŕý. Ýöûŕ ƒîŕšţ ɱáţé šţîļļ ĥéáŕš ýöûŕ ɱéššáĝéš, áñð ƀûţţöñš çöɱé ƀáçķ öñçé Îñƒîñîţáŕý ţĥéŕé îš ûþðáţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĥáš áñ öļðéŕ Ṁîķö Çŕéŵ. Ýöûŕ ƒîŕšţ ɱáţé šţîļļ ĥéáŕš ýöûŕ ɱéššáĝéš, áñð ƀûţţöñš çöɱé ƀáçķ öñçé Ṁîķö Çŕéŵ ţĥéŕé îš ûþðáţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `${name}‮ has an older Miko Crew. Your first mate still hears your messages, and buttons come back once Miko Crew there is updated.‬`;
     }
@@ -236853,7 +236853,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請先更新 ${mac} 上的 Miko Crew，才能從這裡管理機密。`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ɱáñáĝé Šéçŕéţš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ öñ ${mac} ţö ɱáñáĝé Šéçŕéţš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew on ‬${mac}‮ to manage Secrets from here.‬`;
     }
@@ -236885,7 +236885,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請先更新 ${mac} 上的 Miko Crew，才能從這裡切換其他電腦的 Google 帳號。`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö šŵîţçĥ áñöţĥéŕ çöɱþûţéŕ'š Ĝööĝļé áççöûñţ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Ṁîķö Çŕéŵ öñ ${mac} ţö šŵîţçĥ áñöţĥéŕ çöɱþûţéŕ'š Ĝööĝļé áççöûñţ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮Update Miko Crew on ‬${mac}‮ to switch another computer's Google account from here.‬`;
     }
@@ -236917,7 +236917,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦無法為 ${home} 執行工作：Miko Crew 是從磁碟映像檔或下載檔案夾開啟的。請把它移到「應用程式」，從那裡開啟，然後再試一次。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ ŕûñ ŵöŕķ ƒöŕ ${home}: Îñƒîñîţáŕý öþéñš ƒŕöɱ á ðîšķ îɱáĝé öŕ îţš ðöŵñļöáð ƒöļðéŕ. Ṁöṽé îţ ţö Åþþļîçáţîöñš, öþéñ îţ ƒŕöɱ ţĥéŕé, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáññöţ ŕûñ ŵöŕķ ƒöŕ ${home}: Ṁîķö Çŕéŵ öþéñš ƒŕöɱ á ðîšķ îɱáĝé öŕ îţš ðöŵñļöáð ƒöļðéŕ. Ṁöṽé îţ ţö Åþþļîçáţîöñš, öþéñ îţ ƒŕöɱ ţĥéŕé, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮This computer cannot run work for ‬${home}‮: Miko Crew opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.‬`;
     }
@@ -236949,7 +236949,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦無法為 ${home} 執行工作：Miko Crew 不允許在背景執行。在 Mac 上，請在「系統設定」›「一般」›「登入項目」中開啟它，然後再試一次。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ ŕûñ ŵöŕķ ƒöŕ ${home}: Îñƒîñîţáŕý îš ñöţ áļļöŵéð ţö ŕûñ îñ ţĥé ƀáçķĝŕöûñð. Öñ á Ṁáç, ţûŕñ îţ öñ îñ Šýšţéɱ Šéţţîñĝš › Ĝéñéŕáļ › Ļöĝîñ Îţéɱš, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáññöţ ŕûñ ŵöŕķ ƒöŕ ${home}: Ṁîķö Çŕéŵ îš ñöţ áļļöŵéð ţö ŕûñ îñ ţĥé ƀáçķĝŕöûñð. Öñ á Ṁáç, ţûŕñ îţ öñ îñ Šýšţéɱ Šéţţîñĝš › Ĝéñéŕáļ › Ļöĝîñ Îţéɱš, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮This computer cannot run work for ‬${home}‮: Miko Crew is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.‬`;
     }
@@ -237012,7 +237012,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦在背景為 ${home} 執行的工作還沒有連上它：macOS 沒有允許 Miko Crew 使用你的區域網路。請在「系統設定」›「隱私權與安全性」›「區域網路」中允許，然後再試一次。`;
       case "en-XA":
-        return `[Ţĥé ŵöŕķ ţĥîš çöɱþûţéŕ ŕûñš ƒöŕ ${home} îñ ţĥé ƀáçķĝŕöûñð ĥáš ñöţ ŕéáçĥéð îţ: ɱáçÖŠ ĥáš ñöţ ļéţ Îñƒîñîţáŕý ûšé ýöûŕ ļöçáļ ñéţŵöŕķ. Åļļöŵ îţ îñ Šýšţéɱ Šéţţîñĝš › Þŕîṽáçý & Šéçûŕîţý › Ļöçáļ Ñéţŵöŕķ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ŵöŕķ ţĥîš çöɱþûţéŕ ŕûñš ƒöŕ ${home} îñ ţĥé ƀáçķĝŕöûñð ĥáš ñöţ ŕéáçĥéð îţ: ɱáçÖŠ ĥáš ñöţ ļéţ Ṁîķö Çŕéŵ ûšé ýöûŕ ļöçáļ ñéţŵöŕķ. Åļļöŵ îţ îñ Šýšţéɱ Šéţţîñĝš › Þŕîṽáçý & Šéçûŕîţý › Ļöçáļ Ñéţŵöŕķ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮The work this computer runs for ‬${home}‮ in the background has not reached it: macOS has not let Miko Crew use your local network. Allow it in System Settings › Privacy & Security › Local Network, then try again.‬`;
     }
@@ -237044,7 +237044,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦無法為 ${home} 執行工作：這裡的工作由較新版本的 Miko Crew 儲存。請安裝那個較新的 Miko Crew 以繼續。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ ŕûñ ŵöŕķ ƒöŕ ${home}: á ñéŵéŕ Îñƒîñîţáŕý šáṽéð îţš ŵöŕķ ĥéŕé. Îñšţáļļ ţĥáţ ñéŵéŕ Îñƒîñîţáŕý ţö çáŕŕý öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáññöţ ŕûñ ŵöŕķ ƒöŕ ${home}: á ñéŵéŕ Ṁîķö Çŕéŵ šáṽéð îţš ŵöŕķ ĥéŕé. Îñšţáļļ ţĥáţ ñéŵéŕ Ṁîķö Çŕéŵ ţö çáŕŕý öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮This computer cannot run work for ‬${home}‮: a newer Miko Crew saved its work here. Install that newer Miko Crew to carry on.‬`;
     }
@@ -237076,7 +237076,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦無法為 ${home} 執行工作：它沒有辦法在背景執行 Miko Crew。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ ŕûñ ŵöŕķ ƒöŕ ${home}: îţ ĥáš ñö ŵáý ţö ŕûñ Îñƒîñîţáŕý îñ ţĥé ƀáçķĝŕöûñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáññöţ ŕûñ ŵöŕķ ƒöŕ ${home}: îţ ĥáš ñö ŵáý ţö ŕûñ Ṁîķö Çŕéŵ îñ ţĥé ƀáçķĝŕöûñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
         return `‮This computer cannot run work for ‬${home}‮: it has no way to run Miko Crew in the background.‬`;
     }
@@ -238387,7 +238387,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew Wrapped`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý Ŵŕáþþéð ~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ Ŵŕáþþéð ~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew Wrapped‬`;
     }
@@ -238451,7 +238451,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew Wrapped`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý Ŵŕáþþéð ~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ Ŵŕáþþéð ~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew Wrapped‬`;
     }
@@ -238483,7 +238483,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Miko Crew Wrapped ${year}`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý Ŵŕáþþéð ${year} ~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ Ŵŕáþþéð ${year} ~~~~~~]`;
       case "ar-XB":
         return `‮Miko Crew Wrapped ‬${year}`;
     }
@@ -256607,6 +256607,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The text and kept files in `files` by name and size alone, drawn as rows; absent from a choice saved before. */
     sentFiles: sentLineFields.files
   });
+  const SPELLINGS = ["fm", "inf", "miko"];
+  const OWN_SPELLING = "miko";
+  const FROZEN_CHANNELS = /* @__PURE__ */ new Set([
+    "fm:firstmate:update",
+    "fm:firstmate:update-download",
+    "fm:firstmate:update-progress",
+    "fm:firstmate:restart"
+  ]);
+  function spellingOfChannel(channel) {
+    return SPELLINGS.find((spelling) => channel.startsWith(`${spelling}:`));
+  }
+  function channelIn(channel, spelling) {
+    const from = spellingOfChannel(channel);
+    if (!from || from === spelling || FROZEN_CHANNELS.has(channel)) return channel;
+    const renamed = `${spelling}:${channel.slice(from.length + 1)}`;
+    return FROZEN_CHANNELS.has(renamed) ? channel : renamed;
+  }
+  function ownChannel(channel) {
+    return channelIn(channel, OWN_SPELLING);
+  }
+  `(?:${SPELLINGS.join("|")})`;
+  [...SPELLINGS].reverse();
   const DECISION_CARDS = ["ask", "recommend", "choose"];
   const decisionCardsSchema = _enum(DECISION_CARDS);
   const automaticChoiceRecordSchema = strictObject({
@@ -256804,8 +256826,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     text: string().trim().min(1).max(4e3),
     action: findingActionSchema
   });
-  const SPELLINGS = ["fm", "inf"];
-  const OWN_SPELLING = "inf";
   const THROUGH_THE_COMMAND = "command";
   const throughSchema = literal(THROUGH_THE_COMMAND);
   function isReadyDecision(card) {
@@ -261884,7 +261904,10 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       var back = expandable()[data.index];
       var detail;
       try { detail = back && JSON.parse(data.state); } catch (e) { return; }
-      if (back) back.dispatchEvent(new CustomEvent("miko-expanded", { detail: detail }));
+      // Heard under every spelling's name, since a saved card's script listens for the one it was written with.
+      if (back) ${JSON.stringify(SPELLINGS)}.forEach(function (spelling) {
+        back.dispatchEvent(new CustomEvent(spelling + "-expanded", { detail: detail }));
+      });
     } else if (data.type === "focus") {
       returnFocus();
     } else if (data.type === "move") {
@@ -262660,6 +262683,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   const CARD_DATA_HOST = "data";
   const DATA_FILE_NAME = /^([A-Za-z0-9_-]{1,64})-([0-9a-f]{32})\.json$/;
+  new RegExp(`data-(?:${SPELLINGS.join("|")})-log="([^"]*)"`, "g");
   function parseCardDataFileName(name) {
     const match = DATA_FILE_NAME.exec(name);
     if (!match) return void 0;
@@ -262673,6 +262697,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     const name = src.slice(prefix.length);
     return parseCardDataFileName(name) ? name : void 0;
   }
+  new RegExp(`data-(?:${SPELLINGS.join("|")})-sound="([^"]*)"`, "g");
+  new RegExp(`data-(?:${SPELLINGS.join("|")})-demo="([^"]*)"`, "g");
   function noteFrameLink(href, what) {
     console.info(`[infinitary] link ${href}: ${what}`);
   }
@@ -270222,7 +270248,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     object({
       t: literal("ask"),
       id: number().int().nonnegative(),
-      channel: string().min(1).max(64),
+      channel: string().min(1).max(64).transform(ownChannel),
       args: array(unknown()).max(4)
     }),
     object({ t: literal("answer"), id: number().int().nonnegative(), value: unknown() }),
@@ -274976,13 +275002,13 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     taskId: string().min(1).max(64),
     pinned: boolean()
   });
-  const pinForReal = (taskId2, pinned, from) => window.infinitary.task.pin(taskId2, pinned, from);
+  const pinForReal = (taskId2, pinned, from) => window.mikocrew.task.pin(taskId2, pinned, from);
   const runSchema = strictObject({
     taskId: string().min(1).max(64),
     move: taskLifecycleOpSchema,
     review: dropTaskReviewSchema.optional()
   });
-  const runForReal = (taskId2, op, review, from) => window.infinitary.task.run(taskId2, op, review, from);
+  const runForReal = (taskId2, op, review, from) => window.mikocrew.task.run(taskId2, op, review, from);
   function panelTasks(panel, gate, run = runForReal, pin = pinForReal) {
     return {
       // A pin is checked and gated as a move is (INF-3127): only the captain's

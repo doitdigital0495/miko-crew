@@ -1,4 +1,5 @@
 import type { Card } from "@shared/cards";
+import { ANY_SPELLING } from "@shared/codeNames";
 import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationApprovalChoice, IntegrationRule } from "@shared/integrations";
 import {
@@ -518,9 +519,11 @@ export function waitingIntegrationAsks(asks: readonly WriteAsk[] | undefined): I
     .sort((a, b) => a.at - b.at);
 }
 
+const JOINED = new RegExp(`<span class="${ANY_SPELLING}-ask-joined">[^<]*</span>`, "g");
+
 /** A card's body without the marks on rows that joined its last revision. */
 function withoutJoined(body: string): string {
-  return body.replace(/<span class="miko-ask-joined">[^<]*<\/span>/g, "");
+  return body.replace(JOINED, "");
 }
 
 /** The waiting asks a crewmate's approval card lists as rows, and its click answers, in arrival order. */

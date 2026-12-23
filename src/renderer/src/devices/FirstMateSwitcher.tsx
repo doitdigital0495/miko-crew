@@ -72,7 +72,7 @@ export function refusedWords(refused: ShowFirstMateRefusal): string {
  */
 export async function showFirstMate(id: string, { menu }: { menu: boolean }): Promise<void> {
   useShellStore.setState({ firstMateRefused: null });
-  const answer = await window.infinitary.devices
+  const answer = await window.mikocrew.devices
     .showFirstMate(id)
     .catch(() => ({ shown: false, refused: "busy" as const }));
   if (answer.shown) return;
@@ -240,7 +240,7 @@ function FirstMateSwitcher({
   // Opening reads the list fresh, each one's reach from its live link.
   useEffect(() => {
     if (!open) return;
-    void window.infinitary.devices
+    void window.mikocrew.devices
       .firstMates()
       .then((firstMates) => useShellStore.setState({ firstMates }))
       .catch(() => {});

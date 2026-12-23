@@ -76,8 +76,8 @@ test("the update card's Update it opens Devices and updates that computer there"
   await expect
     .poll(() => row("mini")?.textContent)
     .not.toContain(remoteLoginWords.updatingRow(MINI));
-  expect(bridge.requests("miko:cards:act").map(([cardId, actionId]) => [cardId, actionId])).toEqual([
-    [deviceUpdateCardId(MINI.id), updateIt.id],
-  ]);
+  expect(bridge.requests("miko:cards:act").map(([cardId, actionId]) => [cardId, actionId])).toEqual(
+    [[deviceUpdateCardId(MINI.id), updateIt.id]],
+  );
   expect(unansweredOf(bridge)).toEqual([]);
 });

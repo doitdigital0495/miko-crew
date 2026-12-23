@@ -368,7 +368,7 @@ test.beforeAll(async () => {
     },
   });
   await launched.page.evaluate(
-    (accountId) => window.infinitary.settings.setFirstmateAccount(accountId),
+    (accountId) => window.mikocrew.settings.setFirstmateAccount(accountId),
     ID.codexPersonal,
   );
   await launched.page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -534,14 +534,14 @@ test("the captain picks the account Firstmate answers on, apart from crew work's
   const { page } = launched;
   // Firstmate answers with a Codex model on Personal, the account crew work
   // also prefers (the seeded pin).
-  const modelBefore = await page.evaluate(() => window.infinitary.settings.getFirstmateModel());
-  const codex = (await page.evaluate(() => window.infinitary.models.available())).find(
+  const modelBefore = await page.evaluate(() => window.mikocrew.settings.getFirstmateModel());
+  const codex = (await page.evaluate(() => window.mikocrew.models.available())).find(
     (model) => model.provider === "openai-codex",
   );
   if (!codex) throw new Error("No Codex model is listed");
-  await page.evaluate((model) => window.infinitary.settings.setFirstmateModel(model), codex);
+  await page.evaluate((model) => window.mikocrew.settings.setFirstmateModel(model), codex);
   await page.evaluate(
-    (accountId) => window.infinitary.settings.setFirstmateAccount(accountId),
+    (accountId) => window.mikocrew.settings.setFirstmateAccount(accountId),
     ID.codexPersonal,
   );
   const picker = page
@@ -558,11 +558,11 @@ test("the captain picks the account Firstmate answers on, apart from crew work's
   expect(await picker.evaluate((select) => select.matches(":focus-visible"))).toBe(true);
   await page.keyboard.press("w");
   await expect
-    .poll(() => page.evaluate(() => window.infinitary.settings.getFirstmateAccount()))
+    .poll(() => page.evaluate(() => window.mikocrew.settings.getFirstmateAccount()))
     .toBe(ID.codexWork);
   // Crew work keeps its own preferred account.
   const preferred = async () =>
-    (await page.evaluate(() => window.infinitary.accounts.list()))
+    (await page.evaluate(() => window.mikocrew.accounts.list()))
       .filter((account) => account.pinned)
       .map((account) => account.id);
   expect(await preferred()).toEqual([ID.codexPersonal]);
@@ -584,9 +584,9 @@ test("the captain picks the account Firstmate answers on, apart from crew work's
   await page.keyboard.press("Escape");
   await expect(picker).toHaveValue(ID.codexWork);
 
-  await page.evaluate((model) => window.infinitary.settings.setFirstmateModel(model), modelBefore);
+  await page.evaluate((model) => window.mikocrew.settings.setFirstmateModel(model), modelBefore);
   await page.evaluate(
-    (accountId) => window.infinitary.settings.setFirstmateAccount(accountId),
+    (accountId) => window.mikocrew.settings.setFirstmateAccount(accountId),
     ID.codexPersonal,
   );
 });
@@ -596,10 +596,10 @@ test("a Claude account can carry the firstmate tag", async () => {
   // Claude seats the Firstmate too since W1: pinned, its row says so, and
   // exactly one row does.
   await page.evaluate(
-    (accountId) => window.infinitary.settings.setFirstmateAccount(accountId),
+    (accountId) => window.mikocrew.settings.setFirstmateAccount(accountId),
     ID.claudeMax,
   );
-  await page.evaluate(() => window.infinitary.quota.refresh());
+  await page.evaluate(() => window.mikocrew.quota.refresh());
   await expect(
     row(page, ID.claudeMax).getByText(SUBSCRIPTIONS_WORDS.firstmateAccountTag, { exact: true }),
   ).toBeVisible({
@@ -614,7 +614,7 @@ test("a Claude account can carry the firstmate tag", async () => {
       .getByText(SUBSCRIPTIONS_WORDS.firstmateAccountTag, { exact: true }),
   ).toHaveCount(1);
   await page.evaluate(
-    (accountId) => window.infinitary.settings.setFirstmateAccount(accountId),
+    (accountId) => window.mikocrew.settings.setFirstmateAccount(accountId),
     ID.codexPersonal,
   );
 });
@@ -661,7 +661,7 @@ test("Subscriptions renders model-only and incomplete allowance scope projection
     await pressKey(tab, "Enter");
     await expect(row(page, ID.codexPersonal).getByTestId("quota-micro-meter")).toHaveCount(1);
     await expect(row(page, ID.codexWork).getByTestId("quota-micro-meter")).toHaveCount(2);
-    const snapshot = await page.evaluate(() => window.infinitary.quota.snapshot());
+    const snapshot = await page.evaluate(() => window.mikocrew.quota.snapshot());
     if (!snapshot) throw new Error("No allowance snapshot");
     for (const [id, status, tone] of [
       [ID.codexPersonal, "through_reset", "ok"],

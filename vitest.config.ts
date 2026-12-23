@@ -303,7 +303,9 @@ export default defineConfig({
       // imports (tests/panel-contracts-aliases.test.ts).
       "@mikocrew/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
       "@mikocrew/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
+      "@infinitary/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
       "@firstmate/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
+      "@infinitary/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
       "@firstmate/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
     },
   },

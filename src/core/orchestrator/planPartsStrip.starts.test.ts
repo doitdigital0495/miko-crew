@@ -558,11 +558,9 @@ describe("the plan card's strip of when each part and step starts", () => {
     const listed = sectionOf(shownBody(h));
     expect(listed).not.toContain("miko-gantt");
     expect(listed).not.toContain("data-miko-plan-outside");
-    expect([...listed.matchAll(/<li data-miko-plan-part="([^"]+)"/g)].map((row) => row[1])).toEqual([
-      "guard",
-      "phone",
-      GOOGLE_REQUEST.id,
-    ]);
+    expect([...listed.matchAll(/<li data-miko-plan-part="([^"]+)"/g)].map((row) => row[1])).toEqual(
+      ["guard", "phone", GOOGLE_REQUEST.id],
+    );
     expect(lines(strip(shownBody(h)))).toEqual([
       "When each part and step starts",
       "Starts when you approve this plan",

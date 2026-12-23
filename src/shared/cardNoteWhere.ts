@@ -4,6 +4,7 @@ import { ELEMENT_TYPES, HEADING_TAGS } from "./cardHeadings";
 import type { CardNote, NoteWhere } from "./cardNotes";
 import { notePartIn } from "./cardNoteTargets";
 import { cardNavigationParts } from "./cardParts";
+import { hookValue } from "./codeNames";
 import { wordSaidBody } from "./i18n/said";
 
 /** The most characters one phrase of a note's place carries (docs/card-threads.md). */
@@ -267,7 +268,7 @@ function headingAbove(node: Node, part: Node, body: string, start: number): stri
 /** On the app's run card, the row the words sit in: the task and card its head names. */
 function runRow(node: Node): NonNullable<Extract<NoteWhere, { found: true }>["row"]> | undefined {
   for (let el: Node | null | undefined = node; el; el = el.parent) {
-    const card = el.attribs?.["data-miko-run-row"];
+    const card = hookValue(el.attribs, "run-row");
     if (card === undefined) continue;
     const head = (el.children ?? []).find((child) => classes(child).has("miko-ask-head"));
     const text = (name: string) => {

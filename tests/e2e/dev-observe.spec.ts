@@ -43,7 +43,7 @@ const observeFrame = () => observeBody(launched.page);
 test("exposes the Observe tab in unpackaged settings with the Firstmate row", async () => {
   const { page } = launched;
   await expect
-    .poll(() => page.evaluate(() => window.infinitary.observe.enabled()))
+    .poll(() => page.evaluate(() => window.mikocrew.observe.enabled()))
     .toEqual({ enabled: true });
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByRole("tab", { name: "Observe" }).click();
@@ -72,7 +72,7 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     await expect(reportLine(page, key)).toBeVisible({ timeout: 30_000 });
     crewSessionId = await page.evaluate(
       async (key) =>
-        (await window.infinitary.tasks.board()).tasks.find((task) => task.key === key)?.id ?? null,
+        (await window.mikocrew.tasks.board()).tasks.find((task) => task.key === key)?.id ?? null,
       key,
     );
     expect(crewSessionId).not.toBeNull();
@@ -135,7 +135,7 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     // landing it. Its clean branch fast-forwards, the record closes done, its
     // worktree goes, and its session file stays in place.
     const record = await page.evaluate(async (key) => {
-      const board = await window.infinitary.tasks.board();
+      const board = await window.mikocrew.tasks.board();
       return board.tasks.find((task) => task.key === key) ?? null;
     }, key);
     expect(record).toMatchObject({ id: crewSessionId, status: "done", closedReason: "landed" });

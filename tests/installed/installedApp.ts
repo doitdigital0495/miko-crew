@@ -74,7 +74,7 @@ async function appWindow(browser: Browser): Promise<Page> {
       async () => {
         for (const page of browser.contexts().flatMap((context) => context.pages())) {
           const bridged = await page
-            .evaluate(() => typeof window.infinitary?.app?.healthcheck === "function")
+            .evaluate(() => typeof window.mikocrew?.app?.healthcheck === "function")
             .catch(() => false);
           if (bridged) {
             found = page;

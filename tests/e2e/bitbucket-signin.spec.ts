@@ -150,7 +150,7 @@ test("signs in to Bitbucket with an API token, refuses a bad one, clones a liste
     await pressKey(key, "Enter");
     await expect(form).toHaveCount(0);
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.forges.list()))
+      .poll(() => page.evaluate(() => window.mikocrew.forges.list()))
       .toMatchObject({
         signIns: [
           { host: "bitbucket.org", login: BITBUCKET_STUB_LOGIN, state: "ok", server: BITBUCKET },
@@ -158,11 +158,11 @@ test("signs in to Bitbucket with an API token, refuses a bad one, clones a liste
       });
     const bitbucketRow = section.locator('[data-integration-row="bitbucket"]');
     await expect(bitbucketRow).toContainText(BITBUCKET_STUB_LOGIN);
+    expect(JSON.stringify(await page.evaluate(() => window.mikocrew.forges.list()))).not.toContain(
+      BITBUCKET_STUB_KEY,
+    );
     expect(
-      JSON.stringify(await page.evaluate(() => window.infinitary.forges.list())),
-    ).not.toContain(BITBUCKET_STUB_KEY);
-    expect(
-      JSON.stringify(await page.evaluate(() => window.infinitary.integrations.list())),
+      JSON.stringify(await page.evaluate(() => window.mikocrew.integrations.list())),
     ).not.toContain(BITBUCKET_STUB_KEY);
     expect(readFileSync(join(userDataDir, "forges", "health.log"), "utf8")).not.toContain(
       BITBUCKET_STUB_KEY,
@@ -187,7 +187,7 @@ test("signs in to Bitbucket with an API token, refuses a bad one, clones a liste
       .last();
     await pressKey(row.getByRole("button", { name: "Add", exact: true }), "Enter");
     await expect(page.locator("[data-repository-notice]")).toContainText("Added field-notes.");
-    const repos = await page.evaluate(() => window.infinitary.repos.list());
+    const repos = await page.evaluate(() => window.mikocrew.repos.list());
     const project = repos.find((entry) => entry.name === "field-notes");
     expect(project).toMatchObject({
       setupKind: "clone",
@@ -208,7 +208,7 @@ test("signs in to Bitbucket with an API token, refuses a bad one, clones a liste
     await link.fill(unlistedLink);
     await pressKey(link, "Enter");
     await expect(page.locator("[data-repository-notice]")).toContainText("Added old-12.");
-    const unlisted = (await page.evaluate(() => window.infinitary.repos.list())).find(
+    const unlisted = (await page.evaluate(() => window.mikocrew.repos.list())).find(
       (entry) => entry.name === "old-12",
     );
     expect(unlisted).toMatchObject({
@@ -236,7 +236,7 @@ test("signs in to Bitbucket with an API token, refuses a bad one, clones a liste
     const signInAgain = forgeSignInTitle(BITBUCKET.name);
     stub.revokeFirstKey();
     await pressKey(page.getByRole("button", { name: "Back", exact: true }), "Enter");
-    await page.evaluate(() => window.infinitary.forges.projects("bitbucket.org").catch(() => []));
+    await page.evaluate(() => window.mikocrew.forges.projects("bitbucket.org").catch(() => []));
     await expect(shownCard(page, signInAgain)).toBeVisible({ timeout: 30_000 });
     // It names what stops on Bitbucket: the pull requests the app opens, checks and merges there.
     await expect(cardBody(page, signInAgain).locator("p").first()).toHaveText(

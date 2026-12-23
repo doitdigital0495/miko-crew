@@ -133,9 +133,9 @@ export function CommandStoppedNotice() {
       // A notice that changes what it offers is drawn anew, so its keys follow its buttons.
       key={`${notice.state}-${notice.ending}`}
       notice={notice}
-      onStartHere={() => void window.infinitary.app.startHere().catch(() => {})}
-      onRestart={() => void window.infinitary.app.restartCommand().catch(() => {})}
-      onQuit={() => void window.infinitary.app.quit().catch(() => {})}
+      onStartHere={() => void window.mikocrew.app.startHere().catch(() => {})}
+      onRestart={() => void window.mikocrew.app.restartCommand().catch(() => {})}
+      onQuit={() => void window.mikocrew.app.quit().catch(() => {})}
     />
   );
 }

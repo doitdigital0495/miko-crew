@@ -71,7 +71,7 @@ async function send(page: Page, text: string): Promise<void> {
 }
 
 async function cardTask(page: Page, title: string): Promise<string> {
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   const taskId = cards.find((card) => card.title === title)?.taskId;
   if (!taskId) throw new Error(`No task card titled "${title}"`);
   return taskId;
@@ -152,7 +152,7 @@ test("a crewmate opens its change in another project the app manages, and the co
       .toEqual([{ number: 100, sha: otherHead }]);
     expect(github.mergeRequests()).toEqual(["PUT /repos/octo/dotfiles/pulls/100/merge-async"]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId), {
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId), {
         timeout: 20_000,
       })
       .toMatchObject({ status: "done", closedReason: "merged" });

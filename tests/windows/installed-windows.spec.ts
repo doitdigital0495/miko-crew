@@ -163,9 +163,9 @@ async function diagnosticReading<T>(read: Promise<T>): Promise<T | { error: stri
 async function keepMissedStart(page: Page, key: string): Promise<void> {
   if (!evidence) return;
   const task = page.evaluate(async (wanted) => {
-    const row = (await window.infinitary.tasks.board()).tasks.find((task) => task.key === wanted);
+    const row = (await window.mikocrew.tasks.board()).tasks.find((task) => task.key === wanted);
     if (!row) return null;
-    const detail = await window.infinitary.tasks.detail(row.id);
+    const detail = await window.mikocrew.tasks.detail(row.id);
     return {
       projectId: row.projectId,
       status: row.status,
@@ -180,7 +180,7 @@ async function keepMissedStart(page: Page, key: string): Promise<void> {
     };
   }, key);
   const feed = page.evaluate(async (wanted) => {
-    const lines = await window.infinitary.feed.recent();
+    const lines = await window.mikocrew.feed.recent();
     return lines.filter((line) => line.taskKey === wanted).map(({ at, event }) => ({ at, event }));
   }, key);
   const activity = (async () => {
@@ -819,13 +819,13 @@ test("the Windows installer installs for this person, offers Git, starts the com
     const launched = await launchInstalled({ scenarios: [windowsCrew] });
     try {
       const { page, mockProvider } = launched;
-      const health = await page.evaluate(() => window.infinitary.app.healthcheck());
+      const health = await page.evaluate(() => window.mikocrew.app.healthcheck());
       expect(health.platform).toBe("win32");
       // The 40% default wash leaves a shown Windows window opaque.
       await expectOpaqueVoid(page);
       const repo = nodeProject(join(gitRoot, "cmd", "git.exe"));
       const { repo: project } = await page.evaluate(
-        (path) => window.infinitary.repos.setup({ kind: "adopt", path }),
+        (path) => window.mikocrew.repos.setup({ kind: "adopt", path }),
         repo,
       );
       expect(project.runsOn).toBe(AUTOMATIC_COMPUTER);
@@ -847,11 +847,11 @@ test("the Windows installer installs for this person, offers Git, starts the com
       // Automatic chose this PC, with none of its checks refusing it: the
       // installed app's start runs on the default model, which notes the
       // choice on the task rather than saving a placement record.
-      const id = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      const id = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
         (task) => task.key === key,
       )?.id;
       const { activityLog } = await page.evaluate(
-        (taskId) => window.infinitary.tasks.detail(taskId),
+        (taskId) => window.mikocrew.tasks.detail(taskId),
         id ?? "",
       );
       keep("activity.json", JSON.stringify(activityLog ?? null, null, 2));
@@ -863,7 +863,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       // figure. Each read renews sampling, so the first may still be stale.
       const homeReading = () =>
         page.evaluate(async () => {
-          const view = await window.infinitary.plugins.read("computers.resources", {});
+          const view = await window.mikocrew.plugins.read("computers.resources", {});
           return view.computers.find((row) => row.computerId === null)?.reading ?? null;
         });
       await expect
@@ -1091,7 +1091,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       if (!started) throw new Error("the window's command is not running");
       // Joining starts the window over, so its answer may never return to this page.
       await launched.page.evaluate((text) => {
-        void window.infinitary.devices.join(text);
+        void window.mikocrew.devices.join(text);
       }, link);
       await expect.poll(() => home.pairing.list().length, { timeout: 120_000 }).toBe(1);
       const [device] = home.pairing.list();
@@ -1193,14 +1193,14 @@ test("the Windows installer installs for this person, offers Git, starts the com
       await joinReady(launched.page);
       // A Windows PC's own ssh keeps no control connection, so its first mate adds no computer by
       // its address and Devices offers only the link and the command (docs/windows.md).
-      const addresses = await launched.page.evaluate(() => window.infinitary.devices.addresses());
+      const addresses = await launched.page.evaluate(() => window.mikocrew.devices.addresses());
       expect(addresses.addsByAddress).toBe(false);
 
       // Nothing listens at that port: ssh.exe and the port probe are refused, and the join says SSH
       // is off there.
       const nobody = `ssh://${user}@127.0.0.1:${await claimedPort()}`;
       const refused = await launched.page.evaluate(
-        (address) => window.infinitary.devices.joinAt(address),
+        (address) => window.mikocrew.devices.joinAt(address),
         nobody,
       );
       keep("address-join-refused.json", JSON.stringify(refused, null, 2));
@@ -1212,7 +1212,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       // from 8.5 on does, so the PC never runs it (hostKey.ts).
       const asking = Date.now();
       const asked = await launched.page.evaluate(
-        (address) => window.infinitary.devices.joinAt(address),
+        (address) => window.mikocrew.devices.joinAt(address),
         sshd.address,
       );
       keep(
@@ -1226,7 +1226,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       // The yes: ssh.exe signs in with the person's own key, runs the fixed command there, and the
       // home's door answers a one-use link, which the window keeps out of the page.
       const held = await launched.page.evaluate(
-        ([address, line]) => window.infinitary.devices.joinAt(address, { confirm: line }),
+        ([address, line]) => window.mikocrew.devices.joinAt(address, { confirm: line }),
         [sshd.address, asked.line] as const,
       );
       keep("address-join-held.json", JSON.stringify(held, null, 2));
@@ -1234,7 +1234,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       if (evidence) screenshot(join(evidence, "address-join-asks.png"));
       // Joining starts the window over, so its answer may never return to this page.
       await launched.page.evaluate(() => {
-        void window.infinitary.devices.joinHeld("join");
+        void window.mikocrew.devices.joinHeld("join");
       });
       await expect.poll(() => home.pairing.list().length, { timeout: 120_000 }).toBe(1);
       const [device] = home.pairing.list();
@@ -1286,7 +1286,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       // its answer never returns.
       const answer = await Promise.race([
         launched.page
-          .evaluate((text) => window.infinitary.devices.join(text), link)
+          .evaluate((text) => window.mikocrew.devices.join(text), link)
           .then((outcome) => JSON.stringify(outcome))
           .catch((error: unknown) => `the window started over: ${String(error)}`),
         new Promise<string>((resolve) =>
@@ -1354,7 +1354,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
  */
 async function joinReady(page: Page): Promise<void> {
   await expect
-    .poll(() => page.evaluate(() => window.infinitary.devices.followAdded()), {
+    .poll(() => page.evaluate(() => window.mikocrew.devices.followAdded()), {
       timeout: 120_000,
     })
     .toMatchObject({ pastes: true });

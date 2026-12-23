@@ -136,9 +136,7 @@ async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]):
 const view = (page: Page, id: string): Promise<TaskView | undefined> =>
   page.evaluate(
     (taskId) =>
-      window.infinitary.tasks
-        .board()
-        .then((board) => board.tasks.find((task) => task.id === taskId)),
+      window.mikocrew.tasks.board().then((board) => board.tasks.find((task) => task.id === taskId)),
     id,
   );
 
@@ -155,16 +153,16 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
   // Settings places Grok at Normal, Heavy at Hard and Premium, and the Mini at Hard.
   await page.evaluate(
     async ([grok, heavy, mini]) => {
-      await window.infinitary.models.setSlotMembership(grok, "medium", true);
-      await window.infinitary.models.setSlotMembership(heavy, "high", true);
-      await window.infinitary.models.setSlotMembership(heavy, "premium", true);
-      await window.infinitary.models.setSlotMembership(mini, "high", true);
+      await window.mikocrew.models.setSlotMembership(grok, "medium", true);
+      await window.mikocrew.models.setSlotMembership(heavy, "high", true);
+      await window.mikocrew.models.setSlotMembership(heavy, "premium", true);
+      await window.mikocrew.models.setSlotMembership(mini, "high", true);
     },
     [`xai/${GROK}`, `xai/${HEAVY}`, `xai/${MINI}`] as const,
   );
   const { repo } = await page.evaluate(async (path) => {
-    const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-    await window.infinitary.devices.runsOn(result.repo.id, null);
+    const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+    await window.mikocrew.devices.runsOn(result.repo.id, null);
     return result;
   }, project());
   // The crewmate's first step is held open, so its turn is mid-way.
@@ -182,7 +180,7 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
     },
   ]);
   await expect.poll(() => mock.heldRequests(), { timeout: 60_000 }).toBe(1);
-  const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+  const { tasks } = await page.evaluate(() => window.mikocrew.tasks.board());
   const task = tasks.find((each) => each.title === "Fix the header");
   if (!task) throw new Error('No task "Fix the header" was started');
   expect(task).toMatchObject({ model: `xai/${GROK}`, modelSwitchable: true });
@@ -335,7 +333,7 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
     // The same ask sent after the pick answers after any the menu sent: the
     // host refuses it, so the menu's own would have drawn that refusal by now.
     const asked = await page.evaluate(
-      ([id, model]) => window.infinitary.task.switchModel(id, { model }),
+      ([id, model]) => window.mikocrew.task.switchModel(id, { model }),
       [task.id, `xai/${GROK}`] as const,
     );
     expect(asked.ok).toBe(false);

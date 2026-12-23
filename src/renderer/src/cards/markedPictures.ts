@@ -97,7 +97,7 @@ export async function readable(src: string): Promise<HTMLImageElement> {
   if (!src.startsWith(PICTURE_PREFIX)) return decoded(src);
   const name = src.slice(PICTURE_PREFIX.length);
   if (!parseCardPictureFileName(name)) throw new Error();
-  const { contentType, data } = await window.infinitary.cards.picture(name);
+  const { contentType, data } = await window.mikocrew.cards.picture(name);
   return decoded(`data:${contentType};base64,${data}`);
 }
 

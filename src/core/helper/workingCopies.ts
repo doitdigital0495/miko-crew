@@ -623,7 +623,11 @@ export class WorkingCopies {
   }
 
   /** The bundle (or move pack) made last for that ref, from `offset` (`miko:working-copy:read`). */
-  read(task: string, ref: ReadableRef, offset: number): WorkOrderResponse<"miko:working-copy:read"> {
+  read(
+    task: string,
+    ref: ReadableRef,
+    offset: number,
+  ): WorkOrderResponse<"miko:working-copy:read"> {
     const fd = openSync(this.bundleFile(task, ref), "r");
     try {
       const size = fstatSync(fd).size;

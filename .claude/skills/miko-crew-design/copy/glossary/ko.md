@@ -112,7 +112,6 @@ Particles after a filled value are avoided by word order, or written in the pair
 | How to get it (an ask for a secret) | 받는 방법 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 허브 | |
 | idle (a count under Working) | 유휴 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
-| Miko Crew | Miko Crew | Never translated |
 | inspector | 상세 보기 | Avoids 검사, which is the checks |
 | intake round (a docs site guide) | 접수 라운드 | A scheduled task that reads new issues and pull requests and drafts replies; 접수 as a desk takes in what arrives |
 | Integrations | 연동 | |
@@ -145,6 +144,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Merges on its own / Asks first | 알아서 병합 / 먼저 물어봄 | |
 | message box / main message | 메시지 상자 / 메인 메시지 칸 | |
 | middle half (Usage, Cost per task) | 가운데 절반 | The band between the quarter and three-quarter marks of a week's tasks. |
+| Miko Crew | Miko Crew | Never translated |
 | milestone (of issues) | 마일스톤 | |
 | model | 모델 | |
 | Models board | 모델 보드 | The board of models under Intelligence in Settings |

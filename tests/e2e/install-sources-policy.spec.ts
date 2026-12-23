@@ -70,7 +70,7 @@ function writePolicy(folder: string, entries: string[]): void {
 }
 
 async function policyEntries(page: Page): Promise<string[]> {
-  const policy = await page.evaluate(() => window.infinitary.policy.get());
+  const policy = await page.evaluate(() => window.mikocrew.policy.get());
   return policy.sources.flatMap((source) => source.values.allowedInstallSources ?? []);
 }
 

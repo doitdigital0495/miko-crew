@@ -125,7 +125,7 @@ test("a merge card the app merges on its own shows once, after the merge, with i
     await expect
       .poll(
         async () => {
-          const board = await page.evaluate(() => window.infinitary.tasks.board());
+          const board = await page.evaluate(() => window.mikocrew.tasks.board());
           taskId = board.tasks.find((entry) => entry.title === title)?.id ?? "";
           return github.merges().length;
         },
@@ -133,7 +133,7 @@ test("a merge card the app merges on its own shows once, after the merge, with i
       )
       .toBe(1);
     // The task's record keeps the card's ratings, as it keeps any merge card's.
-    const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+    const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
     expect(detail?.delivery?.risk?.declared).toEqual(MOCK_RISK);
   });
 
@@ -143,7 +143,7 @@ test("a merge card the app merges on its own shows once, after the merge, with i
     // No first mate turn merged it, so the line carries no closing sentence.
     await expect(line).not.toContainText(MOCK_CLOSING_SENTENCES["merge-pr"]);
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).find(
+      (await page.evaluate(() => window.mikocrew.cards.list())).find(
         (card) => card.title === MOCK_SELF_MERGE_CHANGE_TITLE,
       )?.actions,
     ).toEqual([]);
@@ -166,10 +166,10 @@ test("a merge card the app merges on its own shows once, after the merge, with i
     await expect(facts.change.locator("a")).toHaveAttribute("href", /\/pull\/\d+$/);
     // One note: no closing note of the first mate's beside it.
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title),
+      (await page.evaluate(() => window.mikocrew.cards.list())).map((card) => card.title),
     ).toEqual([MOCK_SELF_MERGE_CHANGE_TITLE]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "done", closedReason: "merged" });
     if (pictures) await regionShot(note, join(pictures, "self-merge-note-merged.png"));
     // The release note's picture: the merged note with its radar and facts.

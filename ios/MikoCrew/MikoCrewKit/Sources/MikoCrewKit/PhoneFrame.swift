@@ -41,7 +41,8 @@ struct PhoneFrame: Sendable {
     }
 
     static func read(_ data: Data, reads: [Int: String], home: String? = nil, panels: Bool = false) throws -> PhoneFrame {
-        guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { throw PhoneError.invalidReply }
+        guard let parsed = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { throw PhoneError.invalidReply }
+        let object = PhoneChannel.own(parsed)
         switch object["t"] as? String {
         case "push":
             guard let channel = object["channel"] as? String, let value = object["payload"] else { break }

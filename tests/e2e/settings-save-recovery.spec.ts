@@ -58,8 +58,8 @@ for (const theme of ["dark"] as const) {
       // Show in dock is the Mac's: Settings offers it only beside a Dock.
       if (THIS_DESKTOP.dock) await expect(dock.getByRole("switch")).toBeChecked();
       const before = await page.evaluate(async () => ({
-        notifications: await window.infinitary.settings.getNotifications(),
-        presence: await window.infinitary.presence.get(),
+        notifications: await window.mikocrew.settings.getNotifications(),
+        presence: await window.mikocrew.presence.get(),
       }));
 
       await refuseNext(app, "miko:settings:notifications:set", false, REFUSAL, true);
@@ -68,7 +68,7 @@ for (const theme of ["dark"] as const) {
       await releaseSave(app);
       await assertRefusal(notify.getByRole("alert"), REFUSAL);
       await expect(notify.getByRole("switch")).toBeChecked();
-      expect(await page.evaluate(() => window.infinitary.settings.getNotifications())).toBe(
+      expect(await page.evaluate(() => window.mikocrew.settings.getNotifications())).toBe(
         before.notifications,
       );
       await page.screenshot({ path: test.info().outputPath(`notifications-${theme}.png`) });
@@ -84,7 +84,7 @@ for (const theme of ["dark"] as const) {
       await notify.getByRole("switch").click();
       await expect(notify.getByRole("switch")).not.toBeChecked();
       await expect(notify.getByRole("alert")).toHaveCount(0);
-      expect(await page.evaluate(() => window.infinitary.settings.getNotifications())).toBe(false);
+      expect(await page.evaluate(() => window.mikocrew.settings.getNotifications())).toBe(false);
 
       await refuseNext(app, "miko:presence:set");
       await login.getByRole("switch").click();
@@ -103,7 +103,7 @@ for (const theme of ["dark"] as const) {
         await dock.getByRole("switch").click();
         await assertRefusal(dock.getByRole("alert"), REFUSAL);
         await expect(dock.getByRole("switch")).not.toBeChecked();
-        expect(await page.evaluate(() => window.infinitary.presence.get())).toEqual({
+        expect(await page.evaluate(() => window.mikocrew.presence.get())).toEqual({
           startAtLogin: true,
           showInDock: false,
         });
@@ -125,8 +125,8 @@ for (const theme of ["dark"] as const) {
         recoveryFailure,
         presenceFailure,
         after: await page.evaluate(async () => ({
-          notifications: await window.infinitary.settings.getNotifications(),
-          presence: await window.infinitary.presence.get(),
+          notifications: await window.mikocrew.settings.getNotifications(),
+          presence: await window.mikocrew.presence.get(),
         })),
         unhandled,
       });
@@ -220,9 +220,9 @@ for (const theme of ["dark"] as const) {
       const models = modelsSection(page);
       await expect(models).toBeVisible();
       const before = await page.evaluate(async () => ({
-        routing: await window.infinitary.settings.getRouting(),
-        slots: await window.infinitary.models.slots(),
-        decisions: await window.infinitary.models.decisions(),
+        routing: await window.mikocrew.settings.getRouting(),
+        slots: await window.mikocrew.models.slots(),
+        decisions: await window.mikocrew.models.decisions(),
       }));
       const selected = before.slots.models.find((model) => model.slots.includes("low"));
       if (!selected) throw new Error("The starter pool has no low-slot model");
@@ -241,14 +241,14 @@ for (const theme of ["dark"] as const) {
       await assertRefusal(routing, REFUSAL);
       await expect(alwaysUse).not.toBeChecked();
       await page.screenshot({ path: test.info().outputPath(`routing-${theme}.png`) });
-      expect((await page.evaluate(() => window.infinitary.settings.getRouting())).pins).toEqual(
+      expect((await page.evaluate(() => window.mikocrew.settings.getRouting())).pins).toEqual(
         before.routing.pins,
       );
       await alwaysUse.click();
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.settings.getRouting())).pins.length,
+            (await page.evaluate(() => window.mikocrew.settings.getRouting())).pins.length,
         )
         .toBe(before.routing.pins.length + 1);
       await expect(routing).toHaveCount(0);
@@ -259,7 +259,7 @@ for (const theme of ["dark"] as const) {
       await assertRefusal(slotFeedback, REFUSAL);
       await expect(high.locator(`[data-model-row="${key}"]`)).toHaveCount(0);
       expect(
-        (await page.evaluate(() => window.infinitary.models.slots())).models.find(
+        (await page.evaluate(() => window.mikocrew.models.slots())).models.find(
           (model) => offeringKey(model) === key,
         )?.slots,
       ).toEqual(selected.slots);
@@ -307,14 +307,14 @@ for (const theme of ["dark"] as const) {
       await refuseNext(app, "miko:settings:decisions:set");
       await chooseSpecific();
       await assertRefusal(decisionFeedback, REFUSAL);
-      expect((await page.evaluate(() => window.infinitary.models.decisions())).settings).toEqual(
+      expect((await page.evaluate(() => window.mikocrew.models.decisions())).settings).toEqual(
         before.decisions.settings,
       );
       await chooseSpecific();
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.models.decisions())).settings.answerer,
+            (await page.evaluate(() => window.mikocrew.models.decisions())).settings.answerer,
         )
         .toEqual({ kind: "adapted", offering: key });
       await expect(decisionFeedback).toHaveCount(0);
@@ -331,7 +331,7 @@ for (const theme of ["dark"] as const) {
       await refuseNext(app, "miko:decisions:key:set");
       await turnOn();
       await assertRefusal(decisionFeedback, REFUSAL);
-      let view = await page.evaluate(() => window.infinitary.models.decisions());
+      let view = await page.evaluate(() => window.mikocrew.models.decisions());
       expect(view.settings.answerer).toEqual({ kind: "adapted", offering: key });
       expect(view.natives.find((row) => row.id === native.id)?.keyStored).toBe(false);
       await expect(page.getByLabel(`${native.name} key`, { exact: true })).toHaveCount(0);
@@ -340,7 +340,7 @@ for (const theme of ["dark"] as const) {
       await refuseNext(app, "miko:settings:decisions:set");
       await turnOn();
       await assertRefusal(decisionFeedback, REFUSAL);
-      view = await page.evaluate(() => window.infinitary.models.decisions());
+      view = await page.evaluate(() => window.mikocrew.models.decisions());
       expect(view.settings.answerer).toEqual({ kind: "adapted", offering: key });
       expect(view.natives.find((row) => row.id === native.id)?.keyStored).toBe(true);
       await decisionMenu.click();
@@ -350,7 +350,7 @@ for (const theme of ["dark"] as const) {
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.models.decisions())).settings.answerer,
+            (await page.evaluate(() => window.mikocrew.models.decisions())).settings.answerer,
         )
         .toEqual({ kind: "native", id: native.id });
       await expect(decisionFeedback).toHaveCount(0);
@@ -359,28 +359,28 @@ for (const theme of ["dark"] as const) {
       await decisionMenu.click();
       await page.getByRole("menuitem", { name: `Remove ${native.name}`, exact: true }).click();
       await assertRefusal(decisionFeedback, REFUSAL);
-      view = await page.evaluate(() => window.infinitary.models.decisions());
+      view = await page.evaluate(() => window.mikocrew.models.decisions());
       expect(view.natives.find((row) => row.id === native.id)?.keyStored).toBe(true);
       await decisionMenu.click();
       await page.getByRole("menuitem", { name: `Remove ${native.name}`, exact: true }).click();
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.models.decisions())).natives.find(
+            (await page.evaluate(() => window.mikocrew.models.decisions())).natives.find(
               (row) => row.id === native.id,
             )?.keyStored,
         )
         .toBe(false);
       await expect(decisionFeedback).toHaveCount(0);
       const after = await page.evaluate(async () => ({
-        routing: await window.infinitary.settings.getRouting(),
-        slots: await window.infinitary.models.slots(),
-        decisions: await window.infinitary.models.decisions(),
+        routing: await window.mikocrew.settings.getRouting(),
+        slots: await window.mikocrew.models.slots(),
+        decisions: await window.mikocrew.models.decisions(),
       }));
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       await page.getByRole("tab", { name: "Intelligence" }).click();
-      expect(await page.evaluate(() => window.infinitary.settings.getRouting())).toEqual(
+      expect(await page.evaluate(() => window.mikocrew.settings.getRouting())).toEqual(
         after.routing,
       );
       await openModelsBoard(page);
@@ -395,7 +395,7 @@ for (const theme of ["dark"] as const) {
 
 /** Every look choice a person can make, as the core saved it. */
 function savedLook(page: Page) {
-  return page.evaluate(() => window.infinitary.settings.getAppearance());
+  return page.evaluate(() => window.mikocrew.settings.getAppearance());
 }
 
 test("appearance refusals show the saved look again and say why beside the choice", {

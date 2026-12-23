@@ -87,7 +87,7 @@ async function welcomed(page: Page): Promise<void> {
       () =>
         page
           .evaluate(() =>
-            window.infinitary.devices.list().then(
+            window.mikocrew.devices.list().then(
               () => true,
               () => false,
             ),
@@ -101,7 +101,7 @@ async function welcomed(page: Page): Promise<void> {
 /** What the window's role is now, or null while it starts over. */
 function roleOf(page: Page): Promise<string | null> {
   return page
-    .evaluate(() => window.infinitary.devices.thisMac().then((mac) => mac.role))
+    .evaluate(() => window.mikocrew.devices.thisMac().then((mac) => mac.role))
     .catch(() => null);
 }
 
@@ -116,7 +116,7 @@ test("a window follows along beside the command its agent started, and never sto
   });
   /** What the home leaves in `workDir` once it adds this computer by its address. */
   const addedByAddress = async (workDir: string) => {
-    const link = (await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" })))
+    const link = (await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" })))
       .link;
     const joined = await joinHome({
       text: link,
@@ -151,7 +151,7 @@ test("a window follows along beside the command its agent started, and never sto
       });
       await welcomed(air.page);
       // Beside a command it did not start, the window keeps no starter: it neither follows nor joins.
-      expect(await air.page.evaluate(() => window.infinitary.devices.followAdded())).toEqual({
+      expect(await air.page.evaluate(() => window.mikocrew.devices.followAdded())).toEqual({
         followed: false,
         follows: false,
         joins: false,
@@ -196,7 +196,7 @@ test("a window follows along beside the command its agent started, and never sto
       await addedByAddress(join(userDataDir, "work"));
       // The window still holds its starter, but this run is not the one it owns: it neither
       // follows along nor offers a join, either of which would stop the run started by hand.
-      expect(await page.evaluate(() => window.infinitary.devices.followAdded())).toEqual({
+      expect(await page.evaluate(() => window.mikocrew.devices.followAdded())).toEqual({
         followed: false,
         follows: false,
         joins: false,
@@ -244,7 +244,7 @@ test("a window follows along beside the command its agent started, and never sto
       await expect
         .poll(
           async () =>
-            (await pro.page.evaluate(() => window.infinitary.devices.list())).some(
+            (await pro.page.evaluate(() => window.mikocrew.devices.list())).some(
               (device) => device.id === deviceId && device.inReach,
             ),
           // The work service starts this app's work in a program of its own, which then dials the home.
@@ -290,7 +290,7 @@ test("a window follows along beside the command its agent started, and never sto
       await expect
         .poll(
           async () =>
-            (await pro.page.evaluate(() => window.infinitary.devices.list())).some(
+            (await pro.page.evaluate(() => window.mikocrew.devices.list())).some(
               (device) => device.id === deviceId && device.inReach,
             ),
           // The work service starts this app's work in a program of its own, which then dials the home.
@@ -326,7 +326,7 @@ test("a window follows along beside the command its agent started, and never sto
       await expect
         .poll(
           async () =>
-            (await pro.page.evaluate(() => window.infinitary.devices.list())).some(
+            (await pro.page.evaluate(() => window.mikocrew.devices.list())).some(
               (device) => device.id === deviceId && device.inReach,
             ),
           // The work service starts this app's work in a program of its own, which then dials the home.

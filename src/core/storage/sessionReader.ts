@@ -80,16 +80,20 @@ export type SessionRead = {
 };
 
 /** The server the Claude seat serves the Firstmate's tools on. */
-export const CLAUDE_SEAT_TOOL_SERVER = "infinitary";
+export const CLAUDE_SEAT_TOOL_SERVER = "mikocrew";
 
 export const CLAUDE_SEAT_TOOL_PREFIX = `mcp__${CLAUDE_SEAT_TOOL_SERVER}__`;
 
 /**
- * Every prefix a Claude transcript names the app's tools by: Miko Crew's,
- * and `mcp__firstmate__`, the server's name before the Miko Crew rename,
- * which a conversation recorded or resumed from then still carries.
+ * Every prefix a Claude transcript names the app's tools by: this build's,
+ * and the server's names in earlier versions, which a conversation recorded
+ * or resumed from one still carries.
  */
-const CLAUDE_SEAT_TOOL_PREFIXES = [CLAUDE_SEAT_TOOL_PREFIX, "mcp__firstmate__"] as const;
+const CLAUDE_SEAT_TOOL_PREFIXES = [
+  CLAUDE_SEAT_TOOL_PREFIX,
+  "mcp__infinitary__",
+  "mcp__firstmate__",
+] as const;
 
 export function bareToolName(name: string): string {
   const prefix = CLAUDE_SEAT_TOOL_PREFIXES.find((candidate) => name.startsWith(candidate));

@@ -148,7 +148,7 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
   const appPid = app.process.pid ?? 0;
   try {
     const { page } = app;
-    expect((await page.evaluate(() => window.infinitary.app.healthcheck())).platform).toBe("win32");
+    expect((await page.evaluate(() => window.mikocrew.app.healthcheck())).platform).toBe("win32");
     // The app starts listening for devices as it launches, and Windows would ask about it then.
     expectNoFirewallQuestion(15);
     const row = page.locator('[data-setting="keyboard-card-overlay"]');
@@ -198,14 +198,14 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
       if (file) await row.screenshot({ path: file });
       if (evidence) {
         // The release note's picture pair: the row as a Windows copy draws it, in both themes.
-        const saved = await page.evaluate(() => window.infinitary.settings.getAppearance());
+        const saved = await page.evaluate(() => window.mikocrew.settings.getAppearance());
         await heroShotShowing(
           page,
           { region: row, name: "card-overlay-windows", dir: evidence },
           async (theme) => {
             const next = theme ?? saved.theme;
             await page.evaluate(
-              (appearance) => window.infinitary.settings.setAppearance(appearance),
+              (appearance) => window.mikocrew.settings.setAppearance(appearance),
               { ...saved, theme: next },
             );
             await expect.poll(() => page.evaluate(() => document.body.dataset.theme)).toBe(next);
@@ -254,7 +254,7 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.cards.list())).some(
+            (await page.evaluate(() => window.mikocrew.cards.list())).some(
               (card) => card.title === OVERLAY_CARD_TITLE,
             ),
           { timeout: 120_000 },

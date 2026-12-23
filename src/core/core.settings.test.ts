@@ -561,7 +561,9 @@ describe("the core, driven with no Electron in the process", () => {
       value: { visible: false },
       evidence: "hide names",
     });
-    expect((await core.dispatch("miko:settings:appearance:get", [])).showCrewModelNames).toBe(false);
+    expect((await core.dispatch("miko:settings:appearance:get", [])).showCrewModelNames).toBe(
+      false,
+    );
     // The approved font plan (INF-3982): a person can ask the first mate for a font.
     const fontLines: string[] = [];
     const detachFonts = core.events.subscribe((channel, payload) => {
@@ -820,9 +822,9 @@ describe("the core, driven with no Electron in the process", () => {
     expect((await core.dispatch("miko:automation:state", [digest.id, "pause"], older)).state).toBe(
       "paused",
     );
-    expect((await core.dispatch("miko:automation:state", [intake.id, "pause"], current)).state).toBe(
-      "paused",
-    );
+    expect(
+      (await core.dispatch("miko:automation:state", [intake.id, "pause"], current)).state,
+    ).toBe("paused");
     await core.dispatch("miko:automation:delete", [digest.id], older);
     await core.dispatch("miko:automation:delete", [intake.id], current);
     expect(scheduler.rules().map((rule) => rule.id)).not.toContain(intake.id);

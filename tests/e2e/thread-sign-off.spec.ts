@@ -47,7 +47,7 @@ async function askAndShow(launched: LaunchedApp, title: string) {
   await promptInput(page).fill(`${SIGN_OFF_PROMPT_MARKER} ${title}`);
   await promptInput(page).press("Enter");
   await expect(shownCard(page, SIGN_OFF_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-  const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
     (entry) => entry.title === SIGN_OFF_CARD_TITLE,
   );
   if (!card?.taskId) throw new Error("the answering card never reached the stack");
@@ -57,7 +57,7 @@ async function askAndShow(launched: LaunchedApp, title: string) {
   await expectCardSeen(page, SIGN_OFF_CARD_TITLE);
   const taskId = card.taskId;
   const detail = (): Promise<TaskDetail> =>
-    page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+    page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
   return { card, taskId, detail };
 }
 
@@ -88,7 +88,7 @@ test("a crewmate's signed-off line under its answer ends the card in front of th
 
     // The mark on the crewmate's interim line first was refused and wrote
     // nothing; only its signed-off line stands under the captain's.
-    const thread = await page.evaluate((id) => window.infinitary.cards.thread(id), card.id);
+    const thread = await page.evaluate((id) => window.mikocrew.cards.thread(id), card.id);
     expect(thread.messages.map((line) => [line.who, line.text])).toEqual([
       ["captain", SIGN_OFF_CAPTAIN_LINE],
       ["crewmate", SIGN_OFF_CREWMATE_LINE],
@@ -121,14 +121,14 @@ test("a decision the captain's reply settled loses its choices, stays ended with
     await promptInput(page).fill(`${SETTLED_PROMPT_MARKER} the report's export format`);
     await promptInput(page).press("Enter");
     await expect(shownCard(page, SETTLED_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-    const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (entry) => entry.title === SETTLED_CARD_TITLE,
     );
     if (!card?.taskId) throw new Error("the decision never reached the stack");
     const taskId = card.taskId;
     const detail = (): Promise<TaskDetail> =>
-      page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
-    const thread = () => page.evaluate((id) => window.infinitary.cards.thread(id), card.id);
+      page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
+    const thread = () => page.evaluate((id) => window.mikocrew.cards.thread(id), card.id);
     const choice = (label: string) =>
       shownCard(page, SETTLED_CARD_TITLE).getByRole("button", { name: label, exact: true });
     for (const label of [...SETTLED_CHOICES, DECLINE_LABEL])
@@ -154,7 +154,7 @@ test("a decision the captain's reply settled loses its choices, stays ended with
     await expectEndedCard(page, SETTLED_CARD_TITLE);
     await expect(endedLine(page)).toContainText(SETTLED_REASON);
     await page.screenshot({ path: test.info().outputPath("evidence", "settled-after-answer.png") });
-    const ended = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const ended = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (entry) => entry.id === card.id,
     );
     expect(ended?.actions).toEqual([]);

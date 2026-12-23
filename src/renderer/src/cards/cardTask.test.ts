@@ -19,7 +19,7 @@ const subscribe = vi.fn(
   },
 );
 vi.mock("../plugins/reads/appExecutor", () => ({ appReadExecutor: () => ({ subscribe }) }));
-vi.stubGlobal("window", { infinitary: { plugins: { read: async () => [] } } });
+vi.stubGlobal("window", { mikocrew: { plugins: { read: async () => [] } } });
 
 const { cardTaskOf } = await import("./cardTask");
 const { taskKeyIndex } = await import("./taskLinks");

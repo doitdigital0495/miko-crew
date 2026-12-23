@@ -67,7 +67,7 @@ const SIGN_UP_PAGE = `<!doctype html>
     <img src="https://rebind.example/logo.png" alt="">
     <img src="http://plain.example/logo.png" alt="">
     <script>
-      const app = typeof window.infinitary !== "undefined" || typeof process !== "undefined";
+      const app = typeof window.mikocrew !== "undefined" || typeof process !== "undefined";
       document.getElementById("reach").textContent = app ? "This page reaches the app" : "This page cannot reach the app";
       // The same server under another name is another origin the crewmate never opened.
       void fetch("http://localhost:" + location.port + "/api").catch(() => undefined);
@@ -199,10 +199,8 @@ async function check(name: string): Promise<TaskDetail> {
   await input.press("Enter");
   const detail = async (): Promise<TaskDetail | null> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return row ? window.infinitary.tasks.detail(row.id) : null;
+      const row = (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted);
+      return row ? window.mikocrew.tasks.detail(row.id) : null;
     }, title);
   await expect
     .poll(async () => (await detail())?.outcome ?? "", { timeout: 60_000 })
@@ -289,10 +287,8 @@ test("a click that opens a page without a full reload reads that page, refuses a
   await input.press("Enter");
   const detail = async (): Promise<TaskDetail | null> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return row ? window.infinitary.tasks.detail(row.id) : null;
+      const row = (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted);
+      return row ? window.mikocrew.tasks.detail(row.id) : null;
     }, title);
   await expect
     .poll(async () => (await detail())?.outcome ?? "", { timeout: 90_000 })
@@ -333,10 +329,8 @@ test("a crewmate reads a page too long for one answer by its map, finds words pa
   await input.press("Enter");
   const detail = async (): Promise<TaskDetail | null> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return row ? window.infinitary.tasks.detail(row.id) : null;
+      const row = (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted);
+      return row ? window.mikocrew.tasks.detail(row.id) : null;
     }, title);
   await expect
     .poll(async () => (await detail())?.outcome ?? "", { timeout: 90_000 })
@@ -447,10 +441,10 @@ test("one task's browser reaches nothing of another's, nor a private address a r
   const detail = async (title: string): Promise<TaskDetail | null> =>
     page.evaluate(
       async (start) => {
-        const row = (await window.infinitary.tasks.board()).tasks.find((task) =>
+        const row = (await window.mikocrew.tasks.board()).tasks.find((task) =>
           task.title.startsWith(start),
         );
-        return row ? window.infinitary.tasks.detail(row.id) : null;
+        return row ? window.mikocrew.tasks.detail(row.id) : null;
       },
       title.slice(0, 60),
     );
@@ -490,7 +484,7 @@ test("one task's browser reaches nothing of another's, nor a private address a r
         `${MOCK_FENCE_B_SAID.request} "Card refused: browser_handoff names ${otherSite}, but this task's browser is on ${ownSite}. Name the site it is on."`,
       );
       expect(
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.mikocrew.cards.list())).some(
           (card) => card.title === MOCK_FENCE_B_HANDOFF_TITLE,
         ),
       ).toBe(false);

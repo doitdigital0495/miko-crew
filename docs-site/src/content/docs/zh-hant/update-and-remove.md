@@ -1,27 +1,27 @@
 ---
 source:
   start:
-    "78e6646d23bafc62"
+    "4467a90431a8b51d"
   "#when-a-new-version-is-out":
-    "d311cf916f598c83"
+    "60c47aa26b5e9584"
   "#a-mac-copy-from-the-downloads-page":
-    "fd5b2b314d8b1410"
+    "8bce4d8078600ce1"
   "#a-mac-copy-from-homebrew":
-    "c6ad36d0920072a7"
+    "01543bf8dff334d3"
   "#linux":
-    "e0ce30057f1435ea"
+    "75bb3bfdfc7007aa"
   "#windows":
-    "87eab9a58ad7fddf"
+    "98fb1f93516bb77f"
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "1405c36a95fea1a7"
+    "77bb816f1c0af595"
   "#remove-miko-crew":
-    "6e29f8f528dc984c"
+    "a9f6e33831a98126"
   "#what-deletes-your-saved-work":
-    "349e8a9a01aed78c"
+    "f88a164f3e32925d"
   "#reset-miko-crew":
-    "a7ac295a17a2ec48"
+    "80958896b036b1c1"
 title: 更新與移除 Miko Crew
 description: 每種安裝方式如何取得新的穩定版，以及如何移除 Miko Crew 並保留你保存的工作。
 ---

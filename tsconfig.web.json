@@ -26,7 +26,9 @@
       // names them `@firstmate/`, which the compiler reads as the same.
       "@mikocrew/contracts": ["./src/shared/personal/contracts.ts"],
       "@mikocrew/ui": ["./src/renderer/src/design/index.ts"],
+      "@infinitary/contracts": ["./src/shared/personal/contracts.ts"],
       "@firstmate/contracts": ["./src/shared/personal/contracts.ts"],
+      "@infinitary/ui": ["./src/renderer/src/design/index.ts"],
       "@firstmate/ui": ["./src/renderer/src/design/index.ts"]
     }
   },

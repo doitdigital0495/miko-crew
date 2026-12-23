@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { ANYTHING_ELSE_ANSWER, type CardAnswer, type TaskLifecycleOp } from "@shared/cards";
+import { mentionsHook } from "@shared/codeNames";
 import { inLanguage } from "@shared/i18n/current";
 import {
   NOW_GROUP_LABELS,
@@ -133,7 +134,7 @@ function questionFormsOf(html: string): Question[] {
     const entry = found.get(name) ?? { name, kind, options: [], writeIn: false };
     const value = /\bvalue="([^"]*)"/i.exec(attributes)?.[1];
     if ((kind === "radio" || kind === "checkbox") && value !== undefined) entry.options.push(value);
-    if (/\bdata-miko-write-in\b/i.test(attributes)) entry.writeIn = true;
+    if (mentionsHook(attributes, "write-in")) entry.writeIn = true;
     found.set(name, entry);
   }
   for (const match of html.matchAll(/<select\b[^>]*\bname="([^"]*)"[^>]*>([\s\S]*?)<\/select>/gi)) {

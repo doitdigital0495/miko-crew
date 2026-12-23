@@ -129,7 +129,7 @@ test("an ambiguous request yields one clarifying card whose answer reaches First
  */
 async function expectNoProjectPicker(page: Page, projects: readonly string[]): Promise<void> {
   await expectNoCard(page, MOCK_WHICH_PROJECT_TITLE);
-  const offered = (await page.evaluate(() => window.infinitary.cards.list())).flatMap((card) =>
+  const offered = (await page.evaluate(() => window.mikocrew.cards.list())).flatMap((card) =>
     card.actions.map((action) => action.label),
   );
   for (const project of projects) expect(offered).not.toContain(project);
@@ -139,9 +139,9 @@ async function setBetaAutonomy(page: Page, autonomy: boolean): Promise<string> {
   const name = repoBeta.split("/").at(-1) as string;
   return await page.evaluate(
     async ([repoName, flag]) => {
-      const repos = await window.infinitary.repos.list();
+      const repos = await window.mikocrew.repos.list();
       const id = repos.find((repo) => repo.name === repoName)?.id ?? "";
-      await window.infinitary.repos.configure(id, { autonomy: flag as boolean });
+      await window.mikocrew.repos.configure(id, { autonomy: flag as boolean });
       return id;
     },
     [name, autonomy] as [string, boolean],
@@ -168,7 +168,7 @@ test("a request naming repo B lands in repo B with no picker anywhere, and landi
     await waitForFirstmateIdle(page, 20_000);
     await expectNoProjectPicker(page, [alphaName, betaName]);
 
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     betaBranch = await taskBranch(page, board.tasks.find((row) => row.key === key)?.id ?? "");
     expect(betaBranch).not.toBe("");
     const betaTrees = taskWorktrees(repoBeta);
@@ -186,7 +186,7 @@ test("a request naming repo B lands in repo B with no picker anywhere, and landi
     const beta = await setBetaAutonomy(page, true);
     await expect
       .poll(async () => {
-        const repos = await page.evaluate(() => window.infinitary.repos.list());
+        const repos = await page.evaluate(() => window.mikocrew.repos.list());
         return repos.find((repo) => repo.id === beta)?.autonomy;
       })
       .toBe(true);
@@ -213,7 +213,7 @@ test("a request naming repo B lands in repo B with no picker anywhere, and landi
 
 test("an agent-made posture change shows up live in the settings badges", async () => {
   const { page } = launched;
-  const repos = await page.evaluate(() => window.infinitary.repos.list());
+  const repos = await page.evaluate(() => window.mikocrew.repos.list());
   const alpha = repos.find((repo) => repo.path === repoAlpha);
   const beta = repos.find((repo) => repo.path === repoBeta);
   if (!alpha || !beta) throw new Error("Both adopted projects must be registered");
@@ -222,7 +222,7 @@ test("an agent-made posture change shows up live in the settings badges", async 
   const storedAutonomy = () =>
     page.evaluate(
       async (ids) => {
-        const current = await window.infinitary.repos.list();
+        const current = await window.mikocrew.repos.list();
         return {
           alpha: current.find((repo) => repo.id === ids.alpha)?.autonomy,
           beta: current.find((repo) => repo.id === ids.beta)?.autonomy,
@@ -247,7 +247,7 @@ test("an agent-made posture change shows up live in the settings badges", async 
     await expect(projectRowWords(page, repo.id)).toHaveText(askingFirst);
   }
   const before = await storedAutonomy();
-  const priorOperations = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.filter(
+  const priorOperations = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.filter(
     (t) => t.kind === "operation" && t.repo?.name === beta.name,
   );
   const testInfo = test.info();
@@ -256,7 +256,7 @@ test("an agent-made posture change shows up live in the settings badges", async 
   // The user asks in conversation; app_change project-settings flips only beta's flag
   // and the still-open settings list re-renders its badge without a reload.
   await page.evaluate(
-    (text) => window.infinitary.conversation.send(text),
+    (text) => window.mikocrew.conversation.send(text),
     `${CONFIGURE_REPO_PROMPT_MARKER}${beta.name} autonomous`,
   );
   await expect.poll(storedAutonomy, { timeout: 30_000 }).toEqual({ alpha: false, beta: true });
@@ -265,7 +265,7 @@ test("an agent-made posture change shows up live in the settings badges", async 
     { timeout: 30_000 },
   );
   await expect(projectRowWords(page, alpha.id)).toHaveText(askingFirst);
-  const newOperations = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.filter(
+  const newOperations = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.filter(
     (t) =>
       t.kind === "operation" &&
       t.repo?.name === beta.name &&
@@ -274,7 +274,7 @@ test("an agent-made posture change shows up live in the settings badges", async 
   expect(newOperations).toHaveLength(1);
   const operation = newOperations[0];
   if (!operation) throw new Error("The catalog change must file its operation");
-  const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), operation.id);
+  const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), operation.id);
   expect(detail?.events.some((e) => e.kind === "status" && e.actor === "firstmate")).toBe(true);
   await page.screenshot({ path: testInfo.outputPath("projects-after-autonomy.png") });
   const statePath = testInfo.outputPath("project-autonomy-state.json");
@@ -307,9 +307,9 @@ test("the captain can set project policy from a project's page in settings", asy
   });
   await page.evaluate(
     async ({ name, origin }) => {
-      const repo = (await window.infinitary.repos.list()).find((repo) => repo.name === name);
+      const repo = (await window.mikocrew.repos.list()).find((repo) => repo.name === name);
       if (!repo) throw new Error("The policy fixture must be registered");
-      await window.infinitary.repos.configure(repo.id, { origin });
+      await window.mikocrew.repos.configure(repo.id, { origin });
     },
     { name: alphaName, origin },
   );
@@ -317,7 +317,7 @@ test("the captain can set project policy from a project's page in settings", asy
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByRole("tab", { name: "Projects" }).click();
   const alpha = await page.evaluate(async (name) => {
-    const repos = await window.infinitary.repos.list();
+    const repos = await window.mikocrew.repos.list();
     return repos.find((repo) => repo.name === name);
   }, alphaName);
   if (!alpha) throw new Error("The adopted project must be registered");
@@ -339,7 +339,7 @@ test("the captain can set project policy from a project's page in settings", asy
   const stateLabel = row.locator("[data-switch-state-label]");
   const storedAutonomy = () =>
     page.evaluate(async (name) => {
-      const repos = await window.infinitary.repos.list();
+      const repos = await window.mikocrew.repos.list();
       return repos.find((repo) => repo.name === name)?.autonomy;
     }, alphaName);
 
@@ -387,7 +387,7 @@ test("the captain can set project policy from a project's page in settings", asy
   await expect
     .poll(
       async () => {
-        const repos = await page.evaluate(() => window.infinitary.repos.list());
+        const repos = await page.evaluate(() => window.mikocrew.repos.list());
         return repos.find((repo) => repo.name === alphaName);
       },
       { timeout: 10_000 },
@@ -497,7 +497,7 @@ test("an agent-made removal shows up live in the settings list", async () => {
   // the agent's app_change project-remove removes the row and the open settings list
   // follows without a reload.
   await page.evaluate(
-    (text) => window.infinitary.conversation.send(text),
+    (text) => window.mikocrew.conversation.send(text),
     `${UNREGISTER_REPO_PROMPT_MARKER}${alphaName}`,
   );
   await expect(page.getByText(repoAlpha)).toHaveCount(0, { timeout: 30_000 });

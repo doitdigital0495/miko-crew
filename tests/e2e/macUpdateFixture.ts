@@ -17,7 +17,7 @@ export async function arrangeMacUpdates(
   targets?: Partial<Record<"stable" | "alpha", string | null>>,
   receipt = DIRECT_MAC_INSTALLATION,
 ) {
-  const health = await launched.page.evaluate(() => window.infinitary.app.healthcheck());
+  const health = await launched.page.evaluate(() => window.mikocrew.app.healthcheck());
   const output = scratchDir("miko-mac-update-fixture-");
   await build({
     configFile: false,

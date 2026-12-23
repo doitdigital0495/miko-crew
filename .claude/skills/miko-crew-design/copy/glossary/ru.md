@@ -129,7 +129,6 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | How to get it (an ask for a secret) | Как его получить | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (where an allowance reader reads from) | хаб | |
 | idle (a task or crewmate count) | простаивает | |
-| Miko Crew | Miko Crew | Never translated or declined: "в Miko Crew", "приложение Miko Crew". |
 | intake round (a docs site guide) | разбор входящих | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations | Интеграции | The Settings section; one of them is "интеграция". |
 | Intelligence | Интеллект | |
@@ -166,6 +165,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Merges on its own | Сливает сам | |
 | message box | поле сообщения | |
 | middle half (Usage, Cost per task) | средняя половина | The band between the quarter and three-quarter marks of a week's tasks. |
+| Miko Crew | Miko Crew | Never translated or declined: "в Miko Crew", "приложение Miko Crew". |
 | milestone (of issues) | веха | |
 | model | модель | |
 | Models (Settings section) | Модели | |

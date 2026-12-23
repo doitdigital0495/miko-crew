@@ -95,7 +95,7 @@ test.afterAll(async () => {
 test("the host keeps only a recording it could play, and the card shows its poster and a Play button", async () => {
   const { page, userDataDir } = launched;
   await showCard(page, DEMO_CARD_TITLE);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   const shown = cards.filter((card) => card.title === DEMO_CARD_TITLE);
   // One card: the first offer, whose recording did not play, never went up.
   expect(shown).toHaveLength(1);
@@ -262,7 +262,7 @@ test("the demo plays again after the app restarts and from the card once it is c
     const { page } = app;
     await expect(shownCard(page, DEMO_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
     await showCard(page, DEMO_CARD_TITLE);
-    const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (open) => open.title === DEMO_CARD_TITLE,
     );
     if (!card) throw new Error("the demo card did not come back");
@@ -275,9 +275,9 @@ test("the demo plays again after the app restarts and from the card once it is c
     // The captain had seen it, so it stays ended until they close it (INF-3071).
     await closeEndedCard(page, DEMO_CARD_TITLE, { timeout: 30_000 });
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.cards.list())).length)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.cards.list())).length)
       .toBe(0);
-    await page.evaluate((id) => window.infinitary.cards.showPast(id), card.id);
+    await page.evaluate((id) => window.mikocrew.cards.showPast(id), card.id);
     const past = page.locator(`[data-past-card="${card.id}"]`);
     await expect(past).toBeVisible();
     await playFrom(page, bodyIn(past));
@@ -290,7 +290,7 @@ test("the demo plays again after the app restarts and from the card once it is c
     // e2e-fixture: mutation -- remove the saved demo to prove a missing recording is reported
     for (const name of await readdir(dir)) if (name.endsWith(".mp4")) await rm(join(dir, name));
     app = await launchApp({ reuseMockProvider: mockProvider, userDataDir });
-    await app.page.evaluate((id) => window.infinitary.cards.showPast(id), card.id);
+    await app.page.evaluate((id) => window.mikocrew.cards.showPast(id), card.id);
     const again = app.page.locator(`[data-past-card="${card.id}"]`);
     await expect(again).toBeVisible({ timeout: 30_000 });
     await clickInBody(bodyIn(again).getByRole("img", { name: DEMO_POSTER.alt }));

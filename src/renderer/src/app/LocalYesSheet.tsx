@@ -28,7 +28,7 @@ export function LocalYesSheet() {
   const { source, ask } = first;
 
   const answer = (said: LocalYesAnswer) => {
-    const api = window.infinitary.localYes;
+    const api = window.mikocrew.localYes;
     const sent =
       source === "home"
         ? api.answer(ask.id, said).then((state) => {

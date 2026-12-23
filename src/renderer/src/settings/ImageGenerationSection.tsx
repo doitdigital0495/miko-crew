@@ -36,7 +36,7 @@ const ROW_WORDS: Record<
  * stays enabled and keeps keyboard focus.
  */
 export function ImageGenerationSection({ accountsKey }: { accountsKey: string }) {
-  const save = useSettingSave(() => window.infinitary.settings.getImageGeneration());
+  const save = useSettingSave(() => window.mikocrew.settings.getImageGeneration());
   const thereKey = useDeviceSignIns()
     .flatMap((device) => [
       ...(device.signIns?.accounts ?? []).map(
@@ -95,7 +95,7 @@ export function ImageGenerationSection({ accountsKey }: { accountsKey: string })
                   checked={row.allowed}
                   onChange={(allowed) =>
                     void save.save(() =>
-                      window.infinitary.settings.setImageGeneration(row.id, allowed).catch(() => {
+                      window.mikocrew.settings.setImageGeneration(row.id, allowed).catch(() => {
                         throw new Error(m.settingsImageGenerationSaveFailed());
                       }),
                     )

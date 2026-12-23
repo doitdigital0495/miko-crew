@@ -52,7 +52,7 @@ export function AddedAddresses({
             onClick={() => {
               setRemoving(entry.address);
               setProblem(null);
-              void window.infinitary.devices
+              void window.mikocrew.devices
                 .removeAddedAddress(entry.address)
                 .catch((error: unknown) =>
                   setProblem(error instanceof Error ? error.message : String(error)),

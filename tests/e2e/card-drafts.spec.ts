@@ -49,7 +49,7 @@ const PRO_ENV = { INFINITARY_DEVICE_NAME: "MacBook Pro" };
 const AIR_ENV = { INFINITARY_DEVICE_NAME: "MacBook Air" };
 
 const shownIds = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.id));
+  page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.id));
 
 function seedHome(dir: string) {
   const db = openDatabase(dir);
@@ -77,7 +77,7 @@ const tide = (page: Page) =>
 
 /** The second app joins the first with the link its Devices tab makes. */
 async function join(home: LaunchedApp): Promise<LaunchedApp> {
-  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
   const view = await launchApp({ env: AIR_ENV });
   const { page } = view;
   await expect(page.locator('[data-first-run-gate="open"]')).toBeVisible();

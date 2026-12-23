@@ -46,7 +46,10 @@ import { type ComputerForgesOptions, type HeldForges, startComputerForges } from
  * the sign-in itself.
  */
 
-type Tell = (channel: "miko:work:sign-in" | "miko:work:sign-ins", args: unknown) => Promise<unknown>;
+type Tell = (
+  channel: "miko:work:sign-in" | "miko:work:sign-ins",
+  args: unknown,
+) => Promise<unknown>;
 
 type Running = {
   readonly abort: AbortController;

@@ -46,7 +46,7 @@ test("Administrator policy: read-only rows on a managed computer, the strictest 
       // The section waits on the read; Sharing below it is drawn by then.
       await expect(settingRow(page, "diagnostics")).toBeVisible();
       await expect(section(page)).toHaveCount(0);
-      expect(await page.evaluate(() => window.infinitary.policy.get())).toEqual({
+      expect(await page.evaluate(() => window.mikocrew.policy.get())).toEqual({
         sources: [],
         effective: {
           ...NO_POLICY,
@@ -129,7 +129,7 @@ test("Administrator policy: read-only rows on a managed computer, the strictest 
         m.settingsPolicyFrom({ sources: file }),
       );
       await expect(settingRow(page, "policy-disableRemoteAccess")).toHaveCount(0);
-      expect((await page.evaluate(() => window.infinitary.policy.get())).effective).toEqual({
+      expect((await page.evaluate(() => window.mikocrew.policy.get())).effective).toEqual({
         ...NO_POLICY,
         disableBrowser: true,
       });
@@ -151,7 +151,7 @@ test("Administrator policy: read-only rows on a managed computer, the strictest 
     await test.step("a known key that is not a boolean turns all three off too", async () => {
       writePolicy(policyDir, "managed-policy.json", { disableBrowser: "yes" });
       await expect
-        .poll(async () => (await page.evaluate(() => window.infinitary.policy.get())).sources)
+        .poll(async () => (await page.evaluate(() => window.mikocrew.policy.get())).sources)
         .toEqual([
           {
             kind: "file",
@@ -255,12 +255,12 @@ test("Administrator policy: turning off personal resources holds the switch, the
         ?.requestBodies()
         .filter((body) => requestToolNames(body).includes("report")) ?? [];
     seedRunbookCopy(userDataDir, "sequences", "my-workflows", "My workflows");
-    await page.evaluate(() => window.infinitary.settings.setRunbook("my-workflows", true));
-    await page.evaluate(() => window.infinitary.settings.setPersonalResources(true));
+    await page.evaluate(() => window.mikocrew.settings.setRunbook("my-workflows", true));
+    await page.evaluate(() => window.mikocrew.settings.setPersonalResources(true));
     writePolicy(policyDir, "managed-policy.json", { disablePersonalResources: true });
     const policyFile = join(policyDir, "managed-policy.json");
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.policy.get())).effective)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.policy.get())).effective)
       .toMatchObject({ disablePersonalResources: true });
 
     await test.step("Settings > Intelligence shows Off in place of the switch, naming the policy that set it", async () => {
@@ -281,7 +281,7 @@ test("Administrator policy: turning off personal resources holds the switch, the
         dir: test.info().outputPath("hero"),
       });
       await expect(
-        page.evaluate(() => window.infinitary.settings.setPersonalResources(true)),
+        page.evaluate(() => window.mikocrew.settings.setPersonalResources(true)),
       ).rejects.toThrow(m.settingsPersonalResourcesPolicyRefused());
     });
 
@@ -364,7 +364,7 @@ test("Administrator policy: a locked update channel and locked runbooks show the
     };
     writePolicy(policyDir, "managed-policy.json", { updateChannel: "stable", runbooks });
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.policy.get())).effective)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.policy.get())).effective)
       .toMatchObject({ updateChannel: "stable", runbooks });
     await pressWindowKey(app.app, ",", ["meta"]);
     await expect(settingsSection(page, "general")).toBeVisible();
@@ -377,12 +377,12 @@ test("Administrator policy: a locked update channel and locked runbooks show the
         m.settingsPolicyLockedFrom({ sources: file }),
       );
       await expect(row.getByRole("radio")).toHaveCount(0);
-      await expect(
-        page.evaluate(() => window.infinitary.update.setChannel("alpha")),
-      ).rejects.toThrow(m.settingsPolicyRefused({ setting: m.settingsPolicyUpdateChannel() }));
+      await expect(page.evaluate(() => window.mikocrew.update.setChannel("alpha"))).rejects.toThrow(
+        m.settingsPolicyRefused({ setting: m.settingsPolicyUpdateChannel() }),
+      );
       // The copy is an alpha ahead of the newest stable: it waits, never downgrading.
-      await page.evaluate(() => window.infinitary.update.check());
-      const status = await page.evaluate(() => window.infinitary.update.status());
+      await page.evaluate(() => window.mikocrew.update.check());
+      const status = await page.evaluate(() => window.mikocrew.update.status());
       expect({ channel: status.channel, updateAvailable: status.updateAvailable }).toEqual({
         channel: "stable",
         updateAvailable: false,
@@ -415,11 +415,11 @@ test("Administrator policy: a locked update channel and locked runbooks show the
         settingRow(page, "runbook-formal-verification").locator("[data-policy-locked-value]"),
       ).toHaveText(m.settingsPolicyLockedOn());
       await expect(
-        page.evaluate(() => window.infinitary.settings.setRunbook("lessons", true)),
+        page.evaluate(() => window.mikocrew.settings.setRunbook("lessons", true)),
       ).rejects.toThrow(
         m.settingsPolicyRefused({ setting: m.settingsPolicyRunbook({ name: "Lessons" }) }),
       );
-      const served = await page.evaluate(() => window.infinitary.settings.getRunbooks());
+      const served = await page.evaluate(() => window.mikocrew.settings.getRunbooks());
       expect(
         served
           .filter((book) => ["lessons", "formal-verification"].includes(book.id))
@@ -440,9 +440,9 @@ test("Administrator policy: a locked update channel and locked runbooks show the
       );
       await expect(builtin.getByRole("switch")).toHaveCount(0);
       await expect(
-        page.evaluate(() => window.infinitary.settings.setRunbook("sequences", true)),
+        page.evaluate(() => window.mikocrew.settings.setRunbook("sequences", true)),
       ).rejects.toThrow(m.settingsRunbooksReplacedByPolicy({ name: "My workflows" }));
-      const served = await page.evaluate(() => window.infinitary.settings.getRunbooks());
+      const served = await page.evaluate(() => window.mikocrew.settings.getRunbooks());
       expect(
         served
           .filter((book) => ["sequences", "my-workflows"].includes(book.id))

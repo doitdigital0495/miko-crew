@@ -31,11 +31,11 @@ function captainWash(from: number, to: number): string {
 
 /** Activity's lines as the core keeps them, oldest first. */
 async function activityLines(page: Page): Promise<string[]> {
-  return (await page.evaluate(() => window.infinitary.feed.recent())).map((line) => line.text);
+  return (await page.evaluate(() => window.mikocrew.feed.recent())).map((line) => line.text);
 }
 
 async function operations(page: Page): Promise<string[]> {
-  const board = await page.evaluate(() => window.infinitary.tasks.board());
+  const board = await page.evaluate(() => window.mikocrew.tasks.board());
   return board.tasks
     .filter((task) => task.kind === "operation")
     .sort((a, b) => a.createdAt - b.createdAt)
@@ -53,7 +53,7 @@ async function dragWash(page: Page, strengths: number[]): Promise<void> {
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.settings.getAppearance())).washStrength,
+          (await page.evaluate(() => window.mikocrew.settings.getAppearance())).washStrength,
       )
       .toBe(strength);
   }
@@ -147,7 +147,7 @@ test("a drag of the window wash is one Activity line and one change, also after 
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.settings.getLayout())).collapsedPanels
+          (await page.evaluate(() => window.mikocrew.settings.getLayout())).collapsedPanels
             .activity,
       )
       .toBeFalsy();

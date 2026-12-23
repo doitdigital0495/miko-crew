@@ -121,7 +121,7 @@ export function renameText(given: string, path: string): string {
 
 /** A tracked file's path with every old name in it renamed: folders and files take the code form. */
 export function renamePath(path: string): string {
-  return isHandWritten(path) ? path : renameText(path, path).replaceAll(NAME, JOINED);
+  return renameText(path, path).replaceAll(NAME, JOINED);
 }
 
 function trackedFiles(root: string): string[] {

@@ -46,13 +46,9 @@ it("reads the phone app's own Swift and its package, never tests or generated fi
   expect(
     isPhoneCheckedFile("ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneTaskFacts.swift"),
   ).toBe(true);
-  expect(isPhoneCheckedFile("ios/MikoCrew/MikoCrewApp/PhoneCardWords.generated.swift")).toBe(
-    false,
-  );
+  expect(isPhoneCheckedFile("ios/MikoCrew/MikoCrewApp/PhoneCardWords.generated.swift")).toBe(false);
   expect(isPhoneCheckedFile("ios/MikoCrew/MikoCrewUITests/PhoneJourney.swift")).toBe(false);
   expect(
-    isPhoneCheckedFile(
-      "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/PhoneWordsTests.swift",
-    ),
+    isPhoneCheckedFile("ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/PhoneWordsTests.swift"),
   ).toBe(false);
 });

@@ -20,6 +20,7 @@ import { cardNotesSchema, pointedAtLines } from "./cardNotes.ts";
 import { cardLiveReadsShape } from "./cardReads.ts";
 import { cardWidthSchema } from "./cardWidth.ts";
 import { type ChoiceCarriedRecord, choiceCarriedRecordSchema } from "./choiceCarriedRecord.ts";
+import { cardMarkupIn, mentionsHook, SPELLINGS } from "./codeNames.ts";
 import { automaticChoiceRecordSchema } from "./decisionCards.ts";
 import { deviceAbilitySchema } from "./deviceAbilities.ts";
 import { deviceMakeSchema } from "./deviceArrival.ts";
@@ -329,6 +330,11 @@ export type RiskAssessment = z.infer<typeof riskAssessmentSchema>;
 /** Marks the line on a merge card whose Merge the app holds behind a newer version (INF-4031). */
 export const MERGE_HELD_MARK = "data-miko-merge-held";
 
+/** Whether a body carries that line, which one saved by an older version has in its spelling. */
+export function holdsMerge(body: string | undefined): boolean {
+  return body !== undefined && mentionsHook(body, "merge-held");
+}
+
 /**
  * Whether the host writes its task's facts on a card's strip, which the
  * stage draws above the buttons: every merge card and one whose Merge it
@@ -339,7 +345,7 @@ export const MERGE_HELD_MARK = "data-miko-merge-held";
  */
 type FactsCard = Pick<Card, "actions" | "reviewTaskId" | "risk"> & { body?: string };
 export function takesTaskFacts(card: FactsCard): boolean {
-  if (card.reviewTaskId || card.body?.includes(MERGE_HELD_MARK)) return true;
+  if (card.reviewTaskId || holdsMerge(card.body)) return true;
   if (card.actions.some((action) => settleEffectOf(action) || mergeEffectOf(action))) return true;
   return card.risk !== undefined && card.actions.length === 0;
 }
@@ -356,7 +362,7 @@ export function takesTaskFacts(card: FactsCard): boolean {
  */
 export type TaskFactsPart = "whole" | "reference";
 export function taskFactsPartOf(card: FactsCard): TaskFactsPart {
-  if (!card.reviewTaskId || card.body?.includes(MERGE_HELD_MARK)) return "whole";
+  if (!card.reviewTaskId || holdsMerge(card.body)) return "whole";
   return card.actions.some((action) => settleEffectOf(action) || mergeEffectOf(action))
     ? "whole"
     : "reference";
@@ -452,6 +458,17 @@ function mergeClosesMarkup(words: string): string {
   return `<p class="miko-merge-closes" ${MERGE_CLOSES_MARK}>${words}</p>`;
 }
 
+/** Each merge line as any version saved it, in that version's spelling (`@shared/codeNames`). */
+function savedMergeClosesLines(): { words: string; line: string; open: string }[] {
+  return Object.values(MERGE_CLOSES_WORDS).flatMap((words) =>
+    SPELLINGS.map((spelling) => ({
+      words,
+      line: cardMarkupIn(mergeClosesMarkup(words), spelling),
+      open: cardMarkupIn(SETTLE_FACTS_OPEN, spelling),
+    })),
+  );
+}
+
 /**
  * A card's body without its merge line, and without the strip that held
  * only that line: for a card that no longer merges, such as one its author
@@ -459,10 +476,8 @@ function mergeClosesMarkup(words: string): string {
  */
 export function withoutMergeClosesLine(body: string): string {
   let next = body;
-  for (const words of Object.values(MERGE_CLOSES_WORDS)) {
-    const line = mergeClosesMarkup(words);
-    next = next.replace(`${SETTLE_FACTS_OPEN}${line}</div>`, "").replace(line, "");
-  }
+  for (const { line, open } of savedMergeClosesLines())
+    next = next.replace(`${open}${line}</div>`, "").replace(line, "");
   return next;
 }
 
@@ -494,11 +509,10 @@ export function splitMergeClosesLine(strip: string): {
   strip: string | undefined;
   words: string | undefined;
 } {
-  for (const words of Object.values(MERGE_CLOSES_WORDS)) {
-    const line = mergeClosesMarkup(words);
+  for (const { words, line, open } of savedMergeClosesLines()) {
     if (!strip.includes(line)) continue;
     const rest = strip.replace(line, "");
-    return { strip: rest === `${SETTLE_FACTS_OPEN}</div>` ? undefined : rest, words };
+    return { strip: rest === `${open}</div>` ? undefined : rest, words };
   }
   return { strip, words: undefined };
 }

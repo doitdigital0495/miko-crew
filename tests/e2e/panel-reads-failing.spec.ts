@@ -59,7 +59,7 @@ test("a background job that keeps failing gets a mark, and Ask the first mate te
   const { page } = launched;
   const failingOf = () =>
     page.evaluate(() =>
-      window.infinitary.plugins.personal
+      window.mikocrew.plugins.personal
         .list()
         .then((s) => s.extensions.find((e) => e.id === "growth")?.failing ?? []),
     );
@@ -107,14 +107,14 @@ test("a background job that keeps failing gets a mark, and Ask the first mate te
       .poll(() => told(PANEL_READS_ASKED_OPENING), { timeout: 30_000 })
       .toBeGreaterThan(0);
     // A second ask while the first stands tells no one.
-    expect(
-      await page.evaluate(() => window.infinitary.plugins.personal.askFirstmate("growth")),
-    ).toBe(false);
+    expect(await page.evaluate(() => window.mikocrew.plugins.personal.askFirstmate("growth"))).toBe(
+      false,
+    );
   });
 
   await test.step("the first run that works clears the row and the mark", async () => {
     expect(
-      await page.evaluate(() => window.infinitary.plugins.invoke("growth", "raise-limit", null)),
+      await page.evaluate(() => window.mikocrew.plugins.invoke("growth", "raise-limit", null)),
     ).toEqual({ ok: true, result: true });
     await expect.poll(failingOf, { timeout: NEXT_RUN_MS }).toEqual([]);
     await expect(panelStatusMark(page, "growth")).toHaveCount(0);

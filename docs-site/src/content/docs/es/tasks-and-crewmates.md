@@ -5,7 +5,7 @@ source:
   "#where-a-task-stands":
     "efaed21c967abc09"
   "#the-mark-beside-each-task":
-    "b439081ad954bb46"
+    "7efef94b801175d6"
   "#the-task-board":
     "3e251e34b174a872"
   "#a-tasks-card":
@@ -29,7 +29,7 @@ source:
   "#asking-before-merging":
     "253f96cb080d6559"
   "#a-step-that-waits-on-work":
-    "0b054ac81962355a"
+    "4476a2312b3ea6c7"
   "#closing-a-task":
     "7c8ffc068dacebfc"
 title: Tareas y tripulantes

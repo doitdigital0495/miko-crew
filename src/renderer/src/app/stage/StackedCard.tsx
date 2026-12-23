@@ -995,7 +995,7 @@ function AnswerDone({ done }: { done: NonNullable<Card["answerDone"]> }) {
         note={done.restWords}
         onClick={() => {
           setBusy(true);
-          void window.infinitary.task
+          void window.mikocrew.task
             .run(done.taskId, "answer-done")
             .then((result) => {
               if (!result.ok) setError(result.text);

@@ -132,9 +132,7 @@ async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]):
 const view = (page: Page, id: string): Promise<TaskView | undefined> =>
   page.evaluate(
     (taskId) =>
-      window.infinitary.tasks
-        .board()
-        .then((board) => board.tasks.find((task) => task.id === taskId)),
+      window.mikocrew.tasks.board().then((board) => board.tasks.find((task) => task.id === taskId)),
     id,
   );
 
@@ -145,8 +143,8 @@ test("a model switch asked mid-turn waits on the record's footer, ends with Keep
   const mock = app.mockProvider;
   if (!mock) throw new Error("The stand-in provider did not start.");
   const { repo } = await page.evaluate(async (path) => {
-    const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-    await window.infinitary.devices.runsOn(result.repo.id, null);
+    const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+    await window.mikocrew.devices.runsOn(result.repo.id, null);
     return result;
   }, project());
   // The crewmate's first step is held open, so its turn is mid-way.
@@ -164,7 +162,7 @@ test("a model switch asked mid-turn waits on the record's footer, ends with Keep
     },
   ]);
   await expect.poll(() => mock.heldRequests(), { timeout: 60_000 }).toBe(1);
-  const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+  const { tasks } = await page.evaluate(() => window.mikocrew.tasks.board());
   const task = tasks.find((each) => each.title === "Fix the header");
   if (!task) throw new Error('No task "Fix the header" was started');
   await ask(app, "Switch the header fix to Grok Heavy.", [
@@ -192,10 +190,10 @@ test("a model switch asked mid-turn waits on the record's footer, ends with Keep
   // turn ends as the Crewmate tab's Stop ends it, the switch runs at that
   // turn's end, and the new model carries the work on.
   expect(
-    await page.evaluate(
-      ([taskId, model]) => window.infinitary.task.switchModel(taskId, { model }),
-      [task.id, `xai/${HEAVY}`] as const,
-    ),
+    await page.evaluate(([taskId, model]) => window.mikocrew.task.switchModel(taskId, { model }), [
+      task.id,
+      `xai/${HEAVY}`,
+    ] as const),
   ).toMatchObject({ ok: true });
   await expect(line).toHaveAttribute("data-record-switch", "waiting");
   const now = recordCard(page).locator("[data-record-switch-now]");

@@ -106,7 +106,7 @@ export function usePagePointAt(taskId: string, watch: WatchedPage): PagePointAt 
         page: { url: site.slice(0, 2_048), title: "" },
       };
       setHeld(first);
-      const read = window.infinitary.browser
+      const read = window.mikocrew.browser
         .places(taskId)
         .then((answer): HeldPage => {
           if (!answer.ok) return first;

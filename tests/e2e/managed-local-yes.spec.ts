@@ -54,7 +54,7 @@ test("a window from another computer waits for a yes at this one, given from the
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1280, height: 900 });
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const { link } = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const device = await claimLink(link, {
       kind: "mac",
       name: "Studio Mac",
@@ -109,7 +109,7 @@ test("a window from another computer waits for a yes at this one, given from the
       await expect(page.locator("[data-local-yes-sheet]")).toHaveCount(0);
       // The notification is taken down once the ask is answered.
       await expect.poll(async () => (await asked(app.app))[0]?.closed).toBe(true);
-      const state = await page.evaluate(() => window.infinitary.localYes.get());
+      const state = await page.evaluate(() => window.mikocrew.localYes.get());
       expect(state.asks).toEqual([]);
       expect(state.yeses).toEqual([
         expect.objectContaining({ deviceId: device.deviceId, device: "Studio Mac" }),
@@ -145,7 +145,7 @@ test("a window from another computer waits for a yes at this one, given from the
       await pressKey(end, "Enter");
       expect(await peer.closed).toBe(CONNECTION_CLOSE.controlOff);
       await expect(yeses).toHaveCount(0);
-      expect((await page.evaluate(() => window.infinitary.localYes.get())).yeses).toEqual([]);
+      expect((await page.evaluate(() => window.mikocrew.localYes.get())).yeses).toEqual([]);
     });
   } finally {
     await app.close();

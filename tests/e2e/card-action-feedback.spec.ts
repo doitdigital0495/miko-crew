@@ -166,7 +166,7 @@ test("the captain's Discard drops unmerged work and keeps its edits saved", asyn
     const dropped = { status: "dropped", closedReason: "discarded" };
     await expect
       .poll(async () => {
-        const task = await page.evaluate(() => window.infinitary.tasks.detail("feedback"));
+        const task = await page.evaluate(() => window.mikocrew.tasks.detail("feedback"));
         return { status: task?.status, closedReason: task?.closedReason };
       })
       .toEqual(dropped);
@@ -178,7 +178,7 @@ test("the captain's Discard drops unmerged work and keeps its edits saved", asyn
     await launched.close();
     launched = await launchApp({ userDataDir });
     await expectNoCard(launched.page, SETTLE_TITLE);
-    const restored = await launched.page.evaluate(() => window.infinitary.tasks.detail("feedback"));
+    const restored = await launched.page.evaluate(() => window.mikocrew.tasks.detail("feedback"));
     expect({ status: restored?.status, closedReason: restored?.closedReason }).toEqual(dropped);
     expect(git("-C", repoDir, "show", `${keptRefFor("feedback")}:unlanded.txt`)).toBe(work);
   } finally {
@@ -203,7 +203,7 @@ test("a refused discard acknowledges the click and explains why after the card i
   let launched = await launchApp({ userDataDir });
   try {
     const { page } = launched;
-    const before = await page.evaluate(() => window.infinitary.tasks.detail("choice"));
+    const before = await page.evaluate(() => window.mikocrew.tasks.detail("choice"));
     await clickDiscard(page);
     await expectNoCard(page, SETTLE_TITLE);
     const refusal = {
@@ -211,7 +211,7 @@ test("a refused discard acknowledges the click and explains why after the card i
       text: decisionDropRefusal(await taskKey(page, DECISION_TASK_TITLE)),
     } as const;
     await expect(feedLineOf(page, refusal)).toBeVisible();
-    const after = await page.evaluate(() => window.infinitary.tasks.detail("choice"));
+    const after = await page.evaluate(() => window.mikocrew.tasks.detail("choice"));
     expect({ status: after?.status, closedAt: after?.closedAt }).toEqual({
       status: before?.status,
       closedAt: before?.closedAt,
@@ -249,21 +249,21 @@ test("a refused choice on a closed task leaves its open card on screen and runs 
     const { page } = launched;
     await expect(shownCard(page, CLOSED_CHOICE_TITLE)).toBeVisible();
     await expectUpdateSeen(page, "closed-choice");
-    const before = await page.evaluate(() => window.infinitary.tasks.detail("closed"));
+    const before = await page.evaluate(() => window.mikocrew.tasks.detail("closed"));
     expect(before.waitingCardId).toBeNull();
     await page.getByRole("button", { name: "Open settings", exact: true }).click();
     await expect(page.getByRole("alert")).toBeVisible();
     await expect(page.getByRole("tab", { name: "General", exact: true })).toBeHidden();
     await expect(shownCard(page, CLOSED_CHOICE_TITLE)).toBeVisible();
     await expect(page.getByRole("button", { name: "Open settings", exact: true })).toBeEnabled();
-    expect(await page.evaluate(() => window.infinitary.tasks.detail("closed"))).toEqual(before);
+    expect(await page.evaluate(() => window.mikocrew.tasks.detail("closed"))).toEqual(before);
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).some(
+      (await page.evaluate(() => window.mikocrew.cards.list())).some(
         (card) => card.id === "closed-choice",
       ),
     ).toBe(true);
     expect(
-      (await page.evaluate(() => window.infinitary.projects.list()))[0]?.counts.waitingOnYou,
+      (await page.evaluate(() => window.mikocrew.projects.list()))[0]?.counts.waitingOnYou,
     ).toBe(0);
     await page.screenshot({ path: test.info().outputPath("ready-choice-refused.png") });
   } finally {
@@ -303,8 +303,8 @@ test("transported reply and embedded-action refusals keep readable reasons and u
         const messages: string[] = [];
         for (const refuse of [
           () =>
-            window.infinitary.cards.act("readable-refusal", "choose", "chrome", { answers: [{}] }),
-          () => window.infinitary.cards.reply("missing-card", "Can you explain this?"),
+            window.mikocrew.cards.act("readable-refusal", "choose", "chrome", { answers: [{}] }),
+          () => window.mikocrew.cards.reply("missing-card", "Can you explain this?"),
         ]) {
           try {
             await refuse();
@@ -319,7 +319,7 @@ test("transported reply and embedded-action refusals keep readable reasons and u
       expect(reasons[1]).toMatch(/Unknown card/);
       for (const reason of reasons) expect(reason).not.toMatch(/inf:cards:|remote method|^Error:/);
       expect(
-        (await page.evaluate(() => window.infinitary.cards.thread("readable-refusal"))).messages,
+        (await page.evaluate(() => window.mikocrew.cards.thread("readable-refusal"))).messages,
       ).toEqual([]);
       await expect(title).toBeVisible();
       writeFileSync(
@@ -362,7 +362,7 @@ test("transported reply and embedded-action refusals keep readable reasons and u
       await expect(composer.pictures).toHaveCount(1);
       await expect(cardReply(page).send).toBeEnabled();
       expect(
-        (await page.evaluate(() => window.infinitary.cards.thread("readable-refusal"))).messages,
+        (await page.evaluate(() => window.mikocrew.cards.thread("readable-refusal"))).messages,
       ).toEqual([]);
       await page.screenshot({ path: test.info().outputPath("card-reply-refusal.png") });
 
@@ -430,8 +430,8 @@ test("an undeclared choice leaves its card and answer task open, then a declared
     await expect(title).toBeVisible();
     await expectUpdateSeen(page, "card-undeclared-answer-setting");
     const before = await page.evaluate(async () => ({
-      task: await window.infinitary.tasks.detail("undeclared-answer"),
-      cards: await window.infinitary.cards.list(),
+      task: await window.mikocrew.tasks.detail("undeclared-answer"),
+      cards: await window.mikocrew.cards.list(),
     }));
     expect(before.task).toMatchObject({
       status: "active",
@@ -469,8 +469,8 @@ test("an undeclared choice leaves its card and answer task open, then a declared
     const after = {
       receipt: await receiptOf(),
       ...(await page.evaluate(async () => ({
-        task: await window.infinitary.tasks.detail("undeclared-answer"),
-        cards: await window.infinitary.cards.list(),
+        task: await window.mikocrew.tasks.detail("undeclared-answer"),
+        cards: await window.mikocrew.cards.list(),
       }))),
     };
     console.log(
@@ -505,16 +505,16 @@ test("an undeclared choice leaves its card and answer task open, then a declared
     await expect(title).toBeVisible();
     expect(
       withoutReadClock(
-        await page.evaluate(() => window.infinitary.tasks.detail("undeclared-answer")),
+        await page.evaluate(() => window.mikocrew.tasks.detail("undeclared-answer")),
       ),
     ).toEqual(withoutReadClock(before.task));
     await open.click();
     await expect(page.getByRole("tab", { name: "General", exact: true })).toBeVisible();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.tasks.detail("undeclared-answer")))
+      .poll(() => page.evaluate(() => window.mikocrew.tasks.detail("undeclared-answer")))
       .toMatchObject({ status: "done", closedReason: "answered", waitingCardId: null });
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).some(
+      (await page.evaluate(() => window.mikocrew.cards.list())).some(
         (card) => card.id === "card-undeclared-answer-setting",
       ),
     ).toBe(false);

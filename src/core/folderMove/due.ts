@@ -1,6 +1,6 @@
 import { readdirSync, realpathSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import type { Spelling } from "@shared/codeNames";
+import type { IdentitySpelling } from "@shared/codeNames";
 import { type BuildFlavor, olderUserDataFolders, userDataFolderOf } from "@shared/userDataFolders";
 import { isWordState } from "@shared/wordProfiles";
 import { isProfileRetired, RETIRED_PROFILE_MARKER } from "../storage/retiredProfile";
@@ -87,7 +87,7 @@ export function holdsSavedWork(dir: string): boolean {
  */
 export function dueMove(input: {
   appData: string;
-  spelling: Spelling;
+  spelling: IdentitySpelling;
   flavor: BuildFlavor;
 }): FolderMove | null {
   const to = join(input.appData, userDataFolderOf(input.spelling, input.flavor));

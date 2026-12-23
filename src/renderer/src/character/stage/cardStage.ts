@@ -363,7 +363,7 @@ export function mountCardStage(doc: Document = document): void {
     for (const mark of marks) mark.restyle();
     if (prefersReducedMotion()) run();
   };
-  const bridge = (window as { inf?: { onTheme?: (listener: () => void) => void } }).inf;
+  const bridge = (window as { miko?: { onTheme?: (listener: () => void) => void } }).miko;
   bridge?.onTheme?.(restyle);
   window.matchMedia?.("(prefers-reduced-motion: reduce)").addEventListener?.("change", run);
   run();

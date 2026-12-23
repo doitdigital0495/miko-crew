@@ -11,7 +11,7 @@ source:
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
-    "6f767099af980a34"
+    "40ee84f52afe8229"
   "#6-after-the-merge":
     "77229c584df7e6f0"
   "#merging-without-asking":

@@ -158,7 +158,7 @@ export const integrationLines = {
       name: integrationMcpAddSchema.shape.name.optional(),
       runs: integrationMcpAddSchema.shape.runs.optional(),
     }),
-    line: "Connect an integration when asked (kind: github, gitlab, github-enterprise, google for Gmail, Calendar, Drive, Docs and Sheets, bank for read-only bank accounts, clickup for ClickUp, eboekhouden for an e-Boekhouden administration, inbox for the Miko Crew command, or mcp with name and runs for a server that asks for a sign-in, Slack's being https://mcp.slack.com/mcp and Outlook's being miko-crew-outlook-mcp; optional host): app_change puts up the captain's card, and their click opens Settings → Integrations with the sign-in started, at the command's switch, at Slack's or Outlook's setup, at the Bank, ClickUp or e-Boekhouden setup, or at the MCP form filled in. The sign-in is always theirs.",
+    line: "Connect an integration when asked (kind: github, gitlab, github-enterprise, google for Gmail, Calendar, Drive, Docs and Sheets, bank for read-only bank accounts, clickup for ClickUp, eboekhouden for an e-Boekhouden administration, inbox for the Miko Crew command, or mcp with name and runs for a server that asks for a sign-in, Slack's being https://mcp.slack.com/mcp and Outlook's being infinitary-outlook-mcp; optional host): app_change puts up the captain's card, and their click opens Settings → Integrations with the sign-in started, at the command's switch, at Slack's or Outlook's setup, at the Bank, ClickUp or e-Boekhouden setup, or at the MCP form filled in. The sign-in is always theirs.",
     alwaysTrail: true,
     offer: (v, current) => {
       const kind = v.kind as keyof typeof INTEGRATION_KIND_NAMES;

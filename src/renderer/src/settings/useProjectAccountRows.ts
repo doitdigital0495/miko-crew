@@ -8,14 +8,14 @@ export function useProjectAccountRows() {
   useEffect(() => {
     let live = true;
     const read = () =>
-      void window.infinitary.accounts.list().then(
+      void window.mikocrew.accounts.list().then(
         (accounts) => {
           if (live) setOwn(accounts);
         },
         () => {},
       );
     read();
-    const off = window.infinitary.models.onChanged(read);
+    const off = window.mikocrew.models.onChanged(read);
     return () => {
       live = false;
       off();

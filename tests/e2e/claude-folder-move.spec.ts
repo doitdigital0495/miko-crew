@@ -69,7 +69,7 @@ function recordedFolder(userDataDir: string): string | undefined {
 
 async function cardTitles(app: LaunchedApp): Promise<string[]> {
   return app.page.evaluate(async () =>
-    (await window.infinitary.cards.list()).map((card) => card.title),
+    (await window.mikocrew.cards.list()).map((card) => card.title),
   );
 }
 
@@ -80,7 +80,7 @@ async function cardTitles(app: LaunchedApp): Promise<string[]> {
 async function firstmateAnswers(
   app: LaunchedApp,
 ): Promise<{ answers: number; problem: string | null }> {
-  const cards = await app.page.evaluate(() => window.infinitary.cards.list());
+  const cards = await app.page.evaluate(() => window.mikocrew.cards.list());
   return {
     answers: cards.filter((card) => card.title === MOCK_ANSWER_TITLE).length,
     problem: cards.find((card) => card.title === FIRSTMATE_FAILURE_TITLE)?.body ?? null,

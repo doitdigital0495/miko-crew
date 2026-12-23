@@ -175,9 +175,7 @@ export function AllowanceReaderSheet({
           variant="secondary"
           size="sm"
           data-reader-format=""
-          onClick={() =>
-            void window.infinitary.app.openExternal(readerFormatPage()).catch(() => {})
-          }
+          onClick={() => void window.mikocrew.app.openExternal(readerFormatPage()).catch(() => {})}
         >
           {m.settingsReaderFormat()}
         </Button>

@@ -112,7 +112,7 @@ test("a board change paints and measures only the rows it touched", { tag: PERF_
       ["queue-task", "queued"],
       ["unqueue-task", "backlog"],
     ] as const) {
-      await page.evaluate(({ id, op }) => window.infinitary.task.run(id, op), {
+      await page.evaluate(({ id, op }) => window.mikocrew.task.run(id, op), {
         id: moved.id,
         op,
       } as const);

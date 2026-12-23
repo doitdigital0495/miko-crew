@@ -70,9 +70,7 @@ async function commandHome(options: {
   const miniRoot = scratchDir("miko-crew-home-move-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
-  const invite = await beside.page.evaluate(() =>
-    window.infinitary.devices.invite({ kind: "work" }),
-  );
+  const invite = await beside.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -238,7 +236,7 @@ test("a destination that never answers: Start my first mate here again from the 
       },
     );
     const refused = await page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "work" }).then(
+      window.mikocrew.devices.invite({ kind: "work" }).then(
         () => "",
         (error: Error) => error.message,
       ),

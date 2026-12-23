@@ -254,7 +254,7 @@ test("a lesson plays in one card, keeps its records and welcomes the learner bac
       const { page } = launched;
       await showCard(page, LESSON_WELCOME_TITLE);
       const titles = await page.evaluate(async () =>
-        (await window.infinitary.cards.list()).map((card) => card.title).sort(),
+        (await window.mikocrew.cards.list()).map((card) => card.title).sort(),
       );
       expect(titles).toEqual([LESSON_WELCOME_TITLE, OTHER].sort());
       const chess = tasksOf(userDataDir).find((task) => task.title === LESSON_CHESS_TITLE);

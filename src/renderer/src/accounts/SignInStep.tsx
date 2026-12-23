@@ -308,7 +308,7 @@ function NoticeLine({
               onClick={() => {
                 const url = notice.url;
                 if (!url) return;
-                void window.infinitary.app.openExternal(url).then(
+                void window.mikocrew.app.openExternal(url).then(
                   () => setOpenErrorUrl((prev) => (prev === url ? null : prev)),
                   () => setOpenErrorUrl(url),
                 );
@@ -364,7 +364,7 @@ function OpenLink({ link }: { link: string }) {
     <Button
       variant="secondary"
       size="sm"
-      onClick={() => void window.infinitary.app.openExternal(link).catch(() => {})}
+      onClick={() => void window.mikocrew.app.openExternal(link).catch(() => {})}
     >
       {m.settingsDevicesSignInsOpenLink()}
     </Button>
@@ -603,7 +603,7 @@ function CodeStep({
             autoFocus
             onClick={() => {
               void copy();
-              void window.infinitary.app.openExternal(url).then(
+              void window.mikocrew.app.openExternal(url).then(
                 () => setOpenError(false),
                 () => setOpenError(true),
               );

@@ -12,6 +12,7 @@ import {
   isPreviewBody,
   onStage,
 } from "@shared/cards";
+import { ANY_SPELLING } from "@shared/codeNames";
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { FRAME_TEMPLATE_MAX_BYTES } from "@shared/plugins/frameDocument";
@@ -189,8 +190,10 @@ export function takesRow(card: Card, task: TaskRecord | undefined): boolean {
  * recording. A question's own fields - choices, ticks, a written-in answer -
  * are drawn in its row under the row's aliases (`rowForm`).
  */
-const OWN_CONTROLS =
-  /<script\b|<(?:button|iframe|img|video|audio|object|embed|form)\b|<input\b[^>]*\btype=["']?(?:file|password|image|submit|reset|button)\b|data-miko-(?:demo|sound)/i;
+const OWN_CONTROLS = new RegExp(
+  String.raw`<script\b|<(?:button|iframe|img|video|audio|object|embed|form)\b|<input\b[^>]*\btype=["']?(?:file|password|image|submit|reset|button)\b|data-${ANY_SPELLING}-(?:demo|sound)`,
+  "i",
+);
 
 /** The action Not now answers a row with: its own way to say no, or a Not now on an approval card. */
 export function decliningAction(card: Pick<Card, "actions">): CardAction | undefined {

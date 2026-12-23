@@ -182,7 +182,7 @@ test("failed merge checks carry head-bound verdicts with keyboard-readable evide
     const title = await checks.getAttribute("title");
     const later = checksRestWords(checksSpanOf(delivery), delivery.ciAt + 60_000);
     expect(later).not.toBe(title);
-    const cards = await launched.page.evaluate(() => window.infinitary.cards.list());
+    const cards = await launched.page.evaluate(() => window.mikocrew.cards.list());
     const refreshed = cards.map((card) => ({
       ...card,
       body: card.body.replace(`title="${title}"`, `title="${later}"`),

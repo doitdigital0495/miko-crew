@@ -74,18 +74,18 @@ async function say(app: LaunchedApp, words: string): Promise<string[]> {
 }
 
 function purgeScope(page: Page) {
-  return page.evaluate(() => window.infinitary.retention.scope());
+  return page.evaluate(() => window.mikocrew.retention.scope());
 }
 
 /** Whether the build keeps knowledge and has some to show: what the window asks before it registers the Knowledge panel. */
 function knowledgeOn(page: Page) {
-  return page.evaluate(() => window.infinitary.knowledge.enabled());
+  return page.evaluate(() => window.mikocrew.knowledge.enabled());
 }
 
 /** A browser read asked directly, past every surface: its answer, or the refusal's words. */
 function readKnowledge(page: Page) {
   return page.evaluate(() =>
-    window.infinitary.plugins.read("knowledge.collections", {}).then(
+    window.mikocrew.plugins.read("knowledge.collections", {}).then(
       (value) => ({ answered: value.state }),
       (error: unknown) => ({ refused: error instanceof Error ? error.message : String(error) }),
     ),
@@ -185,7 +185,7 @@ test("stable and alpha share Knowledge reads, tools, citations and purge", async
       expect(await offersOpenKnowledge(alpha)).toBe(true);
       expect(await readKnowledge(alpha.page)).toEqual({ answered: "ready" });
       const concepts = await alpha.page.evaluate(() =>
-        window.infinitary.plugins.read("knowledge.concepts", { scope: "captain" }),
+        window.mikocrew.plugins.read("knowledge.concepts", { scope: "captain" }),
       );
       deployDay = concepts.state === "ready" ? (concepts.rows[0]?.id ?? "") : "";
     } finally {
@@ -237,7 +237,7 @@ test("stable and alpha share Knowledge reads, tools, citations and purge", async
       expect(context.knowledge).toBeUndefined();
       expect(context.saved_knowledge).toContain("1 personal entry");
       expect(requests[0]).not.toMatch(/concept \\?"Deploy day/);
-      await again.page.evaluate(() => window.infinitary.retention.purge());
+      await again.page.evaluate(() => window.mikocrew.retention.purge());
       expect(folder(knowledgeDir)).toBeNull();
     } finally {
       await again.close();

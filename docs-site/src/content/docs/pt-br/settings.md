@@ -1,21 +1,21 @@
 ---
 source:
   start:
-    "fbd0ab74252b686a"
+    "263c1719cb054507"
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "29a5c99d0d2bd918"
+    "0997720a0131ae42"
   "#appearance":
-    "501de18110f14488"
+    "dfe85cf181108dda"
   "#fonts":
-    "1aabbfb466bd221d"
+    "9033b58a957d2e52"
   "#language":
-    "525df963d359e5a4"
+    "42ee41ca4cb76cb6"
   "#sound":
-    "ce8c318fad843683"
+    "b2dbaeeb69e4b37c"
   "#runbooks":
-    "c087bb55ce4698c1"
+    "e6168f7a70e02fdf"
 title: Ajustes
 description: O que cada seção dos Ajustes contém, com Geral e Aparência explicadas aqui e um link para as demais.
 ---

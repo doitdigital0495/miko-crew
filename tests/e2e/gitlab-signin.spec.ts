@@ -112,12 +112,12 @@ for (const host of ["gitlab.com", "gitlab.example.com"]) {
       await pressKey(key, "Enter");
       await expect(form).toHaveCount(0);
       await expect
-        .poll(() => page.evaluate(() => window.infinitary.forges.list()))
+        .poll(() => page.evaluate(() => window.mikocrew.forges.list()))
         .toMatchObject({
           signIns: [{ host, login: GITLAB_STUB_LOGIN, state: "ok", server: GITLAB }],
         });
       expect(
-        JSON.stringify(await page.evaluate(() => window.infinitary.forges.list())),
+        JSON.stringify(await page.evaluate(() => window.mikocrew.forges.list())),
       ).not.toContain(GITLAB_STUB_KEY);
       expect(readFileSync(join(userDataDir, "forges", "health.log"), "utf8")).not.toContain(
         GITLAB_STUB_KEY,
@@ -141,7 +141,7 @@ for (const host of ["gitlab.com", "gitlab.example.com"]) {
       await pressKey(add.getByRole("button", { name: "Add", exact: true }).first(), "Enter");
       // The added project opens its page, which says it was added.
       await expect(page.locator("[data-repository-notice]")).toContainText("Added field-notes.");
-      const repos = await page.evaluate(() => window.infinitary.repos.list());
+      const repos = await page.evaluate(() => window.mikocrew.repos.list());
       const project = repos.find((row) => row.name === "field-notes");
       expect(project).toMatchObject({
         setupKind: "clone",

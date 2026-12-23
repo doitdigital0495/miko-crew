@@ -1072,7 +1072,9 @@ describe("the home's connection", () => {
     const grant = await at.join();
 
     const early = await connectClient(grant, { hello: false });
-    early.sendRaw(JSON.stringify({ t: "invoke", id: 1, channel: "miko:app:healthcheck", args: [] }));
+    early.sendRaw(
+      JSON.stringify({ t: "invoke", id: 1, channel: "miko:app:healthcheck", args: [] }),
+    );
     expect(await early.closed).toBe(CONNECTION_CLOSE.protocol);
 
     const garbled = await connectClient(grant);

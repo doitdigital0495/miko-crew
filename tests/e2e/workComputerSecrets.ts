@@ -120,7 +120,7 @@ export async function homeAndComputer(scenarios: Scenario[]) {
   apps.push(app);
   const port = app.mockProvider?.port;
   if (!port) throw new Error("The stand-in provider did not start.");
-  const invite = await app.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await app.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const dataDir = realpathSync(scratchDir("miko-crew-e2e-work-computer-secrets-computer-"));
   seedGrokKey(dataDir);
   mkdirSync(join(dataDir, "pi-base"), { recursive: true });

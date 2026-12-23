@@ -194,7 +194,9 @@ async function bootAndRead<T>(
         byRequest[JSON.stringify(request)] = await core.dispatch(channel, request as never);
         answers.asked[channel] = byRequest;
       }
-      const cards = answers.plain["miko:cards:list"] as InvokeResponse<"miko:cards:list"> | undefined;
+      const cards = answers.plain["miko:cards:list"] as
+        | InvokeResponse<"miko:cards:list">
+        | undefined;
       if (cards) answers.plain["miko:cards:list"] = await picturesAsData(core, cards);
       played = await play?.(core);
     } finally {

@@ -41,7 +41,7 @@ test("every pull request a task's card names opens it, from the strip, Now and A
     const opened = () =>
       app.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
     await expandDock(page, "now");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const key = board.tasks.find((task) => task.id === "linked-pr-0")?.key;
     if (!key) throw new Error("The seeded task is missing");
     await pressRow(page, key);

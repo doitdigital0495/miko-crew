@@ -95,7 +95,7 @@ async function recordOnPage(page: Page): Promise<void> {
   await page.evaluate(() => {
     const log: string[] = [];
     window.__fmTurnLog = log;
-    window.infinitary.events.on((event) => {
+    window.mikocrew.events.on((event) => {
       if (event.type === "firstmate_state") log.push(`busy:${event.busy}`);
       if (event.type === "firstmate_reply") log.push("reply");
       if (event.type === "firstmate_emote" && !event.automatic) log.push("emote");
@@ -252,15 +252,15 @@ test("a turn shows your message, the Firstmate working, then its reply, and come
     await expect(bubbleWords(yourBubble(again))).toHaveText(wordless);
     await expect(mateBubble(again)).toHaveAttribute("data-state", "reply");
     await expect(bubbleWords(mateBubble(again))).toHaveText(MOCK_ANSWER_TITLE);
-    const kept = await again.evaluate(() => window.infinitary.conversation.lastTurn());
+    const kept = await again.evaluate(() => window.mikocrew.conversation.lastTurn());
     expect(kept?.previous).toMatchObject({ you: second, reply: { text: MOCK_FM_DONE_TEXT } });
     // The card is still up, so only the newest round shows; putting it
     // aside brings the older round back. Aside is not a round, where Got it
     // on the card would be (docs/composer.md "Card rounds").
     await expect(olderRound(again)).toHaveCount(0);
     await again.evaluate(async () => {
-      for (const card of await window.infinitary.cards.list())
-        await window.infinitary.cards.minimize(card.id, true);
+      for (const card of await window.mikocrew.cards.list())
+        await window.mikocrew.cards.minimize(card.id, true);
     });
     await expect(bubbleWords(yourBubble(again, "older"))).toHaveText(second);
   });
@@ -285,7 +285,7 @@ test("the reply line shows the first mate's first words while its turn is still 
   expect(seen.indexOf("mate:writing"), seen.join(" > ")).toBeLessThan(seen.indexOf("reply"));
   await expect
     .poll(async () => {
-      const kept = await page.evaluate(() => window.infinitary.conversation.lastTurn());
+      const kept = await page.evaluate(() => window.mikocrew.conversation.lastTurn());
       const shown = await bubbleWords(mateBubble(page)).textContent();
       return kept?.reply?.text !== undefined && shown === kept.reply.text;
     })
@@ -343,7 +343,7 @@ test("a message sent mid-turn receives its own card answer, not the running turn
   await saw(page, "mate:reply", sent);
   await expect(bubbleWords(yourBubble(page))).toHaveText(later);
   await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_ANSWER_TITLE);
-  const kept = await page.evaluate(() => window.infinitary.conversation.lastTurn());
+  const kept = await page.evaluate(() => window.mikocrew.conversation.lastTurn());
   writeFileSync(test.info().outputPath("mid-turn-state.json"), JSON.stringify(kept, null, 2));
   expect(kept).toMatchObject({
     you: later,
@@ -394,12 +394,12 @@ test("starting work with no closing words replies with what happened rather than
   const title = "Promote alpha 0.1.31-alpha.46 to the stable release";
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   await askFirstmate(page, `${WORDLESS_CLOSE_PROMPT_MARKER}, ${SPAWN_PROMPT_MARKER} ${title}`);
-  const turn = await page.evaluate(() => window.infinitary.conversation.lastTurn());
+  const turn = await page.evaluate(() => window.mikocrew.conversation.lastTurn());
   await expect(bubbleWords(mateBubble(page))).toHaveText(turn?.reply?.text ?? "");
   await regionShot(page.locator("[data-last-turn]"), test.info().outputPath("started-reply.png"));
   writeFileSync(test.info().outputPath("started-reply.json"), JSON.stringify(turn, null, 2));
   const task = await page.evaluate(async (title) => {
-    const board = await window.infinitary.tasks.board();
+    const board = await window.mikocrew.tasks.board();
     return board.tasks.find((row) => row.title === title);
   }, title);
   expect(task?.title).toBe(title);
@@ -414,10 +414,9 @@ test("filing work with no closing words replies with the filed task instead of a
   const title = "Build personal panels in isolation, swap in when ready";
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   await askFirstmate(page, `${WORDLESS_CLOSE_PROMPT_MARKER}, ${FILE_TASK_PROMPT_MARKER} ${title}`);
-  const turn = await page.evaluate(() => window.infinitary.conversation.lastTurn());
+  const turn = await page.evaluate(() => window.mikocrew.conversation.lastTurn());
   const task = await page.evaluate(
-    async (title) =>
-      (await window.infinitary.tasks.board()).tasks.find((row) => row.title === title),
+    async (title) => (await window.mikocrew.tasks.board()).tasks.find((row) => row.title === title),
     title,
   );
   expect(task?.title).toBe(title);
@@ -451,7 +450,7 @@ test("the reply line opens the conversation with the whole reply, by click, Ente
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   const sent = `Can the Mac mini run our Linux checks, ${REPLY_NOTE_MARKER}`;
   await askFirstmate(page, sent);
-  const kept = await page.evaluate(() => window.infinitary.conversation.lastTurn());
+  const kept = await page.evaluate(() => window.mikocrew.conversation.lastTurn());
   // The line is one line; the words as written are kept beside it.
   expect(kept?.reply?.words).toBe(REPLY_NOTE_WORDS);
   expect(kept?.reply?.text).not.toContain("\n");
@@ -461,7 +460,7 @@ test("the reply line opens the conversation with the whole reply, by click, Ente
   const newestReply = conversationReplies(page).last();
   const newestYou = conversationYou(page).last();
   const turnsSent = () =>
-    page.evaluate(async () => (await window.infinitary.conversation.lastTurn())?.you);
+    page.evaluate(async () => (await window.mikocrew.conversation.lastTurn())?.you);
 
   await test.step("a click opens the conversation at the front, with your words and the reply as written", async () => {
     await mateBubble(page).click();
@@ -828,7 +827,7 @@ for (const theme of ["dark", "light"] as const) {
     const { page } = launched;
     await setThemeViaSettings(page, theme);
     await resizeWindow(launched.app, page, await minimumWindowSize(launched.app));
-    const saved = await page.evaluate(() => window.infinitary.conversation.lastTurn());
+    const saved = await page.evaluate(() => window.mikocrew.conversation.lastTurn());
     expect(saved?.reply?.text).toBe(fixture.problemWords);
     await mateBubble(page).click();
     const yours = conversationYou(page);
@@ -861,6 +860,6 @@ for (const theme of ["dark", "light"] as const) {
     await stageAtRest(page);
     await page.keyboard.press("Escape");
     await expect(conversation(page)).toHaveCount(0);
-    expect(await page.evaluate(() => window.infinitary.conversation.lastTurn())).toEqual(saved);
+    expect(await page.evaluate(() => window.mikocrew.conversation.lastTurn())).toEqual(saved);
   });
 }

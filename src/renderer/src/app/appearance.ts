@@ -186,7 +186,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
    * gives way to the answers still owed.
    */
   const appearanceSave = new SettingSave<Appearance>(
-    () => window.infinitary.settings.getAppearance(),
+    () => window.mikocrew.settings.getAppearance(),
     (state) => {
       const s = get();
       const appearanceError =
@@ -222,7 +222,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       // gave way is saved, so the save's answer never brings it back. A window
       // facing a first mate from before the one list keeps its own, which the
       // save then carries.
-      if (removal) await window.infinitary.settings.removeOwn(removal);
+      if (removal) await window.mikocrew.settings.removeOwn(removal);
       const s = get();
       const saved = appearanceSave.state.value ?? {
         theme: s.theme,
@@ -249,7 +249,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         ...(s.language ? { language: s.language } : {}),
         ...(Object.keys(s.fonts).length > 0 ? { fonts: s.fonts } : {}),
       };
-      return window.infinitary.settings.setAppearance({ ...saved, ...change });
+      return window.mikocrew.settings.setAppearance({ ...saved, ...change });
     });
   }
 

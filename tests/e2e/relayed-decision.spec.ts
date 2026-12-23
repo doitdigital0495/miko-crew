@@ -82,7 +82,7 @@ test("an approval given by reply under a crewmate's plan card wakes the Firstmat
   // The plan card is on the stage once its crewmate reported.
   const planCard = () =>
     page.evaluate(
-      async (title) => (await window.infinitary.cards.list()).find((card) => card.title === title),
+      async (title) => (await window.mikocrew.cards.list()).find((card) => card.title === title),
       MOCK_CLAUDE_PLAN_CARD_TITLE,
     );
   await expect

@@ -66,7 +66,7 @@ test("a paired computer receives Google's code from home for its Antigravity fol
       };
     });
     const opened = () => app.evaluate(() => (globalThis as unknown as { opened: string[] }).opened);
-    const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+    const invite = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
     const joined = await joinHome({
       text: invite.link,
       dataDir: worker.dataDir,
@@ -129,7 +129,7 @@ test("a paired computer receives Google's code from home for its Antigravity fol
       await code.fill(CODE);
       await pressKey(code, "Enter");
       await expect.poll(() => agy.log().flatMap((entry) => entry.code ?? [])).toEqual([CODE]);
-      const signIns = () => page.evaluate(() => window.infinitary.devices.signIns());
+      const signIns = () => page.evaluate(() => window.mikocrew.devices.signIns());
       await expect
         .poll(async () => {
           const rows = await signIns();

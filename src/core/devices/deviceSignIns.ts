@@ -506,7 +506,9 @@ export class DeviceSignIns {
       name: host,
     });
     try {
-      await this.options.work.ask(deviceId, "miko:sign-ins:forge-browser", [{ signInId, ...input }]);
+      await this.options.work.ask(deviceId, "miko:sign-ins:forge-browser", [
+        { signInId, ...input },
+      ]);
     } catch (error) {
       this.end(signInId, {
         kind: "ended",

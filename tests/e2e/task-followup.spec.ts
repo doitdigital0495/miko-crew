@@ -112,7 +112,7 @@ test("a crewmate's follow-up is its own task, not a child, and the Firstmate hea
   await expect.poll(() => readTasks(userDataDir).length, { timeout: 10_000 }).toBe(2);
   const [origin, followup] = readTasks(userDataDir);
   expect(
-    (await page.evaluate(() => window.infinitary.cards.list())).some(
+    (await page.evaluate(() => window.mikocrew.cards.list())).some(
       (card) => card.taskId === origin?.id || card.taskId === followup?.id,
     ),
   ).toBe(false);
@@ -244,7 +244,7 @@ test("a crewmate's follow-up is its own task, not a child, and the Firstmate hea
   await test.step("started, a follow-up the classifier sorts as research is told it ships nothing, and gets no tool to ship (FI3-598)", async () => {
     // The follow-up was filed with its origin's posture, before any kind.
     const filedBrief = await page.evaluate(
-      (id) => window.infinitary.tasks.detail(id).then((task) => task.brief),
+      (id) => window.mikocrew.tasks.detail(id).then((task) => task.brief),
       followup?.id ?? "",
     );
     expect(filedBrief).toContain("Delivery: ");
@@ -261,7 +261,7 @@ test("a crewmate's follow-up is its own task, not a child, and the Firstmate hea
     // The mock classifier sorts it as research, so the record says it
     // delivers an answer and takes no rigor.
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), followup?.id ?? ""), {
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), followup?.id ?? ""), {
         timeout: 30_000,
       })
       .toMatchObject({ status: "active", deliverable: "answer", rigor: null });

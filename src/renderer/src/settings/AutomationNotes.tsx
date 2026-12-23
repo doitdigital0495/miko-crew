@@ -58,7 +58,7 @@ export function AutomationNotes({ rule }: { rule: AutomationRule }) {
     setBusy(true);
     setError(null);
     try {
-      const version = await window.infinitary.automation.saveNotes(rule.id, next);
+      const version = await window.mikocrew.automation.saveNotes(rule.id, next);
       // The saved page replaces the field, edited or not.
       shown.current = text;
       if (version) setSaved(true);

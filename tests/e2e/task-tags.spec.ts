@@ -119,7 +119,7 @@ test("a project's tags are added, renamed and removed by keys, and Edit tags tic
       await expect(facts).not.toContainText(m.recordTagsNone());
       await page.keyboard.press("Escape");
       expect(
-        (await page.evaluate((id) => window.infinitary.tasks.detail(id), task.id)).tags,
+        (await page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id)).tags,
       ).toMatchObject([{ name: "defect", by: "captain" }]);
     });
 
@@ -139,7 +139,7 @@ test("a project's tags are added, renamed and removed by keys, and Edit tags tic
       await expect(tagsBox.locator("[data-project-tag]")).toHaveCount(0);
       await expect(tagsBox.locator("[data-tag-add]")).toBeFocused();
       expect(
-        (await page.evaluate((id) => window.infinitary.tasks.detail(id), task.id)).tags,
+        (await page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id)).tags,
       ).toBeUndefined();
     });
   } finally {

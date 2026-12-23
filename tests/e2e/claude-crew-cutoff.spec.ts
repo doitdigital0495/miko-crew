@@ -50,7 +50,7 @@ function occurrences(text: string, needle: string): number {
 async function taskId(page: Page, title: string): Promise<string> {
   const id = await page.evaluate(
     async (wanted) =>
-      (await window.infinitary.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
+      (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
     title,
   );
   if (!id) throw new Error(`no task titled ${title}`);

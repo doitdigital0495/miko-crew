@@ -25,7 +25,7 @@ test("saved 0% becomes the 40% default once, and a later 0% or 20% survives rela
     const slider = app.page.getByRole("slider", { name: "Window wash" });
     await expect(slider).toHaveValue("40");
     expect(
-      (await app.page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+      (await app.page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
         .washStrength,
     ).toBe(40);
     await app.page.screenshot({ path: test.info().outputPath("migrated-forty.png") });
@@ -33,7 +33,7 @@ test("saved 0% becomes the 40% default once, and a later 0% or 20% survives rela
     await expect
       .poll(
         async () =>
-          (await app.page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+          (await app.page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
             .washStrength,
       )
       .toBe(0);
@@ -49,7 +49,7 @@ test("saved 0% becomes the 40% default once, and a later 0% or 20% survives rela
     await expect
       .poll(
         async () =>
-          (await app.page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+          (await app.page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
             .washStrength,
       )
       .toBe(20);

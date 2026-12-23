@@ -224,8 +224,8 @@ test("a merge card names the rule formal verification checked, or why there was 
       await expect(shownCard(page, FORMAL_WORDED_TITLE)).toBeVisible({ timeout: 60_000 });
       // A change of language draws the window again with the shown card kept.
       await page.evaluate(async () => {
-        const appearance = await window.infinitary.settings.getAppearance();
-        await window.infinitary.settings.setAppearance({ ...appearance, language: "de" });
+        const appearance = await window.mikocrew.settings.getAppearance();
+        await window.mikocrew.settings.setAppearance({ ...appearance, language: "de" });
       });
       await expect(page.locator("html")).toHaveAttribute("lang", "de");
       const frame = cardBodyIn(page, FORMAL_WORDED_TITLE, "de");
@@ -242,8 +242,8 @@ test("a merge card names the rule formal verification checked, or why there was 
       await expect(foot.cell("section")).toContainText("Formale Verifikation");
       await expect(foot.section).toHaveText("1 Regel");
       await page.evaluate(async () => {
-        const appearance = await window.infinitary.settings.getAppearance();
-        await window.infinitary.settings.setAppearance({ ...appearance, language: "en" });
+        const appearance = await window.mikocrew.settings.getAppearance();
+        await window.mikocrew.settings.setAppearance({ ...appearance, language: "en" });
       });
       await expect(page.locator("html")).toHaveAttribute("lang", "en");
     });
@@ -251,7 +251,7 @@ test("a merge card names the rule formal verification checked, or why there was 
     await test.step("a person's copy of the runbook with an edited card template", async () => {
       // Turning the copy on turns off the built-in it replaces; the app itself is unchanged.
       await page.evaluate(() =>
-        window.infinitary.settings.setRunbook("my-formal-verification", true),
+        window.mikocrew.settings.setRunbook("my-formal-verification", true),
       );
       await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${FORMAL_COPY_MARKER}`);
       await input.press("Enter");

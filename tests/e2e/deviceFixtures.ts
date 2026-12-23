@@ -229,13 +229,13 @@ export async function addByAddress(
     "Enter",
   );
   await expect
-    .poll(async () => (await page.evaluate(() => window.infinitary.devices.list())).length, {
+    .poll(async () => (await page.evaluate(() => window.mikocrew.devices.list())).length, {
       timeout,
     })
     .toBe(1);
   await expect(page.locator("[data-device-adding]")).toHaveCount(0);
   await expect(page.locator("[data-device-address-question]")).toHaveCount(0);
-  const [device] = await page.evaluate(() => window.infinitary.devices.list());
+  const [device] = await page.evaluate(() => window.mikocrew.devices.list());
   if (!device) throw new Error("Nothing joined.");
   return device;
 }

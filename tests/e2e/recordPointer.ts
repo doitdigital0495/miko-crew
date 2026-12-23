@@ -47,7 +47,7 @@ type PointerWindow = typeof window & {
  * no synthetic click, manual toggle, or product hook substitutes for a press.
  */
 export async function mountPointerRecord(page: Page): Promise<TaskDetail> {
-  const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), POINTER_TASK);
+  const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), POINTER_TASK);
   await expandDock(page, "now");
   await openGroup(page, "landed");
   await pressRow(page, detail.key);

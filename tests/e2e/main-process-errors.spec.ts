@@ -22,7 +22,7 @@ test("main-process exceptions do not block the app", async () => {
     );
 
     await expect
-      .poll(() => launched.page.evaluate(() => window.infinitary.app.healthcheck()))
+      .poll(() => launched.page.evaluate(() => window.mikocrew.app.healthcheck()))
       .toMatchObject({ ok: true });
   } finally {
     await launched.close();

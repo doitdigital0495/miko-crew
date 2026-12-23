@@ -134,7 +134,7 @@ test("panels arrange from Settings → Panels by keys and from their headers on 
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.settings.getLayout())).hiddenPanels,
+            (await page.evaluate(() => window.mikocrew.settings.getLayout())).hiddenPanels,
         )
         .toEqual({ "clock-0": true });
       await pressKey(row(page, "clock-0"), " ");

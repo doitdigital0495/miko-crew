@@ -140,14 +140,14 @@ async function send(page: Page, text: string): Promise<void> {
 }
 
 async function cardTask(page: Page, title: string): Promise<string> {
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   const taskId = cards.find((card) => card.title === title)?.taskId;
   if (!taskId) throw new Error(`No task card titled "${title}"`);
   return taskId;
 }
 
 function detail(page: Page, taskId: string) {
-  return page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+  return page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
 }
 
 function workingCopyBranches(repoDir: string): string[] {
@@ -381,7 +381,7 @@ test("with autonomy on, the app merges the finishing change on another branch fr
   try {
     await send(page, `${SPAWN_PROMPT_MARKER} ${TASK_TITLE}`);
     const task = async () =>
-      (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
         (row) => row.title === TASK_TITLE,
       )?.id;
     await expect.poll(task, { timeout: 30_000 }).toBeTruthy();

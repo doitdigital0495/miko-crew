@@ -193,13 +193,12 @@ test("picks inside a card queue until a footer button sends them, and survive a 
     await prompt.press("Enter");
     await expect(shownCard(page, INLINE_QUESTIONS_TITLE)).toBeVisible({ timeout: 30_000 });
     const card = await page.evaluate(
-      async (title) =>
-        (await window.infinitary.cards.list()).find((entry) => entry.title === title),
+      async (title) => (await window.mikocrew.cards.list()).find((entry) => entry.title === title),
       INLINE_QUESTIONS_TITLE,
     );
     const taskId = card?.taskId as string;
     const steers = async () =>
-      (await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)).events.filter(
+      (await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId)).events.filter(
         (event) => event.kind === "steered",
       );
     const steersBefore = (await steers()).length;
@@ -257,7 +256,7 @@ test("picks inside a card queue until a footer button sends them, and survive a 
     // Those picks went out with the reply, and its thread keeps them: a
     // close would lose none of them.
     const sentWithReply = (
-      await page.evaluate((id) => window.infinitary.cards.thread(id), card?.id as string)
+      await page.evaluate((id) => window.mikocrew.cards.thread(id), card?.id as string)
     ).messages.find((message) => message.who === "captain")?.answers;
     expect(sentWithReply).toEqual(
       expect.arrayContaining([
@@ -305,7 +304,7 @@ test("picks inside a card queue until a footer button sends them, and survive a 
       ),
     );
     const resolved = (
-      await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)
+      await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId)
     ).events.findLast((event) => event.kind === "card_resolved");
     expect(resolved?.data).toMatchObject({
       action: "lock-plan",
@@ -343,7 +342,7 @@ test("a required question written already answered is refused, and the card arri
     expect(refusal).toContain("data-miko-recommended");
 
     // Only the unpicked card reached the stage.
-    const cards = (await page.evaluate(() => window.infinitary.cards.list())).filter(
+    const cards = (await page.evaluate(() => window.mikocrew.cards.list())).filter(
       (card) => card.title === UNPICKED_TITLE,
     );
     expect(cards).toHaveLength(1);
@@ -386,7 +385,7 @@ test("a required question written already answered is refused, and the card arri
     await ship.click();
     await expectNoCard(page, UNPICKED_TITLE);
     const chosen = async () =>
-      (await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)).events
+      (await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId)).events
         .filter((event) => event.kind === "steered")
         .at(-1)?.text ?? "";
     await expect.poll(chosen, { timeout: 30_000 }).toContain(
@@ -423,7 +422,7 @@ test("a question's Something else row takes the captain's own words to the autho
     expect(refusal).toContain(
       JSON.stringify(`the question "key_app" ${WRITE_IN_REFUSAL}`).slice(1, -1),
     );
-    const cards = (await page.evaluate(() => window.infinitary.cards.list())).filter(
+    const cards = (await page.evaluate(() => window.mikocrew.cards.list())).filter(
       (card) => card.title === WRITE_IN_TITLE,
     );
     expect(cards).toHaveLength(1);
@@ -509,7 +508,7 @@ test("a question's Something else row takes the captain's own words to the autho
     await send.click();
     await expectNoCard(page, WRITE_IN_TITLE);
     const chosen = async () =>
-      (await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)).events
+      (await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId)).events
         .filter((event) => event.kind === "steered")
         .at(-1)?.text ?? "";
     await expect.poll(chosen, { timeout: 30_000 }).toContain(
@@ -532,7 +531,7 @@ test("a question's Something else row takes the captain's own words to the autho
     // The skipped question reads as the Default it sent (INF-4425).
     await expect.poll(chosen).toContain(skippedLine(ACCOUNT_SKIPPED));
     const resolved = (
-      await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)
+      await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId)
     ).events.findLast((event) => event.kind === "card_resolved");
     expect(resolved?.data).toMatchObject({
       action: "send-answers",
@@ -790,7 +789,7 @@ test("tagged recommendations need explicit picks, waiting approval focuses the q
     });
     await approve.click();
     await expectNoCard(page, PICK_TITLE);
-    const resolved = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const resolved = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (card) => card.id === "card-fm-pick",
     );
     expect(resolved).toBeUndefined();
@@ -920,7 +919,9 @@ test("a question the captain may skip tags its Default, rings it until touched, 
       "",
     );
     await expect(frame.locator("[data-miko-default-label]")).toHaveCount(3);
-    await expect(frame.locator("[data-miko-recommendation]")).toHaveText(`${DEFAULT_WORDS}: Friday`);
+    await expect(frame.locator("[data-miko-recommendation]")).toHaveText(
+      `${DEFAULT_WORDS}: Friday`,
+    );
     await expect(ringed).toHaveCount(3);
     await expect(frame.locator("input:checked")).toHaveCount(0);
     const pill = await frame
@@ -968,7 +969,7 @@ test("a question the captain may skip tags its Default, rings it until touched, 
     expect(unescaped(served())).toContain(unescaped(emptied));
 
     // The past card shows that Default as the answer it sent.
-    await page.evaluate((id) => window.infinitary.cards.showPast(id), SKIP_ID);
+    await page.evaluate((id) => window.mikocrew.cards.showPast(id), SKIP_ID);
     const past = page.locator(`[data-past-card="${SKIP_ID}"]`);
     await expect(past).toBeVisible();
     const pastFrame = bodyIn(past);
@@ -984,7 +985,7 @@ test("a question the captain may skip tags its Default, rings it until touched, 
     );
 
     // A card dismissed without a choice sent nothing, so shows nothing picked.
-    await page.evaluate((id) => window.infinitary.cards.showPast(id), SKIP_DISMISSED_ID);
+    await page.evaluate((id) => window.mikocrew.cards.showPast(id), SKIP_DISMISSED_ID);
     const dismissed = page.locator(`[data-past-card="${SKIP_DISMISSED_ID}"]`);
     await expect(dismissed).toBeVisible();
     const dismissedFrame = bodyIn(dismissed);
@@ -1515,13 +1516,12 @@ test("the card's one field replies on Chat and goes with whichever choice the ca
     // retries until that card has joined the stack.
     await expect(() => showCard(page, INLINE_QUESTIONS_TITLE)).toPass({ timeout: 60_000 });
     const card = await page.evaluate(
-      async (title) =>
-        (await window.infinitary.cards.list()).find((entry) => entry.title === title),
+      async (title) => (await window.mikocrew.cards.list()).find((entry) => entry.title === title),
       INLINE_QUESTIONS_TITLE,
     );
     const taskId = card?.taskId as string;
     const steers = async () =>
-      (await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)).events.filter(
+      (await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId)).events.filter(
         (event) => event.kind === "steered",
       );
     const steersBefore = (await steers()).length;
@@ -1597,7 +1597,7 @@ test("the card's one field replies on Chat and goes with whichever choice the ca
     expect(chosen).toContain(commentLine);
     expect(chosen).toContain(`[attached: ${attachmentWords([{ name: "theme.png" }])}]`);
     const resolved = (
-      await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)
+      await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId)
     ).events.findLast((event) => event.kind === "card_resolved");
     expect(resolved?.data).toMatchObject({
       action: "later",
@@ -1608,7 +1608,7 @@ test("the card's one field replies on Chat and goes with whichever choice the ca
 
     // The past card shows what went with the choice: the words as one quiet line (INF-5608's
     // plan, item 11), and the picture small, read from its kept copy (INF-7521's plan, part 2).
-    await page.evaluate((id) => window.infinitary.cards.showPast(id), card?.id as string);
+    await page.evaluate((id) => window.mikocrew.cards.showPast(id), card?.id as string);
     const past = page.locator(`[data-past-card="${card?.id}"]`);
     await expect(past).toBeVisible();
     await expect(shownEntry(page).locator("[data-past-card-words]")).toHaveText(
@@ -1688,7 +1688,7 @@ test("a note's Done and Got it take the words left in the card's field with them
       (body) => body.includes(words) && !body.includes("You are a crewmate"),
     );
   const captainLines = async (cardId: string) =>
-    (await page.evaluate((id) => window.infinitary.cards.thread(id), cardId)).messages
+    (await page.evaluate((id) => window.mikocrew.cards.thread(id), cardId)).messages
       .filter((message) => message.who === "captain")
       .map((message) => message.text);
   try {
@@ -1728,7 +1728,7 @@ test("a note's Done and Got it take the words left in the card's field with them
     await expect
       .poll(
         async () =>
-          (await page.evaluate((id) => window.infinitary.tasks.detail(id), "answer")).status,
+          (await page.evaluate((id) => window.mikocrew.tasks.detail(id), "answer")).status,
       )
       .toBe("done");
 
@@ -1738,7 +1738,7 @@ test("a note's Done and Got it take the words left in the card's field with them
     await prompt.fill(`${SPAWN_PROMPT_MARKER} ${EMIT_CARDS_PROMPT_MARKER}`);
     await prompt.press("Enter");
     await expect(() => showCard(page, MOCK_QUOTA_NOTE_TITLE)).toPass({ timeout: 60_000 });
-    const crewNote = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const crewNote = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (entry) => entry.title === MOCK_QUOTA_NOTE_TITLE,
     );
     const crewTask = crewNote?.taskId as string;
@@ -1749,7 +1749,7 @@ test("a note's Done and Got it take the words left in the card's field with them
     expect(await captainLines(crewNote?.id as string)).toEqual([CREW_NOTE_WORDS]);
     await expect
       .poll(async () =>
-        (await page.evaluate((id) => window.infinitary.tasks.detail(id), crewTask)).events.some(
+        (await page.evaluate((id) => window.mikocrew.tasks.detail(id), crewTask)).events.some(
           (event) => event.kind === "steered" && (event.text ?? "").includes(CREW_NOTE_WORDS),
         ),
       )

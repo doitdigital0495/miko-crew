@@ -100,7 +100,7 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
     startVoiceDownload: () => {
       if (!get().dictation?.enabled) return;
       set({ voiceNotice: { kind: "download", fraction: 0 } });
-      void window.infinitary.voice
+      void window.mikocrew.voice
         .ensureModel()
         .then(() => {
           set({ voiceModelReady: true, voiceNotice: null });

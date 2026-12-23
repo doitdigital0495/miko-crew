@@ -43,7 +43,7 @@ export function SecretAskFields({
 
   useEffect(() => {
     let live = true;
-    void window.infinitary.secrets
+    void window.mikocrew.secrets
       .view()
       .then((view) => {
         if (live) setOpConnected(view.onepasswordConnected === true);

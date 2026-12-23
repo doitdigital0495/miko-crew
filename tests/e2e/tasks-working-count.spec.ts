@@ -75,9 +75,9 @@ test("Tasks counts working tasks without counting their contextual tree", async 
   try {
     await resizeWindow(app, page, { width: 1280, height: 800 });
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.length)
       .toBe(4);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const panel = page.locator('[data-side-panel="now"]');
     await expect(panel).toBeVisible();
     console.log(

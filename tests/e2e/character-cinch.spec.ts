@@ -34,7 +34,7 @@ async function watch(page: Page): Promise<void> {
     window.__fmStates = states;
     window.__fmReach = reach;
     let folding = false;
-    window.infinitary.events.on((event) => {
+    window.mikocrew.events.on((event) => {
       if (event.type !== "firstmate_state") return;
       states.push(
         event.folding === undefined

@@ -118,7 +118,7 @@ test("new projects go in the folder chosen in Settings, and the choice survives 
     await expect(row.getByText("default", { exact: true })).toHaveCount(0);
     await expect(row.getByRole("button", { name: "Use default" })).toBeVisible();
     expect(await pickerOpenedAt(app)).toEqual([fleet]);
-    expect(await page.evaluate(() => window.infinitary.repos.folder())).toEqual({
+    expect(await page.evaluate(() => window.mikocrew.repos.folder())).toEqual({
       path: chosen,
       custom: true,
     });
@@ -195,7 +195,7 @@ test("new projects go in the folder chosen in Settings, and the choice survives 
         timeout: 30_000,
       })
       .toHaveLength(3);
-    const after = await launched.page.evaluate(() => window.infinitary.repos.list());
+    const after = await launched.page.evaluate(() => window.mikocrew.repos.list());
     expect(after.find((repo) => repo.name === "comet")?.path).toBe(join(fleet, "comet"));
     expect(lstatSync(join(fleet, "comet")).isDirectory()).toBe(true);
     expect(after.find((repo) => repo.name === "nebula")?.path).toBe(join(chosen, "nebula"));
@@ -230,7 +230,7 @@ test("a cancelled pick changes nothing, and a folder the app cannot use is refus
       "is inside Miko Crew's own data. Choose a folder outside it.",
     );
     await expect(row.locator("[data-projects-folder-path]")).toHaveText(fleet);
-    expect(await page.evaluate(() => window.infinitary.repos.folder())).toEqual({
+    expect(await page.evaluate(() => window.mikocrew.repos.folder())).toEqual({
       path: fleet,
       custom: false,
     });
@@ -259,7 +259,7 @@ test("a refused clone offers Firstmate's sign-in way and opens Projects with a c
     await add.getByRole("button", { name: "Add", exact: true }).click();
     await expect(add.getByRole("status")).not.toBeEmpty();
     expect(
-      (await page.evaluate(() => window.infinitary.repos.list())).some(
+      (await page.evaluate(() => window.mikocrew.repos.list())).some(
         (repo) => repo.origin === origin,
       ),
     ).toBe(false);
@@ -269,7 +269,7 @@ test("a refused clone offers Firstmate's sign-in way and opens Projects with a c
     await addFromSetupCard(page, "private");
     const signIn = page.getByRole("button", { name: "Sign in to GitHub", exact: true });
     await expect(signIn).toBeVisible();
-    const cards = await page.evaluate(() => window.infinitary.cards.list());
+    const cards = await page.evaluate(() => window.mikocrew.cards.list());
     expect(
       cards.some((card) =>
         card.actions?.some(

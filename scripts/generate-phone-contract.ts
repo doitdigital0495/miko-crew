@@ -398,7 +398,7 @@ try {
   const { panelChangePlace } = await runner.import<typeof import("../src/shared/panelChangePlace.ts")>(join(REPO_ROOT, "src/shared/panelChangePlace.ts"));
   const sharedChanges = Object.keys(PANEL_CHANGES).filter((action) => panelChangePlace(action) === "shared").sort();
   if (sharedChanges.length === 0) throw new Error("No setting a panel may change lives with the first mate");
-  const caseName = (channel: string) => channel.replace(/^inf:/, "").replace(/[:-]([a-z])/g, (_, letter: string) => letter.toUpperCase());
+  const caseName = (channel: string) => channel.replace(/^miko:/, "").replace(/[:-]([a-z])/g, (_, letter: string) => letter.toUpperCase());
   const panelCases = panelChannels.map((channel) => `    case \`${caseName(channel)}\` = ${JSON.stringify(channel)}`).join("\n");
   const panelChanges = panelChannels.filter((channel) => contract.requests[channel].effect === "change").map((channel) => `.${caseName(channel)}`).join(", ");
   // INF-3830 piece 3: a panel's cards on Home and its header's buttons keep the desktop's bounds and icons.

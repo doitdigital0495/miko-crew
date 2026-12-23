@@ -2,7 +2,7 @@ import { execFile, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import type { NetworkInterfaceInfo } from "node:os";
 import { basename, dirname, join } from "node:path";
-import { OWN_IDENTITY, type Spelling, workLabelOf, workLabels } from "@shared/codeNames";
+import { type IdentitySpelling, OWN_IDENTITY, workLabelOf, workLabels } from "@shared/codeNames";
 import { automaticStartupSchema } from "@shared/devices";
 import type { BuildFlavor } from "@shared/userDataFolders";
 import { z } from "zod";
@@ -86,7 +86,7 @@ export type BackgroundContext = {
    * is still in an older spelling's folder keeps that spelling's label, and
    * the one-time move hands it to this app's own. This app's own when absent.
    */
-  spelling?: Spelling;
+  spelling?: IdentitySpelling;
   /** The user's home folder, whose `Library/LaunchAgents` holds a Mac's agent. */
   homeDir: string;
   /** The user's number: the agent runs in that user's own session. */
@@ -136,7 +136,10 @@ function writeAutomaticStartup(
  * stands in for the installed one (`workLabelOf`, `@shared/codeNames`); for
  * a work folder of another spelling, that spelling's.
  */
-export function serviceLabel(flavor: BuildFlavor, spelling: Spelling = OWN_IDENTITY): string {
+export function serviceLabel(
+  flavor: BuildFlavor,
+  spelling: IdentitySpelling = OWN_IDENTITY,
+): string {
   return workLabelOf(spelling, flavor);
 }
 

@@ -9,7 +9,7 @@ import type { FrameBridgeApi } from "@shared/plugins/bridge";
  * its IPC or another panel.
  */
 export function frameBridge(target: object = globalThis): FrameBridgeApi {
-  const api = (target as { inf?: FrameBridgeApi }).inf;
+  const api = (target as { miko?: FrameBridgeApi }).miko;
   if (!api) throw new Error("the frame realm runs only inside a panel document, beside its bridge");
   return api;
 }

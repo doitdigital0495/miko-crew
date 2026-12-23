@@ -53,7 +53,7 @@ function labelPattern(words: string): RegExp {
 const offerOf = (page: Page) =>
   page.evaluate(
     async (title) =>
-      (await window.infinitary.cards.list()).find((card) => card.title === title)?.offerId,
+      (await window.mikocrew.cards.list()).find((card) => card.title === title)?.offerId,
     RETURNING_MERGE_TITLE,
   );
 

@@ -135,14 +135,12 @@ test("a deb copy's updates with no password: the yes, Turn off, and a far window
       dir: test.info().outputPath("evidence"),
     });
 
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const view = await launchApp({ env: { INFINITARY_DEVICE_NAME: "Windows laptop" } });
     opened.push(view);
     await resizeWindow(view.app, view.page, { width: 1280, height: 800 });
     await view.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",

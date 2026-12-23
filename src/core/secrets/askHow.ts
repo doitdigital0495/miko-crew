@@ -1,3 +1,4 @@
+import { SPELLINGS } from "@shared/codeNames";
 import { isSafeCardHref } from "@shared/linkify";
 import { ElementType, parseDocument } from "htmlparser2";
 
@@ -71,7 +72,11 @@ const ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   figcaption: [],
 };
 /** The frame stylesheet's layout classes (`frameStylesheet.ts`); none of them draws a host line. */
-const CLASSES = new Set(["miko-mono", "miko-muted", "miko-row", "miko-grid", "miko-panel"]);
+const CLASSES = new Set(
+  SPELLINGS.flatMap((spelling) =>
+    ["mono", "muted", "row", "grid", "panel"].map((name) => `${spelling}-${name}`),
+  ),
+);
 const VOID = new Set(["br", "hr"]);
 /** Attributes whose value is a small whole number, or none at all. */
 const NUMBERED = new Set(["colspan", "rowspan"]);

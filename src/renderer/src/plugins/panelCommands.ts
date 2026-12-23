@@ -56,7 +56,7 @@ export function startPanelCommands(host: PluginHost): () => void {
     const text = JSON.stringify(commands);
     if (text === told) return;
     told = text;
-    void window.infinitary.keyboard
+    void window.mikocrew.keyboard
       .setPanels(commands)
       .then(setInstalledKeymap)
       .catch(() => {

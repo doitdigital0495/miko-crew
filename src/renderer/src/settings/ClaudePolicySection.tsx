@@ -27,7 +27,7 @@ export function ClaudePolicySection() {
 
   useEffect(() => {
     let live = true;
-    void window.infinitary.claudePolicy
+    void window.mikocrew.claudePolicy
       .get()
       .then((read) => {
         if (live) setMode(read);

@@ -192,7 +192,7 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
       if (variant === "none") {
         await expect(listed).toHaveCount(0);
       }
-      const board = () => page.evaluate(() => window.infinitary.tasks.board());
+      const board = () => page.evaluate(() => window.mikocrew.tasks.board());
       // Offering the step files nothing: only the merge does.
       expect((await board()).tasks.filter((row) => row.title === continueTitle)).toEqual([]);
 
@@ -214,7 +214,7 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
       if (!origin) throw new Error("The meter task never reached the board.");
       await card.getByRole("button", { name: MERGE_WORDS.land, exact: true }).click();
       await expect
-        .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), origin.id))
+        .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), origin.id))
         .toMatchObject({ status: "done" });
       expect(git("-C", dir, "show", "main:meter.txt")).toBe("reads on time");
 
@@ -230,10 +230,10 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
           .toEqual(["open"]);
         const filed = (await board()).tasks.find((row) => row.title === continueTitle);
         const detail = await page.evaluate(
-          (id) => window.infinitary.tasks.detail(id),
+          (id) => window.mikocrew.tasks.detail(id),
           filed?.id ?? "",
         );
-        const existing = await page.evaluate(() => window.infinitary.tasks.detail("dashchart"));
+        const existing = await page.evaluate(() => window.mikocrew.tasks.detail("dashchart"));
         if (evidence)
           writeFileSync(
             join(evidence, "waiting-steps-after-merge.json"),
@@ -260,7 +260,7 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
           .toEqual(["active"]);
         const filed = (await board()).tasks.find((row) => row.title === continueTitle);
         const detail = await page.evaluate(
-          (id) => window.infinitary.tasks.detail(id),
+          (id) => window.mikocrew.tasks.detail(id),
           filed?.id ?? "",
         );
         if (evidence)
@@ -304,10 +304,7 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
         expect(
           (await board()).tasks.filter((task) => task.title.startsWith(AFTER_MERGE_TITLE_PREFIX)),
         ).toEqual([]);
-        const detail = await page.evaluate(
-          (id) => window.infinitary.tasks.detail(id),
-          row?.id ?? "",
-        );
+        const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), row?.id ?? "");
         // The step waits for nothing, so the merge handed it to the first
         // mate: open on request, with no start, since no crewmate holds it.
         expect(detail).toMatchObject({

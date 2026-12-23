@@ -90,7 +90,7 @@ test("the first mate's own close holds for an open pull request, and the captain
   });
   try {
     const { page, mockProvider } = launched;
-    const detail = () => page.evaluate(() => window.infinitary.tasks.detail("meter"));
+    const detail = () => page.evaluate(() => window.mikocrew.tasks.detail("meter"));
     const toolResults = () =>
       (mockProvider?.requestBodies() ?? []).flatMap(
         (body) => latestServedTurn(body)?.toolResults ?? [],

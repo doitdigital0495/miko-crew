@@ -74,7 +74,11 @@ describe("signInRequestForHome", () => {
       args: ["mini", "https://a.example", "public"],
     });
     await expect(
-      signInRequestForHome("miko:accounts:add", ["openai-codex", "oauth", { deviceId: "mini" }], []),
+      signInRequestForHome(
+        "miko:accounts:add",
+        ["openai-codex", "oauth", { deviceId: "mini" }],
+        [],
+      ),
     ).resolves.toEqual({
       channel: "miko:devices:sign-in",
       args: ["mini", "openai-codex", "oauth"],

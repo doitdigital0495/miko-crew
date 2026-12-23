@@ -107,7 +107,7 @@ export function yesStrip(
 }
 
 /** The host's standing yes's action id, which no declared action may take. */
-export const STANDING_YES_ACTION_ID = "miko-standing-yes";
+export const STANDING_YES_ACTION_ID = "inf-standing-yes";
 
 /** Why `standing` is refused on a card that sends no kept write. */
 // i18n-exempt: a refusal served to the crewmate, never shown to a person

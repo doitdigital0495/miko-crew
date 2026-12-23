@@ -144,7 +144,7 @@ test("typed words travel as their own text block, and the effort stays medium wi
     await test.step("a line typed in the Crewmate tab is its own text block after the host's lead", async () => {
       const id = await page.evaluate(
         async (wanted) =>
-          (await window.infinitary.tasks.board()).tasks.find((task) => task.key === wanted)?.id,
+          (await window.mikocrew.tasks.board()).tasks.find((task) => task.key === wanted)?.id,
         key,
       );
       expect(id).toBeDefined();

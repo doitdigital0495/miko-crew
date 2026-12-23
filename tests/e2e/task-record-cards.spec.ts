@@ -107,7 +107,7 @@ test("a closed task's record lists its cards newest first and opens one as the r
     await settled(page, () => page.locator(RECORD_FRAME_SELECTOR).boundingBox());
     await page.screenshot({ path: test.info().outputPath("record-cards-row.png") });
 
-    const before = await page.evaluate(() => window.infinitary.tasks.detail("cards-task"));
+    const before = await page.evaluate(() => window.mikocrew.tasks.detail("cards-task"));
     await click(lines.nth(2).locator("button"));
     const past = page.locator('[data-past-card="plan"]');
     await expect(past).toBeVisible();
@@ -116,8 +116,8 @@ test("a closed task's record lists its cards newest first and opens one as the r
       "data-past-chosen",
       "",
     );
-    expect(await page.evaluate(() => window.infinitary.cards.list())).toEqual([]);
-    expect((await page.evaluate(() => window.infinitary.tasks.detail("cards-task"))).cards).toEqual(
+    expect(await page.evaluate(() => window.mikocrew.cards.list())).toEqual([]);
+    expect((await page.evaluate(() => window.mikocrew.tasks.detail("cards-task"))).cards).toEqual(
       before.cards,
     );
     await page.screenshot({ path: test.info().outputPath("record-cards-past.png") });

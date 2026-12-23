@@ -304,7 +304,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
 
     await test.step("the kept-job card opens Automation at its row, where only Forget takes it off", async () => {
       const id = "task-9-s1";
-      const current = await page.evaluate(() => window.infinitary.automation.kept());
+      const current = await page.evaluate(() => window.mikocrew.automation.kept());
       const offer = offeredCard("kept-job-forget", { id }, current);
       await ask(page, "kept-job-forget", { id });
       const card = await handoverCard(page, offer);
@@ -321,7 +321,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
     });
 
     const { repo } = await page.evaluate(() =>
-      window.infinitary.repos.setup({ kind: "init", name: "harbour", key: "HAR" }),
+      window.mikocrew.repos.setup({ kind: "init", name: "harbour", key: "HAR" }),
     );
 
     await test.step("a panel's point.openSettings opens a project by key, a computer by id, and a section with an unknown item as it is", async () => {
@@ -410,7 +410,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       } finally {
         await client.close();
       }
-      const current = await page.evaluate(() => window.infinitary.devices.standby.list());
+      const current = await page.evaluate(() => window.mikocrew.devices.standby.list());
       const offer = offeredCard("keep-home", {}, current);
       await ask(page, "keep-home", {});
       const card = await handoverCard(page, offer);
@@ -418,9 +418,9 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       const question = settingsSection(page, "devices").locator("[data-keep-home]");
       await expect(question).toBeVisible();
       // Keeping one stays the captain's own button: both still answer.
-      expect(
-        (await page.evaluate(() => window.infinitary.devices.standby.list())).twoHomes,
-      ).toEqual(current.twoHomes);
+      expect((await page.evaluate(() => window.mikocrew.devices.standby.list())).twoHomes).toEqual(
+        current.twoHomes,
+      );
       await leaveSettings(page);
     });
   } finally {

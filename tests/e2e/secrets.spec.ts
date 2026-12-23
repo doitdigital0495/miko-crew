@@ -514,8 +514,8 @@ test("saved decisions are made on the approval card and removed from Settings", 
 
     // The window cannot add a decision: a save that adds one changes nothing.
     const added = await page.evaluate(async () => {
-      const view = await window.infinitary.secrets.view();
-      return window.infinitary.secrets.action({
+      const view = await window.mikocrew.secrets.view();
+      return window.mikocrew.secrets.action({
         kind: "save-rules",
         rules: [...view.rules, { id: "added", effect: "never", secret: "website-staging" }],
       });
@@ -869,7 +869,7 @@ test("a paired phone's switch in Devices enrolls its key only through the code c
         environment: "Personal",
       });
     });
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const { link } = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const grant = await claimLink(link, { ...PAIRED_FROM_HERE, name: PHONE.label });
     phone = await connectClient(grant, { system: { system: "ios", chip: "arm64" } });
     const asked = async () =>
@@ -1367,7 +1367,7 @@ test("a build without protected storage offers no Secrets tab or command", async
   const launched = await launchApp({ withMockProvider: true });
   const { app, page } = launched;
   try {
-    expect(await page.evaluate(() => window.infinitary.secrets.shown())).toEqual({ shown: false });
+    expect(await page.evaluate(() => window.mikocrew.secrets.shown())).toEqual({ shown: false });
     await runFromSearch(app, page, "settings.open");
     const tabs = page.getByRole("tablist", { name: "Settings sections" });
     // Devices is gated by an answer from the core too; once it shows, Secrets' has come back.

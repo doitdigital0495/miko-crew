@@ -692,7 +692,7 @@ describe("a changed message between the window and its core (INF-1136)", () => {
     const after = apply(fixture.before, fixture.edits);
     const reasons = select(change(fixture.before, after));
     expect(reasons.get(knowledgeGate)).toEqual([
-      "calls window.infinitary.retention.scope, whose message miko:retention:scope the change edits",
+      "calls window.mikocrew.retention.scope, whose message miko:retention:scope the change edits",
     ]);
     // Of the contract's channels, the change edits the two it means to, and
     // the journey that edits itself gains no reason of this kind.
@@ -739,7 +739,7 @@ describe("a changed message between the window and its core (INF-1136)", () => {
     ]);
     const journey = {
       "tests/e2e/knowledge-directions.spec.ts":
-        'window.infinitary.plugins.read("knowledge.directions", { scope: "captain" }),',
+        'window.mikocrew.plugins.read("knowledge.directions", { scope: "captain" }),',
     };
     const reasons = select(change(before, after, journey, ["src/shared/ipc.ts"]));
     expect(Object.fromEntries(reasons)).toEqual({

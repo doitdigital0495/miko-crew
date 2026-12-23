@@ -47,7 +47,7 @@ test("a first mate's drop of started work leaves its note until the captain clos
   try {
     await resizeWindow(app.app, app.page, { width: 1280, height: 820 });
     const repo = initGitRepo();
-    await app.page.evaluate((path) => window.infinitary.repos.setup({ kind: "adopt", path }), repo);
+    await app.page.evaluate((path) => window.mikocrew.repos.setup({ kind: "adopt", path }), repo);
     const title = `meter fix in ${basename(repo)}`;
     let key = "";
     let noteTitle = "";
@@ -69,7 +69,7 @@ test("a first mate's drop of started work leaves its note until the captain clos
       await expect
         .poll(
           async () =>
-            (await page.evaluate(async () => (await window.infinitary.tasks.board()).tasks)).find(
+            (await page.evaluate(async () => (await window.mikocrew.tasks.board()).tasks)).find(
               (task) => task.key === key,
             )?.status,
           { timeout: 30_000 },
@@ -82,7 +82,7 @@ test("a first mate's drop of started work leaves its note until the captain clos
       noteTitle = closingNoteTitle(key, "dropped");
       await expect(shownCard(page, noteTitle)).toBeVisible({ timeout: 30_000 });
       await expect(cardBody(page, noteTitle).locator("body")).toContainText(sentence);
-      const [note, ...others] = await page.evaluate(() => window.infinitary.cards.list());
+      const [note, ...others] = await page.evaluate(() => window.mikocrew.cards.list());
       expect(others).toEqual([]);
       expect(note).toMatchObject({ author: "firstmate", title: noteTitle, actions: [] });
     });
@@ -110,7 +110,7 @@ test("a first mate's drop of started work leaves its note until the captain clos
       // The note's Got it closes it; the minus only puts it aside (INF-2794).
       await runFromSearch(app.app, app.page, "cards.done");
       await expectNoCard(app.page, noteTitle);
-      await expect.poll(() => app.page.evaluate(() => window.infinitary.cards.list())).toEqual([]);
+      await expect.poll(() => app.page.evaluate(() => window.mikocrew.cards.list())).toEqual([]);
     });
   } finally {
     await app.close();

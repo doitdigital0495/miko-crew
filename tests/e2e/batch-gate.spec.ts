@@ -139,7 +139,7 @@ test("batch waiting, running and paused stay distinct from own checks in the sta
     await resizeWindow(app.app, page, { width: 1280, height: 800 });
     await minimizeForLegacyView(page, "Which map should we use?");
     await expandDock(page, "now");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     for (const [id, batch] of [
       ["batch-waiting", "waiting"],
       ["batch-running", "in-batch"],

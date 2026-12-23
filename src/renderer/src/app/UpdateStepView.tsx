@@ -34,7 +34,7 @@ export function runUpdateStep(action: UpdateStepAction, command?: string): Promi
     case "later":
       return updateLater();
     case "release":
-      return window.infinitary.update.openReleasePage();
+      return window.mikocrew.update.openReleasePage();
     case "copy":
       return navigator.clipboard.writeText(command ?? "");
   }

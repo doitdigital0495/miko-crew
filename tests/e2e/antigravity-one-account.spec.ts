@@ -107,7 +107,7 @@ function launch(userDataDir: string, agy: ReturnType<typeof standInAgy>) {
 const antigravityIds = (page: Awaited<ReturnType<typeof launch>>["page"]) =>
   page.evaluate(
     async (provider) =>
-      (await window.infinitary.accounts.list())
+      (await window.mikocrew.accounts.list())
         .filter((account) => account.providerId === provider)
         .map((account) => account.id),
     ANTIGRAVITY_PROVIDER_ID,
@@ -116,7 +116,7 @@ const antigravityIds = (page: Awaited<ReturnType<typeof launch>>["page"]) =>
 const movedCards = (page: Awaited<ReturnType<typeof launch>>["page"]) =>
   page.evaluate(
     async (title) =>
-      (await window.infinitary.cards.list()).filter((card) => card.title === title).length,
+      (await window.mikocrew.cards.list()).filter((card) => card.title === title).length,
     m.cardAntigravityAgySignInTitle(),
   );
 
@@ -124,7 +124,7 @@ const movedCards = (page: Awaited<ReturnType<typeof launch>>["page"]) =>
 // with one account on agy's own sign-in there is none to move into.
 const ownFolderCards = (page: Awaited<ReturnType<typeof launch>>["page"]) =>
   page.evaluate(async () =>
-    (await window.infinitary.cards.list())
+    (await window.mikocrew.cards.list())
       .filter((card) => card.id.startsWith("card-antigravity-own-folder-"))
       .map((card) => card.title),
   );
@@ -185,7 +185,7 @@ test("connecting Antigravity runs agy's own sign-in, and the chip and row offer 
 
     await test.step("no card asks to move the account into a folder of its own", async () => {
       // A new allowance reading runs the home's card rules before it answers.
-      await page.evaluate(() => window.infinitary.quota.refresh());
+      await page.evaluate(() => window.mikocrew.quota.refresh());
       expect(await ownFolderCards(page)).toEqual([]);
     });
 
@@ -199,7 +199,7 @@ test("connecting Antigravity runs agy's own sign-in, and the chip and row offer 
       const row = list.locator(`[data-account-row="${id}"]`);
       const label = await page.evaluate(
         async (rowId) =>
-          (await window.infinitary.accounts.list()).find((account) => account.id === rowId)?.label,
+          (await window.mikocrew.accounts.list()).find((account) => account.id === rowId)?.label,
         String(id),
       );
       const kebab = row.getByRole("button", {
@@ -240,7 +240,7 @@ test("a saved setup with two Antigravity sign-ins moves once onto its active acc
     expect(
       await page.evaluate(
         async (provider) =>
-          (await window.infinitary.accounts.list()).find((a) => a.providerId === provider)?.label,
+          (await window.mikocrew.accounts.list()).find((a) => a.providerId === provider)?.label,
         ANTIGRAVITY_PROVIDER_ID,
       ),
     ).toBe("Personal");

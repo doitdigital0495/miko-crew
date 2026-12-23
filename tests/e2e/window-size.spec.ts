@@ -102,7 +102,7 @@ for (const size of UI_SIZES) {
       // Other appearance writes must not reset the scale.
       await page.getByRole("radio", { name: "Light", exact: true }).check();
       await expect
-        .poll(() => page.evaluate(() => window.infinitary.settings.getPreferences()))
+        .poll(() => page.evaluate(() => window.mikocrew.settings.getPreferences()))
         .toMatchObject({ appearance: { size, theme: "light" } });
       await page.keyboard.press("Escape");
       await expect
@@ -128,7 +128,7 @@ for (const size of UI_SIZES) {
       // have room to give back by folding. They expand before any card is
       // up: once one expanded dock folds the rails, the other is out of reach.
       await page.evaluate(() =>
-        window.infinitary.settings.setLayout({
+        window.mikocrew.settings.setLayout({
           collapsedPanels: { activity: false, now: false },
           hiddenPanels: {},
           placements: {},
@@ -165,7 +165,7 @@ for (const size of UI_SIZES) {
           {
             size,
             sharpness,
-            preferences: await page.evaluate(() => window.infinitary.settings.getPreferences()),
+            preferences: await page.evaluate(() => window.mikocrew.settings.getPreferences()),
             layout: await page.locator("[data-card-layer]").boundingBox(),
           },
           null,
@@ -212,7 +212,7 @@ test("shortcuts, menu, picker and restart share the saved size", {
     const { page, app } = launched;
     await pressWindowKey(app, "+", ["meta"]);
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getPreferences()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getPreferences()))
       .toMatchObject({ appearance: { size: 110 } });
     // Each step is the catalog's window-size change, so its run's line says where it went.
     await expect(captainSizeLine(page, 110)).toBeVisible();
@@ -241,7 +241,7 @@ test("shortcuts, menu, picker and restart share the saved size", {
       await pressWindowKey(app, "+", ["meta"]);
     }
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getPreferences()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getPreferences()))
       .toMatchObject({ appearance: { size: 125 } });
     await expect(captainSizeLine(page, 125)).toBeVisible();
     await expect
@@ -273,18 +273,14 @@ test("shortcuts, menu, picker and restart share the saved size", {
     expect(await zoomFactor(app)).toBe(1.5);
     await pressWindowKey(app, "-", ["meta"]);
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getPreferences()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getPreferences()))
       .toMatchObject({ appearance: { size: 125 } });
     await pressWindowKey(app, "0", ["meta"]);
     await expect.poll(() => zoomFactor(app)).toBe(1);
     await expect(captainSizeLine(page, 100)).toBeVisible();
     await writeFile(
       test.info().outputPath("restart-shortcuts.json"),
-      JSON.stringify(
-        await page.evaluate(() => window.infinitary.settings.getPreferences()),
-        null,
-        2,
-      ),
+      JSON.stringify(await page.evaluate(() => window.mikocrew.settings.getPreferences()), null, 2),
     );
   } finally {
     await launched.close();
@@ -308,7 +304,7 @@ test("Firstmate changes the saved size when asked, with one trail and no card", 
     await waitForFirstmateIdle(page);
     await capture(launched, "firstmate-125.png");
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     expect(
       board.tasks.filter(
         (task) =>
@@ -615,7 +611,7 @@ for (const size of ROOM_SIZES) {
       await input.press("Enter");
       await expect(page.locator('[data-side-panel="now"]')).toBeAttached({ timeout: 30_000 });
       await page.evaluate(() =>
-        window.infinitary.settings.setLayout({
+        window.mikocrew.settings.setLayout({
           collapsedPanels: { activity: false, now: false },
           hiddenPanels: {},
           placements: {},
@@ -724,7 +720,7 @@ for (const size of ROOM_SIZES) {
         // reaches across into a lone panel's rail on a narrow page.
         await page.evaluate(
           (open) =>
-            window.infinitary.settings.setLayout({
+            window.mikocrew.settings.setLayout({
               collapsedPanels: { activity: open !== "activity", now: open !== "now" },
               hiddenPanels: {},
               placements: {},
@@ -851,7 +847,7 @@ test("a short window's full right rail settles with Tasks folded beside the main
     const setTasksCollapsed = (now: boolean) =>
       page.evaluate(
         (now) =>
-          window.infinitary.settings.setLayout({
+          window.mikocrew.settings.setLayout({
             collapsedPanels: {
               activity: true,
               now,
@@ -953,7 +949,7 @@ test("the Activity panel stays still while the main message grows in a 1200 × 8
     // 801 pt, not 800: a whole number of CSS px at this Size.
     await resizeWindow(app, page, { width: 1200, height: 801 });
     await page.evaluate(() =>
-      window.infinitary.settings.setLayout({
+      window.mikocrew.settings.setLayout({
         collapsedPanels: { activity: false, usage: true },
         hiddenPanels: {},
         placements: {},
@@ -1017,7 +1013,7 @@ test("two tall header stacks leave the right rail's headers on the rail", async 
         collapsed[`left${i}`] = true;
         collapsed[`right${i}`] = true;
       }
-      return window.infinitary.settings.setLayout({
+      return window.mikocrew.settings.setLayout({
         collapsedPanels: collapsed,
         hiddenPanels: {},
         placements: {},
@@ -1066,7 +1062,7 @@ test("a rail with no room for headers above the main message keeps them, without
       const collapsed: Record<string, boolean> = { now: false, activity: true };
       for (let i = 1; i <= 8; i += 1) collapsed[`left${i}`] = true;
       for (let i = 1; i <= 4; i += 1) collapsed[`right${i}`] = true;
-      return window.infinitary.settings.setLayout({
+      return window.mikocrew.settings.setLayout({
         collapsedPanels: collapsed,
         hiddenPanels: {},
         placements: {},
@@ -1123,7 +1119,7 @@ test("a header-only rail stacks its top headers clear of the main message", asyn
       const collapsed: Record<string, boolean> = { activity: true, lefttop1: false };
       for (let i = 2; i <= 5; i += 1) collapsed[`lefttop${i}`] = true;
       for (let i = 1; i <= 7; i += 1) collapsed[`right${i}`] = true;
-      return window.infinitary.settings.setLayout({
+      return window.mikocrew.settings.setLayout({
         collapsedPanels: collapsed,
         hiddenPanels: { activity: true },
         placements: {},
@@ -1164,7 +1160,7 @@ test("a rail keeps its body open when the other rail's headers partly gather int
       const collapsed: Record<string, boolean> = { activity: true, right1: false };
       for (let i = 1; i <= 7; i += 1) collapsed[`left${i}`] = true;
       for (let i = 1; i <= 5; i += 1) collapsed[`lefttop${i}`] = true;
-      return window.infinitary.settings.setLayout({
+      return window.mikocrew.settings.setLayout({
         collapsedPanels: collapsed,
         hiddenPanels: {},
         placements: {},
@@ -1198,7 +1194,7 @@ test("a rail counts the other rail's lone More row under the main message", asyn
       const collapsed: Record<string, boolean> = { right1: false };
       for (let i = 1; i <= 12; i += 1) collapsed[`lefttop${i}`] = true;
       for (let i = 2; i <= 5; i += 1) collapsed[`right${i}`] = true;
-      return window.infinitary.settings.setLayout({
+      return window.mikocrew.settings.setLayout({
         collapsedPanels: collapsed,
         hiddenPanels: { activity: true },
         placements: {},
@@ -1234,7 +1230,7 @@ test("headers only beside the main message leave the other rail's body open", as
     await page.evaluate(() => {
       const collapsed: Record<string, boolean> = { activity: true, right1: false };
       for (let i = 1; i <= 8; i += 1) collapsed[`left${i}`] = true;
-      return window.infinitary.settings.setLayout({
+      return window.mikocrew.settings.setLayout({
         collapsedPanels: collapsed,
         hiddenPanels: {},
         placements: {},
@@ -1282,7 +1278,7 @@ test("a header-only rail keeps the create-panel invitation at its top, in reach"
     await chooseSize(page, 150);
     await resizeWindow(app, page, { width: 1350, height: 660 });
     await page.evaluate(() =>
-      window.infinitary.settings.setLayout({
+      window.mikocrew.settings.setLayout({
         collapsedPanels: { activity: false, now: true, automation: true },
         hiddenPanels: {},
         placements: {},

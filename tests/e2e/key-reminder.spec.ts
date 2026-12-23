@@ -89,7 +89,7 @@ test("a mouse click names its action's key until that key is pressed, and the sw
       await expect(shownCard(page, TITLE)).toBeHidden();
       await expect
         .poll(async () =>
-          page.evaluate(async () => (await window.infinitary.keyboard.reminders()).pressed),
+          page.evaluate(async () => (await window.mikocrew.keyboard.reminders()).pressed),
         )
         .toHaveProperty(["cards.minimize"]);
       await bringBack();
@@ -117,7 +117,7 @@ test("a mouse click names its action's key until that key is pressed, and the sw
         "true",
       );
       await expect(reminder).toHaveCount(0);
-      expect((await page.evaluate(() => window.infinitary.keyboard.reminders())).on).toBe(false);
+      expect((await page.evaluate(() => window.mikocrew.keyboard.reminders())).on).toBe(false);
     });
   } finally {
     await launched.close();
@@ -184,8 +184,8 @@ test("a mouse click on a task board control names the key the Tasks panel's comm
     const done = boardViewTab(page, "landed");
     // The board's own controls name a key only once their commands have one.
     const panels = await page.evaluate(async () => {
-      const { saved, panels } = await window.infinitary.keyboard.keymap();
-      await window.infinitary.keyboard.save({
+      const { saved, panels } = await window.mikocrew.keyboard.keymap();
+      await window.mikocrew.keyboard.save({
         ...saved,
         keys: {
           ...saved.keys,
@@ -227,7 +227,7 @@ test("a mouse click on a task board control names the key the Tasks panel's comm
       await expect.poll(() => boardView(page)).toBe("backlog");
       await expect
         .poll(async () =>
-          page.evaluate(async () => (await window.infinitary.keyboard.reminders()).pressed),
+          page.evaluate(async () => (await window.mikocrew.keyboard.reminders()).pressed),
         )
         .toHaveProperty(["panel:now/board-backlog"]);
       await boardDrawn(page);

@@ -238,9 +238,7 @@ test("a command chosen in command search runs, and a refused one runs nothing", 
 
   await test.step("a size command runs in the main process, the same step its key takes", async () => {
     const saved = () =>
-      page.evaluate(
-        async () => (await window.infinitary.settings.getPreferences()).appearance.size,
-      );
+      page.evaluate(async () => (await window.mikocrew.settings.getPreferences()).appearance.size);
     await pressWindowKey(app, "k", ["meta"]);
     await search.field.fill("larger");
     await page.keyboard.press("Enter");

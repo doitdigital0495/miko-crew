@@ -15,9 +15,9 @@ const steer = (words: string, more?: object) => ["task-1", words, more];
 
 describe("a Crewmate tab line from a view, against its home", () => {
   it("refuses files, and pictures with nothing else, for a home without the change", () => {
-    expect(crewmateFilesUnheard("miko:task:steer", steer("Match this", { files: [FILE] }), [])).toBe(
-      true,
-    );
+    expect(
+      crewmateFilesUnheard("miko:task:steer", steer("Match this", { files: [FILE] }), []),
+    ).toBe(true);
     expect(crewmateFilesUnheard("miko:task:steer", steer("  ", { images: [PICTURE] }), [])).toBe(
       true,
     );

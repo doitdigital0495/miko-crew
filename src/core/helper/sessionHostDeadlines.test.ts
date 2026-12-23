@@ -45,9 +45,9 @@ describe("a conversation held on a computer that runs work", () => {
       await at.inReach();
       report.open();
       await at.ended(1);
-      expect(at.home.asked.filter((request) => request.channel === "miko:work:report")).toHaveLength(
-        1,
-      );
+      expect(
+        at.home.asked.filter((request) => request.channel === "miko:work:report"),
+      ).toHaveLength(1);
       console.info(
         "Claude give-up: callback withdrawn without advancing the 24-day timer; no resend on return.",
       );
@@ -146,9 +146,9 @@ describe("a conversation held on a computer that runs work", () => {
         // The home shows it after the conversation stopped waiting.
         card.open();
         await at.ended(1);
-        expect(at.home.effects.filter((effect) => effect.channel === "miko:work:card")).toHaveLength(
-          1,
-        );
+        expect(
+          at.home.effects.filter((effect) => effect.channel === "miko:work:card"),
+        ).toHaveLength(1);
         expect(
           at.home.asked.filter((request) => request.channel === "miko:work:card-refused"),
         ).toEqual([]);
@@ -330,9 +330,9 @@ describe("a conversation held on a computer that runs work", () => {
       expect(transcript).toContain("conversation stopped waiting");
       expect(transcript).toContain("the change may already be done");
       expect(transcript).not.toContain("miko:work:report done");
-      expect(at.home.asked.filter((request) => request.channel === "miko:work:report")).toHaveLength(
-        1,
-      );
+      expect(
+        at.home.asked.filter((request) => request.channel === "miko:work:report"),
+      ).toHaveLength(1);
     } finally {
       report.open();
     }
@@ -360,9 +360,9 @@ describe("a conversation held on a computer that runs work", () => {
         { orderId: "interrupt:claude:2", task: TASK, text: "Did the report arrive?" },
       ]);
       await at.ended(2);
-      expect(at.home.asked.filter((request) => request.channel === "miko:work:report")).toHaveLength(
-        1,
-      );
+      expect(
+        at.home.asked.filter((request) => request.channel === "miko:work:report"),
+      ).toHaveLength(1);
     } finally {
       report.open();
       claude.endClient();

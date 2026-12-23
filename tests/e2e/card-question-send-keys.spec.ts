@@ -154,7 +154,7 @@ test("the send key in a card's question sends a reply, and only the person's own
         (frame) =>
           Promise.all(
             [true, false].map((mac) =>
-              window.infinitary.keyboard.send(
+              window.mikocrew.keyboard.send(
                 {
                   key: "Enter",
                   code: "Enter",

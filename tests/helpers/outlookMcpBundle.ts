@@ -9,7 +9,7 @@ import { scratchDir } from "./scratchDirs";
  */
 export async function bundleOutlookMcpProcess(): Promise<string> {
   const root = resolve(__dirname, "../..");
-  const outDir = scratchDir("miko-crew-outlook-mcp-");
+  const outDir = scratchDir("infinitary-outlook-mcp-");
   await build({
     configFile: false,
     logLevel: "silent",

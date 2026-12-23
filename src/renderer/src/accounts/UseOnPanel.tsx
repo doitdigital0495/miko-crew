@@ -135,7 +135,7 @@ export function useUseOnProjects(): readonly (UseOnProject & { archived: boolean
   const [projects, setProjects] = useState<readonly (UseOnProject & { archived: boolean })[]>([]);
   useEffect(() => {
     let live = true;
-    void window.infinitary.projects.list().then(
+    void window.mikocrew.projects.list().then(
       (list) => {
         if (live)
           setProjects(

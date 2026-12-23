@@ -72,7 +72,7 @@
     {
       "name": "preload",
       "path": "src/preload",
-      "about": "window.infinitary, the window's bridge to the app"
+      "about": "window.mikocrew, the window's bridge to the app"
     },
     {
       "name": "panels",

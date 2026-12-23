@@ -7,15 +7,15 @@ source:
   "#make-an-automation":
     "84dbb4621596ed55"
   "#when-it-runs":
-    "b5d239e3eb4521b1"
+    "5001ce5c4ec0117f"
   "#turn-it-on":
     "daad71929ed133a3"
   "#pause-change-or-delete":
     "efd7220e4a5e77e2"
   "#automations-from-a-projects-files":
-    "6d32cdeb12e0cfbb"
+    "48993142a00d0393"
   "#when-miko-crew-is-closed":
-    "75c517d6a88b9a2d"
+    "bbb82cdda11cd6d3"
   "#history":
     "2bf386bd4c89b88d"
   "#what-its-tasks-bring-you":

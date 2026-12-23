@@ -23,13 +23,13 @@ export async function pickProjectFolder(): Promise<FolderPick> {
   if (isCardOverlayPage()) return { kind: "refused", text: m.cardOverlayOpensWindow() };
   let path: string | null;
   try {
-    path = await window.infinitary.app.chooseFolder();
+    path = await window.mikocrew.app.chooseFolder();
   } catch {
     return { kind: "refused", text: m.settingsProjectsFolderPickerFailed() };
   }
   if (!path) return { kind: "cancelled" };
   try {
-    return { kind: "added", result: await window.infinitary.repos.setup({ kind: "adopt", path }) };
+    return { kind: "added", result: await window.mikocrew.repos.setup({ kind: "adopt", path }) };
   } catch (caught) {
     return { kind: "refused", text: caught instanceof Error ? caught.message : String(caught) };
   }
@@ -66,7 +66,7 @@ export function sayFolderAdded(cardId: string, words: string | null): void {
  */
 export async function offerDroppedFolder(path: string): Promise<ComposerNotice | null> {
   try {
-    const offered = await window.infinitary.repos.offerFolder(path);
+    const offered = await window.mikocrew.repos.offerFolder(path);
     return offered.kind === "already" ? "folder-project" : null;
   } catch {
     return "folder-not-project";

@@ -17,7 +17,7 @@ export const usePresence = create<Presence & { read: boolean }>(() => ({
 
 /** Reads presence once and follows each change after; call once. */
 export function followPresence(): void {
-  const api = window.infinitary.app;
+  const api = window.mikocrew.app;
   let pushed = false;
   api.onPresence((presence) => {
     pushed = true;

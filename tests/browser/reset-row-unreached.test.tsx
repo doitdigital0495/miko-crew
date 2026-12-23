@@ -15,7 +15,7 @@ test("a first mate's computer that does not answer leaves the row on its questio
     "miko:app:reset-scope": { tasks: 0 },
     "miko:app:reset": { outcome: "unreached" },
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);

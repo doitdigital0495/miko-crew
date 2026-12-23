@@ -242,7 +242,7 @@ test.describe
       if (!mockProvider) throw new Error("the containment probe needs the mock provider");
       // Another panel's slice, holding something the hostile one must not read.
       await page.evaluate(() =>
-        window.infinitary.plugins.db.request({
+        window.mikocrew.plugins.db.request({
           op: "set",
           extensionId: "victim",
           key: "secret",
@@ -300,7 +300,7 @@ test.describe
       expect(mockProvider.cardFetchProbeHits()).toBe(0);
       // The slice it named is untouched; what it wrote landed in its own.
       const slices = await page.evaluate(async () => {
-        const { db } = window.infinitary.plugins;
+        const { db } = window.mikocrew.plugins;
         return {
           victim: (await db.request({ op: "get", extensionId: "victim", key: "secret" })).value,
           own: (await db.request({ op: "get", extensionId: "mallory", key: "secret" })).value,

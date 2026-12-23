@@ -165,7 +165,7 @@
     {
       "from": "renderer",
       "to": "preload",
-      "why": "calls the app through window.infinitary"
+      "why": "calls the app through window.mikocrew"
     },
     {
       "from": "renderer",

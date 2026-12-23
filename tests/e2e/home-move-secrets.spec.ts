@@ -235,7 +235,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   const miniRoot = scratchDir("miko-crew-home-move-secrets-mini-");
   const dataDir = join(miniRoot, "work");
   const miniPort = await claimedPort();
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,

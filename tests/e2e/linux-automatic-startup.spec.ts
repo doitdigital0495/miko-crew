@@ -54,7 +54,7 @@ test("unsupported startup keeps the join while explicit work starts and stops in
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.devices.list())).find(
+          (await page.evaluate(() => window.mikocrew.devices.list())).find(
             (device) => device.name === "ubuntu-box",
           )?.inReach,
       )
@@ -67,7 +67,7 @@ test("unsupported startup keeps the join while explicit work starts and stops in
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.devices.list())).find(
+          (await page.evaluate(() => window.mikocrew.devices.list())).find(
             (device) => device.id === joined.grant.deviceId,
           )?.inReach,
       )
@@ -78,7 +78,7 @@ test("unsupported startup keeps the join while explicit work starts and stops in
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.devices.list())).find(
+          (await page.evaluate(() => window.mikocrew.devices.list())).find(
             (device) => device.id === joined.grant.deviceId,
           )?.inReach,
       )

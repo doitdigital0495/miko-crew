@@ -37,11 +37,14 @@ export const MANAGED_FILES: readonly ManagedFile[] = [
 ];
 
 /**
- * Managed files the app no longer ships, removed at the next seed:
- * `firstmate-env.d.ts` is `miko-crew-env.d.ts` since the Miko Crew rename,
- * and the two side by side would declare every type twice.
+ * Managed files the app no longer ships, removed at the next seed: the
+ * names `miko-crew-env.d.ts` had in earlier versions, since two side by
+ * side would declare every type twice.
  */
-export const RETIRED_MANAGED_FILES: readonly string[] = ["firstmate-env.d.ts"];
+export const RETIRED_MANAGED_FILES: readonly string[] = [
+  "firstmate-env.d.ts",
+  "infinitary-env.d.ts",
+];
 
 export type SeedResult = {
   /** The directory (or its git repo) did not exist before this boot. */

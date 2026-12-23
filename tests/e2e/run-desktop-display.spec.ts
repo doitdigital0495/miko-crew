@@ -123,10 +123,10 @@ test("a run started inside a desktop session draws its task browser without its 
         .poll(
           () =>
             page.evaluate(async (wanted) => {
-              const row = (await window.infinitary.tasks.board()).tasks.find(
+              const row = (await window.mikocrew.tasks.board()).tasks.find(
                 (task) => task.title === wanted,
               );
-              return row ? ((await window.infinitary.tasks.detail(row.id))?.outcome ?? "") : "";
+              return row ? ((await window.mikocrew.tasks.detail(row.id))?.outcome ?? "") : "";
             }, title),
           { timeout: 180_000 },
         )

@@ -162,7 +162,7 @@ function boardMeasures(page: Page): Promise<{ lag: number[]; render: number[] }>
 }
 
 const detail = (page: Page, id: string): Promise<TaskDetail> =>
-  page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
 
 /**
  * The captain's moves on the task's history, from the task card as the
@@ -191,7 +191,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
     // Wide enough for the board's columns side by side.
     await resizeWindow(app, page, { width: 1440, height: 900 });
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.length)
       .toBe(14);
     await pressWindowKey(app, "b", ["meta"]);
     await expect(boardEntry(page)).toBeVisible();
@@ -449,7 +449,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
       const asking = boardConfirm(page, "FM3K-13");
       await expect(asking.card).toBeVisible();
       // Firstmate, or another surface, changes the task underneath.
-      await page.evaluate(() => window.infinitary.task.run("changes", "queue-task"));
+      await page.evaluate(() => window.mikocrew.task.run("changes", "queue-task"));
       await expect(asking.card).toHaveCount(0);
       await expect(boardLive(page)).toHaveAttribute("data-board-live", "refused");
       await expect(boardLive(page)).toContainText("FM3K-13");

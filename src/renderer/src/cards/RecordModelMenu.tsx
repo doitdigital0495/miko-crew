@@ -114,7 +114,7 @@ export function RecordModelValue({
     setError(null);
     setOptions(null);
     const ask = ++read.current;
-    window.infinitary.task
+    window.mikocrew.task
       .switchOptions(taskId)
       .then((answer) => {
         if (read.current === ask) setOptions(answer);
@@ -134,7 +134,7 @@ export function RecordModelValue({
   }, []);
 
   const pick = (to: ModelPick) => {
-    window.infinitary.task
+    window.mikocrew.task
       .switchModel(taskId, to)
       .then((answer) => {
         if (!answer.ok) setError(answer.text);

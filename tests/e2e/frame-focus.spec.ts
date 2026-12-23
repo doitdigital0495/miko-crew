@@ -208,7 +208,7 @@ const untilResting = (frame: Locator, resting: number) =>
 /** Changes the theme to the other one, which starts the script's tries. */
 async function changeTheme(page: Page): Promise<void> {
   await page.evaluate(() =>
-    window.infinitary.settings.setAppearance({
+    window.mikocrew.settings.setAppearance({
       theme: document.body.dataset.theme === "light" ? "dark" : "light",
     }),
   );

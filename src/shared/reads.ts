@@ -31,7 +31,7 @@ import { usageWrappedQuerySchema, WRAPPED_POLL_MS } from "./usageWrapped";
  * the three task reads joined in task-system P3).
  *
  * A read is host-pushed app data a plugin frame may subscribe to by NAME.
- * The frame never holds IPC, never sees `window.infinitary`, and never
+ * The frame never holds IPC, never sees `window.mikocrew`, and never
  * composes a query: it names a catalog entry its manifest declared, hands
  * over args the entry's own schema bounds, and the host executes and
  * pushes. Every entry maps to a `surface: "core"` channel of the contract

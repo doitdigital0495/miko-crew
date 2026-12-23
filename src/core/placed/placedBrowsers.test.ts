@@ -342,7 +342,11 @@ describe('Open over http for a page that computer runs (docs/task-browser.md, "O
     });
     expect(await browsers.captainInput("task", overHttp)).toEqual({ ok: true });
     expect(asked).toEqual([
-      ["work-computer", "miko:task-browser:input", [{ task: "task", input: overHttp, here: false }]],
+      [
+        "work-computer",
+        "miko:task-browser:input",
+        [{ task: "task", input: overHttp, here: false }],
+      ],
     ]);
   });
 

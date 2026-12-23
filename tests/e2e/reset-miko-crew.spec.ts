@@ -120,7 +120,7 @@ test("Reset Miko Crew keeps everything until the person confirms, then opens fre
   let taskWork = "";
   try {
     await test.step("an open task works in a project from the person's own folder", async () => {
-      await page.evaluate((path) => window.infinitary.repos.setup({ kind: "adopt", path }), repo);
+      await page.evaluate((path) => window.mikocrew.repos.setup({ kind: "adopt", path }), repo);
       const title = `${TASK_TITLE} in ${basename(repo)}`;
       const input = promptInput(page);
       await input.click();
@@ -146,7 +146,7 @@ test("Reset Miko Crew keeps everything until the person confirms, then opens fre
       row.getByRole("button", { name: m.settingsGeneralResetButton(), exact: true });
     // Each row says what it keeps: Purge keeps projects, sign-ins and
     // settings; the reset's question points at Purge for tasks only.
-    const { knowledge } = await page.evaluate(() => window.infinitary.retention.scope());
+    const { knowledge } = await page.evaluate(() => window.mikocrew.retention.scope());
     await expect(settingRow(page, "purge-task-data")).toContainText(
       knowledge
         ? m.settingsGeneralPurgeDescriptionKnowledge()
@@ -227,7 +227,7 @@ test("Reset Miko Crew keeps everything until the person confirms, then opens fre
       expect(existsSync(mark)).toBe(false);
       expect(existsSync(join(userDataDir, SENTINEL))).toBe(false);
       // A fresh install makes only its own personal workspace; the adopted project is gone.
-      const projects = await relaunched.page.evaluate(() => window.infinitary.repos.list());
+      const projects = await relaunched.page.evaluate(() => window.mikocrew.repos.list());
       expect(projects.filter((project) => project.kind !== "personal")).toEqual([]);
       const aside = `${basename(userDataDir)}${RESETTING_SUFFIX}`;
       expect(listing(dirname(userDataDir)).filter((name) => name.startsWith(aside))).toEqual([]);

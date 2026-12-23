@@ -121,8 +121,14 @@ describe("the published contract", () => {
     expect(Object.keys(published.pushes)).toEqual(CORE_PUSH_CHANNELS);
     for (const channel of HOST_INVOKE_CHANNELS)
       expect(published.requests).not.toHaveProperty(channel);
-    expect(published.requests["miko:cards:act"]).toMatchObject({ effect: "change", reach: "views" });
-    expect(published.requests["miko:feed:recent"]).toMatchObject({ effect: "read", reach: "views" });
+    expect(published.requests["miko:cards:act"]).toMatchObject({
+      effect: "change",
+      reach: "views",
+    });
+    expect(published.requests["miko:feed:recent"]).toMatchObject({
+      effect: "read",
+      reach: "views",
+    });
     expect(published.requests["miko:secrets:rehearse"]).toMatchObject({ reach: "home" });
     expect(published.requests["miko:work:report"]).toMatchObject({
       effect: "change",

@@ -45,7 +45,7 @@ export function OnePasswordPicker({
 
   useEffect(() => {
     let live = true;
-    void window.infinitary.integrations.list().then(
+    void window.mikocrew.integrations.list().then(
       (view) => {
         if (!live) return;
         const own =
@@ -68,7 +68,7 @@ export function OnePasswordPicker({
     let live = true;
     setPickLoading(true);
     setError(null);
-    void window.infinitary.integrations.onepassword
+    void window.mikocrew.integrations.onepassword
       .vaults()
       .then((loadedVaults) => {
         if (!live) return;
@@ -102,7 +102,7 @@ export function OnePasswordPicker({
     setItemId("");
     setFields([]);
     setFieldId("");
-    void window.infinitary.integrations.onepassword
+    void window.mikocrew.integrations.onepassword
       .items(vaultId)
       .then((loaded) => {
         if (!live) return;
@@ -130,7 +130,7 @@ export function OnePasswordPicker({
     setPickLoading(true);
     setError(null);
     setFieldId("");
-    void window.infinitary.integrations.onepassword
+    void window.mikocrew.integrations.onepassword
       .fields(vaultId, itemId)
       .then((loaded) => {
         if (!live) return;
@@ -191,7 +191,7 @@ export function OnePasswordPicker({
     setError(null);
     try {
       const { connection: _ignored, ...resolved } =
-        await window.infinitary.integrations.onepassword.resolve(trimmed);
+        await window.mikocrew.integrations.onepassword.resolve(trimmed);
       if (resolveSeqRef.current !== seq) return;
       onPicked({ source: "onepassword", ...resolved });
     } catch (caught) {
@@ -395,7 +395,7 @@ export function OnePasswordLinkForm({
     setBusy(true);
     setError(null);
     try {
-      const next = await window.infinitary.secrets.link({
+      const next = await window.mikocrew.secrets.link({
         label: label.trim(),
         environment: environment.trim(),
         target,

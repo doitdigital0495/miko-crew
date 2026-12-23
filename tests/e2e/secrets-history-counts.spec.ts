@@ -75,7 +75,7 @@ async function search(app: LaunchedApp, from: number, count: number): Promise<vo
 }
 
 async function history(page: Page) {
-  return (await page.evaluate(() => window.infinitary.secrets.view())).history;
+  return (await page.evaluate(() => window.mikocrew.secrets.view())).history;
 }
 
 /** The journal's requested lines, one for each use it still holds whole. */

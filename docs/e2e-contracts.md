@@ -114,7 +114,7 @@ The exact subject belongs to the unit tests that compose it (`panelInstructions.
 ## Scripted first mate turns
 
 The served frame carries each segment's kind, origin and body, never a card choice's typed facts, so the mock never recovers a choice from its words.
-A spec that needs the first mate to answer a known input scripts it ahead: it reads the card and its action off `window.infinitary.cards.list()`, renders the expected segment with `captainCardChoice` (the product's own `renderWake` and `frameServedInput`, `tests/e2e/providerRequest.ts`), and registers it with the calls to answer with (`scriptFirstmateTurn`).
+A spec that needs the first mate to answer a known input scripts it ahead: it reads the card and its action off `window.mikocrew.cards.list()`, renders the expected segment with `captainCardChoice` (the product's own `renderWake` and `frameServedInput`, `tests/e2e/providerRequest.ts`), and registers it with the calls to answer with (`scriptFirstmateTurn`).
 The mock decodes each request's newest served input in every dialect it serves (`latestServedTurn`: chat completions, Anthropic messages, Responses input) and answers only a segment equal in kind, origin and body.
 History, a same-titled card on another task, and a wake that carries the captain's words never match.
 The outcome is the spec's checkpoint (`armed`, `answered`, `closed`), and a miss prints the inputs the first mate was served instead.
@@ -229,7 +229,7 @@ A journey whose subject is someone else's write says so with `// e2e-writer-ok: 
 Such a write takes the write lock before it reads, as `seedDelivery` (`tests/helpers/taskDelivery.ts`) does with `BEGIN IMMEDIATE`.
 A transaction that reads first and then writes is refused at once, with no busy wait, whenever the running app holds the write lock at that moment.
 The check-refresh journey lost an alpha run to "database is locked" that way.
-`closeOpenCards` (`tests/e2e/stack.ts`) puts the stack away through the core's shared leave call, `window.infinitary.cards.close`, and waits for the stage to agree, instead of pressing the minus on a drawing that may be leaving: the window's drawing always lags the core's state by a push, and a cleanup that reads the drawing fails whenever the card leaves between its read and its press.
+`closeOpenCards` (`tests/e2e/stack.ts`) puts the stack away through the core's shared leave call, `window.mikocrew.cards.close`, and waits for the stage to agree, instead of pressing the minus on a drawing that may be leaving: the window's drawing always lags the core's state by a push, and a cleanup that reads the drawing fails whenever the card leaves between its read and its press.
 
 ## A probe in the main process
 

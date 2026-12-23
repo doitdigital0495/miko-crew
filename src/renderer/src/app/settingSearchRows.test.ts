@@ -86,9 +86,7 @@ it("lists only the rows this kind of window draws", () => {
     expect(onAView).not.toContain(item);
   expect(onAView).toContain("notifications");
   expect(onAView).not.toContain("reset-miko-crew");
-  expect(items("", facts({ thisMac: { ...VIEW, homeResets: true } }))).toContain(
-    "reset-miko-crew",
-  );
+  expect(items("", facts({ thisMac: { ...VIEW, homeResets: true } }))).toContain("reset-miko-crew");
 
   expect(items("")).not.toContain("stop-command");
   expect(items("", facts({ thisMac: { ...HOME, byCommand: true } }))).toContain("stop-command");

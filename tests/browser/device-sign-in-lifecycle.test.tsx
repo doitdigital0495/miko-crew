@@ -82,7 +82,7 @@ test("remote Settings send a prompt answer once, draw a forge code and cancel th
     publish([]);
     return { ok: true };
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -191,7 +191,7 @@ test("a card's sign-in for another computer lands on its row in that computer's 
     "miko:devices:sign-ins": [DEVICE],
     "miko:forges:sign-in": () => ({ signInId: "forge-sign-in" }),
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -304,7 +304,7 @@ test("an older home keeps accounts, allowance, custom connections and forge mana
     "miko:accounts:sign-in": () => ({ signInId: "must-not-start" }),
     "miko:forges:sign-in": () => ({ signInId: "must-not-start" }),
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -402,7 +402,7 @@ test("a card's Sign in for an account on another computer starts its sign-in the
     "miko:devices:sign-ins": [claude],
     "miko:accounts:sign-in": () => ({ signInId: "claude-sign-in" }),
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -453,7 +453,7 @@ test("a landed sign-in waits under its row while the computer is away, starts on
     bridge.answer("miko:devices:sign-ins", devices);
     bridge.push("miko:devices:sign-ins", devices);
   };
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -536,7 +536,7 @@ test("a card's sign-in for a computer that has not reported yet waits there, sta
     "miko:devices:sign-ins": unreported,
     "miko:accounts:sign-in": () => ({ signInId: "seat-sign-in" }),
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -613,7 +613,7 @@ test("a computer's GitHub CLI Check now and New code show what that computer ref
       throw new Error("Work computer is out of reach, so no sign-in started.");
     },
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -683,7 +683,7 @@ test("a computer's custom connection shows that computer's refused Pause under i
       throw new Error("Work computer is out of reach, so nothing changed there.");
     },
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);

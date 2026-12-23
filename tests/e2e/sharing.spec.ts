@@ -198,16 +198,16 @@ function notice(page: Page) {
 }
 
 async function sharingView(page: Page) {
-  return page.evaluate(() => window.infinitary.settings.getSharing());
+  return page.evaluate(() => window.mikocrew.settings.getSharing());
 }
 
 /** The version this install reports: every body it sends carries it. */
 async function appVersionOf(page: Page): Promise<string> {
-  return (await page.evaluate(() => window.infinitary.app.healthcheck())).version;
+  return (await page.evaluate(() => window.mikocrew.app.healthcheck())).version;
 }
 
 async function send(page: Page, text: string): Promise<void> {
-  await page.evaluate((turn) => window.infinitary.conversation.send(turn), text);
+  await page.evaluate((turn) => window.mikocrew.conversation.send(turn), text);
 }
 
 /**
@@ -217,7 +217,7 @@ async function send(page: Page, text: string): Promise<void> {
  * read here comes after every event the app recorded before it.
  */
 async function sharingPreview(page: Page) {
-  return page.evaluate(() => window.infinitary.settings.sharingPreview());
+  return page.evaluate(() => window.mikocrew.settings.sharingPreview());
 }
 const TURN_MS = 45_000;
 

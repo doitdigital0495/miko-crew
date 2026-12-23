@@ -165,7 +165,7 @@ function SecretsPage() {
     () => () => {
       const open = openQuestion.current;
       if (open)
-        void window.infinitary.secrets
+        void window.mikocrew.secrets
           .action({ kind: "answer", pass: open.keep.pass })
           .catch(() => undefined);
     },
@@ -203,7 +203,7 @@ function SecretsPage() {
   // Every read clears the unavailable line a failed read left, so a page that recovers says so.
   const refresh = useCallback(async () => {
     try {
-      const next = await window.infinitary.secrets.view();
+      const next = await window.mikocrew.secrets.view();
       if (!live.current) return;
       setView(next);
       setReadError(null);
@@ -214,7 +214,7 @@ function SecretsPage() {
   useEffect(() => {
     live.current = true;
     void refresh();
-    const off = window.infinitary.secrets.onChange(() => void refresh());
+    const off = window.mikocrew.secrets.onChange(() => void refresh());
     return () => {
       live.current = false;
       off();
@@ -230,7 +230,7 @@ function SecretsPage() {
     setPairedCopyMessage(null);
     setBusy(true);
     try {
-      const next = await window.infinitary.secrets.action(input);
+      const next = await window.mikocrew.secrets.action(input);
       // A home refresh knows the authorization, not the paired clipboard's outcome.
       if (there !== null && view?.pairedCopyHere && input.kind === "copy")
         setPairedCopyMessage(next.message);
@@ -1299,7 +1299,7 @@ function SecureEntry({
     setBusy(true);
     setError(null);
     try {
-      const next = await window.infinitary.secrets.entry(input);
+      const next = await window.mikocrew.secrets.entry(input);
       const saved = next.entries.find((row) => row.ref === next.saved?.ref);
       if (
         saved?.version === input.expectedVersion + 1 &&
@@ -1444,7 +1444,7 @@ function History({ asking, refresh }: { asking: Asking; refresh: () => Promise<v
           <Button
             variant="secondary"
             onClick={() => {
-              void window.infinitary.secrets
+              void window.mikocrew.secrets
                 .exportHistory()
                 .then((result) =>
                   setMessage(

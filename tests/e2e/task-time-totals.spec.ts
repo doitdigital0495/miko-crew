@@ -194,7 +194,7 @@ type KeptRow = { lane: string; minutes: number; whole_minutes: number };
 async function keptOf(page: Page, id: string): Promise<KeptRow[]> {
   const answer = await page.evaluate(
     (taskId) =>
-      window.infinitary.plugins.read(
+      window.mikocrew.plugins.read(
         "sql",
         {
           sql: "SELECT lane, minutes, whole_minutes FROM v_task_time_v1 WHERE task_id = ? ORDER BY lane",
@@ -248,7 +248,7 @@ test("a task closed in the window keeps its lanes' minutes, and a card charts th
       const yes = recordBar(page).locator("[data-record-close-done-confirm]");
       await expect(yes).toBeVisible();
       await pressKey(yes, "Enter");
-      const detail = () => page.evaluate((id) => window.infinitary.tasks.detail(id), harbour.id);
+      const detail = () => page.evaluate((id) => window.mikocrew.tasks.detail(id), harbour.id);
       await expect.poll(async () => (await detail()).status, { timeout: 20_000 }).toBe("done");
 
       const time = (await detail()).time;
@@ -281,7 +281,7 @@ test("a task closed in the window keeps its lanes' minutes, and a card charts th
       // this close happens with the card shown, so the same mount must redraw.
       const mount = await body.locator("[data-mount]").getAttribute("data-mount");
       const answers = Number(await body.locator("[data-answers]").textContent());
-      await page.evaluate((id) => window.infinitary.task.closeDone(id), buoys.id);
+      await page.evaluate((id) => window.mikocrew.task.closeDone(id), buoys.id);
       await expect(body.locator("[data-tasks]")).toHaveText("2");
       await expect(body.locator("[data-mount]")).toHaveAttribute("data-mount", mount ?? "");
       expect(Number(await body.locator("[data-answers]").textContent())).toBeGreaterThan(answers);

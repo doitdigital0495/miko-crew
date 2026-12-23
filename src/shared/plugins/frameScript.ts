@@ -541,7 +541,10 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       var back = expandable()[data.index];
       var detail;
       try { detail = back && JSON.parse(data.state); } catch (e) { return; }
-      if (back) back.dispatchEvent(new CustomEvent("miko-expanded", { detail: detail }));
+      // Heard under every spelling's name, since a saved card's script listens for the one it was written with.
+      if (back) ${JSON.stringify(SPELLINGS)}.forEach(function (spelling) {
+        back.dispatchEvent(new CustomEvent(spelling + "-expanded", { detail: detail }));
+      });
     } else if (data.type === "focus") {
       returnFocus();
     } else if (data.type === "move") {

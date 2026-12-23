@@ -90,7 +90,7 @@ function reviewGate(userDataDir: string, repoId: string): unknown {
 }
 
 async function taskOf(page: Page, title: string) {
-  const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
     (row) => row.title === title,
   );
   if (!task) throw new Error(`No task titled "${title}"`);

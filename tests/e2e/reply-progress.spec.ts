@@ -58,7 +58,7 @@ test("a reply that asks for work shows the crewmate's interim line and what it r
     const awaiting = () =>
       page.evaluate(
         async (title) =>
-          (await window.infinitary.cards.list()).find((card) => card.title === title)?.awaiting ??
+          (await window.mikocrew.cards.list()).find((card) => card.title === title)?.awaiting ??
           null,
         REPLY_PROGRESS_CARD_TITLE,
       );

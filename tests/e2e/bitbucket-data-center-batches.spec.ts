@@ -141,11 +141,11 @@ test("approved changes of a Bitbucket Data Center project merge in batches of th
   try {
     const { page } = launched;
     const notes = async () =>
-      (await page.evaluate(() => window.infinitary.repos.list())).find(
+      (await page.evaluate(() => window.mikocrew.repos.list())).find(
         (repo) => repo.id === "repo-notes",
       );
     const cardTitles = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title);
+      (await page.evaluate(() => window.mikocrew.cards.list())).map((card) => card.title);
 
     // Three crewmates each commit a change, save its story and put up its merge card.
     const input = promptInput(page);
@@ -154,7 +154,7 @@ test("approved changes of a Bitbucket Data Center project merge in batches of th
     await expect
       .poll(async () => (await cardTitles()).sort(), { timeout: 120_000 })
       .toEqual(changes.map(ownBatchTitle).sort());
-    const board = (await page.evaluate(() => window.infinitary.tasks.board())).tasks;
+    const board = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks;
     const idOf = (change: Change) =>
       board.find((task) => task.title === ownBatchTask("field-notes", change))?.id ?? "";
     const saved = (change: Change) =>

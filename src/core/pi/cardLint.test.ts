@@ -539,7 +539,9 @@ describe("lintCardShape (both boundaries)", () => {
 
     it("refuses a required radio or checkbox written checked, naming the question and the fix", () => {
       const radio = lintCardShape(
-        asking(UNPICKED.replace('value="project" data-miko-recommended', 'value="project" checked')),
+        asking(
+          UNPICKED.replace('value="project" data-miko-recommended', 'value="project" checked'),
+        ),
       );
       expect(radio).toContain('the required question "audience" arrives already answered');
       expect(radio).toContain('"project" is checked');

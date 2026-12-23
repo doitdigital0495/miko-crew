@@ -122,8 +122,8 @@ test("Devices keeps localized retry and progress clear of the map controls", asy
     await resizeWindow(app.app, page, { width: 1320, height: 1010 });
     await openDevices(page);
     await page.evaluate(async () => {
-      const appearance = await window.infinitary.settings.getAppearance();
-      await window.infinitary.settings.setAppearance({ ...appearance, language: "de" });
+      const appearance = await window.mikocrew.settings.getAppearance();
+      await window.mikocrew.settings.setAppearance({ ...appearance, language: "de" });
     });
     await expect(page.locator("html")).toHaveAttribute("lang", "de");
     await page.locator('[data-settings-tab="devices"]').click();

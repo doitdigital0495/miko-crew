@@ -90,7 +90,7 @@ function measures(page: Page): Promise<Measures> {
 }
 
 function board(page: Page): Promise<TaskBoard> {
-  return page.evaluate(() => window.infinitary.tasks.board());
+  return page.evaluate(() => window.mikocrew.tasks.board());
 }
 
 /** The window's own box, which a card must stay inside to be read whole. */
@@ -222,7 +222,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     // Care is its own Details row, read from the task's live policies: the
     // spawn asked for quick, and nothing has been delivered yet.
     const careFact = recordFact(page, "care");
-    const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), task?.id ?? "");
+    const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), task?.id ?? "");
     expect(detail).toMatchObject({ delivery: null, policies: { rigor: { value: "quick" } } });
     await expect(careFact).toContainText(RIGOR_WORDS.quick);
     // Now, the crewmate's own newest doing, leads the record: the report's headline.
@@ -287,7 +287,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
       .poll(
         () =>
           page.evaluate(
-            async (id) => (await window.infinitary.tasks.detail(id)).asks.map((ask) => ask.text),
+            async (id) => (await window.mikocrew.tasks.detail(id)).asks.map((ask) => ask.text),
             taskId,
           ),
         { timeout: 20_000 },
@@ -360,8 +360,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
 
       const selected = (await board(page)).tasks.find((task) => task.key === key)?.waitingCardId;
       const card = await page.evaluate(
-        (id) =>
-          window.infinitary.cards.list().then((cards) => cards.find((card) => card.id === id)),
+        (id) => window.mikocrew.cards.list().then((cards) => cards.find((card) => card.id === id)),
         selected,
       );
       if (!card) throw new Error("The waiting row has no reachable choice.");

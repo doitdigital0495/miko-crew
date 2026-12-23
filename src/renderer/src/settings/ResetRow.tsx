@@ -46,12 +46,12 @@ export function ResetRow({ home }: { home?: string } = {}) {
   const ask = () => {
     setError(null);
     setAsking(true);
-    void window.infinitary.app
+    void window.mikocrew.app
       .resetScope()
       .then(({ tasks }) => setOpenTasks(tasks))
       .catch(() => setOpenTasks(0));
     // Kept working files live in Miko Crew's own data, so a reset deletes them too.
-    void window.infinitary.retention
+    void window.mikocrew.retention
       .keptFiles()
       .then(({ bytes, tasks }) => setKeptBytes(tasks > 0 ? bytes : 0))
       .catch(() => setKeptBytes(0));
@@ -62,7 +62,7 @@ export function ResetRow({ home }: { home?: string } = {}) {
   };
   const confirm = () => {
     setResetting(true);
-    void window.infinitary.app.reset().then(
+    void window.mikocrew.app.reset().then(
       ({ outcome }) => {
         if (outcome === "restarting") return;
         setResetting(false);

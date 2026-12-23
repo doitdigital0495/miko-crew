@@ -236,7 +236,7 @@ test("a wider window stands all three columns, a maximized card covers them, and
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+          (await page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
             .sideBySideViews,
       )
       .toBe(false);

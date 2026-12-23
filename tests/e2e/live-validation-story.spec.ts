@@ -252,7 +252,7 @@ test("a saved story shows its recorded scenarios and opens their kept evidence",
     await expectNoCard(page, title);
     await expandDock(page, "now");
     await openGroup(page, "landed");
-    const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+    const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
     await pressRow(page, detail.key);
     const record = recordFrame(page);
     await pressKey(record.locator('[data-record-section="details"] > summary'), "Enter");

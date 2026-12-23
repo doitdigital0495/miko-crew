@@ -90,11 +90,11 @@ test("a hero pair is taken while something in the window keeps moving", async ()
 
 /** Activity's lines as the core keeps them, oldest first. */
 async function activityLines(page: Page): Promise<string[]> {
-  return (await page.evaluate(() => window.infinitary.feed.recent())).map((line) => line.text);
+  return (await page.evaluate(() => window.mikocrew.feed.recent())).map((line) => line.text);
 }
 
 async function operations(page: Page): Promise<string[]> {
-  const board = await page.evaluate(() => window.infinitary.tasks.board());
+  const board = await page.evaluate(() => window.mikocrew.tasks.board());
   return board.tasks.filter((task) => task.kind === "operation").map((task) => task.title);
 }
 
@@ -118,7 +118,7 @@ test("a hero pair of Activity shows the same lines in both themes, none of its o
     const lines = await activityLines(page);
     const shown = await rows.allInnerTexts();
     const filed = await operations(page);
-    const theme = (await page.evaluate(() => window.infinitary.settings.getAppearance())).theme;
+    const theme = (await page.evaluate(() => window.mikocrew.settings.getAppearance())).theme;
     const seen: { lines: string[]; shown: string[] }[] = [];
     const dir = test.info().outputPath("hero");
     await heroShot(app, page, {
@@ -137,9 +137,7 @@ test("a hero pair of Activity shows the same lines in both themes, none of its o
     expect(await activityLines(page)).toEqual(lines);
     expect(await operations(page), "the pictures file nothing on the record").toEqual(filed);
     // The saved theme never moved, and the window shows it again.
-    expect((await page.evaluate(() => window.infinitary.settings.getAppearance())).theme).toBe(
-      theme,
-    );
+    expect((await page.evaluate(() => window.mikocrew.settings.getAppearance())).theme).toBe(theme);
     expect(await page.evaluate(() => document.body.dataset.theme)).toBe(theme);
   } finally {
     await launched.close();

@@ -1365,4 +1365,4 @@
       bridge.action("record-sections", { open }).catch(() => {});
     });
   }
-})(/** @type {any} */ (window).inf);
+})(/** @type {any} */ (window).miko);

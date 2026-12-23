@@ -18,7 +18,7 @@ import { runGitProcess } from "./gitProcess";
  * commits to nobody.
  */
 export const APP_GIT_NAME = "Miko Crew";
-export const APP_GIT_EMAIL = "infinitary@localhost";
+export const APP_GIT_EMAIL = "miko-crew@localhost";
 
 export const APP_GIT_IDENTITY = [
   "-c",

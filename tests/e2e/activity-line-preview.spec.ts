@@ -53,7 +53,7 @@ test("every Activity line reads in full beside the panel; keys and collapsed hea
     await expandDock(page, "activity");
     const line = reportLine(page, task.key);
     await expect(line).toBeVisible();
-    const recorded = (await page.evaluate(() => window.infinitary.feed.recent())).find(
+    const recorded = (await page.evaluate(() => window.mikocrew.feed.recent())).find(
       (line) => line.taskKey === task.key && line.event === "report",
     );
     if (!recorded) throw new Error("The task's report did not reach the feed");
@@ -62,7 +62,7 @@ test("every Activity line reads in full beside the panel; keys and collapsed hea
     await expect(summary.locator("[data-line-summary-text]")).toHaveText(recorded.text);
     await expect(summary.locator("time")).toHaveText(waitRecordedTime(recorded.at, Date.now()));
     await expect(summary.locator('[data-task-fact="task"]')).toHaveText(task.title);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const boardTask = board.tasks.find((row) => row.id === task.id);
     const project = board.projects.find((project) => project.id === boardTask?.projectId);
     if (!project) throw new Error("The task's project was not on the board");
@@ -101,7 +101,7 @@ test("every Activity line reads in full beside the panel; keys and collapsed hea
 
     await dockRegion(page, "activity").getByRole("button", { name: "Collapse Activity" }).click();
     const header = dockRegion(page, "activity").locator("[data-panel-summary-line]");
-    const newest = (await page.evaluate(() => window.infinitary.feed.recent())).at(-1);
+    const newest = (await page.evaluate(() => window.mikocrew.feed.recent())).at(-1);
     if (!newest) throw new Error("The collapsed header has no recorded line");
     await pressKey(
       dockRegion(page, "activity").getByRole("button", { name: "Expand Activity" }),

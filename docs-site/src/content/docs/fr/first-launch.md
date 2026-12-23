@@ -1,17 +1,17 @@
 ---
 source:
   start:
-    "58f760ea0cb8cda0"
+    "25a20a967f0d187d"
   "#what-the-window-shows":
-    "67dd11e10c6bbc45"
+    "c2a6395f89174026"
   "#connect-a-subscription":
-    "7a7e19bcb81c8068"
+    "5d19fe92259778fc"
   "#set-it-up-on-another-computer":
-    "7d5b8745b4e7e204"
+    "01f2326d98870f62"
   "#with-commands":
-    "786a954212f936e8"
+    "1d8d6c49a8eda479"
   "#if-your-first-mate-already-lives-on-another-computer":
-    "999b1884e79f89f8"
+    "8f61f732308e86d2"
   "#the-diagnostics-notice":
     "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
@@ -21,7 +21,7 @@ source:
   "#add-your-first-project":
     "c9e6ee30d7a4c9d6"
   "#later-launches":
-    "929dc9f5544022f1"
+    "2844c591f535d33a"
 title: Premier lancement
 description: Ce que Miko Crew affiche la première fois que vous l’ouvrez, comment choisir où vit votre second, comment connecter un abonnement et comment ajouter votre premier projet.
 ---

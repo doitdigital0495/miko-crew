@@ -22,7 +22,7 @@ declare global {
  * `data-leaving`, so `yourBubble` and `mateBubble` read only the newest
  * round. A spec never types the reply's words: they are the mock provider's
  * own, or the line the core kept
- * (`window.infinitary.conversation.lastTurn()`).
+ * (`window.mikocrew.conversation.lastTurn()`).
  */
 const ROUND = "[data-last-turn] [data-last-turn-pair]:not([data-leaving])";
 const NEWEST = `${ROUND}:not([data-older])`;
@@ -131,7 +131,7 @@ export async function askFirstmate(page: Page, text: string, timeout = 30_000): 
   await page.evaluate(() => {
     window.__fmAsk?.stop();
     const heard: string[] = [];
-    const stop = window.infinitary.events.on((event) => {
+    const stop = window.mikocrew.events.on((event) => {
       if (event.type === "user_turn") heard.push("turn");
       else if (event.type === "firstmate_reply") heard.push("reply");
       else if (event.type === "firstmate_state") heard.push(event.busy ? "busy" : "idle");

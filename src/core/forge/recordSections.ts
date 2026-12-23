@@ -2,6 +2,7 @@ import { fileSizeWords } from "@shared/attachments";
 import { cardLogUrl, parseCardLogFileName } from "@shared/cardPictures";
 import type { CardSectionRecord, SavedCardSection } from "@shared/cardSections";
 import type { ChangePresentation } from "@shared/changePresentation";
+import { ANY_SPELLING } from "@shared/codeNames";
 import { type LiveValidationSummary, liveValidationLine } from "@shared/liveValidationSummary";
 import { runbookManifestSchema } from "@shared/runbooks";
 import { storyPartRefusal } from "../pi/changePresentation";
@@ -109,7 +110,10 @@ export function liveValidationData(summary: LiveValidationSummary): RecordData {
 }
 
 /** The log reader's own buttons, which a record section may draw (`evidence.card.html`). */
-const LOG_BUTTON = /<button type="button" data-miko-log="[^"<>]*"(?: data-miko-log-bytes="\d+")?>/g;
+const LOG_BUTTON = new RegExp(
+  `<button type="button" data-${ANY_SPELLING}-log="[^"<>]*"(?: data-${ANY_SPELLING}-log-bytes="\\d+")?>`,
+  "g",
+);
 
 /**
  * What a runbook's replacement draws that a merge card cannot hold, by the

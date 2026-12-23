@@ -119,7 +119,6 @@ A number placeholder sits directly against its counter with no space (「{count}
 | How to get it (an ask for a secret) | 入手方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | ハブ | |
 | Idle (a task's state) | アイドル | 待機中 is Queued; both appear in one list. |
-| Miko Crew | Miko Crew | Never translated or written in katakana. |
 | inspector | インスペクター | The Knowledge pane that reads one entry. |
 | intake round (a docs site guide) | 受付ラウンド | A scheduled task that reads new issues and pull requests and drafts replies; 受付 as a front desk takes in what arrives. |
 | Integrations | 連携 | Settings section name. |
@@ -155,6 +154,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Merges on its own | 自動でマージ | Merge setting. |
 | message box | メッセージ欄 | 欄 is the standard word for a field. |
 | middle half (Usage, Cost per task) | 中間の半分 | The band between the quarter and three-quarter marks of a week's tasks. |
+| Miko Crew | Miko Crew | Never translated or written in katakana. |
 | milestone (of issues) | マイルストーン | |
 | model | モデル | Standard. |
 | mount (a FUSE file system's, on Linux) | マウント | |

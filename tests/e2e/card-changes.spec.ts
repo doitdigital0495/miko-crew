@@ -51,7 +51,7 @@ function revisedPattern(
 /** The version of the card the stage shows now. */
 async function shownOffer(page: Page): Promise<string | undefined> {
   return page.evaluate(async (title) => {
-    const cards = await window.infinitary.cards.list();
+    const cards = await window.mikocrew.cards.list();
     return cards.find((card) => card.title === title)?.offerId;
   }, CHANGE_MARKS_TITLE);
 }
@@ -220,7 +220,7 @@ test("each revision keeps its own links and reveals folded current content witho
     await cardScroller(page).evaluate((el) => (el.scrollTop = 0));
     const thread = page.locator("[data-thread-messages]");
     const threadTop = await thread.evaluate((el) => el.scrollTop);
-    const messages = await page.evaluate((id) => window.infinitary.cards.thread(id), fixture.id);
+    const messages = await page.evaluate((id) => window.mikocrew.cards.thread(id), fixture.id);
     await links.first().click();
     await expect(frame.getByText(REVISION_ACCOUNT_AFTER, { exact: true })).toBeInViewport();
     await expect(draft).toHaveValue(unsent);
@@ -234,7 +234,7 @@ test("each revision keeps its own links and reveals folded current content witho
     expect(await thread.evaluate((el) => el.scrollTop)).toBe(threadTop);
     await expect(draft).toHaveValue(unsent);
     expect(
-      (await page.evaluate((id) => window.infinitary.cards.thread(id), fixture.id)).messages,
+      (await page.evaluate((id) => window.mikocrew.cards.thread(id), fixture.id)).messages,
     ).toHaveLength(messages.messages.length);
     await page.reload();
     await (await import("./windowKeys")).untilWindowCommands(page);
@@ -289,7 +289,7 @@ test("a preview revision returns to its current beginning without running a choi
     await cardScroller(page).press("Escape");
     await expect(link).toBeFocused();
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).some((c) => c.id === fixture.id),
+      (await page.evaluate(() => window.mikocrew.cards.list())).some((c) => c.id === fixture.id),
     ).toBe(true);
   } finally {
     await app.close();

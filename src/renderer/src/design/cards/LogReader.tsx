@@ -38,7 +38,7 @@ export type LogReaderProps = {
 async function readKept(src: string): Promise<string> {
   const log = parseCardLogFileName(src.slice(src.lastIndexOf("/") + 1));
   if (!log) throw new Error("Not a kept log's address.");
-  const { data } = await window.infinitary.cards.log(log.fileName);
+  const { data } = await window.mikocrew.cards.log(log.fileName);
   return new TextDecoder().decode(Uint8Array.from(atob(data), (c) => c.charCodeAt(0)));
 }
 

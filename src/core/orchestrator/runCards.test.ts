@@ -643,7 +643,8 @@ describe("a run's card past what one card holds or sends", () => {
     const [first, ...rest] = asked;
     if (!first) throw new Error("three asks");
     expect(card?.body).toContain(`data-miko-run-row="${first.cardId}"`);
-    for (const { cardId } of rest) expect(card?.body).not.toContain(`data-miko-run-row="${cardId}"`);
+    for (const { cardId } of rest)
+      expect(card?.body).not.toContain(`data-miko-run-row="${cardId}"`);
     expect(card?.body).toContain("2 more wait for the next round");
     const words = "é".repeat(CARD_ANSWER_TEXT_MAX);
     const reading = readingOf(card, { [aliasOf(drawnOf(h, first.cardId), "note")]: [words] });
@@ -695,7 +696,9 @@ describe("a run's card past what one card holds or sends", () => {
     for (let n = 0; n < 3; n++) asked.push(await h.ask(n, RUN, long(n)));
     const card = runCardOf(h.cards());
     expect(cardWindowLength(card?.body ?? "")).toBeLessThanOrEqual(FRAME_TEMPLATE_MAX_BYTES);
-    const drawn = asked.filter(({ cardId }) => card?.body.includes(`data-miko-run-row="${cardId}"`));
+    const drawn = asked.filter(({ cardId }) =>
+      card?.body.includes(`data-miko-run-row="${cardId}"`),
+    );
     expect(drawn.length).toBe(2);
     expect(card?.body).toContain("1 more waits for the next round");
   });

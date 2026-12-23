@@ -42,7 +42,7 @@ export function readPicture(
     return kept.read;
   }
   const entry = { read: Promise.resolve<SentPictureRead | null>(null), bytes: 0 };
-  entry.read = window.infinitary.conversation.sentPicture(owner, number).then(
+  entry.read = window.mikocrew.conversation.sentPicture(owner, number).then(
     (read) => {
       if (reads.get(key) === entry && read.state === "ready") {
         entry.bytes = read.data.length;

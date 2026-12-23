@@ -214,7 +214,7 @@ test("with every card read, a close reveals the next card or at the last the one
     await expect(pagerAt(page, 3, 3)).toBeVisible();
     await page.screenshot({ path: test.info().outputPath("after-last-dismiss.png") });
     await test.info().attach("remaining ordered cards", {
-      body: JSON.stringify(await page.evaluate(() => window.infinitary.cards.list())),
+      body: JSON.stringify(await page.evaluate(() => window.mikocrew.cards.list())),
       contentType: "application/json",
     });
   } finally {
@@ -235,7 +235,7 @@ test("closing a card brings up the first unread card, not the first card, and a 
   try {
     const { page } = app;
     const answers = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list()))
+      (await page.evaluate(() => window.mikocrew.cards.list()))
         .filter((card) => card.title === MOCK_ANSWER_TITLE)
         .map((card) => card.id);
     const unreadBadge = page.getByRole("status").filter({ hasText: "new" });
@@ -269,7 +269,7 @@ test("closing a card brings up the first unread card, not the first card, and a 
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.cards.list())).find(
+            (await page.evaluate(() => window.mikocrew.cards.list())).find(
               (card) => card.id === "replying",
             )?.awaiting ?? "answered",
           { timeout: 30_000 },
@@ -388,7 +388,7 @@ for (const held of ["record", "past"] as const) {
         await pressRow(page, task.key);
         await expect(recordCard(page)).toHaveAttribute("data-task-record", task.id);
       } else {
-        await page.evaluate(() => window.infinitary.cards.showPast("past"));
+        await page.evaluate(() => window.mikocrew.cards.showPast("past"));
         await expect(page.locator('[data-past-card="past"]')).toBeVisible();
       }
       await receiveUnreadCard(page);

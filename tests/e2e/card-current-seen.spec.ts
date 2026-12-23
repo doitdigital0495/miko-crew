@@ -50,18 +50,16 @@ test("two desktop views share drawn-update sightings while retaining their own s
       .poll(() =>
         home.page.evaluate(
           async (title) =>
-            (await window.infinitary.cards.list()).find((card) => card.title === title)
+            (await window.mikocrew.cards.list()).find((card) => card.title === title)
               ?.currentUpdateSeen,
           titles[0]!,
         ),
       )
       .toBe(true);
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     view = await launchApp();
     await view.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -86,26 +84,26 @@ test("two desktop views share drawn-update sightings while retaining their own s
     await view.page.reload();
     await showCard(view.page, titles[0]!);
     await expect(badge(view.page)).toHaveCount(0);
-    const cards = await view.page.evaluate(() => window.infinitary.cards.list());
+    const cards = await view.page.evaluate(() => window.mikocrew.cards.list());
     expect(cards.map((card) => card.title)).toEqual(titles);
     expect(cards.every((card) => card.currentUpdateSeen === true)).toBe(true);
     // Put aside and restoration still use the shared lifecycle owner, never a local auto-hide list.
     const target = cards.find((card) => card.title === titles[1])!;
-    await home.page.evaluate((id) => window.infinitary.cards.minimize(id, true), target.id);
+    await home.page.evaluate((id) => window.mikocrew.cards.minimize(id, true), target.id);
     await expect
       .poll(() =>
         view!.page.evaluate(
-          async (id) => (await window.infinitary.cards.list()).find((c) => c.id === id)?.minimized,
+          async (id) => (await window.mikocrew.cards.list()).find((c) => c.id === id)?.minimized,
           target.id,
         ),
       )
       .toBe(true);
-    await home.page.evaluate((id) => window.infinitary.cards.minimize(id, false), target.id);
+    await home.page.evaluate((id) => window.mikocrew.cards.minimize(id, false), target.id);
     await expect
       .poll(() =>
         view!.page.evaluate(
           async (id) =>
-            (await window.infinitary.cards.list()).find((c) => c.id === id)?.minimized === true,
+            (await window.mikocrew.cards.list()).find((c) => c.id === id)?.minimized === true,
           target.id,
         ),
       )

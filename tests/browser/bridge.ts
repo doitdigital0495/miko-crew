@@ -42,7 +42,7 @@ export type Answer<C extends InvokeChannel> =
 export type Answers = { [C in InvokeChannel]?: Answer<C> };
 
 export type FakeBridge = {
-  /** The window API, as `window.infinitary` holds it. */
+  /** The window API, as `window.mikocrew` holds it. */
   api: FirstmateApi;
   /** Gives, or replaces, one channel's answer. */
   answer<C extends InvokeChannel>(channel: C, answer: Answer<C>): void;

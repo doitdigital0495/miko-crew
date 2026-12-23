@@ -179,7 +179,7 @@ test("pointing at a crewmate opens its summary, Escape closes it and clicking op
     const { page } = app;
     mkdirSync(test.info().outputPath("crew-hover"), { recursive: true });
     await expect(crewModelNames(page)).toHaveCount(3);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const task = board.tasks.find((row) => row.id === "hover-crew-1");
     if (!task) throw new Error("The seeded task is missing");
     const span = task.delivery && checksSpanOf(task.delivery);
@@ -257,7 +257,7 @@ test("pointing at a crewmate opens its summary, Escape closes it and clicking op
       // row saved no comparison, so it draws the steps and no other models.
       // The checks' running time counts on, so it is read below.
       const shared = shown.filter(([id]) => id !== "project" && id !== "checks");
-      const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), task.id);
+      const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id);
       const reason = detail.modelReason ? modelReasonLine(detail.modelReason) : null;
       if (!reason) throw new Error("The fixture's routing decision has no wording");
       // The reasoning and its footnote the preview leaves out show here (INF-2528).
@@ -346,7 +346,7 @@ test("resting on a backlog, an idle or a done Tasks row opens the same summary b
     const { page } = app;
     mkdirSync(test.info().outputPath("row-hover"), { recursive: true });
     await expect(crewModelNames(page)).toHaveCount(2);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const byId = (id: string) => {
       const task = board.tasks.find((row) => row.id === id);
       if (!task) throw new Error(`The seeded task ${id} is missing`);
@@ -420,7 +420,7 @@ test("resting on a backlog, an idle or a done Tasks row opens the same summary b
 
     await test.step("a row the filter finds in earlier work opens its summary too", async () => {
       expect(BOARD_RECENT_MS).toBeLessThan(8 * DAY);
-      const earlier = await page.evaluate(() => window.infinitary.tasks.detail("hover-earlier"));
+      const earlier = await page.evaluate(() => window.mikocrew.tasks.detail("hover-earlier"));
       await page
         .locator('[data-side-panel="now"]')
         .getByRole("button", { name: "Search tasks" })
@@ -501,7 +501,7 @@ test("sliding into a Tasks row from either side opens its summary", async () => 
   try {
     const { page } = app;
     await expect(crewModelNames(page)).toHaveCount(2);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const task = board.tasks.find((row) => row.id === "hover-crew-1");
     if (!task) throw new Error("The seeded task hover-crew-1 is missing");
     await expandDock(page, "now");
@@ -547,7 +547,7 @@ test("a crewmate and its Tasks row light each other, and the stage keeps its spe
     const { page } = app;
     mkdirSync(test.info().outputPath("lit-task"), { recursive: true });
     await expect(crewModelNames(page)).toHaveCount(2);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const byId = (id: string) => {
       const task = board.tasks.find((row) => row.id === id);
       if (!task) throw new Error(`The seeded task ${id} is missing`);

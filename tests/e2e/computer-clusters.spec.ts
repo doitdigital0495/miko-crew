@@ -52,8 +52,8 @@ test("actual task placement groups work computers, and keyboard inspection opens
   });
   try {
     const { page } = app;
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
-    const devices = await page.evaluate(() => window.infinitary.devices.list());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
+    const devices = await page.evaluate(() => window.mikocrew.devices.list());
     expect(board.tasks.filter((task) => task.status === "active")).toHaveLength(12);
     await expect(page.locator("[data-computer-cluster]")).toHaveCount(3);
     // Another computer's crew sit beyond the home formation, never inside it
@@ -132,7 +132,7 @@ test("computer paging keeps every task reachable by keyboard without limiting th
     1 + Math.min(COMPUTERS_PER_PAGE - 1, others - pageIndex * (COMPUTERS_PER_PAGE - 1));
   try {
     const { page } = app;
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const seen = new Set<string>();
     for (let pageIndex = 0; pageIndex < 2; pageIndex++) {
       await expect(page.locator("[data-computer-cluster]")).toHaveCount(shownOn(pageIndex));
@@ -172,7 +172,7 @@ test("a crowded last-known fleet retains all 64 inspectable crew at minimum widt
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 960, height: 700 });
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const active = board.tasks.filter((task) => task.status === "active");
     expect(active).toHaveLength(64);
     await expect(page.locator("[data-crew-model-name]").filter({ visible: true })).toHaveCount(64);
@@ -256,7 +256,7 @@ test("a wait and a review between computers draw their arrows across the stage",
   });
   try {
     const { page } = app;
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const byId = new Map(board.tasks.map((task) => [task.id, task]));
     expect(byId.get("sample-0-0")?.blockedBy.sort()).toEqual(
       [byId.get("sample-1-0")?.key, byId.get("sample-1-1")?.key].sort(),

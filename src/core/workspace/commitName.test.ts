@@ -143,7 +143,7 @@ describe("a crewmate session's commit name", () => {
 
   it("commits as Miko Crew on a computer with no saved name", async () => {
     expect(await commitWithStandIn()).toBe(
-      "Miko Crew <infinitary@localhost> | Miko Crew <infinitary@localhost>",
+      "Miko Crew <miko-crew@localhost> | Miko Crew <miko-crew@localhost>",
     );
   });
 });

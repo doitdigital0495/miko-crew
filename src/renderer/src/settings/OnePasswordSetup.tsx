@@ -33,7 +33,7 @@ export function OnePasswordSetup({
   useEffect(() => {
     if (replace) return;
     let live = true;
-    void window.infinitary.integrations.onepassword.desktop().then(
+    void window.mikocrew.integrations.onepassword.desktop().then(
       (next) => {
         if (live) {
           setSupport(next);
@@ -68,7 +68,7 @@ export function OnePasswordSetup({
       setError(null);
       try {
         onConnected(
-          await window.infinitary.integrations.onepassword.connect({ desktopAccount: name }),
+          await window.mikocrew.integrations.onepassword.connect({ desktopAccount: name }),
         );
       } catch (caught) {
         setError(caught instanceof Error ? caught.message : String(caught));
@@ -86,7 +86,7 @@ export function OnePasswordSetup({
     setBusy(true);
     setError(null);
     try {
-      const view = await window.infinitary.integrations.onepassword.connect({
+      const view = await window.mikocrew.integrations.onepassword.connect({
         token,
         ...(replace ? { replace: true } : {}),
       });

@@ -3,7 +3,6 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "electron-vite";
 import type { Plugin } from "vite";
 import { asciiSourcePlugin } from "./scripts/ascii-source";
-import { brandPlugin } from "./scripts/brand-vite";
 import { buildFseventsdRestartHelper, buildLoadSupervisor } from "./scripts/build-load-supervisor";
 import { BUNDLED_PACKAGES, bundledPackagesPlugin } from "./scripts/bundled-packages";
 import { frameLibPlugin } from "./scripts/frame-lib";
@@ -134,11 +133,10 @@ export default defineConfig({
       bundledPackagesPlugin(__dirname),
       frameLibPlugin(__dirname, resolve(__dirname, "out/frame-lib")),
       asciiSourcePlugin(),
-      brandPlugin(__dirname),
     ],
   },
   preload: {
-    plugins: [asciiSourcePlugin(), brandPlugin(__dirname)],
+    plugins: [asciiSourcePlugin()],
     build: {
       outDir: "out/preload",
       // The preload runs sandboxed, where require() only resolves electron
@@ -191,10 +189,12 @@ export default defineConfig({
         // host module and admits `contracts` for types only.
         "@mikocrew/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
         "@mikocrew/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
+        "@infinitary/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
         "@firstmate/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
+        "@infinitary/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
         "@firstmate/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
       },
     },
-    plugins: [react(), cspMetaPlugin(), asciiSourcePlugin(), brandPlugin(__dirname)],
+    plugins: [react(), cspMetaPlugin(), asciiSourcePlugin()],
   },
 });

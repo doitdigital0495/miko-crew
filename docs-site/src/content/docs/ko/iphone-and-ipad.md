@@ -1,13 +1,13 @@
 ---
 source:
   start:
-    "335b5731a5818aed"
+    "c4db6071bf1d9869"
   "#getting-it":
-    "bdcf9aaa5370aeb3"
+    "09a14c832ac65344"
   "#join-your-computer":
-    "980a5ef60c911993"
+    "d32b90f855109d86"
   "#look-around-a-sample":
-    "713dc2a4a62d330a"
+    "608c85de4db6c993"
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
@@ -21,21 +21,21 @@ source:
   "#where-a-tasks-time-went":
     "f7785ecd38503d70"
   "#your-phones-own-theme":
-    "30937530742d2a87"
+    "b10704cf3c14c6e0"
   "#read-a-card-on-an-open-foldable-iphone":
-    "9259d8f54a0ee6a1"
+    "0294ceb543cf6039"
   "#talk-to-your-first-mate":
-    "06967864c42e18e7"
+    "d809cadfac6ec029"
   "#miko-crew-on-your-home-screen":
-    "b204efba7410bbd9"
+    "14a732dac6b7fd8d"
   "#shortcuts-and-siri":
-    "87b7285fd69ba52f"
+    "e2f74154a379ae7e"
   "#settings-on-the-phone":
-    "7ff5290fa5aced0a"
+    "4e7ba8c1ba200ead"
   "#when-your-computer-is-out-of-reach":
-    "0e0f4206a38beb13"
+    "34bb36be016add15"
   "#tailscale-in-this-app":
-    "92123e0341046ac6"
+    "5bfb50b9e7beef96"
   "#leave-or-remove":
     "059e1311ef9c76b1"
 title: iPhone과 iPad

@@ -49,7 +49,7 @@ export function ProjectTagCheck({
   useEffect(() => {
     let live = true;
     const read = () =>
-      window.infinitary.projects
+      window.mikocrew.projects
         .tagChecks({ projectId, ...(onlyId ? { tagIds: [onlyId] } : {}) })
         .then((views) => {
           if (live) setView(views[0] ?? null);
@@ -64,11 +64,11 @@ export function ProjectTagCheck({
   }, [projectId, onlyId, tagsKey]);
 
   if (!view) return null;
-  const send = async (change: Parameters<typeof window.infinitary.projects.tagCheck>[0]) => {
+  const send = async (change: Parameters<typeof window.mikocrew.projects.tagCheck>[0]) => {
     setBusy(true);
     setError(null);
     try {
-      setView(await window.infinitary.projects.tagCheck(change));
+      setView(await window.mikocrew.projects.tagCheck(change));
       if (change.op === "start") onDone();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : String(caught));

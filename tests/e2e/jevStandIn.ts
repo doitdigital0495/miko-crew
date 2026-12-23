@@ -69,12 +69,12 @@ export async function startJevStandIn(
 /** Puts Jev on answering decisions, through the channels the Decisions form drives. */
 export async function answerDecisionsWithJev(page: Page): Promise<void> {
   await page.evaluate(
-    (key) => window.infinitary.models.setDecisionKey("jev", key),
+    (key) => window.mikocrew.models.setDecisionKey("jev", key),
     "ts-live-e2e-0000000000",
   );
   await page.evaluate(
     (version) =>
-      window.infinitary.models.setDecisions({
+      window.mikocrew.models.setDecisions({
         version: 1,
         answerer: { kind: "native", id: "jev" },
         egress: { jev: { enabled: true, consentedVersion: version } },

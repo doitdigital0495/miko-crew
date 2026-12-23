@@ -768,7 +768,9 @@ export class MacApprover {
       signature: string;
     }) =>
       pairedCopyAnswerSchema.parse(
-        await this.options.invoke("miko:secrets:paired-copy", [{ ...row, ...(proof && { proof }) }]),
+        await this.options.invoke("miko:secrets:paired-copy", [
+          { ...row, ...(proof && { proof }) },
+        ]),
       );
     const challenge = await ask();
     if (challenge.state !== "confirm")

@@ -171,7 +171,7 @@ export function AutomationSetup({
     if (schedule === null) return;
     let live = true;
     const [ruleId] = saved === null ? [] : (JSON.parse(saved) as [string]);
-    window.infinitary.automation
+    window.mikocrew.automation
       .preview(JSON.parse(schedule) as AutomationSpec, ruleId ? { rule: ruleId } : undefined)
       .then(({ dates: next }) => live && setDates({ key: schedule, dates: next }))
       .catch(
@@ -200,19 +200,19 @@ export function AutomationSetup({
       if (!saveable) return;
       const request = saveOf(form);
       if (typeof request === "string") throw new Error(request);
-      onSaved(await window.infinitary.automation.save(request));
+      onSaved(await window.mikocrew.automation.save(request));
     });
   const remove = () =>
     run(async () => {
       if (!rule) return;
-      await window.infinitary.automation.delete(rule.id);
+      await window.mikocrew.automation.delete(rule.id);
       onDeleted();
     });
   const openReview = () =>
     run(async () => {
       const request = saveOf(form, true);
       if (typeof request === "string") throw new Error(request);
-      const { dates: next } = await window.infinitary.automation.preview(
+      const { dates: next } = await window.mikocrew.automation.preview(
         request.spec,
         rule ? { rule: rule.id } : undefined,
       );
@@ -230,7 +230,7 @@ export function AutomationSetup({
   const turnOn = () =>
     run(async () => {
       if (!review) return;
-      onSaved(await window.infinitary.automation.save(review.save));
+      onSaved(await window.mikocrew.automation.save(review.save));
     });
 
   // A detail goes in at the caret, and the caret lands after it in the prompt.

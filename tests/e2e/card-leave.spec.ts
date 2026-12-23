@@ -238,7 +238,7 @@ test("each registered corner puts away without ending work; only Done receipts t
         await showCard(page, "Launch attention");
         await pressKey(leave(), "Enter");
         await expect(shownCard(page, "Launch attention")).toBeHidden();
-        const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+        const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
           (c) => c.id === "card-attention-launch",
         );
         expect(card).toMatchObject({ minimized: true, status: "ready" });

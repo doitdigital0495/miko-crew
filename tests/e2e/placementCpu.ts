@@ -57,7 +57,7 @@ export function homeReading(app: LaunchedApp) {
 /** The same feed's reading for one computer: `null` is the home, else a paired device. */
 export function computerReading(app: LaunchedApp, computerId: string | null) {
   return app.page.evaluate(async (computerId) => {
-    const view = await window.infinitary.plugins.read("computers.resources", {});
+    const view = await window.mikocrew.plugins.read("computers.resources", {});
     return view.computers.find((row) => row.computerId === computerId)?.reading;
   }, computerId);
 }

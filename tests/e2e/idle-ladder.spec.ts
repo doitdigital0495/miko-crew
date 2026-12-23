@@ -59,7 +59,7 @@ const WAIT_TITLE = "Publish the docs";
 async function stallTitle(page: Page, taskId: string, taskTitle: string, idleSince: number) {
   const id = stallCardId(taskId);
   const createdAt = async () =>
-    (await page.evaluate(() => window.infinitary.cards.list())).find((card) => card.id === id)
+    (await page.evaluate(() => window.mikocrew.cards.list())).find((card) => card.id === id)
       ?.createdAt;
   await expect.poll(createdAt).toBeDefined();
   const raisedAt = await createdAt();
@@ -115,7 +115,7 @@ test("a crewmate stuck past every nudge and wake is the app's own card, which ta
     for (const gone of ["Drop task", "Keep waiting"])
       await expect(entry.getByRole("button", { name: gone, exact: true })).toHaveCount(0);
     // The app's own card, and none of the machinery names itself.
-    const cards = await page.evaluate(() => window.infinitary.cards.list());
+    const cards = await page.evaluate(() => window.mikocrew.cards.list());
     expect(
       cards.filter((card) => card.taskId === "stuck-task").map((card) => [card.id, card.author]),
     ).toEqual([[stallCardId("stuck-task"), "host"]]);
@@ -139,7 +139,7 @@ test("a crewmate stuck past every nudge and wake is the app's own card, which ta
     await expectNoCard(page, title);
     const parked = () =>
       page.evaluate(async () => {
-        const board = await window.infinitary.tasks.board();
+        const board = await window.mikocrew.tasks.board();
         const task = board.tasks.find((each) => each.id === "stuck-task");
         return { status: task?.status, inBacklog: task?.backlogSince !== undefined };
       });
@@ -206,7 +206,7 @@ test("a crewmate's declared wait on the captain with no card up is put to him on
     await expect(shownCard(page, title)).toBeVisible();
     // It names what the crewmate waits on him to do.
     await expect(cardBody(page, title).getByText(reason)).toBeVisible();
-    const cards = await page.evaluate(() => window.infinitary.cards.list());
+    const cards = await page.evaluate(() => window.mikocrew.cards.list());
     expect(cards.map((card) => [card.id, card.author])).toEqual([
       [stallCardId("waiting-task"), "host"],
     ]);
@@ -305,7 +305,7 @@ test("a crewmate stopped behind its outcome note is nudged about that note, and 
       .toBe(true);
     // Both notes are still up, and nothing put a card of its own beside them.
     expect(
-      (await launched.page.evaluate(() => window.infinitary.cards.list()))
+      (await launched.page.evaluate(() => window.mikocrew.cards.list()))
         .map((card) => card.id)
         .sort(),
     ).toEqual([nudgedNote.id, wokenNote.id].sort());

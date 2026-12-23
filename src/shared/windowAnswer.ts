@@ -2,11 +2,11 @@ import { parseInvokeRequest } from "./ipc";
 import type { KeyReminderChange, KeyReminders } from "./keyReminders";
 import type { TailscaleStatus } from "./tailscale";
 import {
+  readWindowAsk,
   WINDOW_ASK_WORDS,
   WINDOW_VALUE_OF,
   type WindowAnswer,
   type WindowChannel,
-  windowAskSchema,
 } from "./windowAsks";
 
 /** This window's key reminder, which only its own program keeps (docs/keyboard.md, "The key reminder"). */
@@ -86,7 +86,7 @@ export async function answerWindowAsk(
   answer: (channel: WindowChannel, args: readonly unknown[]) => Promise<unknown>,
   send: (id: string, answer: WindowAnswer) => Promise<unknown>,
 ): Promise<void> {
-  const asked = windowAskSchema.safeParse(payload);
+  const asked = readWindowAsk(payload);
   if (!asked.success || asked.data.deviceId !== ownId) return;
   let said: WindowAnswer;
   try {

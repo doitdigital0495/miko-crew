@@ -88,7 +88,7 @@ test("ClickUp connects from the keyboard with one token, one row per workspace, 
     await expect(tab.locator("[data-clickup-setup]")).toHaveCount(0);
 
     // Every action starts at Asks you.
-    const list = await page.evaluate(() => window.infinitary.integrations.list());
+    const list = await page.evaluate(() => window.mikocrew.integrations.list());
     const rows = list.integrations.filter((row) => row.kind === "clickup");
     expect(rows.map((row) => row.name)).toEqual(["ClickUp", "ClickUp 2"]);
     for (const row of rows)

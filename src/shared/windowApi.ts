@@ -253,7 +253,7 @@ import type {
 import type { MicAccess, RecognizerPlace, VoiceDownloadProgress, VoiceStatus } from "./voice";
 import type { SearchService, WebSearchAdded, WebSearchRow, WebSearchView } from "./webSearch";
 
-/** The one frozen API surface the preload exposes as `window.infinitary`. */
+/** The one frozen API surface the preload exposes as `window.mikocrew`. */
 export type FirstmateApi = {
   secrets: {
     /**

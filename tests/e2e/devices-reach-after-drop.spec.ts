@@ -53,10 +53,10 @@ async function addByAddress(page: Page, address: string): Promise<DeviceView> {
     "Enter",
   );
   await expect
-    .poll(async () => (await page.evaluate(() => window.infinitary.devices.list())).length)
+    .poll(async () => (await page.evaluate(() => window.mikocrew.devices.list())).length)
     .toBe(1);
   await expect(page.locator("[data-device-adding]")).toHaveCount(0);
-  const [device] = await page.evaluate(() => window.infinitary.devices.list());
+  const [device] = await page.evaluate(() => window.mikocrew.devices.list());
   if (!device) throw new Error("Nothing joined.");
   return device;
 }
@@ -121,7 +121,7 @@ test("an update refused while a computer did not answer is not still said once i
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.cards.list())).some(
+          (await page.evaluate(() => window.mikocrew.cards.list())).some(
             (each) => each.id === card,
           ),
         { timeout: 90_000 },
@@ -130,9 +130,9 @@ test("an update refused while a computer did not answer is not still said once i
 
     const row = await selectDevice(page, device.id);
     const sshState = async () =>
-      (await page.evaluate(() => window.infinitary.devices.list()))[0]?.ssh;
+      (await page.evaluate(() => window.mikocrew.devices.list()))[0]?.ssh;
     const saysConnected = async () => {
-      const [view] = await page.evaluate(() => window.infinitary.devices.list());
+      const [view] = await page.evaluate(() => window.mikocrew.devices.list());
       if (!view?.inReach) return null;
       return (await row.locator("[data-device-status]").textContent()) === deviceState(view).text;
     };

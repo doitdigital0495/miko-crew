@@ -89,7 +89,7 @@ export function SlackSetup({
                 variant="secondary"
                 size="sm"
                 data-integration-slack-page=""
-                onClick={() => void window.infinitary.app.openExternal(slackCreateAppPage())}
+                onClick={() => void window.mikocrew.app.openExternal(slackCreateAppPage())}
               >
                 {m.integrationsSlackSetupOpenPage()}
               </Button>

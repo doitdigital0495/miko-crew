@@ -83,7 +83,7 @@ test("a rule saved by keys fires once for three items that arrive together", asy
   await expect(sheet.locator("[data-automation-review]")).toContainText(listening);
   await pressKey(turnOn, "Enter");
 
-  const rules = () => page.evaluate(async () => (await window.infinitary.automation.list()).rules);
+  const rules = () => page.evaluate(async () => (await window.mikocrew.automation.list()).rules);
   await expect
     .poll(async () => (await rules()).map((rule) => [rule.state, rule.when]))
     .toEqual([["enabled", listening]]);

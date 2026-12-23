@@ -119,12 +119,12 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
       await add.getByRole("button", { name: "Start project" }).click();
       await expect
         .poll(async () =>
-          (await page.evaluate(() => window.infinitary.repos.list())).some(
+          (await page.evaluate(() => window.mikocrew.repos.list())).some(
             (repo) => repo.name === PROJECT,
           ),
         )
         .toBe(true);
-      const repo = (await page.evaluate(() => window.infinitary.repos.list())).find(
+      const repo = (await page.evaluate(() => window.mikocrew.repos.list())).find(
         (row) => row.name === PROJECT,
       );
       if (!repo) throw new Error("The new project is not on the list.");
@@ -163,7 +163,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
         throw error;
       }
       await finishWitness();
-      const board = await page.evaluate(() => window.infinitary.tasks.board());
+      const board = await page.evaluate(() => window.mikocrew.tasks.board());
       const task = board.tasks.find((row) => row.key === key);
       if (!task) throw new Error("The started task is not on the board.");
       taskId = task.id;
@@ -189,7 +189,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
     await test.step("merge: the merge click puts the change on the project's main and closes the task", async () => {
       await merge.click();
       await expect
-        .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+        .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
         .toMatchObject({ status: "done", closedReason: "landed" });
       expect(git(projectDir, "show", "main:meter.txt")).toBe("reads on time");
       expect(git(projectDir, "log", "-1", "--format=%s", "main")).toBe(DESTINATION_STORY_TITLE);

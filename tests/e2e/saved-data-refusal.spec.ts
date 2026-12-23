@@ -45,7 +45,7 @@ for (const reason of ["database", "persisted-format"] as const) {
         launched.page.getByRole("heading", { name: SAVED_DATA_REFUSAL_TITLE }),
       ).toBeVisible();
       await expect(launched.page.getByRole("main")).toContainText(SAVED_DATA_REFUSAL_MESSAGE);
-      expect(await launched.page.evaluate(() => typeof window.infinitary)).toBe("undefined");
+      expect(await launched.page.evaluate(() => typeof window.mikocrew)).toBe("undefined");
       await launched.page.screenshot({
         path: test.info().outputPath(`${reason}.png`),
       });
@@ -70,12 +70,12 @@ for (const throughVersion of [1, undefined]) {
     });
     try {
       await expect
-        .poll(() => launched.page.evaluate(() => window.infinitary.app.healthcheck()))
+        .poll(() => launched.page.evaluate(() => window.mikocrew.app.healthcheck()))
         .toMatchObject({ ok: true });
       await expect(
         launched.page.getByRole("heading", { name: SAVED_DATA_REFUSAL_TITLE }),
       ).toHaveCount(0);
-      const health = await launched.page.evaluate(() => window.infinitary.app.healthcheck());
+      const health = await launched.page.evaluate(() => window.mikocrew.app.healthcheck());
       writeFileSync(
         test.info().outputPath(`supported-${throughVersion === 1 ? "older" : "current"}.json`),
         JSON.stringify(health, null, 2),

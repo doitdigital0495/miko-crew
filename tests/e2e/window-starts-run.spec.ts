@@ -198,7 +198,7 @@ test("the window starts the command in the background, quits alone, and stops it
       expect(standIn.runs(LABEL)).toHaveLength(1);
       first = commandPid(userDataDir);
       expect(standIn.runs(LABEL)).toEqual([first]);
-      expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toEqual({
+      expect(await page.evaluate(() => window.mikocrew.devices.thisMac())).toEqual({
         role: "home",
         left: null,
         byCommand: true,
@@ -317,10 +317,7 @@ test("a window whose user systemd cannot be asked runs its own first mate in one
     const homeDir = scratchDir("miko-crew-window-starts-run-home-");
     standIn = serviceManagerStandIn(homeDir);
     standIn.noUserManager();
-    const relaunchNote = join(
-      scratchDir("miko-crew-window-starts-run-relaunch-"),
-      "relaunch.json",
-    );
+    const relaunchNote = join(scratchDir("miko-crew-window-starts-run-relaunch-"), "relaunch.json");
     const opened = await launchApp({
       userDataDir,
       homeDir,
@@ -334,7 +331,7 @@ test("a window whose user systemd cannot be asked runs its own first mate in one
       const { page } = opened;
       await showCard(page, CARD_TITLE);
       await expect(shownCard(page, CARD_TITLE)).toBeVisible();
-      const thisMac = await page.evaluate(() => window.infinitary.devices.thisMac());
+      const thisMac = await page.evaluate(() => window.mikocrew.devices.thisMac());
       expect(thisMac).not.toMatchObject({ byCommand: true });
     } finally {
       await opened.close();
@@ -555,10 +552,10 @@ test("Start it here ends a command that does not answer and opens beside the one
       const { page } = opened;
       await showCard(page, CARD_TITLE);
       await expect(noticeOver(page)).toHaveCount(0);
-      expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+      expect(await page.evaluate(() => window.mikocrew.devices.thisMac())).toMatchObject({
         byCommand: true,
       });
-      expect(await page.evaluate(() => window.infinitary.devices.followAdded())).toMatchObject({
+      expect(await page.evaluate(() => window.mikocrew.devices.followAdded())).toMatchObject({
         followed: false,
         joins: true,
         outside: false,
@@ -594,7 +591,7 @@ test("Start it here ends a command that does not answer and opens beside the one
       const { page } = opened;
       await showCard(page, CARD_TITLE);
       await expect(noticeOver(page)).toHaveCount(0);
-      expect(await page.evaluate(() => window.infinitary.devices.followAdded())).toMatchObject({
+      expect(await page.evaluate(() => window.mikocrew.devices.followAdded())).toMatchObject({
         followed: false,
         joins: true,
         outside: false,
@@ -631,7 +628,7 @@ test("Start it here ends a command that does not answer and opens beside the one
       const { page } = opened;
       await showCard(page, CARD_TITLE);
       await expect(noticeOver(page)).toHaveCount(0);
-      expect(await page.evaluate(() => window.infinitary.devices.followAdded())).toMatchObject({
+      expect(await page.evaluate(() => window.mikocrew.devices.followAdded())).toMatchObject({
         followed: false,
         joins: true,
         outside: false,
@@ -750,9 +747,7 @@ test("Start it here on a folder joined to another computer opens the view and as
   try {
     const home = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Pro" } });
     opened.push(home);
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const userDataDir = scratchDir("miko-crew-window-starts-run-joined-");
     const homeDir = scratchDir("miko-crew-window-starts-run-home-");
     const name = { INFINITARY_DEVICE_NAME: "MacBook Air" };
@@ -760,7 +755,7 @@ test("Start it here on a folder joined to another computer opens the view and as
     opened.push(view);
     // Joining starts the window over, so its answer may never return to this page.
     await view.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -880,7 +875,7 @@ test("a computer added by its address while closed lets the run's Start at login
       .poll(
         () =>
           own.page.evaluate(() =>
-            window.infinitary.presence.get().then(
+            window.mikocrew.presence.get().then(
               () => true,
               () => false,
             ),
@@ -904,8 +899,7 @@ test("a computer added by its address while closed lets the run's Start at login
 
     // Section: the home adds this computer by its address while nothing of it runs.
     const joined = await joinHome({
-      text: (await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" })))
-        .link,
+      text: (await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }))).link,
       dataDir: join(userDataDir, "work"),
       io: { say: () => {}, ask: async () => "yes" },
       device: { name: "Mac mini", user: { name: userInfo().username, uid: userInfo().uid } },
@@ -1038,7 +1032,7 @@ test("a task keeps running while the window quits, and the window opened again f
     const title = `${HELD_MOVE_TURN_MARKER} on the release checklist`;
     const taskOn = (page: Page) =>
       page.evaluate(async (wanted) => {
-        const task = (await window.infinitary.tasks.board()).tasks.find((t) => t.title === wanted);
+        const task = (await window.mikocrew.tasks.board()).tasks.find((t) => t.title === wanted);
         return task ? { id: task.id, status: task.status } : null;
       }, title);
 
@@ -1081,7 +1075,7 @@ test("a task keeps running while the window quits, and the window opened again f
       const outcome = async () =>
         (
           (await page.evaluate(
-            (each) => window.infinitary.tasks.detail(each),
+            (each) => window.mikocrew.tasks.detail(each),
             id,
           )) as TaskDetail | null
         )?.outcome ?? "";

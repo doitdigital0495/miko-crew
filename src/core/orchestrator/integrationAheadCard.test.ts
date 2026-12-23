@@ -38,8 +38,8 @@ async function keptAhead(rows: [method: string, path: string, body?: string][]) 
 }
 
 const rowsOn = (body: string) =>
-  [...body.matchAll(/<span class="miko-ask-name miko-ask-call">(.*?)<\/span><label/g)].map((match) =>
-    (match[1] ?? "").replace(/<[^>]+>/g, ""),
+  [...body.matchAll(/<span class="miko-ask-name miko-ask-call">(.*?)<\/span><label/g)].map(
+    (match) => (match[1] ?? "").replace(/<[^>]+>/g, ""),
   );
 
 describe("the card for rows asked ahead (INF-7339 piece 3)", () => {
@@ -164,7 +164,9 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
       h.supervisor.integrationAsks.askIntegration(taskId, ask);
     }
     const body = h.supervisor.cards.get(`integration-ask-${first?.id}`)?.body ?? "";
-    const tagged = [...body.matchAll(/data-miko-ask-row="([^"]+)"[\s\S]*?(?=data-miko-ask-row=|$)/g)]
+    const tagged = [
+      ...body.matchAll(/data-miko-ask-row="([^"]+)"[\s\S]*?(?=data-miko-ask-row=|$)/g),
+    ]
       .filter((match) => match[0].includes("miko-ask-joined"))
       .map((match) => match[1]);
     expect(tagged).toEqual(later.map((ask) => ask.id));

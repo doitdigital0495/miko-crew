@@ -70,7 +70,8 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
       await at(deviceId).set({ kind: "allowance-reader", accountId, command });
       return { ok: true as const };
     },
-    "miko:accounts:allowance-reader-check": (command, deviceId) => at(deviceId).checkReader(command),
+    "miko:accounts:allowance-reader-check": (command, deviceId) =>
+      at(deviceId).checkReader(command),
     "miko:accounts:budget": async (accountId, budget) => {
       await services.setBudget(accountId, budget);
       return { ok: true as const };

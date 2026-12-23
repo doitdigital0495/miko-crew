@@ -49,7 +49,7 @@ test("Cancel while Save reaches the server saves nothing, and lets the draft tha
     "miko:accounts:custom:save": () => SAVED,
     "miko:accounts:custom:cancel": { ok: true },
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);

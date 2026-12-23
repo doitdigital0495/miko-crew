@@ -19,7 +19,7 @@ export function NextKeysHint() {
   const [next, setNext] = useState<readonly NextKey[] | null>(null);
   const { panels } = useInstalledKeymap();
   const visual = useCardVisual((s) => s.frame !== null);
-  useEffect(() => window.infinitary.keyboard.onNext(setNext), []);
+  useEffect(() => window.mikocrew.keyboard.onNext(setNext), []);
   const first = next?.[0];
   if (!next || !first) return visual ? <VisualStrip /> : null;
   const system = thisDesktop().keys;

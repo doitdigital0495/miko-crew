@@ -23,13 +23,18 @@ export type KeptName = {
   readonly path?: RegExp;
   /** A catch-all for what is left, which a rename family wins over. */
   readonly broad?: true;
+  /** Never in a package: a test's names, which no build carries. */
+  readonly testsOnly?: true;
 };
+
+/** A file a build made, by its path in the package, where a rule's source path says nothing. */
+export type PackedFile = { readonly path: string };
 
 /** Files the script never edits: they name the project this one is based on, or old names on purpose. */
 export const HAND_WRITTEN: readonly { path: RegExp; why: string }[] = [
   { path: /^(LICENSE|NOTICE|CLA\.md)$/, why: "the license, its copyright line and its notice" },
   {
-    path: /^(README\.md|CONTRIBUTING\.md|PRIVACY\.md|docs\/fork-brand\.md|docs\/infinitary-rename\.md)$|^\.github\/ISSUE_TEMPLATE\//,
+    path: /^(README\.md|CONTRIBUTING\.md|PRIVACY\.md|docs\/fork-brand\.md|docs\/(miko-crew|infinitary)-rename\.md)$|^\.github\/ISSUE_TEMPLATE\//,
     why: "already written in Miko Crew's name, saying what it is based on",
   },
   {
@@ -77,9 +82,25 @@ export const KEPT: readonly KeptName[] = [
     why: "a command or a helper program's file name",
     until: "hidden-names",
   },
+  {
+    match: /infinitary-outlook-mcp\b|pipe\\+infinitary-run-/g,
+    why: "the Outlook connector's command, which saved connections and organizations' policies name, and the pipe a running command holds",
+    until: "hidden-names",
+  },
+  {
+    match: /mcp__infinitary__|infinitary-(env\.d\.ts|design\b)|@infinitary\/(ui|contracts)/g,
+    why: "names an older version's conversations, panels and workspaces hold, still read or tidied away",
+    until: "old-versions-gone",
+    path: /^(resources\/personal-workspace\/retired-skills\.json|src\/core\/(storage\/sessionReader|personal\/workspace)(\.test)?\.ts|tsconfig\.(node|web)\.json|(electron\.vite|vitest)\.config\.ts)$/,
+  },
+  {
+    match: /infinitary(?=: \{ (secretHeaders|defaultLevel|compaction)\b)/g,
+    why: "this app's own settings in a person's connection file",
+    until: "hidden-names",
+  },
   { match: /infinitary:\/\//g, why: "a join link, which older phones and computers open", until: "hidden-names" },
   { match: /refs\/infinitary[A-Za-z0-9/-]*/g, why: "git refs saved in people's repositories", until: "hidden-names" },
-  { match: /\.infinitary(-(artifacts|temp|source))?(?![A-Za-z])/g, why: "a folder or marker in people's projects", until: "hidden-names" },
+  { match: /(?<!\b(window|globalThis)\)?\??|\)\??)\.infinitary(-(artifacts|temp|source))?(?![A-Za-z])/g, why: "a folder or marker in people's projects", until: "hidden-names" },
   {
     match: /(?<![A-Za-z0-9])app\.infinitary\.secrets\.approve/g,
     why: "the secrets policy's id on Linux",
@@ -194,6 +215,7 @@ export const KEPT: readonly KeptName[] = [
     until: "never",
     path: /^tests\/|\.(test|spec|browser\.test|integration\.test)\.tsx?$|_test\.go$|\/(src\/(test|androidTest)|Tests|InfinitaryUITests|PhoneTestIdentity)\/|^scripts\/(evals|bench|board)\//,
     broad: true,
+    testsOnly: true,
   },
   {
     match: /(?<![A-Za-z0-9_-])infinitary(?![A-Za-z0-9_-])/g,
@@ -203,9 +225,27 @@ export const KEPT: readonly KeptName[] = [
   },
 ];
 
+/**
+ * What only a built package holds: a `whole` file is not read, and a `match`
+ * is allowed in the files `file` matches.
+ */
+export const PACKED: readonly (KeptName & { readonly file: RegExp; readonly whole?: true })[] = [
+  {
+    file: /(^|\/)(licenses\/[^/]+|LICENSE[^/]*|LICENSES[^/]*|NOTICE)$/,
+    whole: true,
+    match: /(?!)/g,
+    why: "the license files, which name the project this one is based on",
+    until: "never",
+  },
+];
+
 /** Lowercase names the script renames, each family by its shape. Everything else lowercase stays and is reported. */
 export const RENAMED: readonly RegExp[] = [
-  /\b(window|globalThis)\??\.infinitary\b/g,
+  // The window's API: window.infinitary, (window as Page).infinitary, and where it is defined or stood in for.
+  /(?<=\b(window|globalThis)\)?\??\.|\)\??\.)infinitary\b(?![/-])/g,
+  /(?<=(\b(window|globalThis), |\bexposeInMainWorld\()")infinitary(?=")/g,
+  /(?<=\bstubGlobal\("window", \{ |\bas (unknown as )?\{ )infinitary\b/g,
+  /\binfinitary(?=\??: (FirstmateApi|unknown|typeof |Partial<|\{( [a-z][A-Za-z]*: |$)))/gm,
   /__infinitaryHost|@infinitary\//g,
   /mcp_+infinitary(_+|\b)|\binfinitary_+(?=[a-z])|\binfinitary\/(?=report|[a-z]+_[a-z]+\b)/g,
   /infinitary-(design|env|code-names|rename|two-spellings|reads-both-names|one-time-move|repository-move|apps-move-docs|work-folder-move|status|run|link|command|labs-signed)\b/g,
@@ -214,7 +254,7 @@ export const RENAMED: readonly RegExp[] = [
   /infinitary(?=[A-Z])/g,
   // Slugs of headings, notes and pages: "remove-infinitary", "the-addresses-of-infinitarys-own-...".
   /\b(now|app-menu-names|reset|install|remove|get|one|restart|ambient|ambient-default-named|when|the|of|open|close|quit|update|signed-by)-infinitarys?(-[a-z]+)*\b/g,
-  /\binfinitarys?-(could-not|on-your|is|own|careful|identity|outlook-mcp|app-icon|sentence-lines|security-headers|language-redirects|sitemap|heading-ids|ui-plugin)(-[a-z]+)*\b/g,
+  /\binfinitarys?-(could-not|on-your|is|own|careful|identity|app-icon|sentence-lines|security-headers|language-redirects|sitemap|heading-ids|ui-plugin)(-[a-z]+)*\b/g,
   /(mkdtemp(Sync)?|scratchDir|scratch)\([^\n]*infinitary-/g,
 ];
 
@@ -240,9 +280,15 @@ export const isHandWritten = (path: string): boolean =>
   HAND_WRITTEN.some((each) => each.path.test(path));
 
 /** Each old name in a text, with the rule that keeps it or whether it is renamed. */
-export function namesIn(text: string, path: string): Name[] {
+export function namesIn(text: string, path: string, packed?: PackedFile): Name[] {
   if (!/infinitary/i.test(text)) return [];
-  const rules = KEPT.filter((rule) => !rule.path || rule.path.test(path));
+  // A bundle holds many source files' names in one, so a source path narrows nothing there.
+  const rules = packed
+    ? [
+        ...PACKED.filter((rule) => !rule.whole && rule.file.test(packed.path)),
+        ...KEPT.filter((rule) => !rule.testsOnly),
+      ]
+    : KEPT.filter((rule) => !rule.path || rule.path.test(path));
   const names: Name[] = [];
   for (const match of text.matchAll(WORD)) {
     const from = Math.max(0, match.index - AROUND);
@@ -271,8 +317,8 @@ export function namesIn(text: string, path: string): Name[] {
  * record's own key, INF-1234, is neither.
  */
 const SHORT: readonly RegExp[] = [
-  // inf:cards, <"inf:watch">, `inf:${name}`
-  /(?<![A-Za-z0-9_./-])inf(?=:(?:[a-z$<*{[(]))/g,
+  // inf:cards, <"inf:watch">, `inf:${name}`, /^inf:/
+  /(?<![A-Za-z0-9_./-])inf(?=:(?:[a-z$<*{[(/]))/g,
   // data-inf-action, --inf-gap, .inf-mono, "inf-scratch-", text/inf-held
   /(?<![A-Za-z0-9])inf(?=-(?:[a-z$<*{[(]|["'`]))/g,
   // dataset.infAction, infWriteIn, __infHost
@@ -281,17 +327,30 @@ const SHORT: readonly RegExp[] = [
   /(?<![A-Za-z0-9_-])inf(?=\/(?:[a-z0-9$<{*(]|["'`\s]|$))/gm,
   // window.inf, inf.action(...)
   /(?<=\b(?:window|globalThis)\??\.)inf\b/g,
+  // (window as { inf?: Bridge }).inf, (window).inf, /inf\.stage/
+  /(?<=\)\.)inf\b|(?<=\{ )inf(?=\?: )|(?<![A-Za-z0-9_$/-])inf(?=\\+\.(?:action|stage)\b)/g,
   /(?<![A-Za-z0-9_$/-])inf(?=\??\.(?:action|stage|expand|expanded|subscribe|picture|data|onTheme|fetch|onState|birthState|theme|state|store|onStore|name|id)\b)/g,
 ];
 
 /** Files whose short names are records of what older versions sent or of a library's own. */
 const KEPT_SHORT: readonly RegExp[] = [/^patches\//, /^pnpm-lock\.yaml$/];
 
+/**
+ * The names of a card's form fields, `until` old-versions-gone: a card opened
+ * in an older version, and an older window or phone, holds and sends them, so
+ * a renamed one would lose the person's answer. The classes and hooks beside
+ * them (`miko-build-row`) are drawn anew with each body and are renamed.
+ */
+const FIELD_NAME =
+  /^inf-(?:allow-|secret-allow-|accepted-gaps|standing-yes|build-always-|(?:build|run)-(?=["'`$[]|[0-9a-f]{6}))/;
+
 /** Where each short code name starts that the script renames. */
 export function shortNamesIn(text: string, path: string): number[] {
   if (!text.includes("inf") || KEPT_SHORT.some((rule) => rule.test(path))) return [];
   const found = new Set<number>();
-  for (const pattern of SHORT) for (const match of text.matchAll(pattern)) found.add(match.index);
+  for (const pattern of SHORT)
+    for (const match of text.matchAll(pattern))
+      if (!FIELD_NAME.test(text.slice(match.index, match.index + 24))) found.add(match.index);
   return [...found].sort((a, b) => a - b);
 }
 

@@ -109,7 +109,7 @@ const listRows = (page: Page) => page.locator("[data-card-list-resting]").getByR
 /** The stack's order as the window holds it: the core's order, never re-sorted (`reconcileStack`). */
 async function stackTitles(page: Page): Promise<string[]> {
   return page.evaluate(async () =>
-    (await window.infinitary.cards.list()).map((card: { title: string }) => card.title),
+    (await window.mikocrew.cards.list()).map((card: { title: string }) => card.title),
   );
 }
 

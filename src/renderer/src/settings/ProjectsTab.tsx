@@ -161,15 +161,15 @@ export function ProjectsTab() {
       // Open arrivals against both lists together. A repository-only result can
       // open a provisional page whose key changes when its project arrives.
       void Promise.all([
-        window.infinitary.repos.list(),
-        window.infinitary.projects.list().catch(() => undefined),
+        window.mikocrew.repos.list(),
+        window.mikocrew.projects.list().catch(() => undefined),
       ]).then(([nextRepos, nextProjects]) => {
         setRepos(nextRepos);
         if (nextProjects) setProjects(nextProjects);
       });
     };
     refresh();
-    const off = window.infinitary.events.on((event) => {
+    const off = window.mikocrew.events.on((event) => {
       if (event.type === "repo_setup" || event.type === "repo_unregistered") refresh();
       if (event.type === "repo_configured" && !writing.current.has(event.repoId)) refresh();
       if (event.type === "repo_runs_on" || event.type === "repo_batch") refresh();
@@ -180,7 +180,7 @@ export function ProjectsTab() {
       timers.current.clear();
       // Tab switch unmounts this section: flush pending patches so they land.
       void drainPendingPolicy(pending.current, (id, changes) =>
-        window.infinitary.repos.configure(id, changes),
+        window.mikocrew.repos.configure(id, changes),
       );
     };
   }, []);
@@ -193,13 +193,13 @@ export function ProjectsTab() {
     pending.current.delete(id);
     writing.current.add(id);
     void drainPendingPolicy(slice, (repoId, patch) =>
-      window.infinitary.repos.configure(repoId, patch).then(
+      window.mikocrew.repos.configure(repoId, patch).then(
         (updated) => {
           setRepos((current) => current.map((repo) => (repo.id === updated.id ? updated : repo)));
           return updated;
         },
         () => {
-          void window.infinitary.repos.list().then(setRepos);
+          void window.mikocrew.repos.list().then(setRepos);
         },
       ),
     ).finally(() => {
@@ -242,7 +242,7 @@ export function ProjectsTab() {
       setRepos((current) =>
         current.some((entry) => entry.id === repo.id) ? current : [...current, repo],
       );
-    void window.infinitary.projects.list().then(
+    void window.mikocrew.projects.list().then(
       (next) => {
         listIt();
         setProjects(next);
@@ -274,12 +274,12 @@ export function ProjectsTab() {
     setRepos((current) =>
       current.map((repo) => (repo.id === id ? { ...repo, runsOn: deviceId } : repo)),
     );
-    void window.infinitary.devices.runsOn(id, deviceId).then(
+    void window.mikocrew.devices.runsOn(id, deviceId).then(
       (updated) =>
         setRepos((current) => current.map((repo) => (repo.id === updated.id ? updated : repo))),
       (caught: unknown) => {
         setRunsOnError(caught instanceof Error ? caught.message : String(caught));
-        void window.infinitary.repos.list().then(setRepos);
+        void window.mikocrew.repos.list().then(setRepos);
       },
     );
   };
@@ -373,14 +373,14 @@ export function ProjectsTab() {
       onRemoved: (repoId) => {
         setRepos((current) => current.filter((one) => one.id !== repoId));
         setNotice(null);
-        void window.infinitary.projects.list().then(setProjects, () => undefined);
+        void window.mikocrew.projects.list().then(setProjects, () => undefined);
       },
       // The repository's page is now its new project's, with its tab chosen
       // and the move said in the panel.
       onMoved: (repoId, moved) => {
         void Promise.all([
-          window.infinitary.repos.list(),
-          window.infinitary.projects.list().catch(() => projects),
+          window.mikocrew.repos.list(),
+          window.mikocrew.projects.list().catch(() => projects),
         ]).then(([nextRepos, nextProjects]) => {
           setRepos(nextRepos);
           setProjects(nextProjects);
@@ -621,7 +621,7 @@ function ProjectsFolderLine({ folder }: { folder: ReturnType<typeof useProjectsF
   const saveTyped = () => {
     const path = typed?.trim();
     if (!path) return;
-    void save(() => window.infinitary.repos.setFolder(path)).then((saved) => {
+    void save(() => window.mikocrew.repos.setFolder(path)).then((saved) => {
       if (saved) setTyped(null);
     });
   };
@@ -633,10 +633,10 @@ function ProjectsFolderLine({ folder }: { folder: ReturnType<typeof useProjectsF
     }
     setChoosing(true);
     setPickError(null);
-    void window.infinitary.app
+    void window.mikocrew.app
       .chooseFolder(folder.value?.path)
       .then(
-        (picked) => (picked ? save(() => window.infinitary.repos.setFolder(picked)) : false),
+        (picked) => (picked ? save(() => window.mikocrew.repos.setFolder(picked)) : false),
         () => setPickError(m.settingsProjectsFolderPickerFailed()),
       )
       .finally(() => setChoosing(false));
@@ -644,7 +644,7 @@ function ProjectsFolderLine({ folder }: { folder: ReturnType<typeof useProjectsF
 
   const useDefault = () => {
     setPickError(null);
-    void save(() => window.infinitary.repos.setFolder(null));
+    void save(() => window.mikocrew.repos.setFolder(null));
   };
 
   const busy = choosing || folder.saving;
@@ -731,5 +731,5 @@ function ProjectsFolderLine({ folder }: { folder: ReturnType<typeof useProjectsF
 
 /** The projects folder as Settings last read it, shared by the rows and the folder line. */
 function useProjectsFolder() {
-  return useSettingSave(() => window.infinitary.repos.folder());
+  return useSettingSave(() => window.mikocrew.repos.folder());
 }

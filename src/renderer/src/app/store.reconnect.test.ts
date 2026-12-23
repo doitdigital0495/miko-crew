@@ -101,7 +101,7 @@ describe("changes coming back on for a window controlling another computer (docs
   it("takes down every line that said changes were off and keeps the words typed", () => {
     const lost = view("lost");
     const list = vi.fn(async () => []);
-    vi.stubGlobal("window", { infinitary: { cards: { list }, ...onceReads() } });
+    vi.stubGlobal("window", { mikocrew: { cards: { list }, ...onceReads() } });
     useShellStore.setState({
       thisMac: lost,
       inputText: "ship it",
@@ -130,7 +130,7 @@ describe("changes coming back on for a window controlling another computer (docs
   // INF-3808: the same refused notes read held the Version row at "Reading the version…".
   it("asks again what it asked once - the notes, Devices and Secrets - once that computer is back in reach", async () => {
     const reads = onceReads();
-    vi.stubGlobal("window", { infinitary: reads });
+    vi.stubGlobal("window", { mikocrew: reads });
     useShellStore.setState({
       thisMac: view("lost"),
       releaseNotes: null,
@@ -157,7 +157,7 @@ describe("changes coming back on for a window controlling another computer (docs
   // drop refused was never asked again.
   it("asks what it asked once again on the first mate's own computer each time its link comes back", async () => {
     const reads = onceReads();
-    vi.stubGlobal("window", { infinitary: reads });
+    vi.stubGlobal("window", { mikocrew: reads });
     let resynced = 0;
     const stop = onResync(() => {
       resynced += 1;
@@ -187,7 +187,7 @@ describe("changes coming back on for a window controlling another computer (docs
   // asked again, and a panel it could not mount stayed out.
   it("asks what it asked once again on a view each time its link comes back while it stays in reach", async () => {
     const reads = onceReads();
-    vi.stubGlobal("window", { infinitary: reads });
+    vi.stubGlobal("window", { mikocrew: reads });
     useShellStore.setState({
       thisMac: view("in-reach"),
       releaseNotes: null,
@@ -233,7 +233,7 @@ describe("changes coming back on for a window controlling another computer (docs
 });
 
 describe("reading everything again after a gap (docs/view.md)", () => {
-  let infinitary: {
+  let mikocrew: {
     cards: { list: ReturnType<typeof vi.fn>; thread: ReturnType<typeof vi.fn> };
     releaseNotes: { list: ReturnType<typeof vi.fn> };
     tasks: { board: ReturnType<typeof vi.fn> };
@@ -263,7 +263,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
       app: { firstRun: vi.fn(async () => Promise.reject(new Error("unreadable"))) },
       conversation: { lastTurn: vi.fn(async () => null) },
     };
-    vi.stubGlobal("window", { infinitary });
+    vi.stubGlobal("window", { mikocrew });
     resynced = 0;
     stopListening = onResync(() => {
       resynced += 1;
@@ -307,7 +307,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   // mate at once, its command search and Settings included, and needs no new
   // link once control is back on.
   it("forgets the first mate's cards and leaves Settings while its control is off, and reads the cards again once it is back", async () => {
-    vi.stubGlobal("window", { infinitary: { ...onceReads(), ...infinitary } });
+    vi.stubGlobal("window", { mikocrew: { ...onceReads(), ...infinitary } });
     useShellStore.setState({ view: "settings" });
 
     state().applyThisMac({ ...view("lost", 2), controlOff: true });
@@ -384,7 +384,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   // INF-13019: a re-read that failed after a Mac woke left the stack unloaded,
   // so the window reported no sighting until the next reload catch-up.
   it("reads the cards again when the link comes back after a failed read, within grace too", async () => {
-    vi.stubGlobal("window", { infinitary: { ...onceReads(), ...infinitary } });
+    vi.stubGlobal("window", { mikocrew: { ...onceReads(), ...infinitary } });
     infinitary.cards.list.mockImplementationOnce(async () => {
       throw new Error("the link dropped");
     });
@@ -406,7 +406,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   });
 
   it("reads the cards again once the other computer is back in reach after a failed read", async () => {
-    vi.stubGlobal("window", { infinitary: { ...onceReads(), ...infinitary } });
+    vi.stubGlobal("window", { mikocrew: { ...onceReads(), ...infinitary } });
     infinitary.cards.list.mockImplementationOnce(async () => {
       throw new Error("out of reach");
     });

@@ -119,7 +119,6 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | How to get it (an ask for a secret) | So bekommst du es | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | Hub | |
 | idle (a count under Working) | im Leerlauf | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
-| Miko Crew | Miko Crew | Never translated. |
 | intake round (a docs site guide) | Eingangsrunde | A scheduled task that reads new issues and pull requests and drafts replies; "Eingang" as in an inbox of what arrived. |
 | Integrations | Integrationen | The Settings section; one of them is "eine Integration". |
 | Intelligence | Intelligenz | |
@@ -150,6 +149,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Merges on its own | Führt selbst zusammen | |
 | message box | Nachrichtenfeld | |
 | middle half (Usage, Cost per task) | mittlere Hälfte | The band between the quarter and three-quarter marks of a week's tasks. |
+| Miko Crew | Miko Crew | Never translated. |
 | milestone (of issues) | Meilenstein | |
 | model | Modell | |
 | Models board | Modelltafel | The board of models under Intelligenz in the settings. |

@@ -44,7 +44,7 @@ export type TaskPinner = (
 ) => Promise<PanelMoveResult>;
 
 const pinForReal: TaskPinner = (taskId, pinned, from) =>
-  window.infinitary.task.pin(taskId, pinned, from);
+  window.mikocrew.task.pin(taskId, pinned, from);
 
 const runSchema = z.strictObject({
   taskId: z.string().min(1).max(64),
@@ -61,7 +61,7 @@ export type TaskRunner = (
 ) => Promise<PanelMoveResult>;
 
 const runForReal: TaskRunner = (taskId, op, review, from) =>
-  window.infinitary.task.run(taskId, op, review, from);
+  window.mikocrew.task.run(taskId, op, review, from);
 
 /**
  * `PanelProps.tasks` for one page of `panel`, its title naming it on the

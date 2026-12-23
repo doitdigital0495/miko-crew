@@ -73,7 +73,7 @@ async function joinByItsAddress(page: Page, sshd: SshServer): Promise<void> {
 async function listsJoined(pro: LaunchedApp, name: string): Promise<void> {
   await expect
     .poll(async () =>
-      (await pro.page.evaluate(() => window.infinitary.devices.list())).find(
+      (await pro.page.evaluate(() => window.mikocrew.devices.list())).find(
         (device) => device.name === name,
       ),
     )
@@ -165,7 +165,7 @@ test("a first launch beside the command its window started joins another compute
     const { page } = air;
     // The window stands beside the command it started, which welcomes it, which on a busy
     // runner takes seconds, before the person asks anything of it.
-    expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+    expect(await page.evaluate(() => window.mikocrew.devices.thisMac())).toMatchObject({
       role: "home",
       byCommand: true,
     });
@@ -173,7 +173,7 @@ test("a first launch beside the command its window started joins another compute
       .poll(
         () =>
           page.evaluate(() =>
-            window.infinitary.devices.list().then(
+            window.mikocrew.devices.list().then(
               () => true,
               () => false,
             ),

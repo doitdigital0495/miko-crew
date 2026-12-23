@@ -125,7 +125,7 @@ test("an automation saved by keys runs at each of its times a day", async () => 
 
   const specs = () =>
     page.evaluate(async () =>
-      (await window.infinitary.automation.list()).rules.map((rule) => [rule.state, rule.spec]),
+      (await window.mikocrew.automation.list()).rules.map((rule) => [rule.state, rule.spec]),
     );
   const every = (alsoAt: { hour: number; minute: number }[]) => [
     "enabled",
@@ -134,7 +134,7 @@ test("an automation saved by keys runs at each of its times a day", async () => 
   await expect.poll(specs).toEqual([every(three)]);
 
   const id = await page.evaluate(
-    async () => (await window.infinitary.automation.list()).rules[0]?.id ?? "",
+    async () => (await window.mikocrew.automation.list()).rules[0]?.id ?? "",
   );
   const row = tab.locator(`[data-automation-row="${id}"]`);
   await expect(row).toBeVisible();

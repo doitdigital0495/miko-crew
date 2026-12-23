@@ -141,8 +141,7 @@ function tracking(userDataDir: string) {
   }
 }
 
-const stack = (page: Page) =>
-  page.evaluate(() => window.infinitary.cards.list()) as Promise<Card[]>;
+const stack = (page: Page) => page.evaluate(() => window.mikocrew.cards.list()) as Promise<Card[]>;
 
 test("an upgrade puts one release note on top of the stack, a restart keeps it, and a closed one stays closed", async () => {
   const userDataDir = scratchDir("infinitary-release-notes-");
@@ -230,7 +229,7 @@ test("an upgrade puts one release note on top of the stack, a restart keeps it, 
     const launched = await launchApp({ userDataDir, withMockProvider: true, env });
     try {
       await expect
-        .poll(() => launched.page.evaluate(() => window.infinitary.app.healthcheck()))
+        .poll(() => launched.page.evaluate(() => window.mikocrew.app.healthcheck()))
         .toMatchObject({ ok: true });
       expect(await stack(launched.page)).toEqual([]);
     } finally {
@@ -249,15 +248,13 @@ test("a first installation that needs no setup shows no note and records its ver
   });
   try {
     await expect
-      .poll(() => launched.page.evaluate(() => window.infinitary.app.healthcheck()))
+      .poll(() => launched.page.evaluate(() => window.mikocrew.app.healthcheck()))
       .toMatchObject({ ok: true });
     expect(await stack(launched.page)).toEqual([]);
-    expect(await launched.page.evaluate(() => window.infinitary.releaseNotes.list())).toMatchObject(
-      {
-        version: VERSION,
-        notes: [],
-      },
-    );
+    expect(await launched.page.evaluate(() => window.mikocrew.releaseNotes.list())).toMatchObject({
+      version: VERSION,
+      notes: [],
+    });
   } finally {
     await launched.close();
   }

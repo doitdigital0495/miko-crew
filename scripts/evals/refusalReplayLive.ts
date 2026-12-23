@@ -133,7 +133,7 @@ export async function replayOnce(
       settingSources: [],
       strictMcpConfig: true,
       systemPrompt: fork.system,
-      mcpServers: { infinitary: claudeToolServer(tools) } as never,
+      mcpServers: { mikocrew: claudeToolServer(tools) } as never,
       model: input.model,
       ...(fork.effort ? { effort: fork.effort as never } : {}),
       maxTurns: MAX_TURNS,

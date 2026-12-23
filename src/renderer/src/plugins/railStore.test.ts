@@ -11,7 +11,7 @@ import { railStore } from "./railStore";
 function installCore() {
   const core = { layout: DEFAULT_LAYOUT as Layout };
   vi.stubGlobal("window", {
-    infinitary: {
+    mikocrew: {
       settings: {
         setLayout: (layout: Layout) => {
           core.layout = layout;
@@ -95,7 +95,7 @@ describe("railStore", () => {
 
   it("survives a core that refuses the write", () => {
     vi.stubGlobal("window", {
-      infinitary: { settings: { setLayout: () => Promise.reject(new Error("no core")) } },
+      mikocrew: { settings: { setLayout: () => Promise.reject(new Error("no core")) } },
     });
     railStore.toggleCollapsed("activity");
     expect(railStore.isCollapsed("activity")).toBe(false);

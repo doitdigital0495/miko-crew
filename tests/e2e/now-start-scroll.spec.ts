@@ -56,7 +56,7 @@ test("sequential pointer Starts keep the backlog in view; keyboard Start reveals
     await resizeWindow(app, page, { width: 1280, height: 800 });
     await expandDock(page, "now");
     await openGroup(page, "backlog");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const key = (id: string) => board.tasks.find((task) => task.id === id)?.key as string;
     const frame = nowFrame(page);
     const scroller = page.locator('[data-side-panel="now"] [data-side-panel-body]');
@@ -65,7 +65,7 @@ test("sequential pointer Starts keep the backlog in view; keyboard Start reveals
     // INF-2395: record the actual dispatch behind each group transition,
     // not just the drawing that previously remained queued after Start.
     const started = async (n: number) => {
-      const task = await page.evaluate((id) => window.infinitary.tasks.detail(id), `scroll-${n}`);
+      const task = await page.evaluate((id) => window.mikocrew.tasks.detail(id), `scroll-${n}`);
       expect(task.status).toBe("active");
       expect(task.events.filter((event) => event.kind === "dispatched")).toHaveLength(1);
       return { id: task.id, status: task.status, group: await nowRowGroup(page, key(task.id)) };

@@ -475,7 +475,7 @@ test("ambient music pauses while the screen is locked and plays again at the unl
     await expect(away).toHaveAttribute("aria-checked", "false");
     await lockScreen(app, true);
     // Every push the lock sent this window has arrived once the fence resolves.
-    await page.evaluate(() => window.infinitary.app.fence());
+    await page.evaluate(() => window.mikocrew.app.fence());
     expect(await player(page)).toBe("playing");
     expect(await playingStyle(page)).toBe(DEFAULT_AMBIENT_STYLE);
     await lockScreen(app, false);

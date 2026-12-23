@@ -262,9 +262,9 @@ describe("a computer's sign-ins view", () => {
         "Mac mini has no account with that id.",
       );
       await expect(signIns.keepGoing(MINI.id, "acct-codex", true)).resolves.toEqual({ ok: true });
-      expect(ask.mock.calls.filter(([, channel]) => channel === "miko:sign-ins:keep-going")).toEqual(
-        [[MINI.id, "miko:sign-ins:keep-going", [{ accountId: "acct-codex", on: true }]]],
-      );
+      expect(
+        ask.mock.calls.filter(([, channel]) => channel === "miko:sign-ins:keep-going"),
+      ).toEqual([[MINI.id, "miko:sign-ins:keep-going", [{ accountId: "acct-codex", on: true }]]]);
     } finally {
       signIns.dispose();
     }
@@ -447,9 +447,9 @@ describe("a computer's sign-ins view", () => {
 
       const failed = signIns.redeemSavedReset(MINI.id, "acct-codex", false);
       await vi.waitFor(() =>
-        expect(ask.mock.calls.filter(([, c]) => c === "miko:sign-ins:use-saved-reset")).toHaveLength(
-          2,
-        ),
+        expect(
+          ask.mock.calls.filter(([, c]) => c === "miko:sign-ins:use-saved-reset"),
+        ).toHaveLength(2),
       );
       const [, , [second]] = ask.mock.calls
         .filter(([, channel]) => channel === "miko:sign-ins:use-saved-reset")

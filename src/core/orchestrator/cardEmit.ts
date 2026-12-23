@@ -8,7 +8,7 @@ import {
   type CardMutation,
   type CardWidth,
   FIRSTMATE_CARD_META,
-  MERGE_HELD_MARK,
+  holdsMerge,
   mergeEffectOf,
   onStage,
   type PastCard,
@@ -306,9 +306,7 @@ export class CardEmits {
     written: OwnCardWrite = {},
   ): string {
     // Only the host writes a merge card's held line (INF-4031); an authored body never carries one.
-    let input = raw.body.includes(MERGE_HELD_MARK)
-      ? { ...raw, body: withoutHeldMark(raw.body) }
-      : raw;
+    let input = holdsMerge(raw.body) ? { ...raw, body: withoutHeldMark(raw.body) } : raw;
     // The two structural checks every emit boundary holds (P1): the host's
     // own effect is no agent's to declare, and a settle effect must know
     // its task or the button can settle nothing. Each lint already refuses

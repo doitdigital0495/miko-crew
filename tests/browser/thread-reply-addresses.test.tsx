@@ -52,6 +52,8 @@ test("an address in a card's thread reply opens on the captain's own press, and 
   await userEvent.click(link);
   link.focus();
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("miko:app:open-external")).toEqual([[ADDRESS], [ADDRESS]]);
+  await expect
+    .poll(() => bridge.requests("miko:app:open-external"))
+    .toEqual([[ADDRESS], [ADDRESS]]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

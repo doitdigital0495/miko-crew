@@ -377,7 +377,7 @@ export const liveValidationSchema = z.object({
 });
 export type LiveValidation = z.infer<typeof liveValidationSchema>;
 /** INF-1824: the host-drawn checklist's field, whose ticked values are the gaps the captain accepts. */
-export const VALIDATION_GAPS_FIELD = "miko-accepted-gaps";
+export const VALIDATION_GAPS_FIELD = "inf-accepted-gaps";
 export const LIVE_VALIDATION_WORDS = {
   demonstrated: "Demonstrated for this version",
   noSurface: "No running surface",

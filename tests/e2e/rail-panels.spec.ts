@@ -109,7 +109,7 @@ test("every feed line the core writes reaches the frame, in order, with the newe
     reportLine(page, key).filter({ hasText: reportSummary(MOCK_COMPLETION_TEXT) }),
   ).toBeVisible({ timeout: 30_000 });
 
-  const core = await page.evaluate(() => window.infinitary.feed.recent());
+  const core = await page.evaluate(() => window.mikocrew.feed.recent());
   await expect.poll(() => feedRows(page)).toEqual(core.map((line) => line.text));
   await expect.poll(() => feedPinned(page)).toBe("pinned");
 
@@ -149,7 +149,7 @@ test("two hundred persisted lines come back at boot with the newest in view, and
   await expect(feedLine(page, seededLine(RETAINED_LINES - 1))).toBeVisible({
     timeout: 15_000,
   });
-  const boot = await page.evaluate(() => window.infinitary.feed.recent());
+  const boot = await page.evaluate(() => window.mikocrew.feed.recent());
   await expect.poll(() => feedRows(page)).toEqual(boot.map((line) => line.text));
   await expect.poll(() => feedPinned(page)).toBe("pinned");
   const { render } = await measures(page);
@@ -165,7 +165,7 @@ test("two hundred persisted lines come back at boot with the newest in view, and
   await input.press("Enter");
   const said = { type: "user_turn", text: "hello there" } as const;
   await expect(feedLineOf(page, said)).toBeVisible({ timeout: 10_000 });
-  const core = await page.evaluate(() => window.infinitary.feed.recent());
+  const core = await page.evaluate(() => window.mikocrew.feed.recent());
   expect(core.at(-1)?.text).toBe(feedLineFrom(said)?.text);
   await expect.poll(() => feedRows(page)).toEqual(core.map((line) => line.text));
   await expect.poll(() => feedPinned(page)).toBe("pinned");

@@ -67,7 +67,7 @@ test("a Mac joins with a link made from Firstmate's card, and Remove cuts it off
     await ask(page, "device-invite", { name: "MacBook Air" });
     const make = page.getByRole("button", { name: "Make a link", exact: true });
     await expect(make).toBeVisible();
-    const offered = await page.evaluate(() => window.infinitary.cards.list());
+    const offered = await page.evaluate(() => window.mikocrew.cards.list());
     expect(JSON.stringify(offered)).not.toContain(PAIRING_LINK_PREFIX);
     await waitForFirstmateIdle(page);
     await make.click();
@@ -86,7 +86,7 @@ test("a Mac joins with a link made from Firstmate's card, and Remove cuts it off
     await expect(claimLink(link, { ...AT_FIRST_LAUNCH, name: "Again" })).rejects.toThrow();
 
     const airListed = async () =>
-      (await page.evaluate(() => window.infinitary.devices.list())).find(
+      (await page.evaluate(() => window.mikocrew.devices.list())).find(
         (device) => device.id === air.deviceId,
       );
     await expect(airRow).toHaveAttribute("data-controlling", "");
@@ -140,12 +140,12 @@ test("a Mac joins with a link made from Firstmate's card, and Remove cuts it off
     await removeMini.click();
     expect(await miniConnection.closed).toBe(CONNECTION_CLOSE.unpaired);
     await expect(page.locator(`[data-device-select="${mini.deviceId}"]`)).toHaveCount(0);
-    expect(await page.evaluate(() => window.infinitary.devices.list())).toEqual([]);
+    expect(await page.evaluate(() => window.mikocrew.devices.list())).toEqual([]);
 
     // Nothing the captain can read back, and nothing saved, holds a link.
     const readable = JSON.stringify([
-      await page.evaluate(() => window.infinitary.cards.list()),
-      await page.evaluate(() => window.infinitary.tasks.board()),
+      await page.evaluate(() => window.mikocrew.cards.list()),
+      await page.evaluate(() => window.mikocrew.tasks.board()),
     ]);
     expect(readable).not.toContain(PAIRING_LINK_PREFIX);
     for (const code of codes) expect(readable).not.toContain(code);
@@ -170,7 +170,7 @@ test("a device says what it is when it connects, and Devices names a phone a pho
   try {
     const { page } = app;
     const joined = async (name: string) => {
-      const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+      const { link } = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
       return claimLink(link, { ...AT_FIRST_LAUNCH, name });
     };
     const pocket = await joined("Pocket");
@@ -182,7 +182,7 @@ test("a device says what it is when it connects, and Devices names a phone a pho
     connections.push(await connectClient(quiet));
 
     const listed = async (id: string) =>
-      (await page.evaluate(() => window.infinitary.devices.list())).find(
+      (await page.evaluate(() => window.mikocrew.devices.list())).find(
         (device) => device.id === id,
       );
     await expect
@@ -213,12 +213,12 @@ test("an Android phone that joins is listed as a phone that does not run work", 
   const app = await launchApp({});
   try {
     const { page } = app;
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const { link } = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const phone = await claimLink(link, { kind: "mac", name: "Test Pixel", system: "android" });
     expect(phone.kind).toBe("view");
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.devices.list())).find(
+        (await page.evaluate(() => window.mikocrew.devices.list())).find(
           (device) => device.id === phone.deviceId,
         ),
       )
@@ -251,13 +251,13 @@ test("a phone joins as a view whichever link it used, and this Mac announces whi
     const { page } = app;
     // Nothing is announced with no phone on the list.
     expect(asked().filter((line) => line.startsWith("-R"))).toEqual([]);
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const { link } = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     // INF-64 piece 2: the first phone can find the Mac before it is on the list.
     await expect.poll(() => asked().filter((line) => line.startsWith("-R"))).toHaveLength(1);
     // A phone says no macOS user and no window: only that it runs iOS.
     const phone = await claimLink(link, { kind: "mac", name: "Kun's iPhone", system: "ios" });
     expect(phone.kind).toBe("view");
-    const listed = (await page.evaluate(() => window.infinitary.devices.list())).find(
+    const listed = (await page.evaluate(() => window.mikocrew.devices.list())).find(
       (device) => device.id === phone.deviceId,
     );
     expect(listed).toMatchObject({ kind: "view", system: "ios" });

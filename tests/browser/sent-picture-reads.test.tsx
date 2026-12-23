@@ -25,7 +25,7 @@ type Asked = {
   fail: () => void;
 };
 
-const bridge = window as unknown as { infinitary?: unknown };
+const bridge = window as unknown as { mikocrew?: unknown };
 const before = bridge.infinitary;
 let mounted: (() => void) | undefined;
 

@@ -80,28 +80,28 @@ test("an approving Mac's window allows a shared card's ticked rows with one pres
       LABEL,
     );
 
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     air = await launchSecrets({
       approver: Buffer.from(JSON.stringify(own)),
       env: { INFINITARY_DEVICE_NAME: AIR },
     });
     const win = air;
     await win.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(win.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
       "in-reach",
       { timeout: 30_000 },
     );
-    const paired = (await pro.page.evaluate(() => window.infinitary.devices.list())).find(
+    const paired = (await pro.page.evaluate(() => window.mikocrew.devices.list())).find(
       ({ name }) => name === AIR,
     );
     if (!paired) throw new Error("The home did not list the linked window");
 
     await test.step("the window's key is enrolled on the home", async () => {
       await pro.page.evaluate(
-        (id) => window.infinitary.secrets.action({ kind: "ask-phone", paired: id }),
+        (id) => window.mikocrew.secrets.action({ kind: "ask-phone", paired: id }),
         paired.id,
       );
       await pressKey(
@@ -113,7 +113,7 @@ test("an approving Mac's window allows a shared card's ticked rows with one pres
       );
       await expect
         .poll(async () =>
-          (await pro.page.evaluate(() => window.infinitary.secrets.view())).devices.map(
+          (await pro.page.evaluate(() => window.mikocrew.secrets.view())).devices.map(
             ({ device }) => device,
           ),
         )

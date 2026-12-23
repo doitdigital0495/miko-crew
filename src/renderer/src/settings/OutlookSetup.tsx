@@ -175,7 +175,7 @@ export function OutlookSetup({
                 variant="secondary"
                 size="sm"
                 data-integration-outlook-page=""
-                onClick={() => void window.infinitary.app.openExternal(OUTLOOK_ENTRA_REGISTER_PAGE)}
+                onClick={() => void window.mikocrew.app.openExternal(OUTLOOK_ENTRA_REGISTER_PAGE)}
               >
                 {m.integrationsOutlookSetupOpenEntra()}
               </Button>

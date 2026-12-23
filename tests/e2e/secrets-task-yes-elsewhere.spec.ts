@@ -92,8 +92,8 @@ test("Allow for this task on a computer that runs work covers the task's later r
   expect(put).toMatchObject({ saved: ENTRY.ref });
   const { repo } = await page.evaluate(
     async ({ path, device }) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-      await window.infinitary.devices.runsOn(result.repo.id, device);
+      const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+      await window.mikocrew.devices.runsOn(result.repo.id, device);
       return result;
     },
     { path: projectWithOrigin(), device: deviceId },

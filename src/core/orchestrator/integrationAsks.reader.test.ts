@@ -377,7 +377,9 @@ describe("a reword on a reader's full approval card", () => {
   };
   const rowsOn = (h: Awaited<ReturnType<typeof fullCard>>["h"], id: string) =>
     [
-      ...(h.supervisor.cards.get(id)?.body ?? "").matchAll(/data-miko-(?:ask|build)-row="([^"]+)"/g),
+      ...(h.supervisor.cards.get(id)?.body ?? "").matchAll(
+        /data-miko-(?:ask|build)-row="([^"]+)"/g,
+      ),
     ].map((m) => m[1]);
 
   it("sends a ticked reply on its own card's click, though its issue's offer row waits on a later card", async () => {

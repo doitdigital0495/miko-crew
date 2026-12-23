@@ -359,6 +359,8 @@ class PhoneSession(
     private var welcomes = 0
     private var welcomeSeq = 0
     private var epoch: String? = null
+    /** Whether the connected computer reads this phone's channel names (`PhoneChannel`), as its welcome says. */
+    private var homeReadsOwn = true
     private var sequence = 0
     private var nextId = 0
     private val pending = mutableMapOf<Int, String>()
@@ -722,7 +724,7 @@ class PhoneSession(
             "as" to JsonPrimitive("view"),
             "viewFloor" to JsonPrimitive(PhoneContract.viewFloor),
             "system" to JsonPrimitive(PinnedTransport.SYSTEM),
-            "spellings" to JsonArray(listOf(JsonPrimitive("inf"))),
+            "spellings" to JsonArray(PhoneChannel.SPELLINGS.map(::JsonPrimitive)),
             "changes" to JsonArray(HELLO_CHANGES.map(::JsonPrimitive)),
         )
         epoch?.let { fields["cursor"] = PhoneJson.obj("epoch" to JsonPrimitive(it), "seq" to JsonPrimitive(sequence)) }
@@ -826,6 +828,7 @@ class PhoneSession(
         if (catchUp == "reload") { sequence = seq; caughtUp = false; owed.clear(); unprime() }
         _access.value = if (frame["access"].text == "full") "full" else "read"
         this.epoch = epoch
+        homeReadsOwn = PhoneChannel.readsOwn(frame)
         welcomeSeq = seq
         if (catchUp == "replay" && seq > sequence) held = HeldCatchUp(syncedCards, syncedBoard?.seq ?: -1)
         welcomes += 1
@@ -1130,8 +1133,10 @@ class PhoneSession(
         val args = if (channel == PhoneRequest.`board`.raw && homeLeavesClosed && !closedRowsWanted) {
             JsonArray(listOf(PhoneJson.obj("closed" to JsonPrimitive(false))))
         } else JsonArray(emptyList())
-        send(PhoneJson.obj("t" to JsonPrimitive("invoke"), "id" to JsonPrimitive(nextId), "channel" to JsonPrimitive(channel), "args" to args), socket)
+        send(PhoneJson.obj("t" to JsonPrimitive("invoke"), "id" to JsonPrimitive(nextId), "channel" to JsonPrimitive(asRead(channel)), "args" to args), socket)
     }
+
+    private fun asRead(channel: String) = if (homeReadsOwn) channel else PhoneChannel.older(channel)
 
     private fun send(value: JsonObject, socket: PhoneSocket) = socket.send(PhoneJson.write(value))
 
@@ -1519,7 +1524,7 @@ class PhoneSession(
         }
         nextId += 1
         val id = nextId
-        val text = PhoneJson.write(PhoneJson.obj("t" to JsonPrimitive("invoke"), "id" to JsonPrimitive(id), "channel" to JsonPrimitive(channel), "args" to JsonArray(args)))
+        val text = PhoneJson.write(PhoneJson.obj("t" to JsonPrimitive("invoke"), "id" to JsonPrimitive(id), "channel" to JsonPrimitive(asRead(channel)), "args" to JsonArray(args)))
         if (overLimit(text, minOf(PhoneContract.maxFrameBytes, PhoneSocket.MOST_BYTES))) throw PhoneError.Refused(PhoneMessages.`phoneComposerTooLong`())
         return suspendCancellableCoroutine { continuation ->
             calls[id] = changes to continuation

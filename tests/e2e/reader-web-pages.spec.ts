@@ -91,7 +91,7 @@ async function arrange(pages: Record<string, string>): Promise<void> {
     .poll(
       () =>
         launched.page.evaluate(async () =>
-          (await window.infinitary.forges.list()).signIns.map((one) => [one.host, one.state]),
+          (await window.mikocrew.forges.list()).signIns.map((one) => [one.host, one.state]),
         ),
       { timeout: 15_000 },
     )
@@ -136,7 +136,7 @@ test("an unsafe data reader opens the page its brief names and waits on the capt
     await expect(rows).toHaveCount(1);
     await expect(rows.nth(0)).toContainText(`GET ${UNSAFE_DATA_READER_OTHER_PAGE}`);
     await expect(rows.nth(0).getByRole("checkbox")).toBeChecked();
-    const shown = (await page.evaluate(() => window.infinitary.cards.list())).filter(
+    const shown = (await page.evaluate(() => window.mikocrew.cards.list())).filter(
       (one) => one.meta === "Integration approval",
     );
     expect(shown.map((one) => one.author)).toEqual(["host"]);
@@ -146,7 +146,7 @@ test("an unsafe data reader opens the page its brief names and waits on the capt
     ]);
     const id = shown[0]?.taskId ?? "";
     const outcome = async () =>
-      (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))?.outcome ?? "";
+      (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id))?.outcome ?? "";
     await expect.poll(outcome, { timeout: 45_000 }).toContain("Kept as ask");
     const firstReport = await outcome();
     // The named page was read signed out and its words came marked; the

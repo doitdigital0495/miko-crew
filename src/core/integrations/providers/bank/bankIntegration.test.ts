@@ -364,9 +364,7 @@ describe("BankIntegration over PA-80 stand-in Enable Banking with real Secrets c
 
     const prepared = await service.bank.prepare();
     expect(prepared.redirectUrl).toBe(BANK_DEFAULT_REDIRECT_URL);
-    expect(new X509Certificate(prepared.certificate).subject).toContain(
-      "Miko Crew Enable Banking",
-    );
+    expect(new X509Certificate(prepared.certificate).subject).toContain("Miko Crew Enable Banking");
 
     // Private key is inside real ProtectedSecrets as a hidden non-discoverable entry.
     const entries = await secrets.entries();

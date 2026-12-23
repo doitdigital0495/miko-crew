@@ -33,7 +33,8 @@ const underCursor = () =>
     el.style.visibility = "";
     return {
       mark:
-        under?.closest("[data-miko-tradeoff-pick]")?.getAttribute("data-miko-tradeoff-pick") ?? null,
+        under?.closest("[data-miko-tradeoff-pick]")?.getAttribute("data-miko-tradeoff-pick") ??
+        null,
       height: Number.parseFloat(el.style.height),
     };
   });

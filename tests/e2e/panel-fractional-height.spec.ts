@@ -67,7 +67,7 @@ test("fractional-height installed panels stop resizing, show all of their docume
         .getByRole("button", { name: button, exact: true })
         .evaluate((el) => (el as HTMLElement).click());
       if (name === "shrunk") {
-        await page.evaluate(() => window.infinitary.settings.setAppearance({ theme: "light" }));
+        await page.evaluate(() => window.mikocrew.settings.setAppearance({ theme: "light" }));
         await expect(frame.locator(":root")).toHaveAttribute("data-theme", "light");
       }
       if (name === "tall") {

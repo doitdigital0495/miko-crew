@@ -373,7 +373,7 @@ describe("an Antigravity crewmate", () => {
     expect((created?.params as { mcpServers: unknown[] } | undefined)?.mcpServers).toEqual([
       {
         type: "http",
-        name: "infinitary",
+        name: "mikocrew",
         url: expect.stringMatching(/^http:\/\/127\.0\.0\.1:\d+\/mcp$/),
         headers: [{ name: "Authorization", value: "(present)" }],
       },
@@ -381,7 +381,7 @@ describe("an Antigravity crewmate", () => {
     // Intent: the approved plan lets the app name its server eager only when the
     // program hides its tools behind call_mcp_tool, which the 1.5.27 program did.
     expect((created?.params as { _meta?: unknown } | undefined)?._meta).toEqual({
-      antigravity: { eagerMcpServers: ["infinitary"] },
+      antigravity: { eagerMcpServers: ["mikocrew"] },
     });
 
     await session.prompt("Run the tests and note the result.");

@@ -69,7 +69,7 @@ function notify(): void {
  * static render, where the in-memory record is the whole of the session.
  */
 function persist(next: Layout, moved?: string): void {
-  const settings = globalThis.window?.infinitary?.settings;
+  const settings = globalThis.window?.mikocrew?.settings;
   if (!settings) return;
   // Once there is an arrangement, every write carries it; a home built
   // before the arrangement refuses such a write, and the record here still

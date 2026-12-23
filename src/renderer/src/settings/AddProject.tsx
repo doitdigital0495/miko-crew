@@ -81,7 +81,7 @@ export function AddProject({
   useEffect(() => {
     if (!there || into) return;
     let live = true;
-    void window.infinitary.app
+    void window.mikocrew.app
       .healthcheck()
       .then((home) => {
         if (live)
@@ -95,16 +95,16 @@ export function AddProject({
   const offersChoices = !into && (!there || homeTakesChoices);
   useEffect(() => {
     const refresh = () =>
-      void window.infinitary.forges
+      void window.mikocrew.forges
         .list()
         .then(setForges)
         .catch(() => undefined);
     refresh();
     const refreshFolder = () =>
-      void window.infinitary.repos.folder().then((value) => setFolder(value.path));
+      void window.mikocrew.repos.folder().then((value) => setFolder(value.path));
     refreshFolder();
-    const offForges = window.infinitary.forges.onChange(setForges);
-    const offEvents = window.infinitary.events.on((event) => {
+    const offForges = window.mikocrew.forges.onChange(setForges);
+    const offEvents = window.mikocrew.events.on((event) => {
       if (event.type === "personalized") refreshFolder();
     });
     return () => {
@@ -123,7 +123,7 @@ export function AddProject({
       return;
     }
     setLoading(true);
-    void window.infinitary.forges
+    void window.mikocrew.forges
       .projects(host.host)
       .then(
         (listing) => {
@@ -156,7 +156,7 @@ export function AddProject({
     setError(null);
     setStatus(null);
     try {
-      const result = await window.infinitary.repos.setup(
+      const result = await window.mikocrew.repos.setup(
         into ? { ...spec, project: into.key } : taskKey ? { ...spec, key: taskKey } : spec,
         offersChoices ? accountChoices.map(({ account }) => account) : undefined,
       );
@@ -201,7 +201,7 @@ export function AddProject({
     setStatus(null);
     setBusy("folder");
     try {
-      const path = await window.infinitary.app.chooseFolder();
+      const path = await window.mikocrew.app.chooseFolder();
       if (path) await add({ kind: "adopt", path }, "folder");
     } catch {
       setError(m.settingsProjectsFolderPickerFailed());

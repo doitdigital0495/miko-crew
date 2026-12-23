@@ -595,7 +595,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:devices:set-ability": (deviceId, ability, on) =>
       setDeviceAbility(services, deviceId, ability, on, askingView()),
     // Answered in `Computers.foldAsked`, which knows the window that asked.
-    "miko:devices:fold": () => Promise.reject(new Error("Only a Mac's own window folds its entry.")),
+    "miko:devices:fold": () =>
+      Promise.reject(new Error("Only a Mac's own window folds its entry.")),
     "miko:devices:keep": (deviceId) => services.computers.keep(deviceId),
     "miko:devices:update-later": (deviceId) => services.computers.updateLater(deviceId),
     "miko:devices:restart": (deviceId) => services.computers.restart(deviceId),
@@ -1032,7 +1033,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     // The feed is a view (task-system P3): the record's own feed-worthy
     // timeline events merged with the few task-less activity lines.
-    "miko:feed:recent": (read) => namedFor(read, recentFeed(services.tasks, services.activity, 200)),
+    "miko:feed:recent": (read) =>
+      namedFor(read, recentFeed(services.tasks, services.activity, 200)),
 
     "miko:crew:counts": () => services.supervisor.facts.crewCounts(),
 
@@ -1052,7 +1054,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:tasks:crewmate:live": (taskId) =>
       services.crewLive.read(taskId, services.supervisor.facts.turnStartedAt(taskId)),
 
-    "miko:tasks:crewmate:result": (taskId, ref) => services.taskProtocol.crewmateResult(taskId, ref),
+    "miko:tasks:crewmate:result": (taskId, ref) =>
+      services.taskProtocol.crewmateResult(taskId, ref),
 
     "miko:tasks:crewmate:picture": (taskId, ref) =>
       services.taskProtocol.crewmatePicture(taskId, ref),
@@ -1597,7 +1600,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     const routed = () => {
       if (viewer && (actor ?? { kind: "captain" }).kind === "captain") {
         if (channel === "miko:cards:minimize") {
-          const [cardId, minimized, fromWindow] = parseInvokeRequest("miko:cards:minimize", rawArgs);
+          const [cardId, minimized, fromWindow] = parseInvokeRequest(
+            "miko:cards:minimize",
+            rawArgs,
+          );
           if (minimized) recordAside(cardId, fromWindow, viewer);
         } else if (channel === "miko:cards:close") {
           const [cardId, , fromWindow] = parseInvokeRequest("miko:cards:close", rawArgs);

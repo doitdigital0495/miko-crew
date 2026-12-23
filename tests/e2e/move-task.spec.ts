@@ -62,7 +62,7 @@ test("a signed-out crewmate's task moves to another provider by keys and goes on
   const key = await taskKey(page, TITLE);
   const taskId = (await page.evaluate(
     async (wanted) =>
-      (await window.infinitary.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
+      (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
     TITLE,
   )) as string;
 
@@ -72,7 +72,7 @@ test("a signed-out crewmate's task moves to another provider by keys and goes on
   const before = readSavedData(userDataDir, (db) => new TaskStore(db).get(taskId));
   expect(before?.model).toMatch(/^anthropic-claude\//);
   // The captain's words: the button names the model the task would run on.
-  const view = await page.evaluate(() => window.infinitary.models.slots());
+  const view = await page.evaluate(() => window.mikocrew.models.slots());
   const toName = modelNames([...view.models, ...view.byName])(FIRSTMATE_MODEL_KEY);
   const move = card.getByRole("button", { name: moveLabel(toName), exact: true });
   await expect(move).toBeVisible();

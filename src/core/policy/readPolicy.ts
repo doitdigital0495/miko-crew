@@ -114,10 +114,12 @@ export function policyPlacesFor(
     };
   }
   if (platform === "win32") {
+    // i18n-exempt: the folder an administrator keeps the policy in
     const fixed = win32.join(WINDOWS_PROGRAM_DATA, "Infinitary");
     const named = env.ProgramData || env.ALLUSERSPROFILE;
     const folders = [fixed];
     if (named) {
+      // i18n-exempt: the same folder, where the system names it
       const folder = win32.join(named, "Infinitary");
       if (folder.toLowerCase() !== fixed.toLowerCase()) folders.push(folder);
     }

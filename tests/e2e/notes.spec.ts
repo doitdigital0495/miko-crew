@@ -23,7 +23,7 @@ test("remember records a direction in Knowledge, the next turn carries it, and f
   await test.step("remember records a direction and the next turn carries it", async () => {
     await askFirstmate(page, REMEMBER_PROMPT_MARKER);
     const direction = await page.evaluate(
-      (id) => window.infinitary.plugins.read("knowledge.direction", { id }),
+      (id) => window.mikocrew.plugins.read("knowledge.direction", { id }),
       MOCK_NOTE.id,
     );
     expect(direction).toMatchObject({
@@ -48,7 +48,7 @@ test("remember records a direction in Knowledge, the next turn carries it, and f
     await expect
       .poll(async () => {
         const read = await page.evaluate(
-          (id) => window.infinitary.plugins.read("knowledge.direction", { id }),
+          (id) => window.mikocrew.plugins.read("knowledge.direction", { id }),
           MOCK_NOTE.id,
         );
         return read.state === "ready" && read.direction.retired;

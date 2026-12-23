@@ -34,7 +34,7 @@ test("a card for the first mate's own computer stays up on a Mac that controls i
   });
   let air: LaunchedApp | undefined;
   try {
-    const work = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+    const work = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
     const joined = await joinHome({
       text: work.link,
       dataDir: join(scratchDir("miko-crew-home-only-work-"), "work"),
@@ -44,26 +44,26 @@ test("a card for the first mate's own computer stays up on a Mac that controls i
     });
     if (!joined.ok) throw new Error(joined.reason);
     const value = { deviceId: joined.grant.deviceId };
-    const devices = await pro.page.evaluate(() => window.infinitary.devices.list());
+    const devices = await pro.page.evaluate(() => window.mikocrew.devices.list());
     const offer = offeredCard("standby-keep", value, devices, { standbys: [] });
     await askFirstmate(
       pro.page,
       APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action: "standby-keep", value }),
     );
     await handoverCard(pro.page, offer);
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
     const { page } = air;
     // Joining starts the window over as the other Mac's, so the call is not awaited in it.
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
       "in-reach",
     );
     const cardIn = async (app: LaunchedApp) =>
-      ((await app.page.evaluate(() => window.infinitary.cards.list())) as Card[]).find(
+      ((await app.page.evaluate(() => window.mikocrew.cards.list())) as Card[]).find(
         (card) => card.title === offer.title,
       );
 
@@ -80,7 +80,7 @@ test("a card for the first mate's own computer stays up on a Mac that controls i
       const open = shown?.actions.find((action) => action.default);
       const refused = await page.evaluate(
         ([cardId, actionId]) =>
-          window.infinitary.cards.act(cardId, actionId, "chrome").then(
+          window.mikocrew.cards.act(cardId, actionId, "chrome").then(
             () => "sent",
             (error: Error) => error.message,
           ),

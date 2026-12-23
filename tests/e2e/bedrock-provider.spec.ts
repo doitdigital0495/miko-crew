@@ -107,7 +107,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
         .filter((call) => !call.check)
         .every((call) => call.model === BEDROCK_MODEL && call.signed),
     ).toBe(true);
-    const account = (await page.evaluate(() => window.infinitary.accounts.list())).find(
+    const account = (await page.evaluate(() => window.mikocrew.accounts.list())).find(
       (row) => row.providerId === BEDROCK_PROVIDER_ID,
     );
     if (!account) throw new Error("The connected Bedrock key has no account row.");
@@ -121,7 +121,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
       let served = 0;
       await expect(async () => {
         const { row, spend } = await page.evaluate(async (id) => {
-          const snapshot = await window.infinitary.quota.refresh();
+          const snapshot = await window.mikocrew.quota.refresh();
           return {
             row: snapshot?.providers.find((entry) => entry.accountId === id),
             spend: snapshot?.spend?.find((entry) => entry.accountId === id),
@@ -201,7 +201,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
         .poll(
           () =>
             page.evaluate(async (title) => {
-              const cards = await window.infinitary.cards.list();
+              const cards = await window.mikocrew.cards.list();
               return cards.find((card) => card.title === title)?.body;
             }, FIRSTMATE_FAILURE_TITLE),
           { timeout: 5_000 + retrying },
@@ -216,7 +216,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
       await expect(input).toBeEnabled();
       await waitForFirstmateIdle(page);
       await expectSpend("not_measured", beforeRefusals);
-      const rows = await page.evaluate(() => window.infinitary.accounts.list());
+      const rows = await page.evaluate(() => window.mikocrew.accounts.list());
       expect(rows.find((row) => row.providerId === BEDROCK_PROVIDER_ID)?.cutOff?.class).not.toBe(
         "signed_out",
       );
@@ -224,7 +224,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     aws.refuse(undefined);
     await page.evaluate(
       (offering) =>
-        window.infinitary.models.setDecisions({
+        window.mikocrew.models.setDecisions({
           version: 1,
           answerer: { kind: "adapted", offering },
           egress: {},
@@ -269,7 +269,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
       `[data-account-row="${account.id}"] [data-account-spend="${account.id}"]`,
     );
     await expect(async () => {
-      await page.evaluate(() => window.infinitary.quota.refresh());
+      await page.evaluate(() => window.mikocrew.quota.refresh());
       const cost = (aws.servedInference() * (inputTokens * 2.2 + outputTokens * 11)) / 1_000_000;
       await expect(drawn).toHaveText(m.settingsSpendMonth({ amount: formatUsd(cost, 2) }), {
         timeout: 1_000,
@@ -284,13 +284,13 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     await expect
       .poll(() =>
         page.evaluate(async () => {
-          const rows = await window.infinitary.accounts.list();
+          const rows = await window.mikocrew.accounts.list();
           return rows.find((row) => row.providerId === "amazon-bedrock")?.cutOff?.class;
         }),
       )
       .toBe("signed_out");
     await expect
-      .poll(() => page.evaluate(async () => (await window.infinitary.models.decisions()).pinned))
+      .poll(() => page.evaluate(async () => (await window.mikocrew.models.decisions()).pinned))
       .toBe("fallback");
     const signedOut = signedOutSentence(account.label);
     await expect(feedLine(page, seatPausedLine("signed_out", signedOut, name))).toBeVisible();
@@ -311,7 +311,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     const offering = `${BEDROCK_PROVIDER_ID}/${BEDROCK_MODEL}`;
     const mockSeat = { provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID };
     await expect(
-      page.evaluate((model) => window.infinitary.settings.setFirstmateModel(model), mockSeat),
+      page.evaluate((model) => window.mikocrew.settings.setFirstmateModel(model), mockSeat),
     ).resolves.toEqual(mockSeat);
     await expect(promptInput(page)).toBeEnabled();
     const decisionTitle = "Fallback decision check";
@@ -359,8 +359,8 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
       .poll(() => savedShape(pinnedTitle))
       .toMatchObject({ placement_wait: { words: placementNamedModelWait(offering).words } });
     const selection = await page.evaluate(async (provider) => {
-      const decisions = await window.infinitary.models.decisions();
-      const accounts = await window.infinitary.accounts.list();
+      const decisions = await window.mikocrew.models.decisions();
+      const accounts = await window.mikocrew.accounts.list();
       return {
         answerer: decisions.settings.answerer,
         held: accounts.find((account) => account.providerId === provider)?.cutOff?.class,
@@ -483,7 +483,7 @@ test("a named Bedrock profile that cannot resolve offers recovery without claimi
         { profileId: PROFILE_KEY_ID, signed: true },
         { profileId: ROTATED_PROFILE_KEY_ID, signed: true },
       ]);
-    const renewed = await page.evaluate(() => window.infinitary.accounts.list());
+    const renewed = await page.evaluate(() => window.mikocrew.accounts.list());
     expect(renewed.find((row) => row.providerId === BEDROCK_PROVIDER_ID)?.cutOff).toBeUndefined();
     removeBedrockProfile(launched.homeDir);
     await input.fill("Try this AWS profile now.");
@@ -491,17 +491,17 @@ test("a named Bedrock profile that cannot resolve offers recovery without claimi
     await expect
       .poll(() =>
         page.evaluate(async (provider) => {
-          const snapshot = await window.infinitary.quota.refresh();
+          const snapshot = await window.mikocrew.quota.refresh();
           return snapshot?.providers.find((row) => row.provider === provider)?.reason;
         }, BEDROCK_PROVIDER_ID),
       )
       .toBe(BEDROCK_PROFILE_UNAVAILABLE);
-    const rows = await page.evaluate(() => window.infinitary.accounts.list());
+    const rows = await page.evaluate(() => window.mikocrew.accounts.list());
     expect(rows.find((row) => row.providerId === BEDROCK_PROVIDER_ID)?.cutOff).toBeUndefined();
     const regionModels = () =>
       page.evaluate(
         async (provider) =>
-          (await window.infinitary.models.available())
+          (await window.mikocrew.models.available())
             .filter((model) => model.provider === provider)
             .map((model) => model.id),
         BEDROCK_PROVIDER_ID,
@@ -525,7 +525,7 @@ test("a named Bedrock profile that cannot resolve offers recovery without claimi
       .poll(() =>
         launched.page.evaluate(
           async (provider) =>
-            (await window.infinitary.models.available())
+            (await window.mikocrew.models.available())
               .filter((model) => model.provider === provider)
               .map((model) => model.id),
           BEDROCK_PROVIDER_ID,
@@ -562,8 +562,8 @@ test("shared AWS recovery restores successful regions and keeps a denied region 
     const outcomes = async () =>
       launched.page.evaluate(
         async ({ provider, restoredId, deniedId }) => {
-          const accounts = await window.infinitary.accounts.list();
-          const models = (await window.infinitary.models.available())
+          const accounts = await window.mikocrew.accounts.list();
+          const models = (await window.mikocrew.models.available())
             .filter((model) => model.provider === provider)
             .map((model) => model.id)
             .sort();
@@ -586,7 +586,7 @@ test("shared AWS recovery restores successful regions and keeps a denied region 
     aws.afterSharedRecovery();
     const release = aws.pauseRechecks();
     // Await the same operation the row's Sign in button calls, including all sibling checks.
-    const signIn = page.evaluate((id) => window.infinitary.accounts.signIn(id), primary.id);
+    const signIn = page.evaluate((id) => window.mikocrew.accounts.signIn(id), primary.id);
     void signIn.catch(() => undefined);
     try {
       await expect.poll(() => aws.calls.some((call) => call.check && call.signed)).toBe(true);

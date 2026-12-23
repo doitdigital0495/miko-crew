@@ -115,7 +115,7 @@ test("Fonts: any installed font for the app, reading and code, chosen by keys, f
     await expect(code).toBeFocused();
 
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getAppearance()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getAppearance()))
       .toMatchObject({ fonts: { app: installed, code: COMPUTER_FONTS.code } });
 
     // Back from Settings, the card already open is drawn again: its words in
@@ -142,7 +142,7 @@ test("Fonts: any installed font for the app, reading and code, chosen by keys, f
     await app.selectOption("");
     await expect.poll(() => windowToken(page, "--font-ui")).toMatch(/^"Space Grotesk"/);
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getAppearance()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getAppearance()))
       .toMatchObject({ fonts: { code: COMPUTER_FONTS.code } });
   } finally {
     await second.close();

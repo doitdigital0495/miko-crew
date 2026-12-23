@@ -64,7 +64,7 @@ test("a reply kept behind a refused sign-in says so in its thread, across a rest
         () =>
           launched?.page.evaluate(
             async (title) =>
-              (await window.infinitary.cards.list()).some((c) => c.title === title && !c.awaiting),
+              (await window.mikocrew.cards.list()).some((c) => c.title === title && !c.awaiting),
             MOCK_CLAUDE_HELD_CARD_TITLE,
           ),
         { timeout: 45_000 },

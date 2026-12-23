@@ -54,7 +54,7 @@ test("a watch with an Only if offers the event screen, and Turn on switches it o
   const screenOn = () =>
     page.evaluate(
       async () =>
-        (await window.infinitary.models.decisions()).uses?.find((use) => use.id === "event-screen")
+        (await window.mikocrew.models.decisions()).uses?.find((use) => use.id === "event-screen")
           ?.on,
     );
   expect(await screenOn()).toBe(false);
@@ -85,7 +85,7 @@ test("a watch with an Only if offers the event screen, and Turn on switches it o
   await pressKey(turnOnRule, "Enter");
   await expect
     .poll(async () =>
-      (await page.evaluate(async () => (await window.infinitary.automation.list()).rules)).map(
+      (await page.evaluate(async () => (await window.mikocrew.automation.list()).rules)).map(
         (rule) => rule.state,
       ),
     )

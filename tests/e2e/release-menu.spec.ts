@@ -15,7 +15,7 @@ for (const build of ["development", "local-package", "release"] as const) {
     try {
       const release = build === "release";
       // Playwright reaches the page over remote debugging, like the release gate.
-      expect(await run.page.evaluate(() => window.infinitary.app.healthcheck())).toMatchObject({
+      expect(await run.page.evaluate(() => window.mikocrew.app.healthcheck())).toMatchObject({
         ok: true,
       });
       await expect
@@ -75,7 +75,7 @@ for (const build of ["development", "local-package", "release"] as const) {
       const health = await run.app.evaluate(
         ({ BrowserWindow }, id) =>
           BrowserWindow.fromId(id)?.webContents.executeJavaScript(
-            "window.infinitary.app.healthcheck()",
+            "window.mikocrew.app.healthcheck()",
           ),
         state.windowId,
       );

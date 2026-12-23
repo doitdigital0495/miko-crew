@@ -1177,7 +1177,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
     taskId: string,
     channel: C,
     fields: Omit<BrowserOrderRequest<C>[0], "task">,
-    opensPage = channel === "miko:task-browser:reopen" || channel === "miko:task-browser:use-sign-in",
+    opensPage = channel === "miko:task-browser:reopen" ||
+      channel === "miko:task-browser:use-sign-in",
   ): Promise<BrowserOrderResponse<C> | { ok: false; text: string }> {
     const deviceId = this.options.deviceOf(taskId);
     const disabled = () => channel !== "miko:task-browser:stop" && this.disabledFor(taskId);

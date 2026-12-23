@@ -181,7 +181,9 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("miko:devices:join-at", rendererSource, (_event, address, options) =>
     shell.joinAt(address, options),
   );
-  handleInvoke("miko:devices:join-held", rendererSource, (_event, choice) => shell.joinHeld(choice));
+  handleInvoke("miko:devices:join-held", rendererSource, (_event, choice) =>
+    shell.joinHeld(choice),
+  );
   // The first mates this computer keeps, each with its link's reach (docs/view.md, "Several first mates").
   handleInvoke("miko:devices:first-mates", rendererSource, () => shell.readFirstMates());
   handleInvoke("miko:devices:show-first-mate", rendererSource, (_event, id) =>
@@ -195,7 +197,9 @@ export function registerIpc(options: IpcOptions): void {
     shell.takeOver(firstMate),
   );
   // Try it under the Controlling row (docs/view.md, "Out of reach: another address").
-  handleInvoke("miko:devices:reach-at", rendererSource, (_event, address) => shell.reachAt(address));
+  handleInvoke("miko:devices:reach-at", rendererSource, (_event, address) =>
+    shell.reachAt(address),
+  );
   // Set up from your first mate's computer, at the first launch (docs/view.md, "Joining").
   // A development or end-to-end run reads its own stand-ins; an installed app reads none.
   const setUpRead = setUpStandIns(readStandIns(host.app.packaged, process.env));
@@ -248,7 +252,9 @@ export function registerIpc(options: IpcOptions): void {
     keyReminders.change(next),
   );
   handleInvoke("miko:overlay:settings", rendererSource, () => cardOverlay.controller.current());
-  handleInvoke("miko:overlay:settings:set", rendererSource, (_event, next) => cardOverlay.set(next));
+  handleInvoke("miko:overlay:settings:set", rendererSource, (_event, next) =>
+    cardOverlay.set(next),
+  );
   // The rest are the overlay page's alone: any other page asking changes nothing.
   // A page loaded on a notification hears this only once the key is pressed, so it shows the newest one's card.
   handleInvoke("miko:overlay:start", rendererSource, async (event) => {
@@ -386,7 +392,9 @@ export function registerIpc(options: IpcOptions): void {
     return win ? controlWindow(win, control) : { maximized: false };
   });
   // A right click a task's page left to the browser: the asking window's own menu.
-  handleInvoke("miko:window:browser-menu", rendererSource, (event) => showBrowserMenu(event.sender));
+  handleInvoke("miko:window:browser-menu", rendererSource, (event) =>
+    showBrowserMenu(event.sender),
+  );
   // The card's Copy beside Annotate: the asking window's own copy command.
   handleInvoke("miko:window:copy", rendererSource, (event) => copyInWindow(event.sender));
   handleInvoke("miko:window:state", rendererSource, (event) => {

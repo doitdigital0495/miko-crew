@@ -15,7 +15,7 @@ export function TakeoverAddresses({
 }) {
   const [saved, setSaved] = useState<SavedAddresses>([]);
   useEffect(() => {
-    const standby = window.infinitary?.devices?.standby;
+    const standby = window.mikocrew?.devices?.standby;
     if (!standby?.savedAddresses || !observed.standbys.some((copy) => copy.deviceId === deviceId))
       return;
     let current = true;

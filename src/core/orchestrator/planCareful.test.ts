@@ -92,7 +92,9 @@ describe("careful review on a plan card's part rows", () => {
       return { h, strip: section(shownBody(h)) };
     };
     const { h, strip } = await plan();
-    const rows = [...strip.matchAll(/<li[^>]*data-miko-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+    const rows = [
+      ...strip.matchAll(/<li[^>]*data-miko-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g),
+    ];
     expect(rows.map((row) => row[1])).toEqual(["guard"]);
     expect(rows[0]?.[2]).toContain('<input type="checkbox" name="careful" value="guard">');
     expect(lines(rows[0]?.[2] ?? "")).toEqual([

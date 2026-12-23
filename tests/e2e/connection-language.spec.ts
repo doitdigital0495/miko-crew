@@ -33,9 +33,7 @@ test("Japanese first launch joins another computer and reports its connection", 
       userDataDir: homeData,
       env: { INFINITARY_DEVICE_NAME: "Studio" },
     });
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     guest = await launchApp({
       userDataDir: guestData,
       reuseMockProvider: provider,

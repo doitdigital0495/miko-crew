@@ -18,7 +18,7 @@ describe("card stack sync (SCR-379)", () => {
     const sync = vi.fn(async () => ({ stale: true, version: "a".repeat(64) }));
     const list = vi.fn(async () => [current]);
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         app: { healthcheck: async () => ({ changes: ["card-stack-sync"] }) },
         cards: { sync, list },
       },
@@ -35,7 +35,7 @@ describe("card stack sync (SCR-379)", () => {
     useShellStore.setState({ cardsSnapshotLoaded: true });
     const list = vi.fn();
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         app: { healthcheck: async () => ({ changes: ["card-stack-sync"] }) },
         cards: { sync: async () => ({ stale: false, version: "b".repeat(64) }), list },
       },
@@ -68,7 +68,7 @@ describe("card stack sync (SCR-379)", () => {
     }));
     const list = vi.fn(async () => [visible]);
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         app: { healthcheck: async () => ({ changes: ["card-stack-sync"] }) },
         cards: { sync, list },
       },
@@ -92,7 +92,7 @@ describe("card stack sync (SCR-379)", () => {
     const sync = vi.fn(async () => ({ stale: true, version: "c".repeat(64) }));
     const list = vi.fn(() => pending);
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         app: { healthcheck: async () => ({ changes: ["card-stack-sync"] }) },
         cards: { sync, list },
       },

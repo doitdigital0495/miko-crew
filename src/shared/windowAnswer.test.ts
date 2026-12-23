@@ -109,7 +109,9 @@ describe("a window's answer to the first mate", () => {
     expect(answerKeyReminders(reminders, "miko:keyboard:reminders", [])).toMatchObject({
       on: false,
     });
-    expect(() => answerKeyReminders(null, "miko:keyboard:reminders", [])).toThrow("no key reminder");
+    expect(() => answerKeyReminders(null, "miko:keyboard:reminders", [])).toThrow(
+      "no key reminder",
+    );
     expect(() => answerKeyReminders(reminders, "miko:keyboard:reminders:set", ["off"])).toThrow(
       "malformed request",
     );

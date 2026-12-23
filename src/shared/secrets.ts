@@ -1410,7 +1410,7 @@ export function secretsNamedWords(names: readonly string[]): string {
  * Mac or Windows PC window reads the same name to sign every ticked row at
  * once, or, from an older home, the oldest ticked row.
  */
-export const SECRET_ROW_FIELD = "miko-secret-allow-";
+export const SECRET_ROW_FIELD = "inf-secret-allow-";
 /** The id every use card starts with (`UseCards` in src/core/secrets/useCards.ts). */
 export const SECRET_USE_CARD = "card-secrets-use-";
 /** The note on an Allow a close cut off: no use card's id, so it stays up through a later restart. */

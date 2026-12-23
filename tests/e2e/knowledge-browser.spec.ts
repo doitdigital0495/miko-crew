@@ -83,7 +83,7 @@ function knowledgeRows(userDataDir: string): Record<string, number> {
 
 /** How many tasks the record holds: browsing never files one. */
 async function taskCount(page: Page): Promise<number> {
-  return page.evaluate(async () => (await window.infinitary.tasks.board()).tasks.length);
+  return page.evaluate(async () => (await window.mikocrew.tasks.board()).tasks.length);
 }
 
 type Drawn = { x: number; y: number; depth: number };

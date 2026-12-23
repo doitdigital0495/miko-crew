@@ -162,7 +162,7 @@ test("controlling computer shows this computer's Tailscale on its own row and si
   });
   let air: Awaited<ReturnType<typeof launchApp>> | null = null;
   try {
-    const link = (await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" })))
+    const link = (await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" })))
       .link;
     const grant = await claimLink(link, {
       kind: "mac",
@@ -275,7 +275,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
   try {
     // 1. Pair and start headless work computer ("Linux Box").
     const workLink = (
-      await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }))
+      await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }))
     ).link;
     const workJoined = await joinHome({
       text: workLink,
@@ -300,9 +300,8 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
     workRun = startedWork.run;
 
     // 2. Pair and launch controlling computer ("MacBook Air").
-    const airLink = (
-      await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }))
-    ).link;
+    const airLink = (await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" })))
+      .link;
     const airGrant = await claimLink(airLink, {
       kind: "mac",
       name: "MacBook Air",
@@ -468,7 +467,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
   try {
     const user = { name: userInfo().username, uid: userInfo().uid };
     const invite = async (kind: "mac" | "work") =>
-      (await pro.page.evaluate((k) => window.infinitary.devices.invite({ kind: k }), kind)).link;
+      (await pro.page.evaluate((k) => window.mikocrew.devices.invite({ kind: k }), kind)).link;
 
     // Linux Box: built-in Tailscale off, and no Tailscale app.
     const workJoined = await joinHome({
@@ -642,9 +641,8 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
   try {
     const user = { name: userInfo().username, uid: userInfo().uid };
     const join_ = async (name: string) => {
-      const link = (
-        await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }))
-      ).link;
+      const link = (await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" })))
+        .link;
       const grant = await claimLink(link, { kind: "mac", name, window: true, user });
       const client = await connectClient(grant, { system: { system: "ios", chip: "arm64" } });
       phones.push(client);

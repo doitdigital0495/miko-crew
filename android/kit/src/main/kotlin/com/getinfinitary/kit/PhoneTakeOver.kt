@@ -202,7 +202,8 @@ class StandbyLink(private val dialer: StandbyDialer, private val dialLimitMs: Lo
             } ?: continue
             try {
                 socket.send(PhoneJson.write(PhoneJson.obj("t" to JsonPrimitive("ask"), "id" to JsonPrimitive(1),
-                    "channel" to JsonPrimitive(channel), "args" to JsonArray(args))))
+                    // A copy's link names no spellings, and every version reads the older one.
+                    "channel" to JsonPrimitive(PhoneChannel.older(channel)), "args" to JsonArray(args))))
                 // A takeover may take as long as its work does, so the wait has no end of its own; a computer that drops off
                 // the network meanwhile is found by the pings OkHttp sends, which end the socket once one goes unanswered.
                 while (true) {

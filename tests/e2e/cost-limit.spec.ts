@@ -157,7 +157,7 @@ test("the captain sets a project's cost limit by keys and reads family spend in 
     await expect(page.locator("[data-icon-label]")).toContainText(
       taskCostWords({ ...spent, limit: DEFAULT_COST_LIMIT, source: "app" }).detail,
     );
-    await page.evaluate(() => window.infinitary.settings.setCostLimit({ usd: 100 }));
+    await page.evaluate(() => window.mikocrew.settings.setCostLimit({ usd: 100 }));
     await expect(cost).toContainText(
       taskCostWords({ ...spent, limit: { usd: 100 }, source: "app" }).amount,
     );

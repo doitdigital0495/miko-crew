@@ -113,6 +113,8 @@ import Observation
     public private(set) var access = "read"
     /// The contract the computer's welcome said it speaks, which names the side a reads-only phone updates.
     public private(set) var homeVersion: String?
+    /// Whether the connected computer reads this phone's channel names (`PhoneChannel`), as its welcome says.
+    private var homeReadsOwn = true
     public var notice: PhoneNotice?
     /// INF-2631: what this phone's usage events say of it; nil sends none.
     public var usage: PhoneUsage?
@@ -409,7 +411,7 @@ import Observation
         }
         nextID += 1
         let id = nextID
-        let data = try JSONSerialization.data(withJSONObject: ["t": "invoke", "id": id, "channel": channel, "args": args])
+        let data = try JSONSerialization.data(withJSONObject: ["t": "invoke", "id": id, "channel": asRead(channel), "args": args])
         guard data.count <= PhoneContract.maxFrameBytes, let text = String(data: data, encoding: .utf8) else { throw PhoneError.invalidReply }
         // A cancelled read stops waiting at once and its late answer finds no call (`result` drops it), so a caller's
         // Cancel never waits on the computer. A change keeps waiting: its outcome is the computer's to report.
@@ -1144,7 +1146,7 @@ import Observation
         self.socket = socket; self.transport = transport; serving = address; servingOverTailscale = dialed.overTailscale; cutting = nil
         var reached = false
         var hello: [String: Any] = ["t": "hello", "protocolVersion": PhoneContract.version,
-            "as": "view", "viewFloor": PhoneContract.viewFloor, "system": "ios", "spellings": ["inf"],
+            "as": "view", "viewFloor": PhoneContract.viewFloor, "system": "ios", "spellings": PhoneChannel.spellings,
             "changes": [PhoneContract.frameParts, PhoneContract.cardAnnotations, PhoneGoogleWords.signInReturn, PhoneContract.secretsAsk, PhoneContract.secretsBring,
                         PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts, PhoneContract.settingsCurrent,
                         PhoneContract.choiceAttachments, PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown,
@@ -1270,6 +1272,7 @@ import Observation
             access = frame["access"] as? String == "full" ? "full" : "read"
             homeVersion = frame["protocolVersion"] as? String
             self.epoch = epoch
+            homeReadsOwn = PhoneChannel.readsOwn(welcome: frame)
             welcomeSeq = seq
             if catchUp == "replay", seq > sequence {
                 held = HeldCatchUp(cards: syncedCards, boardSeq: syncedBoard?.seq ?? -1)
@@ -1621,7 +1624,7 @@ import Observation
         // INF-3764: the board leaves out its closed rows until Tasks shows them.
         let lesser = channel == PhoneRequest.board.rawValue && homeLeavesClosed && !closedRowsWanted
         let args: [Any] = lesser ? [["closed": false]] : []
-        try await send(["t": "invoke", "id": nextID, "channel": channel, "args": args], on: socket)
+        try await send(["t": "invoke", "id": nextID, "channel": asRead(channel), "args": args], on: socket)
     }
 
     /// Reads the last turn again: a take back sends no push of its own, and its mark settles on the next last turn.
@@ -1638,6 +1641,8 @@ import Observation
         guard syncedBoard?.closedLeftOut != nil, let socket else { return }
         Task { try? await self.refresh(PhoneRequest.board.rawValue, on: socket) }
     }
+
+    private func asRead(_ channel: String) -> String { homeReadsOwn ? channel : PhoneChannel.older(channel) }
 
     private func send(_ object: [String: Any], on socket: any PhoneSocket) async throws {
         let data = try JSONSerialization.data(withJSONObject: object)

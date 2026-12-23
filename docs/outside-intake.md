@@ -584,7 +584,7 @@ GitHub answers an item, a comment and a run with the words strangers wrote besid
 It checks each draft:
 
 - **Every write**: the item is open, or is the closed item a round listed.
-  A reply other than the `declined` or `pr-welcome` one is dropped when recorded picks show the maintainer chose `skip` or `welcome` on that issue's offer row: the follow-up's parent is its proposer, whose asks follow-up names the picks task that replaced it; that picks task's `decisions` hold each offer row's pick as the answer named `miko-build-` followed by the row's ask id (never the `miko-build-always-` tick), and reading its card with `tasks` `card` shows which issue each row's ask id belongs to.
+  A reply other than the `declined` or `pr-welcome` one is dropped when recorded picks show the maintainer chose `skip` or `welcome` on that issue's offer row: the follow-up's parent is its proposer, whose asks follow-up names the picks task that replaced it; that picks task's `decisions` hold each offer row's pick as the answer named `inf-build-` followed by the row's ask id (never the `inf-build-always-` tick), and reading its card with `tasks` `card` shows which issue each row's ask id belongs to.
   Each new outside act gets one crew reply, so a reply passes only when no crew reply came after its author's newest act, with one exception that answers the crew's own work rather than an outside act.
   A bug's reply after its reproduce step, or an idea's after its evaluation ("Measure first"), passes when the issue still carries `needs triage` or has no disposition label, and the one crew reply after its author's newest act is its first reply, which carries no mark.
   The next check holds it to the record instead.

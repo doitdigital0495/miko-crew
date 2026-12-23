@@ -144,7 +144,7 @@ for (const operation of ["download", "fallback"] as const) {
         await page.evaluate(() => {
           const seen = window as Window & { __updateEvents?: unknown[] };
           seen.__updateEvents = [];
-          window.infinitary.events.on((event) => {
+          window.mikocrew.events.on((event) => {
             if (event.type === "device_update") seen.__updateEvents?.push(event);
           });
         });
@@ -281,7 +281,7 @@ for (const operation of ["add", "update", "fallback"] as const) {
         await page.evaluate(() => {
           const seen = window as Window & { __downloadEvents?: unknown[] };
           seen.__downloadEvents = [];
-          window.infinitary.events.on((event) => {
+          window.mikocrew.events.on((event) => {
             if (event.type === "device_setup") seen.__downloadEvents?.push(event);
           });
         });

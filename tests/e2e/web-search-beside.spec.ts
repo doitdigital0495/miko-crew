@@ -172,7 +172,7 @@ async function homeAndComputer(options: { codexThere?: boolean; scenarios?: bool
   });
   apps.push(app);
   const { page } = app;
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const dataDir = scratchDir("miko-crew-e2e-web-search-beside-computer-");
   const port = app.mockProvider?.port;
   if (!port) throw new Error("The stand-in provider did not start.");
@@ -229,7 +229,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
 }
 
 async function startedTask(page: Page, title: string): Promise<string> {
-  const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+  const { tasks } = await page.evaluate(() => window.mikocrew.tasks.board());
   const task = tasks.find((each) => each.title === title);
   if (!task) throw new Error(`No task "${title}" was started`);
   return task.id;
@@ -262,8 +262,8 @@ test("a crewmate on the computer that runs work searches there, and no query lea
   const { app, page, deviceId } = await homeAndComputer({ scenarios: true });
   const { repo } = await page.evaluate(
     async ({ path, device }) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-      await window.infinitary.devices.runsOn(result.repo.id, device);
+      const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+      await window.mikocrew.devices.runsOn(result.repo.id, device);
       return result;
     },
     { path: projectWithOrigin(), device: deviceId },
@@ -286,7 +286,7 @@ test("a crewmate on the computer that runs work searches there, and no query lea
   const view = () =>
     page.evaluate(
       (taskId) =>
-        window.infinitary.tasks.board().then((board) => board.tasks.find((t) => t.id === taskId)),
+        window.mikocrew.tasks.board().then((board) => board.tasks.find((t) => t.id === taskId)),
       id,
     );
   await expect

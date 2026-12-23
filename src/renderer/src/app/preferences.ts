@@ -47,14 +47,14 @@ export async function hydratePreferences(): Promise<void> {
   let preferences: ShellPreferences = DEFAULT_SHELL_PREFERENCES;
   const keymap = hydrateKeymap();
   try {
-    preferences = await window.infinitary.settings.getPreferences();
+    preferences = await window.mikocrew.settings.getPreferences();
   } catch {
     // No core to ask, or an older one: the defaults above are the answer,
     // and this never rejects, because the first render waits on it.
   }
   applyPreferences(preferences);
   try {
-    window.infinitary.settings.onPreferences(applyPreferences);
+    window.mikocrew.settings.onPreferences(applyPreferences);
   } catch {
     // Without a push the window keeps what it read; its own writes still apply locally.
   }
@@ -68,8 +68,8 @@ export async function hydratePreferences(): Promise<void> {
  */
 async function hydrateKeymap(): Promise<void> {
   try {
-    window.infinitary.keyboard.onKeymap(setInstalledKeymap);
-    setInstalledKeymap(await window.infinitary.keyboard.keymap());
+    window.mikocrew.keyboard.onKeymap(setInstalledKeymap);
+    setInstalledKeymap(await window.mikocrew.keyboard.keymap());
   } catch {
     // The catalog's keys stand in; never the reason the window fails to start.
   }

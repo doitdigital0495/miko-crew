@@ -100,7 +100,7 @@ export function LocalSeatSection() {
   const saveSequence = useRef(0);
 
   useEffect(() => {
-    void window.infinitary.settings.getLocalOrchestrator().then((next) => {
+    void window.mikocrew.settings.getLocalOrchestrator().then((next) => {
       setView(next);
       setDraft(next.setting);
     });
@@ -109,7 +109,7 @@ export function LocalSeatSection() {
   const save = (next: LocalOrchestratorSetting) => {
     const sequence = ++saveSequence.current;
     setDraft(next);
-    void window.infinitary.settings
+    void window.mikocrew.settings
       .setLocalOrchestrator(next)
       .then((result) => {
         if (sequence !== saveSequence.current) return;

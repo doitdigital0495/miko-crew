@@ -338,7 +338,9 @@ export async function phoneAppearanceCommand(
   if (command === "POST own-theme-save")
     return core.dispatch("miko:settings:own-list:set", [{ themes: [checked.theme] }]);
   if (command === "POST own-theme-remove")
-    return core.dispatch("miko:settings:own-list:remove", [{ kind: "theme", id: checked.theme.id }]);
+    return core.dispatch("miko:settings:own-list:remove", [
+      { kind: "theme", id: checked.theme.id },
+    ]);
   if (command !== "POST panel-music-on") return next.command(command);
   const look = await core.dispatch("miko:settings:appearance:get", []);
   return core.dispatch("miko:settings:appearance:set", [{ ...look, ambientMusic: true }]);

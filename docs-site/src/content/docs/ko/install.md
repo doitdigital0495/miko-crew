@@ -1,19 +1,19 @@
 ---
 source:
   start:
-    "c66c3127740a6480"
+    "adb87bda3fb81720"
   "#on-a-mac":
-    "41e34bebe6aafab9"
+    "528be53e1395767f"
   "#on-linux":
     "fde4398c6d62f791"
   "#on-windows":
-    "58efc96df0345ded"
+    "225b8caebdb39382"
   "#on-iphone-and-ipad":
-    "37bf114272f9b390"
+    "66a9cd53a3e7afbc"
   "#what-you-need":
-    "8edaeb9a7c639d07"
+    "d6255e0fa569bf02"
   "#your-first-launch":
-    "fb31037e15ecc404"
+    "d2ffca160c1f3265"
 title: 설치
 description: Mac, Linux 또는 Windows용 Miko Crew 안정 버전을 내려받거나, iPhone과 iPad용을 App Store에서 받으세요.
 ---

@@ -54,7 +54,7 @@ export function FileRulePending({
     setBusy(true);
     setError(null);
     try {
-      onApplied(await window.infinitary.automation.apply(rule.id, pending.commit));
+      onApplied(await window.mikocrew.automation.apply(rule.id, pending.commit));
     } catch (caught) {
       setError(messageOf(caught));
     } finally {

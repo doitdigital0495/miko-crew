@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ANY_SPELLING, mentionsHook } from "../codeNames.ts";
 import { currentLanguage, inLanguage } from "./current.ts";
 import { formatList, formatTime } from "./format.ts";
 import { SOURCE_LANGUAGE } from "./languages.ts";
@@ -191,7 +192,7 @@ export function saidMark(fact: Said, tag = "span", attributes = ""): string {
 }
 
 const MARKED = new RegExp(
-  `<([a-zA-Z][a-zA-Z0-9]*)(\\s[^>]*?)?\\s${SAID_MARK}="([^"]*)"([^>]*)>([^<]*)</\\1>`,
+  `<([a-zA-Z][a-zA-Z0-9]*)(\\s[^>]*?)?\\sdata-${ANY_SPELLING}-said="([^"]*)"([^>]*)>([^<]*)</\\1>`,
   "g",
 );
 
@@ -211,7 +212,7 @@ export function wordSaidMarks(body: string): string {
  * the run's start.
  */
 export function wordSaidBody(saved: string): { body: string; at: (offset: number) => number } {
-  if (!saved.includes(SAID_MARK)) return { body: saved, at: (offset) => offset };
+  if (!mentionsHook(saved, "said")) return { body: saved, at: (offset) => offset };
   const moves: { from: number; to: number; grew: number }[] = [];
   let grown = 0;
   const body = saved.replace(
@@ -268,7 +269,7 @@ export function cardWordsMark(facts: readonly Said[]): string {
   return `<template ${CARD_WORDS_MARK}="${escapeHtml(JSON.stringify(facts.map(saidLine)))}"></template>`;
 }
 
-const CARD_WORDS = new RegExp(`${CARD_WORDS_MARK}="([^"]*)"`);
+const CARD_WORDS = new RegExp(`data-${ANY_SPELLING}-card-words="([^"]*)"`);
 const cardWordsSchema = z.array(z.strictObject({ text: z.string(), said: saidSchema }));
 
 /**
@@ -277,7 +278,7 @@ const cardWordsSchema = z.array(z.strictObject({ text: z.string(), said: saidSch
  * when this catalog cannot word that fact, the words as saved.
  */
 export function wordedCardText(text: string, body: string | undefined): string {
-  const raw = body?.includes(CARD_WORDS_MARK) ? CARD_WORDS.exec(body)?.[1] : undefined;
+  const raw = body === undefined ? undefined : CARD_WORDS.exec(body)?.[1];
   if (raw === undefined) return text;
   try {
     const parsed = cardWordsSchema.safeParse(JSON.parse(unescapeHtml(raw)));

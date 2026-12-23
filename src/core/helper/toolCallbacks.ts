@@ -292,9 +292,7 @@ export function toolCallbacks(
       // An older home drops the tag filter and would answer any tag's name as first_tag.
       if (input.tag !== undefined && !listsChange(options.homeChanges?.() ?? null, TASKS_TAG))
         // i18n-exempt: served to the crewmate as a tool error
-        throw new Error(
-          `${HOME.the} runs an older Miko Crew that cannot filter first_tag by tag.`,
-        );
+        throw new Error(`${HOME.the} runs an older Miko Crew that cannot filter first_tag by tag.`);
       // An older home drops the side_effect filter and would list every task.
       if (
         input.side_effect !== undefined &&

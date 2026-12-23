@@ -51,7 +51,7 @@ async function commission(page: Page, mark: OrganizationMark): Promise<string> {
   await expect
     .poll(
       async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.mikocrew.tasks.board());
         id = board.tasks.find((row) => row.title.includes(mark))?.id ?? "";
         return id;
       },
@@ -62,7 +62,7 @@ async function commission(page: Page, mark: OrganizationMark): Promise<string> {
 }
 
 async function verdicts(page: Page, taskId: string): Promise<GateRecord[]> {
-  const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+  const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
   return (detail?.events ?? []).flatMap((event) =>
     event.data?.actionGate ? [event.data.actionGate as GateRecord] : [],
   );
@@ -102,7 +102,7 @@ test("an organization's hook stops a Pi crewmate with Hooks off and runs before 
   const organizationRow = row.locator("[data-organization-hook]");
 
   await test.step("with Hooks off, the organization's hook stops the command in its own words", async () => {
-    expect((await page.evaluate(() => window.infinitary.settings.getHooks())).enabled).toBe(false);
+    expect((await page.evaluate(() => window.mikocrew.settings.getHooks())).enabled).toBe(false);
     const taskId = await commission(page, "ORG-DENY");
     await expect.poll(() => organizationResults.get("ORG-DENY"), { timeout: 60_000 }).toBeTruthy();
     expect(organizationResults.get("ORG-DENY")).toContain(ORG_WORDS);
@@ -128,12 +128,12 @@ test("an organization's hook stops a Pi crewmate with Hooks off and runs before 
 
   await test.step("the person turns their own hook on", async () => {
     await page.evaluate(async () => {
-      const api = window.infinitary.settings;
+      const api = window.mikocrew.settings;
       const view = await api.changeHooks({ kind: "enabled", enabled: true });
       for (const each of view.rows)
         await api.changeHooks({ kind: "on", id: each.hook.id, fingerprint: each.hook.fingerprint });
     });
-    const view = await page.evaluate(() => window.infinitary.settings.getHooks());
+    const view = await page.evaluate(() => window.mikocrew.settings.getHooks());
     expect(view.rows.map((each) => each.state)).toEqual(["on"]);
   });
 
@@ -170,7 +170,7 @@ test("an organization's hook stops a Pi crewmate with Hooks off and runs before 
     await expect(row.locator("[data-hook]")).toHaveCount(0);
     await expect(organizationRow).toHaveCount(1);
     const refused = await page.evaluate(() =>
-      window.infinitary.settings.changeHooks({ kind: "enabled", enabled: false }).then(
+      window.mikocrew.settings.changeHooks({ kind: "enabled", enabled: false }).then(
         () => "",
         (error: Error) => error.message,
       ),

@@ -1393,7 +1393,11 @@ describe("a copy whose organization locks the update channel", () => {
   describe("a Homebrew copy on the alpha cask, kept on Stable", () => {
     const homebrew = (stable: string) =>
       createInstalledUpdateChecker({
-        app: { version: "0.6.2-alpha.3", packaged: true, userDataDir: scratchDir("miko-mac-data-") },
+        app: {
+          version: "0.6.2-alpha.3",
+          packaged: true,
+          userDataDir: scratchDir("miko-mac-data-"),
+        },
         openExternal: () => {},
         env: {},
         policy: lockedTo("stable"),

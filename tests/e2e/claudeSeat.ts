@@ -257,7 +257,7 @@ export async function launchClaudeSeat(options: ClaudeSeatLaunch): Promise<Launc
   if (relaunch) return launched;
   // The captain's pick: nothing moves to Claude on its own.
   await launched.page.evaluate(
-    (model) => window.infinitary.settings.setFirstmateModel(model),
+    (model) => window.mikocrew.settings.setFirstmateModel(model),
     CLAUDE_SEAT_MODEL,
   );
   return launched;

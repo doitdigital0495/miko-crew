@@ -469,7 +469,7 @@ public enum PhoneDecision {
     public static let allowWords = PhoneMessages.`secretsAllowOnce`()
     public static let denyWords = PhoneMessages.`secretsDeny`()
     /// A shared Secrets card's row box: its answer name is this prefix and the use's request, ticked when it holds `rowValue`.
-    public static let rowField = "miko-secret-allow-"
+    public static let rowField = "inf-secret-allow-"
     public static let rowValue = "allow"
     /// The exact bytes the home's verifier checks, one binding per line in its order.
     public static func message(home: String, device: String, generation: Int, request: String, digest: String, nonce: String, expires: Int64) -> String {

@@ -48,7 +48,7 @@ function underPolicy(policy: object): { client: string; env: Record<string, stri
 
 function openCount(page: Page, title: string): Promise<number> {
   return page
-    .evaluate(() => window.infinitary.cards.list())
+    .evaluate(() => window.mikocrew.cards.list())
     .then((cards) => cards.filter((card) => card.title === title).length);
 }
 

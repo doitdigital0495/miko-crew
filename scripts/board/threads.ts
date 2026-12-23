@@ -442,7 +442,7 @@ async function settledReading(page: Page, roots: readonly number[]) {
 async function tasksTitled(page: Page, titles: readonly string[]) {
   const keys = await taskKeys(page, titles);
   return page.evaluate(async (wanted) => {
-    const { tasks } = await window.infinitary.tasks.board();
+    const { tasks } = await window.mikocrew.tasks.board();
     return wanted.map((key) => {
       const task = tasks.find((one) => one.key === key);
       if (!task) throw new Error(`No task ${key} on the board.`);

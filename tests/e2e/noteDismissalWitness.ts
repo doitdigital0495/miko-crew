@@ -88,7 +88,7 @@ export async function watchFirstCrewmateDismissal(app: ElectronApplication, page
       info &&
         page.evaluate(
           async (title) =>
-            (await window.infinitary.cards.list())
+            (await window.mikocrew.cards.list())
               .filter((card) => card.title === title)
               .map(({ id, status }) => ({ id, status })),
           FIRST_CREWMATE_TITLE,

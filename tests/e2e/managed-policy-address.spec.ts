@@ -74,7 +74,7 @@ test("Policy address: a signed policy applies as a source Settings names, and a 
       await expect(browser.locator("[data-policy-source]")).toHaveText(
         m.settingsPolicyFrom({ sources: server.url }),
       );
-      const effective = (await page.evaluate(() => window.infinitary.policy.get())).effective;
+      const effective = (await page.evaluate(() => window.mikocrew.policy.get())).effective;
       expect(effective).toEqual({ ...NO_POLICY, disableBrowser: true });
       expect(server.seen[0]?.headers["user-agent"]).toMatch(/^Miko Crew\/\S+$/);
       expect(server.seen[0]?.headers.cookie).toBeUndefined();
@@ -105,7 +105,7 @@ test("Policy address: a signed policy applies as a source Settings names, and a 
       if (evidence) {
         writeFileSync(
           join(evidence, "policy-address-refused.json"),
-          JSON.stringify(await page.evaluate(() => window.infinitary.policy.get()), null, 2),
+          JSON.stringify(await page.evaluate(() => window.mikocrew.policy.get()), null, 2),
         );
         // Every switch on adds a row for each policy key, taller than the first picture's window.
         await resizeWindow(app.app, page, { width: 1280, height: 1400 });
@@ -141,7 +141,7 @@ test("Policy address: a channel and a runbook it alone locks show the address as
     // reading the policy; a Mac copy's updater reads the lock.
     await arrangeMacUpdates(app, "0.5.1-alpha.9", { stable: "0.5.0" });
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.policy.get())).effective)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.policy.get())).effective)
       .toMatchObject({ updateChannel: "stable", runbooks: { lessons: false } });
     await resizeWindow(app.app, page, { width: 1280, height: 1000 });
     await pressWindowKey(app.app, ",", ["meta"]);
@@ -155,9 +155,9 @@ test("Policy address: a channel and a runbook it alone locks show the address as
         m.settingsPolicyLockedFrom({ sources: server.url }),
       );
       await expect(row.getByRole("radio")).toHaveCount(0);
-      await expect(
-        page.evaluate(() => window.infinitary.update.setChannel("alpha")),
-      ).rejects.toThrow(m.settingsPolicyRefused({ setting: m.settingsPolicyUpdateChannel() }));
+      await expect(page.evaluate(() => window.mikocrew.update.setChannel("alpha"))).rejects.toThrow(
+        m.settingsPolicyRefused({ setting: m.settingsPolicyUpdateChannel() }),
+      );
       if (evidence) await regionShot(row, join(evidence, "policy-address-channel.png"));
     });
 
@@ -170,7 +170,7 @@ test("Policy address: a channel and a runbook it alone locks show the address as
       );
       await expect(lessons.getByRole("switch")).toHaveCount(0);
       await expect(
-        page.evaluate(() => window.infinitary.settings.setRunbook("lessons", true)),
+        page.evaluate(() => window.mikocrew.settings.setRunbook("lessons", true)),
       ).rejects.toThrow(
         m.settingsPolicyRefused({ setting: m.settingsPolicyRunbook({ name: "Lessons" }) }),
       );
