@@ -15,6 +15,10 @@ export const SPLIT_FROM: Readonly<Record<string, string>> = {
   "src/core/integrations/signInWait.ts": "src/core/integrations/service.ts",
   "src/core/integrations/providers/mcp/mcpLink.ts":
     "src/core/integrations/providers/mcp/mcpIntegration.ts",
+  "src/core/integrations/providers/mcp/outlookGraphClient.ts":
+    "src/core/integrations/providers/mcp/outlookGraph.ts",
+  "src/core/integrations/providers/mcp/outlookGraphRecords.ts":
+    "src/core/integrations/providers/mcp/outlookGraph.ts",
   "src/core/orchestrator/gatewayAfterWrite.ts": "src/core/orchestrator/githubGateway.ts",
   "src/core/orchestrator/gatewayHostPaths.ts": "src/core/orchestrator/githubGateway.ts",
   "src/core/orchestrator/hostMergeQueue.ts": "src/core/orchestrator/changeMerge.ts",
@@ -25,6 +29,8 @@ export const SPLIT_FROM: Readonly<Record<string, string>> = {
   "src/core/placed/placedAwayCopies.ts": "src/core/placed/placedCopies.ts",
   "src/core/secrets/crewUses.ts": "src/core/secrets/protected.ts",
   "src/core/secrets/useCardDrawing.ts": "src/core/secrets/settings.ts",
+  "src/core/storage/inboxRows.ts": "src/core/storage/inboxStore.ts",
+  "src/core/storage/taskRecordInsert.ts": "src/core/storage/taskRecords.ts",
   "src/main/host/pageStorage.ts": "src/main/host/pageProtocol.ts",
   "src/main/view/ownAnswers.ts": "src/main/view/viewBackend.ts",
   "src/renderer/src/accounts/CustomApiDialog.tsx": "src/renderer/src/accounts/CustomApiForm.tsx",

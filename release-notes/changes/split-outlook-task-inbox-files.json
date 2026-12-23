@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "split-outlook-task-inbox-files",
+      "reason": "Internal: code moves out of three large files into new ones so the size check passes; nothing a person notices changes."
+    }
+  ]
+}
