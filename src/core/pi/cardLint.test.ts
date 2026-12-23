@@ -1,4 +1,5 @@
 import { COMPLETION_CARD_HEADINGS } from "@shared/cardHeadings";
+import { SPELLINGS } from "@shared/codeNames";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { describe, expect, it } from "vitest";
@@ -231,7 +232,10 @@ describe("lintCardShape (both boundaries)", () => {
     for (const body of [
       '<p>Ship it?</p><label>Notes <textarea name="anything_else"></textarea></label>',
       '<p>Ship it?</p><input type="text" name="anything_else">',
-      '<div data-miko-preview><script>miko.stage("anything_else", "{}")</script></div>',
+      ...SPELLINGS.map(
+        (name) =>
+          `<div data-${name}-preview><script>${name}.stage("anything_else", "{}")</script></div>`,
+      ),
     ]) {
       expect(lintCardShape(decision({ body })), body).toContain(ANYTHING_ELSE_TAKEN_WORDS);
     }

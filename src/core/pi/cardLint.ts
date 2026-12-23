@@ -22,7 +22,7 @@ import {
   mergeEffectOf,
   settleEffectOf,
 } from "@shared/cards";
-import { hasHook } from "@shared/codeNames";
+import { ANY_SPELLING, hasHook } from "@shared/codeNames";
 import type { Rigor } from "@shared/rigor";
 import { tradeoffProblem } from "@shared/tradeoffChart";
 import { ElementType, parseDocument } from "htmlparser2";
@@ -698,7 +698,9 @@ function anythingElseRefusal(body: string): string | undefined {
     }
   };
   walk(document.children as unknown as DomNode[]);
-  const staged = new RegExp(`miko\\.stage\\(\\s*["'\`]${ANYTHING_ELSE_ANSWER}["'\`]`).test(body);
+  const staged = new RegExp(
+    `${ANY_SPELLING}\\.stage\\(\\s*["'\`]${ANYTHING_ELSE_ANSWER}["'\`]`,
+  ).test(body);
   if (!named && !staged) return undefined;
   return `the name "${ANYTHING_ELSE_ANSWER}" ${ANYTHING_ELSE_TAKEN_WORDS}, which the app draws above the buttons and sends with the button the captain clicks; rename your control or setting, or drop it if it only asked for further comments.`;
 }

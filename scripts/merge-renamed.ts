@@ -52,7 +52,8 @@ async function renamed(root: string, rev: string, name: string) {
 export type Merged = { conflicts: string[]; unknown: string };
 
 export async function mergeRenamed(root: string, other: string): Promise<Merged> {
-  if (git(root, ["status", "--porcelain", "--untracked-files=no"]))
+  // An untracked file counts too: read-tree below would write over it.
+  if (git(root, ["status", "--porcelain"]))
     throw new Error("Commit or set aside the changes here first.");
   const theirs = git(root, ["rev-parse", "--verify", `${other}^{commit}`]);
   const base = git(root, ["merge-base", "HEAD", theirs]);
