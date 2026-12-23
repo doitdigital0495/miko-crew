@@ -257,7 +257,11 @@ export async function connectClient(
         answers.set(id, (frame) => {
           if (frame.t !== "result") return;
           if (!frame.ok) return reject(new Error(frame.error));
-          resolve(invokeContract[channel].response.parse(frame.value) as never);
+          resolve(
+            invokeContract[ownChannel(channel) as InvokeChannel].response.parse(
+              frame.value,
+            ) as never,
+          );
         });
         socket.send(JSON.stringify({ t: "invoke", id, channel, args }));
       }),

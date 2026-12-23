@@ -65,10 +65,10 @@ function spellingOfChannel(channel: string): Spelling | undefined {
  */
 export function channelIn(channel: string, spelling: Spelling): string {
   const from = spellingOfChannel(channel);
-  if (!from || from === spelling || FROZEN_CHANNELS.has(channel)) return channel;
-  const renamed = `${spelling}:${channel.slice(from.length + 1)}`;
-  // A name whose other spelling would be frozen is not that channel.
-  return FROZEN_CHANNELS.has(renamed) ? channel : renamed;
+  if (!from || from === spelling) return channel;
+  const name = channel.slice(from.length + 1);
+  // A frozen channel, or its name in another spelling, which is not that channel.
+  return FROZEN_CHANNELS.has(`${FIRST_SPELLING}:${name}`) ? channel : `${spelling}:${name}`;
 }
 
 export function ownChannel(channel: string): string {

@@ -196,7 +196,7 @@ export const KEPT: readonly KeptName[] = [
     until: "hidden-names",
   },
   {
-    match: /(?<=[A-Z]:\\[^"'`\n]{0,60})Infinitary(?=\\)|(?<=\bWINDOWS_PROGRAM_DATA, "|\(named, "|"MacOS", "|program-"\), "|join\(dir, ")Infinitary(?=")|(?<=(executableName|productName): )Infinitary$|(?<=EXPECTED_EXECUTABLE=")Infinitary(?=")|(?<="ShipIt" OR process == ")Infinitary(?=")/gm,
+    match: /(?<=[A-Z]:\\[^"'`\n]{0,60})Infinitary(?=\\)|(?<=\bWINDOWS_PROGRAM_DATA, "|\(named, "|"MacOS", "|program-"\), "|join\(dir, ")Infinitary(?=")|(?<=(executableName|productName): )Infinitary$|(?<=parsed\.productName\)\.toBe\(")Infinitary(?=")|(?<=EXPECTED_EXECUTABLE=")Infinitary(?=")|(?<="ShipIt" OR process == ")Infinitary(?=")/gm,
     why: "the installed program's file and folder, and the folder an administrator's policy is read from",
     until: "hidden-names",
   },

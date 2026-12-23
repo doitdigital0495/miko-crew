@@ -145,7 +145,7 @@ describe("electron-builder configuration", () => {
 
   it("carries the D-15 naming", () => {
     expect(parsed.appId).toBe("com.getinfinitary.infinitary");
-    expect(parsed.productName).toBe("Miko Crew");
+    expect(parsed.productName).toBe("Infinitary");
   });
 
   it("targets macOS universal only (D-1)", () => {
