@@ -20,32 +20,48 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
+/** Files a script writes whole, so this side's stand until the generators run again. */
+const GENERATED = /\.generated\.[a-z]+$/;
 const RENAME = join(import.meta.dirname, "rename-source.ts");
 const BUFFER = { maxBuffer: 1 << 28 };
 
 function git(cwd: string, args: string[], input?: string): string {
-  return execFileSync("git", args, { cwd, encoding: "utf8", input, ...BUFFER }).trim();
+  return execFileSync("git", args, { cwd, encoding: "utf8", input, stdio: "pipe", ...BUFFER }).trim();
 }
 
-/** The tree of `rev` as the script renames it, and the script's own words about names it does not know. */
-async function renamed(root: string, rev: string, name: string) {
-  const into = join(mkdtempSync(join(tmpdir(), "merge-renamed-")), name);
+/** The tree of the commit checked out in `into` as the script renames it, and its words about names it does not know. */
+async function renamed(into: string) {
   const run = promisify(execFile);
+  await run("git", ["reset", "--quiet", "--hard"], { cwd: into });
+  // Exit 1 is a lowercase name no rule knows, left as it is: the merge goes on and names it.
+  const said = await run(process.execPath, [RENAME, "--root", into], BUFFER).catch(
+    (error: { code?: number; stdout?: string; stderr?: string }) => {
+      if (error.code !== 1 || !error.stdout) throw error;
+      return { stdout: error.stdout, stderr: error.stderr ?? "" };
+    },
+  );
+  git(into, ["add", "--all"]);
+  return { tree: git(into, ["write-tree"]), unknown: said.stderr.trim() };
+}
+
+/** Each commit's renamed tree, made side by side in working copies of its own. */
+async function renamedTrees(root: string, revs: readonly string[]) {
+  const at = mkdtempSync(join(tmpdir(), "merge-renamed-"));
+  const folders = revs.map((_, index) => join(at, String(index)));
   try {
-    await run("git", ["worktree", "add", "--quiet", "--detach", into, rev], { cwd: root });
-    // Exit 1 is a lowercase name no rule knows, left as it is: the merge goes on and names it.
-    const said = await run(process.execPath, [RENAME, "--root", into], BUFFER).catch(
-      (error: { code?: number; stdout?: string; stderr?: string }) => {
-        if (error.code !== 1 || !error.stdout) throw error;
-        return { stdout: error.stdout, stderr: error.stderr ?? "" };
-      },
-    );
-    git(into, ["add", "--all"]);
-    const tree = git(into, ["write-tree"]);
-    return { tree, unknown: said.stderr.trim() };
+    // One at a time: git reads every working copy's record as it adds one, and fails on a half-written one.
+    for (const [index, rev] of revs.entries())
+      git(root, ["worktree", "add", "--quiet", "--no-checkout", "--detach", folders[index] as string, rev]);
+    // Each ends before the folders go, one that fails too.
+    const made = await Promise.allSettled(folders.map(renamed));
+    return made.map((each) => {
+      if (each.status === "rejected") throw each.reason;
+      return each.value;
+    });
   } finally {
-    spawnSync("git", ["worktree", "remove", "--force", into], { cwd: root });
-    rmSync(join(into, ".."), { recursive: true, force: true });
+    for (const folder of folders)
+      spawnSync("git", ["worktree", "remove", "--force", folder], { cwd: root });
+    rmSync(at, { recursive: true, force: true });
   }
 }
 
@@ -58,11 +74,8 @@ export async function mergeRenamed(root: string, other: string): Promise<Merged>
   const theirs = git(root, ["rev-parse", "--verify", `${other}^{commit}`]);
   const base = git(root, ["merge-base", "HEAD", theirs]);
   if (base === theirs) throw new Error(`${other} is already in this branch.`);
-  const [from, ours, brought] = await Promise.all([
-    renamed(root, base, "base"),
-    renamed(root, "HEAD", "ours"),
-    renamed(root, theirs, "theirs"),
-  ]);
+  const [from, ours, brought] = await renamedTrees(root, [base, "HEAD", theirs]);
+  if (!from || !ours || !brought) throw new Error("A renamed tree is missing.");
   const commit = (tree: string, parents: string[]) =>
     git(root, ["commit-tree", tree, ...parents.flatMap((parent) => ["-p", parent])], "renamed\n");
   const start = commit(from.tree, []);
@@ -84,10 +97,15 @@ export async function mergeRenamed(root: string, other: string): Promise<Merged>
   if (!tree) throw new Error("git merge-tree named no tree.");
   git(root, ["merge", "--quiet", "--strategy=ours", "--no-ff", "--no-commit", theirs]);
   git(root, ["read-tree", "-u", "--reset", tree]);
-  const conflicts = [...new Set(stages.map((stage) => stage.slice(stage.indexOf("\t") + 1)))];
+  const pathOf = (stage: string) => stage.slice(stage.indexOf("\t") + 1);
+  // Stage 2 is this side's version, which a file only the other side has lacks.
+  const remade = stages.filter((stage) => / 2\t/.test(stage)).map(pathOf).filter((path) => GENERATED.test(path));
+  if (remade.length > 0) git(root, ["checkout", ours.tree, "--", ...remade]);
+  const left = stages.filter((stage) => !remade.includes(pathOf(stage)));
+  const conflicts = [...new Set(left.map(pathOf))];
   if (conflicts.length > 0) {
     const gone = conflicts.map((path) => `0 ${"0".repeat(40)}\t${path}`);
-    git(root, ["update-index", "-z", "--index-info"], [...gone, ...stages, ""].join("\0"));
+    git(root, ["update-index", "-z", "--index-info"], [...gone, ...left, ""].join("\0"));
   }
   return { conflicts, unknown: brought.unknown };
 }

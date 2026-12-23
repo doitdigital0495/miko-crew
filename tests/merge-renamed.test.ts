@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { mergeRenamed } from "../scripts/merge-renamed.ts";
@@ -63,6 +63,23 @@ describe("merging work written in the old names", { timeout: 20_000 }, () => {
     expect(read("run.md")).toBe(
       "Miko Crew runs on Linux and Windows.\n\nOpen Miko Crew with two commands.\n",
     );
+  });
+
+  it("keeps this side's copy of a generated file both changed, and refuses to write over a new file", async () => {
+    const { root, git, write, read, commit } = project();
+    write("words.generated.ts", "// Miko Crew, here\n");
+    commit("generated here");
+    git("switch", "--quiet", "upstream");
+    write("words.generated.ts", "// Infinitary, upstream\n");
+    commit("generated upstream");
+    git("switch", "--quiet", "main");
+    write("new.md", "Not committed yet.\n");
+    await expect(mergeRenamed(root, "upstream")).rejects.toThrow("Commit or set aside");
+    expect(read("new.md")).toBe("Not committed yet.\n");
+    rmSync(join(root, "new.md"));
+    expect(await mergeRenamed(root, "upstream")).toMatchObject({ conflicts: [] });
+    expect(read("words.generated.ts")).toBe("// Miko Crew, here\n");
+    expect(read("new.md")).toBe("A Miko Crew page.\n");
   });
 
   it("leaves two different edits of one line unmerged for a person to solve", async () => {

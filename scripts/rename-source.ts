@@ -22,6 +22,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { isHandWritten, type KeptName, namesIn, renameShort, shortNamesIn } from "./name-rules.ts";
+import { pageParts, partFingerprint } from "./page-parts.ts";
 
 const NAME = "Miko Crew";
 const JOINED = "MikoCrew";
@@ -191,12 +192,29 @@ function relock(root: string, patches: ReadonlyMap<string, string>): void {
   );
 }
 
+const DOCS_PAGES = /^docs-site\/src\/content\/docs\/.*\.mdx?$/;
+
+/** A translated page names each English part it was written from by its fingerprint, which the rename changed. */
+function restamp(root: string, paths: readonly string[], parts: ReadonlyMap<string, string>): void {
+  for (const path of paths) {
+    const text = textOf(join(root, path));
+    if (text === null) continue;
+    const read = text.replace(
+      /(?<=^ {4}")[0-9a-f]{16}(?="$)/gm,
+      (recorded) => parts.get(recorded) ?? recorded,
+    );
+    if (read !== text) writeFileSync(join(root, path), read);
+  }
+}
+
 /** Renames every file git sees, its words first. Returns how many files changed and how many moved. */
 export function renameSource(root: string): { changed: number; moved: number } {
   let changed = 0;
   let moved = 0;
   const left = new Set<string>();
   const patches = new Map<string, string>();
+  const pages: string[] = [];
+  const parts = new Map<string, string>();
   for (const path of sourceFiles(root)) {
     if (isHandWritten(path)) continue;
     const text = textOf(join(root, path));
@@ -205,8 +223,14 @@ export function renameSource(root: string): { changed: number; moved: number } {
       writeFileSync(join(root, path), renamed);
       changed += 1;
       if (path.endsWith(".patch")) patches.set(sha256(text), sha256(renamed));
+      if (DOCS_PAGES.test(path)) {
+        const after = pageParts(renamed);
+        for (const [index, part] of pageParts(text).entries())
+          parts.set(partFingerprint(part.text), partFingerprint(after[index]?.text ?? part.text));
+      }
     }
     const named = renamePath(path);
+    if (DOCS_PAGES.test(path)) pages.push(named);
     if (named === path) continue;
     try {
       lstatSync(join(root, path));
@@ -219,6 +243,7 @@ export function renameSource(root: string): { changed: number; moved: number } {
     moved += 1;
   }
   if (patches.size > 0) relock(root, patches);
+  if (parts.size > 0) restamp(root, pages, parts);
   // Folders the moves emptied; one that still holds an untracked file stays.
   for (const folder of [...left].sort((a, b) => b.length - a.length)) {
     for (let each = folder; each !== "."; each = dirname(each)) {

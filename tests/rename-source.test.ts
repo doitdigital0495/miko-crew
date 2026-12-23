@@ -149,6 +149,26 @@ describe("a whole checkout", () => {
     );
   });
 
+  it("gives a translated page the fingerprint of each renamed English part it was written from", () => {
+    const part = (text: string) => sha256(text).slice(0, 16);
+    const page = (start: string, use: string) =>
+      `---\nsource:\n  start:\n    "${start}"\n  "#use":\n    "${use}"\n---\nOuvrez l'app.\n`;
+    const root = checkout({
+      "docs-site/src/content/docs/start.md": "Hello.\n## Use\nOpen Infinitary.\n",
+      "docs-site/src/content/docs/fr/start.md": page(
+        part("Hello."),
+        part("## Use\nOpen Infinitary.\n"),
+      ),
+      // Written from an older English part, so it still reads as behind.
+      "docs-site/src/content/docs/de/start.md": page(part("Hello."), part("## Use\nStart it.\n")),
+    });
+    renameSource(root);
+    const read = (path: string) =>
+      readFileSync(join(root, "docs-site/src/content/docs", path), "utf8");
+    expect(read("fr/start.md")).toBe(page(part("Hello."), part("## Use\nOpen Miko Crew.\n")));
+    expect(read("de/start.md")).toBe(page(part("Hello."), part("## Use\nStart it.\n")));
+  });
+
   it("reports a lowercase name no rule knows, and leaves it", () => {
     const root = checkout({ "src/salt.ts": 'const LABEL = "my_infinitary_label";\n' });
     renameSource(root);

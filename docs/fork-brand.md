@@ -60,6 +60,7 @@ It renames the commit both sides grew from, this branch and the other by the scr
 A plain `git merge` conflicts wherever this project changed a line the rename touched, since the common commit still has the old names.
 
 The merge is left uncommitted with the other commit itself as its second parent, so the history keeps upstream's commits and tags.
+A generated file both sides changed keeps this side's copy, since a generator writes it whole.
 Resolve what conflicts, run the generators, and commit.
 A lowercase name no rule knows is named, and gets a rule or a rename in the same change.
 
