@@ -1327,15 +1327,16 @@ describe("a computer that runs work, on its side of the connection", () => {
 });
 
 /**
- * Two spellings of channel names (the Miko Crew rename, FI3-1780 step 2;
- * docs/connection.md "Two spellings"): each side writes its own spelling to
- * a side that says it reads it, and Firstmate 3000's otherwise, and reads
- * either as its own. The update order keeps its one name. A home and a
- * device stand in Miko Crew's side with `speaks`.
+ * The spellings of channel names (docs/connection.md, "Three spellings"):
+ * the captain asked that computers on older versions still connect, so each
+ * side writes its own spelling to a side that says it reads it, and
+ * otherwise the newest one that side does, and reads any as its own. The
+ * update order keeps its one name. A home and a device stand in an older
+ * version's side with `speaks`.
  */
-describe("a home and a device on two sides of the Miko Crew rename", () => {
+describe("a home and a device on two sides of a rename", () => {
   it("reads a Firstmate 3000 home's pushes and orders as its own, and the update order keeps its one name", async () => {
-    // A home that writes Firstmate 3000's names and reads both, as the bridge does.
+    // A home that writes Firstmate 3000's names and reads the rest.
     const at = await home({ speaks: "fm" });
     const grant = await at.joinWork();
     const asked: string[] = [];
@@ -1347,8 +1348,8 @@ describe("a home and a device on two sides of the Miko Crew rename", () => {
     });
     mini.link.start();
     await mini.until(() => mini.link.state().contact === "in-reach");
-    expect(mini.wire.sent[0]).toMatchObject({ t: "hello", spellings: ["fm", "inf"] });
-    expect(mini.wire.heard[0]).toMatchObject({ t: "welcome", spellings: ["fm", "inf"] });
+    expect(mini.wire.sent[0]).toMatchObject({ t: "hello", spellings: ["fm", "inf", "miko"] });
+    expect(mini.wire.heard[0]).toMatchObject({ t: "welcome", spellings: ["fm", "inf", "miko"] });
 
     await at.connection().ask(grant.deviceId, "miko:session:open", []);
     await at.connection().ask(grant.deviceId, "fm:firstmate:update", [], { anyVersion: true });
@@ -1372,7 +1373,7 @@ describe("a home and a device on two sides of the Miko Crew rename", () => {
     await air.until(() => air.link.state().contact === "in-reach");
     // A device whose hello says nothing of spellings, as one from before the rename.
     const old = await connectClient(await at.join("Old Mac"), { spellings: null });
-    expect(old.welcome).toMatchObject({ spellings: ["fm", "inf"] });
+    expect(old.welcome).toMatchObject({ spellings: ["fm", "inf", "miko"] });
 
     at.events.emit("miko:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
@@ -1381,6 +1382,32 @@ describe("a home and a device on two sides of the Miko Crew rename", () => {
     const heard = await old.push((push) => (push.channel as string) === "fm:models:changed");
     expect(heard.seq).toBe(air.wire.heard.find((frame) => frame.t === "push")?.seq);
     await old.close();
+  });
+
+  it("writes an older window its channels and a card's hooks in the names it reads, and hears its answer", async () => {
+    const at = await home();
+    const older = await connectClient(await at.join("Old Mac"), { spellings: ["fm", "inf"] });
+    const body = '<button data-miko-action="go" class="miko-row">Go</button>';
+    const kept = cardSchema.parse({
+      id: "card-1",
+      title: "Send the letter",
+      author: "firstmate",
+      priority: 15,
+      meta: "First mate",
+      body,
+      actions: [],
+      status: "ready",
+      createdAt: 1000,
+      seen: true,
+    });
+    at.events.emit("miko:cards", [kept]);
+    const heard = await older.push((push) => (push.channel as string) === "inf:cards");
+    expect(heard.payload).toEqual([
+      expect.objectContaining({ body: '<button data-inf-action="go" class="inf-row">Go</button>' }),
+    ]);
+    await older.invoke("inf:cards:close" as "miko:cards:close", ["card-1"]);
+    expect(at.asked.map(({ channel }) => channel)).toEqual(["miko:cards:close"]);
+    await older.close();
   });
 
   it("answers a device that writes Firstmate 3000's names, as the bridge does", async () => {

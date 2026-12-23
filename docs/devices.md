@@ -1884,7 +1884,7 @@ A development run may stand in the publisher check of a computer's own download 
 ### Getting Miko Crew by its own key
 
 `/firstmate` with `{}` and no code answers this app to a computer that runs work already on the list, proven by the key it shows in TLS, as `/connection` admits it (`DevicePairing.opened`): `unknown` 401 for a key the list does not hold, and `kind` 409 for a Mac that only controls this first mate.
-That path and body never change across majors either, nor across the two spellings of the Miko Crew rename (`docs/connection.md`, "Two spellings"), so a home on either side of it updates a computer on the other: the computer keeps the app it is sent under its own name and moves its background to it (`docs/helper.md`, "Updated by its home").
+That path and body never change across majors either, nor across the spellings of the code names (`docs/connection.md`, "Three spellings"), so a home on either side of it updates a computer on the other: the computer keeps the app it is sent under its own name and moves its background to it (`docs/helper.md`, "Updated by its home").
 
 ## Every connection after
 

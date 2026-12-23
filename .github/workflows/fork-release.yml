@@ -272,6 +272,8 @@ jobs:
             android/app/debug.keystore
             scripts/android-alignment.ts
             scripts/fork-release.ts
+            scripts/name-rules.ts
+            scripts/packed-names.ts
             src/shared/semver.ts
             src/shared/brand.ts
             packaging/brand.json
@@ -323,6 +325,8 @@ jobs:
             --keystore .release-tooling/android/app/debug.keystore \
             --mapping android/app/build/outputs/mapping/release/mapping.txt
           node .release-tooling/scripts/android-alignment.ts android/app/build/outputs/apk/release/app-release.apk
+          # An old name nobody allowed fails the build (docs/fork-brand.md, "The packed check").
+          node .release-tooling/scripts/packed-names.ts android/app/build/outputs/apk/release/app-release.apk
 
       - id: keep
         name: Name the file for the release
@@ -471,6 +475,8 @@ jobs:
             .github/actions/linux-packages/
             scripts/linux-package-sums.ts
             scripts/fork-release.ts
+            scripts/name-rules.ts
+            scripts/packed-names.ts
             src/shared/semver.ts
             src/shared/brand.ts
             packaging/brand.json
@@ -721,6 +727,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             scripts/fork-release.ts
+            scripts/name-rules.ts
+            scripts/packed-names.ts
             src/shared/semver.ts
             src/shared/brand.ts
             packaging/brand.json

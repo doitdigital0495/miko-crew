@@ -211,6 +211,7 @@ export const APP_IDENTITIES: Readonly<
   },
   inf: {
     bundleId: "com.getinfinitary.infinitary",
+    // i18n-exempt: the installed app's file names, not words.
     app: { release: "Infinitary", dev: "Infinitary Dev" },
   },
 };

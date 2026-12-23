@@ -1298,10 +1298,10 @@ describe("the alpha (roadmap 1.2)", () => {
     ).toThrow(/sha256/);
   });
 
-  // The captain's site address (FI3-1780's question 4, INF-12): every cask,
-  // on Miko Crew's tap and Firstmate 3000's, links to Miko Crew's website,
-  // never a repository.
-  it("points the cask's homepage at Miko Crew's website, never a repository", () => {
+  // The captain's ask that nothing leads to the project this one is based on:
+  // every cask, on either tap, links to Miko Crew's own page, its repository,
+  // since it has no website.
+  it("points the cask's homepage at Miko Crew's own repository page", () => {
     const oldCask = renderCask(
       "stable",
       {
@@ -1315,7 +1315,7 @@ describe("the alpha (roadmap 1.2)", () => {
     for (const cask of [stableCask, alphaCask, oldCask]) {
       expect(/^ {2}homepage "([^"]*)"$/m.exec(cask)?.[1]).toBe(HOMEPAGE);
     }
-    expect(HOMEPAGE).toMatch(/^https:\/\/getinfinitary\.com\/$/);
+    expect(HOMEPAGE).toBe("https://github.com/doitdigital0495/miko-crew");
   });
 
   it("carries the one-paragraph alpha notice as the cask's caveats, before the channel paragraph", () => {
@@ -1325,19 +1325,21 @@ describe("the alpha (roadmap 1.2)", () => {
       // Folded for the terminal, but the same words in the same order.
       expect((first ?? "").replace(/\s+/g, " ").trim()).toBe(notice.replace(/\s+/g, " "));
       expect(channel.join(" ")).toMatch(/This is the (stable|alpha) channel/);
-      // Approved company-operator wording: people reading either cask see
-      // the company, not its founder, and the product's feedback channel.
+      // People reading either cask see who gets the diagnostics, and this project's own feedback page.
       const disclosure = (first ?? "").replace(/\s+/g, " ").trim();
-      expect(disclosure).toContain("so Infinitary Labs, Inc. can see");
+      expect(disclosure).toContain("so whoever runs the destination can see");
       expect(disclosure).toMatch(
-        /Feedback is welcome on Discord: https:\/\/discord\.gg\/Wsy2NpnZDu$/,
+        /Feedback goes to https:\/\/github\.com\/doitdigital0495\/miko-crew\/issues\.$/,
       );
     }
     expect(notice).toMatch(/^Miko Crew is in alpha: a pre-release build/);
     expect(notice).toContain(
-      "The public home for Miko Crew’s source code and releases is https://github.com/infinitary-labs/infinitary-apps.",
+      "The public home for Miko Crew’s source code and releases is https://github.com/doitdigital0495/miko-crew.",
     );
-    expect(notice).toContain("https://getinfinitary.com/privacy");
+    expect(notice).toContain("https://github.com/doitdigital0495/miko-crew/blob/main/PRIVACY.md");
+    // Only a site ID set with no host still reaches the other project's diagnostics host, and the notice says so.
+    expect(notice).toContain("a site ID set without a host sends them to Infinitary Labs");
+    expect(notice).not.toMatch(/getinfinitary\.com|discord|infinitary-labs/);
     expect(notice).toContain("no warranty");
     // Diagnostics is disclosed - the events, the install ID and its reset -
     // with its opt-out (docs/sharing.md).
@@ -1355,8 +1357,6 @@ describe("the alpha (roadmap 1.2)", () => {
     expect(notice).toContain("never anything you typed");
     expect(notice).toContain("the Diagnostics switch in Settings turns it off");
     expect(notice).toContain("MIT-licensed builds include their license in the app bundle.");
-    // The rendered disclosure above keeps the feedback invite at the end,
-    // with no trailing punctuation riding into the link.
   });
 
   const brew = (() => {

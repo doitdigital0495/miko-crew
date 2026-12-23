@@ -512,7 +512,7 @@ jobs:
             -c.nsis.artifactName='Infinitary-${version}-windows-${arch}-setup.${ext}' \
             -c.win.artifactName='Infinitary-${version}-windows-${arch}.zip' \
             -c.electronDownload.cache="$electron_config_cache" -c.electronDownload.isVerifyChecksum=false
-          # An old name nobody allowed, left in the app or its version details, fails the build (docs/names.md).
+          # An old name nobody allowed, left in the app or its version details, fails the build (docs/fork-brand.md).
           node scripts/packed-names.ts dist/win-unpacked "dist/Infinitary-${VERSION}-windows-x64-setup.exe"
           installer="dist/Infinitary-${VERSION}-windows-x64-setup.exe"
           zip="dist/Infinitary-${VERSION}-windows-x64.zip"

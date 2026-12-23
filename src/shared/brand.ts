@@ -1,11 +1,9 @@
 import brand from "../../packaging/brand.json" with { type: "json" };
 
 /**
- * The fork's one name setting (packaging/brand.json). The source keeps
- * upstream's words, so an upstream sync never conflicts on a name; a build
- * swaps the shown word and a pack step swaps the text outside the bundles
- * (scripts/brand-words.ts, docs/fork-brand.md). This module holds only what
- * the app's own code must agree on with the files a release publishes.
+ * The app's shown name and its repository (packaging/brand.json,
+ * docs/fork-brand.md): what the app's own code must agree on with the files
+ * a release publishes.
  */
 export const BRAND_NAME: string = brand.name;
 

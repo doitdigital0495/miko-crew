@@ -38,11 +38,11 @@ export const HAND_WRITTEN: readonly { path: RegExp; why: string }[] = [
     why: "already written in Miko Crew's name, saying what it is based on",
   },
   {
-    path: /^(scripts\/(name-rules|rename-source|packed-names|old-names)\.ts|tests\/(name-rules|packed-names|old-names)\.test\.ts)$/,
+    path: /^(scripts\/(name-rules|rename-source|merge-renamed|packed-names|old-names)\.ts|tests\/(rename-source|merge-renamed|packed-names|old-names)\.test\.ts)$/,
     why: "the rename itself, which names the old names to find them",
   },
   {
-    path: /^src\/shared\/codeNames(\.test)?\.ts$/,
+    path: /^src\/shared\/codeNames(\.test)?\.ts$|\/PhoneChannelTests?\.(kt|swift)$/,
     why: "every spelling of the code names, the older ones read for good",
   },
 ];
@@ -62,6 +62,13 @@ export const KEPT: readonly KeptName[] = [
   },
   { match: /Infinitary-(LICENSE|NOTICE)\.txt/g, why: "the license files of the project this one is based on", until: "never" },
   { match: /Infinitary-Outside-Pull-Request/g, why: "a trailer in commits already made, which the release notes read", until: "never" },
+
+  {
+    match: /Infinitary's `inf:cards`|to a computer on Infinitary\b/g,
+    why: "a sentence of the docs that says which older names are read",
+    until: "never",
+    path: /^docs\//,
+  },
 
   // --- own-services: addresses and registrations other parts replace ---------
   {
@@ -174,7 +181,7 @@ export const KEPT: readonly KeptName[] = [
     until: "hidden-names",
   },
   {
-    match: /infinitary\.(taskBrowser|contributionPush(Previous)?|cardDraftBase|card-sound|sweep|sign-in-return|phoneHome|test|journey|pinned-handshake|rb)\b[A-Za-z0-9.-]*/g,
+    match: /infinitary\.(taskBrowser|contributionPush(Previous)?|checks|cardDraftBase|card-sound|sweep|sign-in-return|phoneHome|test|journey|pinned-handshake|rb)\b[A-Za-z0-9.-]*/g,
     why: "a key saved in a repository, a window or a phone",
     until: "hidden-names",
   },
@@ -236,6 +243,12 @@ export const PACKED: readonly (KeptName & { readonly file: RegExp; readonly whol
     match: /(?!)/g,
     why: "the license files, which name the project this one is based on",
     until: "never",
+  },
+  {
+    file: /\.(js|cjs|mjs)$/,
+    match: /release: ?"Infinitary"(?=, ?dev: ?"Infinitary Dev")/g,
+    why: "the installed Mac app's file name, which an update still finds",
+    until: "hidden-names",
   },
 ];
 
@@ -335,6 +348,10 @@ const SHORT: readonly RegExp[] = [
 /** Files whose short names are records of what older versions sent or of a library's own. */
 const KEPT_SHORT: readonly RegExp[] = [/^patches\//, /^pnpm-lock\.yaml$/];
 
+/** Where the docs and a test of an older window name an older spelling, by the phrase around it. */
+const OLDER_SPELLING =
+  /Infinitary's `inf:cards`|`window\.inf` and `window\.fm`|an older hook - `data-inf-action`|an `inf-mono` class|as string\) === "inf:cards"|"inf:cards:close" as|data-inf-action="go" class="inf-row"/g;
+
 /**
  * The names of a card's form fields, `until` old-versions-gone: a card opened
  * in an older version, and an older window or phone, holds and sends them, so
@@ -348,9 +365,17 @@ const FIELD_NAME =
 export function shortNamesIn(text: string, path: string): number[] {
   if (!text.includes("inf") || KEPT_SHORT.some((rule) => rule.test(path))) return [];
   const found = new Set<number>();
+  const older = [...text.matchAll(OLDER_SPELLING)].map(({ index, 0: phrase }) => ({
+    from: index,
+    to: index + phrase.length,
+  }));
   for (const pattern of SHORT)
     for (const match of text.matchAll(pattern))
-      if (!FIELD_NAME.test(text.slice(match.index, match.index + 24))) found.add(match.index);
+      if (
+        !FIELD_NAME.test(text.slice(match.index, match.index + 24)) &&
+        !older.some(({ from, to }) => match.index >= from && match.index < to)
+      )
+        found.add(match.index);
   return [...found].sort((a, b) => a - b);
 }
 

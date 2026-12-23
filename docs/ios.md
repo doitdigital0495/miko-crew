@@ -1400,7 +1400,7 @@ Once a version was released, a stable desktop release waits for an App Store pho
 ## Disposable verification
 
 `pnpm test:phone --evidence <absolute-folder-outside-the-project>` runs the foundation's native gate directly on a Mac with the pinned Xcode and its own iOS simulator.
-On a computer in CI mode (`mikocrew.checks = ci`, `docs/testing.md` "Where the heavy checks run") it refuses before starting the gate and names `phone.yml` on request instead.
+On a computer in CI mode (`infinitary.checks = ci`, `docs/testing.md` "Where the heavy checks run") it refuses before starting the gate and names `phone.yml` on request instead.
 The default uses an iPhone 16; `--device ipad` uses the iPad Pro 11-inch (M4) and `--device duo` the iPhone Duo, and `--ipad` is the same as `--device ipad`.
 `scripts/phone-pin.json` names the one Xcode every Mac's phone check uses and, for each device, its simulator device type and the iOS simulator runtime it runs on, by version and build (INF-1645): the same pin in the phone guests for ordinary checks and unsigned TestFlight checks.
 No one runtime serves every device: Apple's iOS 27.1 simulator runs only the iPhone Duo, and its iOS 27.0 runs every device but the Duo, so the iPhone 16 and the iPad stay on iOS 27.0 and the Duo takes iOS 27.1 (INF-4241 piece 8, the captain's "the iPhone 16 and iPad stay on iOS 27.0"), and a Mac that runs the check holds both runtimes.

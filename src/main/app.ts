@@ -995,9 +995,9 @@ export async function startApp(
         : Number.NaN;
       // ...and contract changes its welcome leaves out (docs/view.md); a packaged app ignores it.
       const changes = changesWithout(isDev && settingFrom(process.env, "CONTRACT_CHANGES_WITHOUT"));
-      // ...and Miko Crew's spelling of channel names, so two development
-      // runs rehearse a home and a device on two sides of the rename
-      // (docs/connection.md, "Two spellings"); a packaged app ignores it.
+      // ...and an older version's spelling of channel names, so two development
+      // runs rehearse a home and a device on two sides of a rename
+      // (docs/connection.md, "Three spellings"); a packaged app ignores it.
       const standInSpelling = isDev
         ? readSpellings([settingFrom(process.env, "WIRE_SPELLING")?.trim() ?? ""])?.[0]
         : undefined;

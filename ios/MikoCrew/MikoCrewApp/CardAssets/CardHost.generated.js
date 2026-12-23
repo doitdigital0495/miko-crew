@@ -254129,24 +254129,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   });
   const SPELLINGS = ["fm", "inf", "miko"];
   const OWN_SPELLING = "miko";
-  const FROZEN_CHANNELS = /* @__PURE__ */ new Set([
-    "fm:firstmate:update",
-    "fm:firstmate:update-download",
-    "fm:firstmate:update-progress",
-    "fm:firstmate:restart"
-  ]);
-  function spellingOfChannel(channel) {
-    return SPELLINGS.find((spelling) => channel.startsWith(`${spelling}:`));
-  }
-  function channelIn(channel, spelling) {
-    const from = spellingOfChannel(channel);
-    if (!from || from === spelling || FROZEN_CHANNELS.has(channel)) return channel;
-    const renamed = `${spelling}:${channel.slice(from.length + 1)}`;
-    return FROZEN_CHANNELS.has(renamed) ? channel : renamed;
-  }
-  function ownChannel(channel) {
-    return channelIn(channel, OWN_SPELLING);
-  }
   const ANY_SPELLING = `(?:${SPELLINGS.join("|")})`;
   function mentionsHook(html, name) {
     return SPELLINGS.some((spelling) => html.includes(`data-${spelling}-${name}`));
@@ -259999,7 +259981,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-z0vyij5KB+8kgy09Hl2asTAvMtSSxUOlAPspNRba844=";
+  const FRAME_BRIDGE_SHA256 = "sha256-cgeDzUTaLpdJ/84KbSa3HXJ3jg19fYtFJ6/5/hGv+es=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";
@@ -274771,7 +274753,7 @@ ${startersHtml()}`;
     object({
       t: literal("ask"),
       id: number().int().nonnegative(),
-      channel: string().min(1).max(64).transform(ownChannel),
+      channel: string().min(1).max(64),
       args: array(unknown()).max(4)
     }),
     object({ t: literal("answer"), id: number().int().nonnegative(), value: unknown() }),

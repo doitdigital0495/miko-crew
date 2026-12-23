@@ -41,8 +41,8 @@ export const DESIGN_SKILL_ID = "miko-crew-design";
 const DESIGN_SKILL_SOURCE = join(".claude", "skills", DESIGN_SKILL_ID);
 
 /**
- * The design skill's folder before the Miko Crew rename (step 9): an
- * app-owned copy a seed takes away, so the workspace keeps one design skill.
+ * The design skill's folder under each earlier name of the app: an app-owned
+ * copy a seed takes away, so the workspace keeps one design skill.
  */
 export const RETIRED_SKILL_IDS = retiredSkillIds as [string, ...string[]];
 

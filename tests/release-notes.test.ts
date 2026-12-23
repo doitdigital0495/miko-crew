@@ -1303,10 +1303,7 @@ describe("the post-merge signed installer source", () => {
         "src/core/update/linuxInstall.ts": "export {};",
       },
       "the copyright line": {
-        "electron-builder.yml": edit(
-          "copyright: Copyright (c) 2026",
-          "copyright: Copyright (c) 2027",
-        ),
+        "electron-builder.yml": edit("copyright: MIT License", "copyright: The MIT License"),
       },
       "a license file the app carries": {
         "electron-builder.yml": edit(

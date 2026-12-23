@@ -16,6 +16,7 @@
  * dependencies are there.
  */
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { lstatSync, mkdirSync, readFileSync, renameSync, rmdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -67,8 +68,8 @@ function grammar(text: string): string {
 
 /** What one old name becomes, by its letters and what touches it. */
 export function newName(name: string, given: string, after: string, path: string): string {
-  // A written line break or tab before a name is not a letter of it.
-  const before = given.replace(/\\[nrt]$/, " ");
+  // A written line break, tab or escaped character before a name is not a letter of it.
+  const before = given.replace(/\\([nrt]|u[0-9a-fA-F]{4})$/, " ");
   const joined = /[A-Za-z0-9_]$/.test(before) || /^[A-Za-z0-9_]/.test(after);
   if (name === "Infinitary") {
     // German and Dutch plurals: "Infinitarys", never a code name's "Infinitarys…".
@@ -119,13 +120,17 @@ export function renameText(given: string, path: string): string {
   return renameShort(grammar(long).replaceAll(MARK, NAME), path);
 }
 
-/** A tracked file's path with every old name in it renamed: folders and files take the code form. */
+/** A file's path with every old name in it renamed: folders and files take the code form. */
 export function renamePath(path: string): string {
   return renameText(path, path).replaceAll(NAME, JOINED);
 }
 
-function trackedFiles(root: string): string[] {
-  return execFileSync("git", ["ls-files", "-z"], { cwd: root, maxBuffer: 1 << 28 })
+/** Every file git sees, tracked or new, so a check before a commit reads what the commit adds. */
+function sourceFiles(root: string): string[] {
+  return execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], {
+    cwd: root,
+    maxBuffer: 1 << 28,
+  })
     .toString()
     .split("\0")
     .filter(Boolean);
@@ -160,7 +165,7 @@ function findingsOf(text: string, path: string): Finding[] {
 }
 
 export function checkSource(root: string): Finding[] {
-  return trackedFiles(root).flatMap((path) => {
+  return sourceFiles(root).flatMap((path) => {
     if (isHandWritten(path)) return [];
     const text = textOf(join(root, path));
     const found = text === null ? [] : findingsOf(text, path);
@@ -171,18 +176,35 @@ export function checkSource(root: string): Finding[] {
   });
 }
 
-/** Renames every tracked file, its words first. Returns how many files changed and how many moved. */
+function sha256(text: string): string {
+  return createHash("sha256").update(text).digest("hex");
+}
+
+/** The lockfile names each dependency patch by its hash, and an install refuses one that differs. */
+function relock(root: string, patches: ReadonlyMap<string, string>): void {
+  const lock = join(root, "pnpm-lock.yaml");
+  const text = textOf(lock);
+  if (text === null) return;
+  writeFileSync(
+    lock,
+    text.replace(/(?<=patch_hash=|: )[0-9a-f]{64}\b/g, (hash) => patches.get(hash) ?? hash),
+  );
+}
+
+/** Renames every file git sees, its words first. Returns how many files changed and how many moved. */
 export function renameSource(root: string): { changed: number; moved: number } {
   let changed = 0;
   let moved = 0;
   const left = new Set<string>();
-  for (const path of trackedFiles(root)) {
+  const patches = new Map<string, string>();
+  for (const path of sourceFiles(root)) {
     if (isHandWritten(path)) continue;
     const text = textOf(join(root, path));
     const renamed = text === null ? null : renameText(text, path);
-    if (renamed !== null && renamed !== text) {
+    if (text !== null && renamed !== null && renamed !== text) {
       writeFileSync(join(root, path), renamed);
       changed += 1;
+      if (path.endsWith(".patch")) patches.set(sha256(text), sha256(renamed));
     }
     const named = renamePath(path);
     if (named === path) continue;
@@ -196,6 +218,7 @@ export function renameSource(root: string): { changed: number; moved: number } {
     left.add(dirname(path));
     moved += 1;
   }
+  if (patches.size > 0) relock(root, patches);
   // Folders the moves emptied; one that still holds an untracked file stays.
   for (const folder of [...left].sort((a, b) => b.length - a.length)) {
     for (let each = folder; each !== "."; each = dirname(each)) {
@@ -211,7 +234,7 @@ export function renameSource(root: string): { changed: number; moved: number } {
 
 function counts(root: string): Map<KeptName, number> {
   const found = new Map<KeptName, number>();
-  for (const path of trackedFiles(root)) {
+  for (const path of sourceFiles(root)) {
     if (isHandWritten(path)) continue;
     const text = textOf(join(root, path));
     if (text === null) continue;

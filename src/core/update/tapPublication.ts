@@ -1,3 +1,4 @@
+import { BRAND_REPOSITORY_PAGE } from "@shared/brand";
 import { APP_IDENTITIES, OWN_IDENTITY } from "@shared/codeNames";
 import { compareSemver, isAlphaVersion, isStableVersion } from "@shared/semver";
 import type { UpdateChannel } from "@shared/updateChannel";

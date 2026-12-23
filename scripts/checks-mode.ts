@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
  * local for every file; those rounds are not controlled by CI mode.
  *
  * Local by default, so anyone building Miko Crew checks on their own
- * computer. `git config --global mikocrew.checks ci` sends the journeys,
+ * computer. `git config --global infinitary.checks ci` sends the journeys,
  * the phone check, the replay gate, the typecheck and the lint through CI
  * instead: each refuses outside CI and names its route on request. Inside CI (`CI` is set) they
  * always run, because the Mac mini's runners read the same user's git
@@ -53,7 +53,7 @@ export function checksMode(env: NodeJS.ProcessEnv = process.env, cwd = process.c
   let value = env.INFINITARY_CHECKS;
   if (value === undefined || value === "") {
     try {
-      value = execFileSync("git", ["config", "--get", "mikocrew.checks"], {
+      value = execFileSync("git", ["config", "--get", "infinitary.checks"], {
         cwd,
         encoding: "utf8",
         stdio: ["ignore", "pipe", "ignore"],
@@ -65,7 +65,7 @@ export function checksMode(env: NodeJS.ProcessEnv = process.env, cwd = process.c
   }
   if (value === "" || value === "local") return "local";
   if (value === "ci") return "ci";
-  throw new Error(`mikocrew.checks reads "${value}"; it takes ci or local.`);
+  throw new Error(`infinitary.checks reads "${value}"; it takes ci or local.`);
 }
 
 export function ciModeRefusal(
@@ -85,7 +85,7 @@ export function ciModeRefusal(
       journeyArgs[journeyArgs.indexOf("--grep") + 1] === "@mac-only") return undefined;
   const { name, route } = ROUTES[check];
   return (
-    `${name} runs through CI on this computer (git config mikocrew.checks = ci). ` +
+    `${name} runs through CI on this computer (git config infinitary.checks = ci). ` +
     `Instead, ${route} An accepted request is not a passing check: find the run and read it.`
   );
 }

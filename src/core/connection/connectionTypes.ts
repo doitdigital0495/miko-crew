@@ -219,7 +219,7 @@ export type ConnectionOptions = {
   changes?: readonly string[];
   /**
    * The spelling of channel names this home writes to a device that reads
-   * it (docs/connection.md, "Two spellings"). Defaults to this build's own;
+   * it (docs/connection.md, "Three spellings"). Defaults to this build's own;
    * a test stands in Miko Crew's with it.
    */
   speaks?: Spelling;

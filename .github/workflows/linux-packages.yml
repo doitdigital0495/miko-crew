@@ -344,7 +344,7 @@ jobs:
           pnpm exec electron-builder --linux --x64 --config electron-builder.linux.yml --publish never \
             -c.extraMetadata.version="$VERSION" \
             -c.electronDownload.cache="$electron_config_cache" -c.electronDownload.isVerifyChecksum=false
-          # An old name nobody allowed, left anywhere in the packages, fails the build (docs/names.md).
+          # An old name nobody allowed, left anywhere in the packages, fails the build (docs/fork-brand.md).
           node scripts/packed-names.ts dist/linux-unpacked dist/*.deb
       # Whatever the build did, so a build that failed partway keeps the tools it fetched.
       - name: Keep electron-builder's tools

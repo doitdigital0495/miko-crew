@@ -474,6 +474,9 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/pnpm-action.test.ts` | bash, tar, and twice the project's own pnpm against a loopback stand-in for npm's registry | 5 s default, 20 s on the case that runs pnpm (Mac fastest 3.3 s) |
 | `tests/check-installed-packages.test.ts` | tar, and twice the project's own pnpm against a loopback stand-in for npm's registry, with the check as the project's `postinstall` | 20 s (Mac fastest 3.0 s) |
 | `tests/apply-skipped-patches.test.ts` | tar, git, and three times the project's own pnpm against a loopback stand-in for npm's registry, with the step as the project's `postinstall` | 5 s default, 20 s on the case that installs (Mac fastest 1.1 s) |
+| `tests/merge-renamed.test.ts` | git merges two small branches, each side renamed in a checkout of its own by the script run as a program | 20 s on both cases |
+| `tests/packed-names.test.ts` | `dpkg-deb` packs one small package and the check opens it again | 5 s default |
+| `tests/rename-source.test.ts` | git lists the files of three small checkouts | 5 s default |
 | `tests/checkout-patience.test.ts` | bash and curl against a loopback stand-in for GitHub's git address | 5 s default |
 | `tests/docs-site-publish-workflow.test.ts` | bash and real git, with a scratch bare repository as origin | 5 s default |
 | `tests/release-checkouts.test.ts` | bash and real git, with a scratch bare repository as origin | 5 s default |

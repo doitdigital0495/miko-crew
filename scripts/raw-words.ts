@@ -1035,7 +1035,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/shared/checksSpan.ts": 6,
   "src/shared/claudeAccess.ts": 21,
   "src/shared/claudeClient.ts": 3,
-  "src/shared/codeNames.ts": 3,
+  "src/shared/codeNames.ts": 2,
   "src/shared/commandNotice.ts": 14,
   "src/shared/composer.ts": 16,
   "src/shared/contributions.ts": 13,

@@ -109,6 +109,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewApp/PhoneWorkspace.swift",
     "ios/MikoCrew/MikoCrewKit/Package.resolved",
     "ios/MikoCrew/MikoCrewKit/Package.swift",
+    // The spelling of a channel's name, which every frame is read into and every request is written in.
+    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneChannel.swift",
     // The version its hello tells its computer, which every part's connection says.
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneAppVersion.swift",
     // The change names its computer's welcome lists, which the session reads at each welcome.

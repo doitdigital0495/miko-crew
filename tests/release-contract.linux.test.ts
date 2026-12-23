@@ -196,10 +196,9 @@ describe("the Linux packages", () => {
     ).toThrow(/https/);
   });
 
-  // The captain's site address (FI3-1780's question 4, INF-12): every Linux
-  // package links to Miko Crew's website, as the casks do. electron-builder
-  // names the repository, which is private, when the metadata has none.
-  it("names Miko Crew's website as every package's homepage", async () => {
+  // The captain's ask that nothing leads to the project this one is based on:
+  // every Linux package links to Miko Crew's own page, as the casks do.
+  it("names Miko Crew's own page as every package's homepage", async () => {
     const { renderRecipes, tapUrl } = await import("../scripts/linux-recipes.ts");
     const debName = "infinitary-0.4.0-linux-amd64.deb";
     const recipes = renderRecipes({

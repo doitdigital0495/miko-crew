@@ -1,45 +1,71 @@
-# The fork's name
+# The name Miko Crew
 
-The fork shows the name in `packaging/brand.json` (`name`, `repository`) wherever a person reads one, and the source keeps upstream's word "Infinitary", so an upstream sync never conflicts on a name.
-The swap happens as the app is built and packed, only in a fork release build, so upstream's tests, journeys and local builds read the source's own words.
+The app is Miko Crew in its source, its words and its packages.
+It is based on Infinitary, whose name stays only where a rule in `scripts/name-rules.ts` says why and until when.
+`packaging/brand.json` holds the shown name and the repository, which `src/shared/brand.ts` gives the app's own code and the release scripts.
 
-## What runs
+## The rename script
 
-- `INFINITARY_BRAND=apply` turns the swap on.
-  `fork-release.yml` passes `brand: true` to `linux-packages.yml` and `windows.yml`, which set it for `pnpm build` and run the pack step; nothing else sets it.
-- `scripts/brand-vite.ts` is a Vite plugin for main, preload and renderer.
-  It swaps the shown word in each module of `src/` after the other transforms, except `src/shared/plugins/frameScript.ts`: a fixed CSP hash pins that script's bytes, so any swap there, even in a comment, keeps the frame realm's bridge from running.
-- `scripts/brand-words.ts` holds the swap: `swapBrand` and the matching `leftovers`.
-- `scripts/brand.ts pack` swaps the text outside the bundles in the build's checkout: `resources/runbooks`, `resources/axi-bin` (messages only, never a comment), `packaging/alpha-notice.txt`, the Linux launcher (`packaging/linux/launcher/infinitary`, which answers `--version` itself), the secrets policy's prompt words (`packaging/linux/polkit`), the release notes catalog and the Android strings and label.
-- The `android` job of `fork-release.yml` runs the pack step before building the release app, so the launcher label and strings read the setting's name; `scripts/android-update-check.ts` accepts the join screen under either name.
-- `scripts/brand.ts builder-args win|linux` prints the electron-builder options that name the Windows installer and Start menu entry and the Linux desktop entry.
-- `scripts/brand.ts check --app <resources folder>` reads the packed app's `app.asar` and loose resources and exits 1 naming each shown "Infinitary" the swap skipped.
-  It skips the "before the Infinitary rename" comments of the pinned frame script, which no swap touches.
-  It finds only text the swap would still change: a bare name in a file outside `BARE_SHOWN` passes both, so a new bare shown name belongs in `BARE_SHOWN`.
-  The Windows and Linux build jobs (x64 and ARM64) run it, so a fork release that leaves one fails.
-  The Linux package check (`scripts/check-linux-package.sh`) reads the name from `packaging/brand.json` when `BRAND` is true, and expects it in the `--version` line, the sandbox and running words and the window title.
+`node scripts/rename-source.ts` renames every tracked file: its words, its code names and its file name.
+Running it again changes nothing.
+`node scripts/rename-source.ts --check` names each file that no longer follows it, and `pnpm check` runs that, so new code writes Miko Crew's names.
 
-## Two kinds of text
+- **A shown name** becomes `Miko Crew`, with the words around it: "a" for "an", French without the elision the name does not take (`d’Infinitary` is `de Miko Crew`, `l’Infinitary` is `le Miko Crew`), a German compound with its hyphens (`Miko-Crew-Version`) and the plural `Miko Crews`.
+  "Infinitary's maker" in English words is "the Miko Crew project".
+- **A code name** takes the joined form its place needs: `MikoCrew`, `mikoCrew`, `miko-crew` or `mikocrew`.
+- **A short code name**, `inf`, becomes `miko` in a channel, a card hook, a class, a bridge call or a branch name ("Code names" below).
+  A task or issue key such as `INF-1234` is a record's own and stays.
+- **A dependency patch** it rewords gets its new hash in `pnpm-lock.yaml`, which an install checks.
+- **A lowercase name no rule knows** is left as it is and reported, never renamed: it may be a label another program holds or a constant a key was made from.
 
-- A catalog's compiled modules (`*.generated.ts`) are words from end to end: every occurrence is swapped except the ones below.
-- Any other module holds the word as an identity too (a service name, a keychain label, a user agent, a policy folder).
-  Only an occurrence inside a sentence is swapped: a lowercase word beside it, an apostrophe s, the sentence's own punctuation or a template value after it.
-  A bare "Infinitary", one before a capitalized word and the version line `work version` prints stay.
-  A file that shows a bare name is listed in `BARE_SHOWN`, and a phrase that stands alone in `SHOWN_PHRASES`.
+Generated files follow their own scripts, so run the generators after it.
 
 ## What keeps the old name
 
-The app id `com.getinfinitary.infinitary`, the data folders, the Linux package name, `Infinitary.exe` and `.app`, the `infinitary-*` commands, code names, "Infinitary Labs", `LICENSE`, the Android application id, and any file name, folder or path (`Infinitary.exe`, `Infinitary-LICENSE.txt`, `%APPDATA%\Infinitary`).
-`isIdentity` is the one rule for the file-like ones.
+`KEPT` in `scripts/name-rules.ts` is the one list, each rule with its reason and `until`, when it goes:
 
-## Grammar
+- `never`: the license, its copyright line and its notice, Infinitary Labs, the address of the project this one is based on, and what is written in commits already made.
+- `hidden-names`: the app id, the data folders, the Linux package, the program's file name, the `infinitary-*` commands, the settings in the environment, the secrets labels, the git refs and the markers an installed copy, a system or saved data holds.
+  One change renames them together with the move of what an installed copy already has.
+- `own-services`: addresses, registrations and accounts of Infinitary's that a service of this project's own replaces.
+- `old-versions-gone`: what a copy from before the rename still writes or asks for.
 
-The swap writes "a" for "an" before the name, drops a French elision the name does not take (`d’Infinitary` becomes `de Miko Crew`, `l’Infinitary` `le Miko Crew`), joins the name into a German compound (`Infinitary-Version` becomes `Miko-Crew-Version`) and gives it the German plural `Miko Crews`.
-Korean and Japanese particles stay as written.
+`node scripts/rename-source.ts --counts` counts the names each rule keeps.
+`HAND_WRITTEN` lists the files the script never edits, such as this page and `NOTICE`, which name Infinitary on purpose.
+
+## Code names
+
+`src/shared/codeNames.ts` holds the three spellings the code names have had: `fm`, `inf` and `miko`, spelled out `firstmate`, `infinitary` and `mikocrew`.
+This build writes `miko` and reads all three, so a computer or a phone on an older version still connects, a card or a panel it saved still works, and a conversation it started still resumes.
+`docs/miko-crew-rename.md` lists each name with what is written and what is read, and `docs/connection.md`, "Three spellings", says how two sides agree on one.
+
+## The packed check
+
+`node scripts/packed-names.ts <package or folder>...` opens what a build made and exits 1 naming each old name no rule allows.
+It reads the package, not the source, so it finds a name that a build step, a tool or a template put in.
+
+- A folder is an unpacked app, its `app.asar` and the source it carries for its first mate included.
+- A `.deb` is read with its control data and install scripts, and an `.apk` with its compiled words; reading them takes `dpkg-deb` and `unzip`.
+- A Windows `.exe` is read for its version details and its other readable text; an installer keeps the app itself compressed, so the unpacked app is named beside it.
+
+It follows the same `KEPT` list, and `PACKED` adds what only a package holds.
+`linux-packages.yml` and `windows.yml` run it on every build of the packages, and `fork-release.yml` on the Android release app, so a build that leaves a name fails there.
+`--counts` counts what each rule allowed.
+
+## Merging what still has the old names
+
+Upstream's changes arrive in upstream's names each week, and a branch started before the rename holds them too.
+`node scripts/merge-renamed.ts <commit>` merges either way: an upstream commit into this project, or the renamed main into an older branch.
+It renames the commit both sides grew from, this branch and the other by the script here, and merges those, so a name is never a conflict and what conflicts is a real difference.
+A plain `git merge` conflicts wherever this project changed a line the rename touched, since the common commit still has the old names.
+
+The merge is left uncommitted with the other commit itself as its second parent, so the history keeps upstream's commits and tags.
+Resolve what conflicts, run the generators, and commit.
+A lowercase name no rule knows is named, and gets a rule or a rename in the same change.
 
 ## Downloads
 
-A fork release names its downloads from the setting (`src/shared/brand.ts`): `Miko-Crew-<v>-windows-x64-setup.exe` and `Miko-Crew-<v>-windows-x64.zip`.
+A release names its downloads from `src/shared/brand.ts`: `Miko-Crew-<v>-windows-x64-setup.exe` and `Miko-Crew-<v>-windows-x64.zip`.
 The Linux download keeps `infinitary-<v>-linux-amd64.deb`: the password-free updater every installed copy carries builds that name itself, so a renamed package would stop Linux updates.
 The AppImage keeps `infinitary-<v>-linux-x86_64.AppImage` for the same reason: an installed home asks for that name to update a paired computer (`src/core/devices/publishedBuilds.ts`).
 The build jobs still produce the files under their electron-builder names, and `scripts/fork-release.ts assemble` renames them when it assembles the bundle.
@@ -49,7 +75,7 @@ A release made before the rename carries the old names.
 ## The logo
 
 The app's icon is Miko Crew's own, a command prompt in Miko's speech bubble, drawn once in the design skill's `assets/app-icon.svg` ("Iconography" in its `readme.md`).
-Unlike the name, it replaces upstream's drawing in the source, so every build shows it and an upstream change to the icon arrives as a conflict that keeps this one.
+An upstream change to the icon arrives as a conflict that keeps this one.
 
 - **Follows it:** the Windows, Linux and Mac icons and the Linux top bar mark (`docs/architecture.md`, "App icon"), the Android launcher and alert icons (`docs/android.md`, "The app icon"), the docs site's tab icon, and the top of `README.md`, which shows the skill's `miko-crew-lockup-light.svg` and `-dark.svg`.
 - **Keeps Infinitary's hexagons:** the iPhone app's icon, the store listings, the Mac installer's background, and the docs site's header and share pictures, none of which this repository publishes.
@@ -60,9 +86,8 @@ Unlike the name, it replaces upstream's drawing in the source, so every build sh
 `parseBuilds` and the update targets accept the old release page (`https://github.com/doitdigital0495/infinitary-apps/releases`) and the one the setting's `repository` names, so a build made after the move reads a feed that still carries the old address.
 The feed keeps writing the old address until every computer runs a build that reads the new one.
 
-## Proof on the packed app
+## Installing over an older copy
 
-The leftover check runs in the fork release's Linux and Windows build jobs and fails the build when a shown Infinitary is left in the packed app.
 The installer keeps the app id, the data folders and the `Infinitary.exe` name, so a build with the new name installs over one with the old name and keeps tasks, sign-ins and pairing.
 
 ## After a merge that changes the names
@@ -71,16 +96,15 @@ The home computer runs an installed copy of `infra/home-feed/sync.sh`, which `in
 
 ## Links
 
-A fork build sends feedback, help and project links to its own repository, never to the project it was made from.
+Miko Crew sends feedback, help and project links to its own repository, never to the project it was made from.
 `BRAND_REPOSITORY` in `src/shared/brand.ts` (read from `packaging/brand.json`) is the one address they come from.
 
 - `/feedback` addresses `BRAND_REPOSITORY`'s issues (`src/core/feedback/feedbackHost.ts`).
-  The build swap writes "the Miko Crew project" where English words say "Infinitary's maker" (`OWN_PROJECT` in `scripts/brand-words.ts`); the other languages keep their word for the creator beside the name.
 - `src/shared/sitePages.ts` points the privacy page at `PRIVACY.md` in the repository, the downloads page at its releases, and the allowance reader's help at the repository's `docs/quota.md` (`repositoryDocsPage`).
   The phone's generated contract carries the same two addresses.
 - `BRAND_DETACHED` switches off the release note's star ask and its closing link to the project's X account, and has Settings, General, Sharing say which copies read the home's own feed and send the update check's mark, and which send none (`settingsSharingUpdateCheckOwnFeed`).
 - The first mate's prompt names `BRAND_REPOSITORY_PAGE` as where its source is public.
-- `scripts/brand.ts pack` rewrites the install notice's repository and privacy addresses, drops its Discord line, says the update check's mark goes to the server the copy reads, only from an installed Mac or Linux copy, and says diagnostics are sent only when the running app has a destination, built in or set in its environment at launch, and that a site ID set without a host falls back to Infinitary Labs' diagnostics host (`ownNotice`, `resolveTelemetryConfig`).
+- The install notice (`packaging/alpha-notice.txt`) names the repository and its `PRIVACY.md`, and says the update check's mark goes to the server the copy reads and that diagnostics are sent only when the running app has a destination, built in or set in its environment at launch; a site ID set without a host falls back to Infinitary Labs' diagnostics host (`resolveTelemetryConfig`).
   The mark leaves only from an installed Mac or Linux copy; a Windows copy reads the feed without it, and a source or Homebrew copy sends none (`docs/sharing.md`, "The update check's active mark"), so the Settings line and `PRIVACY.md` say that and promise no more.
 - The repository's own pages (`README.md`, `NOTICE`, `CONTRIBUTING.md`, `PRIVACY.md`, `.github/ISSUE_TEMPLATE`) say the project is based on Infinitary, is MIT-licensed and is not made by Infinitary Labs; a security report goes to GitHub's private vulnerability reporting, and there is no contributor license agreement: `contributor-agreement.yml` runs only in the project it belongs to, and the fork's branch rule requires no such status; the intake scripts ask for the status only in `AGREEMENT_PROJECT` (`docs/public-ci.md`, "The contributor agreement check").
 

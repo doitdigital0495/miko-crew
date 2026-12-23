@@ -1,0 +1,160 @@
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { checkSource, renamePath, renameSource, renameText } from "../scripts/rename-source.ts";
+import { hostEnv } from "../src/core/hostEnv";
+import { scratchDir } from "./helpers/scratchDirs";
+
+/**
+ * The rename script (docs/fork-brand.md, "The rename script"). The captain
+ * asked for the name Miko Crew everywhere, and to keep taking upstream's
+ * weekly changes, so each upstream change is renamed by this script before
+ * it is merged. The sentences below are upstream's own.
+ */
+const renamed = (text: string, path = "src/shared/i18n/messages/en/app.ts") =>
+  renameText(text, path);
+
+describe("the words the script writes", () => {
+  it("writes a for an before the name in English", () => {
+    expect(renamed("Open an Infinitary window")).toBe("Open a Miko Crew window");
+  });
+
+  it("drops the French elisions the name does not take, however the apostrophe is written", () => {
+    expect(renamed("la version d’Infinitary")).toBe("la version de Miko Crew");
+    expect(renamed("ouvrir l\\'Infinitary")).toBe("ouvrir le Miko Crew");
+    expect(renamed("à condition qu\\u2019Infinitary")).toBe("à condition que Miko Crew");
+  });
+
+  it("joins the name into German compounds and gives it the German plural", () => {
+    expect(renamed("die Infinitary-Version und beide Infinitarys")).toBe(
+      "die Miko-Crew-Version und beide Miko Crews",
+    );
+  });
+
+  it("keeps Korean and Japanese particles on the name", () => {
+    expect(renamed("Infinitary를 업데이트")).toBe("Miko Crew를 업데이트");
+    expect(renamed("からInfinitaryを起動")).toBe("からMiko Crewを起動");
+  });
+
+  it("names the project where the words name the maker", () => {
+    expect(renamed("Report it to Infinitary’s maker.")).toBe("Report it to the Miko Crew project.");
+  });
+
+  // The build-time swap this script replaced skipped an Android line with an escaped apostrophe.
+  it("renames an Android line with an escaped apostrophe", () => {
+    expect(
+      renamed(
+        '<string name="phoneUpdate">Your computer\\\'s Infinitary is older</string>',
+        "android/app/src/main/res/values/strings.xml",
+      ),
+    ).toBe('<string name="phoneUpdate">Your computer\\\'s Miko Crew is older</string>');
+  });
+});
+
+describe("the code names the script writes", () => {
+  it("gives each place the form it can hold", () => {
+    expect(renamed("export function openInfinitaryWindow() {}")).toBe(
+      "export function openMikoCrewWindow() {}",
+    );
+    expect(renamed("window.infinitary.cards.list()")).toBe("window.mikocrew.cards.list()");
+    expect(renamed('import { Button } from "@infinitary/ui";')).toBe(
+      'import { Button } from "@mikocrew/ui";',
+    );
+    expect(renamePath("ios/Infinitary/InfinitaryApp/Join.swift")).toBe(
+      "ios/MikoCrew/MikoCrewApp/Join.swift",
+    );
+  });
+
+  it("moves the short spelling in a channel, a hook, a class, a bridge call and a branch", () => {
+    expect(renamed('invoke("inf:cards:list")')).toBe('invoke("miko:cards:list")');
+    expect(renamed('<button data-inf-action="go" class="inf-mono">')).toBe(
+      '<button data-miko-action="go" class="miko-mono">',
+    );
+    expect(renamed('inf.action("go")')).toBe('miko.action("go")');
+    expect(renamed("a branch such as inf/fix-the-footer")).toBe(
+      "a branch such as miko/fix-the-footer",
+    );
+  });
+
+  it("leaves a record's key, and the letters inside another word", () => {
+    for (const kept of ["INF-1234", "info: ready", "Number.isFinite(inf)"])
+      expect(renamed(kept)).toBe(kept);
+  });
+});
+
+describe("what keeps the old name", () => {
+  // The app id, folders, package, program, commands and secret labels move later, with what an
+  // installed copy already holds; the license and its owner never do (the captain's approved plan).
+  it("leaves what an installed copy, a system or the license holds", () => {
+    for (const kept of [
+      "Infinitary Labs, Inc.",
+      "appId: com.getinfinitary.infinitary",
+      "Infinitary.exe",
+      "/opt/infinitary/infinitary",
+      "%APPDATA%\\Infinitary\\data",
+      "infinitary-browser-axi",
+      "process.env.INFINITARY_HOME",
+      "infinitary://join?key=1",
+      "refs/infinitary/kept/1",
+    ])
+      expect(renamed(kept), kept).toBe(kept);
+  });
+
+  it("keeps the names of a card's form fields, which an older window sends", () => {
+    expect(renamed('<input name="inf-allow-task">')).toBe('<input name="inf-allow-task">');
+  });
+});
+
+describe("a whole checkout", () => {
+  function checkout(files: Record<string, string>): string {
+    const root = scratchDir("rename-source-");
+    for (const [path, text] of Object.entries(files)) {
+      mkdirSync(dirname(join(root, path)), { recursive: true });
+      writeFileSync(join(root, path), text);
+    }
+    execFileSync("git", ["init", "-q"], { cwd: root, env: hostEnv() });
+    return root;
+  }
+  const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
+
+  it("renames files and their words once, and finds nothing the second time", () => {
+    const root = checkout({
+      "docs/infinitary-status.md": "# Infinitary\n",
+      "src/infinitaryWords.ts": "export const infinitaryWords = 'Open Infinitary';\n",
+      LICENSE: "Copyright (c) 2026 Infinitary Labs, Inc.\n",
+    });
+    expect(checkSource(root)).not.toEqual([]);
+    expect(renameSource(root)).toEqual({ changed: 2, moved: 2 });
+    expect(readFileSync(join(root, "src/mikoCrewWords.ts"), "utf8")).toBe(
+      "export const mikoCrewWords = 'Open Miko Crew';\n",
+    );
+    expect(readFileSync(join(root, "LICENSE"), "utf8")).toContain("Infinitary Labs, Inc.");
+    expect(checkSource(root)).toEqual([]);
+    expect(renameSource(root)).toEqual({ changed: 0, moved: 0 });
+  });
+
+  it("gives a reworded dependency patch its new hash in the lockfile, which an install checks", () => {
+    const patch = "+// Infinitary: holds each mock weakly.\n";
+    const other = "a".repeat(64);
+    const root = checkout({
+      "patches/spy@1.0.0.patch": patch,
+      "pnpm-lock.yaml": `patchedDependencies:\n  spy@1.0.0: ${sha256(patch)}\n  other@1.0.0: ${other}\nsnapshots:\n  spy@1.0.0(patch_hash=${sha256(patch)}): {}\n`,
+    });
+    renameSource(root);
+    const now = sha256("+// Miko Crew: holds each mock weakly.\n");
+    expect(readFileSync(join(root, "pnpm-lock.yaml"), "utf8")).toBe(
+      `patchedDependencies:\n  spy@1.0.0: ${now}\n  other@1.0.0: ${other}\nsnapshots:\n  spy@1.0.0(patch_hash=${now}): {}\n`,
+    );
+  });
+
+  it("reports a lowercase name no rule knows, and leaves it", () => {
+    const root = checkout({ "src/salt.ts": 'const LABEL = "my_infinitary_label";\n' });
+    renameSource(root);
+    expect(readFileSync(join(root, "src/salt.ts"), "utf8")).toContain("my_infinitary_label");
+    expect(checkSource(root).map(({ path, unknown }) => ({ path, unknown }))).toEqual([
+      { path: "src/salt.ts", unknown: true },
+    ]);
+  });
+});
