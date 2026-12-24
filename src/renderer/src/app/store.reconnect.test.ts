@@ -248,7 +248,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     stackThere = [
       card({ id: "card-b", title: "Merge the reply fix", status: "ready", actions: DECIDE }),
     ];
-    infinitary = {
+    mikocrew = {
       cards: {
         list: vi.fn(async () => stackThere),
         thread: vi.fn(async (cardId: string) => ({
@@ -292,12 +292,12 @@ describe("reading everything again after a gap (docs/view.md)", () => {
 
     expect(state().cards.map((c) => c.id)).toEqual(["card-b"]);
     expect(state().cardsSnapshotLoaded).toBe(true);
-    expect(infinitary.cards.thread).toHaveBeenCalledWith("card-a");
+    expect(mikocrew.cards.thread).toHaveBeenCalledWith("card-a");
     expect(state().threads["card-a"]?.map((m) => m.text)).toEqual(["Read again after the gap."]);
     expect(state().crewActivity).toEqual({ "t-busy": "running", "t-idle": "idle" });
-    expect(infinitary.releaseNotes.list).toHaveBeenCalledTimes(1);
-    expect(infinitary.app.firstRun).toHaveBeenCalledTimes(1);
-    expect(infinitary.conversation.lastTurn).toHaveBeenCalledTimes(1);
+    expect(mikocrew.releaseNotes.list).toHaveBeenCalledTimes(1);
+    expect(mikocrew.app.firstRun).toHaveBeenCalledTimes(1);
+    expect(mikocrew.conversation.lastTurn).toHaveBeenCalledTimes(1);
     // An unreadable first-run answer still settles the input.
     expect(state().firstRunSettled).toBe(true);
   });
@@ -315,7 +315,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     expect(state().view).toBe("home");
     expect(state().cards).toEqual([]);
     expect(cardSearchRows(state(), "welcome", () => ({}))).toEqual([]);
-    expect(infinitary.cards.list).not.toHaveBeenCalled();
+    expect(mikocrew.cards.list).not.toHaveBeenCalled();
 
     state().applyThisMac(view("in-reach", 2));
     await settle();
@@ -327,7 +327,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   it("says it reads everything again until the reads answer, and only then live", async () => {
     useShellStore.setState({ rereadThrough: 2 });
     let answer: (cards: Card[]) => void = () => {};
-    infinitary.cards.list.mockImplementation(
+    mikocrew.cards.list.mockImplementation(
       () =>
         new Promise<Card[]>((resolve) => {
           answer = resolve;
@@ -348,7 +348,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
 
   it("keeps a stack that changed while its read was out", async () => {
     let answer: (cards: Card[]) => void = () => {};
-    infinitary.cards.list.mockImplementation(
+    mikocrew.cards.list.mockImplementation(
       () =>
         new Promise<Card[]>((resolve) => {
           answer = resolve;
@@ -385,7 +385,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   // so the window reported no sighting until the next reload catch-up.
   it("reads the cards again when the link comes back after a failed read, within grace too", async () => {
     vi.stubGlobal("window", { mikocrew: { ...onceReads(), ...infinitary } });
-    infinitary.cards.list.mockImplementationOnce(async () => {
+    mikocrew.cards.list.mockImplementationOnce(async () => {
       throw new Error("the link dropped");
     });
     state().applyThisMac(view("in-reach", 3));
@@ -396,36 +396,36 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     state().applyThisMac({ ...view("in-reach", 3), linkBack: 1 });
     await settle();
 
-    expect(infinitary.cards.list).toHaveBeenCalledTimes(2);
+    expect(mikocrew.cards.list).toHaveBeenCalledTimes(2);
     expect(state().cards.map((c) => c.id)).toEqual(["card-b"]);
     expect(state()).toMatchObject({ cardsSnapshotLoaded: true, cardsReadFailed: false });
     // Read, it asks nothing more on the next return.
     state().applyThisMac({ ...view("in-reach", 3), linkBack: 2 });
     await settle();
-    expect(infinitary.cards.list).toHaveBeenCalledTimes(2);
+    expect(mikocrew.cards.list).toHaveBeenCalledTimes(2);
   });
 
   it("reads the cards again once the other computer is back in reach after a failed read", async () => {
     vi.stubGlobal("window", { mikocrew: { ...onceReads(), ...infinitary } });
-    infinitary.cards.list.mockImplementationOnce(async () => {
+    mikocrew.cards.list.mockImplementationOnce(async () => {
       throw new Error("out of reach");
     });
     state().applyThisMac(view("in-reach", 3));
     await settle();
     state().applyThisMac(view("lost", 3));
-    expect(infinitary.cards.list).toHaveBeenCalledTimes(1);
+    expect(mikocrew.cards.list).toHaveBeenCalledTimes(1);
 
     state().applyThisMac(view("in-reach", 3));
     await settle();
 
-    expect(infinitary.cards.list).toHaveBeenCalledTimes(2);
+    expect(mikocrew.cards.list).toHaveBeenCalledTimes(2);
     expect(state().cardsSnapshotLoaded).toBe(true);
   });
 
   it("reads nothing again when the other computer has not caught up since", () => {
     state().applyThisMac({ ...view("in-reach", 2), heardAt: 2_500 });
 
-    expect(infinitary.cards.list).not.toHaveBeenCalled();
+    expect(mikocrew.cards.list).not.toHaveBeenCalled();
     expect(resynced).toBe(0);
     expect(state().firstmateBusy).toBe(true);
   });

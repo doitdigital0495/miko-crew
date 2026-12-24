@@ -1,7 +1,7 @@
 {
   "entries": [
     {
-      "id": "miko-crew-status",
+      "id": "infinitary-status",
       "kind": "feature",
       "area": "devices",
       "title": "Check Miko Crew started by a command",

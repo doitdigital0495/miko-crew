@@ -11,7 +11,7 @@ export const FOLLOW_EVERY_MS = 5_000;
  */
 const FOLLOW_UNSETTLED_MS = 1_000;
 
-type FollowAnswer = Awaited<ReturnType<Window["infinitary"]["devices"]["followAdded"]>>;
+type FollowAnswer = Awaited<ReturnType<Window["mikocrew"]["devices"]["followAdded"]>>;
 
 export type FollowAddedStatus = {
   afterAdd: "waits" | "keeps" | "stays" | "unknown";

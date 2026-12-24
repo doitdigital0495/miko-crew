@@ -406,7 +406,7 @@ describe("finding context is not starting code (INF-1964)", () => {
         );
         return (await repos.setup({ kind: "adopt", path, name })).repo;
       };
-      const inf = await addRepo("infinitary");
+      const miko = await addRepo("infinitary");
       const pool = await addRepo("quillmark");
       const origin = seedTask(tasks, {
         id: "1189fbc8",

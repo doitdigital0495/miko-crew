@@ -26,19 +26,19 @@ type Asked = {
 };
 
 const bridge = window as unknown as { mikocrew?: unknown };
-const before = bridge.infinitary;
+const before = bridge.mikocrew;
 let mounted: (() => void) | undefined;
 
 afterEach(() => {
   mounted?.();
   mounted = undefined;
-  bridge.infinitary = before;
+  bridge.mikocrew = before;
 });
 
 /** Every read the row asks for, answered only when the test answers it. */
 function slowComputer(): Asked[] {
   const asked: Asked[] = [];
-  bridge.infinitary = {
+  bridge.mikocrew = {
     conversation: {
       sentPicture: (owner: SentPictureOwner, number: number) =>
         new Promise<SentPictureRead>((resolve, reject) =>

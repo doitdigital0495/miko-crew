@@ -1,7 +1,7 @@
 {
   "entries": [
     {
-      "id": "app-menu-names-miko-crew",
+      "id": "app-menu-names-infinitary",
       "kind": "fix",
       "title": "The Mac app menu spells Miko Crew with a capital I",
       "body": "About, Hide and Quit in the Miko Crew menu now read About Miko Crew, Hide Miko Crew and Quit Miko Crew, matching the name in the Dock and the menu bar.",

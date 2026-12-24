@@ -1,7 +1,7 @@
 {
   "exclusions": [
     {
-      "id": "miko-crew-code-names",
+      "id": "infinitary-code-names",
       "reason": "Steps 7 and 8 of the Miko Crew rename: releases number from a one-commit history through a record of past releases, and the app writes Miko Crew's code names while still reading Firstmate 3000's. A release build bakes its Diagnostics destination again. Nothing a person sees on screen changes."
     }
   ]

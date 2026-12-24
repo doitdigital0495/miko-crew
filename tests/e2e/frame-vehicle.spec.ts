@@ -54,7 +54,7 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
   await expect(frame.locator('[data-observe-session="firstmate"]')).toBeVisible();
 
   const probe = await frame.locator("body").evaluate(async (): Promise<BridgeProbe> => {
-    const inf = (window as unknown as { inf: import("@shared/plugins/bridge").FrameBridgeApi })
+    const miko = (window as unknown as { miko: import("@shared/plugins/bridge").FrameBridgeApi })
       .miko;
     const codeOf = async (run: () => Promise<unknown>) => {
       try {
@@ -104,7 +104,7 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
       sub.ready.catch(reject);
     });
     return {
-      version: inf.version,
+      version: miko.version,
       parentDomBlocked,
       fetchBlocked,
       imgBlocked,

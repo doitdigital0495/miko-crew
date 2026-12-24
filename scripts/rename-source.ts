@@ -121,8 +121,12 @@ export function renameText(given: string, path: string): string {
   return renameShort(grammar(long).replaceAll(MARK, NAME), path);
 }
 
-/** A file's path with every old name in it renamed: folders and files take the code form. */
+/**
+ * A file's path with every old name in it renamed: folders and files take the
+ * code form. A release note's file is named by its id, which published manifests hold.
+ */
 export function renamePath(path: string): string {
+  if (path.startsWith("release-notes/")) return path;
   return renameText(path, path).replaceAll(NAME, JOINED);
 }
 

@@ -1,7 +1,7 @@
 {
   "entries": [
     {
-      "id": "miko-crew-run",
+      "id": "infinitary-run",
       "kind": "feature",
       "area": "devices",
       "title": "Start Miko Crew with no window from a command",

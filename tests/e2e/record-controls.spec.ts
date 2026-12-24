@@ -465,7 +465,9 @@ async function openRecordFromPanel(page: Page, taskId: string): Promise<void> {
     .evaluate(
       (_body, id) =>
         (
-          window as unknown as { inf: { action: (id: string, value: unknown) => Promise<unknown> } }
+          window as unknown as {
+            miko: { action: (id: string, value: unknown) => Promise<unknown> };
+          }
         ).miko.action("point.openRecord", { taskId: id }),
       taskId,
     );

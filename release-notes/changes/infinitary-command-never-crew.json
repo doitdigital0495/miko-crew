@@ -1,7 +1,7 @@
 {
   "entries": [
     {
-      "id": "miko-crew-command-never-crew",
+      "id": "infinitary-command-never-crew",
       "kind": "fix",
       "title": "Your crew cannot use the Miko Crew command",
       "body": "infinitary-axi acts as you, so it is never your crew's. It now refuses a program Miko Crew started for a crewmate, such as its terminal, even when that terminal hides that it belongs to a task.",

@@ -23,8 +23,8 @@ export type KeptName = {
   readonly path?: RegExp;
   /** A catch-all for what is left, which a rename family wins over. */
   readonly broad?: true;
-  /** Never in a package: a test's names, which no build carries. */
-  readonly testsOnly?: true;
+  /** Never in a package: names of tests or records, which no build carries. */
+  readonly sourceOnly?: true;
 };
 
 /** A file a build made, by its path in the package, where a rule's source path says nothing. */
@@ -45,6 +45,10 @@ export const HAND_WRITTEN: readonly { path: RegExp; why: string }[] = [
     path: /^src\/shared\/codeNames(\.test)?\.ts$|\/PhoneChannelTests?\.(kt|swift)$/,
     why: "every spelling of the code names, the older ones read for good",
   },
+  {
+    path: /^release-notes\/(releases\/|archive\.json$)/,
+    why: "the manifests of releases already published, which are pinned by their hash",
+  },
 ];
 
 export const KEPT: readonly KeptName[] = [
@@ -61,6 +65,19 @@ export const KEPT: readonly KeptName[] = [
     until: "old-versions-gone",
   },
   { match: /Infinitary-(LICENSE|NOTICE)\.txt/g, why: "the license files of the project this one is based on", until: "never" },
+  {
+    match: /"(id|dark|light)": "[a-z0-9.-]+"|\bthe now-infinitary note\b/g,
+    why: "a release note's id, which the published manifests list it by",
+    until: "never",
+    path: /^release-notes\/changes\//,
+    sourceOnly: true,
+  },
+  {
+    match: /(?<=["'`])(now-infinitary|app-menu-names-infinitary|infinitary-(link|run|status|command(-acts|-never-crew|-old-name(-warning)?)?))(?=["'`])/g,
+    why: "a release note's id, which the published manifests list it by",
+    until: "never",
+    path: /^release-notes\//,
+  },
   { match: /Infinitary-Outside-Pull-Request/g, why: "a trailer in commits already made, which the release notes read", until: "never" },
 
   {
@@ -107,7 +124,7 @@ export const KEPT: readonly KeptName[] = [
   },
   { match: /infinitary:\/\//g, why: "a join link, which older phones and computers open", until: "hidden-names" },
   { match: /refs\/infinitary[A-Za-z0-9/-]*/g, why: "git refs saved in people's repositories", until: "hidden-names" },
-  { match: /(?<!\b(window|globalThis)\)?\??|\)\??)\.infinitary(-(artifacts|temp|source))?(?![A-Za-z])/g, why: "a folder or marker in people's projects", until: "hidden-names" },
+  { match: /(?<!\b(window|globalThis|bridge)\)?\??|\)\??)\.infinitary(-(artifacts|temp|source))?(?![A-Za-z])/g, why: "a folder or marker in people's projects", until: "hidden-names" },
   {
     match: /(?<![A-Za-z0-9])app\.infinitary\.secrets\.approve/g,
     why: "the secrets policy's id on Linux",
@@ -129,7 +146,7 @@ export const KEPT: readonly KeptName[] = [
     until: "hidden-names",
   },
   {
-    match: /(\/(opt|etc|bin|lib|run|share|sources|apparmor\.d|sudoers\.d|var\/lib)|\.config|Caches|<appData>|appData|Support)\/infinitary(-dev|-updater|-\*)?(\/infinitary)?/g,
+    match: /(\bopt|\/(etc|bin|lib|run|share|sources|apparmor\.d|sudoers\.d|var\/lib)|\.config|Caches|<appData>|appData|Support)\/infinitary(-dev|-updater|-\*)?(\/infinitary)?/g,
     why: "folders the package and the saved data live in",
     until: "hidden-names",
   },
@@ -222,7 +239,7 @@ export const KEPT: readonly KeptName[] = [
     until: "never",
     path: /^tests\/|\.(test|spec|browser\.test|integration\.test)\.tsx?$|_test\.go$|\/(src\/(test|androidTest)|Tests|InfinitaryUITests|PhoneTestIdentity)\/|^scripts\/(evals|bench|board)\//,
     broad: true,
-    testsOnly: true,
+    sourceOnly: true,
   },
   {
     match: /(?<![A-Za-z0-9_-])infinitary(?![A-Za-z0-9_-])/g,
@@ -259,6 +276,9 @@ export const RENAMED: readonly RegExp[] = [
   /(?<=(\b(window|globalThis), |\bexposeInMainWorld\()")infinitary(?=")/g,
   /(?<=\bstubGlobal\("window", \{ |\bas (unknown as )?\{ )infinitary\b/g,
   /\binfinitary(?=\??: (FirstmateApi|unknown|typeof |Partial<|\{( [a-z][A-Za-z]*: |$)))/gm,
+  /(?<=\bWindow\[")infinitary(?="\])|(?<=\bbridge\.)infinitary\b/g,
+  // A test's own stand-in for that API, kept in a variable of its name.
+  /\binfinitary(?= = \{$)|(?<=\.\.\.)infinitary\b(?!-)|\binfinitary(?=\.(cards|releaseNotes|conversation|app\.firstRun)\b)/gm,
   /__infinitaryHost|@infinitary\//g,
   /mcp_+infinitary(_+|\b)|\binfinitary_+(?=[a-z])|\binfinitary\/(?=report|[a-z]+_[a-z]+\b)/g,
   /infinitary-(design|env|code-names|rename|two-spellings|reads-both-names|one-time-move|repository-move|apps-move-docs|work-folder-move|status|run|link|command|labs-signed)\b/g,
@@ -299,7 +319,7 @@ export function namesIn(text: string, path: string, packed?: PackedFile): Name[]
   const rules = packed
     ? [
         ...PACKED.filter((rule) => !rule.whole && rule.file.test(packed.path)),
-        ...KEPT.filter((rule) => !rule.testsOnly),
+        ...KEPT.filter((rule) => !rule.sourceOnly),
       ]
     : KEPT.filter((rule) => !rule.path || rule.path.test(path));
   const names: Name[] = [];
@@ -341,8 +361,8 @@ const SHORT: readonly RegExp[] = [
   // window.inf, inf.action(...)
   /(?<=\b(?:window|globalThis)\??\.)inf\b/g,
   // (window as { inf?: Bridge }).inf, (window).inf, /inf\.stage/
-  /(?<=\)\.)inf\b|(?<=\{ )inf(?=\?: )|(?<![A-Za-z0-9_$/-])inf(?=\\+\.(?:action|stage)\b)/g,
-  /(?<![A-Za-z0-9_$/-])inf(?=\??\.(?:action|stage|expand|expanded|subscribe|picture|data|onTheme|fetch|onState|birthState|theme|state|store|onStore|name|id)\b)/g,
+  /(?<=\)\.)inf\b|(?<=\{ )inf(?=\??: )|(?<=\bconst )inf(?= = (?:await|\(window) )|(?<![A-Za-z0-9_$/-])inf(?=\\+\.(?:action|stage)\b)/g,
+  /(?<![A-Za-z0-9_$/-])inf(?=\??\.(?:action|stage|expand|expanded|subscribe|picture|data|onTheme|fetch|onState|birthState|theme|state|store|onStore|name|id|version)\b)/g,
 ];
 
 /** Files whose short names are records of what older versions sent or of a library's own. */

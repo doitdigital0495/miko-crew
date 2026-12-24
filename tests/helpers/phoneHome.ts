@@ -260,6 +260,13 @@ export async function startPhoneHome(
       },
     },
   });
+  const putAwayCards = async (): Promise<void> => {
+    for (const card of await core.dispatch("miko:cards:list", []))
+      await core.dispatch(
+        card.noteDone && !card.noteDone.closesTask ? "miko:cards:note-done" : "miko:cards:close",
+        [card.id],
+      );
+  };
   const scene = phoneSceneFixture(core, userData, () => connection.settled());
   const driftCard = phoneSceneDrift(core);
   const google = phoneGoogleControls(core, googleStandIn);
@@ -1241,13 +1248,7 @@ export async function startPhoneHome(
         // card store, dispatcher and pinned connection. No crewmate timing or account is needed.
         case "POST held-card-fixture": {
           // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("miko:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "miko:cards:note-done"
-                : "miko:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           core.services.supervisor.cards.hostCards.raiseHostCard({
             id: "card-phone-readiness",
             title: "Keep the harbour entrance clear",
@@ -1420,13 +1421,7 @@ export async function startPhoneHome(
         case "POST cards-fixture": {
           // INF-64 piece 4: actual stored cards, published requests and the existing view journey's promises.
           // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("miko:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "miko:cards:note-done"
-                : "miko:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           const directory = join(userData, "crewmates", task.id, "cards");
           mkdirSync(directory, { recursive: true });
           const picture = `${task.id}-${"a".repeat(32)}.png`;
@@ -1709,13 +1704,7 @@ export async function startPhoneHome(
         // INF-2565: a first mate card whose thread the captain is reading when the card is revised.
         case "POST flip-card": {
           // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("miko:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "miko:cards:note-done"
-                : "miko:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           cardIDs.flip = core.services.supervisor.addFirstmateCard({
             id: "phone-flip",
             title: "Yes, crewmates on the Mac mini are waiting in its test line",
@@ -1946,13 +1935,7 @@ export async function startPhoneHome(
         // INF-3296's phone piece: a first mate card whose body holds two paragraphs and a list, for notes on a whole
         // part and on words selected in one, behind a card shown ahead of it (INF-4353).
         case "POST note-card": {
-          for (const card of await core.dispatch("miko:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "miko:cards:note-done"
-                : "miko:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           // INF-4353: a card shown before the notes card, so the notes card's body first draws beside it, kept loaded
           // with no pane, and shows only once the pager moves to it. Like the notes card it asks a choice, so the
           // stack's order (priority, then oldest) puts it first.
@@ -1986,13 +1969,7 @@ export async function startPhoneHome(
         }
         // INF-5608's plan, piece 2: a card whose choice carries the field's photo and note, behind no other card.
         case "POST carried-card": {
-          for (const card of await core.dispatch("miko:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "miko:cards:note-done"
-                : "miko:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           const said = await controlBody(request);
           const { id } = (said ? JSON.parse(said) : {}) as { id?: string };
           const raised = raiseCarriedCard(core, id);
@@ -2989,13 +2966,7 @@ export async function startPhoneHome(
           break;
         case "POST empty-cards":
           // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("miko:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "miko:cards:note-done"
-                : "miko:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           result = { ok: true };
           break;
         case "POST stream-reset":
@@ -3120,13 +3091,7 @@ export async function startPhoneHome(
           provider.releaseHeldFirstmate();
           await until(() => !firstmateBusy);
           // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("miko:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "miko:cards:note-done"
-                : "miko:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           result = { busy: firstmateBusy, held: provider.heldFirstmate() };
           observations.push({ check: "character-finished", result });
           break;

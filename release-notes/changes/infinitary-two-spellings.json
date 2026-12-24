@@ -1,7 +1,7 @@
 {
   "exclusions": [
     {
-      "id": "miko-crew-two-spellings",
+      "id": "infinitary-two-spellings",
       "reason": "Step 2 of the Miko Crew rename: paired computers read Miko Crew's channel names, the update order keeps its name, a work computer moves its background service to a Miko Crew app its home sends, and card hooks and panel imports read Miko Crew's spelling. Nothing a person sees changes."
     }
   ]
