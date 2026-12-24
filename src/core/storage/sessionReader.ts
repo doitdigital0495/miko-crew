@@ -42,9 +42,9 @@ import { linesHolding, linesOf } from "./lineScan.ts";
  *   `commandMode` (`task-notification`) on that message, because nobody
  *   served it: the turn carried on by itself;
  * - an `assistant` line's `tool_use` blocks are `toolCall`s, their names
- *   without the app tool server's `mcp__mikocrew__` prefix (or the older
- *   `mcp__firstmate__`), and the client's
- *   several lines of one message are one message;
+ *   without the app tool server's `mcp__mikocrew__` prefix (or one of its
+ *   older ones), and the client's several lines of one message are one
+ *   message;
  * - a `tool_result` block inside a `user` line is a `toolResult` message;
  * - the model rides each assistant message (the client writes no model
  *   entry of its own), labelled `anthropic-claude/<id>`; its usage keeps

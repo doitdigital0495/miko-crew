@@ -113,7 +113,7 @@ A program that is there but cannot start, such as a damaged one, answers exit 1 
 The approved copies travel in the personal set under `.infinitary-hooks/<sha256>/<name>` ([personal resources](personal-resources.md), "One set, kept on each computer"), sent while Hooks is on, whether or not the personal instructions and skills are.
 Each prompt carries the task's turned-on hooks as they stand (`hooks`, `personal-hooks` contract change), and the computer runs them from the set it keeps.
 A copy the computer does not keep yet stops the call it covers, with words saying so.
-A computer without the change is sent no message while the task has a hook turned on, so the task waits there until it updates (`hooksRefusal`); one without the `organization-hooks` change waits the same way while the task has an organization's hook.
+A computer without the change is sent no message while the task has a hook turned on, so the task waits there until it updates (`hooksRefusal`); one without the `organization-hooks` change waits the same way while the task has an organization's hook, and one without `miko-crew-names` while a hook's matcher writes the app's tools as `mcp__mikocrew__<name>`, which that computer serves under the older name.
 An administrator's policy that keeps personal resources off a computer keeps the copies off too, so a covered call stops there.
 
 ## Cost

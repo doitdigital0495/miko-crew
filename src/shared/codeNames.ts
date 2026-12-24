@@ -109,6 +109,11 @@ export function appToolNamesFor(rule: string, tool: string): string[] {
   );
 }
 
+/** Whether a rule writes the app's current name, which a computer of an older version covers none of its own tools by. */
+export function writesOwnName(rule: string): boolean {
+  return rule.includes(LONG_SPELLING[OWN_SPELLING]);
+}
+
 /**
  * Served instructions as a computer of an older version serves the tools
  * they name: under the server's older name, which is the only one a model
