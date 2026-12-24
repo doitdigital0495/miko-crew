@@ -77,6 +77,11 @@ export const KEPT: readonly KeptName[] = [
     sourceOnly: true,
   },
   {
+    match: /\brelease-notes\/(changes|pictures)\/[a-z0-9-]*infinitary[a-z0-9.-]*/g,
+    why: "a release note's file, which is named by its id",
+    until: "never",
+  },
+  {
     match: /(?<=["'`])(now-infinitary|app-menu-names-infinitary|infinitary-(link|run|status|command(-acts|-never-crew|-old-name(-warning)?)?))(?=["'`])/g,
     why: "a release note's id, which the published manifests list it by",
     until: "never",
