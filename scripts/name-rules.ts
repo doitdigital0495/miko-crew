@@ -118,8 +118,13 @@ export const KEPT: readonly KeptName[] = [
   // --- hidden-names: what an installed copy, a system or saved data holds -----
   { match: /INFINITARY(_[A-Z0-9_]*|\b)/g, why: "settings in the environment, and the constants named after them", until: "hidden-names" },
   {
-    match: /\binfinitary(-(<tool>|<name>|[a-z]+|\*|\$\{[^}]*\}))?-axi\b(\.cmd)?|\binfinitary-(load-run|win-launch|crew-shell|update|allow-updates|load-supervisor|fseventsd-restart|tailscale)\b(\.exe)?/g,
+    match: /\binfinitary(-(<tool>|<name>|[a-z]+|\*|\$\{[^}]*\}))?-axi\b(\.cmd)?|\binfinitary-(load-run|win-launch|crew-shell|update|allow-updates|load-supervisor|git-gate|fseventsd-restart|tailscale)\b(\.exe)?/g,
     why: "a command or a helper program's file name",
+    until: "hidden-names",
+  },
+  {
+    match: /60-infinitary-inotify\.conf/g,
+    why: "a system settings file administrators install under this name",
     until: "hidden-names",
   },
   {

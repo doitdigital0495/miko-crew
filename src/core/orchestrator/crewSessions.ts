@@ -595,8 +595,8 @@ export class CrewSessions {
    */
   claimConversationRestart(taskId: string, already: readonly number[]): InboxRow[] {
     const claimed = new Set(already);
-    const leading = this.core.options.inbox
-      .pending(taskId, this.core.now(), { maxAttempts: INBOX_ATTEMPT_MAX })
+    const leading = this.core.facts
+      .dueOnLane(taskId, this.core.now())
       .filter((row) => row.facts?.kind === "conversation-restart" && !claimed.has(row.id));
     if (leading.length === 0) return [];
     this.core.options.inbox.markDelivered(leading.map((row) => row.id));

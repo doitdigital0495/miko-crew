@@ -311,7 +311,11 @@ function typedInto(node: BrowserNode): boolean {
   return TYPED.has(node.role) || Boolean(node.properties.editable);
 }
 
-/** One line each, children folded into the line: a heading's or a button's text is its name. */
+/**
+ * One line each, children folded into the line: a heading's or a button's
+ * text is its name. What a crewmate can click inside one that is no control
+ * itself, such as a heading's link, still reads beneath it (`usableIn`).
+ */
 const LEAVES = new Set([...CONTROLS, "heading", "image", "img", "math", "meter", "progressbar"]);
 
 /** Roles that frame what they hold: a line of their own, their content indented beneath. */
@@ -354,10 +358,12 @@ const CLICKABLE_ENTRY = "clickable element";
 const framed = (node: BrowserNode): boolean =>
   FRAMES.has(node.role) || (NAMED_FRAMES.has(node.role) && node.name !== "");
 
+/** Whether the node is a control the crewmate's commands can reach, so its line carries a ref. */
+const usableControl = (node: BrowserNode): boolean =>
+  !node.ignored && node.target !== undefined && CONTROLS.has(node.role);
+
 const CLICKABLE_RULES: ClickableRules = {
-  control: (node) =>
-    Boolean(node.properties.editable) ||
-    (!node.ignored && node.target !== undefined && CONTROLS.has(node.role)),
+  control: (node) => Boolean(node.properties.editable) || usableControl(node),
   shape: (node) => !node.ignored && (framed(node) || (LEAVES.has(node.role) && !isPicture(node))),
 };
 
@@ -810,15 +816,16 @@ export function outlinePage(
   };
 
   /**
-   * The clickable elements beneath a node that reads as one line. Those in a
-   * frame read under the frame's own line, which carries its human check.
+   * The controls and clickable elements beneath a node that reads as one line.
+   * Those in a frame read under the frame's own line, which carries its human check.
    */
-  const clickablesIn = (node: BrowserNode): string[] =>
+  const usableIn = (node: BrowserNode): string[] =>
     node.childIds.flatMap((id) => {
-      if (clickables.has(id)) return [id];
       const child = byId.get(id);
-      const inside = child ? clickablesIn(child) : [];
-      return child && isFrame(child) && inside.length > 0 ? [id] : inside;
+      if (!child) return [];
+      if (clickables.has(id) || usableControl(child)) return [id];
+      const inside = usableIn(child);
+      return isFrame(child) && inside.length > 0 ? [id] : inside;
     });
 
   // `check` is the human check a node sits in, whose controls only the captain uses.
@@ -900,9 +907,9 @@ export function outlinePage(
         node.name ? flat(node.name) : undefined,
       );
       if (node.role === "combobox" || node.role === "listbox") return;
-      // A heading may hold what the page makes clickable: each is a line of its own.
-      if (clickables.size > 0 && !CONTROLS.has(node.role)) {
-        for (const id of clickablesIn(node)) walk(id, depth + 1, onScreen, check);
+      // A heading may hold links, buttons and clickable boxes: each is a line of its own.
+      if (!CONTROLS.has(node.role)) {
+        for (const id of usableIn(node)) walk(id, depth + 1, onScreen, check);
       }
       // A control's own text is its name; mark the rest read so it is not repeated.
       for (const child of node.childIds) fold(child);

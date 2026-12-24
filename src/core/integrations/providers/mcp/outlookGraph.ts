@@ -2,15 +2,47 @@ import {
   OUTLOOK_ATTACHMENT_MAX_BYTES,
   OUTLOOK_BODY_MAX_CHARS,
   OUTLOOK_LIST_LIMIT_MAX,
-  OUTLOOK_SUBJECT_MAX_CHARS,
   OUTLOOK_THREAD_BODY_MAX_CHARS,
-  type OutlookAccess,
   outlookMailboxRefusal,
   outlookSpecOf,
   outlookUnavailable,
 } from "@shared/outlook";
 import { cutText } from "@shared/textCut";
 import { IntegrationOutcomeUnknown } from "../../binding";
+import {
+  Graph,
+  OutlookGraphError,
+  type OutlookGraphOptions,
+  OutlookInvalidInputError,
+} from "./outlookGraphClient";
+import {
+  ADDRESS_MAX_CHARS,
+  asList,
+  asRecord,
+  attachmentSummary,
+  eventSummary,
+  formatRecipient,
+  formatRecipients,
+  listed,
+  messageBody,
+  messageReferences,
+  messageSummary,
+  safeIso,
+  safeSubject,
+  safeWebLink,
+  str,
+} from "./outlookGraphRecords";
+
+export {
+  assertNotASendingRoute,
+  OutlookGraphError,
+  type OutlookGraphFetchOptions,
+  type OutlookGraphOptions,
+  OutlookInvalidInputError,
+  OutlookUnauthorizedError,
+  verifyOutlookMailboxAccess,
+} from "./outlookGraphClient";
+export { sanitizeOutlookBody } from "./outlookGraphRecords";
 
 /**
  * Trusted Microsoft Graph v1.0 client for the local Outlook connector
@@ -26,242 +58,9 @@ import { IntegrationOutcomeUnknown } from "../../binding";
  * or included in errors.
  */
 
-const GRAPH_ORIGIN = "https://graph.microsoft.com";
-const GRAPH_TIMEOUT_MS = 20_000;
-/** An attachment's bytes take longer than an answer's words. */
-const GRAPH_FILE_TIMEOUT_MS = 50_000;
-const GRAPH_MAX_RESPONSE_BYTES = 512 * 1024;
 /** A conversation carries up to 25 message texts, each cut only once it arrived. */
 const GRAPH_MAX_THREAD_BYTES = 8 * 1024 * 1024;
-const PREVIEW_MAX_CHARS = 500;
-const ADDRESS_MAX_CHARS = 256;
-const RECIPIENTS_LIST_MAX = 25;
 const EVENT_ATTENDEES_MAX = 100;
-
-export class OutlookUnauthorizedError extends Error {}
-export class OutlookInvalidInputError extends Error {}
-export class OutlookGraphError extends Error {}
-
-export type OutlookGraphFetchOptions = {
-  graphBaseUrl?: string;
-  fetch?: typeof fetch;
-  timeoutMs?: number;
-};
-
-/** The fetch options plus what the row's sign-in lets an action reach. */
-export type OutlookGraphOptions = OutlookGraphFetchOptions & { access: OutlookAccess };
-
-function normalizeGraphOrigin(override?: string): string {
-  if (!override) return GRAPH_ORIGIN;
-  let url: URL;
-  try {
-    url = new URL(override);
-  } catch {
-    throw new OutlookGraphError("Invalid Outlook Graph base URL.");
-  }
-  const isLoopback =
-    url.protocol === "http:" &&
-    (url.hostname === "127.0.0.1" || url.hostname === "localhost" || url.hostname === "[::1]");
-  if (url.protocol !== "https:" && !isLoopback) {
-    throw new OutlookGraphError("Outlook Graph URL must use https or loopback http.");
-  }
-  if (url.username || url.password || url.search || url.hash) {
-    throw new OutlookGraphError("Outlook Graph URL must not contain credentials or query.");
-  }
-  return `${url.origin}${url.pathname.replace(/\/+$/, "")}`;
-}
-
-async function readBounded(response: Response, limit: number): Promise<Buffer> {
-  if (!response.body) return Buffer.alloc(0);
-  const reader = response.body.getReader();
-  const chunks: Buffer[] = [];
-  let total = 0;
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (!value) continue;
-      total += value.byteLength;
-      if (total > limit) {
-        await reader.cancel().catch(() => undefined);
-        throw new OutlookGraphError("Microsoft Graph returned a response larger than allowed.");
-      }
-      chunks.push(Buffer.from(value));
-    }
-  } finally {
-    reader.releaseLock();
-  }
-  return Buffer.concat(chunks);
-}
-
-async function readGraphJson(
-  response: Response,
-  limit = GRAPH_MAX_RESPONSE_BYTES,
-): Promise<Record<string, unknown>> {
-  const text = (await readBounded(response, limit)).toString("utf8");
-  if (!text.trim()) return {};
-  try {
-    const parsed = JSON.parse(text) as unknown;
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
-      ? (parsed as Record<string, unknown>)
-      : {};
-  } catch {
-    throw new OutlookGraphError("Microsoft Graph returned unreadable JSON.");
-  }
-}
-
-function graphErrorSummary(status: number, body: Record<string, unknown>): string {
-  const err = body.error;
-  if (err && typeof err === "object" && !Array.isArray(err)) {
-    const code =
-      typeof (err as { code?: unknown }).code === "string"
-        ? cutText((err as { code: string }).code, 64)
-        : "";
-    if (code) return `status ${status} (${code})`;
-  }
-  // i18n-exempt: HTTP status summary included in Error messages for logs and crew
-  return `status ${status}`;
-}
-
-function formatRecipient(entry: unknown): string | undefined {
-  if (!entry || typeof entry !== "object" || Array.isArray(entry)) return undefined;
-  const emailAddress = (entry as { emailAddress?: unknown }).emailAddress;
-  if (!emailAddress || typeof emailAddress !== "object" || Array.isArray(emailAddress)) {
-    return undefined;
-  }
-  const address =
-    typeof (emailAddress as { address?: unknown }).address === "string"
-      ? (emailAddress as { address: string }).address.trim()
-      : "";
-  const name =
-    typeof (emailAddress as { name?: unknown }).name === "string"
-      ? (emailAddress as { name: string }).name.trim()
-      : "";
-  if (!address && !name) return undefined;
-  const combined =
-    name && address && name.toLowerCase() !== address.toLowerCase()
-      ? `${name} <${address}>`
-      : address || name;
-  return cutText(combined.replace(/[\r\n]+/g, " "), ADDRESS_MAX_CHARS);
-}
-
-function formatRecipients(list: unknown): string[] {
-  if (!Array.isArray(list)) return [];
-  const out: string[] = [];
-  for (const entry of list.slice(0, RECIPIENTS_LIST_MAX)) {
-    const formatted = formatRecipient(entry);
-    if (formatted) out.push(formatted);
-  }
-  return out;
-}
-
-function decodeHtmlEntities(text: string): string {
-  return text.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (whole, entity: string) => {
-    const lower = entity.toLowerCase();
-    if (lower === "nbsp") return " ";
-    if (lower === "amp") return "&";
-    if (lower === "lt") return "<";
-    if (lower === "gt") return ">";
-    if (lower === "quot") return '"';
-    if (lower === "apos" || lower === "#39") return "'";
-    if (lower.startsWith("#x")) {
-      const code = Number.parseInt(lower.slice(2), 16);
-      return Number.isFinite(code) && code >= 32 && code <= 0x10ffff
-        ? String.fromCodePoint(code)
-        : whole;
-    }
-    if (lower.startsWith("#")) {
-      const code = Number.parseInt(lower.slice(1), 10);
-      return Number.isFinite(code) && code >= 32 && code <= 0x10ffff
-        ? String.fromCodePoint(code)
-        : whole;
-    }
-    return whole;
-  });
-}
-
-/** Convert an HTML email body safely to plain text with scripts/styles removed. */
-export function sanitizeOutlookBody(content: string, contentType: string): string {
-  let text = content;
-  if (contentType.toLowerCase() === "html") {
-    text = text
-      .replace(/<!--[\s\S]*?-->/g, " ")
-      .replace(/<head\b[^>]*>[\s\S]*?<\/head\s*>/gi, " ")
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, " ")
-      .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, " ")
-      .replace(/<br\s*\/?>/gi, "\n")
-      .replace(/<\/(p|div|li|tr|h[1-6]|blockquote)>/gi, "\n")
-      .replace(/<[^>]+>/g, " ");
-    text = decodeHtmlEntities(text);
-  }
-  return text
-    .replace(/\r\n/g, "\n")
-    .replace(/\r/g, "\n")
-    .replace(/[ \t]+\n/g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-}
-
-function safeIso(value: unknown): string | null {
-  return typeof value === "string" && value.trim() ? cutText(value.trim(), 64) : null;
-}
-
-function safeSubject(value: unknown): string {
-  return typeof value === "string"
-    ? cutText(value.replace(/[\r\n]+/g, " ").trim(), OUTLOOK_SUBJECT_MAX_CHARS)
-    : "";
-}
-
-function safeWebLink(value: unknown): string | undefined {
-  if (typeof value !== "string" || !value.trim()) return undefined;
-  try {
-    const url = new URL(value.trim());
-    if (
-      url.protocol === "https:" &&
-      (url.hostname === "outlook.office.com" ||
-        url.hostname === "outlook.office365.com" ||
-        url.hostname === "outlook.live.com")
-    ) {
-      return cutText(url.href, 1024);
-    }
-  } catch {
-    return undefined;
-  }
-  return undefined;
-}
-
-/** Verify live Mail.ReadWrite access right after sign-in without requiring User.Read. */
-export async function verifyOutlookMailboxAccess(
-  accessToken: string,
-  options: OutlookGraphFetchOptions = {},
-): Promise<void> {
-  const origin = normalizeGraphOrigin(options.graphBaseUrl);
-  const url = `${origin}/v1.0/me/mailFolders/inbox/messages?$top=1&$select=id`;
-  let response: Response;
-  try {
-    response = await (options.fetch ?? fetch)(url, {
-      method: "GET",
-      redirect: "error",
-      credentials: "omit",
-      headers: {
-        // i18n-exempt: HTTP Bearer authorization header
-        authorization: `Bearer ${accessToken}`,
-        accept: "application/json",
-      },
-      signal: AbortSignal.timeout(options.timeoutMs ?? GRAPH_TIMEOUT_MS),
-    });
-  } catch {
-    throw new OutlookGraphError("Could not reach Microsoft Graph to verify Outlook access.");
-  }
-  if (response.status === 401) throw new OutlookUnauthorizedError("Outlook sign-in was refused.");
-  if (!response.ok) {
-    const body = await readGraphJson(response).catch(() => ({}));
-    throw new OutlookGraphError(
-      `Outlook mailbox verification failed (${graphErrorSummary(response.status, body)}). Check that Mail.ReadWrite is consented.`,
-    );
-  }
-  await readBounded(response, GRAPH_MAX_RESPONSE_BYTES);
-}
 
 const LIST_SELECT =
   "id,subject,from,toRecipients,receivedDateTime,sentDateTime,isRead,isDraft,bodyPreview,hasAttachments,parentFolderId,flag,categories,conversationId,internetMessageId,webLink,replyTo";
@@ -289,17 +88,6 @@ function isForbiddenFolderName(ref: string): boolean {
   return lower === "deleteditems" || lower.startsWith("recoverableitems");
 }
 
-/** Paths no route of this client may ever reach: the sending and immediate-send routes. */
-const SENDING_PATH =
-  /(?:^|\/)(?:sendMail|send|reply|replyAll|forward|microsoft\.graph\.send[^/]*)$/i;
-
-/** Refuse a Graph path that would send mail, before any request is made. */
-export function assertNotASendingRoute(path: string): void {
-  if (SENDING_PATH.test(path.split("?")[0] as string)) {
-    throw new OutlookGraphError("This Outlook connector never sends mail.");
-  }
-}
-
 /** Rule actions that would send, copy or remove mail, which the connector never builds. */
 const FORBIDDEN_RULE_ACTIONS = [
   "forwardTo",
@@ -319,218 +107,6 @@ export function assertRuleActionsSafe(actions: Record<string, unknown>): void {
       );
     }
   }
-}
-
-type Call = {
-  method: "GET" | "POST" | "PATCH" | "DELETE";
-  /** Path under `/v1.0/`, with no query. */
-  path: string;
-  query?: Record<string, string>;
-  body?: unknown;
-  prefer?: string;
-  /** A request that changes the mailbox: a lost answer leaves the outcome unknown. */
-  write: boolean;
-  /** What the call does, for error words ("save the Outlook draft"). */
-  what: string;
-  /** Where to look when the outcome is unknown ("Drafts"). */
-  check?: string;
-  /** The most bytes read of the answer, when it may be larger than usual. */
-  maxBytes?: number;
-};
-
-type Reply = { status: number; json: Record<string, unknown> };
-
-function encodedQuery(query: Record<string, string> | undefined): string {
-  const parts = Object.entries(query ?? {}).map(
-    ([key, value]) => `${key}=${encodeURIComponent(value)}`,
-  );
-  return parts.length > 0 ? `?${parts.join("&")}` : "";
-}
-
-class Graph {
-  readonly origin: string;
-  readonly fetchFn: typeof fetch;
-  readonly timeoutMs: number;
-  constructor(
-    readonly accessToken: string,
-    readonly options: OutlookGraphOptions,
-  ) {
-    this.origin = normalizeGraphOrigin(options.graphBaseUrl);
-    this.fetchFn = options.fetch ?? fetch;
-    this.timeoutMs = options.timeoutMs ?? GRAPH_TIMEOUT_MS;
-  }
-
-  /** The `me` or `users/{mailbox}` prefix for the action's mailbox. */
-  base(mailbox: string | undefined): string {
-    if (
-      mailbox === undefined ||
-      mailbox.toLowerCase() === this.options.access.account.toLowerCase()
-    ) {
-      return "me";
-    }
-    return `users/${encodeURIComponent(mailbox)}`;
-  }
-
-  private unknown(call: Call, reason: string): IntegrationOutcomeUnknown {
-    return new IntegrationOutcomeUnknown(
-      // i18n-exempt: error message served to the crew, which stays English
-      `${reason} while trying to ${call.what}. Check ${call.check ?? "the mailbox"} before trying again.`,
-    );
-  }
-
-  private async request(
-    call: Call,
-    file = false,
-    timeoutMs = file ? Math.max(this.timeoutMs, GRAPH_FILE_TIMEOUT_MS) : this.timeoutMs,
-  ): Promise<Response> {
-    assertNotASendingRoute(call.path);
-    const url = `${this.origin}/v1.0/${call.path}${encodedQuery(call.query)}`;
-    let response: Response;
-    try {
-      response = await this.fetchFn(url, {
-        method: call.method,
-        redirect: "error",
-        credentials: "omit",
-        headers: {
-          // i18n-exempt: HTTP Bearer authorization header
-          authorization: `Bearer ${this.accessToken}`,
-          accept: file ? "*/*" : "application/json",
-          ...(call.body !== undefined ? { "content-type": "application/json" } : {}),
-          ...(call.prefer ? { prefer: call.prefer } : {}),
-        },
-        ...(call.body !== undefined ? { body: JSON.stringify(call.body) } : {}),
-        signal: AbortSignal.timeout(timeoutMs),
-      });
-    } catch (error) {
-      if (call.write) {
-        // The request left for Microsoft Graph: never retry automatically.
-        throw this.unknown(
-          call,
-          error instanceof Error && error.name === "TimeoutError"
-            ? // i18n-exempt: words served to the agent, never shown to a person
-              "Timed out waiting for Microsoft Graph"
-            : // i18n-exempt: words served to the agent, never shown to a person
-              "Lost connection to Microsoft Graph",
-        );
-      }
-      // i18n-exempt: error message served to the crew, which stays English
-      throw new OutlookGraphError(`Could not reach Microsoft Graph to ${call.what}.`);
-    }
-    if (response.status === 401) throw new OutlookUnauthorizedError("Outlook sign-in expired.");
-    if (call.write && response.status >= 500) {
-      // i18n-exempt: words served to the agent, never shown to a person
-      throw this.unknown(call, `Microsoft Graph returned status ${response.status}`);
-    }
-    return response;
-  }
-
-  async send(call: Call, accept404 = false): Promise<Reply> {
-    const response = await this.request(call);
-    let json: Record<string, unknown>;
-    try {
-      json = await readGraphJson(response, call.maxBytes);
-    } catch (error) {
-      if (call.write && response.ok) {
-        // i18n-exempt: words served to the agent, never shown to a person
-        throw this.unknown(call, "Microsoft Graph returned an unreadable answer");
-      }
-      throw error;
-    }
-    if (response.status === 404 && accept404) return { status: 404, json };
-    if (!response.ok) {
-      // i18n-exempt: error message served to the crew, which stays English
-      throw new OutlookGraphError(
-        `Outlook could not ${call.what} (${graphErrorSummary(response.status, json)}).`,
-      );
-    }
-    return { status: response.status, json };
-  }
-
-  /** A file's own bytes, read as they are rather than as JSON. */
-  async bytes(call: Call, timeoutMs?: number): Promise<Buffer> {
-    const response = await this.request(call, true, timeoutMs);
-    if (!response.ok) {
-      const json = await readGraphJson(response).catch(() => ({}));
-      // i18n-exempt: error message served to the crew, which stays English
-      throw new OutlookGraphError(
-        `Outlook could not ${call.what} (${graphErrorSummary(response.status, json)}).`,
-      );
-    }
-    return readBounded(response, OUTLOOK_ATTACHMENT_MAX_BYTES);
-  }
-}
-
-function asRecord(value: unknown): Record<string, unknown> {
-  return value && typeof value === "object" && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function asList(value: unknown): Record<string, unknown>[] {
-  return Array.isArray(value) ? value.map(asRecord) : [];
-}
-
-function str(value: unknown): string {
-  return typeof value === "string" ? value : "";
-}
-
-function messageSummary(record: Record<string, unknown>): Record<string, unknown> {
-  const flag = asRecord(record.flag);
-  return {
-    id: str(record.id),
-    subject: safeSubject(record.subject),
-    from: formatRecipient(record.from) ?? null,
-    to: formatRecipients(record.toRecipients),
-    receivedAt: safeIso(record.receivedDateTime),
-    sentAt: safeIso(record.sentDateTime),
-    isRead: record.isRead === true,
-    isDraft: record.isDraft === true,
-    hasAttachments: record.hasAttachments === true,
-    ...(str(record.parentFolderId) ? { folderId: str(record.parentFolderId) } : {}),
-    ...(str(flag.flagStatus) ? { flag: str(flag.flagStatus) } : {}),
-    ...(Array.isArray(record.categories) ? { categories: record.categories.slice(0, 25) } : {}),
-    preview:
-      typeof record.bodyPreview === "string"
-        ? cutText(record.bodyPreview.replace(/\s+/g, " ").trim(), PREVIEW_MAX_CHARS)
-        : "",
-  };
-}
-
-/** Apart from messageSummary, which the marks, flags and categories answer with too. */
-function messageReferences(record: Record<string, unknown>): Record<string, unknown> {
-  const webLink = safeWebLink(record.webLink);
-  return {
-    replyTo: formatRecipients(record.replyTo),
-    ...(str(record.conversationId) ? { conversationId: str(record.conversationId) } : {}),
-    ...(str(record.internetMessageId) ? { internetMessageId: str(record.internetMessageId) } : {}),
-    ...(webLink ? { webLink } : {}),
-  };
-}
-
-/** A message as a list answers it, with the folder it was listed from when one was. */
-function listed(json: Record<string, unknown>, folder?: string): Record<string, unknown>[] {
-  return asList(json.value)
-    .slice(0, OUTLOOK_LIST_LIMIT_MAX)
-    .map((record) => ({
-      ...messageSummary(record),
-      ...messageReferences(record),
-      ...(folder ? { folder } : {}),
-    }));
-}
-
-/** A message's plain text, cut to `limit` characters. */
-function messageBody(
-  record: Record<string, unknown>,
-  limit: number,
-): { body: string; truncated: boolean } {
-  const raw = asRecord(record.body);
-  const contentType = typeof raw.contentType === "string" ? raw.contentType : "text";
-  const content =
-    typeof raw.content === "string"
-      ? sanitizeOutlookBody(raw.content, contentType)
-      : str(record.bodyPreview).trim();
-  const truncated = content.length > limit;
-  return { body: truncated ? cutText(content, limit) : content, truncated };
 }
 
 /** The mailbox settings `read_mailbox_settings` answered whole, one part per action, under its same keys. */
@@ -844,39 +420,6 @@ function assertRuleWhole(
       "A rule needs at least one action: move_to_folder, mark_as_read, mark_importance or assign_categories.",
     );
   }
-}
-
-/** A calendar event as a list answers it. */
-function eventSummary(record: Record<string, unknown>): Record<string, unknown> {
-  return {
-    id: str(record.id),
-    subject: safeSubject(record.subject),
-    start: safeIso(asRecord(record.start).dateTime),
-    end: safeIso(asRecord(record.end).dateTime),
-    timeZone: "UTC",
-    location: cutText(str(asRecord(record.location).displayName), 255),
-    organizer: formatRecipient(record.organizer) ?? null,
-    isAllDay: record.isAllDay === true,
-    isCancelled: record.isCancelled === true,
-    showAs: str(record.showAs),
-  };
-}
-
-/** An attachment as list_attachments answers it: `kind` says whether save_attachment can save it. */
-function attachmentSummary(record: Record<string, unknown>): Record<string, unknown> {
-  const type = str(record["@odata.type"]);
-  return {
-    id: str(record.id),
-    name: cutText(str(record.name).replace(/[\r\n]+/g, " "), 255),
-    type: cutText(str(record.contentType), 255),
-    size: typeof record.size === "number" ? record.size : 0,
-    isInline: record.isInline === true,
-    kind: type.endsWith("fileAttachment")
-      ? "file"
-      : type.endsWith("referenceAttachment")
-        ? "link"
-        : "item",
-  };
 }
 
 /**

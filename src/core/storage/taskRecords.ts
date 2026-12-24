@@ -39,6 +39,7 @@ import {
 import { EVERY_STATUS, MISSING_INVARIANTS } from "./taskInvariants";
 import { SHAPE_RECORD_TABLES, TaskOwnedShapeStore } from "./taskOwnedShapeStore";
 import { splitPolicies, TaskPolicyStore } from "./taskPolicyStore";
+import { insertTaskRow, shapeJson, updateJson } from "./taskRecordInsert";
 import { composed, fromRow, parseJson, type Row } from "./taskRecordRows";
 import {
   REFERENCE_SHAPE_FIELDS,
@@ -60,24 +61,6 @@ import { TaskTimeStore } from "./taskTimeStore";
  */
 
 /**
- * The shape as the record stores it. The basis verdict is derived at every
- * read (`TaskService.graph.basisHolds`) and never stored: a stamp goes stale the
- * moment the basis answers. The relationships a shape is read with live in
- * `task_references` (INF-1296 piece 2), so they never reach the column.
- */
-function shapeJson(shape: WorkShape | null | undefined): string | null {
-  if (!shape) return null;
-  const {
-    basis_verified: _derived,
-    basis: _basis,
-    branch_from: _branch,
-    escalate_from: _retry,
-    ...recorded
-  } = shape;
-  return JSON.stringify(recorded);
-}
-
-/**
  * What JavaScript's `String.prototype.trim` takes from either end, as the
  * second argument of SQLite's `trim`: a reference is trimmed this way
  * before it names a task, in code and in a statement alike.
@@ -86,11 +69,6 @@ const TRIMMED_SQL = `'${[
   "\t\n\v\f\r \u00a0\u1680\u2028\u2029\u202f\u205f\u3000\ufeff",
   ...Array.from({ length: 11 }, (_, n) => String.fromCharCode(0x2000 + n)),
 ].join("")}'`;
-
-/** The app update an `at-time` hold also ends on, as its column keeps it (`TaskGate.update`). */
-function updateJson(gate: TaskGate | null | undefined): string | null {
-  return gate?.update ? JSON.stringify(gate.update) : null;
-}
 
 /**
  * Oldest first: created, then key number (a missing one first). Sorted here,
@@ -499,132 +477,10 @@ export class TaskStore {
     // tables exist (INF-1296 piece 4); the column keeps the history.
     const delivering = this.delivery.exists();
     const history = delivering && delivery ? splitDelivery(delivery).history : delivery;
-    if (this.specifications.exists()) {
-      const values = {
-        id: record.id,
-        key: record.key,
-        seq: record.seq,
-        project_id: record.projectId,
-        parent_id: record.parentId,
-        kind: record.kind,
-        title: record.title,
-        repo_id: record.repoId,
-        repo_dir: record.repoDir,
-        worktree_dir: record.worktreeDir,
-        branch: record.branch,
-        difficulty: record.difficulty,
-        gate_kind: record.gate?.kind ?? null,
-        gate_ref: record.gate?.ref ?? null,
-        gate_until: record.gate?.until ?? null,
-        gate_reason: record.gate?.reason ?? null,
-        status: record.status,
-        activity: record.activity,
-        closed_reason: record.closedReason,
-        priority: record.priority,
-        start_policy: record.startPolicy,
-        workspace_state: record.workspaceState,
-        outcome: record.outcome,
-        outcome_summary: record.outcomeSummary,
-        assignee: record.assignee,
-        model: record.model,
-        created_at: record.createdAt,
-        updated_at: record.updatedAt,
-        started_at: record.startedAt,
-        closed_at: record.closedAt,
-        test_path: record.testPath ?? null,
-        captain_opened_at: record.captainOpenedAt ?? null,
-        verdict: record.verdict ?? null,
-        // The pin rides an imported task's line (INF-3127); a record from
-        // before its column keeps the row unpinned.
-        ...(this.columns().has("pinned_at") ? { pinned_at: record.pinnedAt ?? null } : {}),
-        ...(this.columns().has("short_title") ? { short_title: record.shortTitle ?? null } : {}),
-        ...(this.columns().has("gate_cause") ? { gate_cause: record.gate?.cause ?? null } : {}),
-        ...(this.columns().has("gate_update_json")
-          ? { gate_update_json: updateJson(record.gate) }
-          : {}),
-      };
-      const fields = Object.keys(values);
-      this.db
-        .prepare(
-          `INSERT INTO tasks (${fields.join(",")}) VALUES (${fields.map(() => "?").join(",")})`,
-        )
-        .run(...Object.values(values));
-      this.specifications.revise(record.id, {
-        goal: record.goal,
-        prompt: record.prompt,
-        intent: record.intent,
-      });
-      this.shapes.replace(record.id, shape ? JSON.parse(shapeJson(shape)!) : null);
-      this.db
-        .prepare("INSERT INTO task_record_history (task_id, delivery_json) VALUES (?, ?)")
-        .run(record.id, history ? JSON.stringify(history) : null);
-    } else {
-      this.db
-        .prepare(
-          `INSERT INTO tasks (
-           id, key, seq, project_id, parent_id, kind, title, goal, intent_json, prompt,
-           repo_id, repo_dir, worktree_dir, branch, session_file, account_id, difficulty, shape_json,
-           gate_kind, gate_ref, gate_until, gate_reason, status, activity, closed_reason,
-           priority, start_policy, workspace_state, outcome, outcome_summary, delivery_json,
-           pending_settle_json, assignee, model, created_at, updated_at, started_at, closed_at,
-           idle_since, recovery_rung, recovery_count, recovery_at${filing ? ",\n           test_path, captain_opened_at, verdict" : ""}
-         ) VALUES (
-           ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-           ?, ?, ?, ?, ?, ?, ?, ?,
-           ?, ?, ?, ?, ?, ?, ?,
-           ?, ?, ?, ?, ?, ?,
-           ?, ?, ?, ?, ?, ?, ?,
-           ?, ?, ?, ?${filing ? ",\n           ?, ?, ?" : ""}
-         )`,
-        )
-        .run(
-          record.id,
-          record.key,
-          record.seq,
-          record.projectId,
-          record.parentId,
-          record.kind,
-          record.title,
-          record.goal,
-          record.intent ? JSON.stringify(record.intent) : null,
-          record.prompt,
-          record.repoId,
-          record.repoDir,
-          record.worktreeDir,
-          record.branch,
-          kept.sessionFile,
-          kept.accountId,
-          record.difficulty,
-          shapeJson(shape),
-          record.gate?.kind ?? null,
-          record.gate?.ref ?? null,
-          record.gate?.until ?? null,
-          record.gate?.reason ?? null,
-          record.status,
-          record.activity,
-          record.closedReason,
-          record.priority,
-          record.startPolicy,
-          record.workspaceState,
-          record.outcome,
-          record.outcomeSummary,
-          history ? JSON.stringify(history) : null,
-          !delivering && record.pendingSettle ? JSON.stringify(record.pendingSettle) : null,
-          record.assignee,
-          record.model,
-          record.createdAt,
-          record.updatedAt,
-          record.startedAt,
-          record.closedAt,
-          kept.idleSince ?? null,
-          kept.recoveryRung ?? 0,
-          kept.recoveryCount ?? 0,
-          kept.recoveryAt ?? null,
-          ...(filing
-            ? [record.testPath ?? null, record.captainOpenedAt ?? null, record.verdict ?? null]
-            : []),
-        );
-    }
+    insertTaskRow(
+      { db: this.db, specifications: this.specifications, shapes: this.shapes },
+      { record, shape, history, kept, delivering, filing, columns: this.columns() },
+    );
     if (policies) this.policies.set(record.id, policies);
     if (delivering) {
       this.delivery.setDelivery(record.id, delivery);

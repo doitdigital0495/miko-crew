@@ -628,15 +628,19 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     MAX_FOLDER_DEPTH: outside(
       "a move, a rule or a new folder checks the folder's parents up to 300 levels, Exchange Online's maximum folder hierarchy depth, and refuses one it cannot trace to the top of the mailbox",
     ),
-    GRAPH_MAX_RESPONSE_BYTES: physical(
-      "a Microsoft Graph response over 512 KiB is cancelled before buffering whole so one oversized message cannot exhaust memory; request fewer items with limit or read one message",
-    ),
     GRAPH_MAX_THREAD_BYTES: physical(
       "read_thread cancels a page of a conversation over 8 MiB before buffering it whole; request fewer messages with limit or read one message",
     ),
     EVENT_ATTENDEES_MAX: physical(
       "read_event returns the first 100 people invited and how many there are; the person reads the full list in Outlook",
     ),
+  },
+  "src/core/integrations/providers/mcp/outlookGraphClient.ts": {
+    GRAPH_MAX_RESPONSE_BYTES: physical(
+      "a Microsoft Graph response over 512 KiB is cancelled before buffering whole so one oversized message cannot exhaust memory; request fewer items with limit or read one message",
+    ),
+  },
+  "src/core/integrations/providers/mcp/outlookGraphRecords.ts": {
     PREVIEW_MAX_CHARS: physical(
       "list_mail trims each bodyPreview to 500 characters so folder listings stay bounded; call read_mail with the message_id for the full plain-text body",
     ),
@@ -715,9 +719,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
   },
   // ClickUp over its REST API (docs/integrations.md, "ClickUp").
-  "src/core/integrations/providers/clickup/actions.ts": {
-    BODY_MAX: physical(
-      "a body over 100,000 characters is refused before sending; split the change into smaller calls",
+  "src/core/integrations/providers/clickup/action.ts": {
+    CLICKUP_FILE_MAX: physical(
+      "a file over 25 MB, held whole in memory while it is sent or saved, is refused in words naming the limit; a smaller file goes through, and the person adds or opens a larger one in ClickUp",
+    ),
+  },
+  "src/core/integrations/providers/clickup/fields.ts": {
+    TEXT_MAX: physical(
+      "a text over 100,000 characters is refused before sending; split the change into smaller calls",
     ),
   },
   "src/core/integrations/providers/clickup/clickupIntegration.ts": {

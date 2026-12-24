@@ -11,7 +11,7 @@ source:
   "#banks":
     "c0adf1a8fe9e5f3d"
   "#clickup":
-    "86866903e3da8495"
+    "711039585b97702a"
   "#mcp-servers":
     "57a24d05280432f2"
   "#on-a-computer-your-organization-manages":
@@ -218,9 +218,11 @@ ClickUp verbindet sich über dein persönliches API-Token, mit einer Zeile für 
 3. Füge das Token in das Feld ein und tippe auf **ClickUp verbinden**.
 
 Miko Crew prüft das Token bei ClickUp, bewahrt es in [Secrets](/de/secrets/) auf, vor deiner Crew verborgen, und sendet es nur an `api.clickup.com`.
-Jede Zeile bietet drei Aktionen, **read**, **change** und **comment**, die alle mit **Fragt dich** starten.
-**change** und **comment** werden für jeweils einen Ort erfragt: eine ClickUp-Liste, ein Doc, einen Chat-Kanal oder eine Nachricht oder die Zeiteinträge eines Workspace.
-Nichts kann eine Aufgabe, Liste, einen Kommentar oder ein Dokument löschen.
+Die Aktionen jeder Zeile sind klein und stehen in 11 Gruppen, von **Aufgaben lesen** bis **Docs** und **Chat**; jede tut genau eine Sache, etwa ein Fälligkeitsdatum setzen, einen Tag hinzufügen oder ein Doc erstellen.
+Jede Aktion startet mit **Fragt dich**, außer den drei, die eine Checkliste, einen Checklistenpunkt oder einen Zeiteintrag löschen; diese starten mit **Aus**.
+Eine Änderung, ein Kommentar oder eine Nachricht wird für jeweils einen Ort erfragt, etwa eine ClickUp-Liste, ein Doc, einen Chat-Kanal oder die Zeiteinträge eines Workspace.
+Eine Aufgabe lässt sich archivieren, und nichts kann eine Aufgabe, eine Liste, einen Ordner, einen Kommentar oder ein Doc löschen.
+Deine Crew kann den Anhang einer Aufgabe speichern oder eine Datei an eine Aufgabe anhängen, bis 25 MB.
 Stoppt das Ratenlimit von ClickUp eine Leseaktion, wartet Miko Crew und versucht es erneut; eine Änderung oder ein Kommentar wird einmal gesendet und nie für dich wiederholt.
 ClickUp-Antworten werden als externe Daten (`clickup-data`) markiert und nach 30 Tagen oder sofort im Bereich **Daten** am Ende des Tabs durch einen Hinweis ersetzt.
 Akzeptiert ClickUp das Token nicht mehr, zeigt die Zeile **Erneut anmelden** und öffnet das Tokenfeld.

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "browser-links-in-headings",
+      "kind": "fix",
+      "title": "A crewmate can open links that stand inside headings",
+      "body": "Search results, blogs and shops often put a page's link inside its heading. A crewmate's browser read such a heading as plain text and could not open the link. It now can, and the same holds for buttons inside headings.",
+      "area": "crewmates",
+      "noPicture": "Nothing on screen changes: the crewmate can click links it only read as text before.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

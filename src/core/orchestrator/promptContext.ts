@@ -5,7 +5,6 @@ import { capWithOverflow } from "../overflow";
 import { promptOrderArgs } from "../placed/placedSession";
 import { SESSION_COMPACTION, summaryCompaction } from "../session/compaction";
 import type { SessionCompaction } from "../session/session";
-import { INBOX_ATTEMPT_MAX } from "../storage/inboxStore";
 import type { CrewCore } from "./crewCore";
 import { servesDirections } from "./crewDirections";
 import type { TaskRuntime } from "./crewRuntime";
@@ -143,8 +142,8 @@ export function candidateFrameBytes(
     (bare ? 0 : (core.options.machines?.frameRoom?.(core.facts.machineOf(taskId), channel) ?? 0));
   if (bare || steersNow(core, taskId)) return frame("miko:session:steer", lines, [id], undefined);
   const task = core.tasks.get(taskId);
-  const leading = core.options.inbox
-    .pending(taskId, core.now(), { maxAttempts: INBOX_ATTEMPT_MAX })
+  const leading = core.facts
+    .dueOnLane(taskId, core.now())
     .filter((other) => other.facts?.kind === "conversation-restart" && other.id !== id);
   const report = core.options.tasks.turns.keptReport(taskId);
   const lane = core.facts.inBacklog(taskId) ? `${BACKLOG_STEER_LINE}\n\n${lines}` : lines;
