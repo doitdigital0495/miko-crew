@@ -260,6 +260,9 @@ const isolatedUnit = [
   // worker then names compiled lines, and the statement census names the wrong
   // source line.
   "tests/linux-native-modules.test.ts",
+  // Each loads builder-util the same way.
+  "tests/app-icon.test.ts",
+  "tests/packaged-files.test.ts",
   // Its fixed-clock migration comparison must not inherit a warmed template.
   "tests/helpers/database.test.ts",
   // It loads the Claude SDK through the seat's harness.

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "stack-formatter-leak",
+      "reason": "Test setup only: two tests that load the packaging tool run in their own process, and shared test processes fail a file that leaves the stack formatter replaced; no app behavior changes."
+    }
+  ]
+}
