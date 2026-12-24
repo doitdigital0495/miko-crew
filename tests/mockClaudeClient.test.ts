@@ -89,7 +89,7 @@ const SESSION_ARGS = [
 
 function setup(
   turns: { credential?: "api-key" | "subscription"; maxRetries?: number; baseUrl?: string } = {},
-  prefix = "infinitary-claude-stub-",
+  prefix = "miko-crew-claude-stub-",
 ) {
   const dir = scratchDir(`${prefix}test-`);
   const home = scratchDir(`${prefix}home-`);

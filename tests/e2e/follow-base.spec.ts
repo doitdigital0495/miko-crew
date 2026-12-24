@@ -222,7 +222,7 @@ async function onChain(prefix: string, section: (chain: Chain) => Promise<void>,
  */
 test("a chained part follows the newer approved version of the part under it", async () => {
   test.setTimeout(8 * 60_000);
-  await onChain("infinitary-follow-base-", async (chain) => {
+  await onChain("miko-crew-follow-base-", async (chain) => {
     const {
       github,
       git,
@@ -412,7 +412,7 @@ test("three approved parts merge without rewriting the child on a pure parent re
  */
 test("a chained part is told once when the part under it closes without merging", async () => {
   test.setTimeout(6 * 60_000);
-  await onChain("infinitary-follow-base-closed-", async (chain) => {
+  await onChain("miko-crew-follow-base-closed-", async (chain) => {
     const { page, cardTitles, saved, builtOn, approvedAt, approve, heard, first, second } = chain;
     await approve("first");
     const firstApproved = approvedAt(first) ?? "";

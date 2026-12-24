@@ -306,6 +306,8 @@ export const RENAMED: readonly RegExp[] = [
   /\b(now|app-menu-names|reset|install|remove|get|one|restart|ambient|ambient-default-named|when|the|of|open|close|quit|update|signed-by)-infinitarys?(-[a-z]+)*\b/g,
   /\binfinitarys?-(could-not|on-your|is|own|careful|identity|app-icon|sentence-lines|security-headers|language-redirects|sitemap|heading-ids|ui-plugin)(-[a-z]+)*\b/g,
   /(mkdtemp(Sync)?|scratchDir|scratch)\([^\n]*infinitary-/g,
+  // A test that looks for the scratch folder one of those calls made.
+  /infinitary-(here|step|outside|fixture|follow-base|e2e-computer|claude-stub)-/g,
 ];
 
 const WORD = /infinitary/gi;

@@ -579,7 +579,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     });
     expect(sourceFile.mock.calls).toEqual([
       // Verified there against the digest the file was named by.
-      [MINI, h.taskId, file, expect.stringContaining("infinitary-outside-"), "handover", sha256],
+      [MINI, h.taskId, file, expect.stringContaining("miko-crew-outside-"), "handover", sha256],
     ]);
   });
 

@@ -138,7 +138,7 @@ async function homeAndComputer() {
   });
   apps.push(app);
   const { page } = app;
-  const { deviceId, dataDir } = await joinComputer(app, "infinitary-e2e-computer-");
+  const { deviceId, dataDir } = await joinComputer(app, "miko-crew-e2e-computer-");
   return { app, page, deviceId, dataDir };
 }
 
@@ -865,7 +865,7 @@ test("a computer that joins again under a new key carries its earlier entry's ta
     await Promise.all(runs.splice(0).map((run) => run.stop()));
     ({ deviceId: again, dataDir: againDir } = await joinComputer(
       app,
-      "infinitary-e2e-computer-again-",
+      "miko-crew-e2e-computer-again-",
     ));
     expect(again).not.toBe(deviceId);
   });

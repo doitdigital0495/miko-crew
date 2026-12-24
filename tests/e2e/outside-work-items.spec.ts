@@ -170,7 +170,7 @@ const briefText = (request: string) => JSON.stringify(JSON.parse(request || "{}"
 
 test("an issue on GitHub hears how its fix ended: a reply and a close on one click, after the merge and release", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = arrange("infinitary-outside-issue-");
+  const userDataDir = arrange("miko-crew-outside-issue-");
   github = await startGitHubStub();
   github.setProjects([
     { fullName: "octo/meterlab", private: true, updatedAt: "2026-09-22T10:00:00Z" },
@@ -257,7 +257,7 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
 
 test("a ticket in the captain's tracker hears how its fix ended through that integration's own card", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = arrange("infinitary-outside-ticket-");
+  const userDataDir = arrange("miko-crew-outside-ticket-");
   github = await startGitHubStub();
   const notes = join(scratchDir("miko-crew-outside-notes-"), "notes.json");
   writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));

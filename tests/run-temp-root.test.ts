@@ -95,12 +95,12 @@ describe("the run's private temp root", () => {
   it("fails a run that left a directory behind, naming it, and still removes it", () => {
     const shared = scratchDir("miko-crew-shared-tmp-");
 
-    const run = runFixture(shared, { INFINITARY_FIXTURE_LEAK: "infinitary-fixture-stray-" });
+    const run = runFixture(shared, { INFINITARY_FIXTURE_LEAK: "miko-crew-fixture-stray-" });
 
     expect(run.status).toBe(1);
     expect(run.output).toContain("The unit run left 1 temp entry behind.");
-    expect(run.output).toMatch(/ {2}infinitary-fixture-stray-\w{6}\n/);
-    expect(run.output).not.toContain("infinitary-fixture-scratch-");
+    expect(run.output).toMatch(/ {2}miko-crew-fixture-stray-\w{6}\n/);
+    expect(run.output).not.toContain("miko-crew-fixture-scratch-");
     expect(readdirSync(shared)).toEqual([]);
   }, 120_000);
 
@@ -234,13 +234,13 @@ describe("the run's private temp root", () => {
 
     const run = runFixture(
       shared,
-      { ...chromium, INFINITARY_FIXTURE_LEAK: "infinitary-fixture-stray-" },
+      { ...chromium, INFINITARY_FIXTURE_LEAK: "miko-crew-fixture-stray-" },
       browserConfig,
     );
 
     expect(run.status).toBe(1);
     expect(run.output).toContain("The unit run left 1 temp entry behind.");
-    expect(run.output).toMatch(/ {2}infinitary-fixture-stray-\w{6}\n/);
+    expect(run.output).toMatch(/ {2}miko-crew-fixture-stray-\w{6}\n/);
     expect(run.output).not.toContain(".org.chromium.Chromium.");
     expect(existsSync(join(shared, "infinitary-runs"))).toBe(false);
   }, 120_000);

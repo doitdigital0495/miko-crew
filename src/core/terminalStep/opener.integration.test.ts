@@ -103,7 +103,7 @@ describe.skipIf(process.platform === "win32")("opening a step in a terminal", ()
     });
     expect(result).toEqual({ status: "ran", exit: 3, output: "switched" });
     const wrapper = readFileSync(record, "utf8");
-    expect(wrapper).toMatch(/infinitary-step-[^/]+\/step\.command$/);
+    expect(wrapper).toMatch(/miko-crew-step-[^/]+\/step\.command$/);
     expect(existsSync(dirname(wrapper))).toBe(false);
   });
 
