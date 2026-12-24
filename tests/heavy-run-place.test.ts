@@ -642,7 +642,10 @@ process.stdin.resume();
     };
     delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
     const vitestIn = (group: number) =>
-      execFileSync("ps", ["-axo", "pgid=,command="], { encoding: "utf8" })
+      execFileSync("ps", ["-axo", "pgid=,command="], {
+        encoding: "utf8",
+        maxBuffer: 64 * 1024 * 1024,
+      })
         .split("\n")
         .map((row) => row.trim().split(/\s+(.*)/s))
         .some(
