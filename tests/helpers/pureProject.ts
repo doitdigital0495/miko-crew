@@ -20,9 +20,10 @@ function assertNoLeaks() {
   expect(Math.random).toBe(globals.random);
   expect(globalThis.setTimeout).toBe(globals.setTimeout);
   expect(globalThis.setInterval).toBe(globals.setInterval);
-  expect(Error.prepareStackTrace, "stack formatter; run this file isolated (vitest.config.ts)").toBe(
-    formatStack,
-  );
+  expect(
+    Error.prepareStackTrace,
+    "stack formatter; run this file isolated (vitest.config.ts)",
+  ).toBe(formatStack);
 }
 
 afterEach(assertNoLeaks);
