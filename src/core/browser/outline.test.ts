@@ -3,6 +3,7 @@ import {
   type BrowserNode,
   CUT_SHORT,
   FULL_TEXT_MAX,
+  HUMAN_CHECK_WORDS,
   outlinePage,
   parseRef,
   passageOf,
@@ -313,6 +314,77 @@ describe("the page outline", () => {
     ]);
     expect(outline.lines.map((line) => line.text)).toEqual(outline.text.split("\n"));
     expect(outline.words).toContain("nothing yet");
+  });
+
+  // INA-560: a result list's only link often stands inside its heading.
+  it("gives each control inside a heading a line of its own beneath it, with its ref", () => {
+    const nodes = tree({
+      role: "RootWebArea",
+      name: "Results",
+      children: [
+        {
+          role: "heading",
+          name: "Search result",
+          properties: { level: 2 },
+          children: [
+            {
+              role: "link",
+              name: "Search result",
+              target: 5,
+              properties: { url: "https://shop.example/q?id=7" },
+              children: [text("Search result")],
+            },
+          ],
+        },
+        {
+          role: "heading",
+          name: "Opening hours Edit Copy link",
+          properties: { level: 3 },
+          children: [
+            text("Opening hours "),
+            {
+              role: "generic",
+              ignored: true,
+              children: [
+                { role: "button", name: "Edit", target: 8, children: [text("Edit")] },
+                {
+                  role: "link",
+                  name: "Copy link",
+                  target: 9,
+                  properties: { url: "https://shop.example/hours#copy" },
+                  children: [{ role: "image", name: "Copy link" }],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          role: "heading",
+          name: "Prove it",
+          children: [
+            {
+              role: "Iframe",
+              frameUrl: "https://challenges.cloudflare.com/x",
+              children: [{ role: "checkbox", name: "I am human", target: 12 }],
+            },
+          ],
+        },
+      ],
+    });
+    const refs = book();
+    const outline = outlinePage(nodes, refs, { pageUrl: "https://shop.example/" });
+    expect(outline.text.split("\n")).toEqual([
+      'heading "Search result" (level 2)',
+      '  link "Search result" [g1:e1] → /q?id=7',
+      'heading "Opening hours Edit Copy link" (level 3)',
+      '  button "Edit" [g1:e2]',
+      '  link "Copy link" [g1:e3] → /hours#copy',
+      'heading "Prove it"',
+      `  frame from challenges.cloudflare.com: ${HUMAN_CHECK_WORDS}`,
+      '    checkbox "I am human" [g1:e4]',
+    ]);
+    expect(refs.resolve("g1:e1")).toMatchObject({ target: 5, role: "link", name: "Search result" });
+    expect(refs.resolve("g1:e4")?.check).toBe("challenges.cloudflare.com");
   });
 
   it("reads links without their query and fragment on a page that may show the captain's account", () => {
