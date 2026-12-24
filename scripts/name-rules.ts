@@ -49,6 +49,10 @@ export const HAND_WRITTEN: readonly { path: RegExp; why: string }[] = [
     path: /^release-notes\/(releases\/|archive\.json$)/,
     why: "the manifests of releases already published, which are pinned by their hash",
   },
+  {
+    path: /^tests\/fixtures\/replay\//,
+    why: "recorded sessions, whose cards the hand-made labels name by a hash of their words",
+  },
 ];
 
 export const KEPT: readonly KeptName[] = [

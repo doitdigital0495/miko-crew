@@ -78,6 +78,16 @@ describe("the code names the script writes", () => {
     );
   });
 
+  it("moves the window's API where a type or a stand-in names it", () => {
+    expect(renamed('ReturnType<Window["infinitary"]["devices"]["followAdded"]>')).toBe(
+      'ReturnType<Window["mikocrew"]["devices"]["followAdded"]>',
+    );
+    expect(renamed("bridge.infinitary = before;")).toBe("bridge.mikocrew = before;");
+    expect(renamed("(window as { inf: FrameBridgeApi }).inf")).toBe(
+      "(window as { miko: FrameBridgeApi }).miko",
+    );
+  });
+
   it("leaves a record's key, and the letters inside another word", () => {
     for (const kept of ["INF-1234", "info: ready", "Number.isFinite(inf)"])
       expect(renamed(kept)).toBe(kept);
@@ -167,6 +177,24 @@ describe("a whole checkout", () => {
       readFileSync(join(root, "docs-site/src/content/docs", path), "utf8");
     expect(read("fr/start.md")).toBe(page(part("Hello."), part("## Use\nOpen Miko Crew.\n")));
     expect(read("de/start.md")).toBe(page(part("Hello."), part("## Use\nStart it.\n")));
+  });
+
+  // A published release lists its notes by id and is pinned by its hash, which upstream's next release repeats.
+  it("rewords a release note but keeps its id, its file's name and the published manifests", () => {
+    const note = "release-notes/changes/now-infinitary.json";
+    const manifest = "release-notes/releases/0.8.3.json";
+    const root = checkout({
+      [note]: '{\n  "id": "now-infinitary",\n  "title": "Meet Infinitary"\n}\n',
+      [manifest]: '{ "entryIds": ["now-infinitary"] }\n',
+    });
+
+    renameSource(root);
+
+    expect(readFileSync(join(root, note), "utf8")).toBe(
+      '{\n  "id": "now-infinitary",\n  "title": "Meet Miko Crew"\n}\n',
+    );
+    expect(readFileSync(join(root, manifest), "utf8")).toBe('{ "entryIds": ["now-infinitary"] }\n');
+    expect(checkSource(root)).toEqual([]);
   });
 
   it("reports a lowercase name no rule knows, and leaves it", () => {
