@@ -8,6 +8,9 @@ import { afterAll, afterEach, expect } from "vitest";
 delete process.env.NoDefaultCurrentDirectoryInExePath;
 const environment = { ...process.env };
 const globals = { Date, dateNow: Date.now, random: Math.random, setTimeout, setInterval };
+// A package that installs source-map-support, as electron-builder's builder-util does, replaces
+// this for the whole worker, and later files then read compiled line numbers.
+const formatStack = Error.prepareStackTrace;
 
 function assertNoLeaks() {
   const names = new Set([...Object.keys(environment), ...Object.keys(process.env)]);
@@ -17,6 +20,9 @@ function assertNoLeaks() {
   expect(Math.random).toBe(globals.random);
   expect(globalThis.setTimeout).toBe(globals.setTimeout);
   expect(globalThis.setInterval).toBe(globals.setInterval);
+  expect(Error.prepareStackTrace, "stack formatter; run this file isolated (vitest.config.ts)").toBe(
+    formatStack,
+  );
 }
 
 afterEach(assertNoLeaks);
