@@ -269,6 +269,100 @@ function scrollTasks(page: Page, ms: number): Promise<number> {
   );
 }
 
+/** Each graded measure at rest beside the same with the crew writing, ungraded. */
+function printedAgainstRest(
+  atRest: Awaited<ReturnType<typeof stretches>>,
+  written: Awaited<ReturnType<typeof stretches>>,
+): void {
+  const read = (values: number[]) => {
+    const sorted = [...values].sort((a, b) => a - b);
+    const at = (share: number) =>
+      (sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * share))] ?? 0).toFixed(1);
+    return `median ${at(0.5)} ms, p95 ${at(0.95)} ms, max ${at(1)} ms`;
+  };
+  for (const [label, pass] of [
+    ["at rest", atRest],
+    ["crew writing", written],
+  ] as const) {
+    console.log(`[perf] ${label}: key press round trip ${read(pass.keyMs)}`);
+    console.log(`[perf] ${label}: Tasks list frames ${read(pass.frameMs)}`);
+    console.log(`[perf] ${label}: Tasks list redraw ${read(pass.listRedrawMs)}`);
+    console.log(`[perf] ${label}: core cost per task ${read(pass.coreCostMs)}`);
+    console.log(`[perf] ${label}: main thread stalls ${pass.stalls.length}`);
+  }
+}
+
+/**
+ * The three measured stretches, taken twice on one window: before the crew
+ * is commissioned, as what this machine costs with the app at rest, and with
+ * the crew writing, which is what the bar grades.
+ */
+async function stretches(
+  { app, page }: LaunchedApp,
+  recordPath: string,
+  tasksPid: number,
+  traceName: string,
+) {
+  // 1. Typing: each key's round trip, from the press leaving the test
+  // to the window's page done with it, which a main thread stall holds.
+  const input = promptInput(page);
+  await focusOn(input);
+  const typing: Stretch = { from: Date.now(), to: 0 };
+  const keyMs: number[] = [];
+  for (const key of TYPED) {
+    const began = performance.now();
+    await page.keyboard.press(key);
+    keyMs.push(performance.now() - began);
+  }
+  typing.to = Date.now();
+  await expect(input).toHaveValue(TYPED);
+  await input.fill("");
+
+  // 2. A quiet stretch, traced: each top-level task of the Tasks panel's
+  // main thread is a list redraw, and each of the app's main thread is the
+  // core's cost for a change.
+  const tracePath = test.info().outputPath(traceName);
+  await app.evaluate(async ({ contentTracing }, config) => {
+    await contentTracing.startRecording(config);
+  }, TRACE);
+  await page.waitForTimeout(STRETCH_MS);
+  await app.evaluate(async ({ contentTracing }, path) => {
+    await contentTracing.stopRecording(path);
+  }, tracePath);
+  const { slices, threads } = await readTrace(tracePath);
+  const named = (name: string, pid?: number) =>
+    slices.filter(
+      (slice) =>
+        threads.get(slice.key) === name && (pid === undefined || slice.key.startsWith(`${pid}:`)),
+    );
+  const listRedrawMs = outermostMs(named("CrRendererMain", tasksPid));
+  const coreCostMs = outermostMs(named("CrBrowserMain"));
+  expect(coreCostMs.length, "the app's main thread ran tasks").toBeGreaterThan(0);
+
+  // 3. Scrolling the Tasks list, a step every frame: the Tasks panel's own
+  // frames.
+  const scrolling: Stretch = { from: Date.now(), to: 0 };
+  const [frameMs, scrolled] = await Promise.all([
+    tasksFrameTimes(page, STRETCH_MS),
+    scrollTasks(page, STRETCH_MS),
+  ]);
+  scrolling.to = Date.now();
+  expect(scrolled, "the list scrolled").toBeGreaterThan(0);
+  const dropped = frameMs.filter((ms) => ms > DROPPED_FRAME_MS).length;
+  const droppedInTwenty = (dropped / Math.max(1, frameMs.length)) * 20;
+  const stalls = readFreezes(recordPath).filter((line) => within(line, [typing, scrolling]));
+  return {
+    keyMs,
+    frameMs,
+    scrolledFrames: scrolled,
+    droppedFrames: dropped,
+    droppedInTwenty,
+    listRedrawMs,
+    coreCostMs,
+    stalls: stalls.map(described),
+  };
+}
+
 test("typing and scrolling on a record the captain's size, while six crewmates write, stay under the latency bar", {
   tag: [PERF_TAG, MAC_ONLY_TAG],
 }, async () => {
@@ -298,6 +392,10 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
     await openGroup(page, "landed");
     await expect(nowFrame(page).locator("[data-now-row]").first()).toBeVisible();
 
+    const tasksPid = await tasksProcessId(app, page);
+    expect(tasksPid, "the Tasks panel's process").toBeGreaterThan(0);
+    const atRest = await stretches(launched, recordPath, tasksPid, "at-rest.trace.json");
+
     // Six crewmates, each commissioned by the first mate, each writing
     // from its first turn on and for the rest of the run.
     const answerMs: number[] = [];
@@ -314,8 +412,6 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
         WRITING_CREW_MARKER,
       );
     await expect.poll(writing, { timeout: 60_000 }).toBe(WRITING_CREW_SIZE);
-    const tasksPid = await tasksProcessId(app, page);
-    expect(tasksPid, "the Tasks panel's process").toBeGreaterThan(0);
 
     const requestMs = await page.evaluate(async (count) => {
       const took: number[] = [];
@@ -347,70 +443,20 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
       `[perf] the first mate's answer reaching the window, median: ${Math.round(middle(answerMs))} ms`,
     );
 
-    // 1. Typing: each key's round trip, from the press leaving the test
-    // to the window's page done with it, which a main thread stall holds.
-    const input = promptInput(page);
-    await focusOn(input);
-    const typing: Stretch = { from: Date.now(), to: 0 };
-    const keyMs: number[] = [];
-    for (const key of TYPED) {
-      const began = performance.now();
-      await page.keyboard.press(key);
-      keyMs.push(performance.now() - began);
-    }
-    typing.to = Date.now();
-    await expect(input).toHaveValue(TYPED);
-
-    // 2. A quiet stretch with only the crew writing, traced: each top-level
-    // task of the Tasks panel's main thread is a list redraw, and each of
-    // the app's main thread is the core's cost for a change.
-    const tracePath = test.info().outputPath("quiet-stretch.trace.json");
-    await app.evaluate(async ({ contentTracing }, config) => {
-      await contentTracing.startRecording(config);
-    }, TRACE);
-    await page.waitForTimeout(STRETCH_MS);
-    await app.evaluate(async ({ contentTracing }, path) => {
-      await contentTracing.stopRecording(path);
-    }, tracePath);
-    const { slices, threads } = await readTrace(tracePath);
-    const named = (name: string, pid?: number) =>
-      slices.filter(
-        (slice) =>
-          threads.get(slice.key) === name && (pid === undefined || slice.key.startsWith(`${pid}:`)),
-      );
-    const listRedrawMs = outermostMs(named("CrRendererMain", tasksPid));
-    const coreCostMs = outermostMs(named("CrBrowserMain"));
+    const written = await stretches(launched, recordPath, tasksPid, "quiet-stretch.trace.json");
+    const { keyMs, frameMs, droppedInTwenty, listRedrawMs, coreCostMs, stalls } = written;
+    // With nothing writing, a redraw or a change may not happen at all.
     expect(listRedrawMs.length, "the Tasks panel's main thread ran tasks").toBeGreaterThan(0);
-    expect(coreCostMs.length, "the app's main thread ran tasks").toBeGreaterThan(0);
-
-    // 3. Scrolling the Tasks list, a step every frame, while the crew's
-    // changes keep arriving: the Tasks panel's own frames.
-    const scrolling: Stretch = { from: Date.now(), to: 0 };
-    const [frameMs, scrolled] = await Promise.all([
-      tasksFrameTimes(page, STRETCH_MS),
-      scrollTasks(page, STRETCH_MS),
-    ]);
-    scrolling.to = Date.now();
-    expect(scrolled, "the list scrolled").toBeGreaterThan(0);
-    const dropped = frameMs.filter((ms) => ms > DROPPED_FRAME_MS).length;
-    const droppedInTwenty = (dropped / Math.max(1, frameMs.length)) * 20;
-
-    const stalls = readFreezes(recordPath).filter((line) => within(line, [typing, scrolling]));
-    for (const line of stalls)
-      console.log(`[perf] stall while typing or scrolling: ${described(line)}`);
+    for (const line of stalls) console.log(`[perf] stall while typing or scrolling: ${line}`);
+    printedAgainstRest(atRest, written);
 
     const report = {
       startMs,
       memory,
       requestMs,
       answerMs,
-      keyMs,
-      frameMs,
-      scrolledFrames: scrolled,
-      droppedFrames: dropped,
-      listRedrawMs,
-      coreCostMs,
-      stalls: stalls.map(described),
+      ...written,
+      atRest,
       writingCrew: await writing(),
     };
     writeFileSync(test.info().outputPath("latency.json"), JSON.stringify(report, null, 2));
