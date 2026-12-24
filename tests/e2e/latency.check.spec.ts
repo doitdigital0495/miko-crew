@@ -62,8 +62,7 @@ import { focusOn } from "./windowKeys";
  * changes arriving; a list redraw and the core's cost per change within 8 ms
  * at their 95th percentile, half of one frame (INA-626, the captain's
  * choice over 4 ms and 5 ms maximums; a hosted Mac's idle app already exceeded
- * 5 ms for the core). The core's figure leaves out work run on Node timers.
- * INF-1359 and INF-1361 run this check on their cards
+ * 5 ms for the core). INF-1359 and INF-1361 run this check on their cards
  * as their latency measure (docs/testing.md, "The latency check").
  */
 const FRAME_MS = 17;
