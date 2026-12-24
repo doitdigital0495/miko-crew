@@ -256,7 +256,7 @@ describe("the X draft", () => {
         titles.map((title) => `– ${title}`).join("\n"),
         "https://docs.getinfinitary.com/whats-new/0-8-8/",
       ].join("\n\n"),
-      weight: 267,
+      weight: 266,
     });
   });
   it("uses X URL and joined-emoji weights without treating settings.json as a link", () => {
@@ -270,7 +270,7 @@ describe("the X draft", () => {
     expect(draft.text.split("\n").at(-1)).toBe(
       "Full release notes: https://docs.getinfinitary.com/whats-new/0-8-8/",
     );
-    expect(draft.weight).toBe(131);
+    expect(draft.weight).toBe(130);
   });
   // The card's last line reads "N days since <previous stable>" in place of the date, as the captain asked.
   it.each([

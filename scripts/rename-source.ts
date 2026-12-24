@@ -87,6 +87,8 @@ export function newName(name: string, given: string, after: string, path: string
     if (joined) return JOINED;
     // A search pattern that opens with the name reads words, where a path's slash follows a letter.
     if (/[\s(,=:!]\/$/.test(before) && /^['’ ]/.test(after)) return MARK;
+    // A 1Password reference spells its vault's own name, and vaults are named in words.
+    if (/\bop:\/\/$/.test(before)) return MARK;
     // A folder, a file or a scheme named after the app, and a user agent.
     if (/\/$/.test(before) && /^(["'`/.\\)]|$|\s)/.test(after)) return JOINED;
     if (/^\\?\/["<\\]/.test(after) || /^\/[A-Za-z0-9$.]/.test(after) || /^\\\\[A-Za-z0-9]/.test(after)) return JOINED;

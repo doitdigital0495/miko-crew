@@ -77,7 +77,7 @@ const PLACES = {
     {
       id: "work-pc-2",
       roster: "D:\\Miko-Crew-Data/worktrees/task-7",
-      real: "d:\\infinitary-data\\worktrees\\task-7",
+      real: "d:\\miko-crew-data\\worktrees\\task-7",
       moved: "\\\\build\\share\\worktrees\\task-7",
     },
   ],

@@ -828,9 +828,10 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-11387's approved plan (part any-card-wording) shows reworded guidance in the old and new wording figure the app marks.
   // INF-13270's approved plan (the captain's "Approve and build") names any loss beside a change's gain, and has a card recommending for or against a change
   // say how serious the problem is and what people would notice, lose or risk.
+  // The rename to Miko Crew writes the app's name and its card names (data-miko-*, miko.*, miko-*) here and in HANDOFF, and no other word.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "c97835ff4d8bcb2f8fc95fc9479bb3d0d2f7895e22be1060642d75e35280d2d5",
+    "cbca39d37e7c9cd800df496ffbdc67eba1e97353a508977d6e79ad244f4cac59",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.
@@ -876,5 +877,5 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-12051 finding 2 (the captain's start) lets a plan's part or step name the tag wait, moment tag.
   // INF-13270's approved plan (the captain's "Approve and build") widens the How this fits check to any card recommending that a change be started, filed or skipped,
   // and has one that undoes no earlier choice say so beside its recommendation.
-  expect(hash(HANDOFF)).toBe("78f5b03d78b6d1c83693ce758bf0ad37c24551e4897ff4afacd60711927c915d");
+  expect(hash(HANDOFF)).toBe("c79e076c742e1a285b2c563c2d2343313725cc162300bfa889ffee63665720dd");
 });

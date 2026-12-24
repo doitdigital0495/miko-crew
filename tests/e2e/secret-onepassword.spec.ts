@@ -302,7 +302,7 @@ esac
     await askFieldset.locator('[data-onepassword-mode="ref"]').click();
     await askFieldset
       .locator("[data-onepassword-ref]")
-      .fill("op://MikoCrew Staging/Metrics Key/api_key");
+      .fill("op://Miko Crew Staging/Metrics Key/api_key");
     await askFieldset.locator("[data-onepassword-resolve]").click();
     await expect(askFieldset.locator('[data-secret-ask-linked="s1"]')).toContainText("Metrics Key");
     await page.getByRole("button", { name: "Save secret" }).click();

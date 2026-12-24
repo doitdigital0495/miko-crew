@@ -64,6 +64,9 @@ describe("the code names the script writes", () => {
     expect(renamed("expect(line).toMatch(/Infinitary's own/);")).toBe(
       "expect(line).toMatch(/Miko Crew's own/);",
     );
+    expect(renamed('"op://Infinitary Staging/Metrics/api_key"')).toBe(
+      '"op://Miko Crew Staging/Metrics/api_key"',
+    );
     expect(renamed("window.infinitary.cards.list()")).toBe("window.mikocrew.cards.list()");
     expect(renamed('import { Button } from "@infinitary/ui";')).toBe(
       'import { Button } from "@mikocrew/ui";',

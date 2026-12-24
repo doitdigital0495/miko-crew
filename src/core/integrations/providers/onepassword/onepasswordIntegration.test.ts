@@ -184,7 +184,7 @@ describe("onePasswordIntegration", () => {
 
     // Resolve op:// reference to IDs without returning any value.
     const resolved = await binding.resolveReference(
-      "op://MikoCrew Staging/Grafana Read-Only/API/credential",
+      "op://Miko Crew Staging/Grafana Read-Only/API/credential",
     );
     expect(resolved).toEqual({
       connection: "c-op-test-1",
@@ -218,7 +218,7 @@ describe("onePasswordIntegration", () => {
     expect(await binding.linkedSource.read({ source: "onepassword", ...resolved })).toBeUndefined();
     await expect(binding.listVaults()).rejects.toThrow(/paused/i);
     await expect(
-      binding.resolveReference("op://MikoCrew Staging/Grafana Read-Only/API/credential"),
+      binding.resolveReference("op://Miko Crew Staging/Grafana Read-Only/API/credential"),
     ).rejects.toThrow(/paused/i);
     setPaused(false);
 

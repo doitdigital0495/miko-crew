@@ -333,13 +333,13 @@ describe("a refused line weighed by the envelope its computer's link gives an or
     await fresh.disposeAll();
   });
 
-  // A link may spell the channel in either spelling, and the older one is a byte shorter. A relay
-  // whose steer is a byte past the frame in this app's spelling fits exactly in the older one, so
+  // A link may spell the channel in any spelling, and the shortest is two bytes shorter. A relay
+  // whose steer is two bytes past the frame in this app's spelling fits exactly in that one, so
   // it is no row longer than any frame: its wake and hold name the order that would carry it, and
   // while the task's link speaks this app's spelling a steer into a running turn leaves it set
-  // aside. A relay past the frame even in the older spelling at a one-digit id, the shortest
+  // aside. A relay past the frame even in that spelling at a one-digit id, the shortest
   // envelope any link gives, is longer than any frame. Once
-  // the computer reconnects speaking the older spelling, a steer into a running turn puts the first
+  // the computer reconnects speaking that spelling, a steer into a running turn puts the first
   // back, the computer takes it at exactly the frame, and the second stays set aside. The home's
   // count runs at two digits throughout and the reconnect keeps it, so only the spelling changes.
   it("weighs a relay no frame carries by the shortest spelling a link may speak", async () => {
@@ -429,22 +429,22 @@ describe("a refused line weighed by the envelope its computer's link gives an or
     };
     // Each relay's row number stays one digit here, as the probe's did, so its order's name is
     // as long as the probe's.
-    await relay(sized("Spelled message. ", 1));
+    await relay(sized("Spelled message. ", 2));
     await setAside("Spelled message.");
     expect(wakes()).toHaveLength(1);
     expect(wakes()[0]).not.toContain("alone, are longer than one order");
     expect(held()).toContain("too long for the order that would carry them now");
     expect(held()).not.toContain("longer than one order to a computer that runs work can carry");
-    // Two bytes past here is a byte past this app's spelling at a one-digit id but fits the older
+    // Three bytes past here is past this app's spelling at a one-digit id but fits the shortest
     // spelling there, so it too is no row longer than any frame.
-    await relay(sized("Edge message. ", 2));
+    await relay(sized("Edge message. ", 3));
     await setAside("Edge message.");
     expect(wakes()).toHaveLength(2);
     expect(wakes()[1]).not.toContain("alone, are longer than one order");
     expect(held()).not.toContain("longer than one order to a computer that runs work can carry");
-    // Three bytes past here is a byte past the shortest envelope: a byte off the spelling, a
+    // Four bytes past here is a byte past the shortest envelope: two bytes off the spelling, a
     // digit off the id.
-    await relay(sized("Longest message. ", 3));
+    await relay(sized("Longest message. ", 4));
     await setAside("Longest message.");
     expect(wakes()).toHaveLength(3);
     expect(wakes()[2]).toContain("alone, are longer than one order");
@@ -459,7 +459,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
     ).toBe(true);
 
     // Idle, the next message rides a prompt; into the turn it opens, a steer in this app's
-    // spelling is still a byte past the frame, so both stay set aside.
+    // spelling is still past the frame, so both stay set aside.
     await h.supervisor.steer.steerCrewmate(h.taskId, "Any news?", "firstmate");
     await vi.waitFor(() => expect(tries("Any news?")).toBe(1));
     await h.supervisor.steer.steerCrewmate(h.taskId, "Still there?", "firstmate");
@@ -467,7 +467,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
     expect(tries("Spelled message.")).toBe(INBOX_ATTEMPT_MAX);
     expect(h.inbox.get(spelled.id)?.escalatedAt).not.toBeNull();
 
-    // The computer reconnects under the same home speaking the older spelling: the count goes on
+    // The computer reconnects under the same home speaking the shortest spelling: the count goes on
     // at the same width, and the next steer into that turn puts the first relay back, at exactly
     // the frame, and leaves the second set aside.
     expect(home.next).toBeGreaterThan(10);

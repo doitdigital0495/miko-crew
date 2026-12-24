@@ -20,12 +20,12 @@ describe("bridge v2", () => {
       expect(FRAME_BRIDGE_SCRIPT).toContain(`${verb}: function`);
     }
     // The v1 affordances agent-authored card bodies rely on stay, under
-    // Miko Crew's names and Firstmate 3000's (a data-fm- hook is read as
-    // its data-inf- twin).
+    // Miko Crew's names and both older ones (a data-fm- or data-inf- hook is
+    // read as its data-miko- twin).
     expect(FRAME_BRIDGE_SCRIPT).toContain("window.mikoAction");
     expect(FRAME_BRIDGE_SCRIPT).toContain("window.fmAction");
     expect(FRAME_BRIDGE_SCRIPT).toContain("[data-miko-action]");
-    expect(FRAME_BRIDGE_SCRIPT).toContain('var OTHERS = ["fm"]');
+    expect(FRAME_BRIDGE_SCRIPT).toContain('var OTHERS = ["fm","inf"]');
     expect(FRAME_BRIDGE_SCRIPT).toContain("Object.freeze(fm)");
     expect(FRAME_BRIDGE_SCRIPT).not.toContain("</script");
     expect(FRAME_BRIDGE_SCRIPT).toContain("document.body.getBoundingClientRect().height");
