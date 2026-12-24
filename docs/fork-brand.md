@@ -32,6 +32,8 @@ Generated files follow their own scripts, so run the generators after it.
 
 `node scripts/rename-source.ts --counts` counts the names each rule keeps.
 `HAND_WRITTEN` lists the files the script never edits, such as this page and `NOTICE`, which name Infinitary on purpose.
+It also lists the records that a changed letter would break: the manifests of published releases, which are pinned by their hash, and the recorded sessions of the replay check, whose labels name a card by a hash of its words.
+A release note's words are renamed, but its id and its file keep their name, since published manifests list notes by id.
 
 ## Code names
 
