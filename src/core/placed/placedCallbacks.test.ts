@@ -152,7 +152,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(JSON.parse(kept).report).toBeUndefined();
     expect(JSON.parse(kept).error).toContain("Read your task with tasks before continuing");
     expect(JSON.parse(kept).error).not.toContain("timeline with tasks");
-    expect(JSON.parse(kept).error).not.toMatch(/inf:work:|the destination/);
+    expect(JSON.parse(kept).error).not.toMatch(/(miko|inf):work:|the destination/);
     await expect(
       home.placed.answer(at.deviceId, "miko:work:report", {
         task: request.task,

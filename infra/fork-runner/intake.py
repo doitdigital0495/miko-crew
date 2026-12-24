@@ -11,7 +11,7 @@ from pathlib import Path
 FORK = "doitdigital0495/miko-crew"
 FORK_URL = "https://github.com/doitdigital0495/miko-crew.git"
 SHA = re.compile(r"[0-9a-f]{40}\Z")
-REF = re.compile(r"refs/heads/(?:inf|fm)/[a-zA-Z0-9][a-zA-Z0-9._/-]*\Z")
+REF = re.compile(r"refs/heads/(?:miko|inf|fm)/[a-zA-Z0-9][a-zA-Z0-9._/-]*\Z")
 
 
 def approved_request(path):

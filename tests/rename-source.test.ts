@@ -236,17 +236,17 @@ describe("a whole checkout", () => {
 
   // A published release lists its notes by id and is pinned by its hash, which upstream's next release repeats.
   it("rewords a release note but keeps its id, its file's name and the published manifests", () => {
-    const note = "release-notes/changes/now-infinitary.json";
+    const note = "release-notes/changes/infinitary-run.json";
     const manifest = "release-notes/releases/0.8.3.json";
     const root = checkout({
-      [note]: '{\n  "id": "now-infinitary",\n  "title": "Meet Infinitary"\n}\n',
+      [note]: '{\n  "id": "infinitary-run",\n  "title": "Meet Infinitary"\n}\n',
       [manifest]: '{ "entryIds": ["restart-infinitary-on-a-computer"] }\n',
     });
 
     renameSource(root);
 
     expect(readFileSync(join(root, note), "utf8")).toBe(
-      '{\n  "id": "now-infinitary",\n  "title": "Meet Miko Crew"\n}\n',
+      '{\n  "id": "infinitary-run",\n  "title": "Meet Miko Crew"\n}\n',
     );
     expect(readFileSync(join(root, manifest), "utf8")).toBe(
       '{ "entryIds": ["restart-infinitary-on-a-computer"] }\n',
@@ -263,6 +263,17 @@ describe("a whole checkout", () => {
     expect(checkSource(root).map(({ path, line }) => `${path}:${line}`)).toEqual([
       "docs/start.md:1",
       "ios/Tests/Cards.swift:2",
+    ]);
+  });
+
+  // The journey chooser read window.infinitary and window.firstmate, and saw no journey that calls window.mikocrew.
+  it("refuses a pattern that reads the older code names and not this app's", () => {
+    const root = checkout({
+      "scripts/reads.ts":
+        "const calls = /window\\.(?:infinitary|firstmate)\\./;\nconst refs = /(?:miko|inf|fm)\\//;\n",
+    });
+    expect(checkSource(root).map(({ path, line }) => `${path}:${line}`)).toEqual([
+      "scripts/reads.ts:1",
     ]);
   });
 

@@ -157,6 +157,8 @@ function project({ phoneCards = false } = {}): string {
     // Where the compiler writes the Android app's words, and the project root it finds them from.
     "scripts/phone-android.ts",
     "scripts/moduleRunner.ts",
+    // The code names said.ts reads a saved card's marks by.
+    "src/shared/codeNames.ts",
     PHONE_INFO_PLIST,
     PHONE_SHORTCUTS_SWIFT,
   ]) {

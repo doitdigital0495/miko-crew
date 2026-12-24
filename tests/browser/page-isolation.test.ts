@@ -24,7 +24,7 @@ const NOTHING_KEPT = { localStorage: 0, sessionStorage: 0, cookies: "", reducedM
 test("a file starts with no storage, cookies or bridge an earlier file left", () => {
   expect(kept()).toEqual(NOTHING_KEPT);
   expect(
-    ["infinitary", "firstmate", "require", "process"].filter((name) => name in window),
+    ["mikocrew", "infinitary", "firstmate", "require", "process"].filter((name) => name in window),
   ).toEqual([]);
 });
 

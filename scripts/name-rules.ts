@@ -366,10 +366,15 @@ const SHOWN_AS_CODE: readonly RegExp[] = [
   /(?<=[?&][A-Za-z_]+=)Miko Crew\b/g,
 ];
 
-/** Where each shown name stands that the place it is in cannot hold. */
+/**
+ * A pattern's choice of code names that lists the older ones without the one
+ * this app writes, so it reads nothing written now.
+ */
+const ONLY_OLDER_NAMES = /\((?:\?:)?(?:inf\|fm|fm\|inf|infinitary\|firstmate|firstmate\|infinitary)\)/g;
+
+/** Where each shown name stands that the place it is in cannot hold, and each choice without this app's own code name. */
 export function misplacedNamesIn(text: string): number[] {
-  if (!text.includes("Miko Crew")) return [];
-  return SHOWN_AS_CODE.flatMap((pattern) => [...text.matchAll(pattern)].map(({ index }) => index)).sort(
+  return [...SHOWN_AS_CODE, ONLY_OLDER_NAMES].flatMap((pattern) => [...text.matchAll(pattern)].map(({ index }) => index)).sort(
     (a, b) => a - b,
   );
 }

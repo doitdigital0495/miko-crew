@@ -163,7 +163,7 @@ test("sites and their popups see Chrome from the first request without replaying
       readings.push({ state, userAgent });
       expect(userAgent).toContain(chrome);
       expect(userAgent).toMatch(/^Mozilla\/5\.0 .* AppleWebKit\/\S+ .* Safari\/\S+$/);
-      expect(userAgent).not.toMatch(/infinitary|electron|firstmate/i);
+      expect(userAgent).not.toMatch(/infinitary|miko-?crew|electron|firstmate/i);
       const received = requests.filter((request) => request.path === path);
       expect(received.length).toBeGreaterThan(0);
       for (const request of received) expect(request.userAgent).toBe(userAgent);

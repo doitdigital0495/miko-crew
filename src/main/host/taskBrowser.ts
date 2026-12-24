@@ -156,7 +156,7 @@ function topPageOf(details: { initiatorOrigin?: string; frame?: Electron.WebFram
 function ordinaryUserAgent(userAgent: string): string {
   return userAgent
     .split(" ")
-    .filter((part) => !/^(Electron|firstmate|infinitary)/i.test(part))
+    .filter((part) => !/^(Electron|firstmate|infinitary|miko-?crew)/i.test(part))
     .join(" ");
 }
 

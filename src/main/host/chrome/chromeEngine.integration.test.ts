@@ -544,7 +544,7 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     const facts = JSON.parse(await until(() => textOf(page, "webdriver")));
     expect(facts.webdriver).toBe(false);
     expect(facts.brands).toContain("Google Chrome");
-    expect(facts.ua).not.toMatch(/Electron|Headless|infinitary/i);
+    expect(facts.ua).not.toMatch(/Electron|Headless|infinitary|miko-?crew/i);
     // The page is sized, not Chrome's window, whose own bars take room of their own.
     expect({ width: facts.width, height: facts.height }).toEqual({ width: 1280, height: 800 });
     const reading = running.pages()[0];

@@ -324,5 +324,5 @@ export function callsMethod(text: string, method: string): boolean {
     .split(".")
     .map((part) => part.replace(/[$]/g, "\\$"))
     .join("\\??\\.");
-  return new RegExp(`\\bwindow\\??\\.(?:infinitary|firstmate)\\??\\.${path}(?![\\w$])`).test(text);
+  return new RegExp(`\\bwindow\\??\\.(?:mikocrew|infinitary|firstmate)\\??\\.${path}(?![\\w$])`).test(text);
 }
