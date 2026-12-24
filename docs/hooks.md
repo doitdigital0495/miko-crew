@@ -61,7 +61,8 @@ Its answers are read as the person's are ("Answers"), except on Claude for a hoo
 The person's approved copies stay kept, and run again once the key goes.
 On a computer that runs work, that computer's own policy's hooks join those the home sent, and its own `allowManagedHooksOnly` leaves only the organization's (`homeCrewHooks`, `src/core/helper/homeActionGate.ts`).
 
-On Claude, a hook the client's own managed tier already runs in every session is left to the client, so the same command never gates one call twice (`clientRunsOnce`, `src/core/claude/claudeOrganizationHooks.ts`): the managed tier's command hooks with the same event, matcher and command that stop every call they cover, unless that tier sets `disableAllHooks`; a tier hook marked `async`, `asyncRewake` or `once`, or limited by `if`, stops no call or only some, so the organization's hook still runs at the gate ([harness policies](harness-policies.md), "Claude Code's hooks").
+On Claude, a hook the client's own managed tier already runs in every session is left to the client, so the same command never gates one call twice (`clientRunsHook`, `src/core/claude/claudeOrganizationHooks.ts`): the managed tier's command hooks with the same event, matcher and command that stop every call they cover, unless that tier sets `disableAllHooks`; a tier hook marked `async`, `asyncRewake` or `once`, or limited by `if`, stops no call or only some, so the organization's hook still runs at the gate ([harness policies](harness-policies.md), "Claude Code's hooks").
+The client knows the app's own tools by today's name alone, so a call to one that the matcher covers only by an older name is the gate's.
 Such a hook is run by Claude's client under Claude Code's own rules instead of the ones above: a time limit, or a program that cannot start (exit 126 or 127), lets the call run; its ask is not held for the captain's yes under Full access; it runs beside the person's hooks rather than before them, so its stop does not keep theirs from running; and its stop writes no action-gate line on the task's timeline.
 The Settings list and the organization's policy row say so in one line each.
 
@@ -69,7 +70,7 @@ The Settings list and the organization's policy row say so in one line each.
 
 A hook reads Claude Code's hook input on standard input and answers as Claude Code reads an answer, so a script written for Claude Code works unchanged on every model (`src/core/hooks/hookWire.ts`).
 Each runtime's calls are named as Claude Code names them: Pi's `bash`, `read`, `write`, `edit`, `grep`, `find` and `ls` become `Bash`, `Read`, `Write`, `Edit` or `MultiEdit`, `Grep`, `Glob` and `LS` with Claude Code's field names, Antigravity's calls by their protocol kind, and the app's own tools `mcp__mikocrew__<name>`.
-A matcher saved before the app took its name still writes `mcp__infinitary__<name>` or `mcp__firstmate__<name>`: it covers the same calls, and its hook reads the call under the name it writes (`appToolNameFor`, `src/shared/codeNames.ts`).
+A matcher saved before the app took its name still writes `mcp__infinitary__<name>` or `mcp__firstmate__<name>`: it covers the same calls, also when it groups that name with others as in `mcp__(infinitary|github)__.*`, and its hook reads the call under the name it covers (`appToolNamesFor`, `src/shared/codeNames.ts`).
 A path is absolute, from the working copy when the call named it relative.
 `cwd` and `CLAUDE_PROJECT_DIR` are the task's working copy, and `session_id` is the crewmate's conversation.
 

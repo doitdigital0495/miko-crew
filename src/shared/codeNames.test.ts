@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  appToolNameFor,
+  appToolNamesFor,
   appToolsNamedIn,
   cardMarkupIn,
   channelIn,
@@ -50,14 +50,23 @@ describe("code names in three spellings", () => {
   });
 
   // A hook a person or an organization saved before a rename must still guard the calls it named.
-  it("names an app tool as the rule that covers it was written", () => {
+  it("reads an app tool by each older name the rule writes, newest first", () => {
     const report = "mcp__mikocrew__report";
-    expect(appToolNameFor("mcp__infinitary__report|Bash", report)).toBe("mcp__infinitary__report");
-    expect(appToolNameFor("mcp__firstmate__.*", report)).toBe("mcp__firstmate__report");
-    expect(appToolNameFor("mcp__infinitary__report|mcp__mikocrew__report", report)).toBe(report);
-    // A rule that names no server, or a tool that is not the app's, reads as it is.
-    expect(appToolNameFor("mcp__.*__report", report)).toBe(report);
-    expect(appToolNameFor("mcp__infinitary__report|Bash", "Bash")).toBe("Bash");
+    const older = "mcp__infinitary__report";
+    expect(appToolNamesFor("mcp__infinitary__report|Bash", report)).toEqual([older]);
+    expect(appToolNamesFor("mcp__(infinitary|github)__.*", report)).toEqual([older]);
+    expect(appToolNamesFor("mcp__firstmate__.*", report)).toEqual(["mcp__firstmate__report"]);
+    expect(appToolNamesFor("mcp__infinitary__report|mcp__mikocrew__tasks", report)).toEqual([
+      report,
+      older,
+    ]);
+    // A rule that names no server is read by every name, and a tool that is not the app's by its own.
+    expect(appToolNamesFor("mcp__.*__report", report)).toEqual([
+      report,
+      older,
+      "mcp__firstmate__report",
+    ]);
+    expect(appToolNamesFor("mcp__infinitary__report|Bash", "Bash")).toEqual(["Bash"]);
   });
 
   // A computer on an older version serves the tools under the older name alone.

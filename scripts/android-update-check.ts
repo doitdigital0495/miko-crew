@@ -39,11 +39,9 @@ export function showsText(dump: string, text: string): boolean {
   return (dump.match(/<node [^>]*>/g) ?? []).some((node) => node.includes(`text="${text}"`));
 }
 
-/** The first screen that asks to join, under the source's name or the fork's, since a release may carry either. */
+/** The first screen, which asks to join. */
 export function showsJoinScreen(dump: string): boolean {
-  return [...new Set(["Miko Crew", BRAND_NAME])].some((name) =>
-    showsText(dump, `Welcome aboard ${name}`),
-  );
+  return showsText(dump, `Welcome aboard ${BRAND_NAME}`);
 }
 
 /**

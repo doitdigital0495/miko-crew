@@ -134,10 +134,10 @@ export const KEPT: readonly KeptName[] = [
     path: /^(resources\/personal-workspace\/retired-skills\.json|src\/core\/(storage\/sessionReader|personal\/workspace)(\.test)?\.ts|tsconfig\.(node|web)\.json|(electron\.vite|vitest)\.config\.ts)$/,
   },
   {
-    match: /(?<=still writes `|was told the older one, `|an older version's name", ")mcp__infinitary__|mcp__infinitary__report(?=")/g,
+    match: /(?<=still writes `|was told the older one, `|an older version's name", ")mcp__infinitary__|(?<=\(\?!)mcp__infinitary__|mcp__infinitary__report(?=["|])|(?<=wrote for )mcp__infinitary\b/g,
     why: "an app tool's older name, by the words that say an older version wrote it",
     until: "old-versions-gone",
-    path: /^(docs\/hooks\.md|src\/core\/(claude|hooks|placed)\/)/,
+    path: /^(docs\/hooks\.md|release-notes\/changes\/miko-crew-name-in-the-source\.json|src\/core\/(claude|hooks|placed)\/)/,
   },
   {
     match: /infinitary(?=: \{ (secretHeaders|defaultLevel|compaction)\b)/g,

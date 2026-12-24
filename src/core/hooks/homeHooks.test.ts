@@ -231,17 +231,20 @@ describe("a person's hook", () => {
   });
 
   // A hook saved before the app was renamed: its matcher and its script both know the older tool name.
-  it.each(["claude", "pi"] as const)(
-    "stops an app tool its matcher names as an older version did, on %s",
-    async (runtime) => {
+  it.each([
+    ["claude", "mcp__infinitary__report"],
+    ["pi", "mcp__infinitary__report"],
+    ["claude", "mcp__(infinitary|github)__rep.*"],
+    ["claude", "mcp__infinitary__report|mcp__mikocrew__note_progress"],
+  ] as const)(
+    "stops an app tool its matcher names as an older version did, on %s with %s",
+    async (runtime, matcher) => {
       const guard = script(
         "report.sh",
         `case "$(cat)" in *'"tool_name":"mcp__infinitary__report"'*) echo "no reports" >&2; exit 2 ;; esac`,
       );
       const hooks = store({
-        PreToolUse: [
-          { matcher: "mcp__infinitary__report", hooks: [{ type: "command", command: guard }] },
-        ],
+        PreToolUse: [{ matcher, hooks: [{ type: "command", command: guard }] }],
       });
       await turnOnFirst(hooks);
       const call = (tool: string) =>
@@ -257,6 +260,19 @@ describe("a person's hook", () => {
       expect((await call("tasks")).stop).toBeUndefined();
     },
   );
+
+  it("still leaves out the app's tools a matcher left out by their older name", async () => {
+    const guard = script("others.sh", 'echo "not that" >&2; exit 2');
+    const hooks = store({
+      PreToolUse: [
+        { matcher: "^(?!mcp__infinitary__).*", hooks: [{ type: "command", command: guard }] },
+      ],
+    });
+    await turnOnFirst(hooks);
+    const call = (tool: string) => beforeCall(crewHooks(hooks), "claude", work, tool, {});
+    expect((await call("mcp__mikocrew__report")).stop).toBeUndefined();
+    expect((await call("Bash")).stop?.words).toContain("not that");
+  });
 
   it("runs in the working copy with CLAUDE_PROJECT_DIR naming it", async () => {
     const where = script("where.sh", 'echo "$(pwd -P)|$CLAUDE_PROJECT_DIR" >&2; exit 2');

@@ -93,17 +93,20 @@ export function namesAppTool(tool: string): boolean {
 }
 
 /**
- * One of the app's own tools as a rule a person or an organization saved
- * names it (docs/hooks.md, "The wire"): in the newest spelling the rule
- * itself writes, so one saved before a rename covers the calls it always
- * did. Any other tool, and any rule that names no older spelling, keeps the
- * name given.
+ * The names to read one of the app's own tools by under a rule a person or
+ * an organization saved (docs/hooks.md, "The wire"), newest first, so a rule
+ * saved before a rename covers the calls it always did. Only the spellings
+ * the rule itself writes count, however it groups them, so a rule that
+ * leaves the app's tools out by an older name still leaves them out; a rule
+ * that writes none is read by each. Any other tool has its one name.
  */
-export function appToolNameFor(rule: string, tool: string): string {
+export function appToolNamesFor(rule: string, tool: string): string[] {
   const own = `${appToolServer(OWN_SPELLING)}__`;
-  if (!tool.startsWith(own)) return tool;
-  const written = NEWEST_FIRST.find((spelling) => rule.includes(appToolServer(spelling)));
-  return written ? `${appToolServer(written)}__${tool.slice(own.length)}` : tool;
+  if (!tool.startsWith(own)) return [tool];
+  const written = NEWEST_FIRST.filter((spelling) => rule.includes(LONG_SPELLING[spelling]));
+  return (written.length > 0 ? written : NEWEST_FIRST).map(
+    (spelling) => `${appToolServer(spelling)}__${tool.slice(own.length)}`,
+  );
 }
 
 /**
