@@ -140,6 +140,9 @@ A task that moved from the first mate's computer to another began with a folder 
 
 `TaskTempFiles` runs a pass at start-up, once an hour, each time a task closes, and when a work computer comes back into reach.
 Its first pass reads every closed task; a later one reads only the closes since the last pass and the tasks it could not clear.
+In the same close-time pass (and on a work computer's `inf:session:clean-temp`), the app also removes each closed task's ephemeral session folders — `sessions/staged/`, legacy shared staging folders, and `sessions/antigravity/` — without touching any `.jsonl` transcript, without following symbolic links (notably `antigravity-oauth-token`), without moving them into `kept-files/`, and without removing a folder held by a live session or a reopened task.
+Each session also removes its own `sessions/staged/<uuid>/` folder when released (`src/core/session/stagingFolders.ts`).
+If a closed Antigravity task is reopened, its conversation starts fresh cleanly while keeping its earlier `.jsonl` transcript intact.
 The Settings purge still removes the whole folder with the record.
 The same purge removes the first mate's own transcripts: `firstmate/sessions/`, `firstmate/claude/` (the Claude seat's copies and sidecars) and a retired `supervision/sessions/` directory if one remains.
 The Claude client's own copies under `~/.claude/projects/`, and under `projects/` in each Claude account's own folder, stay; the client sweeps those after 30 days (`docs/claude-client.md`).
@@ -250,6 +253,8 @@ Its answer says how many conversations changed, how many are cleaned once their 
 A file from outside saved into a task's hand-over folder, such as a Gmail attachment (`save_attachment`, [Integrations](integrations.md#google)), goes on the same clock: `OutsideReads` keeps its kept name, kind and time per task, and the pass that replaces that task's words removes each due file, or the delete removes it at once.
 On a computer that runs work the pass names the due files in `inf:session:delete-outside`'s `files`, and that computer removes them first, whatever its conversation is doing; the originals a moved task left on the first mate's computer go in the same pass.
 Their names stay in `OutsideReads` until that computer has answered the order: a pass that could not ask it, such as while an open of the conversation there is unanswered, keeps them for a later one.
+While a task is moving between computers, the pass waits without touching either side while the work crosses, and keeps the names in `OutsideReads` until every copy the move made is gone — including an old computer's folder being retired, an unfinished move's copy being undone, or any leftover move pack — so no packed copy arrives unlisted on the new computer or reaches Kept working files.
+Undo and retirement remove the first mate's `move` folder (which is also never kept by Kept working files), and `inf:session:delete-outside` removes any leftover move-out pack on a computer that runs work when it deletes due hand-over files; a hold for a retiring or undoing computer ends if that computer is removed from Devices, and repeated sweeps under the same hold skip rereading already-cleaned conversations and active computers.
 The task's close removes the folder sooner.
 Words a crewmate read inside such a file are not fenced, so no pass finds them; Google's notice says so.
 
