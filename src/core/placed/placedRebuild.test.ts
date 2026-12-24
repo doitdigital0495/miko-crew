@@ -754,7 +754,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
       () => undefined,
     );
     expect(olderRefusal).toMatchObject({ outcome: "failed" });
-    expect(olderRefusal?.outcome === "failed" && olderRefusal.error).toMatch(/MikoCrew update/i);
+    expect(olderRefusal?.outcome === "failed" && olderRefusal.error).toMatch(/Miko Crew update/i);
     expect(home.tasks.get("t-verify")?.shape?.branch_rebuild).toBeUndefined();
 
     // Put the worker's mark on rebuilt2 and arm branch_rebuild, then verify zero adopt-branch or

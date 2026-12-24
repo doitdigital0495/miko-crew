@@ -85,6 +85,8 @@ export function newName(name: string, given: string, after: string, path: string
     // German and Dutch plurals: "Infinitarys", never a code name's "Infinitarys…".
     if (/^s(?![A-Za-z0-9_])/.test(after) && !/[A-Za-z0-9_]$/.test(before)) return MARK;
     if (joined) return JOINED;
+    // A search pattern that opens with the name reads words, where a path's slash follows a letter.
+    if (/[\s(,=:!]\/$/.test(before) && /^['’ ]/.test(after)) return MARK;
     // A folder, a file or a scheme named after the app, and a user agent.
     if (/\/$/.test(before) && /^(["'`/.\\)]|$|\s)/.test(after)) return JOINED;
     if (/^\\?\/["<\\]/.test(after) || /^\/[A-Za-z0-9$.]/.test(after) || /^\\\\[A-Za-z0-9]/.test(after)) return JOINED;
@@ -138,10 +140,9 @@ export function renameText(given: string, path: string): string {
 
 /**
  * A file's path with every old name in it renamed: folders and files take the
- * code form. A release note's file is named by its id, which published manifests hold.
+ * code form.
  */
 export function renamePath(path: string): string {
-  if (path.startsWith("release-notes/")) return path;
   return renameText(path, path).replaceAll(NAME, JOINED);
 }
 

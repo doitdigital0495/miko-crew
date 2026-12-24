@@ -61,6 +61,9 @@ describe("the code names the script writes", () => {
     expect(renamed("export function openInfinitaryWindow() {}")).toBe(
       "export function openMikoCrewWindow() {}",
     );
+    expect(renamed("expect(line).toMatch(/Infinitary's own/);")).toBe(
+      "expect(line).toMatch(/Miko Crew's own/);",
+    );
     expect(renamed("window.infinitary.cards.list()")).toBe("window.mikocrew.cards.list()");
     expect(renamed('import { Button } from "@infinitary/ui";')).toBe(
       'import { Button } from "@mikocrew/ui";',
@@ -237,7 +240,7 @@ describe("a whole checkout", () => {
     const manifest = "release-notes/releases/0.8.3.json";
     const root = checkout({
       [note]: '{\n  "id": "now-infinitary",\n  "title": "Meet Infinitary"\n}\n',
-      [manifest]: '{ "entryIds": ["now-infinitary"] }\n',
+      [manifest]: '{ "entryIds": ["restart-infinitary-on-a-computer"] }\n',
     });
 
     renameSource(root);
@@ -245,7 +248,9 @@ describe("a whole checkout", () => {
     expect(readFileSync(join(root, note), "utf8")).toBe(
       '{\n  "id": "now-infinitary",\n  "title": "Meet Miko Crew"\n}\n',
     );
-    expect(readFileSync(join(root, manifest), "utf8")).toBe('{ "entryIds": ["now-infinitary"] }\n');
+    expect(readFileSync(join(root, manifest), "utf8")).toBe(
+      '{ "entryIds": ["restart-infinitary-on-a-computer"] }\n',
+    );
     expect(checkSource(root)).toEqual([]);
   });
 
