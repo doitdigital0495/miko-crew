@@ -24,6 +24,9 @@ describe("the words the script writes", () => {
   it("drops the French elisions the name does not take, however the apostrophe is written", () => {
     expect(renamed("la version d’Infinitary")).toBe("la version de Miko Crew");
     expect(renamed("ouvrir l\\'Infinitary")).toBe("ouvrir le Miko Crew");
+    expect(renamed("un lien à l’Infinitary qui s’y exécute")).toBe(
+      "un lien au Miko Crew qui s’y exécute",
+    );
     expect(renamed("à condition qu\\u2019Infinitary")).toBe("à condition que Miko Crew");
   });
 
@@ -76,6 +79,41 @@ describe("the code names the script writes", () => {
     expect(
       renamed("Df Infinitary[6999:81f3] [com.apple.WebKit:Process]", "tests/phone.test.ts"),
     ).toBe("Df MikoCrew[6999:81f3] [com.apple.WebKit:Process]");
+  });
+
+  // The first run of the script broke each of these places by writing the name with its space.
+  it("writes the joined form where a space cannot stand, and an escaped one in an address", () => {
+    const places: [string, string, string][] = [
+      ["@testable import Infinitary\n", "@testable import MikoCrew\n", "ios/a/b.swift"],
+      [
+        "`Infinitary/<version>` as its User-Agent",
+        "`MikoCrew/<version>` as its User-Agent",
+        "docs/a.md",
+      ],
+      ["toMatch(/^Infinitary\\/\\S+$/)", "toMatch(/^MikoCrew\\/\\S+$/)", "tests/a.test.ts"],
+      [
+        "/(Infinitary|runningboardd)\\[(\\d+)/",
+        "/(MikoCrew|runningboardd)\\[(\\d+)/",
+        "tests/a.test.ts",
+      ],
+      ["{Infinitary: 'app'}", "{MikoCrew: 'app'}", "tests/a.test.ts"],
+      [
+        "mailto:a@b.co?subject=Infinitary%20request",
+        "mailto:a@b.co?subject=Miko%20Crew%20request",
+        "docs-site/a.md",
+      ],
+      [
+        "tokens/new?scopes=api&description=Infinitary`",
+        "tokens/new?scopes=api&description=Miko%20Crew`",
+        "src/a.ts",
+      ],
+      [
+        '"$archive/Products/Applications/Infinitary.app"',
+        '"$archive/Products/Applications/MikoCrew.app"',
+        "scripts/release-phone.sh",
+      ],
+    ];
+    for (const [old, now, path] of places) expect(renamed(old, path)).toBe(now);
   });
 
   it("moves the short spelling in a channel, a hook, a class, a bridge call and a branch", () => {
@@ -209,6 +247,33 @@ describe("a whole checkout", () => {
     );
     expect(readFileSync(join(root, manifest), "utf8")).toBe('{ "entryIds": ["now-infinitary"] }\n');
     expect(checkSource(root)).toEqual([]);
+  });
+
+  it("refuses the shown name where a space cannot stand, whoever wrote it", () => {
+    const root = checkout({
+      "ios/Tests/Cards.swift": "import XCTest\n@testable import Miko Crew\n",
+      "docs/start.md":
+        "[Write](mailto:a@b.co?subject=Miko Crew%20request) to a Miko Crew: its people read it.\n",
+    });
+    expect(checkSource(root).map(({ path, line }) => `${path}:${line}`)).toEqual([
+      "docs/start.md:1",
+      "ios/Tests/Cards.swift:2",
+    ]);
+  });
+
+  // README.md and NOTICE name Infinitary on purpose, and named three folders the rename moved.
+  it("writes a moved path anew in a file it leaves alone otherwise", () => {
+    const root = checkout({
+      ".claude/skills/infinitary-design/logo.svg": "<svg/>\n",
+      "README.md":
+        "![](.claude/skills/infinitary-design/logo.svg) Based on Infinitary, by infinitary-labs/infinitary-apps.\n",
+    });
+    renameSource(root);
+    expect(readFileSync(join(root, "README.md"), "utf8")).toBe(
+      "![](.claude/skills/miko-crew-design/logo.svg) Based on Infinitary, by infinitary-labs/infinitary-apps.\n",
+    );
+    writeFileSync(join(root, "README.md"), "Read .claude/skills/infinitary-design/logo.svg.\n");
+    expect(checkSource(root).map(({ path, line }) => `${path}:${line}`)).toEqual(["README.md:1"]);
   });
 
   it("reports a lowercase name no rule knows, and leaves it", () => {

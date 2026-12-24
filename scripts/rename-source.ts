@@ -17,15 +17,24 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { lstatSync, mkdirSync, readFileSync, renameSync, rmdirSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, rmdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { isHandWritten, type KeptName, namesIn, renameShort, shortNamesIn } from "./name-rules.ts";
+import {
+  isHandWritten,
+  isSealed,
+  type KeptName,
+  misplacedNamesIn,
+  namesIn,
+  renameShort,
+  shortNamesIn,
+} from "./name-rules.ts";
 import { pageParts, partFingerprint } from "./page-parts.ts";
 
 const NAME = "Miko Crew";
 const JOINED = "MikoCrew";
+const IN_ADDRESS = "Miko%20Crew";
 
 // Private-use marks, so the grammar below touches only a renamed name and
 // never an article that stood before "Miko Crew" already.
@@ -53,7 +62,7 @@ function grammar(text: string): string {
   return text
     .replace(/\b([Aa])n(\s+(?:[*_`"“(]*)?\uE000)/g, "$1$2")
     .replace(
-      /(\b[Dd]e |\b[ÀàAa] )?(?<![A-Za-zÀ-ÿ])(jusqu|lorsqu|puisqu|qu|d|l|j|n|s|c|m|t)(?:\\{0,2}['’]|\\{1,2}u2019)\uE000/gi,
+      /(\b[Dd]e |(?<![A-Za-zÀ-ÿ])[ÀàAa] )?(?<![A-Za-zÀ-ÿ])(jusqu|lorsqu|puisqu|qu|d|l|j|n|s|c|m|t)(?:\\{0,2}['’]|\\{1,2}u2019)\uE000/gi,
       (_all, preposition: string | undefined, elided: string) => {
         const key = elided.toLowerCase();
         const capital = elided[0] !== elided[0]?.toLowerCase();
@@ -78,12 +87,16 @@ export function newName(name: string, given: string, after: string, path: string
     if (joined) return JOINED;
     // A folder, a file or a scheme named after the app, and a user agent.
     if (/\/$/.test(before) && /^(["'`/.\\)]|$|\s)/.test(after)) return JOINED;
-    if (/^\/[A-Za-z0-9$.]/.test(after) || /^\\\\[A-Za-z0-9]/.test(after)) return JOINED;
+    if (/^\\?\/["<\\]/.test(after) || /^\/[A-Za-z0-9$.]/.test(after) || /^\\\\[A-Za-z0-9]/.test(after)) return JOINED;
     if (/^\.(xcodeproj|xcscheme|xcworkspace|swift|entitlements|app|ipa|xctest|xcarchive)\b/.test(after)) return JOINED;
     if (/^-[a-z]/.test(after) && !/[/-]$/.test(before)) return MARK;
     if (/^[-_][A-Za-z0-9$]/.test(after)) return "Miko-Crew";
     // A phone's own process in its system log, and its program in the app's bundle.
-    if (/^\\?\[[\d\\(]/.test(after) || /\.app\/$/.test(before)) return JOINED;
+    if (/^(\|[a-z]+\))?\\?\[[\d\\(]/.test(after) || /\.app\/$/.test(before)) return JOINED;
+    if (/[?&][A-Za-z_]+=$/.test(before)) return IN_ADDRESS;
+    // A Swift module, and an object's own key.
+    if (/\bimport $/.test(before) || (/[{,] ?$/.test(before) && /^: ['"`{[(]/.test(after))) return JOINED;
+    if (/^ requires @rpath\//.test(after)) return JOINED;
     if (isJoinedAlone(path, before, after)) return JOINED;
     return MARK;
   }
@@ -98,7 +111,7 @@ export function newName(name: string, given: string, after: string, path: string
 /** The iPhone app's target, scheme or process, or a user agent, by its bare name. */
 function isJoinedAlone(path: string, before: string, after: string): boolean {
   if (/\.(pbxproj|xcscheme)$/.test(path)) return true;
-  if (/(\bprocess == \\*|eventMessage CONTAINS \\*|PHONE_APP_PROCESS = |header\[2\] === |userAgent: |projectName: )["']$/.test(before))
+  if (/(\bprocess == \\*|eventMessage CONTAINS \\*|PHONE_APP_PROCESS = |header\[2\] === |userAgent: |projectName: |\$\((PRODUCT_NAME|EXECUTABLE_NAME)\)', |path\.join\(folder, |"(ContainerName|SchemeName|XCODE_SCHEME_NAME)": |\bbinary: part === "app" \? )["']$/.test(before))
     return true;
   return (
     /^(scripts|\.github|tests|ios)\//.test(path) &&
@@ -154,6 +167,23 @@ function textOf(path: string): string | null {
   return bytes.subarray(0, 8000).includes(0) ? null : bytes.toString("utf8");
 }
 
+const PATH_TOKEN = /[A-Za-z0-9._-]*(?:\/[A-Za-z0-9._-]+)+/g;
+
+/**
+ * Each path in a hand-written file that names a file or folder the rename
+ * moved, with where it is now. Those files are left alone otherwise, but a
+ * path that leads nowhere is no name to keep.
+ */
+function movedPathsIn(root: string, text: string): { index: number; was: string; now: string }[] {
+  const there = (path: string) => existsSync(join(root, path));
+  return [...text.matchAll(PATH_TOKEN)].flatMap(({ index, 0: token }) => {
+    const was = token.replace(/\.+$/, "");
+    if (!/infinitary/i.test(was)) return [];
+    const now = renamePath(was);
+    return now !== was && there(now) && !there(was) ? [{ index, was, now }] : [];
+  });
+}
+
 export type Finding = { path: string; line: number; context: string; unknown: boolean };
 
 function findingsOf(text: string, path: string): Finding[] {
@@ -168,13 +198,21 @@ function findingsOf(text: string, path: string): Finding[] {
       .filter((name) => !name.kept)
       .map((name) => at(name.index, !name.renamed)),
     ...shortNamesIn(text, path).map((index) => at(index, false)),
+    ...misplacedNamesIn(text).map((index) => at(index, false)),
   ];
 }
 
 export function checkSource(root: string): Finding[] {
   return sourceFiles(root).flatMap((path) => {
-    if (isHandWritten(path)) return [];
+    if (isSealed(path)) return [];
     const text = textOf(join(root, path));
+    if (isHandWritten(path))
+      return movedPathsIn(root, text ?? "").map(({ index, was, now }) => ({
+        path,
+        line: (text ?? "").slice(0, index).split("\n").length,
+        context: `${was} is now ${now}`,
+        unknown: false,
+      }));
     const found = text === null ? [] : findingsOf(text, path);
     const named = renamePath(path);
     return named === path
@@ -247,6 +285,22 @@ export function renameSource(root: string): { changed: number; moved: number } {
     renameSync(join(root, path), join(root, named));
     left.add(dirname(path));
     moved += 1;
+  }
+  for (const path of sourceFiles(root)) {
+    if (!isHandWritten(path) || isSealed(path)) continue;
+    const text = textOf(join(root, path));
+    if (text === null) continue;
+    const moves = movedPathsIn(root, text);
+    if (moves.length === 0) continue;
+    writeFileSync(
+      join(root, path),
+      moves.reduceRight(
+        (words, { index, was, now }) =>
+          words.slice(0, index) + now + words.slice(index + was.length),
+        text,
+      ),
+    );
+    changed += 1;
   }
   if (patches.size > 0) relock(root, patches);
   if (parts.size > 0) restamp(root, pages, parts);

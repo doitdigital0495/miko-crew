@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// The crew summary's footer is one row that never wraps (INF-2528). A branch name longer than the row made the whole

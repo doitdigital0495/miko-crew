@@ -599,7 +599,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
         run: |
           set -euo pipefail
-          # The release's title and download names come from the name setting.
+          # The release's title and download names come from packaging/brand.json.
           eval "$(node .release-tooling/scripts/fork-release.ts brand-env)"
           # contents: write sees draft releases too, so refuse any duplicate tag before creating.
           EXISTING_RELEASES="$(gh api --paginate "repos/${REPOSITORY}/releases" --jq '.[].tag_name')"

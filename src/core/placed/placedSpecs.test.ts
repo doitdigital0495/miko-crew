@@ -1,5 +1,6 @@
 import type { PlacedSpec } from "@shared/work";
 import { expect, it, vi } from "vitest";
+import { crewmateBackendNote } from "../pi/piResources";
 import {
   askedSpec,
   askReopen,
@@ -262,6 +263,43 @@ it("asks a computer to bind a crewmate's commands for its shell alone when it is
   expect(opened.appCommands).toBe(true);
   const { appCommands: _, ...asTools } = held;
   expect(askedSpec("pi", asTools as HeldSpec, there).appCommands).toBeUndefined();
+});
+
+// A computer on a version from before the rename serves the app's tools under
+// the older name alone, so a crewmate told the new one could report nothing.
+it("names the app's tools to a computer from before the rename as that computer serves them", () => {
+  const held = {
+    binding: { backend: "claude", runtime: {} },
+    model: STARTER,
+    thinking: { level: "medium" },
+    instructions: { base: crewmateBackendNote("claude") },
+    tools: [{ name: "report" }],
+    shape: { turns: "rolling", record: {} },
+  } as unknown as HeldSpec;
+  const there = (changes: readonly string[]) => ({
+    deviceId: "mac",
+    resume: undefined,
+    speed: false,
+    roster: { browsers: false },
+    takes: {
+      takesStops: () => false,
+      takesKeeps: () => undefined,
+      takesIntegrations: () => false,
+      takesFiles: () => false,
+      takesSecrets: () => false,
+      takesSecretUses: () => false,
+      takesSecretAsks: () => false,
+      takesSecretBrings: () => false,
+      listsChange: (_machine: string, change: string) => changes.includes(change),
+    } as OpenTakes,
+    project: null,
+  });
+  const older = askedSpec("claude", held, there([])).instructions;
+  expect(older).toContain("mcp__infinitary__report");
+  expect(older).not.toContain("mikocrew");
+  const current = askedSpec("claude", held, there(["miko-crew-names"])).instructions;
+  expect(current).toContain("mcp__mikocrew__report");
+  expect(current).not.toContain("infinitary");
 });
 
 // The approved plan for organizations adopting the app (docs/managed-policy.md):

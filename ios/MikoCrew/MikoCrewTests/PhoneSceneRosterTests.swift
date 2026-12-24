@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-1066: real published board/pairing readings own the scene, not names or invented activity.

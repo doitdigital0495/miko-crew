@@ -254128,12 +254128,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     sentFiles: sentLineFields.files
   });
   const SPELLINGS = ["fm", "inf", "miko"];
+  const NEWEST_FIRST = [...SPELLINGS].reverse();
   const OWN_SPELLING = "miko";
   const ANY_SPELLING = `(?:${SPELLINGS.join("|")})`;
   function mentionsHook(html, name) {
     return SPELLINGS.some((spelling) => html.includes(`data-${spelling}-${name}`));
   }
-  const NEWEST_FIRST = [...SPELLINGS].reverse();
   function hookAttributes(name) {
     return NEWEST_FIRST.map((spelling) => `data-${spelling}-${name}`);
   }

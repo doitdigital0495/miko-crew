@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "other",
       "title": "Everything you read now says Miko Crew",
-      "body": "The name is now Miko Crew in every place the last versions missed: Windows' file details, the Ubuntu package's description, some lines in the phone app and in Settings, the pages your first mate reads, and the commits the app makes for itself. A new task's branch starts with miko/ unless you chose another start. Cards, panels, conversations and paired computers and phones from older versions keep working.",
+      "body": "The name is now Miko Crew in every place the last versions missed: Windows' file details, the Ubuntu package's description, some lines in the phone app and in Settings, the pages your first mate reads, and the commits the app makes for itself. A new task's branch starts with miko/ unless you chose another start. What an organization's own monitoring receives is now named mikocrew instead of infinitary, so a dashboard built on the old names needs the new ones. Cards, panels, conversations, saved hooks and paired computers and phones from older versions keep working.",
       "noPicture": "The views are the same; only the app's name in their words changed.",
       "noDocsSite": "The docs site belongs to the project Miko Crew is based on; this repository's own docs/fork-brand.md describes the name.",
       "provenance": { "origin": "change" }

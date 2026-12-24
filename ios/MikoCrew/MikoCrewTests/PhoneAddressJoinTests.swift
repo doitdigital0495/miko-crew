@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-3307's audit, row 13: cancelling a first join by address could save that computer's key as trusted under the

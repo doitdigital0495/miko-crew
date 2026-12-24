@@ -1,7 +1,7 @@
 import Metal
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-3851 piece 2, the captain's "Our own graphics-chip pen": the scene's render thread draws through the graphics

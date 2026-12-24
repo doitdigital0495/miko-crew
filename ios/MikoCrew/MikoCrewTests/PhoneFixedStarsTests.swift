@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-3634: the captain's Approve and build of the fixed stars - every crewmate the Tasks list shows under Pinned leaves

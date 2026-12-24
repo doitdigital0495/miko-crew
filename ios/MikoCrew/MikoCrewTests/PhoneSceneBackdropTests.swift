@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-3462, the captain: "i want to make the animation never clipped. it can sit underneath other elements". Home's

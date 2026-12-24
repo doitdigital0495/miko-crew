@@ -73,7 +73,7 @@ describe("phone failures name the simulator's WebContent startup evidence (INF-1
 
   it("keeps absent or changed log formats unknown rather than guessing a cause", () => {
     expect(report()).toContain("startup is unknown");
-    expect(report(launched.replace("Miko Crew[", "Photos["))).toContain("startup is unknown");
+    expect(report(launched.replace("MikoCrew[", "Photos["))).toContain("startup is unknown");
     expect(report(request.replace("((null):6999)", "((null):7049)"))).toContain(
       "startup is unknown",
     );

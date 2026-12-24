@@ -1,7 +1,7 @@
 import Foundation
 import Security
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-136 #5/#8. App-hosted tests use only the fresh simulator owned by test-phone.ts.

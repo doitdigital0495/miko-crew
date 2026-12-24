@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-5183: the card-first layout's two narrow cases, which no device's own screen reaches at the default text size,

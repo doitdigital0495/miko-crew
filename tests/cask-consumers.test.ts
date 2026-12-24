@@ -185,7 +185,7 @@ function scratchWorld(installed: string, version: string) {
   // The stand-in app: the real bundle's name and shape, the stand-in's id,
   // numeric bundle versions, and its logical version where the test reads it.
   const artifactsByVersion = new Map<string, { zip: string; sha256: string }>();
-  const standIn = (version: string, name = "Miko Crew", bundleId = STAND_IN_BUNDLE_ID) => {
+  const standIn = (version: string, name = "Infinitary", bundleId = STAND_IN_BUNDLE_ID) => {
     const known = artifactsByVersion.get(`${name} ${version}`);
     if (known) return known;
     const app = join(artifacts, name, version, `${name}.app`);
@@ -304,7 +304,7 @@ function scratchWorld(installed: string, version: string) {
 
   const appSupport = join(home, "Library", "Application Support");
   const dataRoot = join(appSupport, "infinitary");
-  const installedVersion = (app = "Miko Crew") =>
+  const installedVersion = (app = "Infinitary") =>
     readFileSync(
       join(applications, `${app}.app`, "Contents", "Resources", "logical-version"),
       "utf8",

@@ -3,7 +3,7 @@ source:
   start:
     "c4db6071bf1d9869"
   "#getting-it":
-    "09a14c832ac65344"
+    "51b68f54388c2b5e"
   "#join-your-computer":
     "d32b90f855109d86"
   "#look-around-a-sample":
@@ -53,7 +53,7 @@ iPhone 和 iPad 上的 Miko Crew 会显示你电脑上的大副。
 ## 获取 {#getting-it}
 
 在 [App Store](https://apps.apple.com/app/infinitary/id6838484382) 获取 iPhone 和 iPad 版 Miko Crew。
-想提前试用新版本，请[发邮件到 help@getinfinitary.com 加入 TestFlight](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request)。
+想提前试用新版本，请[发邮件到 help@getinfinitary.com 加入 TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request)。
 
 ## 加入你的电脑 {#join-your-computer}
 

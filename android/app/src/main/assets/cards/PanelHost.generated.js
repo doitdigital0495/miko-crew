@@ -256608,9 +256608,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     sentFiles: sentLineFields.files
   });
   const SPELLINGS = ["fm", "inf", "miko"];
+  [...SPELLINGS].reverse();
   const OWN_SPELLING = "miko";
   `(?:${SPELLINGS.join("|")})`;
-  [...SPELLINGS].reverse();
   const DECISION_CARDS = ["ask", "recommend", "choose"];
   const decisionCardsSchema = _enum(DECISION_CARDS);
   const automaticChoiceRecordSchema = strictObject({

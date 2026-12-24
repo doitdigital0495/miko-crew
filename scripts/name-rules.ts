@@ -31,7 +31,12 @@ export type KeptName = {
 export type PackedFile = { readonly path: string };
 
 /** Files the script never edits: they name the project this one is based on, or old names on purpose. */
-export const HAND_WRITTEN: readonly { path: RegExp; why: string }[] = [
+export const HAND_WRITTEN: readonly {
+  path: RegExp;
+  why: string;
+  /** Pinned by a hash or a label, so not even a moved file's path is written anew in it. */
+  sealed?: true;
+}[] = [
   { path: /^(LICENSE|NOTICE|CLA\.md)$/, why: "the license, its copyright line and its notice" },
   {
     path: /^(README\.md|CONTRIBUTING\.md|PRIVACY\.md|docs\/fork-brand\.md|docs\/(miko-crew|infinitary)-rename\.md)$|^\.github\/ISSUE_TEMPLATE\//,
@@ -48,10 +53,12 @@ export const HAND_WRITTEN: readonly { path: RegExp; why: string }[] = [
   {
     path: /^release-notes\/(releases\/|archive\.json$)/,
     why: "the manifests of releases already published, which are pinned by their hash",
+    sealed: true,
   },
   {
     path: /^tests\/fixtures\/replay\//,
     why: "recorded sessions, whose cards the hand-made labels name by a hash of their words",
+    sealed: true,
   },
 ];
 
@@ -127,6 +134,12 @@ export const KEPT: readonly KeptName[] = [
     path: /^(resources\/personal-workspace\/retired-skills\.json|src\/core\/(storage\/sessionReader|personal\/workspace)(\.test)?\.ts|tsconfig\.(node|web)\.json|(electron\.vite|vitest)\.config\.ts)$/,
   },
   {
+    match: /(?<=still writes `|was told the older one, `|an older version's name", ")mcp__infinitary__|mcp__infinitary__report(?=")/g,
+    why: "an app tool's older name, by the words that say an older version wrote it",
+    until: "old-versions-gone",
+    path: /^(docs\/hooks\.md|src\/core\/(claude|hooks|placed)\/)/,
+  },
+  {
     match: /infinitary(?=: \{ (secretHeaders|defaultLevel|compaction)\b)/g,
     why: "this app's own settings in a person's connection file",
     until: "hidden-names",
@@ -140,18 +153,18 @@ export const KEPT: readonly KeptName[] = [
     until: "hidden-names",
   },
   {
-    match: /Infinitary( Dev)?\.exe\b|MacOS\\?\/Infinitary( Dev)?|(mac-universal|Application Support|Applications)\/Infinitary( Dev)?|Infinitary Dev\b|Infinitary (Safe Storage|Local Dev|Unlock)/g,
+    match: /Infinitary( Dev)?\.exe\b|MacOS\\?\/Infinitary( Dev)?|(mac-universal|Application Support|(?<!Products\/)Applications)\/Infinitary( Dev)?|Infinitary Dev\b|Infinitary (Safe Storage|Local Dev|Unlock)/g,
     why: "the installed program, its folders and its keychain labels",
     until: "hidden-names",
   },
   {
     // Its process list, its bundle's files, and the system log's name for it.
-    match: /\bInfinitary (Helper( \([A-Za-z]+\))?|Background)(?=[."'`) \\,]|$)|\bInfinitary(?= or Infinitary Helper)|(?<=\bprogram: ")Infinitary(?=")|(?<=CFBundleExecutable<\/key><string>)Infinitary\b|(?<=<-)Infinitary(?=\[)|"Infinitary"(?=, "Infinitary Background")|(?<=\bown copy", ")Infinitary(?=")/gm,
+    match: /\bInfinitary (Helper( \([A-Za-z]+\))?|Background)(?=[."'`) \\,]|$)|\bInfinitary(?= or Infinitary Helper)|(?<=\bprogram: ")Infinitary(?=")|(?<=CFBundleExecutable<\/key><string>)Infinitary\b|(?<=<-)Infinitary(?=\[)|"Infinitary"(?=, "Infinitary Background")|(?<=\bown copy", ")Infinitary(?=")|(?<=\bstandIn = \(version: string, name = "|\binstalledVersion = \(app = ")Infinitary(?=")|(?<=\bGet-Process -Name |\$_\.Name -match '\^\()Infinitary\b/gm,
     why: "the installed Mac app's programs, as its bundle and the system name them",
     until: "hidden-names",
   },
   {
-    match: /(%[A-Za-z]+%|Policies|ProgramData|AppData|Roaming|Local|Programs)\\+Infinitary(-group-)?|Infinitary\.(admx|adml)|\/Infinitary\b(?=["'`]?\s*(,|\)|\]|$))(?<=Support\/Infinitary)/gm,
+    match: /(%[A-Za-z]+%|Policies|ProgramData|AppData|Roaming|Local|Programs)\\+Infinitary(-group-)?(?!\.lnk)|Infinitary\.(admx|adml)|\/Infinitary\b(?=["'`]?\s*(,|\)|\]|$))(?<=Support\/Infinitary)/gm,
     why: "Windows folders, policy keys and system-wide names",
     until: "hidden-names",
   },
@@ -228,7 +241,7 @@ export const KEPT: readonly KeptName[] = [
     until: "hidden-names",
   },
   {
-    match: /(?<=[A-Z]:\\[^"'`\n]{0,60})Infinitary(?=\\|["'`])|(?<=\$\{parent\}\\\\|\bpolicies\("HKEY_[A-Z_]+", ("Microsoft", )?")Infinitary(?=["`])|(?<=\bWINDOWS_PROGRAM_DATA, "|\(named, "|"MacOS", "|program-"\), "|join\(dir, ")Infinitary(?=")|(?<=(executableName|productName): )Infinitary$|(?<=parsed\.productName\)\.toBe\(")Infinitary(?=")|(?<=EXPECTED_EXECUTABLE=")Infinitary(?=")|(?<="ShipIt" OR process == ")Infinitary(?=")/gm,
+    match: /(?<=[A-Z]:\\[^"'`\n]{0,60})Infinitary(?=\\|["'`])|(?<=\$\{parent\}\\\\|\bpolicies\(\s*"HKEY_[A-Z_]+",\s+("Microsoft",\s+)?")Infinitary(?=["`])|(?<=\bWINDOWS_PROGRAM_DATA, "|\(named, "|"MacOS", "|program-"\), "|join\(dir, ")Infinitary(?=")|(?<=(executableName|productName): )Infinitary$|(?<=parsed\.productName\)\.toBe\(")Infinitary(?=")|(?<=EXPECTED_EXECUTABLE=")Infinitary(?=")|(?<="ShipIt" OR process == ")Infinitary(?=")/gm,
     why: "the installed program's file and folder, and the folder an administrator's policy is read from",
     until: "hidden-names",
   },
@@ -242,6 +255,12 @@ export const KEPT: readonly KeptName[] = [
     why: "the account name of a saved Windows credential, and a system-wide job's name",
     until: "hidden-names",
     path: /windows|Windows/,
+  },
+  {
+    match: /(?<=\bthat folder's `|\badministrator creates `)Infinitary(?=`)/g,
+    why: "the folder an administrator's policy is read from",
+    until: "hidden-names",
+    path: /^docs\/managed-policy\.md$/,
   },
   {
     match: /infinitary-(?=release|check\b|check-|launch-check|user-data-check|bad\b|build-tools|dmg-check|action-review|inside-job|\\\(slug|apps\b|stage-|install-|fseventsd|attachments|overflow|settled-|range-|move-approvers|move-index-|standby-secrets|temp-v1|lookup|generated-|kept-index|appimage-restart|clearing-|lists\b|person-word|fold\b|computer\b|business|r-X|c-|[a-z]+-scorer|r-)|(?<=dp0)infinitary-(crew-shell|win-launch)|(?<=:-)infinitary(?=\})|(?<=\$RULES\/)infinitary-|(?<=-{4})infinitary\$|infinitary-(?=['"`\s$)]|\$N|$)/gm,
@@ -330,6 +349,30 @@ export type Name = { index: number; name: string; kept?: KeptName; renamed: bool
 
 export const isHandWritten = (path: string): boolean =>
   HAND_WRITTEN.some((each) => each.path.test(path));
+
+export const isSealed = (path: string): boolean =>
+  HAND_WRITTEN.some((each) => each.sealed === true && each.path.test(path));
+
+/**
+ * The shown name where only its code form or an escaped space can stand:
+ * Swift's module, a phone's process in its log, a file or folder, an object's
+ * key, a program's argument, a user agent and an address.
+ */
+const SHOWN_AS_CODE: readonly RegExp[] = [
+  /(?<=\bimport )Miko Crew\b/g,
+  /\bMiko Crew(?=\\?\[[\d\\(]|\|[a-z]+\)\\\[|\\?\/[A-Za-z0-9$<\\]|-universal|\.(app|exe|xcodeproj|xctest|ipa)\b)/g,
+  /(?<=[{,] ?)Miko Crew(?=: ['"`{[(])/g,
+  /(?<=\bGet-Process -Name )Miko Crew\b/g,
+  /(?<=[?&][A-Za-z_]+=)Miko Crew\b/g,
+];
+
+/** Where each shown name stands that the place it is in cannot hold. */
+export function misplacedNamesIn(text: string): number[] {
+  if (!text.includes("Miko Crew")) return [];
+  return SHOWN_AS_CODE.flatMap((pattern) => [...text.matchAll(pattern)].map(({ index }) => index)).sort(
+    (a, b) => a - b,
+  );
+}
 
 /** Each old name in a text, with the rule that keeps it or whether it is renamed. */
 export function namesIn(text: string, path: string, packed?: PackedFile): Name[] {

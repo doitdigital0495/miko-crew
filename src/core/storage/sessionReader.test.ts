@@ -241,6 +241,7 @@ describe("the one session reader (W1 S11)", () => {
     const named = (path: string) =>
       JSON.stringify(readSession(path).entries).match(/"name":"([^"]+)"/)?.[1];
     expect(named(call("mcp__firstmate__crew_status"))).toBe("crew_status");
+    expect(named(call("mcp__infinitary__crew_status"))).toBe("crew_status");
     expect(named(call("mcp__mikocrew__crew_status"))).toBe("crew_status");
     expect(named(call("Bash"))).toBe("Bash");
   });

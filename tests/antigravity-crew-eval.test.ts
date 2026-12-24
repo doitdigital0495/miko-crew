@@ -213,7 +213,7 @@ describe("the Antigravity crewmate evaluation", { timeout: 15_000 }, () => {
             content: [
               {
                 type: "text",
-                text: `tool "mcp_mikocrew_${largest}" is not enabled for server "infinitary"`,
+                text: `tool "mcp_mikocrew_${largest}" is not enabled for server "mikocrew"`,
               },
             ],
           },

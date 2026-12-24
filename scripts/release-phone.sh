@@ -53,7 +53,7 @@ xcodebuild archive \
   "${tailscale_args[@]}" 2>&1 | tee "$work/archive.log"
 
 # Read the actual archive, not just the build settings passed above.
-python3 - "$archive/Products/Applications/Infinitary.app/Info.plist" "$VERSION" "$BUILD_NUMBER" <<'PY'
+python3 - "$archive/Products/Applications/MikoCrew.app/Info.plist" "$VERSION" "$BUILD_NUMBER" <<'PY'
 import plistlib, sys
 with open(sys.argv[1], 'rb') as source:
     info = plistlib.load(source)
@@ -90,7 +90,7 @@ for folder, identifier, label in [('MikoCrewNotifications', 'com.getinfinitary.a
 print('Archived Miko Crew with the requested version, build and phone icon.')
 PY
 # Outside issue #1308: a required @rpath library only the bundle carries must be reachable on every iOS the app supports.
-node scripts/phone-bundle-loads.ts "$archive/Products/Applications/Infinitary.app"
+node scripts/phone-bundle-loads.ts "$archive/Products/Applications/MikoCrew.app"
 
 xcodebuild -exportArchive -archivePath "$archive" -exportPath "$export_path" \
   -exportOptionsPlist ios/ExportOptions.plist -allowProvisioningUpdates \

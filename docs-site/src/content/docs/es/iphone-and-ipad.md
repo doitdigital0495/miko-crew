@@ -3,7 +3,7 @@ source:
   start:
     "c4db6071bf1d9869"
   "#getting-it":
-    "09a14c832ac65344"
+    "51b68f54388c2b5e"
   "#join-your-computer":
     "d32b90f855109d86"
   "#look-around-a-sample":
@@ -53,7 +53,7 @@ Necesita iOS 18 o posterior.
 ## Cómo conseguirlo {#getting-it}
 
 Consigue Miko Crew para iPhone y iPad en el [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Para probar las versiones nuevas antes, [escribe a help@getinfinitary.com para unirte a TestFlight](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request).
+Para probar las versiones nuevas antes, [escribe a help@getinfinitary.com para unirte a TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
 
 ## Unirse a tu computadora {#join-your-computer}
 

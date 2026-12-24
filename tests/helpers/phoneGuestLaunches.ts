@@ -20,7 +20,7 @@ export function phoneGuestLaunches(manager: number) {
   return {
     receive(line: string) {
       const header =
-        /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d+)\s+\w+\s+(Miko Crew|runningboardd)\[(\d+):[^\]]+\] /.exec(
+        /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d+)\s+\w+\s+(MikoCrew|runningboardd)\[(\d+):[^\]]+\] /.exec(
           line,
         );
       const extension =

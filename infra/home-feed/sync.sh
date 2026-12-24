@@ -106,8 +106,8 @@ fetch_and_check() {
   done
   jq -e --arg v "$v" '.version == $v and .tag == ("v" + $v)' "$work/dl/fork-release-manifest.json" >/dev/null \
     || fail "the manifest names another version"
-  # A release made after the rename carries the name setting's download names
-  # (packaging/brand.json); an earlier one carries the Miko Crew names. The
+  # A release made after the rename carries the download names of
+  # packaging/brand.json; an earlier one carries the older names. The
   # manifest says which, and a release mixing the two is refused below.
   if jq -e --arg d "$BRAND_FILE_STEM-$v-windows-x64-setup.exe" '[.files[].name] | index($d) != null' \
     "$work/dl/fork-release-manifest.json" >/dev/null; then

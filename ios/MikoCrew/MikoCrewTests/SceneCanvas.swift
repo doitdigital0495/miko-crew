@@ -1,5 +1,5 @@
 import SwiftUI
-@testable import Miko Crew
+@testable import MikoCrew
 
 /// The tests photograph the production painters in a SwiftUI Canvas through the same pen the render thread uses.
 extension PhoneCrewPainter {

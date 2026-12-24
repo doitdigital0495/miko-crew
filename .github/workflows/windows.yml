@@ -506,7 +506,7 @@ jobs:
           # before the zip existed builds and publishes both files too.
           # The files keep their build names here (the fork release renames them
           # when it assembles its downloads); the Start menu and installer
-          # carry the name setting's.
+          # carry the shown name.
           pnpm exec electron-builder --win nsis zip --x64 --config electron-builder.win.yml --publish never \
             -c.extraMetadata.version="$VERSION" \
             -c.nsis.artifactName='Infinitary-${version}-windows-${arch}-setup.${ext}' \
@@ -821,7 +821,7 @@ jobs:
       - name: Put Git for Windows in place for the card overlay check
         if: ${{ matrix.journey == 'card-overlay-windows' }}
         run: |
-          Get-Process -Name Miko Crew -ErrorAction SilentlyContinue | Stop-Process -Force
+          Get-Process -Name Infinitary -ErrorAction SilentlyContinue | Stop-Process -Force
           $archive = Join-Path $env:RUNNER_TEMP 'PortableGit.7z.exe'
           $dir = Join-Path $env:LOCALAPPDATA 'Programs\Git'
           $p = Start-Process $archive -ArgumentList '-y', "-o$dir" -PassThru -Wait

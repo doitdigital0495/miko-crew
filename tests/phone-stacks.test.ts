@@ -202,7 +202,7 @@ describe("the stack capture when the app never goes idle", () => {
     expect(f.children).toHaveBeenCalledTimes(1);
     expect(f.sample.mock.calls.map(([pid, destination]) => [pid, destination])).toEqual(
       [
-        [7221, "Miko Crew"],
+        [7221, "MikoCrew"],
         [4482, "SpringBoard"],
         [4503, "backboardd"],
         [5609, "InputUI"],
@@ -255,7 +255,7 @@ describe("the stack capture when the app never goes idle", () => {
     expect(f.status()).toContain(
       "Sample failed for SpringBoard PID 4482: Error: sample exited before capture",
     );
-    expect(f.status()).toContain("Sample ended for Miko Crew PID 7221.");
+    expect(f.status()).toContain("Sample ended for MikoCrew PID 7221.");
   });
 
   // INF-6750: the merge card part's app froze for minutes right after its three cards were replaced (run 45597233424).
@@ -271,7 +271,7 @@ describe("the stack capture when the app never goes idle", () => {
     expect(f.children).toHaveBeenCalledTimes(1);
     expect(f.sample.mock.calls[0]).toEqual([
       7221,
-      join(f.evidence, "idle-timeout-Infinitary-7221.log"),
+      join(f.evidence, "idle-timeout-MikoCrew-7221.log"),
     ]);
     expect(f.status()).toContain("Observed: 2026-11-25 10:53:48.925 E  MikoCrew[10471:10acf]");
     expect(f.status()).toContain("Capture completed.");
@@ -341,7 +341,7 @@ describe("the stack capture when the app never goes idle", () => {
     await f.reader.close();
     expect(f.sample.mock.calls.map(([pid, destination]) => [pid, destination])).toEqual(
       [
-        [12551, "Miko Crew"],
+        [12551, "MikoCrew"],
         [1937, "SpringBoard"],
         [1985, "backboardd"],
         [2788, "InputUI"],

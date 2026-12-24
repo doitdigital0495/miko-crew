@@ -9,7 +9,7 @@ source:
   "#on-windows":
     "225b8caebdb39382"
   "#on-iphone-and-ipad":
-    "66a9cd53a3e7afbc"
+    "c3dcbd2b92baf1d7"
   "#what-you-need":
     "d6255e0fa569bf02"
   "#your-first-launch":
@@ -54,7 +54,7 @@ Miko Crew لـ Windows إصدار تجريبي.
 ## على iPhone وiPad {#on-iphone-and-ipad}
 
 احصل على Miko Crew لـ iPhone وiPad من [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-لتجربة الإصدارات الجديدة مبكرًا، [راسل help@getinfinitary.com للانضمام إلى TestFlight](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request).
+لتجربة الإصدارات الجديدة مبكرًا، [راسل help@getinfinitary.com للانضمام إلى TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
 انظر [iPhone وiPad](/ar/iphone-and-ipad/) لتعرف كيف تنضم إلى حاسوبك.
 
 ## ما تحتاج إليه {#what-you-need}

@@ -350,7 +350,7 @@ async function workCommand(args: readonly string[], dataDir: string, policyDir: 
     text += chunk;
   });
   const code = await runCli(args, {
-    version: VERSION.slice("Miko Crew/".length),
+    version: VERSION.slice("MikoCrew/".length),
     place: {
       packaged: false,
       flavor: "dev",

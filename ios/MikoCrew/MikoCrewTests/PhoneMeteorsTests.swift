@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// The meteor fidgets play on the phone as on the Mac (the captain's ask: "a few variants of a meteor shower fidget

@@ -15,6 +15,9 @@ import type { BuildFlavor } from "./userDataFolders";
 export const SPELLINGS = ["fm", "inf", "miko"] as const;
 export type Spelling = (typeof SPELLINGS)[number];
 
+/** Where two spellings of one name meet, the newest is the one that counts. */
+const NEWEST_FIRST: readonly Spelling[] = [...SPELLINGS].reverse();
+
 /** The spelling this build writes its code names in: channels, card hooks, panel modules. */
 export const OWN_SPELLING: Spelling = "miko";
 
@@ -82,6 +85,41 @@ export function ownChannel(channel: string): string {
  */
 export const COPY_LINK_SPELLING: Spelling = "inf";
 
+const appToolServer = (spelling: Spelling) => `mcp__${LONG_SPELLING[spelling]}`;
+
+/** Whether Claude Code's name for a tool is one of the app's own, in any spelling: `mcp__mikocrew__report`. */
+export function namesAppTool(tool: string): boolean {
+  return SPELLINGS.some((spelling) => tool.startsWith(`${appToolServer(spelling)}__`));
+}
+
+/**
+ * One of the app's own tools as a rule a person or an organization saved
+ * names it (docs/hooks.md, "The wire"): in the newest spelling the rule
+ * itself writes, so one saved before a rename covers the calls it always
+ * did. Any other tool, and any rule that names no older spelling, keeps the
+ * name given.
+ */
+export function appToolNameFor(rule: string, tool: string): string {
+  const own = `${appToolServer(OWN_SPELLING)}__`;
+  if (!tool.startsWith(own)) return tool;
+  const written = NEWEST_FIRST.find((spelling) => rule.includes(appToolServer(spelling)));
+  return written ? `${appToolServer(written)}__${tool.slice(own.length)}` : tool;
+}
+
+/**
+ * Served instructions as a computer of an older version serves the tools
+ * they name: under the server's older name, which is the only one a model
+ * there can call.
+ */
+export function appToolsNamedIn(instructions: string, spelling: Spelling): string {
+  const own = LONG_SPELLING[OWN_SPELLING];
+  return instructions.replace(
+    // i18n-exempt: matches the words a model is served before the server's name.
+    new RegExp(`(?<=\\bmcp__)${own}(?=__)|(?<=\\btool server named )${own}\\b`, "g"),
+    LONG_SPELLING[spelling],
+  );
+}
+
 /** The spellings a hello or welcome says its side reads, of those this build knows. */
 export function readSpellings(said: readonly string[] | undefined): Spelling[] | undefined {
   return said?.filter((spelling): spelling is Spelling =>
@@ -145,9 +183,6 @@ export const ANY_SPELLING = `(?:${SPELLINGS.join("|")})`;
 export function mentionsHook(html: string, name: string): boolean {
   return SPELLINGS.some((spelling) => html.includes(`data-${spelling}-${name}`));
 }
-
-/** Where two spellings of one hook are on an element, the newest is the one that counts. */
-const NEWEST_FIRST: readonly Spelling[] = [...SPELLINGS].reverse();
 
 /** A card hook's attribute in every spelling, this build's first: `data-miko-action`, `data-inf-action`, `data-fm-action`. */
 export function hookAttributes(name: string): string[] {

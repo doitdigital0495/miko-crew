@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-3704, the captain's "why is there a horizontal line towards the top of the card i'm dragging? that seems

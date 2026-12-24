@@ -9,7 +9,7 @@ source:
   "#on-windows":
     "225b8caebdb39382"
   "#on-iphone-and-ipad":
-    "66a9cd53a3e7afbc"
+    "c3dcbd2b92baf1d7"
   "#what-you-need":
     "d6255e0fa569bf02"
   "#your-first-launch":
@@ -54,7 +54,7 @@ Si tu PC no tiene Git for Windows, Miko Crew ofrece instalarlo en su primer inic
 ## En iPhone y iPad {#on-iphone-and-ipad}
 
 Consigue Miko Crew para iPhone y iPad en el [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Para probar las versiones nuevas antes, [escribe a help@getinfinitary.com para unirte a TestFlight](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request).
+Para probar las versiones nuevas antes, [escribe a help@getinfinitary.com para unirte a TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
 Consulta [iPhone y iPad](/es/iphone-and-ipad/) para ver cómo unirte a tu computadora.
 
 ## Lo que necesitas {#what-you-need}

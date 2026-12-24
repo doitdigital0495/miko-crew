@@ -319,7 +319,7 @@ describe("the Windows policy keys", () => {
       "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies": policies(
         "HKEY_LOCAL_MACHINE",
         "Microsoft",
-        "Miko Crew",
+        "Infinitary",
       ),
       "HKEY_CURRENT_USER\\SOFTWARE\\Policies": policies("HKEY_CURRENT_USER"),
     });

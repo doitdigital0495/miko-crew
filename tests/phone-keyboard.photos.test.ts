@@ -395,7 +395,7 @@ describe("a Photos response the kept log holds without its words (INF-2444)", ()
     const cases: [object[], number][] = [
       [unreadableNeighbours.map(keptRecord), unreadablePress],
       [
-        [keptRecord((unreadableLines[0] ?? "").replace("PhotosPicker[", "Miko Crew["))],
+        [keptRecord((unreadableLines[0] ?? "").replace("PhotosPicker[", "MikoCrew["))],
         unreadablePress,
       ],
       [unreadableLines.map(keptRecord), phoneLogMilliseconds("2026-11-03 12:56:10.553000+0000")],

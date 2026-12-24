@@ -37,7 +37,7 @@ These are still Infinitary's, since an installed copy, a system or saved data ho
 | A downloaded artifact | `.infinitary-artifacts/` | a computer before protocol 8.4 writes `.firstmate-artifacts/` |
 | A task's temporary folder marker | `.infinitary-temp` | `.fm3000-temp` (`docs/task-retention.md`) |
 | A task export | `infinitary-tasks/1` | `fm3000-tasks/1` |
-| The development package's stamp | `infinitaryBuildFlavor` | `fm3000BuildFlavor` |
+| The development package's stamp | `mikoCrewBuildFlavor` | `infinitaryBuildFlavor`, `fm3000BuildFlavor` |
 | The vendored git's stamp | `.infinitary-source` | `.fm3000-source` |
 | The app's SSH key comment | `infinitary` | `firstmate-3000` |
 | The data folders | `infinitary`, `infinitary-dev` | `firstmate-3000`, `firstmate-3000-dev`, which the one-time move brings in once and keeps as the recovery copy (`docs/saved-data-compatibility.md`) |

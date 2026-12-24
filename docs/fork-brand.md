@@ -15,6 +15,7 @@ Running it again changes nothing.
 - **A code name** takes the joined form its place needs: `MikoCrew`, `mikoCrew`, `miko-crew` or `mikocrew`.
 - **A short code name**, `inf`, becomes `miko` in a channel, a card hook, a class, a bridge call or a branch name ("Code names" below).
   A task or issue key such as `INF-1234` is a record's own and stays.
+- **In an address** the name's space is written `%20`, and where a space cannot stand - a Swift module, a phone's process in its log, a path, a user agent, an object's key - the name takes the joined form; `--check` refuses `Miko Crew` there.
 - **A dependency patch** it rewords gets its new hash in `pnpm-lock.yaml`, which an install checks.
 - **A lowercase name no rule knows** is left as it is and reported, never renamed: it may be a label another program holds or a constant a key was made from.
 
@@ -31,7 +32,7 @@ Generated files follow their own scripts, so run the generators after it.
 - `old-versions-gone`: what a copy from before the rename still writes or asks for.
 
 `node scripts/rename-source.ts --counts` counts the names each rule keeps.
-`HAND_WRITTEN` lists the files the script never edits, such as this page and `NOTICE`, which name Infinitary on purpose.
+`HAND_WRITTEN` lists the files whose names the script leaves alone, such as this page and `NOTICE`, which name Infinitary on purpose; there it writes anew only a path to a file or folder the rename moved.
 It also lists the records that a changed letter would break: the manifests of published releases, which are pinned by their hash, and the recorded sessions of the replay check, whose labels name a card by a hash of its words.
 A release note's words are renamed, but its id and its file keep their name, since published manifests list notes by id.
 

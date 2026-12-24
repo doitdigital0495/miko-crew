@@ -1,7 +1,7 @@
 import Observation
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-7097: one Command-Return sends the message box's words once. In phone run 46043315869 a second Command-Return

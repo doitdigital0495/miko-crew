@@ -1,5 +1,5 @@
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-7418, piece 2 of INF-7404's approved plan: Message your first mate "sends over the phone's own pinned connection

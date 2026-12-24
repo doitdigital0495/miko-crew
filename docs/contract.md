@@ -267,7 +267,7 @@ Knowledge runs in every build, and a profile carried to Knowledge refuses an old
 
 The hello and the welcome carry the optional `spellings`, the channel-name spellings each side reads (`docs/connection.md`, "Three spellings").
 A side that lists none reads only `fm` and is written Firstmate 3000's names, and the update, download and progress orders keep one name in every spelling (`FROZEN_CHANNELS`).
-The published file names channels in `inf:`, except those frozen orders, and a client written against it says it reads `inf`, as `scripts/contract-client.ts` does.
+The published file names channels in `miko:`, except those frozen orders, and a client written against it says it reads `miko`, as `scripts/contract-client.ts` does.
 
 The pair request (`POST /pair`, `docs/devices.md`, "Joining") takes an optional `system`, and a phone that says `ios` or `android` joins as a view whichever link it used.
 A home refuses `android` as malformed unless its welcome lists `android-system` (`src/shared/contract-changes/android-system.md`).

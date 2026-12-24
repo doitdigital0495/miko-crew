@@ -1,5 +1,5 @@
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 import MikoCrewKit
 
 /// Grouping the crew animation by project (docs/crew-orbits.md, "Grouping by project"): the phone seats each crewmate

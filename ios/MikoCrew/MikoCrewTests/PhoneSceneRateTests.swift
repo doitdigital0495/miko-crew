@@ -1,5 +1,5 @@
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-3851, the captain's plan for a phone that grew hot with the app open ("can we investigate what's making my phone

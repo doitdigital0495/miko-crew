@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 
 /// The card's scroller holds its bounce through a scroll's phases (PhoneCardPane.bouncesUntilRest).
 @MainActor final class PhoneCardScrollBounceTests: XCTestCase {

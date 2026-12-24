@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// The supernova fidget plays on the phone as on the Mac (the captain's ask: "one more fidget animation added to the

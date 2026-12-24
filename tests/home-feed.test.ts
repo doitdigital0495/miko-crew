@@ -238,7 +238,7 @@ describe.runIf(process.platform === "linux")("home feed sync", () => {
     expect(check.code).toBe(0);
   });
 
-  it("mirrors a release made before the rename under its Miko Crew names, and one made after under the name setting's", async () => {
+  it("mirrors a release made before the rename under its older names, and one made after under Miko Crew's", async () => {
     const home = await standIn();
     const version = "0.8.19-alpha.9001";
     const now = expectedAssetNames(version);

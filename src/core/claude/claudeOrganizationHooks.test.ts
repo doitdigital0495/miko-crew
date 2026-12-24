@@ -70,6 +70,18 @@ describe("an organization's hook the client's managed tier also runs", () => {
     },
   );
 
+  // The client serves the app's tools as mcp__mikocrew__ alone, so it never matches the older name.
+  it("runs at the app's gate when its matcher names the app's tools as an older version did", () => {
+    const older = {
+      PreToolUse: [
+        { matcher: "mcp__infinitary__report", hooks: [{ type: "command", command: GUARD }] },
+      ],
+    };
+    const { clientHooks } = claudeModePolicy({ hooks: older } as Settings);
+    const all = runs(older);
+    expect(clientRunsOnce(() => all, clientHooks)()).toEqual(all);
+  });
+
   it("keeps a hook the policy wrote wrong, since its refusal is the stop", () => {
     const bad = {
       PreToolUse: [

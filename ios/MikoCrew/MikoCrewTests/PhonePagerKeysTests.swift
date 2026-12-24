@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 
 /// INF-1753: one press of Shift-Command-] turns one card. On a busy iPad the page turn held the main thread past UIKit's
 /// key repeat delay, and the repeating SwiftUI shortcut turned a second page before the key-up arrived, skipping a card.

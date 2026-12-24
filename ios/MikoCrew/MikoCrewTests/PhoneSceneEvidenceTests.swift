@@ -1,7 +1,7 @@
 import CoreFoundation
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 
 /// INF-1066: the captain asked for smooth native motion and CI before/after frame timing.
 /// Observe the actual PhoneCharacter in a visible host window on each disposable simulator.

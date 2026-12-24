@@ -9,7 +9,7 @@ source:
   "#on-windows":
     "225b8caebdb39382"
   "#on-iphone-and-ipad":
-    "66a9cd53a3e7afbc"
+    "c3dcbd2b92baf1d7"
   "#what-you-need":
     "d6255e0fa569bf02"
   "#your-first-launch":
@@ -54,7 +54,7 @@ PC に Git for Windows がない場合、乗組員に必要なため、Miko Crew
 ## iPhone と iPad の場合 {#on-iphone-and-ipad}
 
 iPhone と iPad 版の Miko Crew は [App Store](https://apps.apple.com/app/infinitary/id6838484382) で入手できます。
-新しいバージョンをいち早く試すには、[help@getinfinitary.com にメールして TestFlight に参加してください](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request)。
+新しいバージョンをいち早く試すには、[help@getinfinitary.com にメールして TestFlight に参加してください](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request)。
 コンピューターに接続する方法は、[iPhone と iPad](/ja/iphone-and-ipad/) を参照してください。
 
 ## 必要なもの {#what-you-need}

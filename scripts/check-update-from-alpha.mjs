@@ -118,7 +118,8 @@ async function launch() {
     browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`);
     await expect.poll(() => browser.contexts()[0]?.pages().length ?? 0, { timeout: 30_000 }).toBeGreaterThan(0);
     const page = browser.contexts()[0].pages()[0];
-    await page.waitForFunction(() => typeof window.mikocrew?.update?.status === "function");
+    // The published copy may be from before the app was named Miko Crew; every version offers window.firstmate.
+    await page.waitForFunction(() => typeof (window.mikocrew ?? window.firstmate)?.update?.status === "function");
     return page;
   } catch (error) {
     // What the app was doing, kept before cleanup stops it and removes its scratch home.
@@ -131,7 +132,7 @@ async function noPage(check, { label, port }) {
   catch (error) { record(check, `Its evidence could not be kept: ${error.stack ?? String(error)}`); }
 }
 const status = page => bounded("Reading the installed app's update offer", async () => {
-  const value = await page.evaluate(() => window.mikocrew.update.status());
+  const value = await page.evaluate(() => (window.mikocrew ?? window.firstmate).update.status());
   writeFileSync(join(evidence, "update-status.json"), JSON.stringify(value, null, 2));
   return value;
 });
@@ -205,7 +206,7 @@ try {
   assert.equal(offer.currentVersion, from);
   // A promoted stable installs on Stable; alpha subscribers on it keep Alpha.
   if (offer.channel !== "alpha") {
-    await bounded("Choosing alpha", () => page.evaluate(() => window.mikocrew.update.setChannel("alpha")));
+    await bounded("Choosing alpha", () => page.evaluate(() => (window.mikocrew ?? window.firstmate).update.setChannel("alpha")));
     offer = await status(page);
   }
   rmSync(`${control}.download`, { force: true });
@@ -219,7 +220,7 @@ try {
   await bounded("Preparing active work", () => runningWork.start(page));
   await expect.poll(() => runningWork.started, { timeout: 60_000 }).toBe(true);
   // Native replacement closes the transport. A reply is not used as proof of installation.
-  void page.evaluate(() => window.mikocrew.update.install()).catch(() => {});
+  void page.evaluate(() => (window.mikocrew ?? window.firstmate).update.install()).catch(() => {});
   const stage = installStageRecorder(evidence, `upgrade-${target}`);
   let sampling = true;
   const sampler = (async () => {

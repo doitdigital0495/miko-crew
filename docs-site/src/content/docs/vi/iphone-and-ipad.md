@@ -3,7 +3,7 @@ source:
   start:
     "c4db6071bf1d9869"
   "#getting-it":
-    "09a14c832ac65344"
+    "51b68f54388c2b5e"
   "#join-your-computer":
     "d32b90f855109d86"
   "#look-around-a-sample":
@@ -53,7 +53,7 @@ Thuyền phó của bạn, các tác vụ của nó và công việc của chún
 ## Tải ứng dụng {#getting-it}
 
 Tải Miko Crew cho iPhone và iPad trên [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Để dùng thử sớm các phiên bản mới, [gửi email tới help@getinfinitary.com để tham gia TestFlight](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request).
+Để dùng thử sớm các phiên bản mới, [gửi email tới help@getinfinitary.com để tham gia TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
 
 ## Tham gia máy tính của bạn {#join-your-computer}
 

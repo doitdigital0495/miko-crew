@@ -9,7 +9,7 @@ source:
   "#on-windows":
     "225b8caebdb39382"
   "#on-iphone-and-ipad":
-    "66a9cd53a3e7afbc"
+    "c3dcbd2b92baf1d7"
   "#what-you-need":
     "d6255e0fa569bf02"
   "#your-first-launch":
@@ -54,7 +54,7 @@ Nếu PC của bạn chưa có Git for Windows, Miko Crew sẽ đề nghị cài
 ## Trên iPhone và iPad {#on-iphone-and-ipad}
 
 Tải Miko Crew cho iPhone và iPad trên [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Để dùng thử sớm các phiên bản mới, [gửi thư đến help@getinfinitary.com để tham gia TestFlight](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request).
+Để dùng thử sớm các phiên bản mới, [gửi thư đến help@getinfinitary.com để tham gia TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
 Xem [iPhone và iPad](/vi/iphone-and-ipad/) để biết cách tham gia máy tính của bạn.
 
 ## Những gì bạn cần {#what-you-need}

@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// The captain's Approve and build on comfortable Apple Pencil input: with a Pencil in hand the message box stands at

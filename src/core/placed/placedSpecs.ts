@@ -1,5 +1,6 @@
 /** What the home asks a computer that runs work to open, how a conversation there opens again, and what it confirmed it opened against what the home asked. */
 import type { CrewApproval } from "@shared/approvalMode";
+import { appToolsNamedIn } from "@shared/codeNames";
 import type { HookRun } from "@shared/hooks";
 import { offeringKey } from "@shared/modelSlots";
 import { backendForProvider } from "@shared/providers";
@@ -20,6 +21,8 @@ import {
   REATTACH_ONLY_OPEN,
 } from "./crewMachines";
 
+/** A computer without it serves the app's tools under their older name (`miko-crew-names.md`). */
+const MIKO_CREW_NAMES = contractChange("miko-crew-names");
 /** A computer that applies the skill switches of a task's policy (`policy-skill-switches.md`). */
 export const POLICY_SKILL_SWITCHES = contractChange("policy-skill-switches");
 
@@ -210,7 +213,9 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
           : spec.thinking.level,
       ...(spec.thinking.quick ? { quick: true } : {}),
     },
-    instructions: spec.instructions.base,
+    instructions: takes.listsChange(deviceId, MIKO_CREW_NAMES)
+      ? spec.instructions.base
+      : appToolsNamedIn(spec.instructions.base, "inf"),
     ...(spec.homeSource ? { homeSource: spec.homeSource } : {}),
     ...(spec.runbookSkills ? { runbookSkills: spec.runbookSkills } : {}),
     ...(spec.runbooks ? { runbooks: spec.runbooks } : {}),

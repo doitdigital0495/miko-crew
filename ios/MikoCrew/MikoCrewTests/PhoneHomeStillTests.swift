@@ -1,6 +1,6 @@
 import Observation
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-8811, the captain: "the ios app i’m running right now jitters slightly almost every couple of seconds. this is

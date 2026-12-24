@@ -1,6 +1,6 @@
 import UIKit
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 
 /// A sent picture's row keeps it only at the tile's size (the review of the sent rows: a wide, shallow picture must fit
 /// both the tile's height and its widest width, and a picture that cannot be drawn small is never kept whole).

@@ -69,6 +69,7 @@ The Settings list and the organization's policy row say so in one line each.
 
 A hook reads Claude Code's hook input on standard input and answers as Claude Code reads an answer, so a script written for Claude Code works unchanged on every model (`src/core/hooks/hookWire.ts`).
 Each runtime's calls are named as Claude Code names them: Pi's `bash`, `read`, `write`, `edit`, `grep`, `find` and `ls` become `Bash`, `Read`, `Write`, `Edit` or `MultiEdit`, `Grep`, `Glob` and `LS` with Claude Code's field names, Antigravity's calls by their protocol kind, and the app's own tools `mcp__mikocrew__<name>`.
+A matcher saved before the app took its name still writes `mcp__infinitary__<name>` or `mcp__firstmate__<name>`: it covers the same calls, and its hook reads the call under the name it writes (`appToolNameFor`, `src/shared/codeNames.ts`).
 A path is absolute, from the working copy when the call named it relative.
 `cwd` and `CLAUDE_PROJECT_DIR` are the task's working copy, and `session_id` is the crewmate's conversation.
 

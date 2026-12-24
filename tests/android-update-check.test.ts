@@ -64,8 +64,7 @@ describe("reading the updated app from outside", () => {
     ]);
   });
 
-  // A release built under the name setting shows the setting's name on the first screen.
-  it("refuses a phone that asks to join again under the fork's name too", () => {
+  it("refuses a phone that asks to join again under the name the app shows", () => {
     const branded = dump(
       node(`text="Welcome aboard ${BRAND_NAME}" resource-id="" bounds="[40,300][1040,380]"`),
     );

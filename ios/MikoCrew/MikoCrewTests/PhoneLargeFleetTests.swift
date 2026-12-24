@@ -1,5 +1,5 @@
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-10492's pick C, the large fleet's galaxy: past 48 crew each formation's orbits become two spiral arms, on the

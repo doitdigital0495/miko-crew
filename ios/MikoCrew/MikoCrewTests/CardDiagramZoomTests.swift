@@ -1,7 +1,7 @@
 import SwiftUI
 import WebKit
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// The shipped full-screen viewer, hosted with a timeline drawing as a card writes one out, zoomed in code.

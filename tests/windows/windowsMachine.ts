@@ -81,7 +81,7 @@ export function uninstallerOf(entry: RemovalEntry): string {
 /** The Start menu entry for this person, and the app identity Windows reads from it. */
 export function startMenuEntry(): { readonly link: string; readonly appId: string | null } | null {
   return ps(`
-    $link = Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs\\Infinitary.lnk'
+    $link = Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs\\Miko Crew.lnk'
     if (-not (Test-Path -LiteralPath $link)) { $null } else {
       $app = Get-StartApps | Where-Object { $_.Name -eq 'Miko Crew' } | Select-Object -First 1
       [pscustomobject]@{ link = $link; appId = $app.AppID }

@@ -1,5 +1,6 @@
 import { isAbsolute, resolve } from "node:path";
 import type { GateRuntime } from "@shared/actionGate";
+import { appToolNameFor } from "@shared/codeNames";
 import type { HookEvent } from "@shared/hooks";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 
@@ -150,13 +151,19 @@ export function wireCall(
   return acpCall(cwd, record(input));
 }
 
+/** A call as the hook reads it: an app tool in the spelling its matcher writes, so a script checks the name it was written for. */
+export function callFor(matcher: string, call: WireCall): WireCall {
+  return { ...call, tool: appToolNameFor(matcher, call.tool) };
+}
+
 /**
  * Whether a hook's matcher covers a tool, as Claude Code reads one: empty
  * or `*` covers every call, a list of plain names joined by `|` covers
  * those names exactly, and anything else is a regular expression; one that
  * does not compile covers nothing, and the list says so (`matcherReads`).
  */
-export function matches(matcher: string, tool: string): boolean {
+export function matches(matcher: string, called: string): boolean {
+  const tool = appToolNameFor(matcher, called);
   if (matcher === "" || matcher === "*") return true;
   if (/^[A-Za-z0-9_|]+$/.test(matcher)) return matcher.split("|").includes(tool);
   try {

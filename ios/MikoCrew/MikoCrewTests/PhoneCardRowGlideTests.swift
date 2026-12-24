@@ -1,5 +1,5 @@
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 
 /// INF-3460, the captain's plan for the card row's release ("the transition feels sudden"): the row carries on from the
 /// finger's speed on a spring with no bounce that settles over the page time, and never passes its target, since the

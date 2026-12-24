@@ -83,7 +83,7 @@ const setting = name => args.find(arg => arg.startsWith(name + '='))?.slice(name
   fs.readFileSync('ios/project.pbxproj', 'utf8').match(new RegExp(name + ' = ([^;]+);'))?.[1];
 // Outside issue #1308: the archive's load commands are the Release iPhone build's own, read with otool -l.
 if (tool === 'otool') {
-  const part = {Miko Crew: 'app', MikoCrewWidget: 'widget', MikoCrewNotifications: 'notifications'}[path.basename(args.at(-1))];
+  const part = {MikoCrew: 'app', MikoCrewWidget: 'widget', MikoCrewNotifications: 'notifications'}[path.basename(args.at(-1))];
   process.stdout.write(fs.readFileSync(path.join(${JSON.stringify(resolve("tests/fixtures/phone-bundle-loads"))}, 'fixed-' + part + '.txt'), 'utf8'));
   process.exit(0);
 }
@@ -112,7 +112,7 @@ if (args[0] === 'archive') {
   for (const name of ['PRODUCT_BUNDLE_IDENTIFIER', 'MARKETING_VERSION', 'CURRENT_PROJECT_VERSION']) {
     info = info.replaceAll('$(' + name + ')', setting(name));
   }
-  info = info.replaceAll('$(PRODUCT_NAME)', 'Miko Crew').replaceAll('$(EXECUTABLE_NAME)', 'Miko Crew');
+  info = info.replaceAll('$(PRODUCT_NAME)', 'MikoCrew').replaceAll('$(EXECUTABLE_NAME)', 'MikoCrew');
   if (fail === 'identity') info = info.replace('<key>CFBundleDisplayName</key><string>Miko Crew</string>', '<key>CFBundleDisplayName</key><string>Wrong name</string>');
   if (fail === 'ipad-missing') {
     const start = info.indexOf('<key>UISupportedInterfaceOrientations~ipad</key>');
@@ -121,10 +121,10 @@ if (args[0] === 'archive') {
   if (fail === 'ipad-incomplete') info = info.replace('<string>UIInterfaceOrientationPortraitUpsideDown</string>', '');
   const compiled = '<key>DTPlatformName</key><string>iphoneos</string><key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconName</key><string>AppIcon</string></dict></dict>';
   info = info.replace('</dict></plist>', compiled + '</dict></plist>');
-  const folder = path.join(get('-archivePath'), 'Products/Applications/Infinitary.app');
+  const folder = path.join(get('-archivePath'), 'Products/Applications/MikoCrew.app');
   fs.mkdirSync(path.join(folder, 'Frameworks'), {recursive: true});
   fs.writeFileSync(path.join(folder, 'Info.plist'), info);
-  fs.writeFileSync(path.join(folder, 'Miko Crew'), 'stand-in executable');
+  fs.writeFileSync(path.join(folder, 'MikoCrew'), 'stand-in executable');
   // The Swift library copy Xcode puts in the bundle, which the app and its widget require through their runpaths.
   if (fail !== 'unbundled-library') fs.writeFileSync(path.join(folder, 'Frameworks/libswiftCompatibilitySpan.dylib'), 'stand-in library');
   // Each embedded part, from its own metadata and its target's own identifier in the project.

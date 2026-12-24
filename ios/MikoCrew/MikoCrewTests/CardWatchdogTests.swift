@@ -1,5 +1,5 @@
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 
 /// INF-1338: the card watchdog counts only once a card's body can answer, so a body still loading on a busy device stays.
 /// The readings are the iPad cards journey's late picture card, which this watchdog closed as stopped responding before the fix.

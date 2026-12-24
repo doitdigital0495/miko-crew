@@ -2,7 +2,7 @@ import Photos
 import SwiftUI
 import UniformTypeIdentifiers
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 
 /// INF-13217: adding a library photo to a card's field ended the iPhone app inside Photos' own code (phone run
 /// 49214976038, NSRangeException from `-[PUPhotosFileProviderItemProvider _completeProgressWithUUID:success:...]`).

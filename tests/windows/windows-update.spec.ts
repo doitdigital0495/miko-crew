@@ -501,7 +501,7 @@ test("Miko Crew on Windows updates itself from its channel, refusing a wrong che
           Name: string;
           CommandLine: string | null;
         }>(
-          "Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(Miko Crew|powershell|taskkill|Un_A|Un_B)' -or $_.Name -match 'setup' } | Select-Object ProcessId, ParentProcessId, Name, CommandLine",
+          "Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(Infinitary|powershell|taskkill|Un_A|Un_B)' -or $_.Name -match 'setup' } | Select-Object ProcessId, ParentProcessId, Name, CommandLine",
         )) {
           const was = seen.get(p.ProcessId);
           if (was) was.last = now;

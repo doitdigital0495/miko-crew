@@ -231,12 +231,6 @@ type ClaudeSeatCut =
   | { class: "refused" };
 
 /**
- * The persona without its last word, the product's name. A packed fork build
- * swaps that word for the fork's name (docs/fork-brand.md), so a mock that
- * matched the whole persona would not know the first mate there.
- */
-const FIRSTMATE_PERSONA_STEM = FIRSTMATE_PERSONA.slice(0, FIRSTMATE_PERSONA.lastIndexOf(" "));
-/**
  * Orchestrator markers. "commission a crewmate: <title>" makes the mock
  * Firstmate call spawn_crewmate with that title (bound to a registered repo
  * when the title names one from the context block); "answer with a card"
@@ -350,7 +344,7 @@ const CLAUDE_SHELL = "Bash";
 /**
  * The name a scripted call goes out under: the way the request serves the
  * tool. Claude's client serves an in-process tool under a prefix: the app's
- * tool server is named `infinitary`, so `emit_card` reaches the model as
+ * tool server is named `mikocrew`, so `emit_card` reaches the model as
  * `mcp__mikocrew__emit_card` (docs/claude-client.md). The scripts name
  * tools as the app does; the Anthropic dialect adds the prefix where the
  * request declared it, so one marker drives a Pi turn and a Claude turn.
@@ -650,7 +644,7 @@ export async function startMockProvider(
         // Persona detection: requests carry their session's system prompt,
         // so the persona line identifies who is asking (the Firstmate or a
         // crewmate).
-        const isFirstmate = rawBody.includes(FIRSTMATE_PERSONA_STEM);
+        const isFirstmate = rawBody.includes(FIRSTMATE_PERSONA);
         const claudeClient = req.headers["user-agent"]?.startsWith("claude-cli/") === true;
         const scriptedInput = scriptedResponseInput(rawBody, !isFirstmate);
         const body = scriptedInput.body;

@@ -9,7 +9,7 @@ source:
   "#on-windows":
     "225b8caebdb39382"
   "#on-iphone-and-ipad":
-    "66a9cd53a3e7afbc"
+    "c3dcbd2b92baf1d7"
   "#what-you-need":
     "d6255e0fa569bf02"
   "#your-first-launch":
@@ -54,7 +54,7 @@ PC에 Git for Windows가 없으면 선원들에게 필요하기 때문에 Miko C
 ## iPhone과 iPad에서 {#on-iphone-and-ipad}
 
 iPhone과 iPad용 Miko Crew는 [App Store](https://apps.apple.com/app/infinitary/id6838484382)에서 받을 수 있어요.
-새 버전을 먼저 써 보려면 [help@getinfinitary.com으로 메일을 보내 TestFlight에 참여하세요](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request).
+새 버전을 먼저 써 보려면 [help@getinfinitary.com으로 메일을 보내 TestFlight에 참여하세요](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
 컴퓨터에 연결하는 방법은 [iPhone과 iPad](/ko/iphone-and-ipad/)를 보세요.
 
 ## 필요한 것 {#what-you-need}

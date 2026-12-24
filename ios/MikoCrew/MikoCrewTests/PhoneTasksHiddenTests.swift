@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-2764, the captain: "after i reopen the app from background, the first 10+ seconds the app was super jittery".

@@ -3,7 +3,7 @@ source:
   start:
     "c4db6071bf1d9869"
   "#getting-it":
-    "09a14c832ac65344"
+    "51b68f54388c2b5e"
   "#join-your-computer":
     "d32b90f855109d86"
   "#look-around-a-sample":
@@ -53,7 +53,7 @@ Miko Crew на iPhone и iPad показывает старпома, котор�
 ## Как получить {#getting-it}
 
 Установите Miko Crew для iPhone и iPad из [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Чтобы пробовать новые версии раньше других, [напишите на help@getinfinitary.com и присоединитесь к TestFlight](mailto:help@getinfinitary.com?subject=Miko Crew%20TestFlight%20request).
+Чтобы пробовать новые версии раньше других, [напишите на help@getinfinitary.com и присоединитесь к TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
 
 ## Подключение к компьютеру {#join-your-computer}
 

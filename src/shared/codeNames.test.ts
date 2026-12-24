@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  appToolNameFor,
+  appToolsNamedIn,
   cardMarkupIn,
   channelIn,
   hasHook,
@@ -45,6 +47,29 @@ describe("code names in three spellings", () => {
     expect(ownChannel(WORK_UPDATE_ORDER)).toBe("fm:firstmate:update");
     // Another spelling of it is not that order.
     expect(ownChannel("inf:firstmate:update")).toBe("inf:firstmate:update");
+  });
+
+  // A hook a person or an organization saved before a rename must still guard the calls it named.
+  it("names an app tool as the rule that covers it was written", () => {
+    const report = "mcp__mikocrew__report";
+    expect(appToolNameFor("mcp__infinitary__report|Bash", report)).toBe("mcp__infinitary__report");
+    expect(appToolNameFor("mcp__firstmate__.*", report)).toBe("mcp__firstmate__report");
+    expect(appToolNameFor("mcp__infinitary__report|mcp__mikocrew__report", report)).toBe(report);
+    // A rule that names no server, or a tool that is not the app's, reads as it is.
+    expect(appToolNameFor("mcp__.*__report", report)).toBe(report);
+    expect(appToolNameFor("mcp__infinitary__report|Bash", "Bash")).toBe("Bash");
+  });
+
+  // A computer on an older version serves the tools under the older name alone.
+  it("names the app's tools in served instructions as an older computer serves them", () => {
+    expect(
+      appToolsNamedIn(
+        "Aboard Miko Crew, call it as mcp__mikocrew__<name>, from the app's tool server named mikocrew.",
+        "inf",
+      ),
+    ).toBe(
+      "Aboard Miko Crew, call it as mcp__infinitary__<name>, from the app's tool server named infinitary.",
+    );
   });
 
   it("writes a side the newest spelling it reads, never one it does not", () => {

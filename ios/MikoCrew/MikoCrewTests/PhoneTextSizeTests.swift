@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 
 /// The captain's Approve and build on INF-4713 ("can you add font size options for the iOS app too? I feel old squinting
 /// at some of the text"): a card's body reads at the phone's own 17 points at iOS's default Text Size, grows to 23 at the

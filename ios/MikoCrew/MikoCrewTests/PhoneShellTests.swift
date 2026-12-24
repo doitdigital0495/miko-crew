@@ -1,7 +1,7 @@
 import SwiftUI
 import WebKit
 import XCTest
-@testable import Miko Crew
+@testable import MikoCrew
 @testable import MikoCrewKit
 
 /// INF-209: native three-state drawing, and the Mac-authored Activity key/age presentation.

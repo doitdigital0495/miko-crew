@@ -134,7 +134,7 @@ Votre autre ordinateur affiche maintenant votre second.
 Ses cartes, ses tâches et sa conversation restent sur l’ordinateur sans écran.
 
 Au lieu d’un lien, vous pouvez choisir **Rejoindre par son adresse** et taper l’adresse avec laquelle vous vous connectez à cet ordinateur par SSH, comme `you@vps`.
-Miko Crew demande alors de lui-même un lien à le Miko Crew qui s’y exécute.
+Miko Crew demande alors de lui-même un lien au Miko Crew qui s’y exécute.
 Depuis un PC Windows, cet ordinateur doit laisser entrer votre clé SSH, car un PC Windows ne demande aucun mot de passe.
 
 ## 6. Connecter un abonnement {#6-connect-a-subscription}
