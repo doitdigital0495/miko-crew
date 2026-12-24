@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "latency-check-at-rest-baseline",
+      "reason": "Test and docs only: the latency check also measures the app at rest, so a miss can be read against the machine it ran on."
+    }
+  ]
+}
