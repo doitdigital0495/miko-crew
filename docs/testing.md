@@ -2324,7 +2324,9 @@ Read a miss against those lines first: a measure that already misses at rest is 
 It grades the plan's bar, each a soft hold (`graded` in `tests/e2e/perf.ts`), so one run reports every miss:
 
 - no main thread stall of 50 ms or more while typing or scrolling, read from the freeze recorder's record (`docs/freeze-recorder.md`);
-- a key press round trip under 17 ms at its 95th percentile, timed from the test's press to the window's page done with it, which holds the driver's own dispatch of a few milliseconds and the app's main thread, where a stall holds every key;
+- a key press round trip under 17 ms at its 95th percentile, timed from the test's press to the window's page done with it.
+  The figure holds the driver's round trip from the test process and back, and the app's main thread, where a stall holds every key.
+  It holds no wait for a card: the check waits for cards once, before its first key, and presses with `pressUnwaited` (`tests/e2e/cardArrival.ts`);
 - Tasks list frames under 20 ms at their 95th percentile and under 50 ms at most, with under one in twenty dropped (over 25 ms), read by the Tasks panel's own animation frames while the list scrolls a step a frame and the crew's changes arrive;
 - a list redraw and the core's cost per change under 8 ms at their 95th percentile, their maximum printed and not graded (a single pause of 50 ms or more still fails the stall bar), read from a Chromium trace of a quiet stretch with only the crew writing, as the top-level tasks of the Tasks panel's main thread and of the app's main thread; a task that bundles several writes counts once.
   The core figure counts every task of the app's main thread, Node timer callbacks such as the board push included.

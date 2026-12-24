@@ -19,6 +19,7 @@ import { RUN_MARKER, RunMarkerSchema } from "../../src/main/runCommand";
 import { readFreezes } from "../helpers/freezeRecord";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedCaptainSizedRecord } from "./captainSizedRecord";
+import { cardArrived, pressUnwaited } from "./cardArrival";
 import { waitForFirstmateIdle } from "./crew";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -309,11 +310,14 @@ async function stretches(
   // to the window's page done with it, which a main thread stall holds.
   const input = promptInput(page);
   await focusOn(input);
+  // A card still arriving refuses keys. The wait for it takes animation
+  // frames, so it comes once, before any key is timed.
+  await cardArrived(page);
   const typing: Stretch = { from: Date.now(), to: 0 };
   const keyMs: number[] = [];
   for (const key of TYPED) {
     const began = performance.now();
-    await page.keyboard.press(key);
+    await pressUnwaited(page, key);
     keyMs.push(performance.now() - began);
   }
   typing.to = Date.now();
@@ -717,11 +721,12 @@ async function fastTyping(page: Page): Promise<{ keyMs: number[][]; feltBursts: 
       };
       field.addEventListener("input", kept.__drawnListener);
     });
+    await cardArrived(page);
     const sentAt: number[] = [];
     const presses: Promise<void>[] = [];
     for (let i = 0; i < BURST_CHARACTERS; i += 1) {
       sentAt.push(Date.now());
-      presses.push(page.keyboard.press(BURST_TEXT[i % BURST_TEXT.length] ?? "a"));
+      presses.push(pressUnwaited(page, BURST_TEXT[i % BURST_TEXT.length] ?? "a"));
       await new Promise((resolve) => setTimeout(resolve, BURST_SPACING_MS));
     }
     await Promise.all(presses);
@@ -777,10 +782,11 @@ async function measured(
   }));
   const input = promptInput(page);
   await focusOn(input);
+  await cardArrived(page);
   const keyMs: number[] = [];
   for (const key of TYPED) {
     const began = performance.now();
-    await page.keyboard.press(key);
+    await pressUnwaited(page, key);
     keyMs.push(performance.now() - began);
   }
   await input.fill("");
