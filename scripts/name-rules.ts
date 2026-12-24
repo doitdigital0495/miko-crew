@@ -133,15 +133,21 @@ export const KEPT: readonly KeptName[] = [
   },
   { match: /infinitary:\/\//g, why: "a join link, which older phones and computers open", until: "hidden-names" },
   { match: /refs\/infinitary[A-Za-z0-9/-]*/g, why: "git refs saved in people's repositories", until: "hidden-names" },
-  { match: /(?<!\b(window|globalThis|bridge)\)?\??|\)\??)\.infinitary(-(artifacts|temp|source))?(?![A-Za-z])/g, why: "a folder or marker in people's projects", until: "hidden-names" },
+  { match: /(?<!\b(window|globalThis|bridge)\)?\??|\)\??|\.\.)\.infinitary(-(artifacts|temp|source))?(?![A-Za-z])/g, why: "a folder or marker in people's projects", until: "hidden-names" },
   {
     match: /(?<![A-Za-z0-9])app\.infinitary\.secrets\.approve/g,
     why: "the secrets policy's id on Linux",
     until: "hidden-names",
   },
   {
-    match: /Infinitary( Dev)?\.exe\b|MacOS\/Infinitary( Dev)?|(mac-universal|Application Support|Applications)\/Infinitary( Dev)?|Infinitary Dev\b|Infinitary (Safe Storage|Local Dev|Unlock)/g,
+    match: /Infinitary( Dev)?\.exe\b|MacOS\\?\/Infinitary( Dev)?|(mac-universal|Application Support|Applications)\/Infinitary( Dev)?|Infinitary Dev\b|Infinitary (Safe Storage|Local Dev|Unlock)/g,
     why: "the installed program, its folders and its keychain labels",
+    until: "hidden-names",
+  },
+  {
+    // Its process list, its bundle's files, and the system log's name for it.
+    match: /\bInfinitary (Helper( \([A-Za-z]+\))?|Background)(?=[."'`) \\,]|$)|\bInfinitary(?= or Infinitary Helper)|(?<=\bprogram: ")Infinitary(?=")|(?<=CFBundleExecutable<\/key><string>)Infinitary\b|(?<=<-)Infinitary(?=\[)|"Infinitary"(?=, "Infinitary Background")|(?<=\bown copy", ")Infinitary(?=")/gm,
+    why: "the installed Mac app's programs, as its bundle and the system name them",
     until: "hidden-names",
   },
   {
@@ -150,7 +156,7 @@ export const KEPT: readonly KeptName[] = [
     until: "hidden-names",
   },
   {
-    match: /[Ii]nfinitary-(\$\{*\s*[A-Za-z_]|<|\{|"|v?\d|VERSION|\*|alpha\b|v\b|bin\b)[^\s"'`]*|infinitary-(updates|builds)\.json|infinitary\.(deb|rpm|AppImage|desktop|apk|png|mobileconfig)\b/g,
+    match: /[Ii]nfinitary-(setup\.|universal\.|\(\.|\.\*|\$\{*\s*[A-Za-z_]|<|\{|"|v?\d|VERSION|\*|alpha\b|v\b|bin\b)[^\s"'`]*|infinitary-(updates|builds)\.json|infinitary\.(deb|rpm|AppImage|desktop|apk|png|mobileconfig)\b/g,
     why: "a release's file and tag names, which installed copies ask for by name",
     until: "hidden-names",
   },
@@ -222,7 +228,7 @@ export const KEPT: readonly KeptName[] = [
     until: "hidden-names",
   },
   {
-    match: /(?<=[A-Z]:\\[^"'`\n]{0,60})Infinitary(?=\\)|(?<=\bWINDOWS_PROGRAM_DATA, "|\(named, "|"MacOS", "|program-"\), "|join\(dir, ")Infinitary(?=")|(?<=(executableName|productName): )Infinitary$|(?<=parsed\.productName\)\.toBe\(")Infinitary(?=")|(?<=EXPECTED_EXECUTABLE=")Infinitary(?=")|(?<="ShipIt" OR process == ")Infinitary(?=")/gm,
+    match: /(?<=[A-Z]:\\[^"'`\n]{0,60})Infinitary(?=\\|["'`])|(?<=\$\{parent\}\\\\|\bpolicies\("HKEY_[A-Z_]+", ("Microsoft", )?")Infinitary(?=["`])|(?<=\bWINDOWS_PROGRAM_DATA, "|\(named, "|"MacOS", "|program-"\), "|join\(dir, ")Infinitary(?=")|(?<=(executableName|productName): )Infinitary$|(?<=parsed\.productName\)\.toBe\(")Infinitary(?=")|(?<=EXPECTED_EXECUTABLE=")Infinitary(?=")|(?<="ShipIt" OR process == ")Infinitary(?=")/gm,
     why: "the installed program's file and folder, and the folder an administrator's policy is read from",
     until: "hidden-names",
   },
@@ -283,7 +289,7 @@ export const RENAMED: readonly RegExp[] = [
   // The window's API: window.infinitary, (window as Page).infinitary, and where it is defined or stood in for.
   /(?<=\b(window|globalThis)\)?\??\.|\)\??\.)infinitary\b(?![/-])/g,
   /(?<=(\b(window|globalThis), |\bexposeInMainWorld\()")infinitary(?=")/g,
-  /(?<=\bstubGlobal\("window", \{ |\bas (unknown as )?\{ )infinitary\b/g,
+  /(?<=\bstubGlobal\("window", \{ |\bwindow = \{ |\bas (unknown as )?\{ )infinitary\b/g,
   /\binfinitary(?=\??: (FirstmateApi|unknown|typeof |Partial<|\{( [a-z][A-Za-z]*: |$)))/gm,
   /(?<=\bWindow\[")infinitary(?="\])|(?<=\bbridge\.)infinitary\b/g,
   // A test's own stand-in for that API, kept in a variable of its name.
@@ -292,6 +298,8 @@ export const RENAMED: readonly RegExp[] = [
   /mcp_+infinitary(_+|\b)|\binfinitary_+(?=[a-z])|\binfinitary\/(?=report|[a-z]+_[a-z]+\b)/g,
   /infinitary-(design|env|code-names|rename|two-spellings|reads-both-names|one-time-move|repository-move|apps-move-docs|work-folder-move|status|run|link|command|labs-signed)\b/g,
   /infinitary\.(org-telemetry|usage-report|task|role|computer|browser|harness|cost|work_kind|shell|heartbeat|audit|policy|error|version|versionName|versionCode|signWith|report|integration|note_progress)\b/g,
+  // An audit record's name, and a password run's scratch folder.
+  /\binfinitary\.(?=\$\{event\.name\})|(?<=")infinitary-p-(?=")/g,
   /infinitary\.(catalog|iosFixtures|designFixtures|checks)\b/g,
   /infinitary(?=[A-Z])/g,
   // Slugs of headings, notes and pages: "remove-infinitary", "the-addresses-of-infinitarys-own-...".
@@ -367,8 +375,12 @@ const SHORT: readonly RegExp[] = [
   /(?<![A-Za-z0-9])inf(?=[A-Z][a-z])/g,
   // inf/branch-name, refs/heads/inf/
   /(?<![A-Za-z0-9_-])inf(?=\/(?:[a-z0-9$<{*(]|["'`\s]|$))/gm,
+  // The same in an address or a pattern: branch=inf%2Fmeter, /^inf\//
+  /(?<=%2F|=)inf(?=%2F)|(?<=\^)inf(?=\\\/)/g,
   // window.inf, inf.action(...)
-  /(?<=\b(?:window|globalThis)\??\.)inf\b/g,
+  /(?<=\b(?:window|globalThis|win)\??\.)inf\b/g,
+  // A test's stand-in for the bridge: Window & { inf: unknown }, { inf: { action, state } }
+  /(?<=^ +)inf(?=: (?:unknown;|\{\n +(?:action\b|\/\/ Activity is its own tab)))/gm,
   // (window as { inf?: Bridge }).inf, (window).inf, /inf\.stage/
   /(?<=\)\.)inf\b|(?<=\{ )inf(?=\??: )|(?<=\bconst )inf(?= = (?:await|\(window) )|(?<![A-Za-z0-9_$/-])inf(?=\\+\.(?:action|stage)\b)/g,
   /(?<![A-Za-z0-9_$/-])inf(?=\??\.(?:action|stage|expand|expanded|subscribe|picture|data|onTheme|fetch|onState|birthState|theme|state|store|onStore|name|id|version)\b)/g,

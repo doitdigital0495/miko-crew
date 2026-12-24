@@ -36,7 +36,7 @@ function fakeWindow() {
     plugins: { read: vi.fn(async () => board(1)) },
     events: { on: () => () => {} },
   };
-  (globalThis as unknown as { window: unknown }).window = { infinitary: firstmate };
+  (globalThis as unknown as { window: unknown }).window = { mikocrew: firstmate };
   return {
     firstmate,
     pushBoard: (next: TaskBoard) => {

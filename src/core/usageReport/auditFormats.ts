@@ -71,7 +71,7 @@ export function orgAuditBodies(
  * every harness; every other event under Miko Crew's.
  */
 function bodyName(event: AuditEvent): string {
-  return event.name === "shell.command" ? "claude_code.tool_result" : `infinitary.${event.name}`;
+  return event.name === "shell.command" ? "claude_code.tool_result" : `mikocrew.${event.name}`;
 }
 
 function eventName(event: AuditEvent): string {

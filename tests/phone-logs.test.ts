@@ -54,7 +54,7 @@ describe("the native gate's pre-failure log", () => {
     const log = await observing;
     onLine.mockClear();
     const reading =
-      "2026-10-24 16:41:17.302 F  Miko Crew[7496:f94e] [com.apple.UIKit:KeyboardTaskQueue] -[UIKeyboardTaskQueue _lockWhenReadyForMainThread] Keyboard queue task timeout detected";
+      "2026-10-24 16:41:17.302 F  MikoCrew[7496:f94e] [com.apple.UIKit:KeyboardTaskQueue] -[UIKeyboardTaskQueue _lockWhenReadyForMainThread] Keyboard queue task timeout detected";
     child.stdout.write(reading.slice(0, 80));
     expect(onLine).not.toHaveBeenCalled();
     child.stdout.write(`${reading.slice(80)}\n`);

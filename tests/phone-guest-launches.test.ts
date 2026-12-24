@@ -8,17 +8,17 @@ import { phoneGuestJourneyFinished, phoneGuestLaunches } from "./helpers/phoneGu
 const healthyCreation =
   "2026-10-30 19:59:13.453 Df runningboardd[5854:5d53] [com.apple.runningboard:job] Creating and launching job for: extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7003)>[uuid:B931253F-56DC-47A0-8A61-91551565C96C]";
 const healthyRequest =
-  '2026-10-30 19:59:13.444 I  Miko Crew[7003:7b5a] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7003)>[uuid:B931253F-56DC-47A0-8A61-91551565C96C]; "(null)">';
+  '2026-10-30 19:59:13.444 I  MikoCrew[7003:7b5a] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7003)>[uuid:B931253F-56DC-47A0-8A61-91551565C96C]; "(null)">';
 const healthyResponse =
   "2026-10-30 19:59:13.488 I  runningboardd[5854:5d53] [com.apple.runningboard:process] Process: [extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7003)>[uuid:B931253F-56DC-47A0-8A61-91551565C96C]:7068] with pid: 7068; launch assertion: 5854-7003-924";
 const delayedRequest =
-  '2026-10-30 20:01:14.206 I  Miko Crew[7003:892c] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7003)>[uuid:20B620ED-ACC2-49EE-A192-1E91AF3E4085]; "(null)">';
+  '2026-10-30 20:01:14.206 I  MikoCrew[7003:892c] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7003)>[uuid:20B620ED-ACC2-49EE-A192-1E91AF3E4085]; "(null)">';
 const delayedCreation =
   "2026-10-30 20:01:14.208 Df runningboardd[5854:8930] [com.apple.runningboard:job] Creating and launching job for: extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7003)>[uuid:20B620ED-ACC2-49EE-A192-1E91AF3E4085]";
 const delayedResponse =
   "2026-10-30 20:03:39.375 I  runningboardd[5854:8930] [com.apple.runningboard:process] Process: [extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7003)>[uuid:20B620ED-ACC2-49EE-A192-1E91AF3E4085]:7402] with pid: 7402; launch assertion: 5854-7003-1188";
 const queuedRequest =
-  '2026-10-30 20:01:20.725 I  Miko Crew[7003:78fa] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7003)>[uuid:D0FC68E7-36F3-4754-98D2-27DF12ED95C7]; "(null)">';
+  '2026-10-30 20:01:20.725 I  MikoCrew[7003:78fa] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7003)>[uuid:D0FC68E7-36F3-4754-98D2-27DF12ED95C7]; "(null)">';
 const otherResponse =
   "2026-10-30 19:59:17.050 I  runningboardd[5855:579b] [com.apple.runningboard:process] Process: [extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7021)>[uuid:997A5479-AA31-4FB0-B074-18D2FA31D4A9]:7096] with pid: 7096; launch assertion: 5855-7021-963";
 const failed = "Test Case '-[MikoCrewUITests.PhoneJourney testCards]' failed (353.667 seconds).";

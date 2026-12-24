@@ -211,7 +211,7 @@ describe("an earlier journey proof across a rebase (scripts/journey-status.ts)",
       { GITHUB_REF_NAME: "1/merge", GITHUB_HEAD_REF: "miko/meter", CHANGE_HEAD: head },
     );
     expect(ran.code).toBe(0);
-    expect(ran.asked.some((url) => url.includes("branch=inf%2Fmeter"))).toBe(true);
+    expect(ran.asked.some((url) => url.includes("branch=miko%2Fmeter"))).toBe(true);
     expect(ran.posted).toEqual([
       {
         sha: head,

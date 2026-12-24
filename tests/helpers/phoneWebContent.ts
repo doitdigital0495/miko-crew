@@ -8,7 +8,7 @@ export function phoneWebContentStartup() {
   return {
     receive(line: string) {
       const app =
-        /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d+)\s+\w+\s+Miko Crew\[(\d+):[^\]]+\] (.*)$/.exec(
+        /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d+)\s+\w+\s+MikoCrew\[(\d+):[^\]]+\] (.*)$/.exec(
           line,
         );
       if (!app) return;

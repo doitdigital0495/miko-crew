@@ -76,7 +76,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     const made = vi
       .mocked(mkdtempSync)
       .mock.results.flatMap((result) =>
-        result.type === "return" && basename(String(result.value)).startsWith("infinitary-p-")
+        result.type === "return" && basename(String(result.value)).startsWith("miko-crew-p-")
           ? [String(result.value)]
           : [],
       );

@@ -9,7 +9,7 @@ import {
 // INF-1941: the iPad request and process metadata from run 41045456509's
 // simulator log and samples. The old capture's simctl lookup missed this stall.
 const request =
-  '2026-10-30 11:24:16.392 I  Miko Crew[7375:a2b8] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7375)>[uuid:B9E19B0F-2393-451A-904D-9EDC8483465B]; "(null)">';
+  '2026-10-30 11:24:16.392 I  MikoCrew[7375:a2b8] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7375)>[uuid:B9E19B0F-2393-451A-904D-9EDC8483465B]; "(null)">';
 const submitted =
   "2026-10-30 11:27:49.247 Df runningboardd[5950:8143] [com.apple.runningboard:job_oversize] 'B9E19B0F-2393-451A-904D-9EDC8483465B' Submitting extension job properties (host PID 7375, path file:///WebContentExtension.appex/com.apple.WebKit.WebContent):";
 const simulator = "829AD587-332A-4261-8A34-AA381B9CE6D3";

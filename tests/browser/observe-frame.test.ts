@@ -72,7 +72,7 @@ const detailOf = (session: ObserveSessionSummary, of: ObserveTurn[]): ObserveSes
 type Callback = (value: unknown) => void;
 /** The frame's world as this test plays the host: each read's newest callback, and the one it replaced for a session. */
 type ObserveWindow = Window & {
-  inf: unknown;
+  miko: unknown;
   callbacks: Record<string, Callback>;
   oldDetail: Callback | undefined;
 };
@@ -140,7 +140,7 @@ beforeEach(async () => {
   await loaded;
   const win = view();
   win.callbacks = {};
-  win.inf = {
+  win.miko = {
     subscribe(read: string, _args: unknown, onNext: Callback) {
       if (read === "observe.session") win.oldDetail = win.callbacks[read];
       win.callbacks[read] = onNext;

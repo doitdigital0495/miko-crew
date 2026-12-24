@@ -34,7 +34,8 @@ export function toolNameOf(update: Record<string, unknown>, own: ReadonlySet<str
   for (const candidate of [title, raw?.name, raw?.tool, raw?.toolName]) {
     if (typeof candidate !== "string") continue;
     if (own.has(candidate)) return candidate;
-    if (!/infinitary/i.test(candidate)) continue;
+    // The server's name in this version or, in a conversation begun before it, the one before.
+    if (!/mikocrew|infinitary/i.test(candidate)) continue;
     const named = names.find(
       (name) => /[/_:.]$/.test(candidate.slice(0, -name.length)) && candidate.endsWith(name),
     );

@@ -37,7 +37,7 @@ function throwawayKey(): { parent: string; key: string; location: string } {
   root = `SOFTWARE\\MikoCrewPolicyCheck-${randomUUID()}`;
   const parent = `${root}\\Policies`;
   execFileSync(REG, ["add", `HKCU\\${parent}`, "/f", "/reg:64"]);
-  const key = `${parent}\\Miko Crew`;
+  const key = `${parent}\\Infinitary`;
   return { parent, key, location: `HKEY_CURRENT_USER\\${key}` };
 }
 

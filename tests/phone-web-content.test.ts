@@ -6,13 +6,13 @@ import { phoneWebContentStartup } from "./helpers/phoneWebContent";
 // WebKit's own launch duration exceeded the failed body wait's 200-second cap.
 // Keep only the startup records needed by this reader, not the run's private paths.
 const request =
-  '2026-10-29 23:21:25.922 I  Miko Crew[6999:83b1] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):6999)>[uuid:8329BFBE-882D-40B5-9D62-52CD90954252]; "(null)">';
+  '2026-10-29 23:21:25.922 I  MikoCrew[6999:83b1] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):6999)>[uuid:8329BFBE-882D-40B5-9D62-52CD90954252]; "(null)">';
 const launched =
-  "2026-10-29 23:24:48.649 F  Miko Crew[6999:81f3] [com.apple.WebKit:Process] WebContent process (0x1260b00c0) took 202.786854 seconds to launch";
+  "2026-10-29 23:24:48.649 F  MikoCrew[6999:81f3] [com.apple.WebKit:Process] WebContent process (0x1260b00c0) took 202.786854 seconds to launch";
 const child =
   "2026-10-29 23:24:48.585 Df com.apple.WebKit.WebContent[7049:9387] [com.apple.extensionkit:default] Extension `com.apple.WebKit.WebContent` of type: `libXPCService` launched.";
 const forwarded =
-  "2026-10-29 23:24:50.131 Df Miko Crew[6999:81f3] [com.apple.WebKit:Process] WebContent[7049] WebProcess::platformInitializeWebProcess";
+  "2026-10-29 23:24:50.131 Df MikoCrew[6999:81f3] [com.apple.WebKit:Process] WebContent[7049] WebProcess::platformInitializeWebProcess";
 
 const report = (...lines: string[]) => {
   const startup = phoneWebContentStartup();

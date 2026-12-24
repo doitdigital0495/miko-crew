@@ -314,7 +314,7 @@ describe("the update targets writer", () => {
     for (const conflicting of [
       publication("stable", "0.1.25", { sha256: SHA_B }),
       publication("stable", "0.1.25", { sourceCommit: OTHER_COMMIT }),
-      publication("stable", "0.1.25", { assetName: "Miko Crew-universal.zip" }),
+      publication("stable", "0.1.25", { assetName: "Infinitary-universal.zip" }),
     ]) {
       expect(() => advance(first, conflicting)).toThrow(/a published version's bytes never change/);
     }

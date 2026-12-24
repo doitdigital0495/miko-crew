@@ -736,7 +736,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
       "Contents/MacOS/Infinitary",
       "Contents/MacOS/Infinitary Background",
       "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
-      "Contents/Frameworks/MikoCrew Helper.app/Contents/MacOS/Infinitary Helper",
+      "Contents/Frameworks/Infinitary Helper.app/Contents/MacOS/Infinitary Helper",
       `${unpacked}/better-sqlite3/build/Release/better_sqlite3.node`,
       // F14: no Claude client ships, so none may pass as single-arch.
       `${unpacked}/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude`,
@@ -768,7 +768,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>com.getinfinitary.infinitary</string>
-<key>CFBundleExecutable</key><string>Miko Crew</string>
+<key>CFBundleExecutable</key><string>Infinitary</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>1.2.3</string>
 </dict></plist>
@@ -802,7 +802,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
     const main = join(contents, "MacOS", "Infinitary");
     execFileSync("lipo", ["-create", ...addons, "-output", main]);
     chmodSync(main, 0o755);
-    const background = join(contents, "MacOS", "Miko Crew Background");
+    const background = join(contents, "MacOS", "Infinitary Background");
     writeFileSync(background, readFileSync(main));
     chmodSync(background, 0o755);
     return app;
@@ -877,7 +877,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
     const result = verifyApp(app);
     expect(result.status).toBe(1);
     expect(result.stderr).toMatch(
-      /^verify-app: single-arch Mach-O outside mac\.x64ArchFiles: .*\/Contents\/MacOS\/MikoCrew Background \(/m,
+      /^verify-app: single-arch Mach-O outside mac\.x64ArchFiles: .*\/Contents\/MacOS\/Infinitary Background \(/m,
     );
   });
 
@@ -967,14 +967,14 @@ describe("verify-app and the git helper", () => {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>com.getinfinitary.infinitary</string>
-<key>CFBundleExecutable</key><string>Miko Crew</string>
+<key>CFBundleExecutable</key><string>Infinitary</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>1.2.3</string>
 </dict></plist>
 `,
       );
       writeFileSync(join(contents, "Resources", "app.asar"), "");
-      for (const file of ["Miko Crew", "Miko Crew Background"]) {
+      for (const file of ["Infinitary", "Infinitary Background"]) {
         const executable = join(contents, "MacOS", file);
         writeFileSync(executable, "#!/bin/sh\n");
         chmodSync(executable, 0o755);

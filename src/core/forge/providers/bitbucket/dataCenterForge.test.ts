@@ -486,7 +486,7 @@ describe("Bitbucket Data Center pull requests", () => {
   describe("who marking a draft ready reaches", () => {
     const person = (slug: string) => ({ name: slug, slug, displayName: slug });
     const DEFAULTS =
-      "/rest/default-reviewers/1.0/projects/PRJ/repos/app/reviewers?sourceRepoId=42&targetRepoId=42&sourceRefId=refs%2Fheads%2Finf%2Fexport&targetRefId=refs%2Fheads%2Fmain";
+      "/rest/default-reviewers/1.0/projects/PRJ/repos/app/reviewers?sourceRepoId=42&targetRepoId=42&sourceRefId=refs%2Fheads%2Fmiko%2Fexport&targetRefId=refs%2Fheads%2Fmain";
     const read = async (reviewers: unknown[], defaults: () => Response) => {
       const { fetcher } = server({
         [`GET ${REPO}/pull-requests/7`]: () =>

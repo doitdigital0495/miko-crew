@@ -71,7 +71,7 @@ describe("a computer whose home moved to Miko Crew", () => {
     const at = await world({
       kept: true,
       speaks: "inf",
-      app: bundle("Miko Crew's own copy", "Miko Crew"),
+      app: bundle("Miko Crew's own copy", "Infinitary"),
     });
     const kept = join(at.dataDir, "app", "Firstmate 3000.app");
     const { context, asked } = inBackground(at.dataDir);
@@ -116,7 +116,7 @@ describe("a computer whose home moved to Miko Crew", () => {
     const at = await world({
       kept: true,
       speaks: "inf",
-      app: bundle("Miko Crew's own copy", "Miko Crew"),
+      app: bundle("Miko Crew's own copy", "Infinitary"),
     });
     const kept = join(at.dataDir, "app", "Firstmate 3000.app");
     const label = workLabelOf("inf", "release");
@@ -143,7 +143,7 @@ describe("a computer whose home moved to Miko Crew", () => {
     const at = await world({
       kept: true,
       speaks: "inf",
-      app: bundle("Miko Crew's own copy", "Miko Crew"),
+      app: bundle("Miko Crew's own copy", "Infinitary"),
       inDataFolder: true,
     });
     writeFileSync(join(at.dataDir, "work.log"), "a note\n");
@@ -195,7 +195,7 @@ describe("a computer whose home moved to Miko Crew", () => {
     const at = await world({
       kept: true,
       speaks: "inf",
-      app: bundle("Miko Crew's own copy", "Miko Crew"),
+      app: bundle("Miko Crew's own copy", "Infinitary"),
       inDataFolder: true,
       waitMs: 300,
     });
@@ -483,7 +483,7 @@ describe("a computer whose update brought a copy that does not start", () => {
     const at = await world({
       kept: true,
       speaks: "inf",
-      app: bundle("Miko Crew's own copy", "Miko Crew"),
+      app: bundle("Miko Crew's own copy", "Infinitary"),
       waitMs: 200,
     });
     const { context, loggedOut } = standInBackground(at.dataDir);
@@ -509,7 +509,7 @@ describe("a computer whose update brought a copy that does not start", () => {
     const at = await world({
       kept: true,
       speaks: "inf",
-      app: bundle("Miko Crew's own copy", "Miko Crew"),
+      app: bundle("Miko Crew's own copy", "Infinitary"),
       waitMs: 200,
     });
     const { context, asked } = standInBackground(at.dataDir);

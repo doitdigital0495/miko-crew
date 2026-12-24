@@ -200,7 +200,7 @@ describe("leftovers on a computer that runs work", () => {
       .toEqual([
         `Mac mini keeps a leftover working copy, because its work could not be saved on this computer first: ${branch}.`,
       ]);
-    expect(branch).toMatch(/^inf\//);
+    expect(branch).toMatch(/^miko\//);
     expect(at.holds()).toEqual({ tasks: ["t-stays"], workingCopies: ["t-stays"] });
     expect(await git(work, ["rev-parse", "HEAD"])).toBe(tip);
 

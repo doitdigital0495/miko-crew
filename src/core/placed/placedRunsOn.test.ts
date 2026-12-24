@@ -275,7 +275,7 @@ describe("a task's own Runs on", () => {
       shape: { runs_on_ask: "Mac mini" },
     });
     expect(crewmate).not.toBe("queued");
-    await expect.poll(() => home.tasks.get(taskId)?.branch).toMatch(/^inf\//);
+    await expect.poll(() => home.tasks.get(taskId)?.branch).toMatch(/^miko\//);
     expect(home.tasks.get(taskId)).toMatchObject({
       status: "active",
       deviceId: at.deviceId,
@@ -312,7 +312,7 @@ describe("a task's own Runs on", () => {
       shape: { runs_on_ask: at.deviceId },
     });
     expect(crewmate).not.toBe("queued");
-    await expect.poll(() => home.tasks.get(taskId)?.branch).toMatch(/^inf\//);
+    await expect.poll(() => home.tasks.get(taskId)?.branch).toMatch(/^miko\//);
     expect(home.tasks.get(taskId)).toMatchObject({
       status: "active",
       deviceId: at.deviceId,

@@ -91,7 +91,7 @@ export function capturePhoneWebStacks({
         if (state.pid) extensions.set(state.pid, { ...state, pid: state.pid });
       }
       const request =
-        / Miko Crew\[(\d+):[^\]]+\] \[com\.apple\.runningboard:general\] Sending launch request: <RBSLaunchRequest\| extension<com\.apple\.WebKit\.(?:WebContent|GPU)\[config:[^\]]+\]\(\(null\):(\d+)\)>\[uuid:([^\]]+)\]/.exec(
+        / MikoCrew\[(\d+):[^\]]+\] \[com\.apple\.runningboard:general\] Sending launch request: <RBSLaunchRequest\| extension<com\.apple\.WebKit\.(?:WebContent|GPU)\[config:[^\]]+\]\(\(null\):(\d+)\)>\[uuid:([^\]]+)\]/.exec(
           line,
         );
       const id = request?.[3];
@@ -109,7 +109,7 @@ export function capturePhoneWebStacks({
         );
       }
       const render =
-        / Miko Crew\[(\d+):[^\]]+\] \[com\.apple\.WebKit:RemoteLayerBuffers\] WebContent\[(\d+)\] \[renderingBackend=\d+\] RemoteRenderingBackendProxy::didBecomeUnresponsive$/.exec(
+        / MikoCrew\[(\d+):[^\]]+\] \[com\.apple\.WebKit:RemoteLayerBuffers\] WebContent\[(\d+)\] \[renderingBackend=\d+\] RemoteRenderingBackendProxy::didBecomeUnresponsive$/.exec(
           line,
         );
       if (render) {

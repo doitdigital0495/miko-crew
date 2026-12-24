@@ -73,7 +73,7 @@ function framesRead(socket: Recorded, parts: boolean, pieces = socket.pieces.len
 
 const push = (seq: number, channel: string, bytes: number) => ({
   text: JSON.stringify({ t: "push", seq, channel, payload: "p".repeat(bytes) }),
-  about: { seq, channel, spelling: "inf" } as FrameAbout,
+  about: { seq, channel, spelling: "miko" } as FrameAbout,
 });
 const result = (id: number, bytes: number) => ({
   text: JSON.stringify({ t: "result", id, ok: true, value: "r".repeat(bytes) }),
@@ -401,8 +401,8 @@ describe("the order the outbox writes frames in", () => {
     for (const live of lives) out.send(live, undefined, "live");
     socket.answerAll();
     expect(Buffer.byteLength(read.text)).toBe(342);
-    expect(Buffer.byteLength(lives[0] as string)).toBe(87);
-    // 342 B lets three 87 B frames by, and not a fourth.
+    expect(Buffer.byteLength(lives[0] as string)).toBe(88);
+    // 342 B lets three 88 B frames by, and not a fourth.
     const passing = 3;
     expect(framesRead(socket, true)).toEqual([
       begun.text,
@@ -705,7 +705,7 @@ describe("the outbox's order over every sequence of sends and answers", () => {
           payload: tag.padEnd(step.bytes, "."),
         });
         sent.push({ text, seq, channel: step.channel });
-        out.send(text, undefined, { seq, channel: step.channel, spelling: "inf" });
+        out.send(text, undefined, { seq, channel: step.channel, spelling: "miko" });
         continue;
       }
       if (step.kind !== "frame") continue;

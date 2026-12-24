@@ -293,7 +293,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
             }
           : {}),
         project: true,
-        projectName: "Miko Crew",
+        projectName: "MikoCrew",
         followups: step.turn.kind === "proposer" || step.turn.kind === "picks",
         tasks: crewmate
           ? {

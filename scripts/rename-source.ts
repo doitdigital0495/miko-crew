@@ -82,6 +82,8 @@ export function newName(name: string, given: string, after: string, path: string
     if (/^\.(xcodeproj|xcscheme|xcworkspace|swift|entitlements|app|ipa|xctest|xcarchive)\b/.test(after)) return JOINED;
     if (/^-[a-z]/.test(after) && !/[/-]$/.test(before)) return MARK;
     if (/^[-_][A-Za-z0-9$]/.test(after)) return "Miko-Crew";
+    // A phone's own process in its system log, and its program in the app's bundle.
+    if (/^\\?\[[\d\\(]/.test(after) || /\.app\/$/.test(before)) return JOINED;
     if (isJoinedAlone(path, before, after)) return JOINED;
     return MARK;
   }
@@ -96,7 +98,7 @@ export function newName(name: string, given: string, after: string, path: string
 /** The iPhone app's target, scheme or process, or a user agent, by its bare name. */
 function isJoinedAlone(path: string, before: string, after: string): boolean {
   if (/\.(pbxproj|xcscheme)$/.test(path)) return true;
-  if (/(\bprocess == \\*|eventMessage CONTAINS \\*|PHONE_APP_PROCESS = |header\[2\] === |userAgent: )["']$/.test(before))
+  if (/(\bprocess == \\*|eventMessage CONTAINS \\*|PHONE_APP_PROCESS = |header\[2\] === |userAgent: |projectName: )["']$/.test(before))
     return true;
   return (
     /^(scripts|\.github|tests|ios)\//.test(path) &&

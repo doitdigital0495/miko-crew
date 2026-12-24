@@ -939,9 +939,9 @@ describe("a window opened beside a run", () => {
 
     // The pipe's name follows the folder, whatever its letters' case.
     it("names the pipe after the folder, whatever its letters' case", () => {
-      expect(commandPipe("C:\\Users\\a\\Miko Crew")).toBe(commandPipe("c:\\users\\A\\infinitary"));
-      expect(commandPipe("C:\\Users\\a\\Miko Crew")).not.toBe(
-        commandPipe("C:\\Users\\b\\Miko Crew"),
+      expect(commandPipe("C:\\Users\\a\\Infinitary")).toBe(commandPipe("c:\\users\\A\\infinitary"));
+      expect(commandPipe("C:\\Users\\a\\Infinitary")).not.toBe(
+        commandPipe("C:\\Users\\b\\Infinitary"),
       );
     });
   });

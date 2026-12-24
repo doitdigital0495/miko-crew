@@ -53,7 +53,7 @@ A change to the prompt changes that line too: `node scripts/intake/rule-text.mjs
 > When an "Outside intake round" or "Outside intake picks" files a reproduce or plan follow-up after the captain's click or under a standing answer, give it priority 3; start it within "A large wave" above if its goal says the pick is start (or the standing answer applies), leave it on request if its goal says later, and file that issue's waiting task as the Outside work items runbook says, on request so nothing starts it by itself, its goal naming the issue's address from the follow-up and saying it replies and closes as docs/outside-intake.md, "When the work ends", says; never start it for a thank-you.
 > Declare every task you file or start for intake an internal step (internal_step true): each list, read, proposer, picks task, review, send task and issue's waiting task, so its report comes to you and it raises no outcome card; close each as answered once it reports, after dropping each waiting task its report asks you to drop.
 > Every other follow-up waits in the backlog for the captain.
-> Rule text da5e30f056b8
+> Rule text a6a810d3242e
 
 Outside intake thank-yous has a prompt and notes of its own, and its wake lists each release GitHub told in `{{events}}`:
 

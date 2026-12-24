@@ -678,7 +678,7 @@ describe("the signed channel workflow", () => {
         "an altered zip",
         (dir: string) =>
           writeFileSync(join(dir, "zip", `Infinitary-${version}-universal.zip`), "altered"),
-        /zip\/Miko Crew-.* is not the file the signing job checked/,
+        /zip\/Infinitary-.* is not the file the signing job checked/,
       ],
       [
         "an altered image",
@@ -689,7 +689,7 @@ describe("the signed channel workflow", () => {
       [
         "a missing image",
         (dir: string) => rmSync(join(dir, "dmg", `Infinitary-${version}-mac-universal.dmg`)),
-        /missing \["dmg\/Miko Crew-.*-mac-universal\.dmg"\]/,
+        /missing \["dmg\/Infinitary-.*-mac-universal\.dmg"\]/,
       ],
       [
         "an extra file",
@@ -1194,7 +1194,7 @@ describe("the signed channel workflow", () => {
       expect(uploaded.results["windows-file"]?.status).toBe(0);
       expect(uploaded.results.adopt?.status).not.toBe(0);
       expect(uploaded.results.adopt?.stderr).toMatch(
-        /cloudflare holds Miko Crew-.*-windows-x64-setup\.exe with sha256 [0-9a-f]{64}, not the [0-9a-f]{64} this run's Windows check built and checked/,
+        /cloudflare holds Infinitary-.*-windows-x64-setup\.exe with sha256 [0-9a-f]{64}, not the [0-9a-f]{64} this run's Windows check built and checked/,
       );
       expect(uploaded.results.private).toBeUndefined();
       expect(uploaded.results.upload).toBeUndefined();
@@ -1212,7 +1212,7 @@ describe("the signed channel workflow", () => {
       expect(uploaded.results["windows-file"]?.status).toBe(0);
       expect(uploaded.results.adopt?.status).not.toBe(0);
       expect(uploaded.results.adopt?.stderr).toMatch(
-        /cloudflare holds Miko Crew-.*-windows-x64\.zip with sha256 [0-9a-f]{64}, not the [0-9a-f]{64} this run's Windows check built and checked/,
+        /cloudflare holds Infinitary-.*-windows-x64\.zip with sha256 [0-9a-f]{64}, not the [0-9a-f]{64} this run's Windows check built and checked/,
       );
       expect(uploaded.results.private).toBeUndefined();
       expect(places.published(recordRepository, tag)).toBeNull();
@@ -1261,7 +1261,7 @@ describe("the signed channel workflow", () => {
       const uploaded = uploadAfterChecks(produced, consumed, places, { windows: "altered" });
       expect(uploaded.results["windows-file"]?.status).not.toBe(0);
       expect(uploaded.results["windows-file"]?.stderr).toMatch(
-        /Miko Crew-.*-windows-x64-setup\.exe has sha256 [0-9a-f]{64}, not the [0-9a-f]{64} the windows job built and checked/,
+        /Infinitary-.*-windows-x64-setup\.exe has sha256 [0-9a-f]{64}, not the [0-9a-f]{64} the windows job built and checked/,
       );
       expect(uploaded.results.private).toBeUndefined();
       expect(places.published(recordRepository, tag)).toBeNull();
@@ -1275,7 +1275,7 @@ describe("the signed channel workflow", () => {
       const uploaded = uploadAfterChecks(produced, consumed, places, { windowsZip: "altered zip" });
       expect(uploaded.results["windows-file"]?.status).not.toBe(0);
       expect(uploaded.results["windows-file"]?.stderr).toMatch(
-        /Miko Crew-.*-windows-x64\.zip has sha256 [0-9a-f]{64}, not the [0-9a-f]{64} the windows job built and checked/,
+        /Infinitary-.*-windows-x64\.zip has sha256 [0-9a-f]{64}, not the [0-9a-f]{64} the windows job built and checked/,
       );
       expect(uploaded.results.private).toBeUndefined();
       expect(places.published(recordRepository, tag)).toBeNull();

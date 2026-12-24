@@ -7,7 +7,6 @@
  * session's orders, the lane, the wakes and the kept merge's hold.
  */
 
-import { FIRST_SPELLING } from "@shared/codeNames";
 import { CONNECTION_MAX_FRAME_BYTES } from "@shared/connection";
 import type { SummaryPoint } from "@shared/summaryPoint";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -736,7 +735,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
       framedPlaced(h.taskId, frames, {
         compaction: () => summaryCompaction(point),
         home,
-        spelling: FIRST_SPELLING,
+        spelling: "inf",
       }),
     );
     expect(held()).not.toContain("too long for the order that would carry them now");

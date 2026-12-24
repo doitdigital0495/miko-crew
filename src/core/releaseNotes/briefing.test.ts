@@ -315,7 +315,7 @@ describe("the star ask", () => {
     const panel =
       /<div class="miko-panel" data-star-ask=""[^>]*>.*?<\/a><\/div>/.exec(body)?.[0] ?? "";
     expect(text(panel)).toBe(
-      "Open sourceMikoCrew is open source. If you find it useful, a star on GitHub helps more people discover it.Star on GitHub",
+      "Open sourceMiko Crew is open source. If you find it useful, a star on GitHub helps more people discover it.Star on GitHub",
     );
     expect(panel).toContain('<a href="https://github.com/infinitary-labs/infinitary-apps"');
     const at = body.indexOf(panel);

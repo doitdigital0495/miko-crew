@@ -197,7 +197,7 @@ describe("the Windows app zip on every release", () => {
           dmg: { asset: `Infinitary-${version}-mac-universal.dmg`, sha256, size: 1 },
           windows: { asset: installerName, sha256, size: 1 },
         },
-        windowsZip: { asset: "Miko Crew-setup.zip", sha256 },
+        windowsZip: { asset: "Infinitary-setup.zip", sha256 },
       }),
     ).toThrow("does not describe");
   });

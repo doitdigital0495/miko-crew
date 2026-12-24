@@ -5,9 +5,9 @@ import { writeFileSync } from "node:fs";
 
 // Recorded WebKit readings from run 40952227386, attempt 2 (INF-1888).
 export const launched =
-  "2026-10-29 23:24:48.649 F  Miko Crew[6999:81f3] [com.apple.WebKit:Process] WebContent process (0x1260b00c0) took 202.786854 seconds to launch";
+  "2026-10-29 23:24:48.649 F  MikoCrew[6999:81f3] [com.apple.WebKit:Process] WebContent process (0x1260b00c0) took 202.786854 seconds to launch";
 const forwarded =
-  "2026-10-29 23:24:50.131 Df Miko Crew[6999:81f3] [com.apple.WebKit:Process] WebContent[7049] WebProcess::platformInitializeWebProcess\n";
+  "2026-10-29 23:24:50.131 Df MikoCrew[6999:81f3] [com.apple.WebKit:Process] WebContent[7049] WebProcess::platformInitializeWebProcess\n";
 const [mode, receipt] = process.argv.slice(2);
 if (mode === "large") {
   // Repeat an actual log row past this Node runtime's string ceiling, without

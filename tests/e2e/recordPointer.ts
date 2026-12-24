@@ -66,7 +66,7 @@ export async function mountPointerRecord(page: Page): Promise<TaskDetail> {
     Object.assign(window, {
       pushRecord: (value: unknown) => subscriptions["tasks.detail"]?.(value),
       pushRecordBoard: () => subscriptions["tasks.board"]?.({ tasks: [] }),
-      inf: {
+      miko: {
         // Activity is its own tab (INF-2261); the window names the view.
         state: { openSections: [], view: "activity" },
         onState: () => () => {},

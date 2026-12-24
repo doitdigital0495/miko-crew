@@ -67,6 +67,17 @@ describe("the code names the script writes", () => {
     );
   });
 
+  // The installed Mac app keeps its program names until its own move; the phone app's are its target's.
+  it("keeps the Mac app's program names and gives the phone app's its target's", () => {
+    const mac = 'join(app, "Contents/Frameworks/Infinitary Helper (Renderer).app")';
+    expect(renamed(mac, "tests/release-sign.test.ts")).toBe(mac);
+    const zip = "/^Infinitary-(.+)-universal\\.zip$/";
+    expect(renamed(zip, "scripts/installer-feed-server.mjs")).toBe(zip);
+    expect(
+      renamed("Df Infinitary[6999:81f3] [com.apple.WebKit:Process]", "tests/phone.test.ts"),
+    ).toBe("Df MikoCrew[6999:81f3] [com.apple.WebKit:Process]");
+  });
+
   it("moves the short spelling in a channel, a hook, a class, a bridge call and a branch", () => {
     expect(renamed('invoke("inf:cards:list")')).toBe('invoke("miko:cards:list")');
     expect(renamed('<button data-inf-action="go" class="inf-mono">')).toBe(
@@ -75,6 +86,9 @@ describe("the code names the script writes", () => {
     expect(renamed('inf.action("go")')).toBe('miko.action("go")');
     expect(renamed("a branch such as inf/fix-the-footer")).toBe(
       "a branch such as miko/fix-the-footer",
+    );
+    expect(renamed("commits?branch=inf%2Ffix-the-footer")).toBe(
+      "commits?branch=miko%2Ffix-the-footer",
     );
   });
 

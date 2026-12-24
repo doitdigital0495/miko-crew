@@ -307,7 +307,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   // mate at once, its command search and Settings included, and needs no new
   // link once control is back on.
   it("forgets the first mate's cards and leaves Settings while its control is off, and reads the cards again once it is back", async () => {
-    vi.stubGlobal("window", { mikocrew: { ...onceReads(), ...infinitary } });
+    vi.stubGlobal("window", { mikocrew: { ...onceReads(), ...mikocrew } });
     useShellStore.setState({ view: "settings" });
 
     state().applyThisMac({ ...view("lost", 2), controlOff: true });
@@ -384,7 +384,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   // INF-13019: a re-read that failed after a Mac woke left the stack unloaded,
   // so the window reported no sighting until the next reload catch-up.
   it("reads the cards again when the link comes back after a failed read, within grace too", async () => {
-    vi.stubGlobal("window", { mikocrew: { ...onceReads(), ...infinitary } });
+    vi.stubGlobal("window", { mikocrew: { ...onceReads(), ...mikocrew } });
     mikocrew.cards.list.mockImplementationOnce(async () => {
       throw new Error("the link dropped");
     });
@@ -406,7 +406,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   });
 
   it("reads the cards again once the other computer is back in reach after a failed read", async () => {
-    vi.stubGlobal("window", { mikocrew: { ...onceReads(), ...infinitary } });
+    vi.stubGlobal("window", { mikocrew: { ...onceReads(), ...mikocrew } });
     mikocrew.cards.list.mockImplementationOnce(async () => {
       throw new Error("out of reach");
     });
