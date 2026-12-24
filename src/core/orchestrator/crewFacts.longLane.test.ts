@@ -127,7 +127,7 @@ describe("a lane whose first delivery is all standing notices", () => {
     const restart = h.inbox.enqueue(
       h.taskId,
       conversationRestartWake({
-        restart: { from: "/tmp/sessions/earlier.jsonl", changed: ["model"] },
+        restart: { from: "/tmp/sessions/earlier.jsonl", changed: ["instructions"] },
         taskKey: h.tasks.get(h.taskId)?.key ?? "",
       }),
     );
