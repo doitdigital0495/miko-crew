@@ -317,7 +317,8 @@ test("transported reply and embedded-action refusals keep readable reasons and u
       expect(reasons).toHaveLength(2);
       expect(reasons[0]).toMatch(/answers.*could not be read/);
       expect(reasons[1]).toMatch(/Unknown card/);
-      for (const reason of reasons) expect(reason).not.toMatch(/(miko|inf):cards:|remote method|^Error:/);
+      for (const reason of reasons)
+        expect(reason).not.toMatch(/(miko|inf):cards:|remote method|^Error:/);
       expect(
         (await page.evaluate(() => window.mikocrew.cards.thread("readable-refusal"))).messages,
       ).toEqual([]);

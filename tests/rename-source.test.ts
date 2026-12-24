@@ -266,7 +266,7 @@ describe("a whole checkout", () => {
     ]);
   });
 
-  // The journey chooser read window.infinitary and window.firstmate, and saw no journey that calls window.mikocrew.
+  // The journey chooser read the window's two older names, and saw no journey that calls window.mikocrew.
   it("refuses a pattern that reads the older code names and not this app's", () => {
     const root = checkout({
       "scripts/reads.ts":
