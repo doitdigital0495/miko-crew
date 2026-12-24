@@ -77,10 +77,15 @@ export function reconcileRows(
  * the two read the same; `current` itself when every row kept its place.
  */
 function keepUnchanged<T extends { id: string }>(current: readonly T[], next: readonly T[]): T[] {
-  const earlier = new Map(current.map((row) => [row.id, row]));
+  // Most pushes move no row, so the index by id is built only once one did.
+  let earlier: Map<string, T> | undefined;
   let samePlaces = current.length === next.length;
   const kept = next.map((row, index) => {
-    const was = earlier.get(row.id);
+    let was = current[index];
+    if (was?.id !== row.id) {
+      earlier ??= new Map(current.map((held) => [held.id, held]));
+      was = earlier.get(row.id);
+    }
     const keep = was !== undefined && sameValue(was, row) ? was : row;
     if (keep !== current[index]) samePlaces = false;
     return keep;
@@ -88,7 +93,11 @@ function keepUnchanged<T extends { id: string }>(current: readonly T[], next: re
   return samePlaces ? (current as T[]) : kept;
 }
 
-/** Structural equality over what crosses the bridge: plain objects, arrays and primitives. */
+/**
+ * Structural equality over what crosses the bridge: plain objects, arrays and primitives.
+ * It walks every row the board holds on every push, so it allocates nothing: listing each
+ * object's keys cost about a quarter more.
+ */
 export function sameValue(a: unknown, b: unknown): boolean {
   if (Object.is(a, b)) return true;
   if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
@@ -100,11 +109,13 @@ export function sameValue(a: unknown, b: unknown): boolean {
       a.every((item, index) => sameValue(item, b[index]))
     );
   }
-  const keys = Object.keys(a);
-  if (keys.length !== Object.keys(b).length) return false;
-  return keys.every(
-    (key) =>
-      Object.hasOwn(b, key) &&
-      sameValue((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key]),
-  );
+  const left = a as Record<string, unknown>;
+  const right = b as Record<string, unknown>;
+  let unmatched = 0;
+  for (const key in left) {
+    if (!Object.hasOwn(right, key) || !sameValue(left[key], right[key])) return false;
+    unmatched -= 1;
+  }
+  for (const _ in right) unmatched += 1;
+  return unmatched === 0;
 }

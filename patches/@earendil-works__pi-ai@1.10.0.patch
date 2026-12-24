@@ -1,5 +1,5 @@
 diff --git a/dist/api/bedrock-converse-stream.js b/dist/api/bedrock-converse-stream.js
-index 9834c67..fa749ec 100644
+index 9834c6797d1362f0d1fb36bfd1f7c78cc446f757..fa749ec3bd2633f21f0c687f6d31fbbea17df241 100644
 --- a/dist/api/bedrock-converse-stream.js
 +++ b/dist/api/bedrock-converse-stream.js
 @@ -51,9 +51,11 @@ export const stream = (model, context, options = {}) => {
@@ -173,7 +173,7 @@ index 9834c67..fa749ec 100644
      if (!options?.reasoning) {
          return stream(model, context, { ...base, reasoning: undefined });
 diff --git a/dist/api/openai-completions-reasoning.d.ts b/dist/api/openai-completions-reasoning.d.ts
-index f3a8b0a..3bc1529 100644
+index f3a8b0a33c4847b3f5da51236eae1433a2e70078..3bc1529bb8535c41ca08f8d741ec11d9ef467458 100644
 --- a/dist/api/openai-completions-reasoning.d.ts
 +++ b/dist/api/openai-completions-reasoning.d.ts
 @@ -29,6 +29,8 @@ export type OpenAIReasoningDetail = OpenAIReasoningSummaryDetail | OpenAIEncrypt
@@ -214,7 +214,7 @@ index f3a8b0a..3bc1529 100644
  export declare function decodeThinkingSignature(signature: string | undefined): CompletionsThinkingSignature | undefined;
  /** Encodes replay data for `thinkingSignature`, in the format `decodeThinkingSignature` reads. */
 diff --git a/dist/api/openai-completions-reasoning.js b/dist/api/openai-completions-reasoning.js
-index 9892987..b946650 100644
+index 9892987cfbb88b6a7a94d3d13ee2bb372cee8d49..b94665033c205a7a7c8065e8dc645d824610a239 100644
 --- a/dist/api/openai-completions-reasoning.js
 +++ b/dist/api/openai-completions-reasoning.js
 @@ -26,6 +26,8 @@ export function encodeThinkingSignature(signature) {
@@ -285,7 +285,7 @@ index 9892987..b946650 100644
      try {
          return JSON.parse(text);
 diff --git a/dist/api/openai-completions.js b/dist/api/openai-completions.js
-index add2925..886e727 100644
+index add29251fd9bef7ff0b15d151328905548f24f40..886e72769bd346386e1fa71551a454f7082d3ec2 100644
 --- a/dist/api/openai-completions.js
 +++ b/dist/api/openai-completions.js
 @@ -15,7 +15,7 @@ import { getSystemMessageText, renderSystemMessageUpdate } from "../utils/text.j
@@ -366,3 +366,37 @@ index add2925..886e727 100644
  function convertTools(tools, compat) {
      return tools.map((tool) => {
          const grammar = resolveGrammarConstrainedSampling(tool, compat.supportsOpenAIGrammarTools);
+diff --git a/dist/utils/transcript.js b/dist/utils/transcript.js
+index ac638f499d0fa924fc5a468709f674940565f514..90805f5c08768a78c38f8a184db4b0bb3dd8692e 100644
+--- a/dist/utils/transcript.js
++++ b/dist/utils/transcript.js
+@@ -120,7 +120,28 @@ export function toToolDeclaration(tool) {
+  * is exact. This avoids a deep-equal dependency in a browser-safe package.
+  */
+ export function declarationsEqual(left, right) {
+-    return JSON.stringify(toToolDeclaration(left)) === JSON.stringify(toToolDeclaration(right));
++    // Every request compares every tool twice. Re-serializing each schema for that held a
++    // program running several conversations for milliseconds a request; walking both finds
++    // the same differences, and holds no cache an in-place schema change could outdate.
++    return (left.name === right.name &&
++        left.description === right.description &&
++        sameJson(left.constrainedSampling, right.constrainedSampling) &&
++        sameJson(left.parameters, right.parameters));
++}
++/** Equality as JSON carries it: a key holding undefined or a function is no key. */
++function sameJson(left, right) {
++    if (left === right)
++        return true;
++    if (typeof left !== "object" || typeof right !== "object" || left === null || right === null)
++        return false;
++    if (Array.isArray(left) !== Array.isArray(right))
++        return false;
++    if (Array.isArray(left))
++        return left.length === right.length && left.every((value, at) => sameJson(value, right[at]));
++    const carried = (object) => Object.keys(object).filter((key) => object[key] !== undefined && typeof object[key] !== "function");
++    const keys = carried(left);
++    return (keys.length === carried(right).length &&
++        keys.every((key) => Object.hasOwn(right, key) && sameJson(left[key], right[key])));
+ }
+ /** Compare two complete tool states. A changed definition is a removal followed by an addition. */
+ export function getToolStateChanges(previous, current) {

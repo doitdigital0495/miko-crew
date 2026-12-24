@@ -59,8 +59,11 @@ import { focusOn } from "./windowKeys";
  * scrolling; a key press round trip within one frame at its 95th
  * percentile; Tasks list frames within 20 ms at their 95th percentile and
  * none over 50 ms, under one in twenty dropped, while scrolling with
- * changes arriving; each list redraw within 4 ms; the core's cost per
- * change within 5 ms. INF-1359 and INF-1361 run this check on their cards
+ * changes arriving; a list redraw and the core's cost per change within 8 ms
+ * at their 95th percentile, half of one frame (INA-626, the captain's
+ * choice over 4 ms and 5 ms maximums; a hosted Mac's idle app already exceeded
+ * 5 ms for the core). The core's figure leaves out work run on Node timers.
+ * INF-1359 and INF-1361 run this check on their cards
  * as their latency measure (docs/testing.md, "The latency check").
  */
 const FRAME_MS = 17;
@@ -70,8 +73,8 @@ const SCROLL_FRAME_MS = 50;
 const DROPPED_FRAME_MS = 25;
 /** The dropped frames the bar allows: under one in twenty, so this many in twenty. */
 const DROPPED_IN_TWENTY = 1;
-const LIST_REDRAW_MS = 4;
-const CORE_COST_MS = 5;
+const LIST_REDRAW_MS = 8;
+const CORE_COST_MS = 8;
 
 /** What the captain types, one key at a time, as a question to the first mate. */
 const TYPED = "How is the history coming along, and what did the crew change this afternoon?";
@@ -478,8 +481,8 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
       { max: DROPPED_IN_TWENTY },
       " frames",
     );
-    graded("Tasks list redraw", listRedrawMs, { max: LIST_REDRAW_MS });
-    graded("core cost per change", coreCostMs, { max: CORE_COST_MS });
+    graded("Tasks list redraw", listRedrawMs, { p95: LIST_REDRAW_MS });
+    graded("core cost per change", coreCostMs, { p95: CORE_COST_MS });
   } finally {
     await launched.close();
   }

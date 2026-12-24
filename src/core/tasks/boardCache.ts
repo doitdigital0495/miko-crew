@@ -321,9 +321,14 @@ export function refresh(
   if (touched.length > 0) {
     for (const id of shown) {
       const record = records.get(id);
-      const diagnoses = record?.delivery?.ciRepair?.diagnoses;
-      if (record?.status !== "active" || !diagnoses) continue;
-      if (diagnoses.some((d) => d.dependencyTask && reads.touched.has(d.dependencyTask)))
+      // Status first: reading `delivery` composes it, which on a long record's
+      // closed rows cost milliseconds on every push.
+      if (record?.status !== "active") continue;
+      if (
+        record.delivery?.ciRepair?.diagnoses?.some(
+          (d) => d.dependencyTask && reads.touched.has(d.dependencyTask),
+        )
+      )
         rebuild.add(id);
     }
   }

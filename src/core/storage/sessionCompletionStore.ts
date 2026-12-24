@@ -12,6 +12,7 @@ import {
   type SessionDeltaTail,
   sessionCompleteOffset,
 } from "./sessionReader";
+import { prepared } from "./statements";
 
 /**
  * Work-side session record adjunct. The transcript remains the source; this
@@ -54,27 +55,32 @@ export class SessionCompletionStore {
   /** First activation observes fresh work, rather than replaying the old conversation. */
   activate(path: string, baseline?: number): void {
     const stream = basename(path);
-    const firstActivation = !this.db.prepare("SELECT 1 FROM cursors LIMIT 1").get();
+    const firstActivation = !prepared(this.db, "SELECT 1 FROM cursors LIMIT 1").get();
     const inode = existsSync(path) ? statSync(path).ino : 0;
-    this.db
-      .prepare("INSERT OR IGNORE INTO cursors VALUES (?, ?, ?, ?, 0)")
-      .run(stream, path, inode, firstActivation ? (baseline ?? sessionCompleteOffset(path)) : 0);
+    prepared(this.db, "INSERT OR IGNORE INTO cursors VALUES (?, ?, ?, ?, 0)").run(
+      stream,
+      path,
+      inode,
+      firstActivation ? (baseline ?? sessionCompleteOffset(path)) : 0,
+    );
     // A task-folder move changes its path, not its durable conversation.
     // Rebind the location without treating its recorded calls as new work.
-    this.db
-      .prepare("UPDATE cursors SET path = ?, inode = ? WHERE stream = ? AND path <> ?")
-      .run(path, inode, stream, path);
+    prepared(this.db, "UPDATE cursors SET path = ?, inode = ? WHERE stream = ? AND path <> ?").run(
+      path,
+      inode,
+      stream,
+      path,
+    );
   }
 
   /** Recover streams in their durable activation order, one checkpoint at a time. */
   recover(deliver: (fact: ToolObservation) => void, directory?: string): void {
     let after = 0;
     for (;;) {
-      const row = this.db
-        .prepare(
-          "SELECT rowid AS id, stream, path FROM cursors WHERE rowid > ? ORDER BY rowid LIMIT 1",
-        )
-        .get(after) as { id: number; stream: string; path: string } | undefined;
+      const row = prepared(
+        this.db,
+        "SELECT rowid AS id, stream, path FROM cursors WHERE rowid > ? ORDER BY rowid LIMIT 1",
+      ).get(after) as { id: number; stream: string; path: string } | undefined;
       if (!row) return;
       this.scan(directory ? join(directory, row.stream) : row.path, deliver);
       after = row.id;
@@ -90,13 +96,10 @@ export class SessionCompletionStore {
   drain(path: string, deliver: (fact: ToolObservation) => void): void {
     const stream = basename(path);
     for (;;) {
-      const row = this.db
-        .prepare(
-          "SELECT sequence, fact FROM outbox WHERE stream = ? AND sequence > ? ORDER BY sequence LIMIT 1",
-        )
-        .get(stream, this.handed.get(stream) ?? 0) as
-        | { sequence: number; fact: string }
-        | undefined;
+      const row = prepared(
+        this.db,
+        "SELECT sequence, fact FROM outbox WHERE stream = ? AND sequence > ? ORDER BY sequence LIMIT 1",
+      ).get(stream, this.handed.get(stream) ?? 0) as { sequence: number; fact: string } | undefined;
       if (!row) return;
       deliver(JSON.parse(row.fact) as ToolObservation);
       this.handed.set(stream, row.sequence);
@@ -116,16 +119,16 @@ export class SessionCompletionStore {
   private forget(stream: string, sequence: number): void {
     // The disk may answer after the conversation let its index go.
     if (!this.db.open) return;
-    this.db.prepare("DELETE FROM outbox WHERE stream = ? AND sequence = ?").run(stream, sequence);
+    prepared(this.db, "DELETE FROM outbox WHERE stream = ? AND sequence = ?").run(stream, sequence);
   }
 
   scan(path: string, deliver: (fact: ToolObservation) => void): void {
     this.activate(path);
     this.drain(path, deliver);
     const stream = basename(path);
-    const cursor = this.db
-      .prepare("SELECT offset, inode FROM cursors WHERE stream = ?")
-      .get(stream) as {
+    const cursor = prepared(this.db, "SELECT offset, inode FROM cursors WHERE stream = ?").get(
+      stream,
+    ) as {
       offset: number;
       inode: number;
     };
@@ -137,14 +140,16 @@ export class SessionCompletionStore {
         // preserve delivered counts and pending compact facts, never replay it.
         this.db.transaction(() => {
           cursor.offset = sessionCompleteOffset(path);
-          this.db
-            .prepare("UPDATE cursors SET offset = ?, inode = ? WHERE stream = ?")
-            .run(cursor.offset, source.ino, stream);
-          this.db.prepare("DELETE FROM pairs WHERE stream = ?").run(stream);
+          prepared(this.db, "UPDATE cursors SET offset = ?, inode = ? WHERE stream = ?").run(
+            cursor.offset,
+            source.ino,
+            stream,
+          );
+          prepared(this.db, "DELETE FROM pairs WHERE stream = ?").run(stream);
         })();
         this.tail = undefined;
       } else if (cursor.inode === 0) {
-        this.db.prepare("UPDATE cursors SET inode = ? WHERE stream = ?").run(source.ino, stream);
+        prepared(this.db, "UPDATE cursors SET inode = ? WHERE stream = ?").run(source.ino, stream);
       }
     }
     if (this.tail?.path !== path || this.tail.state.offset < cursor.offset)
@@ -154,9 +159,10 @@ export class SessionCompletionStore {
       cursor.offset,
       (entry, end) => {
         this.db.transaction(() => {
-          const current = this.db
-            .prepare("SELECT offset, sequence FROM cursors WHERE stream = ?")
-            .get(stream) as { offset: number; sequence: number };
+          const current = prepared(
+            this.db,
+            "SELECT offset, sequence FROM cursors WHERE stream = ?",
+          ).get(stream) as { offset: number; sequence: number };
           if (end <= current.offset) return;
           let sequence = current.sequence;
           const source = `${stream}:${typeof entry.id === "string" ? entry.id : typeof entry.uuid === "string" ? entry.uuid : end}`;
@@ -177,14 +183,18 @@ export class SessionCompletionStore {
               at: Number.isFinite(at) ? at : this.now(),
               fact,
             };
-            this.db
-              .prepare("INSERT INTO outbox VALUES (?, ?, ?)")
-              .run(stream, sequence, JSON.stringify(observation));
+            prepared(this.db, "INSERT INTO outbox VALUES (?, ?, ?)").run(
+              stream,
+              sequence,
+              JSON.stringify(observation),
+            );
           };
           this.readEntry(stream, entry, emit);
-          this.db
-            .prepare("UPDATE cursors SET offset = ?, sequence = ? WHERE stream = ?")
-            .run(end, sequence, stream);
+          prepared(this.db, "UPDATE cursors SET offset = ?, sequence = ? WHERE stream = ?").run(
+            end,
+            sequence,
+            stream,
+          );
         })();
         this.drain(path, deliver);
       },
@@ -218,9 +228,10 @@ export class SessionCompletionStore {
         const callId = block.id;
         if (typeof callId !== "string" || typeof block.name !== "string") continue;
         if (
-          this.db
-            .prepare("SELECT 1 FROM pairs WHERE stream = ? AND call_id = ?")
-            .get(stream, callId)
+          prepared(this.db, "SELECT 1 FROM pairs WHERE stream = ? AND call_id = ?").get(
+            stream,
+            callId,
+          )
         )
           continue;
         const rawTool = bareToolName(block.name);
@@ -234,16 +245,20 @@ export class SessionCompletionStore {
         const operation = completionDigest([tool, input], (count) => {
           this.work.fingerprintBytes += count;
         });
-        this.db
-          .prepare("INSERT INTO pairs VALUES (?, ?, ?, ?)")
-          .run(stream, callId, tool, operation);
+        prepared(this.db, "INSERT INTO pairs VALUES (?, ?, ?, ?)").run(
+          stream,
+          callId,
+          tool,
+          operation,
+        );
       }
     }
     const complete = (callId: unknown, content: unknown, isError: boolean) => {
       if (typeof callId !== "string" || content === undefined) return;
-      const pair = this.db
-        .prepare("SELECT tool, operation FROM pairs WHERE stream = ? AND call_id = ?")
-        .get(stream, callId) as { tool: string; operation: string } | undefined;
+      const pair = prepared(
+        this.db,
+        "SELECT tool, operation FROM pairs WHERE stream = ? AND call_id = ?",
+      ).get(stream, callId) as { tool: string; operation: string } | undefined;
       // No complete observed pair means no positive evidence (including an
       // operation already consumed, or one begun before first activation).
       if (!pair) return;
@@ -259,7 +274,7 @@ export class SessionCompletionStore {
         failed: isError,
       });
       this.work.completions += 1;
-      this.db.prepare("DELETE FROM pairs WHERE stream = ? AND call_id = ?").run(stream, callId);
+      prepared(this.db, "DELETE FROM pairs WHERE stream = ? AND call_id = ?").run(stream, callId);
     };
     if (role === "toolResult") complete(message.toolCallId, content, message.isError === true);
     if (role === "user") {
