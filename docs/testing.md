@@ -2327,7 +2327,7 @@ It grades the plan's bar, each a soft hold (`graded` in `tests/e2e/perf.ts`), so
 - a key press round trip under 17 ms at its 95th percentile, timed from the test's press to the window's page done with it, which holds the driver's own dispatch of a few milliseconds and the app's main thread, where a stall holds every key;
 - Tasks list frames under 20 ms at their 95th percentile and under 50 ms at most, with under one in twenty dropped (over 25 ms), read by the Tasks panel's own animation frames while the list scrolls a step a frame and the crew's changes arrive;
 - a list redraw and the core's cost per change under 8 ms at their 95th percentile, their maximum printed and not graded (a single pause of 50 ms or more still fails the stall bar), read from a Chromium trace of a quiet stretch with only the crew writing, as the top-level tasks of the Tasks panel's main thread and of the app's main thread; a task that bundles several writes counts once.
-  The core figure sees only a slowdown that reaches more than one task in twenty, so a slower board push shows in the list redraw figure and not in the core's.
+  The core figure counts Chromium's tasks only: work the main thread runs on a Node timer, as the board push does, is not in it.
 
 Every run prints each measure as a `[perf]` line, and writes `latency.json`, each stall in words and the trace into the run's own directory.
 It also prints, ungraded, the window's start, its memory, a core request's round trip and the first mate's answer, timed by the window's own clock from the Enter to the reply and idle state it hears (INF-1352's plan, to compare the window before and after it reaches its first mate over the local door).
