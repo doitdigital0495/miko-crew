@@ -121,7 +121,8 @@ describe("a lane whose first delivery is all standing notices", () => {
   });
 
   it("tells a renewed conversation why on its first turn, though the reason was queued last", async () => {
-    const h = await noticed(50);
+    // Past a second delivery's rows too: the turn's own 50 have left the lane when it looks for the reason.
+    const h = await noticed(101);
     h.inbox.enqueue(h.taskId, "Count the long presses too.");
     const restart = h.inbox.enqueue(
       h.taskId,
@@ -135,6 +136,6 @@ describe("a lane whose first delivery is all standing notices", () => {
     ]);
     await h.supervisor.watch.sweepTaskLane(h.taskId, Date.now());
     await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(h.turns + 1));
-    expectInOrder(String(h.crewmate.promptCalls.at(-1)), [reason, ...h.notices]);
+    expectInOrder(String(h.crewmate.promptCalls.at(-1)), [reason, ...h.notices.slice(0, 50)]);
   });
 });
