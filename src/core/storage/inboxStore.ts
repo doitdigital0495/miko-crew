@@ -86,7 +86,7 @@ export const INBOX_GRACE_MS = 90_000;
 export const WAKE_COALESCE_MS = 3_000;
 /** Attempts before a task-lane row escalates (FM_TASK_INBOX_RING_MAX). */
 export const INBOX_ATTEMPT_MAX = 3;
-/** The most due rows `pending` selects, unless asked for fewer. */
+/** The most due rows `pending` selects, unless asked for fewer, and one delivery from a task's lane carries. */
 export const INBOX_PENDING_LIMIT = 50;
 /**
  * The honest retry's backoff after the nth provider failure of a row (the

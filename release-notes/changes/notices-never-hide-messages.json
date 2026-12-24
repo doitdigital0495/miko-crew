@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "notices-never-hide-messages",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A crewmate hears your message after many settings changes",
+      "body": "When a waiting task's settings had changed 50 times or more, its crewmate never started again, whatever you or the first mate sent. Now a new message starts it, and a task already stuck this way carries on after the update with everything that was waiting, in order.",
+      "noPicture": "No screen changes: the crewmate takes its next turn as it does on any other task.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

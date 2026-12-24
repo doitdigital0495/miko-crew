@@ -216,9 +216,7 @@ export class CrewFacts {
     // crew stopped hears no review handoff until a recorded start, whatever a send let through (#357).
     const stopped = this.crewStopped(taskId);
     const stopHeld = (row: InboxRow) => stopped && reviewHandoff(row.facts);
-    const pending = this.core.options.inbox
-      .pending(taskId, now, { maxAttempts: INBOX_ATTEMPT_MAX })
-      .filter((row) => row.id <= through && !stopHeld(row));
+    const rows = this.dueOnLane(taskId, now).filter((row) => row.id <= through && !stopHeld(row));
     // A captain's guidance mark is read in the order of its marks, which a declaration clears
     // through: marked rows wait behind a lower mark the conversation has not taken, so the
     // crewmate never declares a newer mark first and leaves an older one unread. A row the first
@@ -226,20 +224,12 @@ export class CrewFacts {
     // aside again included - and arrives behind it; other rows go their own way. The marked rows
     // go out in mark order in the places marked rows hold, and each message the first mate sent
     // after the rows it put back (`afterLeaders`), since a newer mark can sort one of those rows
-    // behind it. A due marked row past the pending selection's limit joins it, or higher marks
-    // filling the selection would hold it forever.
-    // One delivery takes what one prompt or steer carries - the selection's limit of rows, the
+    // behind it.
+    // One delivery takes what one prompt or steer carries - `INBOX_PENDING_LIMIT` rows, the
     // pictures one model request takes, and for a computer that runs work the bytes one frame of
     // its link takes - as a prefix of that order, so what is left stays due behind what it follows.
     const marked = this.unreadMarks(taskId);
-    const listed = new Set(pending.map((row) => row.id));
     // A marked row the stop holds stays in `marked`, so the marks after it wait behind it.
-    const rows = [
-      ...pending,
-      ...marked.filter(
-        (row) => !listed.has(row.id) && row.id <= through && dueNow(row, now) && !stopHeld(row),
-      ),
-    ];
     const due = new Set(rows.map((row) => row.id));
     const setAside = this.strandedRows(taskId);
     const stillLed = ledBy(setAside);
@@ -376,13 +366,20 @@ export class CrewFacts {
   admitted(taskId: string): number | undefined {
     const through = this.sendBounds.get(taskId);
     if (through === undefined) return undefined;
-    const due = this.dueRows(taskId, this.core.now());
+    const due = this.served(taskId, this.dueOnLane(taskId, this.core.now()));
     return due.some((row) => row.id <= through) ? through : undefined;
   }
 
-  private dueRows(taskId: string, now: number): InboxRow[] {
-    const rows = this.core.options.inbox.pending(taskId, now, { maxAttempts: INBOX_ATTEMPT_MAX });
-    return this.served(taskId, rows);
+  /**
+   * Every row due on the task's lane, oldest first. Never cut to one delivery's size here: 50
+   * standing notices at its head start no turn, and would hide the message behind them for good.
+   * A crash hold is read once for the lane: `InboxStore.deliverable` looks for it again at every
+   * row, which costs a long lane its length squared.
+   */
+  dueOnLane(taskId: string, now: number): InboxRow[] {
+    const inbox = this.core.options.inbox;
+    if (inbox.stuck(taskId)?.crashes !== undefined) return [];
+    return inbox.allFor(taskId).filter((row) => dueNow(row, now));
   }
 
   /**
