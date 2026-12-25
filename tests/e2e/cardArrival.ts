@@ -67,7 +67,8 @@ export async function cardsArrived(app: ElectronApplication): Promise<void> {
   for (const page of app.windows()) await cardArrived(page);
 }
 
-const waiting = new WeakSet<Page>();
+/** Each waiting page's own `keyboard.press`, from before `keysWaitForCards` wrapped it. */
+const unwaitedPress = new WeakMap<Page, Page["keyboard"]["press"]>();
 
 let locatorsWait = false;
 
@@ -89,6 +90,18 @@ function locatorPressesWaitForCards(page: Page): void {
 }
 
 /**
+ * `page.keyboard.press` without the wait, for a check that times the key
+ * itself (`latency.check.spec.ts`). The caller waits with `cardArrived`
+ * before it starts its clock, since a key pressed during a card's move does
+ * nothing.
+ */
+export function pressUnwaited(page: Page, key: string): Promise<void> {
+  const press = unwaitedPress.get(page);
+  if (!press) throw new Error("pressUnwaited needs a page launchApp opened.");
+  return press(key);
+}
+
+/**
  * Makes `page.keyboard.press`, `page.keyboard.down` and every
  * `locator.press` wait for `cardArrived` first, so a journey's own key on a
  * card it just brought forward is not refused. `launchApp` calls it for
@@ -96,11 +109,11 @@ function locatorPressesWaitForCards(page: Page): void {
  */
 export function keysWaitForCards(page: Page): void {
   locatorPressesWaitForCards(page);
-  if (waiting.has(page)) return;
-  waiting.add(page);
+  if (unwaitedPress.has(page)) return;
   const { keyboard } = page;
   const press = keyboard.press.bind(keyboard);
   const down = keyboard.down.bind(keyboard);
+  unwaitedPress.set(page, press);
   keyboard.press = async (...args: Parameters<typeof press>) => {
     await cardArrived(page);
     return press(...args);
