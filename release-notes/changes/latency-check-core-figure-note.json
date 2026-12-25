@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "latency-check-core-figure-note",
+      "reason": "Corrects what this project's on-request speed check says it measures; the app does not change."
+    }
+  ]
+}

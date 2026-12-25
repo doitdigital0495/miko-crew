@@ -13,24 +13,26 @@ import {
   refuseDownloadedGit,
   type WindowsGit,
 } from "@core/windowsGit";
+import { powershellEnv, windowsPowerShell } from "@core/windowsPowerShell";
 
 /**
  * Git for Windows on an installed Windows app's first launch
  * (docs/windows.md, "Git for Windows"). Before the window opens the app
  * looks for a suitable Git (`@core/windowsGit`); with none it asks, in a
- * system dialog, to install Git for Windows for this person alone, or to
- * quit. On yes it downloads the pinned release from Git for Windows' own
- * releases, checks its SHA-256 and its publisher's signature before
- * anything runs, installs it with no administrator rights and no question
- * (Git's own window shows the progress), and checks the version the new
- * git answers. Nothing else changes: the person's search path and Git
- * settings stay as they were, and removing Miko Crew leaves Git installed.
+ * system dialog, to install Git for Windows or to quit. On yes it downloads
+ * the pinned release from Git for Windows' own releases, checks its SHA-256
+ * and its publisher's signature before anything runs, installs it with no
+ * question and no ask for administrator rights (Git's own window shows the
+ * progress), and checks the version the new git answers. The app itself
+ * changes neither the search path nor Git settings, though Git's installer
+ * adds its `cmd` folder to the search path; removing Miko Crew leaves Git
+ * installed.
  */
 
 export const GIT_SETUP_WORDS = {
   ask: {
     message: "Miko Crew needs Git for Windows.",
-    detail: `Miko Crew keeps each task's work apart with Git, and the crew runs its commands in Git Bash. This PC has neither. Miko Crew can download Git for Windows ${GIT_FOR_WINDOWS.version} from its makers, check it, and install it for you alone. It needs no administrator rights.`,
+    detail: `Miko Crew keeps each task's work apart with Git, and the crew runs its commands in Git Bash. This PC has neither. Miko Crew can download Git for Windows ${GIT_FOR_WINDOWS.version} from its makers, check it, and install it. It needs no administrator rights and installs for you alone; if Miko Crew is running as an administrator, it installs for everyone on this PC.`,
     buttons: ["Install Git for Windows", "Quit"],
   },
   downloading: {
@@ -130,22 +132,12 @@ export async function downloadFile(url: string, to: string, signal: AbortSignal)
   return hash.digest("hex");
 }
 
-function systemRoot(env: NodeJS.ProcessEnv): string {
-  return env.SystemRoot ?? env.SYSTEMROOT ?? "C:\\Windows";
-}
-
 export function readSignature(
   env: NodeJS.ProcessEnv,
 ): (file: string) => Promise<InstallerSignature | undefined> {
   return (file) =>
     new Promise((resolve) => {
-      const powershell = join(
-        systemRoot(env),
-        "System32",
-        "WindowsPowerShell",
-        "v1.0",
-        "powershell.exe",
-      );
+      const powershell = windowsPowerShell(env);
       // The path rides the environment, never the command's text.
       const child = spawn(
         powershell,
@@ -156,7 +148,10 @@ export function readSignature(
           "$s = Get-AuthenticodeSignature -LiteralPath $env:INFINITARY_GIT_SETUP; " +
             "@{ status = [string]$s.Status; subject = [string]$s.SignerCertificate.Subject } | ConvertTo-Json -Compress",
         ],
-        { env: { ...env, INFINITARY_GIT_SETUP: file }, windowsHide: true },
+        {
+          env: { ...powershellEnv(env, powershell), INFINITARY_GIT_SETUP: file },
+          windowsHide: true,
+        },
       );
       let out = "";
       child.stdout.on("data", (chunk) => {
@@ -175,15 +170,20 @@ export function readSignature(
 }
 
 /**
- * Runs Git for Windows' installer for this person alone, with its defaults:
- * no question, no restart, and its own progress window.
+ * Runs Git for Windows' installer with its defaults: no question, no
+ * restart, and its own progress window. The installer alone chooses the
+ * folder, Program Files when this process may write there and the person's
+ * own otherwise, and it ignores `/CURRENTUSER`. `/DIR` could force the
+ * person's folder, but an administrator's install would still put that
+ * folder on every account's search path, where this person could change the
+ * Git the others run.
  */
 export function runGitInstaller(env: NodeJS.ProcessEnv): (file: string) => Promise<number> {
   return (file) =>
     new Promise((resolve) => {
       const child = spawn(
         file,
-        ["/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOCANCEL", "/SP-", "/CURRENTUSER"],
+        ["/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOCANCEL", "/SP-"],
         { env, windowsHide: false },
       );
       child.on("error", () => resolve(-1));

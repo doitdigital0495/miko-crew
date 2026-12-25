@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "latency-check-times-the-key-alone",
+      "reason": "Test and docs only: the latency check no longer counts its own wait for a card as part of a key press."
+    }
+  ]
+}

@@ -19,6 +19,7 @@ import { RUN_MARKER, RunMarkerSchema } from "../../src/main/runCommand";
 import { readFreezes } from "../helpers/freezeRecord";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedCaptainSizedRecord } from "./captainSizedRecord";
+import { cardArrived, pressUnwaited } from "./cardArrival";
 import { waitForFirstmateIdle } from "./crew";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -59,8 +60,10 @@ import { focusOn } from "./windowKeys";
  * scrolling; a key press round trip within one frame at its 95th
  * percentile; Tasks list frames within 20 ms at their 95th percentile and
  * none over 50 ms, under one in twenty dropped, while scrolling with
- * changes arriving; each list redraw within 4 ms; the core's cost per
- * change within 5 ms. INF-1359 and INF-1361 run this check on their cards
+ * changes arriving; a list redraw and the core's cost per change within 8 ms
+ * at their 95th percentile, half of one frame (INA-626, the captain's
+ * choice over 4 ms and 5 ms maximums; a hosted Mac's idle app already exceeded
+ * 5 ms for the core). INF-1359 and INF-1361 run this check on their cards
  * as their latency measure (docs/testing.md, "The latency check").
  */
 const FRAME_MS = 17;
@@ -70,8 +73,8 @@ const SCROLL_FRAME_MS = 50;
 const DROPPED_FRAME_MS = 25;
 /** The dropped frames the bar allows: under one in twenty, so this many in twenty. */
 const DROPPED_IN_TWENTY = 1;
-const LIST_REDRAW_MS = 4;
-const CORE_COST_MS = 5;
+const LIST_REDRAW_MS = 8;
+const CORE_COST_MS = 8;
 
 /** What the captain types, one key at a time, as a question to the first mate. */
 const TYPED = "How is the history coming along, and what did the crew change this afternoon?";
@@ -307,11 +310,14 @@ async function stretches(
   // to the window's page done with it, which a main thread stall holds.
   const input = promptInput(page);
   await focusOn(input);
+  // A card still arriving refuses keys. The wait for it takes animation
+  // frames, so it comes once, before any key is timed.
+  await cardArrived(page);
   const typing: Stretch = { from: Date.now(), to: 0 };
   const keyMs: number[] = [];
   for (const key of TYPED) {
     const began = performance.now();
-    await page.keyboard.press(key);
+    await pressUnwaited(page, key);
     keyMs.push(performance.now() - began);
   }
   typing.to = Date.now();
@@ -478,8 +484,8 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
       { max: DROPPED_IN_TWENTY },
       " frames",
     );
-    graded("Tasks list redraw", listRedrawMs, { max: LIST_REDRAW_MS });
-    graded("core cost per change", coreCostMs, { max: CORE_COST_MS });
+    graded("Tasks list redraw", listRedrawMs, { p95: LIST_REDRAW_MS });
+    graded("core cost per change", coreCostMs, { p95: CORE_COST_MS });
   } finally {
     await launched.close();
   }
@@ -715,11 +721,12 @@ async function fastTyping(page: Page): Promise<{ keyMs: number[][]; feltBursts: 
       };
       field.addEventListener("input", kept.__drawnListener);
     });
+    await cardArrived(page);
     const sentAt: number[] = [];
     const presses: Promise<void>[] = [];
     for (let i = 0; i < BURST_CHARACTERS; i += 1) {
       sentAt.push(Date.now());
-      presses.push(page.keyboard.press(BURST_TEXT[i % BURST_TEXT.length] ?? "a"));
+      presses.push(pressUnwaited(page, BURST_TEXT[i % BURST_TEXT.length] ?? "a"));
       await new Promise((resolve) => setTimeout(resolve, BURST_SPACING_MS));
     }
     await Promise.all(presses);
@@ -775,10 +782,11 @@ async function measured(
   }));
   const input = promptInput(page);
   await focusOn(input);
+  await cardArrived(page);
   const keyMs: number[] = [];
   for (const key of TYPED) {
     const began = performance.now();
-    await page.keyboard.press(key);
+    await pressUnwaited(page, key);
     keyMs.push(performance.now() - began);
   }
   await input.fill("");

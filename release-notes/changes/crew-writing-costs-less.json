@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "crew-writing-costs-less",
+      "reason": "Internal: the app does less work for each change a writing crewmate makes; hosted Mac timings showed no difference a person would notice."
+    }
+  ]
+}
