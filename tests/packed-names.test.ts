@@ -86,6 +86,35 @@ it("reads a Windows program's version details, which are two bytes a letter", ()
   expect(refused(file)).toEqual(["setup.exe: Infinitary"]);
 });
 
+// Both from a Windows package built from this source, which the check refused.
+it("allows a Windows program its own file name as its internal name, and in no other detail", () => {
+  const details = (field: string) =>
+    Buffer.concat([Buffer.from("MZ\0\0"), Buffer.from(`${field}\0\0Infinitary\0`, "utf16le")]);
+  const app = folder({
+    "Infinitary.exe": details("InternalName"),
+    "Other.exe": details("ProductName"),
+  });
+  expect(refused(app)).toEqual(["app/Other.exe: Infinitary"]);
+});
+
+it("reads the network helper's version line where Go stores another constant against it", () => {
+  const line = Buffer.from(
+    "MZ\0\0internal error: remaining<1infinitary-tailscale 1.106.4logic error\0",
+  );
+  const app = folder({ "tailscale/infinitary-tailscale.exe": line, "other.exe": line });
+  expect(refused(app)).toEqual([expect.stringMatching(/^app\/other\.exe: /)]);
+});
+
+// The Android release app's own code holds such a line of class names, which the check refused.
+it("reads a long line in a program to its ends, so no name on it is cut in two", () => {
+  const line = `(${"Lcom/getinfinitary/kit/PhoneSession;".repeat(40)})V`;
+  const app = folder({
+    "classes.dex": Buffer.from(`dex\0${line}\0`),
+    "other.dex": Buffer.from(`dex\0${line} in Infinitary\0`),
+  });
+  expect(refused(app)).toEqual([expect.stringMatching(/^app\/other\.dex: .* in Infinitary$/)]);
+});
+
 // dpkg-deb is on Debian and Ubuntu, where the packages are built and checked.
 it.runIf(process.platform === "linux")("reads a .deb's control data and install scripts", () => {
   const root = folder({

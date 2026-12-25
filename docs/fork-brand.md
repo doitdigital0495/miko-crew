@@ -50,6 +50,7 @@ It reads the package, not the source, so it finds a name that a build step, a to
 - A folder is an unpacked app, its `app.asar` and the source it carries for its first mate included.
 - A `.deb` is read with its control data and install scripts, and an `.apk` with its compiled words; reading them takes `dpkg-deb` and `unzip`.
 - A Windows `.exe` is read for its version details and its other readable text; an installer keeps the app itself compressed, so the unpacked app is named beside it.
+  Its internal name is its own file name, which the build copies there, so that one detail keeps `Infinitary` as long as the file does.
 
 It follows the same `KEPT` list, and `PACKED` adds what only a package holds.
 `linux-packages.yml` and `windows.yml` run it on every build of the packages, and `fork-release.yml` on the Android release app, so a build that leaves a name fails there.

@@ -59,8 +59,30 @@ function unescapeText(text: string): string {
 }
 
 const SPELLED = ["infinitary", "Infinitary", "INFINITARY"] as const;
-/** How far either side of a name in a binary its run of text is read. */
+/** How far either side of a name in a binary its run of text is read first; a longer run is read on to its ends. */
 const RUN = 400;
+
+/** The run of readable text around a name at `at`, whole: a run cut short would cut another name on it in two. */
+function runAt(bytes: Buffer, at: number, length: number, encoding: "latin1" | "utf16le"): string {
+  const width = encoding === "latin1" ? 1 : 2;
+  for (let reach = RUN; ; reach *= 4) {
+    const from = Math.max(at - reach * width, at % width);
+    const to = Math.min(at + (reach + length) * width, bytes.length);
+    const text = bytes.subarray(from, to).toString(encoding);
+    const middle = (at - from) / width;
+    const ahead = text.slice(0, middle);
+    // A control character ends the run, as the length before a stored word does.
+    const before = /[^\p{Cc}\uFFFD]*$/u.exec(ahead)?.[0] ?? "";
+    const after = /^[^\p{Cc}\uFFFD]*/u.exec(text.slice(middle))?.[0] ?? "";
+    const cut =
+      (before.length === ahead.length && from >= width) ||
+      (after.length === text.length - middle && to <= bytes.length - width);
+    if (cut) continue;
+    // Windows keeps a detail's own name before its value, with one or two empty letters between.
+    const detail = /\bInternalName\0{1,2}$/.test(ahead) ? "InternalName " : "";
+    return detail + before + after;
+  }
+}
 
 /**
  * The runs of readable text around each old name in a binary, in both ways a
@@ -72,16 +94,8 @@ function runsOf(bytes: Buffer): string[] {
   for (const name of SPELLED) {
     for (const encoding of ["latin1", "utf16le"] as const) {
       const wanted = Buffer.from(name, encoding);
-      const width = encoding === "latin1" ? 1 : 2;
-      for (let at = bytes.indexOf(wanted); at !== -1; at = bytes.indexOf(wanted, at + 1)) {
-        const from = Math.max(at - RUN * width, at % width);
-        const text = bytes.subarray(from, at + (RUN + name.length) * width).toString(encoding);
-        const middle = (at - from) / width;
-        // A control character ends the run, as the length before a stored word does.
-        const before = /[^\p{Cc}\uFFFD]*$/u.exec(text.slice(0, middle))?.[0] ?? "";
-        const after = /^[^\p{Cc}\uFFFD]*/u.exec(text.slice(middle))?.[0] ?? "";
-        runs.add(before + after);
-      }
+      for (let at = bytes.indexOf(wanted); at !== -1; at = bytes.indexOf(wanted, at + 1))
+        runs.add(runAt(bytes, at, name.length, encoding));
     }
   }
   return [...runs];

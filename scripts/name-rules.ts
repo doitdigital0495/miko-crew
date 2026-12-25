@@ -306,6 +306,19 @@ export const PACKED: readonly (KeptName & { readonly file: RegExp; readonly whol
     why: "the installed Mac app's file name, which an update still finds",
     until: "hidden-names",
   },
+  {
+    file: /\.exe$/,
+    match: /(?<=^InternalName )Infinitary$/g,
+    why: "the Windows program's own file name, which electron-builder writes as its internal name",
+    until: "hidden-names",
+  },
+  {
+    // Go stores its constants end to end, so another one's last letter can stand before this name.
+    file: /infinitary-tailscale(\.exe)?$/,
+    match: /infinitary-tailscale(?= \d)/g,
+    why: "the network helper's version line, which starts with its file name",
+    until: "hidden-names",
+  },
 ];
 
 /** Lowercase names the script renames, each family by its shape. Everything else lowercase stays and is reported. */
