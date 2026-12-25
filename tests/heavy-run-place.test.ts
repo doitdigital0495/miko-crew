@@ -56,6 +56,12 @@ vi.setConfig({ testTimeout: 25_000 });
  * workers that start outgrows the file's budget.
  */
 const COLD_VITEST_BUDGET_MS = 90_000;
+/**
+ * The first journey run on a fresh check machine starts Playwright and the
+ * e2e global setup from cold, so the pair of them has its own budget: five
+ * times its fastest run on the Linux check, 24.1 s. The run after it takes 5.9 s.
+ */
+const COLD_JOURNEY_BUDGET_MS = 125_000;
 const WAITING_TREE_MIB = 256;
 
 // The ordinary-use Mac reading recorded by SCR-380 (src/core/placed/loadLine.integration.test.ts).
@@ -210,6 +216,7 @@ describe("a local heavy run in this computer's load line", () => {
         run.dispose();
       }
     },
+    COLD_JOURNEY_BUDGET_MS,
   );
 
   // INF-1700: the dash watcher must keep the input pipe and terminate the
