@@ -21,6 +21,20 @@ describe("the words the script writes", () => {
     expect(renamed("Open an Infinitary window")).toBe("Open a Miko Crew window");
   });
 
+  it("keeps the German an, which means to, in every place a German text is kept", () => {
+    for (const path of [
+      "src/shared/i18n/messages/de/secrets.json",
+      "android/app/src/main/res/values-de/strings.xml",
+      "ios/MikoCrew/MikoCrewApp/de.lproj/Localizable.strings",
+      "docs-site/src/content/docs/de/index.md",
+      "docs-site/words/de.json",
+      "packaging/play-store/listings/de-DE/full-description.txt",
+    ])
+      expect(renamed("{secrets} an Infinitary geben?", path), path).toBe(
+        "{secrets} an Miko Crew geben?",
+      );
+  });
+
   it("drops the French elisions the name does not take, however the apostrophe is written", () => {
     expect(renamed("la version d’Infinitary")).toBe("la version de Miko Crew");
     expect(renamed("ouvrir l\\'Infinitary")).toBe("ouvrir le Miko Crew");

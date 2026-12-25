@@ -132499,7 +132499,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `هل تعطي ${secrets} إلى Miko Crew؟`;
       case "de":
-        return `${secrets} a Miko Crew geben?`;
+        return `${secrets} an Miko Crew geben?`;
       case "es":
         return `¿Dar ${secrets} a Miko Crew?`;
       case "fr":

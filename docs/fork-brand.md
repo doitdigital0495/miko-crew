@@ -10,7 +10,7 @@ It is based on Infinitary, whose name stays only where a rule in `scripts/name-r
 Running it again changes nothing.
 `node scripts/rename-source.ts --check` names each file that no longer follows it, and `pnpm check` runs that, so new code writes Miko Crew's names.
 
-- **A shown name** becomes `Miko Crew`, with the words around it: "a" for "an", French without the elision the name does not take (`d’Infinitary` is `de Miko Crew`, `l’Infinitary` is `le Miko Crew`), a German compound with its hyphens (`Miko-Crew-Version`) and the plural `Miko Crews`.
+- **A shown name** becomes `Miko Crew`, with the words around it: "a" for "an" (never in a German file, where "an" means "to"), French without the elision the name does not take (`d’Infinitary` is `de Miko Crew`, `l’Infinitary` is `le Miko Crew`), a German compound with its hyphens (`Miko-Crew-Version`) and the plural `Miko Crews`.
   "Infinitary's maker" in English words is "the Miko Crew project".
 - **A code name** takes the joined form its place needs: `MikoCrew`, `mikoCrew`, `miko-crew` or `mikocrew`.
 - **A short code name**, `inf`, becomes `miko` in a channel, a card hook, a class, a bridge call or a branch name ("Code names" below).

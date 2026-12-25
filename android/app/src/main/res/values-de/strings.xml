@@ -5611,7 +5611,7 @@
     <string name="secretsApprovalTaskManyOn">%2$s auf %1$s mit diesen Geheimnissen, mit jedem Skript</string>
     <string name="secretsApprovalTaskOne">%1$s mit diesem Geheimnis, mit jedem Skript</string>
     <string name="secretsApprovalTaskOneOn">%2$s auf %1$s mit diesem Geheimnis, mit jedem Skript</string>
-    <string name="secretsApprovalTitleApp">%1$s a Miko Crew geben?</string>
+    <string name="secretsApprovalTitleApp">%1$s an Miko Crew geben?</string>
     <string name="secretsApprovalTitleProgram">%2$s an %1$s geben?</string>
     <string name="secretsApprovalTitleProgramOne">%1$s an %2$s geben?</string>
     <string name="secretsApprovalTitleTask">%1$s an „%2$s“ geben?</string>

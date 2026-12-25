@@ -57,10 +57,15 @@ const FRENCH_ELISIONS: Readonly<Record<string, string>> = {
 /** Reports and questions go to this repository, which has no company behind it. */
 const MAKER = /\bInfinitary(\\{0,2}['’]|\\u2019)s maker\b/g;
 
-/** The words before a name that began with a vowel and no longer does: "an", and French elisions. */
-function grammar(text: string): string {
-  return text
-    .replace(/\b([Aa])n(\s+(?:[*_`"“(]*)?\uE000)/g, "$1$2")
+/** A file that holds German text, in the app, on a phone, on the docs site or in a store: there "an" means "to". */
+const GERMAN = /(^|[/-])de(-DE)?[/.]/;
+
+/** The words before a name that began with a vowel and no longer does: the English "an", and French elisions. */
+function grammar(text: string, path: string): string {
+  const article = GERMAN.test(path)
+    ? text
+    : text.replace(/\b([Aa])n(\s+(?:[*_`"“(]*)?\uE000)/g, "$1$2");
+  return article
     .replace(
       /(\b[Dd]e |(?<![A-Za-zÀ-ÿ])[ÀàAa] )?(?<![A-Za-zÀ-ÿ])(jusqu|lorsqu|puisqu|qu|d|l|j|n|s|c|m|t)(?:\\{0,2}['’]|\\{1,2}u2019)\uE000/gi,
       (_all, preposition: string | undefined, elided: string) => {
@@ -137,7 +142,7 @@ export function renameText(given: string, path: string): string {
     from = end;
   }
   const long = out + text.slice(from);
-  return renameShort(grammar(long).replaceAll(MARK, NAME), path);
+  return renameShort(grammar(long, path).replaceAll(MARK, NAME), path);
 }
 
 /**

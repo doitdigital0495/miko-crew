@@ -4880,7 +4880,7 @@
 "secretsApprovalTaskManyOn" = "%2$@ auf %1$@ mit diesen Geheimnissen, mit jedem Skript";
 "secretsApprovalTaskOne" = "%1$@ mit diesem Geheimnis, mit jedem Skript";
 "secretsApprovalTaskOneOn" = "%2$@ auf %1$@ mit diesem Geheimnis, mit jedem Skript";
-"secretsApprovalTitleApp" = "%1$@ a Miko Crew geben?";
+"secretsApprovalTitleApp" = "%1$@ an Miko Crew geben?";
 "secretsApprovalTitleProgram" = "%2$@ an %1$@ geben?";
 "secretsApprovalTitleProgramOne" = "%1$@ an %2$@ geben?";
 "secretsApprovalTitleTask" = "%1$@ an „%2$@“ geben?";
