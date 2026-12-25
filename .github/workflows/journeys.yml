@@ -193,8 +193,7 @@ jobs:
         working-directory: Application Support/firstmate
     outputs:
       count: ${{ steps.select.outputs.count }}
-      files: ${{ steps.select.outputs.files }}
-      project-mac: ${{ steps.select.outputs.project-mac }}
+      mac: ${{ steps.select.outputs.mac }}
       linux-count: ${{ steps.select.outputs.linux-count }}
       linux: ${{ steps.select.outputs.linux }}
       proves: ${{ steps.covers.outputs.proves }}
@@ -367,7 +366,7 @@ jobs:
       # Run 47240112184: GitHub answered 502 Server Error for batch run
       # 47224689116's second attempt's jobs past the retries, the step failed,
       # and the request ran no journey. A job list GitHub cannot serve
-      # leaves the request on the PC's placement, as a missing archive does;
+      # leaves the request on the committed times, as a missing archive does;
       # an unreadable run or artifact list still fails the step after the
       # retries, as in the steps around it.
       - id: hosted-timing-run
@@ -397,7 +396,7 @@ jobs:
                   }));
               } catch (error) {
                 core.warning(`GitHub could not list batch run ${run.id}'s jobs: ${error.message}`);
-                await core.summary.addRaw(`GitHub could not list the jobs of [passing batch run ${run.id}](${run.html_url}): parts are placed as on the PC.\n`).write();
+                await core.summary.addRaw(`GitHub could not list the jobs of [passing batch run ${run.id}](${run.html_url}): parts are placed by the committed times.\n`).write();
                 return;
               }
               fs.writeFileSync(`${process.env.RUNNER_TEMP}/hosted-journey-jobs.json`, JSON.stringify(jobs));
@@ -405,8 +404,8 @@ jobs:
               await core.summary.addRaw(`Hosted Linux journey times: [passing batch run ${run.id}](${run.html_url})\n`).write();
               return;
             }
-            await core.summary.addRaw('No passing batch kept hosted Linux journey times: parts are placed as on the PC.\n').write();
-      # A missing archive leaves the request on the PC's placement, never
+            await core.summary.addRaw('No passing batch kept hosted Linux journey times: parts are placed by the committed times.\n').write();
+      # A missing archive leaves the request on the committed times, never
       # without a journey it named.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         if: steps.hosted-timing-run.outputs.id != ''
@@ -483,13 +482,16 @@ jobs:
         name: Choose and place the journeys
         run: |
           node scripts/affected-journeys.ts --named "$NAMED" --json > "$RUNNER_TEMP/affected.json"
-          node scripts/journey-budget.ts --selection "$RUNNER_TEMP/affected.json" --timings "$RUNNER_TEMP/journey-times" --linux-timings "$RUNNER_TEMP/linux-journey-times" --linux-jobs "$RUNNER_TEMP/linux-journey-jobs.json" --hosted-timings "$RUNNER_TEMP/hosted-journey-times" --hosted-jobs "$RUNNER_TEMP/hosted-journey-jobs.json" --platforms "$PLATFORMS" $EVERY > "$RUNNER_TEMP/placement.json"
+          node scripts/journey-budget.ts --selection "$RUNNER_TEMP/affected.json" --timings "$RUNNER_TEMP/journey-times" --linux-timings "$RUNNER_TEMP/linux-journey-times" --linux-jobs "$RUNNER_TEMP/linux-journey-jobs.json" --hosted-timings "$RUNNER_TEMP/hosted-journey-times" --hosted-jobs "$RUNNER_TEMP/hosted-journey-jobs.json" --platforms "$PLATFORMS" $EVERY $HOSTED > "$RUNNER_TEMP/placement.json"
         env:
           NAMED: ${{ inputs.files }}
           PLATFORMS: ${{ inputs.platforms || 'linux' }}
           # mac_once places every named file on the Mac too, so an edited
           # journey with no test that needs a Mac still has its Mac round.
           EVERY: ${{ (inputs.mac_all || inputs.mac_once) && '--every-on-mac' || '' }}
+          # The same condition as hosted-timing-run: with no batch to read, the
+          # committed times cut the parts GitHub's hosted Ubuntu runs.
+          HOSTED: ${{ (inputs.hosted || !vars.LINUX_RUNNER && !fromJSON(vars.LINUX_QUEUES || '{}').journeys) && '--hosted' || '' }}
       # Whether this request's Linux files hold every journey the branch's
       # chooser lists, so mark-the-change-proved can post the branch check's
       # status "Journeys the change requests" success (scripts/journey-status.ts;
@@ -539,7 +541,13 @@ jobs:
       repeat-base: ${{ inputs.base || 'origin/main' }}
   affected-journeys:
     needs: choose-journeys
-    name: ${{ format('{0} · Selected app journeys (Mac)', inputs.trigger || 'Manual request') }}
+    # One part, or several when one Mac cannot run three rounds of the chosen
+    # files within the run's limit (macParts, scripts/journey-budget.ts).
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.choose-journeys.outputs.mac) }}
+    name: ${{ format('{0} · Selected app journeys (Mac{1})', inputs.trigger || 'Manual request', matrix.part && format('; part {0}', matrix.part) || '') }}
     # The implicit success() skips on chooser failure; zero skips by this
     # job's own condition, so its check passes without taking a Mac runner.
     if: needs.choose-journeys.outputs.count != '0'
@@ -548,7 +556,7 @@ jobs:
     # tests/e2e/lanes.ts): that part takes the journeys kind's queue, as the
     # batch's last desktop group takes the project's Mac. A request's own
     # mac_runner comes first (docs/testing.md, "Journeys on request").
-    runs-on: ${{ inputs.hosted && 'macos-15' || inputs.mac_runner || needs.choose-journeys.outputs.project-mac == 'true' && (fromJSON(vars.MAC_QUEUES || '{}').journeys || vars.MAC_RUNNER) || 'macos-15' }}
+    runs-on: ${{ inputs.hosted && 'macos-15' || inputs.mac_runner || matrix.projectMac && (fromJSON(vars.MAC_QUEUES || '{}').journeys || vars.MAC_RUNNER) || 'macos-15' }}
     # Every crewmate works under "Application Support", and so does this job
     # (verify.yml): a check that only fails from a path with a space fails
     # here, not only in a working copy.
@@ -649,13 +657,13 @@ jobs:
           INFINITARY_TASK_BROWSER_ENGINE: ${{ inputs.browser_engine == 'chrome' && 'chrome' || 'built-in' }}
           INFINITARY_E2E_RUN_MINUTES: 75
           INFINITARY_PERF_BUDGETS: ${{ inputs.perf && '1' || '' }}
-          FILES: ${{ needs.choose-journeys.outputs.files }}
+          FILES: ${{ matrix.files }}
           PLAYWRIGHT_JSON_OUTPUT_FILE: playwright-report/journeys-results.json
       - name: Keep the run-alone result
         if: ${{ always() && steps.e2e.outcome != 'skipped' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: e2e-alone-mac
+          name: e2e-alone-mac${{ matrix.part && format('-{0}', strategy.job-index) || '' }}
           path: Application Support/firstmate/playwright-report/alone/
           if-no-files-found: ignore
           retention-days: 14
@@ -663,7 +671,7 @@ jobs:
         if: ${{ always() && steps.e2e.outcome == 'failure' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: journeys-failures
+          name: journeys-failures${{ matrix.part && format('-{0}', strategy.job-index) || '' }}
           path: Application Support/firstmate/test-results/
           if-no-files-found: ignore
           retention-days: 7

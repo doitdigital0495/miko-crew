@@ -201,7 +201,11 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
         "choose-journeys": {
           ...pass,
           outputs: {
-            count: "1",
+            count: "2",
+            mac: JSON.stringify([
+              { part: "1/2", files: "tests/e2e/a.spec.ts", projectMac: false },
+              { part: "2/2", files: "tests/e2e/b.spec.ts", projectMac: true },
+            ]),
             "linux-count": "2",
             linux: JSON.stringify({
               include: [
@@ -528,6 +532,9 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
           ...pass,
           outputs: {
             count: "1",
+            mac: JSON.stringify([
+              { part: "", files: "tests/e2e/critical-path.spec.ts", projectMac: false },
+            ]),
             "linux-count": "1",
             linux: JSON.stringify({
               include: [

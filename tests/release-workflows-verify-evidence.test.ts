@@ -584,7 +584,17 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         step.uses?.startsWith("actions/upload-artifact@") &&
         step.with?.path === `Application Support/firstmate/${out}/`,
     );
-    expect(kept?.with?.name).toBe("e2e-alone-mac");
+    // Two parts of one request upload to the same run, where a second archive of one name is refused.
+    const name = (part: string, index: number) =>
+      workflowString(String(kept?.with?.name ?? ""), {
+        matrix: { part },
+        strategy: { "job-index": index },
+      });
+    expect([name("", 0), name("1/2", 0), name("2/2", 1)]).toEqual([
+      "e2e-alone-mac",
+      "e2e-alone-mac-0",
+      "e2e-alone-mac-1",
+    ]);
     expect(
       ["success", "failure", "skipped"].map((outcome) => stepRuns(kept, { e2e: outcome })),
     ).toEqual([true, true, false]);

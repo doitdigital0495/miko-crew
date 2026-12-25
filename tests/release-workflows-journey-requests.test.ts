@@ -78,19 +78,19 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // GitHub's Macs": GitHub's macos-15 unless the chooser found a journey
     // GitHub's Mac runs too close to its line (PROJECT_MAC_JOURNEYS), which
     // keeps the project's Mac; a hosted call takes GitHub's Mac whatever it holds.
-    const runner = (requested: string, configured: string, projectMac = "false", hosted = false) =>
+    const runner = (requested: string, configured: string, projectMac = false, hosted = false) =>
       workflowValue(job?.["runs-on"] ?? "", {
         inputs: { mac_runner: requested, hosted },
-        needs: { "choose-journeys": { outputs: { "project-mac": projectMac } } },
+        matrix: { projectMac },
         vars: { MAC_RUNNER: configured, MAC_QUEUES: JSON.stringify({ journeys: "q-journeys" }) },
       });
     expect(runner("", "mini-mac-any")).toBe("macos-15");
-    expect(runner("", "mini-mac-any", "true")).toBe("q-journeys");
-    expect(runner("", "mini-mac-any", "true", true)).toBe("macos-15");
+    expect(runner("", "mini-mac-any", true)).toBe("q-journeys");
+    expect(runner("", "mini-mac-any", true, true)).toBe("macos-15");
     expect(runner("mini-mac-inf906-019d7865-virtual", "mini-mac-any")).toBe(
       "mini-mac-inf906-019d7865-virtual",
     );
-    expect(runner("mini-mac-inf906-019d7865-virtual", "mini-mac-any", "true")).toBe(
+    expect(runner("mini-mac-inf906-019d7865-virtual", "mini-mac-any", true)).toBe(
       "mini-mac-inf906-019d7865-virtual",
     );
     const runs = (job?.steps ?? []).flatMap((step) => (step.run ? [step.run] : []));
@@ -669,7 +669,8 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
           const env = Object.fromEntries(
             Object.entries(step.env ?? {}).map(([name, value]) => [
               name,
-              workflowString(value, { inputs }),
+              // That chooser placed its request on the PC.
+              workflowString(value, { inputs, vars: { LINUX_RUNNER: "shell-pc-linux" } }),
             ]),
           );
           const githubOutput = join(temp, "github-output");
@@ -832,7 +833,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         const env = Object.fromEntries(
           Object.entries(step.env ?? {}).map(([name, value]) => [
             name,
-            workflowString(value, { inputs }),
+            workflowString(value, { inputs, vars }),
           ]),
         );
         const githubOutput = join(temp, "github-output");
@@ -881,10 +882,10 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * and GitHub answered that attempt's job list 502 Server Error past the
    * step's retries while its first attempt's list read. Here the recorded
    * batch passes on a second attempt whose list answers the same way. The
-   * request must still run every journey it named, placed as on the PC, as
-   * when the batch's archive is missing.
+   * request must still run every journey it named, its serial lane cut by the
+   * committed hosted times, as when the batch's archive is missing.
    */
-  it("places a hosted request as on the PC when GitHub cannot list the passing batch's jobs", async () => {
+  it("places a hosted request by the committed times when GitHub cannot list the passing batch's jobs", async () => {
     const recorded = recordedHosted();
     // GitHub's client throws this for a 502 whose body is {"message":"Server Error"}.
     const serverError = Object.assign(new Error("Server Error"), {
@@ -897,8 +898,10 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect(unlisted.warnings).toEqual([
       "GitHub could not list batch run 47123185073's jobs: Server Error",
     ]);
-    expect(unlisted.placement.timingSource).toBe("conservative");
-    expect(unlisted.placement.linux).toEqual(pc.linux);
+    expect(unlisted.placement.timingSource).toBe("recorded");
+    const serial = (placement: typeof pc) =>
+      placement.linux.filter((part) => part.lane === "desktop").length;
+    expect(serial(unlisted.placement)).toBeGreaterThan(serial(pc));
     expect(placedFiles(unlisted.placement)).toEqual(hostedRequest().toSorted());
   });
 });

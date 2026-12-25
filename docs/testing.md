@@ -119,7 +119,7 @@ A requested run's `linux-packages` are kept 1 day, while a release's stay 3 days
 This keeps recent diagnostic evidence and same-run package handoffs without accumulating weeks of bundles and binaries.
 Phone result bundles upload only on failure or a recording request.
 A `source-desktop-*` upload from a run whose journeys passed holds only `source-results.json`, any recorded demo and each test's `evidence/` folder (`testInfo.outputPath("evidence", name)`); a run that did not pass keeps the window and everything under `test-results/`.
-A failed run's `journeys-failures` and `e2e-failures-<lane>` are kept 7 days.
+A failed run's `journeys-failures` (one for each failed Mac part) and `e2e-failures-<lane>` are kept 7 days.
 The repository's default for an upload that names no retention is 14 days.
 Download diagnostic evidence or export a recording within those three days if a task needs to keep it longer.
 Phone logs also carry the full gate's `part-times.json`, a record of each part's minutes on each device; no workflow reads it since INF-2539 removed the pull request's part budget.
@@ -1618,7 +1618,9 @@ Missing timing artifacts change placement, never selection or the need for a new
 It asks GitHub again after an error, three times over about fourteen seconds (github-script's `retries`), since GitHub sometimes answers a list with a server error and an empty body, which would otherwise stop the request before any journey runs.
 An artifact-list error that outlasts those, or a failed download, still fails the chooser.
 `scripts/journey-budget.ts` places every chosen file on Linux, and on the Mac only the chosen files that hold a test tagged `MAC_ONLY_TAG`, whose `affected-journeys` job runs only those tests (`--grep @mac-only`), as "Tests that need a Mac" says.
-That Mac part runs on GitHub's `macos-15`, as the swept batch's Mac lanes do, unless it holds a journey GitHub's Mac runs too close to a fixed line (`PROJECT_MAC_JOURNEYS`, `tests/e2e/lanes.ts`): the chooser then prints `project-mac` true and the part takes the `journeys` kind's queue or the `MAC_RUNNER` label, as the sweep's tenth desktop group takes the project's Mac.
+That Mac part runs on GitHub's `macos-15`, as the swept batch's Mac lanes do, unless it holds a journey GitHub's Mac runs too close to a fixed line (`PROJECT_MAC_JOURNEYS`, `tests/e2e/lanes.ts`): the chooser then marks the part `projectMac` and it takes the `journeys` kind's queue or the `MAC_RUNNER` label, as the sweep's tenth desktop group takes the project's Mac.
+A request whose Mac files hold more than `MAC_PART_MS`, 20 minutes by the committed times of GitHub's Mac, runs as several Mac parts of about equal time (`macParts`, `scripts/journey-budget.ts`), so three rounds of each end inside the run's 75 minutes, and its `PROJECT_MAC_JOURNEYS` share one part.
+A lone part keeps the job name and artifact names without a part number.
 A file with a tagged test runs on both: its tagged tests on the Mac, and its other tests on Linux, where its tagged tests skip or run their shared steps.
 A tagged test still needs native proof; a Linux-only request does not claim to provide that proof.
 `linux-overflow` packs the chosen files into six-minute groups separately for parallel and desktop files, on Linux machines running beside the Mac.
@@ -1628,7 +1630,7 @@ The chooser's `hosted-timing-run` step reads the batch workflow's plain run list
 When a chosen journey runs longer than six minutes, its time is the limit instead, since its part already sets when the request ends; an unread journey takes its lane's middle reading, and a part under two minutes joins its lane's lightest while that stays within the limit.
 A request starts at most `HOSTED_PARTS`, 20 parts, so three wide requests run at once within the Team plan's 60 hosted Linux jobs; past it each lane takes parts by its share of the measured time.
 The summary names the batch run, and the placement's timing source reads `hosted`.
-With no such batch, a lost archive or no reading in a selected lane, the request keeps the PC's placement below, never losing a journey it named.
+With no such batch, a lost archive or no reading in a selected lane, the same cut reads the committed hosted times instead (`tests/helpers/journeyTimings.json`), the timing source reads `recorded`, and no named journey is lost.
 So does a batch whose job list GitHub cannot serve past the retries, such as a server error at every read: the step leaves a warning naming the run and goes on, while an unreadable run or artifact list still fails it.
 On the PC's places it is at most five jobs, one per Linux place (`LINUX_PLACES`, INF-1720's plan).
 For modest selections the existing grouping and job count stay unchanged.
@@ -1656,7 +1658,7 @@ The `platforms` input independently selects Linux, Mac or both, so already compl
 The default is Linux; native proof remains required separately when the selected files need it.
 The chooser keeps its selection and placement as the `journey-placement` artifact.
 The full Mac suite runs in every alpha, or in the swept batch it reuses (INF-2480, INF-2508); a break that only a Mac shows in an untagged test first surfaces there.
-When the chooser passes with no tagged files, the Mac job skips by its own condition without taking a runner; when the chooser fails, its failed check holds the merge.
+When the chooser passes with no Mac files, the Mac job skips by its own condition without taking a runner; when the chooser fails, its failed check holds the merge.
 Both success and a job-condition skip satisfy the app's green rule.
 If GitHub branch rules ever require `affected-journeys`, they must require `choose-journeys` too: a job skipped because its prerequisite failed does not itself hold a merge.
 It reverses captain decision B of 2026-09-15 for pull requests in part (FI3-1305, the captain's answer of 2026-10-08).
@@ -1760,7 +1762,7 @@ A change to an export every journey imports still runs them all, because that is
 A changed screen file that draws a hook most journeys read, such as `stage/CardLayer.tsx` with `data-stage-entry`, likewise runs most journeys.
 A model behavior only a few journeys need lives in its own scenario file instead ("A journey's own scenarios"), so an edit to it runs only those journeys.
 The Mac job refuses an empty file list, builds once, then runs the chosen files' tagged tests with `--no-deps`, as a local run does (`docs/testing.md`, "Full e2e runs are CI-only").
-After the rounds pass it runs the edited files' tagged tests alone, as Linux does for the rest ("Each test owns its prerequisites"), and keeps that result as the `e2e-alone-mac` artifact.
+After the rounds pass it runs the edited files' tagged tests alone, as Linux does for the rest ("Each test owns its prerequisites"), and keeps that result as the `e2e-alone-mac` artifact, with the part's number when there are several.
 It does not repeat the release's other stages: the replay gate and the package smoke stay `verify.yml`'s, in rolling main, reused by automatic alphas and newly run only for alphas without reusable proof or named exceptions, and the full suite runs in every alpha or the swept batch it reuses.
 A newer push to the same pull request cancels the older run, because the Mac mini is one machine.
 `tests/affected-journeys.test.ts` pins the selection and `tests/release-workflows-journey-requests.test.ts` the workflow's shape.

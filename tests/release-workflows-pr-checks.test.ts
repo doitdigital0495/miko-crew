@@ -1078,6 +1078,10 @@ describe("public CI admission", () => {
       reached.push(`${where} ${label}`);
       expect(label, where).toMatch(hostedLabel);
     };
+    // The Mac part a request of its own would send to the project's Mac.
+    const chosen = {
+      "choose-journeys": { outputs: { mac: JSON.stringify([{ projectMac: true }]) } },
+    };
     /** Each matrix a job's lanes take, from its declared values or its expression. */
     const lanes = (job: Job, inputs: Record<string, unknown>): Record<string, unknown>[] => {
       const matrix = job.strategy?.matrix;
@@ -1086,7 +1090,7 @@ describe("public CI admission", () => {
       for (const [key, declared] of Object.entries(matrix)) {
         const value =
           typeof declared === "string" && declared.includes("${{")
-            ? workflowValue(declared, { github, inputs, vars: ownMachines })
+            ? workflowValue(declared, { github, inputs, vars: ownMachines, needs: chosen })
             : declared;
         if (!Array.isArray(value)) continue;
         if (key === "include") rows.push(...value);
@@ -1173,7 +1177,7 @@ describe("public CI admission", () => {
     // The edited journeys' rounds reached hosted Ubuntu and GitHub's Mac, and
     // the request-replacing job, which only a request needs, took none.
     expect(reached).toContain(".github/workflows/journeys.yml:choose-journeys ubuntu-24.04");
-    expect(reached).toContain(".github/workflows/journeys.yml:affected-journeys macos-15");
+    expect(reached).toContain(".github/workflows/journeys.yml:affected-journeys true macos-15");
     expect(reached.some((line) => line.includes("replace-older-request"))).toBe(false);
     expect(reached).toContain(".github/workflows/linux-startup.yml:runtime-facts ubuntu-24.04");
     expect(reached).toContain(".github/workflows/windows.yml:build windows-2025");

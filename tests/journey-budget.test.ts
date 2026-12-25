@@ -13,13 +13,17 @@ import {
   type LinuxObservation,
   laneOf,
   linuxParts,
+  macParts,
   onProjectMac,
   type ReportSuite,
   readJourneyTimes,
   readLinuxObservations,
   SMALL_BIN_MS,
 } from "../scripts/journey-budget.ts";
+import { readJourneyTimings } from "../scripts/journey-groups.ts";
+import { PROJECT_MAC_JOURNEYS } from "./e2e/lanes.ts";
 import { runJobNames } from "./helpers/ciJobNames";
+import { loadYamlFile } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 import { needsMac } from "./lint/e2eMacTag.ts";
 
@@ -638,5 +642,83 @@ describe("INF-8593 hosted journey parts", () => {
       expect(result.linux.length).toBeLessThanOrEqual(HOSTED_PARTS);
     }
     expect(placed).toBeGreaterThan(100);
+  });
+});
+
+// A change that edits most journeys ran out of its 90-minute step limit on five
+// Linux parts and one Mac with no journey failed, in a project whose batches
+// left no timings to place by. The captain's limits (INF-1083) and the three
+// rounds of an edited journey stay, so the parts have to fit them.
+describe("a wide request with no batch to read", () => {
+  const seconds = readJourneyTimings();
+  const every = [...times.keys()];
+  const RUN_MS =
+    Number(
+      (
+        loadYamlFile(".github/workflows/journeys.yml") as {
+          jobs: Record<string, { steps?: { env?: Record<string, unknown> }[] }>;
+        }
+      ).jobs["affected-journeys"]?.steps?.find((step) => step.env?.INFINITARY_E2E_RUN_MINUTES)?.env
+        ?.INFINITARY_E2E_RUN_MINUTES,
+    ) *
+    60 *
+    1000;
+  const threeRounds = (files: string, recorded: Readonly<Record<string, number>>) =>
+    3 * 1000 * files.split(" ").reduce((sum, file) => sum + (recorded[file] ?? 0), 0);
+  const place = (files: string[], recorded?: Readonly<Record<string, number>>) =>
+    budget(
+      new Map(files.map((file) => [file, ["the change edits this journey"]])),
+      new Map(),
+      tagged,
+      false,
+      [],
+      false,
+      "linux",
+      [],
+      recorded,
+    );
+
+  it("cuts hosted Linux parts by the committed times, so three rounds of each end in time", () => {
+    const result = place(every, seconds.linux);
+    expect(result.timingSource).toBe("recorded");
+    expect(linuxFiles(result).toSorted()).toEqual(every.toSorted());
+    expect(result.linux.length).toBeLessThanOrEqual(HOSTED_PARTS);
+    for (const part of result.linux) {
+      expect(part.files.split(" ").every((file) => laneOf(file) === part.lane)).toBe(true);
+      expect(threeRounds(part.files, seconds.linux), part.files).toBeLessThan(RUN_MS);
+    }
+    // The PC's five places, which the same request keeps when it runs there.
+    const pc = place(every);
+    expect(pc.timingSource).toBe("conservative");
+    expect(pc.linux).toHaveLength(LINUX_PLACES);
+  });
+
+  it("splits a wide Mac round into parts whose three rounds end in time, each journey once", () => {
+    const wide = [
+      ...new Set([...every, ...PROJECT_MAC_JOURNEYS.map((file) => `tests/e2e/${file}`)]),
+    ];
+    const parts = macParts(wide);
+    expect(parts.flatMap((part) => part.files.split(" ")).toSorted()).toEqual(wide.toSorted());
+    for (const part of parts)
+      expect(threeRounds(part.files, seconds.macHosted), part.part).toBeLessThan(RUN_MS);
+    expect(parts.map((part) => part.part)).toEqual(
+      parts.map((_, index) => `${index + 1}/${parts.length}`),
+    );
+    // The project's one Mac takes one part, holding only the journeys that need it.
+    const own = parts.filter((part) => part.projectMac);
+    expect(own).toHaveLength(1);
+    expect(own[0]?.files.split(" ")).toEqual(
+      PROJECT_MAC_JOURNEYS.map((file) => `tests/e2e/${file}`).toSorted(),
+    );
+  });
+
+  it("keeps a few journeys in one Mac part, on the project's Mac when one needs it", () => {
+    const wash = "tests/e2e/window-wash.spec.ts";
+    const music = "tests/e2e/ambient-music.spec.ts";
+    expect(macParts([wash])).toEqual([{ part: "", files: wash, projectMac: false }]);
+    expect(macParts([wash, music])).toEqual([
+      { part: "", files: `${music} ${wash}`, projectMac: true },
+    ]);
+    expect(macParts([])).toEqual([]);
   });
 });

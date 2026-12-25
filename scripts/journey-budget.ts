@@ -13,6 +13,8 @@ import { MAC_ONLY_TAG } from "../tests/e2e/tags.ts";
 import { needsMac } from "../tests/lint/e2eMacTag.ts";
 import { legacyJobName } from "./ci-job-names.mjs";
 import type { Reasons } from "./affected-journeys.ts";
+import { readJourneyTimings } from "./journey-groups.ts";
+import { balanceShards, fileWeights, type ShardTimings } from "./shard-balance.ts";
 
 // INF-658: the captain chose six minutes of journeys, not a job timeout; it sizes the Linux jobs.
 export const JOURNEY_BUDGET_MS = 6 * 60 * 1000;
@@ -22,6 +24,13 @@ export const JOURNEY_BUDGET_MS = 6 * 60 * 1000;
  * checkout, install and build before its first test.
  */
 export const SMALL_BIN_MS = 2 * 60 * 1000;
+/**
+ * The most measured time of journeys one Mac part holds: an edited file runs
+ * three rounds, and three rounds of this end inside the 75 minutes a run has
+ * (INF-1083, the captain's check limits). One Mac given every journey was cut
+ * at its limit with no journey failed.
+ */
+export const MAC_PART_MS = 20 * 60 * 1000;
 /** The PC's self-hosted Linux places, five at once (INF-1720's plan). */
 export const LINUX_PLACES = 5;
 const parallel = new Set([...APPLICATION_SUITES, ...RENDERER_SUITES].map((file) => basename(file)));
@@ -164,6 +173,39 @@ export function linuxParts<Bin extends { files: string }>(
     ...bin,
     part: `${index + 1}/${bins.length}`,
     farLinux: bin.files.split(" ").some((file) => farLinux.has(basename(file))),
+  }));
+}
+
+/**
+ * The Mac parts journeys.yml's matrix runs: one part, or as many as keep each
+ * near MAC_PART_MS by the committed times of GitHub's Mac. `part` is empty for
+ * a lone part, whose job and artifacts then keep their plain names. A split
+ * gives the project's Mac one part, since that Mac runs one job at a time.
+ */
+export function macParts(
+  files: readonly string[],
+  seconds: ShardTimings = readJourneyTimings().macHosted,
+): { part: string; files: string; projectMac: boolean }[] {
+  // Weighed among every recorded file, so a selection of new files alone still
+  // takes the middle recorded time.
+  const weights = fileWeights([...Object.keys(seconds), ...files], seconds);
+  const partsFor = (chosen: readonly string[]) =>
+    Math.ceil(
+      (chosen.reduce((sum, file) => sum + (weights.get(file) ?? 0), 0) * 1000) / MAC_PART_MS,
+    );
+  const elsewhere = files.filter((file) => !onProjectMac([file]));
+  const groups =
+    partsFor(files) <= 1
+      ? [[...files]]
+      : [
+          ...balanceShards(elsewhere, partsFor(elsewhere), Object.fromEntries(weights)),
+          files.filter((file) => onProjectMac([file])),
+        ];
+  const parts = groups.filter((group) => group.length > 0);
+  return parts.map((group, index) => ({
+    part: parts.length > 1 ? `${index + 1}/${parts.length}` : "",
+    files: group.toSorted().join(" "),
+    projectMac: onProjectMac(group),
   }));
 }
 
@@ -402,7 +444,28 @@ export function hostedPlacement(
   files: readonly string[],
   observations: LinuxObservation[],
 ): { linux: LinuxBin[]; missing: string[] } | undefined {
-  const { measured, workerCounts } = linuxReadings(observations);
+  return hostedParts(files, linuxReadings(observations));
+}
+
+/**
+ * The same parts from the committed hosted times, for a project with no
+ * passing batch to read. Those are job seconds, a file's work already spread
+ * over the workers that ran it, so each lane counts one worker.
+ */
+export function recordedPlacement(files: readonly string[], seconds: ShardTimings) {
+  return hostedParts(files, {
+    measured: new Map(Object.entries(seconds).map(([file, value]) => [file, value * 1000])),
+    workerCounts: new Map([
+      ["parallel", new Set([1])],
+      ["desktop", new Set([1])],
+    ]),
+  });
+}
+
+function hostedParts(
+  files: readonly string[],
+  { measured, workerCounts }: Pick<ReturnType<typeof linuxReadings>, "measured" | "workerCounts">,
+): { linux: LinuxBin[]; missing: string[] } | undefined {
   const lanes = (["parallel", "desktop"] as const).filter((lane) =>
     files.some((file) => laneOf(file) === lane),
   );
@@ -511,6 +574,8 @@ export function budget(
   applyLinux = false,
   platforms: "linux" | "mac" | "both" = "both",
   hosted: LinuxObservation[] = [],
+  /** The committed hosted times, passed only when the Linux parts run on GitHub's hosted Ubuntu. */
+  recorded?: ShardTimings,
 ) {
   // New and previously skipped journeys use the middle measured file of their
   // lane (INF-2486 cut D): the slowest gave each one a job of its own.
@@ -587,7 +652,8 @@ export function budget(
   }
   const calibrated = calibratedPlacement(linux, observations);
   // Observations made on GitHub's hosted Ubuntu, passed only when the parts run there.
-  const measured = hosted.length ? hostedPlacement(ordered, hosted) : undefined;
+  const observed = hosted.length ? hostedPlacement(ordered, hosted) : undefined;
+  const measured = observed ?? (recorded ? recordedPlacement(ordered, recorded) : undefined);
   return {
     // A request that asks for its files on the Mac (mac_once, mac_all) gets
     // its Mac round even when it names only Linux: a Linux-only request with
@@ -598,7 +664,13 @@ export function budget(
     // The calibrated model remains inspectable and explicitly runnable for proofs.
     linux:
       platforms === "mac" ? [] : (measured?.linux ?? (applyLinux ? calibrated.linux : linux)),
-    timingSource: measured ? ("hosted" as const) : applyLinux ? calibrated.source : "conservative",
+    timingSource: observed
+      ? ("hosted" as const)
+      : measured
+        ? ("recorded" as const)
+        : applyLinux
+          ? calibrated.source
+          : "conservative",
     linuxCandidate: calibrated.linux,
     candidateTimingSource: calibrated.source,
     linuxUnmeasured: measured?.missing ?? calibrated.missing,
@@ -638,17 +710,19 @@ function main() {
     existsSync(value("--hosted-timings")) && existsSync(value("--hosted-jobs"))
       ? readLinuxObservations(value("--hosted-timings"), value("--hosted-jobs"))
       : [],
+    process.argv.includes("--hosted") ? readJourneyTimings().linux : undefined,
   );
+  const mac = macParts(result.mac);
   console.log(JSON.stringify(result, null, 2));
   if (process.env.GITHUB_OUTPUT)
     appendFileSync(
       process.env.GITHUB_OUTPUT,
-      `count=${result.mac.length}\nfiles=${result.mac.join(" ")}\nproject-mac=${onProjectMac(result.mac)}\nlinux-count=${result.linux.length}\nlinux=${JSON.stringify({ include: linuxParts(result.linux) })}\n`,
+      `count=${result.mac.length}\nmac=${JSON.stringify(mac)}\nlinux-count=${result.linux.length}\nlinux=${JSON.stringify({ include: linuxParts(result.linux) })}\n`,
     );
   if (process.env.GITHUB_STEP_SUMMARY)
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
-      `### Journey placement\n\n${times.size === 0 ? "No historical timings: every selected file is scheduled. Budget-sized placeholders guide binning, not measured durations.\n\n" : ""}Mac: ${result.mac.length} files${process.argv.includes("--every-on-mac") ? ", every test, as requested" : `, only their tests tagged ${MAC_ONLY_TAG}`}.\n\n` +
+      `### Journey placement\n\n${times.size === 0 ? "No historical timings: every selected file is scheduled. Budget-sized placeholders guide binning, not measured durations.\n\n" : ""}Mac: ${result.mac.length} files${process.argv.includes("--every-on-mac") ? ", every test, as requested" : `, only their tests tagged ${MAC_ONLY_TAG}`}${mac.length > 1 ? `, in ${mac.length} parts` : ""}.\n\n` +
         result.mac.map((file) => `- Mac: ${file}: ${reasons.get(file)?.join("; ")}`).join("\n") +
         "\n\n" +
         result.linux
@@ -664,7 +738,7 @@ function main() {
               `- Candidate ${index + 1} (${bin.lane}): ${(bin.estimatedMs / 60000).toFixed(1)} minutes: ${bin.files}`,
           )
           .join("\n") +
-        `\n\nExecution timing source: ${result.timingSource}. Candidate timing source: ${result.candidateTimingSource}. Calibrated placement is advisory unless explicitly requested for verification. Linux files without comparable readings: ${result.linuxUnmeasured.join(", ") || "none"}.\n\nUnmeasured Mac files (middle measured lane file used): ${result.unmeasured.join(", ") || "none"}. Linux-calibrated estimates include observed job overhead; conservative and hosted estimates exclude setup. None estimates runner waits. Indivisible files, groups past the PC's ${LINUX_PLACES} Linux places and hosted parts past ${HOSTED_PARTS} can exceed six minutes.\n`,
+        `\n\nExecution timing source: ${result.timingSource}. Candidate timing source: ${result.candidateTimingSource}. Calibrated placement is advisory unless explicitly requested for verification. Linux files without comparable readings: ${result.linuxUnmeasured.join(", ") || "none"}.\n\nUnmeasured Mac files (middle measured lane file used): ${result.unmeasured.join(", ") || "none"}. Linux-calibrated estimates include observed job overhead; conservative, hosted and recorded estimates exclude setup. None estimates runner waits. Indivisible files, groups past the PC's ${LINUX_PLACES} Linux places and hosted parts past ${HOSTED_PARTS} can exceed six minutes.\n`,
     );
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
