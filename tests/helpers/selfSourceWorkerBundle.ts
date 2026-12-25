@@ -8,6 +8,9 @@ import { scratchDir } from "./scratchDirs";
  * Node's type stripping does not resolve the source's own imports. It inlines
  * Zod, which the shipping build leaves to load from the app's own modules, so
  * it does not show that the packaged worker can load it.
+ *
+ * Call it in a `beforeAll` with 60 s, never inside a test: Vite's cold start
+ * alone has passed a test's 5 s on the Linux check.
  */
 export async function bundleSelfSourceWorker(): Promise<string> {
   const root = resolve(__dirname, "../..");

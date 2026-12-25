@@ -1,7 +1,7 @@
 import { dirname } from "node:path";
 import { runCli } from "@core/helper/cli";
 import { APP_FRAME_SCHEME } from "@shared/csp";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, expect, it, vi } from "vitest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { bundleSelfSourceWorker } from "../../tests/helpers/selfSourceWorkerBundle";
 import { sourceInstall } from "../../tests/helpers/sourceInstall";
@@ -223,6 +223,11 @@ it.each([
   },
 );
 
+let sourceWorker: string;
+beforeAll(async () => {
+  sourceWorker = await bundleSelfSourceWorker();
+}, 60_000);
+
 // AGENTS.md, "A new feature works in every setup": a computer that only runs
 // work opens crewmates too, so its source check runs in the built worker.
 it("checks its own source in the built worker beside its other entries", async () => {
@@ -233,8 +238,7 @@ it("checks its own source in the built worker beside its other entries", async (
     writable: true,
   });
   electronApp.getVersion.mockReturnValue(installed.location.version);
-  const mainDir = dirname(await bundleSelfSourceWorker());
-  runWorkMode(["run"], mainDir);
+  runWorkMode(["run"], dirname(sourceWorker));
   // The check in this thread would give the same facts, so the thread's own
   // start and the absence of the fallback's warning tell the two apart.
   const threads = vi.fn();

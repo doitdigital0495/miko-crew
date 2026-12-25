@@ -16,7 +16,7 @@ const actual = await vi.importActual<typeof import("node:fs/promises")>("node:fs
 let worker: string;
 beforeAll(async () => {
   worker = await bundleSelfSourceWorker();
-});
+}, 60_000);
 
 /** Every filesystem call the source check makes, with its path, as this thread made it. */
 const calledHere = () => {
