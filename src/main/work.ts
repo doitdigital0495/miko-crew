@@ -247,11 +247,16 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
 
   // The yes at this computer asks its person with a notification while the work runs here.
   const ask = askNotification({ isolated, packaged: app.isPackaged });
+  // The process that starts git can be made only once Electron is ready. A run
+  // that finished an earlier removal before that read every working copy as
+  // unreadable, and could keep for good what it should have taken away. Only the
+  // run waits on a Mac: it starts in its user's login session, while a command
+  // over Remote Login may come with nobody logged in at the screen.
+  const windowsDrawing = hostPlatform() === "win32" && DRAWING_COMMANDS.has(args[0] ?? "");
+  if (args[0] === "run" || windowsDrawing) await app.whenReady();
   // On Windows, the Git for Windows the window found or installed runs the
-  // work's commands and git (src/core/windowsGit.ts). Its version is asked
-  // once Electron is ready, when the process that starts git can be made.
-  if (hostPlatform() === "win32" && DRAWING_COMMANDS.has(args[0] ?? "")) {
-    await app.whenReady();
+  // work's commands and git (src/core/windowsGit.ts).
+  if (windowsDrawing) {
     try {
       configureWindowsGit(await findWindowsGit(process.env));
     } catch (error) {

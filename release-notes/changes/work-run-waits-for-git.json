@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "work-run-waits-for-git",
+      "kind": "fix",
+      "area": "devices",
+      "title": "A removed computer finishes cleaning up at its next login",
+      "body": "When a computer that ran work was removed and could not take everything away at once, its next start could say it could not read the work history of a folder that was fine, and keep that folder. It now reads each folder first, removes what holds nothing, and keeps only unmerged work.",
+      "noPicture": "Only what stays in a folder on that computer and the line its start writes changed; no view did.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

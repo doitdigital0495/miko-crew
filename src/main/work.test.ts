@@ -126,6 +126,36 @@ it("starts a quick command on Windows without waiting for Electron or looking fo
 });
 
 /**
+ * docs/helper.md, "Removed": the agent's next run finishes a removal. On a
+ * hosted Mac it began before Electron was ready, where no process can start
+ * git, and kept a readable working copy as one it could not read.
+ */
+it.each([
+  { system: "a Mac", at: "darwin" },
+  { system: "Linux", at: "linux" },
+] as const)("the work's run on $system starts once Electron can start git", async ({ at }) => {
+  platform.current = at;
+  Object.defineProperty(process, "resourcesPath", {
+    value: "/Applications/Miko Crew.app/Contents/Resources",
+    configurable: true,
+    writable: true,
+  });
+  let ready = () => {};
+  electronApp.whenReady.mockReturnValueOnce(
+    new Promise<void>((resolve) => {
+      ready = resolve;
+    }),
+  );
+  const started = runWorkMode(["run"], "/main");
+  // A turn of the event loop, past every microtask the start could wait on.
+  await new Promise((resolve) => setImmediate(resolve));
+  expect(runCli).not.toHaveBeenCalled();
+  ready();
+  await started;
+  expect(runCli).toHaveBeenCalledOnce();
+});
+
+/**
  * A reporter's MacBook does crew work for their other Mac: it joined that home
  * at its window's first launch, so its work runs the app they click, and macOS
  * hands their click in the Dock or Finder to that work, which opened nothing
@@ -238,7 +268,7 @@ it("checks its own source in the built worker beside its other entries", async (
     writable: true,
   });
   electronApp.getVersion.mockReturnValue(installed.location.version);
-  runWorkMode(["run"], dirname(sourceWorker));
+  await runWorkMode(["run"], dirname(sourceWorker));
   // The check in this thread would give the same facts, so the thread's own
   // start and the absence of the fallback's warning tell the two apart.
   const threads = vi.fn();

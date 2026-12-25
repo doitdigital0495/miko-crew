@@ -1803,6 +1803,7 @@ What still stays is noted in `left.json` (`unfinished`, `JoinedHome.setUnfinishe
 The agent, the copy of Miko Crew it starts and `installed.json` stay while anything else does: the agent's file goes first, in one step, then the copy, then launchd lets the agent go.
 Terminal says "Miko Crew could not remove all it set up here yet, in …" and "It tries again the next time this user logs in.", and `status` says the same after which home removed it; `remove --from-home` puts the paths in its outcome's `unremoved`.
 The next run finishes it, whichever starts first: the agent at the next login (`work run`, `finishRemoval` in `src/core/helper/run.ts`), or the home's `remove --from-home`.
+`work run` waits for Electron to be ready first (`runWorkMode`), since no process can start git before that and a readable copy would be kept as one that cannot be read.
 A working copy an earlier try began to remove is removed without being read again, since a copy half removed no longer reads as one.
 Once nothing is left, the note keeps only which home removed it.
 A new join clears the note, and nothing tries again on its own; a join that finds the home removed it says what stays (above, "Finding the home again").
