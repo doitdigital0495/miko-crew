@@ -136,7 +136,7 @@ it.each([
 ] as const)("the work's run on $system starts once Electron can start git", async ({ at }) => {
   platform.current = at;
   Object.defineProperty(process, "resourcesPath", {
-    value: "/Applications/Miko Crew.app/Contents/Resources",
+    value: "/resources",
     configurable: true,
     writable: true,
   });
