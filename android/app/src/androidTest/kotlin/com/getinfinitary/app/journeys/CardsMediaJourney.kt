@@ -527,24 +527,27 @@ class CardsMediaJourney : Journey() {
     }
 
     /**
-     * Two taps at one point. The system's gesture detector counts them as a double-tap only when the second comes down
-     * 40 to 300 ms after the first lifts, in real time, which UiAutomator's own clicks do not promise.
+     * Two taps at one point, each event carrying its own time and none waiting for the app to answer the one before, as
+     * a finger's reach a busy app. The system reads a double-tap from those times, the second tap coming down 40 to
+     * 300 ms after the first lifts, but only while the second is handled before the app's main thread reaches the timer
+     * the first started, 300 ms after it came down. Waiting on the app between the taps let a busy emulator make two
+     * single taps of them. The times end now rather than start now, so no event is stamped in the future.
      */
     private fun doubleTap(x: Int, y: Int) {
         val automation = instrumentation.uiAutomation
-        fun touch(down: Long, action: Int) {
-            val event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, x.toFloat(), y.toFloat(), 0)
+        fun touch(down: Long, time: Long, action: Int, wait: Boolean) {
+            val event = MotionEvent.obtain(down, time, action, x.toFloat(), y.toFloat(), 0)
             event.source = InputDevice.SOURCE_TOUCHSCREEN
-            automation.injectInputEvent(event, true)
+            automation.injectInputEvent(event, wait)
             event.recycle()
         }
-        repeat(2) { press ->
-            val down = SystemClock.uptimeMillis()
-            touch(down, MotionEvent.ACTION_DOWN)
-            SystemClock.sleep(TAP_HOLD_MS)
-            touch(down, MotionEvent.ACTION_UP)
-            if (press == 0) SystemClock.sleep(TAP_GAP_MS)
-        }
+        val first = SystemClock.uptimeMillis() - (2 * TAP_HOLD_MS + TAP_GAP_MS)
+        val second = first + TAP_HOLD_MS + TAP_GAP_MS
+        touch(first, first, MotionEvent.ACTION_DOWN, wait = false)
+        touch(first, first + TAP_HOLD_MS, MotionEvent.ACTION_UP, wait = false)
+        touch(second, second, MotionEvent.ACTION_DOWN, wait = false)
+        // Only the last lift waits, so the whole gesture has reached the app when this returns.
+        touch(second, second + TAP_HOLD_MS, MotionEvent.ACTION_UP, wait = true)
     }
 
     /** A quick swipe down through the middle of `area`: well past 48 dp and fast enough to be a fling. */
@@ -598,7 +601,7 @@ class CardsMediaJourney : Journey() {
         const val POLL_MS = 250L
         const val HELD_PRESS_MS = 1_500L
         const val TAP_HOLD_MS = 40L
-        const val TAP_GAP_MS = 100L
+        const val TAP_GAP_MS = 60L
         const val FLING_STEPS = 8
         const val SCROLL_STEPS = 60
         const val MOST_SCROLLS = 16
