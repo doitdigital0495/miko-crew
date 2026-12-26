@@ -89,17 +89,27 @@ it("reads a Windows program's version details, which are two bytes a letter", ()
 // A release build's catalog lists every published note, which a pull request's build does not.
 it("allows the published note ids and picture names in the packed release notes, and only those", () => {
   const releases = readdirSync("release-notes/releases").flatMap(
-    (file) => (JSON.parse(readFileSync(join("release-notes/releases", file), "utf8")) as { entryIds: string[] }).entryIds,
+    (file) =>
+      (
+        JSON.parse(readFileSync(join("release-notes/releases", file), "utf8")) as {
+          entryIds: string[];
+        }
+      ).entryIds,
   );
-  const published = [...new Set([...releases, ...readdirSync("release-notes/pictures")])].filter((name) =>
-    name.includes("infinitary"),
+  const published = [...new Set([...releases, ...readdirSync("release-notes/pictures")])].filter(
+    (name) => name.includes("infinitary"),
   );
   expect(published).toContain("reset-infinitary");
-  const catalog = (names: string[]) => folder({ "resources/release-notes.json": JSON.stringify(names) });
+  const catalog = (names: string[]) =>
+    folder({ "resources/release-notes.json": JSON.stringify(names) });
   expect(refused(catalog(published))).toEqual([]);
 
-  expect(refused(catalog(["reset-infinitary-again", "reset-infinitary.png", "Reset Infinitary"]))).toHaveLength(3);
-  expect(refused(folder({ "resources/other.json": JSON.stringify(["reset-infinitary"]) }))).toHaveLength(1);
+  expect(
+    refused(catalog(["reset-infinitary-again", "reset-infinitary.png", "Reset Infinitary"])),
+  ).toHaveLength(3);
+  expect(
+    refused(folder({ "resources/other.json": JSON.stringify(["reset-infinitary"]) })),
+  ).toHaveLength(1);
 });
 
 // Both from a Windows package built from this source, which the check refused.
